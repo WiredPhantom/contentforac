@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>انار – مفردات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f7f3ee;
+      color: #2c1a0e;
+      font-size: 16px;
+      line-height: 2.1;
+      direction: rtl;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #c0392b 0%, #8b0000 100%);
+      color: #fff;
+      text-align: center;
+      padding: 26px 16px 20px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.65rem; font-weight: 700; }
+    header p  { font-size: 0.82rem; opacity: 0.88; margin-top: 4px; }
+
+    /* ── TAB BAR ── */
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 10px;
+      background: #fff;
+      border-bottom: 3px solid #f0d5d0;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #fdecea;
+      border: 2px solid #e8b5b0;
+      color: #7a0000;
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #c0392b;
+      color: #fff;
+      border-color: #c0392b;
+    }
+
+    /* ── COMPARISON STRIP ── */
+    .comparison-wrap {
+      margin: 20px 0 0;
+      padding: 0 12px;
+    }
+    .comparison-wrap > h2 {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #7a0000;
+    }
+    .comp-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-bottom: 12px;
+      direction: rtl;
+    }
+    .comp-strip {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #e8b5b0 #f7f3ee;
+    }
+    .comp-strip::-webkit-scrollbar { height: 5px; }
+    .comp-strip::-webkit-scrollbar-track { background: #f7f3ee; border-radius: 10px; }
+    .comp-strip::-webkit-scrollbar-thumb { background: #e8b5b0; border-radius: 10px; }
+
+    .comp-card {
+      flex: 0 0 155px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .comp-card-header {
+      padding: 12px 10px 10px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    .cc-sweet  .comp-card-header { background: linear-gradient(135deg, #27ae60, #1a7a40); }
+    .cc-mixed  .comp-card-header { background: linear-gradient(135deg, #e67e22, #b05a0a); }
+    .cc-sour   .comp-card-header { background: linear-gradient(135deg, #c0392b, #7a0000); }
+    .cc-seed   .comp-card-header { background: linear-gradient(135deg, #2980b9, #1a5276); }
+    .cc-bark   .comp-card-header { background: linear-gradient(135deg, #7d3c98, #5b2380); }
+    .cc-root   .comp-card-header { background: linear-gradient(135deg, #6d4c41, #4a2c2a); }
+    .cc-flower .comp-card-header { background: linear-gradient(135deg, #c0392b, #880e4f); }
+
+    .comp-card-body { padding: 10px 11px 12px; }
+    .comp-row {
+      display: flex;
+      flex-direction: column;
+      padding: 5px 0;
+      border-bottom: 1px dotted #eee;
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #bbb;
+      margin-bottom: 1px;
+    }
+    .comp-val { font-weight: 700; color: #2c1a0e; }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 820px; margin: 0 auto; padding: 16px 12px 36px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    /* ── HERO CARD ── */
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 18px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.13);
+      color: #fff;
+    }
+    .t1 .hero-card { background: linear-gradient(135deg, #27ae60, #1a7a40); }
+    .t2 .hero-card { background: linear-gradient(135deg, #e67e22, #b05a0a); }
+    .t3 .hero-card { background: linear-gradient(135deg, #c0392b, #7a0000); }
+    .t4 .hero-card { background: linear-gradient(135deg, #2980b9, #1a5276); }
+    .t5 .hero-card { background: linear-gradient(135deg, #7d3c98, #5b2380); }
+    .t6 .hero-card { background: linear-gradient(135deg, #6d4c41, #4a2c2a); }
+    .t7 .hero-card { background: linear-gradient(135deg, #c0392b, #880e4f); }
+
+    .hero-card .drug-name { font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
+    .hero-card .drug-en   { font-size: 0.8rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-ar   { font-size: 0.82rem; opacity: 0.82; margin-top: 4px; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.22);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    /* ── QUICK SUMMARY ── */
+    .quick-summary {
+      background: linear-gradient(135deg, #fffef8, #fef9ec);
+      border-radius: 16px; padding: 16px 14px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #e8d5c0;
+    }
+    .quick-summary h2 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 6px 0; border-bottom: 1px dotted #ddd; font-size: 0.88rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 700; white-space: nowrap; padding-left: 10px; }
+    .summary-row .s-val   { font-weight: 700; color: #2c1a0e; text-align: right; }
+
+    /* ── INFO CARD ── */
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 16px 14px;
+      margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .t1 .info-card { border-right-color: #27ae60; }
+    .t2 .info-card { border-right-color: #e67e22; }
+    .t3 .info-card { border-right-color: #c0392b; }
+    .t4 .info-card { border-right-color: #2980b9; }
+    .t5 .info-card { border-right-color: #7d3c98; }
+    .t6 .info-card { border-right-color: #6d4c41; }
+    .t7 .info-card { border-right-color: #880e4f; }
+
+    .info-card h2 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .t1 .info-card h2 .icon { background: #27ae60; }
+    .t2 .info-card h2 .icon { background: #e67e22; }
+    .t3 .info-card h2 .icon { background: #c0392b; }
+    .t4 .info-card h2 .icon { background: #2980b9; }
+    .t5 .info-card h2 .icon { background: #7d3c98; }
+    .t6 .info-card h2 .icon { background: #6d4c41; }
+    .t7 .info-card h2 .icon { background: #880e4f; }
+
+    .info-card p { color: #3a2a1a; font-size: 0.95rem; line-height: 2.2; }
+
+    /* ── TAGS ── */
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag {
+      border-radius: 20px; padding: 4px 13px;
+      font-size: 0.82rem; font-weight: 600; display: inline-block;
+    }
+    .t1 .tag { background: #e8f5e9; color: #1b5e20; border: 1px solid #a8d5b5; }
+    .t2 .tag { background: #fff3e0; color: #7a4000; border: 1px solid #ffcc80; }
+    .t3 .tag { background: #ffebee; color: #7a0000; border: 1px solid #ef9a9a; }
+    .t4 .tag { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+    .t5 .tag { background: #ede7f6; color: #4a0080; border: 1px solid #ce93d8; }
+    .t6 .tag { background: #efebe9; color: #3e2723; border: 1px solid #bcaaa4; }
+    .t7 .tag { background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; }
+
+    /* ── HIGHLIGHT BOXES ── */
+    .hbox { border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 0.93rem; line-height: 2.1; }
+    .hgreen  { background: #e8f5e9; border-right: 4px solid #27ae60; color: #1b4d2e; }
+    .hyellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .hred    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .hblue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .hbrown  { background: #f3e9d6; border-right: 4px solid #7a5c2e; color: #3d2a0e; }
+    .hpurple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+
+    /* ── MAZAJ BADGE ── */
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 20px;
+      font-size: 0.97rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .t1 .mazaj-badge { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+    .t2 .mazaj-badge { background: linear-gradient(135deg, #55efc4, #00b894); }
+    .t3 .mazaj-badge { background: linear-gradient(135deg, #74b9ff, #2980b9); }
+    .t4 .mazaj-badge { background: linear-gradient(135deg, #636e72, #2d3436); }
+    .t5 .mazaj-badge { background: linear-gradient(135deg, #636e72, #2d3436); }
+    .t6 .mazaj-badge { background: linear-gradient(135deg, #636e72, #2d3436); }
+    .t7 .mazaj-badge { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+
+    /* ── MEMORY TIP ── */
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 13px 14px; margin-top: 8px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .tip-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+
+    /* ── WARNING ── */
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 14px; font-size: 0.9rem;
+      line-height: 2.1; color: #5d3e00;
+    }
+
+    /* ── MURAKKABAT ── */
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 6px 13px; font-size: 0.83rem; font-weight: 600; }
+    .t1 .murakkab-chip { background: #d4edda; color: #1a5c30; }
+    .t2 .murakkab-chip { background: #fce8c3; color: #7a4000; }
+    .t3 .murakkab-chip { background: #f8d7da; color: #721c24; }
+    .t4 .murakkab-chip { background: #d0e8ff; color: #0d3b73; }
+    .t5 .murakkab-chip { background: #ede7f6; color: #4a0080; }
+    .t6 .murakkab-chip { background: #efebe9; color: #3e2723; }
+    .t7 .murakkab-chip { background: #fce4ec; color: #880e4f; }
+
+    /* ── NAMES GRID ── */
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .name-chip {
+      background: #fafafa; border-radius: 12px; padding: 8px 12px;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.07);
+    }
+    .name-chip .lang { font-size: 0.68rem; color: #999; font-weight: 700; }
+    .name-chip .val  { font-size: 0.92rem; color: #2c1a0e; font-weight: 700; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #2d3748; color: white;
+      text-align: center; padding: 20px; font-size: 0.88em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.35rem; }
+      .comp-table { font-size: 0.72rem; }
+      .comp-table th, .comp-table td { padding: 7px 6px; }
+      .names-grid { grid-template-columns: 1fr 1fr; }
+      .tab-btn { font-size: 0.8rem; padding: 5px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <h1>🌿 مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ═══════════════ COMPARISON TABLE ═══════════════ -->
+<div class="comparison-wrap" style="margin-bottom:6px;">
+  <h2>📊 انار – تمام اقسام کا موازنہ</h2>
+  <p class="comp-hint">← سوائپ کریں →</p>
+  <div class="comp-strip">
+
+    <div class="comp-card cc-sweet">
+      <div class="comp-card-header">🍬 انار شیریں</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد – درجہ ۱</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">مولدِ خون، مقوی جگر</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">نفاخ</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">مصطگی، ادرک</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">انار میخوش</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۲–۵ تولہ آب</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-mixed">
+      <div class="comp-card-header">🍊 انار میخوش</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد تر – درجہ ۱</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">مسکن جوشِ صفرا</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">سرد مزاج</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">مربہ زنجبیل</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">انار شیریں</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۲–۵ تولہ آب</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-sour">
+      <div class="comp-card-header">🍋 انار ترش</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد تر – درجہ ۲</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">دافع سوزش معدہ</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">قرحہ امعاء</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">انار شیریں</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">انار میخوش</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۲–۵ تولہ آب</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-seed">
+      <div class="comp-card-header">🌰 اناردانہ</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد خشک – درجہ ۱</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">قابض</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">سرد مزاج</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">زیرہ</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">سماق</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۶ ماشہ تک</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-bark">
+      <div class="comp-card-header">🍂 پوست انار</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد خشک – درجہ ۱</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">قابض، بواسیر</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">سرد مزاج</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">ادرک</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">ذرورد</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۳–۵ ماشہ</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-root">
+      <div class="comp-card-header">🌿 پوست بیخ انار</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد خشک – درجہ ۱</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">قاتل کرم شکم</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">سرد مزاج</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">—</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">—</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۵–۷ ماشہ</span></div>
+      </div>
+    </div>
+
+    <div class="comp-card cc-flower">
+      <div class="comp-card-header">🌸 گلنار</div>
+      <div class="comp-card-body">
+        <div class="comp-row"><span class="comp-lbl">مزاج</span><span class="comp-val">سرد د۱، خشک د۲</span></div>
+        <div class="comp-row"><span class="comp-lbl">نفع خاص</span><span class="comp-val">حابس الدم</span></div>
+        <div class="comp-row"><span class="comp-lbl">مضر</span><span class="comp-val">درد سر، سدہ</span></div>
+        <div class="comp-row"><span class="comp-lbl">مصلح</span><span class="comp-val">کتیرا</span></div>
+        <div class="comp-row"><span class="comp-lbl">بدل</span><span class="comp-val">انار کی چھال</span></div>
+        <div class="comp-row"><span class="comp-lbl">خوراک</span><span class="comp-val">۳–۵ ماشہ</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ TAB BAR ═══════════════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('t1', this)">🍬 انار شیریں</button>
+  <button class="tab-btn" onclick="showTab('t2', this)">🍊 انار میخوش</button>
+  <button class="tab-btn" onclick="showTab('t3', this)">🍋 انار ترش</button>
+  <button class="tab-btn" onclick="showTab('t4', this)">🌰 اناردانہ</button>
+  <button class="tab-btn" onclick="showTab('t5', this)">🍂 پوست انار</button>
+  <button class="tab-btn" onclick="showTab('t6', this)">🌿 پوست بیخ</button>
+  <button class="tab-btn" onclick="showTab('t7', this)">🌸 گلنار</button>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════ TAB 1: انار شیریں ═══════════════ -->
+<div id="t1" class="drug-section t1 active">
+
+  <div class="hero-card">
+    <div class="drug-name">🍬 انار شیریں</div>
+    <div class="drug-en">Sweet Pomegranate</div>
+    <div class="drug-ar">عربی: رمان حلو &nbsp;|&nbsp; ہندی: میٹھا انار &nbsp;|&nbsp; سندھی: داڑھو مٹھو</div>
+    <div class="family-badge">B.N.: Punica granatum Linn | Family: Lythraceae</div>
+  </div>
+
+  <!-- انار عام معلومات صرف پہلے ٹیب میں -->
+  <div class="info-card">
+    <h2><span class="icon">🌳</span> انار کیا ہے؟ (عمومی تعارف)</h2>
+    <div class="hbox hbrown">
+      انار کا درخت تقریباً <strong>۱۰ فٹ</strong> اونچا ہوتا ہے۔ تنا ۲–۳ فٹ موٹا، چھال بھوری یا زرد اور پتلی۔ پتے لمبے، نوکدار، آمنے سامنے۔ پھول (گلنار) سرخ، نالی دار – زیادہ تر <strong>مارچ–اپریل</strong> میں۔ پھل <strong>جولائی–اگست</strong> میں۔
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      🗺️ <strong>کہاں ملتا ہے؟</strong> پاکستان، ہندوستان، ایران، افغانستان، وسطیٰ ایشیا، افریقہ، جاپان۔ <strong>قندھاری انار</strong> سب سے مشہور ہے۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      💊 <strong>دواءً مستعمل اجزاء:</strong> پھل • پھول • چھال • جڑ • دانہ — سب کام آتے ہیں!
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 یاد رکھیں: انار کی ۳ قسمیں</div>
+      شیریں (میٹھا) → میخوش (کھٹا میٹھا) → ترش (کھٹا) — ذائقے میں بڑھتی کھٹاس!
+    </div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – انار شیریں</h2>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد – درجہ اول</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مولدِ خون + مقوی جگر</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۲ سے ۵ تولہ (آبِ انار)</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">نفاخ (گیس بناتا ہے)</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">مصطگی، انار ترش، ادرک کا مربہ</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">انار میخوش</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال (کیا کرتا ہے؟)</h2>
+    <div class="tag-grid">
+      <span class="tag">مقویِ قلب و جگر</span>
+      <span class="tag">ملینِ سینہ و حلق</span>
+      <span class="tag">مسکنِ حرارت</span>
+      <span class="tag">خفیف مدر (پیشاب آور)</span>
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 فارمولا</div>
+      "شیریں = دل + جگر کو طاقت + گرمی ٹھنڈی + خون بناتا ہے"
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hgreen">
+      🩸 <strong>لطیف خون بناتا ہے:</strong> غذائیت تھوڑی مگر خون عمدہ بناتا ہے۔ بیماری کے بعد کمزوری میں بہت مفید۔
+    </div>
+    <div class="hbox hblue" style="margin-top:10px;">
+      ❤️ <strong>دل اور جگر:</strong> گرم مزاج والوں کے دل اور جگر کو تقویت دیتا ہے۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      🫁 <strong>سینہ اور گلا:</strong> سینے اور گلے کی خشکی اور کھانسی کو دور کرتا ہے۔
+    </div>
+    <div class="hbox hbrown" style="margin-top:10px;">
+      👁️ <strong>آنکھوں کے لیے:</strong> آبِ انار شیریں کو پکا کر گاڑھا کریں — آنکھوں میں لگانے سے بینائی تیز ہوتی ہے۔
+    </div>
+    <div class="hbox hred" style="margin-top:10px;">
+      🌡️ <strong>یرقان (پیلیا):</strong> یرقان میں مفید ہے۔
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 اجزاء جو ملے</div>
+      لحمیہ (پروٹین) + شکر + کیلشیم + فاسفورس + فولاد (آئرن) = خون بناتا ہے، جسم پالتا ہے!
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">شربت انار شیریں</span>
+      <span class="murakkab-chip">جوارش انارین</span>
+      <span class="murakkab-chip">جوارش فواکہ</span>
+      <span class="murakkab-chip">جوارش پودینہ</span>
+    </div>
+  </div>
+
+</div><!-- /t1 -->
+
+<!-- ═══════════════ TAB 2: انار میخوش ═══════════════ -->
+<div id="t2" class="drug-section t2">
+
+  <div class="hero-card">
+    <div class="drug-name">🍊 انار میخوش</div>
+    <div class="drug-en">Sour-Sweet Pomegranate</div>
+    <div class="drug-ar">عربی: رمان مز / رمان حلو و حامض &nbsp;|&nbsp; ہندی: کھٹا میٹھا انار</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – انار میخوش</h2>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️💧 سرد و تر – درجہ اول</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مسکنِ جوشِ صفرا و خون</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۲ سے ۵ تولہ (آبِ انار)</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سرد مزاج والوں کے لیے نقصان دہ</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">مربہ زنجبیل</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">انار شیریں یا انگور خام</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال</h2>
+    <div class="tag-grid">
+      <span class="tag">مسکنِ جوشِ صفرا</span>
+      <span class="tag">مسکنِ جوشِ خون</span>
+      <span class="tag">مقویِ قلب و جگر</span>
+      <span class="tag">خفیف مدرِ بول</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hgreen">
+      ✅ <strong>انار شیریں سے زیادہ طاقتور!</strong> تمام خواص میں انار شیریں جیسا مگر اثر زیادہ۔
+    </div>
+    <div class="hbox hred" style="margin-top:10px;">
+      🟡 <strong>صفراوی مزاج کے لیے بہترین:</strong><br>
+      • تپِ صفراوی (صفراوی بخار)<br>
+      • یرقان (پیلیا)<br>
+      • خفقانِ حار (گرمی سے دل کی دھڑکن)<br>
+      • معدہ اور جگر کی گرمی
+    </div>
+    <div class="hbox hblue" style="margin-top:10px;">
+      🤢 <strong>قے اور متلی:</strong> پیاس بجھاتا ہے، قے اور متلی کو روکتا ہے۔ ہچکی بھی دور کرتا ہے۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      🩹 <strong>خارش اور یرقان:</strong> پوست سمیت رس نچوڑ کر شکر ملا کر پلائیں — صفراوی دست، خارش، یرقان میں فائدہ۔
+    </div>
+    <div class="hbox hbrown" style="margin-top:10px;">
+      👁️ <strong>آنکھوں کے لیے:</strong> پانی پکا کر گاڑھا کریں — ضعفِ بصر، جرب، سلاق، پپوٹوں کے زخم میں لگائیں۔
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 فرق یاد کریں</div>
+      میخوش = شیریں سے <strong>بڑھ کر</strong> — یعنی گرمی، صفرا، جوش خون میں <strong>زیادہ کارآمد!</strong>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">شربت انار میخوش</span>
+      <span class="murakkab-chip">رب انار میخوش</span>
+    </div>
+  </div>
+
+</div><!-- /t2 -->
+
+<!-- ═══════════════ TAB 3: انار ترش ═══════════════ -->
+<div id="t3" class="drug-section t3">
+
+  <div class="hero-card">
+    <div class="drug-name">🍋 انار ترش</div>
+    <div class="drug-en">Sour Pomegranate</div>
+    <div class="drug-ar">عربی: رمان حامض &nbsp;|&nbsp; ہندی: کھٹا انار &nbsp;|&nbsp; فارسی: انار ترش</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – انار ترش</h2>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️💧 سرد و تر – درجہ دوم</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">دافع سوزش و حرارت معدہ و جگر</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۲ سے ۵ تولہ (آبِ انار)</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">قرحہ امعاء، سحج امعاء، مضعف باہ</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">انار شیریں، مربہ زنجبیل</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">انار شیریں یا انار میخوش</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال</h2>
+    <div class="tag-grid">
+      <span class="tag">قابض (قبض کرنے والا)</span>
+      <span class="tag">مقوی قلب</span>
+      <span class="tag">مقوی جگر</span>
+      <span class="tag">مقوی معدہ</span>
+      <span class="tag">مسکن جوشِ صفرا و خون</span>
+      <span class="tag">خفیف مدر بول</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hred">
+      🛑 <strong>قابض ہونے کی وجہ سے خاص کام:</strong><br>
+      صفراوی دستوں کو روکنا — قلب، جگر، معدہ کو تقویت اور گرمی دور کرنا۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      🤢 <strong>قے اور پیاس:</strong> پیاس بجھاتا ہے، متلی اور قے کو روکتا ہے۔
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      👁️ <strong>آنکھ:</strong> پانی آنکھ میں لگانے سے ناخونہ اور سبل (جالا) میں آرام۔
+    </div>
+    <div class="hbox hbrown" style="margin-top:10px;">
+      💊 <strong>چورن (سفوف):</strong> مقوی معدہ چورنوں میں شامل کیا جاتا ہے۔
+    </div>
+    <div class="warning-card" style="margin-top:10px;">
+      ⚠️ <strong>نقصانات یاد رکھیں:</strong><br>
+      🔴 قرحہ امعاء – آنتوں کے زخم بناتا ہے<br>
+      🔴 سحج امعاء – آنتوں کو چھیلتا ہے<br>
+      🔴 مضعف باہ – مردانہ قوت کم کرتا ہے
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 ترش یاد کریں</div>
+      "کھٹا = قابض = دست بند کرتا ہے" — مگر زیادہ کھاؤ تو آنتیں خراب!
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">جوارش انارین</span>
+      <span class="murakkab-chip">شربت انار ترش</span>
+      <span class="murakkab-chip">جوارش فواکہ</span>
+    </div>
+  </div>
+
+</div><!-- /t3 -->
+
+<!-- ═══════════════ TAB 4: اناردانہ ═══════════════ -->
+<div id="t4" class="drug-section t4">
+
+  <div class="hero-card">
+    <div class="drug-name">🌰 اناردانہ</div>
+    <div class="drug-en">Pomegranate Seeds (Dried)</div>
+    <div class="drug-ar">عربی: حب الرمان &nbsp;|&nbsp; فارسی: تخم انار &nbsp;|&nbsp; سندھی: داڑھوں جوبج</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – اناردانہ</h2>
+    <div class="summary-row"><span class="s-label">ماہیت</span><span class="s-val">خشک دانے – سرخ و سفید رنگ – ذائقہ ترش</span></div>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️🏜️ سرد و خشک – درجہ اول</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قابض</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۶ ماشہ تک</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سرد مزاج والوں کے لیے</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">زیرہ</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">سماق</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hblue">
+      🛑 <strong>اسہال اور پیچش:</strong> اناردانہ پانی کے ساتھ پیس کر پینے سے دست اور پیچش میں فائدہ — کیونکہ <strong>قابض</strong> ہے۔
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      🍽️ <strong>ہاضمہ:</strong> معدے کو قوت دیتا ہے، غذا ہضم کرتا ہے — اسی لیے معدے کے چورن (سفوف) میں اکثر ملایا جاتا ہے۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      🤢 <strong>قے، متلی اور پیاس:</strong> زیادہ پیاس، متلی اور قے میں استعمال مفید ہے۔
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 یاد رکھیں</div>
+      اناردانہ = خشک دانے = قابض + ہاضم + دست بند — <strong>چورن میں ڈالا جاتا ہے!</strong>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">حب شہیقہ</span>
+      <span class="murakkab-chip">حب عروس</span>
+      <span class="murakkab-chip">جوارش تمر ہندی</span>
+    </div>
+  </div>
+
+</div><!-- /t4 -->
+
+<!-- ═══════════════ TAB 5: پوست انار ═══════════════ -->
+<div id="t5" class="drug-section t5">
+
+  <div class="hero-card">
+    <div class="drug-name">🍂 پوست انار</div>
+    <div class="drug-en">Pomegranate Bark / Peel</div>
+    <div class="drug-ar">عربی: قشر الرمان &nbsp;|&nbsp; ہندی: انار کا چھلکا، نسپال &nbsp;|&nbsp; سندھی: داڑھوں جی کھل</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – پوست انار</h2>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️🏜️ سرد و خشک – درجہ اول</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قابض، حابس، بواسیر میں مفید</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۳ سے ۵ ماشہ</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سرد مزاج والوں کے لیے</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">ادرک</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">ذرورد</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال</h2>
+    <div class="tag-grid">
+      <span class="tag">قابض</span>
+      <span class="tag">حابس نزف الدم (خون بند کرے)</span>
+      <span class="tag">مجفف (خشک کرے)</span>
+      <span class="tag">محلل اورام (ورم تحلیل کرے)</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hpurple">
+      🦷 <strong>مسوڑھے اور دانت (مضمضہ/سنون):</strong><br>
+      • استرخائے لثہ — ڈھیلے مسوڑھے<br>
+      • تحریک دندان — ہلتے دانت<br>
+      • قلاع دہن — منہ کے چھالے<br>
+      (بطور کلی، منجن یا پاؤڈر استعمال)
+    </div>
+    <div class="hbox hred" style="margin-top:10px;">
+      🗣️ <strong>گلے کی سوزش:</strong> گرم ورم حلق — جوشاندے سے غرغرہ کرائیں۔
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      🚽 <strong>دست اور پیچش:</strong> پرانے اسہال اور زحیر میں سفوف یا جوشاندہ پلائیں۔<br>
+      خروج مقعد (بڑھا ہوا مقعد) میں پاؤڈر چھڑکیں یا اس کے پانی میں بیٹھیں۔
+    </div>
+    <div class="hbox hblue" style="margin-top:10px;">
+      🩸 <strong>خون بند کرنا (حابس نزف الدم):</strong><br>
+      • سیلان الرحم — رحم کا بہاؤ<br>
+      • کثرتِ حیض — زیادہ ایام<br>
+      • خونِ بواسیر — بواسیر کا خون<br>
+      (جوشاندے سے آبزن، سفوف کھلائیں)
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      👶 <strong>بچوں کی کالی کھانسی:</strong> اجوائن اور کالے نمک کے ساتھ جوشاندہ بنا کر پلائیں۔
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 یاد کریں</div>
+      "چھلکا = قابض + حابس + مجفف" → دانت، مسوڑھے، دست، خون، بواسیر — سب میں!
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">حب سماق</span>
+    </div>
+  </div>
+
+</div><!-- /t5 -->
+
+<!-- ═══════════════ TAB 6: پوست بیخ انار ═══════════════ -->
+<div id="t6" class="drug-section t6">
+
+  <div class="hero-card">
+    <div class="drug-name">🌿 پوست بیخ انار</div>
+    <div class="drug-en">Pomegranate Root Bark</div>
+    <div class="drug-ar">عربی: قشر اصل الرمان &nbsp;|&nbsp; ہندی: انار کی جڑ کا چھلکا</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – پوست بیخ انار</h2>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️🏜️ سرد و خشک – درجہ اول</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قاتل کرم شکم (پیٹ کے کیڑے مارنا)</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۵ سے ۷ ماشہ</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سرد مزاج والوں کے لیے</span></div>
+    <div class="summary-row"><span class="s-label">زیادہ مقدار</span><span class="s-val">مسہل بن جاتا ہے</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال</h2>
+    <div class="tag-grid">
+      <span class="tag">قاتل کرم شکم</span>
+      <span class="tag">نافع ورم و درد حلق</span>
+      <span class="tag">مسہل (زیادہ مقدار میں)</span>
+    </div>
+    <div class="hbox hbrown" style="margin-top:10px;">
+      ℹ️ پوست بیخ انار، پوست درخت انار سے <strong>زیادہ قوی</strong> ہے — دونوں کے فوائد ایک جیسے مگر جڑ کی چھال زیادہ طاقتور۔
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> اہم فائدہ: کرم شکم (پیٹ کے کیڑے)</h2>
+    <div class="hbox hred">
+      🐛 <strong>خاص طور پر حب القرع (tapeworm) کو ہلاک کرتا ہے۔</strong>
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      <strong>طریقہ استعمال:</strong><br>
+      رات کو: <strong>روغنِ بید انجیر ۱ تولہ</strong> پلائیں۔<br>
+      صبح کو: <strong>جوشاندہ پوست بیخ انار ۵ تولہ</strong> — ہر ۱ گھنٹے میں ۴ بار پلائیں۔<br>
+      آخری خوراک کے ۲ گھنٹے بعد: <strong>روغنِ بید انجیر ڈھائی تولہ</strong> پلائیں۔<br>
+      ✅ کیڑے ہلاک ہو کر خارج ہو جاتے ہیں!
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 یاد رکھیں</div>
+      "جڑ کی چھال = کیڑوں کا دشمن نمبر ۱"<br>
+      ترتیب: تیل (رات) → جوشاندہ (صبح × 4) → تیل (آخر)
+    </div>
+  </div>
+
+</div><!-- /t6 -->
+
+<!-- ═══════════════ TAB 7: گلنار ═══════════════ -->
+<div id="t7" class="drug-section t7">
+
+  <div class="hero-card">
+    <div class="drug-name">🌸 گلنار</div>
+    <div class="drug-en">Pomegranate Flower (Wild)</div>
+    <div class="drug-ar">عربی: جلنار &nbsp;|&nbsp; ہندی: انار کا پھول &nbsp;|&nbsp; فارسی: گلنار</div>
+  </div>
+
+  <div class="quick-summary">
+    <h2>⚡ ایک نظر میں – گلنار</h2>
+    <div class="summary-row"><span class="s-label">ماہیت</span><span class="s-val">جنگلی انار کی کلیاں — پھل نہیں لگتا</span></div>
+    <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد د۱ / 🏜️ خشک د۲</span></div>
+    <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">حابس الدم (خون بند کرنا)</span></div>
+    <div class="summary-row"><span class="s-label">خوراک</span><span class="s-val">۳ سے ۵ ماشہ</span></div>
+    <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سردرد اور سدہ (رکاوٹ) پیدا کرتا ہے</span></div>
+    <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا</span></div>
+    <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">انار کی چھال یا جفت بلوط</span></div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">⚡</span> افعال</h2>
+    <div class="tag-grid">
+      <span class="tag">قابض</span>
+      <span class="tag">حابس الدم (خون بند)</span>
+      <span class="tag">مجفف (خشک کرے)</span>
+      <span class="tag">رادع (ورم روکے)</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">💊</span> فوائد – آسان زبان میں</h2>
+    <div class="hbox hred">
+      🌡️ <strong>ورم کے شروع میں (رادع):</strong> ابتدائی ورم پر بطور لیپ (طلاء) لگائیں — ورم بڑھنے سے روکتا ہے۔
+    </div>
+    <div class="hbox hpurple" style="margin-top:10px;">
+      🦷 <strong>دانتوں کا خون (قابض + حابس):</strong> تحریک دندان، دانتوں کے خون میں — منجن یا سنون کے طور پر۔
+    </div>
+    <div class="hbox hblue" style="margin-top:10px;">
+      🩸 <strong>خون روکنا (حابس الدم):</strong><br>
+      • نفث الدم — کھانسی میں خون<br>
+      • اسہال صفراوی و دموی<br>
+      • کثرتِ حیض<br>
+      • خروج مقعد — ذروراً اور جوشاندے سے آبزن
+    </div>
+    <div class="hbox hgreen" style="margin-top:10px;">
+      🤍 <strong>زخم اور قلاع (مجفف):</strong> زخموں اور منہ کے چھالوں پر پاؤڈر چھڑکیں۔
+    </div>
+    <div class="hbox hyellow" style="margin-top:10px;">
+      🌹 <strong>سیلان الرحم:</strong> رحم کے بہاؤ میں کھانے اور حمول — دونوں طریقوں سے استعمال۔
+    </div>
+    <div class="memory-tip" style="margin-top:10px;">
+      <div class="tip-title">💡 یاد کریں</div>
+      "گلنار = پھول جو خون بند کرے" — مگر زیادہ سے سردرد! مصلح: کتیرا۔<br>
+      گلنار فارسی — سب اقسام میں سب سے مقبول!
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+    <div class="murakkab-grid">
+      <span class="murakkab-chip">سفوف اصل السوس</span>
+      <span class="murakkab-chip">حب نرکچور</span>
+      <span class="murakkab-chip">قرص گلنار</span>
+      <span class="murakkab-chip">قرص کہربا</span>
+    </div>
+  </div>
+
+</div><!-- /t7 -->
+
+</div><!-- /container -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

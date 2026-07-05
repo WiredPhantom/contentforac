@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – اسطوخودوس، اسگندھ، افتیمون، کثوث</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f5f0e8;
+      color: #2c1a0e;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b3a67 0%, #1a2240 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 1px; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    /* ===== COMPARISON BOX (right after header) ===== */
+    .compare-box {
+      background: #f5f0e8;
+      padding: 20px 14px 10px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.2rem; font-weight: 700; text-align: center;
+      margin-bottom: 14px; color: #2c1a0e;
+    }
+    .cb-card {
+      max-width: 800px; margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.1fr 1fr 0.9fr;
+      background: #2b3a67;
+      padding: 12px 8px;
+      gap: 4px;
+    }
+    .cb-header span { color: #fff; font-weight: 700; font-size: 0.95rem; text-align: center; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1.1fr 1fr 0.9fr;
+      padding: 11px 8px;
+      gap: 4px;
+      border-bottom: 1px solid #ede8d8;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f9f5ec; }
+    .cb-row span { font-size: 0.85rem; text-align: center; line-height: 1.7; color: #2c1a0e; }
+    .cb-row .cb-name { font-weight: 700; font-size: 0.95rem; color: #1a2240; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 12px;
+      background: #fff;
+      border-bottom: 3px solid #d4c9a8;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #eee8d5;
+      border: 2px solid #c4b99a;
+      color: #3d2b1a;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #2b3a67; color: #fff; border-color: #2b3a67; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #8a5bc0, #4e2a82); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #b14a35, #6e2317); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #c79a1f, #7a5605); }
+    .drug-4 .hero-card { background: linear-gradient(135deg, #1e8a72, #0d5c46); }
+
+    .hero-card .drug-name-urdu { font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en { font-size: 0.82rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; direction: ltr; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif; direction: ltr;
+    }
+
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val { font-size: 0.95rem; color: #2c1a0e; font-weight: 600; }
+
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #8a5bc0; }
+    .drug-2 .info-card { border-right-color: #b14a35; }
+    .drug-3 .info-card { border-right-color: #c79a1f; }
+    .drug-4 .info-card { border-right-color: #1e8a72; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #8a5bc0; }
+    .drug-2 .info-card h2 .icon { background: #b14a35; }
+    .drug-3 .info-card h2 .icon { background: #c79a1f; }
+    .drug-4 .info-card h2 .icon { background: #1e8a72; }
+    .info-card p { color: #3a2a1a; font-size: 0.97rem; line-height: 2.1; }
+
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #efe5f7; color: #4e2a82; border: 1px solid #c9aee3; }
+    .drug-2 .tag { background: #fae1d9; color: #6e2317; border: 1px solid #dca28e; }
+    .drug-3 .tag { background: #f8efd2; color: #7a5605; border: 1px solid #e2c878; }
+    .drug-4 .tag { background: #dcf2ec; color: #0d5c46; border: 1px solid #8fcdbc; }
+
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .highlight-green  { background: #e8f5e9; border-right: 4px solid #4a7c59; color: #1b4d2e; }
+    .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .highlight-brown  { background: #f3e9d6; border-right: 4px solid #7a5c2e; color: #3d2a0e; }
+    .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #f39c12, #e67e22); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #c0392b, #7b1113); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #b35900); }
+    .drug-4 .mazaj-badge { background: linear-gradient(135deg, #26a690, #12695a); }
+
+    .quick-summary {
+      background: linear-gradient(135deg, #fefefe, #fdf6e3);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #d4c9a8;
+    }
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #d4c9a8; font-size: 0.9rem;
+      gap: 10px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; flex-shrink: 0; }
+    .summary-row .s-val { font-weight: 700; color: #2c1a0e; text-align: left; }
+
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #e0d8c8;
+      font-size: 0.93rem; line-height: 1.8;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #8a5bc0; }
+    .drug-2 .chem-list .num { background: #b14a35; }
+    .drug-3 .chem-list .num { background: #c79a1f; }
+    .drug-4 .chem-list .num { background: #1e8a72; }
+
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #e9dcf5; color: #4e2a82; }
+    .drug-2 .murakkab-chip { background: #f7d9cc; color: #6e2317; }
+    .drug-3 .murakkab-chip { background: #f5e6b8; color: #7a5605; }
+    .drug-4 .murakkab-chip { background: #d3f0e8; color: #0d5c46; }
+
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 14px 15px; margin-top: 6px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+      .cb-header span, .cb-row span { font-size: 0.72rem; }
+      .cb-row .cb-name { font-size: 0.82rem; }
+      .cb-header, .cb-row { padding: 9px 5px; gap: 2px; }
+      .summary-row { font-size: 0.85rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ===== COMPARISON BOX – right after header ===== -->
+<div class="compare-box">
+  <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+  <div class="cb-card">
+    <div class="cb-header">
+      <span>نام</span>
+      <span>مزاج</span>
+      <span>نفع خاص</span>
+      <span>مضر</span>
+      <span>خوراک</span>
+    </div>
+    <div class="cb-row">
+      <span class="cb-name">اسطوخودوس</span>
+      <span>گرم (۱) خشک (۲)</span>
+      <span>منقیِ فضلاتِ دماغیہ</span>
+      <span>امراضِ صفراویہ</span>
+      <span>۵-۷ گرام</span>
+    </div>
+    <div class="cb-row">
+      <span class="cb-name">اسگندھ</span>
+      <span>گرم خشک (۳)</span>
+      <span>مقوی باہ</span>
+      <span>گرم مزاج والے</span>
+      <span>۳-۵ ماشہ</span>
+    </div>
+    <div class="cb-row">
+      <span class="cb-name">افتیمون</span>
+      <span>گرم خشک (۲)</span>
+      <span>مسہلِ سودا</span>
+      <span>ریہ کے لیے</span>
+      <span>۳-۷ ماشہ</span>
+    </div>
+    <div class="cb-row">
+      <span class="cb-name">کثوث</span>
+      <span>گرم (۱) خشک (۲)</span>
+      <span>نافع حمیاتِ مزمنہ و اورامِ جگر و معدہ</span>
+      <span>دل و پھیپھڑوں کے لیے</span>
+      <span>۳-۵ ماشہ</span>
+    </div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug1', this)">🌸 اسطوخودوس</button>
+  <button class="tab-btn" onclick="showDrug('drug2', this)">🌰 اسگندھ</button>
+  <button class="tab-btn" onclick="showDrug('drug3', this)">🧵 افتیمون</button>
+  <button class="tab-btn" onclick="showDrug('drug4', this)">🌾 کثوث</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== DRUG 1: اسطوخودوس ===== -->
+  <div id="drug1" class="drug-section drug-1 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">اسطوخودوس</div>
+      <div class="drug-name-en">Spanish Lavender | French Lavender | Butterfly Lavender</div>
+      <div class="drug-name-bn">B.N.: Lavandula Stoechas L.</div>
+      <div class="family-badge">Family: Lamiaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم درجہ اول، خشک درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">منقیِ فضلاتِ دماغیہ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۵ سے ۷ گرام</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">افتیمون ولایتی</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">گل بنفشہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">امراضِ صفراویہ میں</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">اسطوخودوس، انس الارواح</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">جاروب دماغ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">دھارو</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌿</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-purple">
+        🌱 <strong>پودا:</strong> پتے <strong>صعتر</strong> کے پتوں کی طرح ہوتے ہیں۔ پھول بکثرت خوشوں میں لگتے ہیں جن سے <strong>کافور</strong> کے مانند خوشبو آتی ہے۔ پھولوں کا رنگ <strong>بنفشی</strong> ہوتا ہے۔
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> اٹلی، شمالی افریقہ، جنوبی فرانس، جنوبی یورپ، اسپین، بحیرۂ روم کا مغربی ساحل، جموں کشمیر۔
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "صعتر جیسے پتے + خوشوں میں پھول + کافور جیسی خوشبو + رنگ بنفشی = اسطوخودوس!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم درجہ اول، خشک درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">مفتح</span>
+        <span class="tag">مقوی دماغ و اعصاب</span>
+        <span class="tag">منقیِ دماغ و اعصاب</span>
+        <span class="tag">جاروبِ دماغ</span>
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">مسہلِ بلغم و سودا</span>
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        <strong>امراض میں مستعمل:</strong><br>
+        فالج • لقوہ • صرع • سرد نزلہ و زکام • نسیان • وجع المفاصل • ورمِ جگرِ بارد • استسقاء • قبض وغیرہ
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 ترتیب یاد کریں</div>
+        محلل ← مفتح ← مقوی و منقی دماغ ← جاروبِ دماغ ← کاسرِ ریاح ← مسہلِ بلغم و سودا
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+      <div class="highlight-box highlight-blue">
+        🧠 <strong>(۱) دماغی و عصبی امراض:</strong><br>
+        بطور <strong>جوشاندہ</strong> مستعمل ہے – نسیان، صرع، فالج، لقوہ اور سرد نزلہ و زکام میں مفید۔
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🫀 <strong>(۲) ورمِ جگرِ بارد:</strong><br>
+        دیگر ادویہ کے ہمراہ بطور <strong>شربت</strong> مستعمل ہے۔
+      </div>
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        💪 <strong>(۳) تقویتِ اعصاب و دماغ:</strong><br>
+        <strong>تریپھلہ</strong> کے ہمراہ اعصاب و دماغ کو تقویت دینے کے لیے مستعمل ہے۔
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "دماغی امراض = جوشاندہ + جگرِ بارد = شربت + اعصاب و دماغ کی تقویت = تریپھلہ کے ساتھ"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>امراضِ صفراویہ میں مضر:</strong>
+        صفراوی مزاج رکھنے والے امراض میں احتیاط سے استعمال کریں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> جدید تحقیقات – کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> روغنِ فراری (Volatile Oil)</li>
+        <li><span class="num">۲</span> روغنِ کثیف (Fixed Oil)</li>
+        <li><span class="num">۳</span> الکوہل</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">اطریفل اسطوخودوس</span>
+        <span class="murakkab-chip">شربت اسطوخودوس</span>
+        <span class="murakkab-chip">معجون نجاح</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ===== DRUG 2: اسگندھ ===== -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">اسگندھ</div>
+      <div class="drug-name-en">Winter Cherry Root</div>
+      <div class="drug-name-bn">B.N.: Withania somnifera Dunal</div>
+      <div class="family-badge">Family: Solanaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥🔥🔥 گرم و خشک – درجہ سوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مقوی باہ، درد کمر</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ ماشہ سے ۵ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا اور گوند</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">بہمن سفید</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">گرم مزاج والوں کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">اشوگندھا</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">اسگندھ</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">آسوندھا</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">کاکنج ہندی</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">بہمن بری، اسگندھ ناگوری</span></div>
+        <div class="name-chip"><span class="lang">پنجابی</span><span class="val">بوگنی بوٹی، اکشن</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌿</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🌱 <strong>بوٹی:</strong> نصف گز سے ایک گز تک بلند ہوتی ہے۔ پتے <strong>بانسہ</strong> کے پتوں کے مشابہ، مگر اس سے چھوٹے ہوتے ہیں۔
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🔴 <strong>پھل:</strong> گول اور <strong>کاکنج</strong> کے مشابہ، ایک باریک پردے سے ملفوف ہوتا ہے جو پختہ ہو کر زرد ہو جاتا ہے۔ اندر سے کاکنج کے مانند باریک تخم نکلتے ہیں۔
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🪵 <strong>جڑ (دواءً مستعمل):</strong> باریک، اندر باہر سے <strong>سفیدی مائل زرد</strong> ہوتی ہے۔ جڑ ہی زیادہ تر دواءً استعمال ہوتی ہے، تازہ پتے بھی استعمال کیے جاتے ہیں۔
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> ہندوستان اور پاکستان میں ہر مقام پر کم و بیش پیدا ہوتی ہے۔
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "بانسہ جیسے چھوٹے پتے + کاکنج جیسا پھل + جڑ سفیدی مائل زرد = اسگندھ!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥🔥🔥 گرم و خشک – درجہ سوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">مبہی</span>
+        <span class="tag">مقوی باہ</span>
+        <span class="tag">مقوی رحم</span>
+        <span class="tag">منقیِ رحم</span>
+        <span class="tag">نافع وجع المفاصل</span>
+        <span class="tag">محللِ اورام</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+      <div class="highlight-box highlight-purple">
+        💪 <strong>تقویتِ باہ و منی:</strong><br>
+        مبہی اور مقوی جسم ہونے کی وجہ سے تقویتِ باہ کے لیے مستعمل ہے۔ مولد و مغلظِ منی ہونے کے باعث جریان اور رقتِ منی میں بھی فائدہ مند ہے۔
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🤰 <strong>رحم کی تقویت:</strong><br>
+        مقوی و منقیِ رحم ہونے کی وجہ سے وضعِ حمل کے بعد استعمال کرایا جاتا ہے۔
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🩹 <strong>اورام کا تحلیل:</strong><br>
+        محلل ہونے کی وجہ سے طلاءً استعمال کرنے سے اورام کو تحلیل کرتی ہے۔
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🦴 <strong>وجع المفاصل:</strong><br>
+        داخلہ و خارجاً استعمال کیا جاتا ہے اور <strong>سورنجان کا قائم مقام</strong> خیال کیا جاتا ہے۔ تازہ پتے نیم گرم کر کے ورموں پر باندھنا بھی مفید ہے۔
+      </div>
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        💎 <strong>بیرونی / تجملی استعمال:</strong><br>
+        مصلب ہونے کی وجہ سے صلابتِ قضیب کی غرض سے طلاؤں میں ڈالا جاتا ہے۔ ڈھلکے ہوئے پستانوں کے لیے دودھ میں پیس کر طلاء کرنا مفید ہے۔
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "باہ و منی + رحم کی صفائی + اورام کا تحلیل + وجع المفاصل + قضیب و پستان پر طلاء = اسگندھ کے ۵ کام!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>گرم مزاج والوں کے لیے مضر:</strong>
+        گرم مزاج رکھنے والے افراد کو احتیاط سے استعمال کرنا چاہیے۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> مزید تحقیقات – کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> روغن</li>
+        <li><span class="num">۲</span> الکوحل</li>
+        <li><span class="num">۳</span> شحم</li>
+        <li><span class="num">۴</span> <strong>Somniferine</strong> نامی جوہر</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حب اسگندھ</span>
+        <span class="murakkab-chip">معجون مقویٔ رحم</span>
+        <span class="murakkab-chip">حلوائے گھیکوار</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ===== DRUG 3: افتیمون ===== -->
+  <div id="drug3" class="drug-section drug-3">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">افتیمون</div>
+      <div class="drug-name-en">Dodder | Air Creeper</div>
+      <div class="drug-name-bn">B.N.: Cuscuta reflexa Roxb.</div>
+      <div class="family-badge">Family: Convolvulaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مسہلِ سودا</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۷ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کاسنی</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">تربد، حاشا</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">ریہ کے لیے مضر</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">افتیمون</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">امرلتہ، امربیل، آکاش بیل</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">آکاش ولی</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">درختِ پیچاں</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">بے پاڑی دیسی</span></div>
+        <div class="name-chip"><span class="lang">مراٹھی</span><span class="val">اکای ویل</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🧵</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-yellow">
+        🧵 <strong>بیل دار طفیلی نبات:</strong> باریک دھاگوں کی شکل کی، <strong>زرد سنہرے رنگ</strong> والی ہوتی ہے۔ مختلف درختوں پر لپٹی رہتی ہے اور انہی سے اپنی غذا حاصل کر کے درختوں کو سکھا دیتی ہے۔ زمین سے اس کا کوئی تعلق نہیں ہوتا۔
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🌸 موسمِ گرما و بہار میں خوب پھیلتی ہے۔ اس پر نہایت باریک پتیاں لگتی ہیں جو بظاہر معلوم نہیں ہوتیں۔ مختلف (سفید، نیلے، پیلے رنگ کے) چمکدار پھول آتے ہیں اور گھنڈی نما پھل بھی لگتے ہیں جن کے اندر زردی مائل خاکستری باریک تخم ہوتے ہیں جنہیں <strong>تخمِ کثوث</strong> کہا جاتا ہے۔
+      </div>
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🔱 <strong>دو قسمیں (بلحاظِ جائے پیدائش):</strong><br>
+        ① <strong>افتیمون ولایتی</strong> (Cuscuta chinensis) – نسبتاً باریک اور افادیت میں بہتر، ایران، افغانستان اور یورپی ممالک میں ملتی ہے<br>
+        ② <strong>افتیمون ہندی</strong> (Cuscuta reflexa) – ہندوستان کے گرم علاقوں (یوپی، پنجاب، بنگال، جنوبی ہند) میں پائی جاتی ہے
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "زرد سنہرا دھاگہ + درختوں پر لپٹے + زمین سے کوئی تعلق نہیں + دو قسمیں (ولایتی باریک و بہتر، ہندی موٹی) = افتیمون!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥🔥 افتیمون: گرم و خشک – درجہ دوم</div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🌾 <strong>تخمِ کثوث (بیج):</strong> گرم درجہ اول، خشک درجہ دوم
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">مسہلِ اخلاطِ ثلاثہ</span>
+        <span class="tag">قاتلِ کرمِ شکم</span>
+        <span class="tag">مقوی جگر</span>
+        <span class="tag">مقوی معدہ</span>
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">منضج</span>
+        <span class="tag">مصفیِ خون</span>
+        <span class="tag">دافعِ تشنج</span>
+        <span class="tag">دافعِ حمیٰ</span>
+        <span class="tag">کاسرِ ریاح</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+      <div class="highlight-box highlight-purple">
+        🧠 <strong>سوداوی امراض:</strong><br>
+        جوشاندہ کی شکل میں جنون، مالیخولیا، کابوس اور صرع میں مستعمل ہے۔
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🫀 <strong>معدہ، جگر، طحال کی کمزوری:</strong><br>
+        ضعفِ معدہ، ضعفِ جگر، ضعفِ طحال، سوء ہضم اور یرقان میں استعمال کیا جاتا ہے۔
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🩸 <strong>خون اور کرمِ شکم:</strong><br>
+        امراضِ فسادِ خون اور حمیٰ کہنہ میں مفید ہے۔ دیدانِ امعاء (کرمِ شکم) کے قتل و اخراج کے لیے جوشاندہ پلاتے ہیں۔
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🩹 <strong>بیرونی استعمال:</strong><br>
+        زخم اور ناسور پر مقامی طور پر لگانے سے فائدہ ہوتا ہے۔ روغنِ کنجد میں پکا کر سر میں لگانے سے بالوں کو گرنے سے روکتا ہے۔
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "دماغی/سوداوی امراض + معدہ و جگر کی کمزوری + خون کی خرابی + کرمِ شکم + زخم و بال گرنا = افتیمون کے ۵ فائدے!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>ریہ (پھیپھڑوں) کے لیے مضر:</strong>
+        پھیپھڑوں کے امراض میں احتیاط سے استعمال کریں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">معجون نجاح</span>
+        <span class="murakkab-chip">معجون عشبہ</span>
+        <span class="murakkab-chip">معجون دبیدالورد</span>
+        <span class="murakkab-chip">شربت دینار</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+  <!-- ===== DRUG 4: کثوث ===== -->
+  <div id="drug4" class="drug-section drug-4">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">کثوث</div>
+      <div class="drug-name-en">Dodder | Air Creeper</div>
+      <div class="drug-name-bn">B.N.: Cuscuta reflexa Roxb.</div>
+      <div class="family-badge">Family: Convolvulaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم درجہ اول، خشک درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">نافع حمیاتِ مزمنہ و اورامِ جگر و معدہ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۵ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا اور کاسنی</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">افسنتین، برنجاسف، کسوندی</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">دل و پھیپھڑوں کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">امرتہ، آکاش بیل</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">آکاش ولی</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">امربیل</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">کثوث، افتیمون ہندی</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">درختِ پیچاں</span></div>
+        <div class="name-chip"><span class="lang">مراٹھی</span><span class="val">آکاش ویل، انترویل</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌿</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🧵 <strong>بوٹی:</strong> ہندوستان اور ایران کی ایک بوٹی ہے جو اپنے قرب و جوار کے درختوں پر <strong>زرد دھاگوں کے مانند</strong> پھیل جاتی ہے۔ ہندی میں <strong>آکاش بیل</strong> اور <strong>امربیل</strong> کہلاتی ہے۔
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🌾 <strong>دواءً مستعمل تخم:</strong> اس کے تخم دواء مستعمل ہیں جو <strong>تخمِ ترب</strong> کے مشابہ ہوتے ہیں — رنگت میں <strong>سرخ مائل بہ زرد</strong>، اور بعض <strong>زرد مائل بہ سفید</strong> ہوتے ہیں۔
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "درختوں پر زرد دھاگہ (آکاش بیل) + تخم ترب جیسے بیج (سرخ مائل زرد یا زرد مائل سفید) = کثوث!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم درجہ اول، خشک درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">ملطف</span>
+        <span class="tag">مفتح</span>
+        <span class="tag">مقوی معدہ، جگر و احشاء</span>
+        <span class="tag">ملینِ طبع</span>
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">دافعِ تپ ہائے کہنہ</span>
+        <span class="tag">مدرِ بول و حیض</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 ترتیب یاد کریں</div>
+        ملطف ← مفتح ← مقویِ معدہ و جگر ← ملینِ طبع ← محللِ اورام ← کاسرِ ریاح ← دافعِ تپ ← مدرِ بول و حیض
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+      <div class="highlight-box highlight-brown">
+        🫀 <strong>جگر و معدہ کے اورام:</strong><br>
+        تخم کثوث کو جگر اور معدہ کے اورام اور پرانے بخاروں میں بکثرت استعمال کرایا جاتا ہے۔ اورام کو تحلیل کرتا ہے اور یرقان کے لیے مفید ہے۔ اس کے لیے <strong>شربت</strong> بنا کر استعمال کیا جاتا ہے — یہ جگر اور معدہ کو قوت بخشتا ہے۔
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🌡️ <strong>پرانے بخار اور قبض:</strong><br>
+        قبض اور پرانے بخاروں کو دور کرتا ہے، اور تپ ہائے مرکب کہنہ میں نفع دیتا ہے۔
+      </div>
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🩸 <strong>مدرِ حیض:</strong><br>
+        بطور مدرِ حیض، ادرارِ حیض کے نسخوں میں شامل کیا جاتا ہے۔
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🩹 <strong>بیرونی استعمال (بھپارہ و ضماد):</strong><br>
+        آکاش بیل کو پانی میں جوش دے کر اس سے اورام کو بھپارہ دیتے ہیں، اور اسی کو کچل کر باندھ دیتے ہیں جس سے اورام اور صلابتیں تحلیل ہو جاتی ہیں اور درد ساکن ہو جاتا ہے۔
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "جگر و معدہ کے اورام + یرقان + قبض و بخارِ کہنہ + مدرِ حیض + بھپارہ و ضماد سے ورم و درد کا تحلیل = کثوث کے ۵ کام!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⭐</span> نفع خاص</h2>
+      <div class="highlight-box highlight-green">
+        <strong>نافع حمیاتِ مزمنہ</strong> (پرانے بخاروں میں مفید) اور <strong>اورامِ جگر و معدہ</strong> (جگر و معدہ کی سوجن)
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>دل اور پھیپھڑوں کے لیے مضر:</strong>
+        دل اور پھیپھڑوں کے امراض میں احتیاط سے استعمال کریں۔<br><br>
+        ✅ <strong>مصلح:</strong> کتیرا اور کاسنی
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚖️</span> بدل (متبادل)</h2>
+      <div class="tag-grid">
+        <span class="tag">افسنتین</span>
+        <span class="tag">برنجاسف</span>
+        <span class="tag">کسوندی</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">شربت دینار</span>
+        <span class="murakkab-chip">شربت کثوث</span>
+        <span class="murakkab-chip">شربت مسہل</span>
+        <span class="murakkab-chip">اطریفل افتیمون</span>
+        <span class="murakkab-chip">عرقِ مصفیٔ خون</span>
+        <span class="murakkab-chip">معجونِ چوب چینی</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="memory-tip">
+        <div class="tip-title">🔗 نوٹ</div>
+        کثوث (تخمِ کثوث) وہی بیج ہے جو <strong>افتیمون</strong> کے پودے پر لگتا ہے — یعنی دونوں ایک ہی نبات (Cuscuta reflexa) سے تعلق رکھتے ہیں، مگر مزاج اور افعال میں تھوڑا فرق رکھا جاتا ہے۔
+      </div>
+    </div>
+
+  </div><!-- /drug4 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

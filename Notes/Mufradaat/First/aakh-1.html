@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: #f5f0e8;
+      color: #2d2d2d;
+      direction: rtl;
+      line-height: 2;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: white;
+      text-align: center;
+      padding: 28px 20px 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .header p {
+      font-size: 1rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    /* ===== NAV TABS ===== */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 16px;
+      background: #faf7f2;
+      border-bottom: 2px solid #e0d9cc;
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #e8e0d0;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #3d3d3d;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .tab-btn:hover {
+      background: #c8ddc8;
+    }
+    .tab-btn.active {
+      background: #2d6a4f;
+      color: white;
+      box-shadow: 0 4px 12px rgba(45,106,79,0.35);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      padding: 20px 14px 30px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ===== COMPARISON TABLE (always visible) ===== */
+    .comparison-always {
+      background: #faf7f2;
+      padding: 20px 14px 18px;
+      border-bottom: 2px solid #e0d9cc;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    thead tr {
+      background: #2d6a4f;
+      color: white;
+    }
+    thead th {
+      padding: 13px 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    tbody tr:nth-child(even) {
+      background: #f7f3ec;
+    }
+    tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+    tbody td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid #e8e0d0;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    tbody td:first-child {
+      font-weight: 700;
+      color: #2d6a4f;
+      font-size: 0.98rem;
+    }
+    .badge-hot { color: #c0392b; font-weight: 700; }
+    .badge-cold { color: #2980b9; font-weight: 700; }
+
+    /* ===== DRUG CARDS ===== */
+    .drug-section {
+      display: none;
+    }
+    .drug-section.active-section {
+      display: block;
+    }
+
+    /* Card header */
+    .drug-card-header {
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: white;
+      border-radius: 20px 20px 0 0;
+      padding: 22px 20px 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .drug-card-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .drug-card-header .latin-name {
+      font-family: Georgia, serif;
+      font-size: 0.82rem;
+      opacity: 0.85;
+      margin-top: 4px;
+      direction: ltr;
+    }
+    .drug-card-header .family-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    /* Names bar */
+    .names-bar {
+      background: #e8f5e9;
+      border-right: 5px solid #2d6a4f;
+      border-left: 5px solid #2d6a4f;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .name-tag {
+      background: white;
+      border: 1.5px solid #b2dfdb;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      color: #1b5e20;
+    }
+    .name-tag span {
+      color: #777;
+      font-size: 0.78rem;
+    }
+
+    /* Info blocks */
+    .info-block {
+      background: white;
+      border-right: 5px solid #2d6a4f;
+      border-left: 5px solid #2d6a4f;
+      padding: 16px 18px;
+      margin-bottom: 0;
+    }
+    .info-block:last-child {
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 24px;
+    }
+
+    .info-block h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #2d6a4f;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card-green { background: #e8f5e9; border-right: 4px solid #43a047; }
+    .card-blue  { background: #e3f2fd; border-right: 4px solid #1e88e5; }
+    .card-yellow{ background: #fffde7; border-right: 4px solid #fdd835; }
+    .card-red   { background: #fce4ec; border-right: 4px solid #e53935; }
+    .card-orange{ background: #fff3e0; border-right: 4px solid #fb8c00; }
+    .card-purple{ background: #f3e5f5; border-right: 4px solid #8e24aa; }
+    .card-teal  { background: #e0f2f1; border-right: 4px solid #00897b; }
+
+    .card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2d3748;
+    }
+    .card ul {
+      padding-right: 18px;
+      padding-left: 0;
+    }
+    .card ul li {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      line-height: 2;
+    }
+    .card p {
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+
+    /* Mazaj badge */
+    .mazaj-badge {
+      display: inline-block;
+      border-radius: 30px;
+      padding: 6px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 4px 4px;
+    }
+    .mazaj-hot {
+      background: #fce4ec;
+      color: #c62828;
+      border: 2px solid #ef9a9a;
+    }
+    .mazaj-cold {
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 2px solid #90caf9;
+    }
+
+    /* Mnemonic tip */
+    .tip-box {
+      background: #fffde7;
+      border: 2px dashed #fdd835;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .tip-box h4 {
+      color: #f57f17;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .tip-box p {
+      font-size: 0.9rem;
+      color: #4a4a4a;
+      line-height: 2.2;
+    }
+
+    /* Pills list for afaal */
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .pill {
+      background: #e8f5e9;
+      border: 1.5px solid #66bb6a;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    /* Dose highlight */
+    .dose-highlight {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border: 2px solid #66bb6a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1b5e20;
+      text-align: center;
+    }
+
+    /* Divider */
+    .divider {
+      height: 2px;
+      background: linear-gradient(to left, transparent, #c8ddc8, transparent);
+      margin: 10px 0;
+    }
+
+    /* Warning box */
+    .warning-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #7d4e00;
+    }
+    .warning-box strong {
+      color: #e65100;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+
+
+    @media (max-width: 480px) {
+      .header h1 { font-size: 1.8rem; }
+      .drug-card-header h2 { font-size: 1.6rem; }
+      table { font-size: 0.78rem; }
+      thead th { padding: 10px 7px; }
+      tbody td { padding: 10px 7px; font-size: 0.78rem; }
+      .tab-btn { font-size: 0.88rem; padding: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- ===== COMPARISON TABLE (always visible) ===== -->
+<div class="comparison-always">
+  <div class="section-title">📋 تقابلی جدول – فوری دہرائی</div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>مقدار خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🌱 آکھ</td>
+          <td><span class="badge-hot">گرم و خشک<br/>درجہ سوم</span></td>
+          <td>محلل اورام، مسکن درد مفاصل، دافع دمہ</td>
+          <td>معدہ، آنتیں، آنکھیں</td>
+          <td>جڑ کی چھال: ۱–۲ رتی<br/>دودھ: ½–۱ بوند</td>
+        </tr>
+        <tr>
+          <td>🍒 آلو بالو</td>
+          <td><span class="badge-cold">شیریں: گرم و تر<br/>ترش: سرد و خشک</span></td>
+          <td>مفتت حصاۃ، مدر بول و حیض</td>
+          <td>معدہ</td>
+          <td>۲–۳ عدد</td>
+        </tr>
+        <tr>
+          <td>🟣 آلو بخارا</td>
+          <td><span class="badge-cold">سرد و تر<br/>درجہ دوم</span></td>
+          <td>مسکن صفرا و جوش خون</td>
+          <td>دماغ، اعصاب، معدہ</td>
+          <td>۳–۵ عدد<br/>(مسہل: ۱۵–۲۰ عدد)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box" style="margin-top:14px;">
+    <h4>💡 فوری یاد کرنے کا طریقہ</h4>
+    <p>
+      🌱 <strong>آکھ</strong> ← گرم زہریلا پودا ← جوڑوں کا درد + دمہ<br/>
+      🍒 <strong>آلو بالو</strong> ← چھوٹی چیری ← پتھری توڑے، پیشاب لائے<br/>
+      🟣 <strong>آلو بخارا</strong> ← ٹھنڈا میٹھا پھل ← صفرا ٹھنڈا کرے، قبض دور کرے
+    </p>
+  </div>
+</div>
+
+<!-- ===== NAV TABS ===== -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('aak')">🌱 آکھ</button>
+  <button class="tab-btn" onclick="showTab('alobalu')">🍒 آلو بالو</button>
+  <button class="tab-btn" onclick="showTab('alobukhara')">🟣 آلو بخارا</button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- ===================================================================== -->
+  <!-- ===== آکھ ===== -->
+  <!-- ===================================================================== -->
+  <div id="aak" class="drug-section active-section">
+
+    <div class="drug-card-header">
+      <h2>🌱 آکھ (Aak)</h2>
+      <div class="latin-name">Calotropis procera / Calotropis gigantea</div>
+      <div class="family-tag">Family: Asclepiadaceae</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-bar">
+      <div class="name-tag"><span>پنجابی:</span> اک</div>
+      <div class="name-tag"><span>فارسی:</span> خارک / زقوم ارک</div>
+      <div class="name-tag"><span>عربی:</span> عشر / مدار</div>
+      <div class="name-tag"><span>ہندی:</span> آک / اکوان / ممدار</div>
+      <div class="name-tag"><span>EN:</span> Swallow wort, Milkweed</div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="info-block">
+      <h3>🌿 ماہیت – یہ کیا ہے؟</h3>
+      <div class="card card-green">
+        <ul>
+          <li>🌾 مشہور <strong>خودرو جھاڑی دار پودا</strong></li>
+          <li>🍃 پتے <strong>گاؤ زبان جیسے</strong> – موٹے، چوڑے، سفید روئیں دار</li>
+          <li>🥛 توڑنے پر <strong>گاڑھا سفید دودھ (Latex)</strong> نکلتا ہے</li>
+          <li>🌸 پھول <strong>سفید اور اودے (جامنی)</strong> رنگ کے گچھوں میں</li>
+          <li>⚠️ ذائقہ <strong>انتہائی کڑوا، تیز اور زہریلا</strong></li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <h4>💡 یاد کریں</h4>
+        <p>جھاڑی دیکھو ← سفید دودھ ← جامنی پھول ← کڑوا زہریلا = آکھ!</p>
+      </div>
+    </div>
+
+    <!-- Mizaj -->
+    <div class="info-block">
+      <h3>🌡️ مزاج</h3>
+      <div style="text-align:center; padding: 8px 0;">
+        <span class="mazaj-badge mazaj-hot">🔥 گرم و خشک – درجہ سوم</span>
+      </div>
+      <div class="card card-orange" style="margin-top:10px;">
+        <p>⚠️ بعض اطباء کے مطابق اس کا <strong>دودھ گرم و خشک درجہ چہارم</strong> (انتہائی طاقتور) ہے۔</p>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="info-block">
+      <h3>⚙️ افعال – کیا کرتا ہے؟</h3>
+      <div class="pills-wrap">
+        <span class="pill">🧹 جالی (صاف کرے)</span>
+        <span class="pill">🫀 محلل اورام (سوجن گھٹائے)</span>
+        <span class="pill">💊 مسکن الم (درد ختم کرے)</span>
+        <span class="pill">💨 منفث بلغم (بلغم نکالے)</span>
+        <span class="pill">🍽️ مقوی معدہ (معدہ مضبوط کرے)</span>
+        <span class="pill">🚽 مسہل (دست لائے)</span>
+      </div>
+      <div class="tip-box" style="margin-top:12px;">
+        <h4>💡 ترتیب یاد کریں</h4>
+        <p>جالی ← محلل ← مسکن ← منفث ← مقوی ← مسہل</p>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="info-block">
+      <h3>💊 استعمال – کس کام آتا ہے؟</h3>
+
+      <div class="card card-green">
+        <h4>🩹 بیرونی استعمال (ضماد / لیپ)</h4>
+        <ul>
+          <li>ورم (سوجن) کو تحلیل کرنا اور درد ختم کرنا</li>
+          <li>🦴 <strong>گھنٹیا، جوڑوں کا درد، عرق النساء</strong> – پتوں پر تیل لگا کر گرم کریں اور باندھیں</li>
+          <li>🐍 سانپ، بچھو، زہریلے کیڑوں کے کاٹے پر دودھ لگائیں</li>
+          <li>🌸 چہرے کے داغ دھبے اور چھایاں – پھول اور دودھ کا لیپ</li>
+        </ul>
+      </div>
+
+      <div class="card card-blue">
+        <h4>🏥 اندرونی استعمال (بہت کم مقدار میں)</h4>
+        <ul>
+          <li>🌬️ <strong>دمہ</strong> اور پرانی کھانسی میں جڑ کی پاک چھال</li>
+          <li>💨 <strong>بلغم</strong> نکالنے کے لیے</li>
+          <li>🦠 پیٹ کے کیڑے مارنے کے لیے جڑ کا سفوف</li>
+          <li>🍽️ ہاضمہ درست کرنے کے لیے</li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        ⚠️ <strong>اہم:</strong> اندرونی طور پر صرف <strong>مصفیٰ (پاک کردہ)</strong> جڑ کی چھال، انتہائی کم مقدار میں، <strong>طبیب کی نگرانی میں</strong> استعمال کریں۔
+      </div>
+    </div>
+
+    <!-- Nafa Khas -->
+    <div class="info-block">
+      <h3>⭐ نفع خاص</h3>
+      <div class="dose-highlight">
+        🏆 محلل اورام (سوجن گھٹائے) + مسکن درد مفاصل (جوڑوں کا درد) + دافع دمہ (Anti-asthmatic)
+      </div>
+    </div>
+
+    <!-- Muzir + Musallah -->
+    <div class="info-block">
+      <h3>⚠️ مضر اور مصلح</h3>
+      <div class="card card-red">
+        <h4>❌ مضر (نقصانات)</h4>
+        <ul>
+          <li>🤢 معدہ اور آنتوں کے لیے <strong>شدید نقصاندہ</strong></li>
+          <li>👁️ دودھ آنکھوں میں لگنے سے <strong>اندھا پن</strong> ہو سکتا ہے</li>
+        </ul>
+      </div>
+      <div class="card card-yellow">
+        <h4>✅ مصلح (نقصان کم کرے)</h4>
+        <ul>
+          <li>🧈 روغن زرد (دیسی گھی)</li>
+          <li>🥛 مکھن</li>
+          <li>🥛 دودھ</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dose + Badal -->
+    <div class="info-block">
+      <h3>⚖️ مقدار خوراک</h3>
+      <div class="card card-teal">
+        <ul>
+          <li>📏 جڑ کی چھال کا سفوف: <strong>۱ رتی سے ۲ رتی</strong> (طبیب کی نگرانی میں)</li>
+          <li>💧 دودھ: <strong>آدھی سے ایک بوند</strong> (مصلح کے ساتھ)</li>
+        </ul>
+      </div>
+      <div class="card card-purple" style="margin-top: 10px;">
+        <h4>🔄 بدل (متبادل)</h4>
+        <p>چترک (Plumbago zeylanica) یا کوئی بھی شدید محلل اور گرم دوا</p>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="info-block">
+      <h3>💊 مشہور مرکبات</h3>
+      <div class="pills-wrap">
+        <span class="pill">حبِ مدار</span>
+        <span class="pill">روغنِ مدار</span>
+        <span class="pill">اکثیرِ دمہ</span>
+      </div>
+    </div>
+
+    <!-- Final tip -->
+    <div class="info-block" style="border-radius: 0 0 20px 20px;">
+      <div class="tip-box">
+        <h4>🧠 مکمل یاد داشت کا طریقہ</h4>
+        <p>
+          آکھ = <strong>زہریلا پودا</strong> ← سفید دودھ نکلے<br/>
+          ← بیرونی: سوجن + جوڑوں کا درد + زہر پر<br/>
+          ← اندرونی: دمہ + بلغم + کیڑے<br/>
+          ← خطرناک: آنکھ + معدہ<br/>
+          ← مصلح: <strong>گھی + مکھن + دودھ</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ===== آلو بالو ===== -->
+  <!-- ===================================================================== -->
+  <div id="alobalu" class="drug-section">
+
+    <div class="drug-card-header">
+      <h2>🍒 آلو بالو</h2>
+      <div class="latin-name">Prunus cerasus Linn</div>
+      <div class="family-tag">Family: Rosaceae | EN: Sour Cherry / Tart Cherry</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-bar">
+      <div class="name-tag"><span>پنجابی:</span> گلاس / لچی</div>
+      <div class="name-tag"><span>فارسی:</span> کیلاشی</div>
+      <div class="name-tag"><span>عربی:</span> قراصیا</div>
+      <div class="name-tag"><span>ہندی:</span> آلوبالو</div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="info-block">
+      <h3>🌿 ماہیت – یہ کیا ہے؟</h3>
+      <div class="card card-green">
+        <p>🍒 یہ ایک درخت کے پھل ہیں جو چار مختلف مزوں میں آتے ہیں۔</p>
+      </div>
+      <div class="card card-blue">
+        <h4>📊 چار اقسام</h4>
+        <ul>
+          <li>🍯 <strong>شیریں (میٹھا)</strong> – گرم و تر</li>
+          <li>🍷 <strong>میخوش (نیم میٹھا)</strong> – تقریباً معتدل</li>
+          <li>🍋 <strong>ترش (کھٹا)</strong> – سرد و خشک</li>
+          <li>🌿 <strong>کسیلا</strong> – سرد و خشک</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mizaj -->
+    <div class="info-block">
+      <h3>🌡️ مزاج (قسم کے اعتبار سے)</h3>
+      <div class="card card-orange">
+        <ul>
+          <li>🍯 شیریں: <span class="badge-hot"><strong>گرم و تر</strong></span></li>
+          <li>🍷 میخوش: <strong>تقریباً معتدل</strong></li>
+          <li>🍋 ترش و کسیلا: <span class="badge-cold"><strong>سرد و خشک</strong></span></li>
+        </ul>
+      </div>
+      <div class="tip-box">
+        <h4>💡 یاد کریں</h4>
+        <p>میٹھا = گرم | کھٹا = ٹھنڈا – مزے سے مزاج یاد کریں!</p>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="info-block">
+      <h3>⚙️ افعال (شیریں آلوبالو کے)</h3>
+      <div class="pills-wrap">
+        <span class="pill">🫁 ملین صدر (سینہ نرم کرے)</span>
+        <span class="pill">🚽 ملین طبع (قبض ختم کرے)</span>
+        <span class="pill">💧 مدر (پیشاب لائے)</span>
+        <span class="pill">💎 مخرج سنگ (پتھری نکالے)</span>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="info-block">
+      <h3>💊 استعمال – کس کام آتا ہے؟</h3>
+
+      <div class="card card-blue">
+        <h4>🍯 شیریں آلوبالو کے فوائد</h4>
+        <ul>
+          <li>🗣️ سینہ اور حلق کی خشکی اور <strong>کھانسی</strong></li>
+          <li>🚽 <strong>قبض</strong> دور کرتا ہے</li>
+          <li>💧 <strong>پیشاب</strong> لاتا ہے</li>
+        </ul>
+      </div>
+
+      <div class="card card-teal">
+        <h4>🍋 ترش آلوبالو کے فوائد</h4>
+        <ul>
+          <li>❄️ <strong>صفرا اور خون کا جوش</strong> ٹھنڈا کرے</li>
+          <li>🤢 <strong>متلی اور قے</strong> بند کرے</li>
+        </ul>
+      </div>
+
+      <div class="card card-purple">
+        <h4>💎 پتھری اور پیشاب کے لیے</h4>
+        <ul>
+          <li>شیریں خشک آلوبالو + بادیان ← <strong>ادرار حیض و بول</strong></li>
+          <li>گردہ و مثانہ کی <strong>پتھری توڑے</strong></li>
+          <li>آلوبالو کا <strong>شربت</strong> بھی پتھری اور پیشاب کے لیے مفید</li>
+        </ul>
+      </div>
+
+      <div class="card card-green">
+        <h4>✨ چہرے کی خوبصورتی</h4>
+        <ul>
+          <li>🌸 چہرے کا رنگ نکھارنے کے لیے آلوبالو کا <strong>طلاء (لیپ)</strong></li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        ⚠️ <strong>اہم:</strong> شیریں تازہ آلوبالو <strong>کھانے کے بعد نہ کھائیں</strong> – تخمہ اور ضعف معدہ پیدا کرتا ہے!
+      </div>
+    </div>
+
+    <!-- Nafa Khas -->
+    <div class="info-block">
+      <h3>⭐ نفع خاص</h3>
+      <div class="dose-highlight">
+        🏆 مفتت حصاۃ (پتھری توڑے) + مدر بول (پیشاب لائے) + مدر حیض (حیض جاری کرے)
+      </div>
+    </div>
+
+    <!-- Muzir + Musallah -->
+    <div class="info-block">
+      <h3>⚠️ مضر اور مصلح</h3>
+      <div class="card card-red">
+        <h4>❌ مضر</h4>
+        <ul>
+          <li>🍽️ معدہ کے لیے مضر</li>
+          <li>⚠️ کھانے کے فوراً بعد نقصان دہ</li>
+        </ul>
+      </div>
+      <div class="card card-yellow">
+        <h4>✅ مصلح</h4>
+        <ul>
+          <li>🍵 سکنجبین نعناعی (پودینے کا شربت)</li>
+          <li>🌶️ فلفل سیاہ (کالی مرچ)</li>
+          <li>🧂 نمک طعام</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dose + Badal -->
+    <div class="info-block">
+      <h3>⚖️ مقدار خوراک</h3>
+      <div class="card card-teal">
+        <ul>
+          <li>🍒 <strong>۲ سے ۳ عدد</strong></li>
+        </ul>
+      </div>
+      <div class="card card-purple" style="margin-top: 10px;">
+        <h4>🔄 بدل (متبادل)</h4>
+        <ul>
+          <li>🟣 آلوبخارا</li>
+          <li>🍑 شفتالو ترش</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="info-block">
+      <h3>💊 مشہور مرکبات</h3>
+      <div class="pills-wrap">
+        <span class="pill">شربت آلوبالو</span>
+      </div>
+    </div>
+
+    <div class="info-block" style="border-radius: 0 0 20px 20px;">
+      <div class="tip-box">
+        <h4>🧠 مکمل یاد داشت</h4>
+        <p>
+          آلو بالو = <strong>چھوٹی چیری 🍒</strong><br/>
+          ← ۴ مزے: شیریں، میخوش، ترش، کسیلا<br/>
+          ← شیریں: کھانسی + قبض + پیشاب<br/>
+          ← ترش: صفرا + قے بند<br/>
+          ← خاص کام: <strong>پتھری توڑنا + پیشاب لانا</strong><br/>
+          ← بدل: <strong>آلوبخارا یا شفتالو ترش</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ===== آلو بخارا ===== -->
+  <!-- ===================================================================== -->
+  <div id="alobukhara" class="drug-section">
+
+    <div class="drug-card-header">
+      <h2>🟣 آلو بخارا</h2>
+      <div class="latin-name">Prunus domestica Var.</div>
+      <div class="family-tag">Family: Rosaceae | EN: Common Plum</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-bar">
+      <div class="name-tag"><span>عربی:</span> اجاص</div>
+      <div class="name-tag"><span>فارسی:</span> آلوبخارا / آلوئے فرانسیسی</div>
+      <div class="name-tag"><span>سنسکرت:</span> آرک / آلوک</div>
+      <div class="name-tag"><span>مراٹھی:</span> دیر آروک</div>
+      <div class="name-tag"><span>یونانی:</span> کومیلیا</div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="info-block">
+      <h3>🌿 ماہیت – یہ کیا ہے؟</h3>
+      <div class="card card-green">
+        <ul>
+          <li>🍋 لیموں کے برابر مشہور پھل</li>
+          <li>🔴 تازہ: <strong>سرخ مائل سیاہ</strong> | خشک: <strong>سیاہ</strong></li>
+          <li>😋 مزہ: <strong>ترش اور چاشنی دار</strong></li>
+          <li>🍅 ٹماٹر جیسی باریک پوست + اندر گودا + گٹھلی</li>
+          <li>🌍 کشمیر، ہمالیہ، افغانستان، ایران، پاکستان میں پایا جاتا ہے</li>
+        </ul>
+      </div>
+      <div class="card card-blue">
+        <h4>📚 تاریخی پس منظر</h4>
+        <ul>
+          <li>📖 ابن بیطار کی "جامع المفردات" میں <strong>اجاص</strong> کے نام سے</li>
+          <li>🏛️ دیسقوریدوس (7ویں عیسوی) اور تاؤفریطس (300 ق م) نے ذکر کیا</li>
+          <li>🗺️ اصل مسکن: <strong>دمشق (شام)</strong></li>
+        </ul>
+      </div>
+      <div class="card card-teal">
+        <h4>📊 اقسام</h4>
+        <ul>
+          <li>🌳 <strong>بستانی</strong> (باغ کا) – جس میں ایک بڑی سیاہ قسم مشہور ہے</li>
+          <li>⛰️ <strong>کوہی</strong> (پہاڑی)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mizaj -->
+    <div class="info-block">
+      <h3>🌡️ مزاج</h3>
+      <div style="text-align:center; padding: 8px 0;">
+        <span class="mazaj-badge mazaj-cold">❄️ سرد و تر – درجہ دوم</span>
+      </div>
+      <div class="tip-box" style="margin-top:10px;">
+        <h4>💡 یاد کریں</h4>
+        <p>آلو بخارا <strong>ٹھنڈا</strong> پھل ہے ← صفرا اور جوش خون کو ٹھنڈا کرتا ہے ❄️</p>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="info-block">
+      <h3>⚙️ افعال – کیا کرتا ہے؟</h3>
+      <div class="pills-wrap">
+        <span class="pill">🌡️ مسکن صفرا (صفرا ٹھنڈا کرے)</span>
+        <span class="pill">❄️ مسکن جوش خون (خون کا جوش ٹھنڈا کرے)</span>
+        <span class="pill">🚽 ملین امعاء (آنتیں نرم کرے)</span>
+        <span class="pill">🤢 دافع قے و متلی (قے روکے)</span>
+        <span class="pill">💧 پیاس کم کرے</span>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="info-block">
+      <h3>💊 استعمال – کس کام آتا ہے؟</h3>
+
+      <div class="card card-blue">
+        <h4>🌡️ بخار اور صفرا کے امراض</h4>
+        <ul>
+          <li>صداع حار (گرمی کا سر درد)</li>
+          <li>تپ صفراوی (پیلی بخار)</li>
+          <li>قلب کی حرارت اور سوزش</li>
+        </ul>
+      </div>
+
+      <div class="card card-green">
+        <h4>🤢 متلی اور قے</h4>
+        <ul>
+          <li>منہ میں رکھ کر چوسنے سے <strong>متلی اور قے</strong> بند ہو جاتی ہے</li>
+          <li>پیاس کی شدت کم ہوتی ہے</li>
+        </ul>
+      </div>
+
+      <div class="card card-teal">
+        <h4>🚽 قبض اور مسہل</h4>
+        <ul>
+          <li>۱ عدد کھانے سے نرم دست آتے ہیں ← قبض دور</li>
+          <li>بطور مسہل صفرا: <strong>۱۵–۲۰ عدد</strong></li>
+        </ul>
+      </div>
+
+      <div class="card card-orange">
+        <h4>🍵 بخار میں استعمال کا طریقہ</h4>
+        <ul>
+          <li>۵–۷ عدد آلوبخارا پانی میں بھگوئیں</li>
+          <li>نرم ہونے پر مل چھان کر پلائیں</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nafa Khas -->
+    <div class="info-block">
+      <h3>⭐ نفع خاص</h3>
+      <div class="dose-highlight">
+        🏆 مسکن صفرا و جوش خون (صفرا اور خون کا جوش ٹھنڈا کرنا)
+      </div>
+    </div>
+
+    <!-- Muzir + Musallah -->
+    <div class="info-block">
+      <h3>⚠️ مضر اور مصلح</h3>
+      <div class="card card-red">
+        <h4>❌ مضر</h4>
+        <ul>
+          <li>🧠 دماغ کے لیے مضر</li>
+          <li>🫀 اعصاب کے لیے مضر</li>
+          <li>🍽️ معدہ کے لیے مضر</li>
+        </ul>
+      </div>
+      <div class="card card-yellow">
+        <h4>✅ مصلح</h4>
+        <ul>
+          <li>🌹 عناب</li>
+          <li>🌸 گلقند</li>
+          <li>🌲 مصطگی</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dose + Badal -->
+    <div class="info-block">
+      <h3>⚖️ مقدار خوراک</h3>
+      <div class="card card-teal">
+        <ul>
+          <li>🟣 عام: <strong>۳ سے ۵ عدد</strong></li>
+          <li>🚽 بطور مسہل: <strong>۱۵ سے ۲۰ عدد</strong></li>
+        </ul>
+      </div>
+      <div class="card card-purple" style="margin-top: 10px;">
+        <h4>🔄 بدل (متبادل)</h4>
+        <p>🍋 املی</p>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="info-block">
+      <h3>💊 مشہور مرکبات</h3>
+      <div class="pills-wrap">
+        <span class="pill">شربت آلوبخارا</span>
+        <span class="pill">عرق زرشک</span>
+        <span class="pill">زلال آلوبخارا</span>
+      </div>
+    </div>
+
+    <div class="info-block" style="border-radius: 0 0 20px 20px;">
+      <div class="tip-box">
+        <h4>🧠 مکمل یاد داشت</h4>
+        <p>
+          آلو بخارا = <strong>ٹھنڈا ترش پھل</strong> ❄️<br/>
+          ← گرمی، صفرا، قے، قبض میں کام آئے<br/>
+          ← چوسنے سے پیاس + متلی دور<br/>
+          ← بدل: <strong>املی</strong><br/>
+          ← مصلح: <strong>عناب + گلقند + مصطگی</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+
+
+<script>
+  // Year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Tab switching
+  function showTab(id) {
+    // Hide all sections
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active-section'));
+    // Deactivate all tabs
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    // Show selected
+    document.getElementById(id).classList.add('active-section');
+
+    // Activate clicked button
+    const buttons = document.querySelectorAll('.tab-btn');
+    const map = { aak: 0, alobalu: 1, alobukhara: 2 };
+    buttons[map[id]].classList.add('active');
+
+    // Scroll to top of main
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – اسپغول، اسپند، اسرول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f4f6f0;
+      color: #1a2a1a;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #2d5016 0%, #1a3009 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.7rem; font-weight: 700; }
+    header p  { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    /* ===== TAB BAR ===== */
+    .tab-bar {
+      display: flex; justify-content: center; gap: 10px;
+      padding: 14px 12px; background: #fff;
+      border-bottom: 3px solid #c8e6c9; flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f1f8e9; border: 2px solid #aed581;
+      color: #1b5e20; border-radius: 30px;
+      padding: 8px 20px; font-size: 1rem;
+      cursor: pointer; transition: all 0.3s; font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #2d5016; color: #fff; border-color: #2d5016; }
+
+    /* ===== LAYOUT ===== */
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    /* ===== HERO CARDS ===== */
+    .hero-card {
+      border-radius: 18px; padding: 22px 20px 18px;
+      margin-bottom: 18px; text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.14); color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #00695c, #004d40); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #b71c1c, #7f0000); }
+
+    .hero-card .drug-name-urdu { font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en  { font-size: 0.82rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn  { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; }
+    .hero-card .family-badge  {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    /* ===== NAMES GRID ===== */
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val  { font-size: 0.95rem; color: #1a2a1a; font-weight: 600; }
+
+    /* ===== INFO CARDS ===== */
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #00695c; }
+    .drug-2 .info-card { border-right-color: #6a1b9a; }
+    .drug-3 .info-card { border-right-color: #b71c1c; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #00695c; }
+    .drug-2 .info-card h2 .icon { background: #6a1b9a; }
+    .drug-3 .info-card h2 .icon { background: #b71c1c; }
+    .info-card p { color: #2c3e2c; font-size: 0.97rem; line-height: 2.1; }
+
+    /* ===== TAGS ===== */
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #e0f2f1; color: #004d40; border: 1px solid #80cbc4; }
+    .drug-2 .tag { background: #ede7f6; color: #4a148c; border: 1px solid #ce93d8; }
+    .drug-3 .tag { background: #ffebee; color: #7f0000; border: 1px solid #ef9a9a; }
+
+    /* ===== HIGHLIGHT BOXES ===== */
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .hl-teal   { background: #e0f2f1; border-right: 4px solid #00695c; color: #004d40; }
+    .hl-green  { background: #f1f8e9; border-right: 4px solid #558b2f; color: #1b5e20; }
+    .hl-yellow { background: #fffde7; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .hl-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7f0000; }
+    .hl-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .hl-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a148c; }
+    .hl-orange { background: #fff3e0; border-right: 4px solid #e65100; color: #bf360c; }
+    .hl-brown  { background: #efebe9; border-right: 4px solid #4e342e; color: #3e2723; }
+    .hl-pink   { background: #fce4ec; border-right: 4px solid #ad1457; color: #880e4f; }
+
+    /* ===== MAZAJ BADGE ===== */
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #00acc1, #006064); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+
+    /* ===== QUICK SUMMARY ===== */
+    .quick-summary {
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed;
+    }
+    .drug-1 .quick-summary { background: linear-gradient(135deg, #fff, #e0f2f1); border-color: #80cbc4; }
+    .drug-2 .quick-summary { background: linear-gradient(135deg, #fff, #ede7f6); border-color: #ce93d8; }
+    .drug-3 .quick-summary { background: linear-gradient(135deg, #fff, #ffebee); border-color: #ef9a9a; }
+
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #ccc; font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; }
+    .summary-row .s-val   { font-weight: 700; color: #1a2a1a; }
+
+    /* ===== CHEM LIST ===== */
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #ddd;
+      font-size: 0.93rem; line-height: 1.9;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #00695c; }
+    .drug-2 .chem-list .num { background: #6a1b9a; }
+    .drug-3 .chem-list .num { background: #b71c1c; }
+
+    /* ===== MURAKKABAT ===== */
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #e0f2f1; color: #004d40; }
+    .drug-2 .murakkab-chip { background: #ede7f6; color: #4a148c; }
+    .drug-3 .murakkab-chip { background: #ffebee; color: #7f0000; }
+
+    /* ===== WARNING ===== */
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #e67e00;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    /* ===== MEMORY TIP ===== */
+    .memory-tip {
+      background: linear-gradient(135deg, #fffde7, #fff8e1);
+      border-radius: 14px; padding: 14px 15px; margin-top: 8px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-box {
+      background: #f4f6f0; border-radius: 18px; padding: 20px 14px 24px; margin-bottom: 22px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.25rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #1a2a1a; direction: rtl;
+    }
+    .cb-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,0.10); }
+    .cb-header {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      background: #2d5016; padding: 13px 10px; direction: rtl; gap: 4px;
+    }
+    .cb-header span { color: #fff; font-weight: 700; font-size: 1rem; text-align: center; }
+    .cb-header span:first-child { text-align: right; }
+    .cb-row {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      padding: 13px 10px; direction: rtl; gap: 4px;
+      border-bottom: 1px solid #e8f5e9; align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f9fbe7; }
+    .cb-row span { font-size: 0.93rem; text-align: center; line-height: 1.8; color: #1a2a1a; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1.05rem; }
+    .cb-row:nth-child(1) .cb-name { color: #00695c; }
+    .cb-row:nth-child(2) .cb-name { color: #6a1b9a; }
+    .cb-row:nth-child(3) .cb-name { color: #b71c1c; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+      .cb-header, .cb-row { grid-template-columns: 1.4fr 1fr 1fr; }
+      .cb-header span:nth-child(4), .cb-header span:nth-child(5),
+      .cb-row span:nth-child(4), .cb-row span:nth-child(5) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ===== TAB BAR ===== -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug1',this)">🌾 اسپغول</button>
+  <button class="tab-btn"        onclick="showDrug('drug2',this)">🌿 اسپند</button>
+  <button class="tab-btn"        onclick="showDrug('drug3',this)">🌱 اسرول</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span><span>مزاج</span><span>نفع خاص</span><span>مضر</span><span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">اسپغول</span>
+        <span>سرد تر (۱)</span>
+        <span>دافعِ زحیر، مسکنِ حرارت</span>
+        <span>ضعفِ اعصاب، مزیلِ اشتہا</span>
+        <span>۳-۹ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">اسپند</span>
+        <span>گرم خشک (۲)</span>
+        <span>فالج، لقوہ، عرق النساء</span>
+        <span>مصدع، مکرب</span>
+        <span>۳-۵ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">اسرول</span>
+        <span>سرد خشک (۳)</span>
+        <span>بے خوابی، ہائی بلڈ پریشر</span>
+        <span>قے (زیادہ مقدار)</span>
+        <span>۴رتی–۱ماشہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================ -->
+  <!-- ===== DRUG 1: اسپغول ===== -->
+  <!-- ================================================ -->
+  <div id="drug1" class="drug-section drug-1 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">اسپغول</div>
+      <div class="drug-name-en">Ispaghula | Spogel Seed</div>
+      <div class="drug-name-bn">B.N.: Plantago ovata Forsk</div>
+      <div class="family-badge">Family: Plantaginaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️💧 سرد و تر – درجہ اول (بعض: سرد°۳ / تر°۲)</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">دافعِ زحیر + مسکنِ حرارت و عطش</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۹ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">شہد</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">بہی دانہ، تخمِ کنوچہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">ضعفِ اعصاب، مزیلِ اشتہاء</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">بزرقطونہ</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">اسپغول</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">اسبغول، اسبگول</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">اسپنگو</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌾</span> ماہیت – پہچان</h2>
+      <div class="highlight-box hl-teal">
+        🌱 <strong>پودا:</strong> چھوٹا سا<br>
+        🍃 پتے: چوڑے لیکن کچھ لمبے – جڑ کے اوپری حصے سے شروع ہوتے ہیں<br>
+        🌰 <strong>تخم (بیج – دواءً مستعمل):</strong><br>
+        &nbsp;&nbsp;• چھوٹے چھوٹے<br>
+        &nbsp;&nbsp;• شکل: <strong>کشتی نما</strong> (Boat-shaped)<br>
+        &nbsp;&nbsp;• رنگ: <strong>سفید، کسی قدر گلابی</strong><br>
+        &nbsp;&nbsp;• منہ میں رکھنے یا پانی میں بھگونے سے <strong>لعاب پیدا ہوتا ہے</strong> ✅
+      </div>
+      <div class="highlight-box hl-green" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> کشمیر، ایران، پاکستان، افغانستان – دنیا کے سرد علاقے<br>
+        🏭 سبوسِ اسپغول (چھلکا / Husk) لندن و امریکہ میں بڑے پیمانے پر تیار ہوتا ہے<br>
+        📜 یونانی طب کی قدیم ترین اور مشہور دوا – سینکڑوں سال سے مستعمل
+      </div>
+      <div class="highlight-box hl-yellow" style="margin-top:10px;">
+        📌 <strong>دو چیزیں:</strong><br>
+        ① <strong>اسپغول</strong> = پودے کے بیج<br>
+        ② <strong>سبوسِ اسپغول (بھوسی)</strong> = بیجوں کا چھلکا علیحدہ کیا ہوا
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "کشتی نما سفید بیج + پانی میں لعاب = اسپغول!"<br>
+        🥄 جتنا پانی جذب کرے، اتنا ہی فائدہ مند!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">❄️💧 سرد و تر – درجہ اول</div>
+      <div class="highlight-box hl-blue" style="margin-top:12px;">
+        ⚠️ اختلاف: بعض اطباء کے نزدیک <strong>سرد درجہ سوم + تر درجہ دوم</strong> – دونوں یاد رکھیں!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">محلل (سوجن توڑنا)</span>
+        <span class="tag">مسکن (درد سکون)</span>
+        <span class="tag">اورامِ حارہ (گرم سوجن)</span>
+        <span class="tag">مسکنِ عطش (پیاس بجھانا)</span>
+        <span class="tag">تپِ شدید (تیز بخار)</span>
+        <span class="tag">ملین (قبض کشا)</span>
+        <span class="tag">اسپغول بریاں ← قابض</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 خاص یاد رکھیں</div>
+        کچا اسپغول = <strong>ملین (قبض کشا)</strong> 🟢<br>
+        بھنا ہوا اسپغول (بریاں) = <strong>قابض (اسہال روکنا)</strong> 🔴<br>
+        ایک چیز – دو کام – طریقہ بدلنے سے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box hl-teal">
+        🚽 <strong>پیچش و اسہال (سب سے زیادہ مستعمل):</strong><br>
+        • لزوجت سے <strong>سدوں کو پھسلا کر خارج کرتا ہے</strong><br>
+        • آنتوں کی خراش کو تسکین دیتا ہے<br>
+        • روغنِ گل میں <strong>بریاں</strong> کر کے دینا زیادہ مفید
+      </div>
+
+      <div class="highlight-box hl-blue" style="margin-top:10px;">
+        🫁 <strong>خشک کھانسی (لزوجت کی وجہ سے):</strong><br>
+        قصبتہ الریہ کی خشونت دور کرتا ہے – گلے کو نرم کرتا ہے
+      </div>
+
+      <div class="highlight-box hl-yellow" style="margin-top:10px;">
+        🌡️ <strong>بخار (لعاب نکال کر):</strong><br>
+        • بخار کی شدت کم کرتا ہے<br>
+        • پیاس تسکین کرتا ہے<br>
+        • <strong>سوزاک</strong> میں تسکین اور پیشاب جاری کرنے کے لیے
+      </div>
+
+      <div class="highlight-box hl-green" style="margin-top:10px;">
+        💩 <strong>قبض (آنتوں کی خشکی):</strong><br>
+        آنتوں میں نمی لا کر قبض دور کرتا ہے
+      </div>
+
+      <div class="highlight-box hl-orange" style="margin-top:10px;">
+        🩹 <strong>بیرونی استعمال (لطوخ و ضماد):</strong><br>
+        • گرم ورم: <strong>نملہ (Herpes)</strong>، <strong>حمرہ (Erysipelas)</strong> – سوجن اور جلن کم کرتا ہے<br>
+        • گرم دردِ سر: ماتھے پر لیپ لگائیں
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"اسپغول = آنتوں کا دوست"</strong><br>
+        پیچش ← قبض ← کھانسی ← بخار ← پیاس ← گرم ورم = سب میں اسپغول!<br>
+        🔑 لعاب / لزوجت = اس کی اصل طاقت
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>⚡ دو نقصانات یاد رکھیں!</strong>
+        🔴 <strong>ضعفِ اعصاب</strong> – اعصابی کمزوری<br>
+        🔴 <strong>مزیلِ اشتہاء</strong> – بھوک کم کرتا ہے<br>
+        ✅ مصلح: <strong>شہد</strong> ملا کر استعمال کریں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">سفوفِ طین</span>
+        <span class="murakkab-chip">قرصِ طباشیر کافوری</span>
+        <span class="murakkab-chip">دیاقوزہ</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ================================================ -->
+  <!-- ===== DRUG 2: اسپند ===== -->
+  <!-- ================================================ -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">اسپند</div>
+      <div class="drug-name-en">Syrian Rue</div>
+      <div class="drug-name-bn">B.N.: Peganum harmala Linn</div>
+      <div class="family-badge">Family: Rutaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">فالج، لقوہ، عرق النساء (امراضِ باردہ)</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۵ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">سکنجبین اور ترش چیزیں</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">تخمِ سداب، اجوائن، مولی</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">مصدع (سر درد) اور مکرب (تکلیف دہ)</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">حرمل</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">اسپند</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">اسبند، اسپند</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">حرمرو</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌿</span> ماہیت – پہچان</h2>
+      <div class="highlight-box hl-purple">
+        🌱 <strong>پودا:</strong> تقریباً <strong>۱۰ سے ۳۰ سینٹی میٹر</strong> اونچا<br>
+        🌸 پھول: چھوٹے، <strong>سفید</strong>، چنبیلی کی طرح <strong>خوشبودار</strong><br>
+        🌰 <strong>تخم (دواءً مستعمل):</strong><br>
+        &nbsp;&nbsp;• دانۂ رائی کے برابر<br>
+        &nbsp;&nbsp;• <strong>سیاہ رنگ</strong><br>
+        &nbsp;&nbsp;• ذائقہ: <strong>تلخ</strong>
+      </div>
+      <div class="highlight-box hl-yellow" style="margin-top:10px;">
+        📌 <strong>دو قسمیں:</strong><br>
+        ① <strong>اسپندِ سوختی (حرمل)</strong> – زیادہ سیاہ – <strong>یہی مستعمل</strong> ✅<br>
+        ② <strong>اسپندِ عربی</strong> – کم سیاہ
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "رائی جتنا سیاہ تلخ بیج + خوشبودار سفید پھول = اسپند!"<br>
+        🔥 گرم ہے – سردی کا دشمن!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و خشک – درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مقویِ باہ</span>
+        <span class="tag">مسمنِ بدن (فربہ کنندہ)</span>
+        <span class="tag">منفثِ بلغم</span>
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">مسہلِ اخلاطِ غلیظہ</span>
+        <span class="tag">قاتلِ کرمِ شکم</span>
+        <span class="tag">مدرِ بول و حیض</span>
+        <span class="tag">مدرِ شیر</span>
+        <span class="tag">مسخن (گرمی دینے والا)</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 ترکیب یاد کریں</div>
+        <strong>م م م ک م ق م م م</strong> – نو افعال!<br>
+        مقوی باہ ← مسمن بدن ← منفث بلغم ← کاسر ریاح ← مسہل ← قاتل کرم ← مدر بول ← مدر شیر ← مسخن
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box hl-purple">
+        🧠 <strong>اعصابی امراض (نفع خاص):</strong><br>
+        فالج • لقوہ • عرق النساء • نسیان (بھول) • صرع<br>
+        → مادے کو خارج اور اعضاء کو گرمی پہنچانے کے لیے
+      </div>
+
+      <div class="highlight-box hl-orange" style="margin-top:10px;">
+        💪 <strong>قوتِ باہ (جنسی طاقت):</strong><br>
+        صبح و شام <strong>۲-۳ گرام دودھ</strong> کے ساتھ → بے حد مفید ✅
+      </div>
+
+      <div class="highlight-box hl-blue" style="margin-top:10px;">
+        🫁 <strong>دمہ و کھانسی (منفثِ بلغم):</strong><br>
+        تخمِ حرمل + تخمِ السی پیس کر <strong>شہد</strong> میں ملا کر چٹانا → پھیپھڑوں کو رطوبت سے پاک کرتا ہے
+      </div>
+
+      <div class="highlight-box hl-pink" style="margin-top:10px;">
+        🩸 <strong>ادرارِ حیض:</strong><br>
+        • سفوف <strong>۴ رتی سے ۱ ماشہ</strong> – سویا کے جوشاندہ یا عرق کے ساتھ دن میں ۳ بار<br>
+        • <strong>۱ گرام</strong> پرانے گڑ کے ساتھ گولی بنا کر صبح شام → حیض جاری + گھٹیا میں مفید
+      </div>
+
+      <div class="highlight-box hl-teal" style="margin-top:10px;">
+        👂 <strong>بہرا پن:</strong><br>
+        تخمِ اسپند کو <strong>روغنِ زیتون</strong> میں جوش دے کر کان میں قطرے ڈالیں
+      </div>
+
+      <div class="highlight-box hl-brown" style="margin-top:10px;">
+        🦷 <strong>دانت کا درد:</strong><br>
+        تخمِ اسپند کی <strong>دھونی</strong> دانتوں کو دیں → درد دور ہو جاتا ہے
+      </div>
+
+      <div class="highlight-box hl-green" style="margin-top:10px;">
+        🫁 <strong>ریاح (گیس) + فربہ:</strong><br>
+        آنتوں کی گیس خارج کرتا ہے اور بدن کو موٹا کرتا ہے (مسمنِ بدن)
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"اسپند = سردی کا دشمن، طاقت کا دوست"</strong><br>
+        فالج لقوہ ← باہ طاقت ← بلغم دمہ ← حیض ← کان دانت = سب میں اسپند!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🤕 دو نقصانات!</strong>
+        🔴 <strong>مصدع</strong> – سر درد کا سبب<br>
+        🔴 <strong>مکرب</strong> – تکلیف و بے چینی<br>
+        ✅ مصلح: <strong>سکنجبین اور ترش چیزیں</strong>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء – صرف ۳</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span><strong>Harmaline</strong></li>
+        <li><span class="num">۲</span><strong>Harmalol</strong></li>
+        <li><span class="num">۳</span><strong>Harmine</strong></li>
+      </ul>
+      <div class="memory-tip" style="margin-top:8px;">
+        <div class="tip-title">💡 یاد کریں</div>
+        تینوں Harma سے شروع ہوتے ہیں → <strong>Harmaline, Harmalol, Harmine</strong> = حرمل (Harmal) کے تین جوہر!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">معجونِ اسپندِ سوختی</span>
+        <span class="murakkab-chip">حبِ اسپند</span>
+        <span class="murakkab-chip">معجونِ ریگِ ماہی</span>
+        <span class="murakkab-chip">ضمادِ کبریت</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ================================================ -->
+  <!-- ===== DRUG 3: اسرول ===== -->
+  <!-- ================================================ -->
+  <div id="drug3" class="drug-section drug-3">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">اسرول</div>
+      <div class="drug-name-en">Rauwolfia | "پاگل بوٹی"</div>
+      <div class="drug-name-bn">B.N.: Rauwolfia serpentina Benth</div>
+      <div class="family-badge">Family: Apocynaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد و خشک – درجہ سوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">بے خوابی + ضغط الدم قوی (High BP)</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۴ رتی سے ۱ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">فلفل سیاہ</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">—</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">زیادہ مقدار سے قے (غذا کی نالی میں خراش)</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">دھان بروآ، اسرول، پاگل بوٹی</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">سرپ گندھا</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">چھولو چاند، چندرکا</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">چھوٹی چندن</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌱</span> ماہیت – پہچان</h2>
+      <div class="highlight-box hl-red">
+        🌱 <strong>پودا:</strong> ڈیڑھ سے ۳ فٹ اونچا<br>
+        🍃 پتے: چوڑے نوکدار، زردی مائل سبز، ڈنڈی ½ انچ – توڑنے پر <strong>دودھ نکلتا ہے</strong><br>
+        🌸 پھول: <strong>سفید اور بنفشی</strong> – اپریل سے نومبر<br>
+        🫐 پھل: مکو کی طرح گچھوں میں – پہلے <strong>سبز</strong> پھر <strong>سرخ</strong> – مئی سے نومبر پکتے ہیں
+      </div>
+      <div class="highlight-box hl-brown" style="margin-top:10px;">
+        🌿 <strong>جڑ (دواءً مستعمل – سب سے اہم حصہ):</strong><br>
+        • لمبائی: <strong>۲ سے ۶ انچ</strong> | موٹائی: ½ انچ<br>
+        • رنگ: مٹیالا بھورا<br>
+        • اوپر کی چھال نرم – کوٹنے سے آسانی سے علیحدہ<br>
+        • توڑنے سے چھوٹے ٹکڑوں میں ٹوٹتی ہے<br>
+        • <strong>بے بو</strong> لیکن ذائقہ: <strong>بہت کڑوی</strong>
+      </div>
+      <div class="highlight-box hl-yellow" style="margin-top:10px;">
+        📜 <strong>تاریخی اہمیت:</strong><br>
+        • ۱۹۳۱ء سے طب کی دنیا میں مشہور<br>
+        • سب سے پہلے <strong>حکیم اجمل خاں</strong> نے <strong>"دواء الشفاء"</strong> کے نام سے پیش کیا
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد کریں</div>
+        "بھوری کڑوی جڑ + پاگل بوٹی + دواء الشفاء + ۱۹۳۱ = اسرول!"<br>
+        🧠 دماغ کی دوا – BP اور جنون دونوں میں!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">❄️ سرد و خشک – درجہ سوم</div>
+      <div class="highlight-box hl-red" style="margin-top:12px;">
+        📌 تینوں ادویہ میں سب سے زیادہ سرد – <strong>درجہ سوم</strong> – اسی لیے دماغ اور اعصاب کو سکون دیتا ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مسکن (درد سکون)</span>
+        <span class="tag">منوم (نیند لانا)</span>
+        <span class="tag">مخدر (بے حس کنندہ)</span>
+        <span class="tag">مسکن اعصاب</span>
+        <span class="tag">تریاق سموم (زہر تریاق)</span>
+        <span class="tag">مصفی خون</span>
+        <span class="tag">مسکن فشار الدم قوی (BP کم کرنا)</span>
+        <span class="tag">نافع اختناق الرحم</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 ترکیب یاد کریں</div>
+        <strong>"سکون سکون سکون"</strong> – اسرول ہر چیز کو سکون دیتا ہے!<br>
+        درد ← نیند ← اعصاب ← BP ← خون ← زہر = سب کو سکون!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box hl-red">
+        😴 <strong>بے خوابی (نفع خاص #1):</strong><br>
+        شام کو <strong>۱ ماشہ سفوف</strong> کھائیں → نیند آ جاتی ہے ✅
+      </div>
+
+      <div class="highlight-box hl-blue" style="margin-top:10px;">
+        🩺 <strong>ہائی بلڈ پریشر (نفع خاص #2):</strong><br>
+        <strong>۴ رتی</strong> صبح و شام پانی کے ساتھ – لمبے عرصے تک → بہترین علاج<br>
+        📜 مغرب میں ۴۰٪ اموات BP سے تھیں – اسرول نے دنیا کو متبادل دیا!
+      </div>
+
+      <div class="highlight-box hl-purple" style="margin-top:10px;">
+        🧠 <strong>جنون و پاگل پن:</strong><br>
+        ✅ <strong>کارگر:</strong> بھاگنے، شور مچانے، مارنے پیٹنے والے مریض<br>
+        ❌ <strong>بے فائدہ:</strong> خاموش جنون اور مالیخولیا میں کوئی فائدہ نہیں<br>
+        (یہ فرق بہت اہم ہے!)
+      </div>
+
+      <div class="highlight-box hl-pink" style="margin-top:10px;">
+        🤱 <strong>زچگی / جنین:</strong><br>
+        جڑ کا سفوف رحم کے ریشوں کو سکیڑ کر <strong>جنین خارج کرتا ہے</strong>
+      </div>
+
+      <div class="highlight-box hl-teal" style="margin-top:10px;">
+        🦂 <strong>بچھو کا کاٹا:</strong><br>
+        جڑ کو گھس کر <strong>کاٹی ہوئی جگہ پر لگائیں</strong> → فوری آرام ✅
+      </div>
+
+      <div class="highlight-box hl-yellow" style="margin-top:10px;">
+        🌡️ <strong>دیگر امراض:</strong><br>
+        بخار • فشار الدم قوی • اختناق الرحم • صرع<br>
+        <strong>قرص دواء الشفاء</strong> = اسرول + فلفل سیاہ → ان تمام امراض کی اچھی دوا
+      </div>
+
+      <div class="highlight-box hl-orange" style="margin-top:10px;">
+        😣 <strong>اختناقی درد:</strong><br>
+        <strong>۴ رتی</strong> صبح و شام پانی کے ساتھ → ٹھیک ہو جاتا ہے
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"اسرول = دماغ اور دل کا محافظ"</strong><br>
+        نیند ← BP ← جنون (شور والا) ← بچھو ← زچگی = سب میں اسرول!<br>
+        🔑 ۱ ماشہ شام = نیند | ۴ رتی صبح شام = BP
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🤢 زیادہ مقدار سے قے!</strong>
+        غذا کی نالی میں خراش پیدا ہو کر <strong>قے</strong> آتی ہے<br>
+        ✅ مصلح: <strong>فلفل سیاہ</strong><br>
+        ✅ صحیح مقدار: صرف <strong>۴ رتی سے ۱ ماشہ</strong> تک
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء – دو گروپ</h2>
+
+      <div class="highlight-box hl-red" style="margin-bottom:10px;">
+        <strong>گروپ ۱: Ajmaline گروپ (۱۹۳۱ء–۱۹۴۹ء)</strong>
+      </div>
+      <ul class="chem-list">
+        <li><span class="num">۱</span><strong>Ajmalinine</strong></li>
+        <li><span class="num">۲</span><strong>Ajmaline</strong></li>
+        <li><span class="num">۳</span><strong>Ajmalicine</strong></li>
+        <li><span class="num">۴</span><strong>Isoajmaline</strong></li>
+        <li><span class="num">۵</span><strong>Neoajmaline</strong></li>
+      </ul>
+
+      <div class="highlight-box hl-red" style="margin-top:14px; margin-bottom:10px;">
+        <strong>گروپ ۲: Serpentine گروپ</strong>
+      </div>
+      <ul class="chem-list">
+        <li><span class="num">۱</span><strong>Serpentine</strong></li>
+        <li><span class="num">۲</span><strong>Serpentinine</strong></li>
+        <li><span class="num">۳</span><strong>Serpenticine</strong></li>
+      </ul>
+
+      <div class="highlight-box hl-orange" style="margin-top:14px;">
+        <strong>۱۹۴۶ء میں مزید جوہر:</strong> Reserpine، Reserpinine، Rauwolfinine، Raupine، Thebaine، Serpejin، Rauhimbine، Yohimbine، Uhambin، Papaverine وغیرہ
+      </div>
+
+      <div class="highlight-box hl-brown" style="margin-top:10px;">
+        🧪 <strong>دیگر اجزاء:</strong> Phytosterol • نشاستہ • گوند • لوہا • Phosphate • Potassium carbonate • Silicate • شکرِ انگوری • معدنی نمکیات
+      </div>
+
+      <div class="warning-card" style="margin-top:12px;">
+        <strong>⚠️ Reserpine کے بارے میں اہم بات!</strong>
+        مغرب نے اسرول سے <strong>Reserpine</strong> علیحدہ کیا – لیکن<br>
+        مستقل استعمال سے <strong>جنون تک</strong> نوبت پہنچتی ہے!<br>
+        ✅ نتیجہ: خالص کیمیائی جز قدرتی دوا کا مقابلہ نہیں کر سکتا –<br>
+        <strong>مکمل اسرول بہتر ہے</strong>
+      </div>
+
+      <div class="highlight-box hl-teal" style="margin-top:10px;">
+        🏆 <strong>سب سے اہم جز:</strong> جڑ کا <strong>رال جیسا، چکنائی لیے ہوا حصہ</strong> – اسی میں خواب آور اور مسکن اثرات ہیں!
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد کریں</div>
+        <strong>دو گروپ:</strong> Ajmaline والے (نام Ajma سے) + Serpentine والے (نام Serp سے)<br>
+        Reserpine = نقصان دہ | اسرول مکمل = فائدہ مند
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">قرص دواء الشفاء</span>
+        <span class="murakkab-chip">اکسیر شفاء</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+</div><!-- /container -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

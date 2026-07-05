@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – آنبہ ہلدی و آملہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f0f4f8;
+      color: #1a2533;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a6b4a 0%, #0f4a32 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.7rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 3px solid #c8ddd4;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #e8f0ec;
+      border: 2px solid #a8c8b8;
+      color: #1a3a2a;
+      border-radius: 30px;
+      padding: 8px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #1a6b4a; color: #fff; border-color: #1a6b4a; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    /* ======= HERO CARDS ======= */
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+      color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #e67e22, #c0880a); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #1a6b4a, #0f4a32); }
+
+    .hero-card .drug-name-urdu { font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en  { font-size: 0.82rem; opacity: 0.9; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn  { font-size: 0.78rem; opacity: 0.8; font-family: Georgia, serif; }
+    .hero-card .family-badge  {
+      display: inline-block; background: rgba(255,255,255,0.22);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    /* ======= NAMES GRID ======= */
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val  { font-size: 0.95rem; color: #1a2533; font-weight: 600; }
+
+    /* ======= INFO CARDS ======= */
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #e67e22; }
+    .drug-2 .info-card { border-right-color: #1a6b4a; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #e67e22; }
+    .drug-2 .info-card h2 .icon { background: #1a6b4a; }
+    .info-card p { color: #2a3a2e; font-size: 0.97rem; line-height: 2.1; }
+
+    /* ======= TAGS ======= */
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #fef0d8; color: #8b4a00; border: 1px solid #f0c070; }
+    .drug-2 .tag { background: #e0f0e8; color: #0f4a32; border: 1px solid #80c0a0; }
+
+    /* ======= HIGHLIGHT BOXES ======= */
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .highlight-green  { background: #e8f5e9; border-right: 4px solid #2e7d32; color: #1b4d2e; }
+    .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .highlight-orange { background: #fff3e0; border-right: 4px solid #e65100; color: #5c2800; }
+    .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+    .highlight-teal   { background: #e0f2f1; border-right: 4px solid #00695c; color: #003d36; }
+
+    /* ======= MAZAJ BADGE ======= */
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0390b); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #0288d1, #01579b); }
+
+    /* ======= QUICK SUMMARY ======= */
+    .quick-summary {
+      background: linear-gradient(135deg, #fefefe, #f0f8f4);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #c8ddd4;
+    }
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #c8ddd4; font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; }
+    .summary-row .s-val   { font-weight: 700; color: #1a2533; }
+
+    /* ======= MURAKKABAT ======= */
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #fdebd0; color: #784c00; }
+    .drug-2 .murakkab-chip { background: #d4edda; color: #1a5c30; }
+
+    /* ======= WARNING ======= */
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    /* ======= MEMORY TIP ======= */
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 14px 15px; margin-top: 8px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    /* ======= CHEM LIST ======= */
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #dde8e4;
+      font-size: 0.93rem; line-height: 1.8;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #e67e22; }
+    .drug-2 .chem-list .num { background: #1a6b4a; }
+
+    /* ======= COMPARISON TABLE ======= */
+    .compare-box {
+      background: #eaf4ef;
+      border-radius: 18px; padding: 20px 14px 24px;
+      margin-bottom: 22px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.25rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #1a2533; direction: rtl;
+    }
+    .cb-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+      background: #1a6b4a;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+    }
+    .cb-header span {
+      color: #fff; font-weight: 700; font-size: 0.95rem;
+      text-align: center;
+    }
+    .cb-header span:first-child { text-align: right; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+      padding: 12px 10px;
+      direction: rtl;
+      gap: 4px;
+      border-bottom: 1px solid #dde8e4;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f4faf7; }
+    .cb-row span { font-size: 0.88rem; text-align: center; line-height: 1.8; color: #1a2533; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1rem; color: #0f4a32; }
+
+    /* ======= FOOTER ======= */
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+      .cb-header, .cb-row { grid-template-columns: 1.4fr 0.9fr 1fr 0.9fr 0.8fr; }
+      .cb-header span, .cb-row span { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug2', this)">🟢 آملہ</button>
+  <button class="tab-btn" onclick="showDrug('drug1', this)">🌿 آنبہ ہلدی</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span>
+        <span>مزاج</span>
+        <span>نفع خاص</span>
+        <span>مضر</span>
+        <span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">آملہ</span>
+        <span>سرد (۱) خشک (۲)</span>
+        <span>حابسِ اسہال و مقوی معدہ</span>
+        <span>قبض و قولنج</span>
+        <span>۳–۵ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">آنبہ ہلدی</span>
+        <span>گرم خشک (۲)</span>
+        <span>تحلیل اورام و تسکین الم</span>
+        <span>گرم مزاج، معدے میں تپش</span>
+        <span>۱–۳ گرام</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 2: آملہ ===== -->
+  <div id="drug2" class="drug-section drug-2 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">آملہ</div>
+      <div class="drug-name-en">Indian Gooseberry / Emblic Myrobalan</div>
+      <div class="drug-name-bn">B.N.: Emblica officinalis Gaertn. | Family: Euphorbiaceae</div>
+      <div class="family-badge">زمرہ: Euphorbiaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد (درجہ اول) + خشک (درجہ دوم)</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">حابسِ اسہال + مقوی معدہ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۵ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">روغنِ بادام اور شکر</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">بہلیلہ کابلی</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">قبض اور قولنج</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">آملج</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">آملہ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">آنولاں، آنولہ، آنبلہ</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">آملک، شری پھل، امرت پھل</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – کیا ہے؟ کیسا دکھتا ہے؟</h2>
+      <div class="highlight-box highlight-teal">
+        🌲 <strong>درخت:</strong> اوسط قد کا درخت — تنے کی چھال <strong>ہلکی خاکی اور چکنی</strong><br>
+        🍃 پتے: چھوٹے چھوٹے — <strong>املی کے پتوں</strong> جیسے
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🟢 <strong>پھل (تازہ):</strong><br>
+        • گول، لیموں کے برابر<br>
+        • رنگ: <strong>سبز</strong><br>
+        • باہر سے <strong>چھ لکیروں</strong> سے منقسم (چھ خانے)
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🖤 <strong>پھل (خشک):</strong><br>
+        • رنگ <strong>سیاہ</strong> ہو جاتا ہے<br>
+        • <strong>دو حصوں</strong> میں ٹوٹ جاتا ہے<br>
+        • اندر گٹھلی بھی پھٹتی ہے، جس میں <strong>دو چھوٹے بیج</strong> ہوتے ہیں
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🏪 <strong>بازار میں ملنے والی اقسام:</strong><br>
+        • <strong>آملہ</strong> – خشک پھل کے ٹکڑے<br>
+        • <strong>آملہ منقیٰ</strong> – گٹھلی نکالا ہوا پوست (خشک)<br>
+        • <strong>شیر آملہ</strong> – دودھ میں بھگو کر خشک کیا ہوا
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھیں</div>
+        "سبز + گول + چھ لکیریں + خشک ہو تو سیاہ = آملہ!"<br>
+        <strong>تین قسمیں:</strong> سادہ ← منقیٰ ← شیر آملہ
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">❄️ سرد درجہ اول + خشک درجہ دوم</div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 نوٹ</div>
+        آنبہ ہلدی <strong>گرم</strong> تھی — آملہ <strong>سرد</strong> ہے! دونوں مختلف ہیں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مقوی اعضائے رئیسہ</span>
+        <span class="tag">مقوی معدہ</span>
+        <span class="tag">قابض</span>
+        <span class="tag">حابس (روکنے والا)</span>
+        <span class="tag">مسکنِ صفرا و خون</span>
+        <span class="tag">مقوی چشم</span>
+        <span class="tag">مقوی و مسودِ شعر</span>
+        <span class="tag">مقوی بصر</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 آسان تقسیم</div>
+        دل + معدہ + آنکھ + بال = چار چیزوں کو طاقت دیتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-blue">
+        🧠 <strong>دماغ، دل اور معدہ (سب سے زیادہ مستعمل):</strong><br>
+        • حافظہ مضبوط کرنا<br>
+        • ضعفِ قلب (دل کی کمزوری) اور خفقان دور کرنا<br>
+        • ضعفِ معدہ دور کرنا
+      </div>
+
+      <div class="highlight-box highlight-orange" style="margin-top:10px;">
+        🌡️ <strong>صفرا و خون کی گرمی:</strong><br>
+        • صفرا کی تپش کو ٹھنڈا کرنا<br>
+        • پیاس زائل کرنا<br>
+        • دستوں کو روکنا
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        👁️ <strong>آنکھوں کے لیے:</strong><br>
+        • آملہ کا <strong>عصارہ</strong> تیار کر کے آنکھوں میں لگاتے ہیں<br>
+        • بینائی بڑھاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-teal" style="margin-top:10px;">
+        💇 <strong>بالوں کے لیے:</strong><br>
+        • بالوں کو طاقت دیتا ہے<br>
+        • سیاہی برقرار رکھتا ہے یا سیاہ کرتا ہے<br>
+        • <strong>جوشاندے سے بالوں کو دھوتے ہیں</strong> یا خضاب میں ملاتے ہیں
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🍯 <strong>مربہ آملہ:</strong><br>
+        ضعفِ قلب، دماغ اور جگر کے لیے مربہ بنا کر کھاتے ہیں — دستوں کو بھی روکتا ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        💊 <strong>جوارش آملہ (مشہور مرکب):</strong><br>
+        • معدہ طاقتور کرنا<br>
+        • دستوں کو روکنا<br>
+        • اختلاجِ قلب (دل کی دھڑکن) اور تبخیر دور کرنا
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 پانچ اہم کام یاد کریں</div>
+        حافظہ ← دل ← آنکھ ← بال ← دست روکنا
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⭐</span> نفع خاص</h2>
+      <div class="highlight-box highlight-teal">
+        <strong>حابسِ اسہال</strong> (دست روکنا) + <strong>مقوی معدہ</strong> (معدہ طاقتور کرنا)
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر و احتیاط</h2>
+      <div class="warning-card">
+        <strong>⚠️ کیا نقصان ہو سکتا ہے؟</strong>
+        🔴 <strong>قبض</strong> پیدا کر سکتا ہے<br>
+        🔴 <strong>قولنج</strong> (پیٹ کا درد) پیدا ہو سکتا ہے<br><br>
+        ✅ <strong>مصلح:</strong> روغنِ بادام اور شکر ملا کر استعمال کریں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> جدید تحقیق (Vitamin-C)</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> تمام پھلوں اور سبزیوں میں سب سے زیادہ <strong>Vitamin-C</strong> آملہ میں ہوتا ہے</li>
+        <li><span class="num">۲</span> ۱ کلو تازہ آملہ میں <strong>6000 یونٹ Vitamin-C</strong> + <strong>500 کیلوریز</strong></li>
+        <li><span class="num">۳</span> Vitamin-C کی وجہ سے <strong>لثہ دامیہ (Pyorrhoea)</strong> میں انتہائی مفید</li>
+        <li><span class="num">۴</span> <strong>فولاد (Iron)</strong> بھی پایا جاتا ہے</li>
+        <li><span class="num">۵</span> <strong>Gallic Acid، Tannin اور Glucose</strong> — تقریباً ۱۰٪ تناسب میں</li>
+      </ul>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 آسان یاد رکھنے کا طریقہ</div>
+        "آملہ = Vitamin-C کا بادشاہ — مسوڑھوں سے بالوں تک، سب کو فائدہ!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">سفوفِ ہاضم</span>
+        <span class="murakkab-chip">مربہ آملہ</span>
+        <span class="murakkab-chip">جوارش آملہ</span>
+        <span class="murakkab-chip">جوارش شاہی</span>
+        <span class="murakkab-chip">انوشدارو</span>
+        <span class="murakkab-chip">معجونِ فنجنوش</span>
+        <span class="murakkab-chip">اطریفلات (تمام اقسام)</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ===== DRUG 1: آنبہ ہلدی ===== -->
+  <div id="drug1" class="drug-section drug-1">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">آنبہ ہلدی</div>
+      <div class="drug-name-en">Mango Ginger</div>
+      <div class="drug-name-bn">B.N.: Curcuma amada Roxb. | Family: Zingiberaceae</div>
+      <div class="family-badge">زمرہ: Zingiberaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">تحلیل اورام + تسکین الم</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۱ سے ۳ گرام (سفوف)</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">شربتِ بنفشہ + گھی یا مکھن</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">ہلدی (زرد چوب) اور دارہلدی</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">گرم مزاج والوں کے لیے / معدے میں تپش</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">پنجابی</span><span class="val">امبا ہلدی</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">دار زردِ بوئے انبہ</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">عروق الصباغین / کرکم الرائحہ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">آما ہلدی، کپور ہلدی</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌱</span> ماہیت – کیا ہے؟ کیسی دکھتی ہے؟</h2>
+      <div class="highlight-box highlight-orange">
+        🌿 <strong>کیا ہے؟</strong><br>
+        یہ ایک پودے کی <strong>جڑ (Rhizome)</strong> ہے — بالکل ادرک کی گانٹھ جیسی دکھتی ہے۔
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🎨 <strong>رنگ:</strong><br>
+        اندر سے <strong>ہلکی زرد یا لیمونی</strong> رنگت ہوتی ہے۔
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        👃 <strong>خوشبو (اہم پہچان!):</strong><br>
+        توڑنے یا کچلنے پر بالکل <strong>کچے آم (کیری)</strong> جیسی تیز اور خوشگوار خوشبو آتی ہے۔<br>
+        اسی لیے نام <strong>آنبہ (آم) ہلدی</strong> پڑا۔
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھیں</div>
+        "ادرک جیسی شکل + آم جیسی خوشبو + لیمونی رنگ = آنبہ ہلدی!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و خشک – درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتی ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">محلل اورام (Anti-inflammatory)</span>
+        <span class="tag">مسکن الم (Analgesic)</span>
+        <span class="tag">جالی (Detergent)</span>
+        <span class="tag">کاسر ریاح (Carminative)</span>
+        <span class="tag">مصفی خون (Blood Purifier)</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 آسان ترتیب یاد کریں</div>
+        سوجن اتارے ← درد دور کرے ← صاف کرے ← گیس نکالے ← خون صاف کرے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتی ہے؟</h2>
+
+      <div class="highlight-box highlight-orange">
+        🦴 <strong>چوٹ، موچ اور جوڑوں کا درد (سب سے مشہور استعمال!):</strong><br>
+        اندرونی و بیرونی چوٹوں اور موچ میں <strong>گرم لیپ (ضماد)</strong> لگایا جاتا ہے — درد فوراً سکون پاتا ہے۔
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        ✨ <strong>چہرے اور جلد کے لیے (جالی خصوصیت):</strong><br>
+        • داغ دھبے، چھائیاں اور ایکنی دور کرنے کے لیے<br>
+        • رنگت نکھارنے کے لیے <strong>ابٹن اور طلاء</strong> میں ملا کر لگاتے ہیں
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🍽️ <strong>ہاضمہ اور گیس (اندرونی استعمال):</strong><br>
+        • بھوک بڑھاتی ہے<br>
+        • ہاضمہ ٹھیک کرتی ہے<br>
+        • پیٹ کی گیس (ریاح) تحلیل کرتی ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🩸 <strong>خون اور جلدی امراض:</strong><br>
+        خون صاف کرنے اور خارش جیسی جلدی بیماریوں میں اس کا <strong>جوشاندہ یا سفوف</strong> فائدہ مند ہے۔
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 چار کام یاد کریں</div>
+        موچ/ورم پر لیپ ← چہرے پر ابٹن ← ہاضمہ ٹھیک ← خون صاف
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⭐</span> نفع خاص</h2>
+      <div class="highlight-box highlight-orange">
+        <strong>تحلیل اورام</strong> (سوجن اتارنا) + <strong>تسکین الم</strong> (درد دور کرنا)
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر و احتیاط</h2>
+      <div class="warning-card">
+        <strong>⚠️ کس کے لیے نقصاندہ؟</strong>
+        🔴 <strong>گرم مزاج والوں</strong> کے لیے موافق نہیں<br>
+        🔴 <strong>زیادہ مقدار</strong> میں معدے میں <strong>تپش و جلن</strong> پیدا کرتی ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حبِ ہلدی</span>
+        <span class="murakkab-chip">معجون سورنجان</span>
+        <span class="murakkab-chip">مرہم و ضماد (مختلف اقسام)</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
