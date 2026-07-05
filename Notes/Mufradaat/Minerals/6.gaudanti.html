@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات ادویہ — گروپ ۶</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #fdf6e3;
+      --parchment: #f5e6c8;
+      --warm-tan:  #e8d5a3;
+      --gold:      #c9a84c;
+      --deep-gold: #a07830;
+      --brown:     #6b4226;
+      --dark:      #3a2010;
+      --text:      #2c1a0e;
+      --muted:     #7a5c3a;
+
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(60,30,10,.13);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3a2010 0%, #6b4226 60%, #a07830 100%);
+      color: #fdf6e3;
+      text-align: center;
+      padding: 14px 16px 10px;
+    }
+    header h1 { font-size: 1.5rem; letter-spacing: .5px; margin-bottom: 2px; }
+    header p  { font-size: .85rem; color: var(--warm-tan); }
+    header .group-label { font-size: .78rem; color: var(--gold); margin-top: 2px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: .85rem;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all .25s;
+      background: #fff;
+      color: var(--muted);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .tab-btn[data-tab="gaodanti"]   { border-color: #7c3a5c; }
+    .tab-btn[data-tab="mardar"]   { border-color: #8b3a3a; }
+    .tab-btn[data-tab="naqra"]   { border-color: #1a5e7c; }
+    .tab-btn[data-tab="gaodanti"].active   { background: #7c3a5c;   color: #fff; }
+    .tab-btn[data-tab="mardar"].active   { background: #8b3a3a;   color: #fff; }
+    .tab-btn[data-tab="naqra"].active   { background: #1a5e7c;   color: #fff; }
+    .card[data-card="gaodanti"]   .card-header { background: #7c3a5c; }
+    .card[data-card="mardar"]   .card-header { background: #8b3a3a; }
+    .card[data-card="naqra"]   .card-header { background: #1a5e7c; }
+    .card[data-card="gaodanti"]   .section-title span { background: #7c3a5c; }
+    .card[data-card="mardar"]   .section-title span { background: #8b3a3a; }
+    .card[data-card="naqra"]   .section-title span { background: #1a5e7c; }
+    .card[data-card="gaodanti"]   .mnemonic { background: #f9eef5; border-right: 4px solid #7c3a5c; }
+    .card[data-card="mardar"]   .mnemonic { background: #f9ecec; border-right: 4px solid #8b3a3a; }
+    .card[data-card="naqra"]   .mnemonic { background: #eaf4f9; border-right: 4px solid #1a5e7c; }
+    .card[data-card="gaodanti"]   .kf { background: #f9eef5; }
+    .card[data-card="mardar"]   .kf { background: #f9ecec; }
+    .card[data-card="naqra"]   .kf { background: #eaf4f9; }
+    .badge-gaodanti { color: #7c3a5c; font-weight: 700; }
+    .badge-mardar { color: #8b3a3a; font-weight: 700; }
+    .badge-naqra { color: #1a5e7c; font-weight: 700; }
+
+    .compare-wrap {
+      padding: 14px 12px 0;
+      overflow-x: auto;
+    }
+    .compare-wrap h2 {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .78rem;
+      min-width: 340px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    thead tr { background: var(--dark); color: #fdf6e3; }
+    thead th { padding: 10px 8px; text-align: center; font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--parchment); }
+    tbody tr:nth-child(odd)  { background: #fff; }
+    tbody td { padding: 9px 8px; text-align: center; vertical-align: top; line-height: 1.8; }
+    tbody td:first-child { font-weight: 700; }
+
+    .main { padding: 12px 12px 20px; }
+    .card {
+      display: none;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .card.active { display: block; }
+
+    .card-header {
+      padding: 14px 16px 10px;
+      color: #fff;
+    }
+    .card-header h2 { font-size: 1.25rem; }
+    .card-header .en { font-family: Georgia, serif; font-size: .75rem; opacity: .85; margin-top: 2px; }
+    .names-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .name-chip {
+      background: rgba(255,255,255,.22);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: .72rem;
+    }
+
+    .card-body { padding: 12px 14px 18px; }
+    .section { margin-bottom: 14px; }
+    .section-title {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title .icon { font-size: 1rem; }
+    .section-title span {
+      padding: 1px 10px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: .74rem;
+    }
+
+    .section-body {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: .82rem;
+      line-height: 2.1;
+    }
+    .section-body ul { padding-right: 18px; }
+    .section-body ul li { margin-bottom: 3px; }
+    .info-box {
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: .82rem;
+      line-height: 2;
+    }
+    .info-box:last-child { margin-bottom: 0; }
+    .info-box-title {
+      font-weight: 700;
+      font-size: .84rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-box-body { padding-right: 4px; }
+    .info-box-body .ibx-li {
+      position: relative;
+      padding-right: 16px;
+      display: block;
+    }
+    .info-box-body .ibx-li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+    }
+    .info-box.ibx-green { background: #eaf7ea; border-right: 4px solid #3a9142; }
+    .info-box.ibx-green .info-box-title { color: #3a9142; }
+    .info-box.ibx-blue { background: #eaf2fb; border-right: 4px solid #2f6fb0; }
+    .info-box.ibx-blue .info-box-title { color: #2f6fb0; }
+    .info-box.ibx-tan { background: #f5ecd9; border-right: 4px solid #a07830; }
+    .info-box.ibx-tan .info-box-title { color: #a07830; }
+    .info-box.ibx-yellow { background: #fdf6d8; border-right: 4px solid #c9a520; }
+    .info-box.ibx-yellow .info-box-title { color: #c9a520; }
+    .info-box.ibx-pink { background: #fbe9ee; border-right: 4px solid #c05070; }
+    .info-box.ibx-pink .info-box-title { color: #c05070; }
+    .info-box.ibx-purple { background: #f1eafb; border-right: 4px solid #7a52c9; }
+    .info-box.ibx-purple .info-box-title { color: #7a52c9; }
+    .info-box.ibx-cyan { background: #e5f7f7; border-right: 4px solid #2f9aa0; }
+    .info-box.ibx-cyan .info-box-title { color: #2f9aa0; }
+    .info-box.ibx-rose { background: #fcebeb; border-right: 4px solid #c04a4a; }
+    .info-box.ibx-rose .info-box-title { color: #c04a4a; }
+    .section-body ul.dot-list {
+      list-style: none;
+      padding-right: 4px;
+    }
+    .section-body ul.dot-list li {
+      position: relative;
+      padding-right: 20px;
+      margin-bottom: 8px;
+    }
+    .section-body ul.dot-list li::before {
+      content: "●";
+      position: absolute;
+      right: 0;
+      top: 2px;
+      font-size: .55rem;
+      color: var(--deep-gold);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 1px 9px;
+      border-radius: 20px;
+      font-size: .73rem;
+      font-weight: 700;
+      margin: 2px 2px;
+    }
+    .pill-good { background: #d4edda; color: #155724; }
+    .pill-bad  { background: #f8d7da; color: #721c24; }
+    .pill-info { background: #d1ecf1; color: #0c5460; }
+
+    .mnemonic {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .mnemonic-title { font-size: .78rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .mnemonic-body  { font-size: .8rem; line-height: 2; }
+    .mnemonic-body strong { font-size: .88rem; }
+
+    .key-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kf {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: .76rem;
+      line-height: 1.8;
+    }
+    .kf-label { font-weight: 700; font-size: .7rem; margin-bottom: 2px; }
+
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    .back-link { text-align:center; padding: 6px 0 0; }
+    .back-link a { color: var(--brown); font-size: .8rem; text-decoration: none; font-weight: 600; }
+
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+  <div class="group-label">گروپ ۶: گاؤدنتی، مردار سنگ، نقرہ</div>
+</header>
+
+<div class="back-link"><a href="./">⬅ فہرست کی طرف واپس</a></div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="gaodanti" onclick="showTab('gaodanti')">🦷 گاؤدنتی</button>
+  <button class="tab-btn" data-tab="mardar" onclick="showTab('mardar')">🟨 مردار سنگ</button>
+  <button class="tab-btn" data-tab="naqra" onclick="showTab('naqra')">⚪ نقرہ</button>
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مزاج</th>
+        <th>نفع خاص</th>
+        <th>مضر</th>
+        <th>خوراک</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="badge-gaodanti">گاؤدنتی</td>
+        <td>گرم و خشک<br/><small>(درجہ ۲)</small></td>
+        <td>دافعِ حمیٰ، منفثِ بلغم</td>
+        <td>احتیاط لازم (زہریلی)</td>
+        <td>۱ رتی تک</td>
+      </tr>
+      <tr>
+        <td class="badge-mardar">مردار سنگ</td>
+        <td>گرم ۲، خشک ۳</td>
+        <td>قاتلِ کرمِ شکم</td>
+        <td>قولنج و مروڑ</td>
+        <td>۴ رتی (زہریلی، احتیاط)</td>
+      </tr>
+      <tr>
+        <td class="badge-naqra">نقرہ</td>
+        <td>سرد و خشک<br/><small>(درجہ ۱)</small></td>
+        <td>مفرحِ قلب</td>
+        <td>امعاء کے لیے مضر</td>
+        <td>۱-۲ ورق / ۲ چاول تا ۱ رتی کشتہ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="main">
+
+  <div class="card" data-card="gaodanti">
+    <div class="card-header">
+      <h2>گاؤدنتی 🦷</h2>
+      <div class="en">White Arsenic · Acidum Arsenicum</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: ذرنیخ ابیض</span>
+        <span class="name-chip">ہندی: گؤدنتی</span>
+        <span class="name-chip">فارسی: ہرتال، ذرنی، ہڑتال سفید</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"سفید ڈلی، موسمی بخار اور تپ دق دونوں بھگائے"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف گاؤدنتی کی خاصیت ہے:</em> یہ اس گروپ کی واحد دوا ہے جو خاص طور پر <strong>موسمی بخار اور سل و دق (تپ دق)</strong> دونوں میں بکثرت استعمال ہوتی ہے۔<br/>
+        <em>تصویر بنائیں:</em> سفید چمکدار ڈلی کا کشتہ، موسمی بخار اور تپ دق کی کھانسی دونوں کو ٹھیک کر رہا ہے<br/>
+        <em>جملہ:</em> <strong>"چمکتی سفید ڈلی، بخار اور تپ دق دونوں کا علاج"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>سفید چمکدار<br/>ڈلیاں</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>دافعِ حمیٰ<br/>منفثِ بلغم</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>زہریلی دھات،<br/>احتیاط لازم</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>گاؤدنتی سفید رنگ کی چمکدار ڈلیاں ہوتی ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>اسے کشتہ بنا کر بطور دواء استعمال کیا جاتا ہے۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">دافعِ امراضِ بلغمی</span> — بلغمی امراض دور کرے</li>
+            <li><span class="pill pill-good">دافعِ حمیٰ</span> — بخار دور کرے</li>
+            <li><span class="pill pill-good">منفثِ بلغم</span> — بلغم خارج کرے</li>
+            <li><span class="pill pill-good">قابض، حابسِ الدم</span> — روکے، خون بہنا بند کرے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>کشتہ گؤدنتی ہر قسم کے بخار خصوصاً موسمی بخاروں میں بکثرت استعمال کیا جاتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>اس کے علاوہ امراضِ بلغمی جیسے کھانسی</span></div>
+            <div class="info-box-body"><span class="ibx-li">ضیق النفس، وجع المفاصل وغیرہ میں بھی مستعمل ہے۔</span></div>
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span><strong>سل و دق</strong> میں بھی کھلایا جاتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title"><span>💡</span><span>قابض و حابسِ الدم</span></div>
+            <div class="info-box-body"><span class="ibx-li">اسہال اور جریانِ خون کو بند کرنے کے لیے مستعمل ہے۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> ماخذ میں مضر کا الگ ذکر نہیں؛ زہریلی دھات ہونے کے باعث احتیاط لازم ہے<br/>
+          <span class="pill pill-info">مصلح</span> ماخذ میں مذکور نہیں<br/>
+          <span class="pill pill-info">بدل</span> ماخذ میں مذکور نہیں
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">ایک رتی تک</span><br/>
+          <strong>مرکبات:</strong> کشتہ گؤدنتی، حب مقوی، سنون مجلی
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card gaodanti -->
+
+
+  <div class="card" data-card="mardar">
+    <div class="card-header">
+      <h2>مردار سنگ 🟨</h2>
+      <div class="en">Litharge · Plumbi Oxidum</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: مرداسنج</span>
+        <span class="name-chip">ہندی: مرداسنگ، مرتک</span>
+        <span class="name-chip">فارسی: مردار سنگ</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"زردی مائل زہریلی ڈلی، پیٹ کے کیڑے مارے"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف مردار سنگ کی خاصیت ہے:</em> یہ سیسے سے بنتا ہے، <strong>پانی میں حل نہیں ہوتا مگر تیزاب میں حل ہو جاتا ہے</strong>، اور اس گروپ میں واحد دوا ہے جو خاص طور پر <strong>پیٹ کے کیڑے (کرم شکم)</strong> مارنے کے لیے مشہور ہے۔<br/>
+        <em>تصویر بنائیں:</em> بھاری زردی مائل ڈلی، پیٹ کے کیڑوں پر اثر دکھا رہی ہے، ساتھ احتیاط کا نشان<br/>
+        <em>جملہ:</em> <strong>"زہریلی زردی مائل سیسہ ڈلی، احتیاط سے کیڑے مارے"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم درجہ ۲<br/>خشک درجہ ۳</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>زردی مائل<br/>وزنی ڈلیاں (سیسہ)</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>قاتلِ کرمِ شکم<br/>مجففِ قروح</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>قولنج و<br/>مروڑ پیدا کرے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>مردار سنگ کی زردی مائل وزنی ڈلیاں ہوتی ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>یہ سیسے سے تیار کیا جاتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>یہ پانی میں حل نہیں ہوتا لیکن Nitric acid میں حل ہو جاتا ہے۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">جالی، اکال</span> — میل صاف کرے، زائد گوشت گرائے</li>
+            <li><span class="pill pill-good">مجففِ قروح</span> — زخم خشک کرے</li>
+            <li><span class="pill pill-good">منفثِ بلغم</span> — بلغم خارج کرے</li>
+            <li><span class="pill pill-good">قاتلِ کرمِ شکم</span> — پیٹ کے کیڑے مارے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>تنہا یا دیگر ادویہ کے ہمراہ زخموں کے لیے ذرور یا مرہم بنا کر استعمال کرتے ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>قاتلِ کرمِ شکم</span></div>
+            <div class="info-box-body"><span class="ibx-li">اندرونی طور پر بھی استعمال کیا جاتا ہے، لیکن اس میں سمیت ہے؛ لہٰذا اندرونی طور پر احتیاط سے استعمال کرنا چاہیے۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> قولنج اور مروڑ پیدا کرتا ہے<br/>
+          <span class="pill pill-info">مصلح</span> سرکہ اور روغنِ بادام<br/>
+          <span class="pill pill-info">بدل</span> سفیدہ کاشغری
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">4 رتی؛ بعض نے کرمِ شکم ہلاک کرنے کے لیے پونے دو ماشہ تک لکھا ہے، جو بہت زیادہ ہے — یہ سمی دوا ہے اس لیے کم مقدار میں استعمال کریں</span><br/>
+          <strong>مرکبات:</strong> مرہم داخلیون، مرہم گلابی، مرہم ناصور، ذرور مردار سنگ، حب قوباء، حب سرخ بادہ
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card mardar -->
+
+
+  <div class="card" data-card="naqra">
+    <div class="card-header">
+      <h2>نقرہ ⚪</h2>
+      <div class="en">Silver · Argentum</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: فضہ</span>
+        <span class="name-chip">ہندی: چاندی</span>
+        <span class="name-chip">فارسی: سیم</span>
+        <span class="name-chip">سنسکرت: روپا، رجنم</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"چاندی کا ورق، دل و دماغ کو تازگی دے"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف نقرہ کی خاصیت ہے:</em> یہ اس گروپ کی واحد <strong>قیمتی دھات</strong> ہے جو <strong>پتلے ورق</strong> کی صورت میں دی جاتی ہے (پیسی ہوئی نہیں)، خاص طور پر دل و دماغ کی تازگی کے لیے۔<br/>
+        <em>تصویر بنائیں:</em> چمکتا چاندی کا ورق زبان پر رکھا جا رہا ہے، دل و دماغ تازگی محسوس کر رہے ہیں<br/>
+        <em>جملہ:</em> <strong>"قیمتی چاندی کا ورق کھاؤ، دل و دماغ تازہ کرو"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>سرد و خشک<br/>درجہ اول</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>سفید قیمتی<br/>دھات</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مفرحِ قلب،<br/>مقویِ اعضاء</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>امعاء کے<br/>لیے مضر</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>سفید رنگ کی مشہور قیمتی دھات ہے۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مقوی بدن</span> — جسم کو طاقت دے</li>
+            <li><span class="pill pill-good">مفرح و مقوی قلب</span> — دل کو تازگی و طاقت</li>
+            <li><span class="pill pill-good">مقوی دماغ و جگر و معدہ</span> — اہم اعضاء کو تقویت</li>
+            <li><span class="pill pill-good">مغلظِ منی</span> — منی گاڑھی کرے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>چاندی کے ورق بنا کر تقویت و تفریح کے لیے اکثر امراضِ قلب و دماغ میں استعمال کیے جاتے ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>نیز چاندی کو تپا کر پانی میں بجھاتے ہیں اور اسے بھی تقویت و تفریح کے لیے پلاتے ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>کشتہ نقرہ اعضائے رئیسہ کو تقویت دینے</span></div>
+            <div class="info-box-body"><span class="ibx-li">خفقانِ حار، وسواس، مالیخولیا، جنون اور سرعت و رقتِ احتلام اور تقویتِ باہ کے لیے کھلاتے ہیں۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> امعاء کے لیے مضر ہے<br/>
+          <span class="pill pill-info">مصلح</span> کتیرا اور شہد<br/>
+          <span class="pill pill-info">بدل</span> فیروزہ
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">ورق ایک سے دو عدد تک، اور کشتہ دو چاول سے ایک رتی تک</span><br/>
+          <strong>مرکبات:</strong> حب طاعون عنبری، کشتہ نقرہ، کشتہ مرجان جواہر والا
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card naqra -->
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function showTab(key) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.querySelector('.tab-btn[data-tab="' + key + '"]').classList.add('active');
+    document.querySelector('.card[data-card="' + key + '"]').classList.add('active');
+  }
+
+  document.querySelector('.tab-btn[data-tab="gaodanti"]').classList.add('active');
+  document.querySelector('.card[data-card="gaodanti"]').classList.add('active');
+</script>
+
+</body>
+</html>

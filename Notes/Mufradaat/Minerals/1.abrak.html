@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات ادویہ — گروپ ۱</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #fdf6e3;
+      --parchment: #f5e6c8;
+      --warm-tan:  #e8d5a3;
+      --gold:      #c9a84c;
+      --deep-gold: #a07830;
+      --brown:     #6b4226;
+      --dark:      #3a2010;
+      --text:      #2c1a0e;
+      --muted:     #7a5c3a;
+
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(60,30,10,.13);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3a2010 0%, #6b4226 60%, #a07830 100%);
+      color: #fdf6e3;
+      text-align: center;
+      padding: 14px 16px 10px;
+    }
+    header h1 { font-size: 1.5rem; letter-spacing: .5px; margin-bottom: 2px; }
+    header p  { font-size: .85rem; color: var(--warm-tan); }
+    header .group-label { font-size: .78rem; color: var(--gold); margin-top: 2px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: .85rem;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all .25s;
+      background: #fff;
+      color: var(--muted);
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .tab-btn[data-tab="abrak"]   { border-color: #7c3a5c; }
+    .tab-btn[data-tab="tankar"]   { border-color: #1a5e7c; }
+    .tab-btn[data-tab="hajarul"]   { border-color: #2e7c3a; }
+    .tab-btn[data-tab="khabsul"]   { border-color: #5c4a9a; }
+    .tab-btn[data-tab="abrak"].active   { background: #7c3a5c;   color: #fff; }
+    .tab-btn[data-tab="tankar"].active   { background: #1a5e7c;   color: #fff; }
+    .tab-btn[data-tab="hajarul"].active   { background: #2e7c3a;   color: #fff; }
+    .tab-btn[data-tab="khabsul"].active   { background: #5c4a9a;   color: #fff; }
+    .card[data-card="abrak"]   .card-header { background: #7c3a5c; }
+    .card[data-card="tankar"]   .card-header { background: #1a5e7c; }
+    .card[data-card="hajarul"]   .card-header { background: #2e7c3a; }
+    .card[data-card="khabsul"]   .card-header { background: #5c4a9a; }
+    .card[data-card="abrak"]   .section-title span { background: #7c3a5c; }
+    .card[data-card="tankar"]   .section-title span { background: #1a5e7c; }
+    .card[data-card="hajarul"]   .section-title span { background: #2e7c3a; }
+    .card[data-card="khabsul"]   .section-title span { background: #5c4a9a; }
+    .card[data-card="abrak"]   .mnemonic { background: #f9eef5; border-right: 4px solid #7c3a5c; }
+    .card[data-card="tankar"]   .mnemonic { background: #eaf4f9; border-right: 4px solid #1a5e7c; }
+    .card[data-card="hajarul"]   .mnemonic { background: #eaf5ec; border-right: 4px solid #2e7c3a; }
+    .card[data-card="khabsul"]   .mnemonic { background: #f0eef8; border-right: 4px solid #5c4a9a; }
+    .card[data-card="abrak"]   .kf { background: #f9eef5; }
+    .card[data-card="tankar"]   .kf { background: #eaf4f9; }
+    .card[data-card="hajarul"]   .kf { background: #eaf5ec; }
+    .card[data-card="khabsul"]   .kf { background: #f0eef8; }
+    .badge-abrak { color: #7c3a5c; font-weight: 700; }
+    .badge-tankar { color: #1a5e7c; font-weight: 700; }
+    .badge-hajarul { color: #2e7c3a; font-weight: 700; }
+    .badge-khabsul { color: #5c4a9a; font-weight: 700; }
+
+    .compare-wrap {
+      padding: 14px 12px 0;
+      overflow-x: auto;
+    }
+    .compare-wrap h2 {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .78rem;
+      min-width: 340px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    thead tr { background: var(--dark); color: #fdf6e3; }
+    thead th { padding: 10px 8px; text-align: center; font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--parchment); }
+    tbody tr:nth-child(odd)  { background: #fff; }
+    tbody td { padding: 9px 8px; text-align: center; vertical-align: top; line-height: 1.8; }
+    tbody td:first-child { font-weight: 700; }
+
+    .main { padding: 12px 12px 20px; }
+    .card {
+      display: none;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .card.active { display: block; }
+
+    .card-header {
+      padding: 14px 16px 10px;
+      color: #fff;
+    }
+    .card-header h2 { font-size: 1.25rem; }
+    .card-header .en { font-family: Georgia, serif; font-size: .75rem; opacity: .85; margin-top: 2px; }
+    .names-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .name-chip {
+      background: rgba(255,255,255,.22);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: .72rem;
+    }
+
+    .card-body { padding: 12px 14px 18px; }
+    .section { margin-bottom: 14px; }
+    .section-title {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title .icon { font-size: 1rem; }
+    .section-title span {
+      padding: 1px 10px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: .74rem;
+    }
+
+    .section-body {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: .82rem;
+      line-height: 2.1;
+    }
+    .section-body ul { padding-right: 18px; }
+    .section-body ul li { margin-bottom: 3px; }
+    .info-box {
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: .82rem;
+      line-height: 2;
+    }
+    .info-box:last-child { margin-bottom: 0; }
+    .info-box-title {
+      font-weight: 700;
+      font-size: .84rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-box-body { padding-right: 4px; }
+    .info-box-body .ibx-li {
+      position: relative;
+      padding-right: 16px;
+      display: block;
+    }
+    .info-box-body .ibx-li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+    }
+    .info-box.ibx-green { background: #eaf7ea; border-right: 4px solid #3a9142; }
+    .info-box.ibx-green .info-box-title { color: #3a9142; }
+    .info-box.ibx-blue { background: #eaf2fb; border-right: 4px solid #2f6fb0; }
+    .info-box.ibx-blue .info-box-title { color: #2f6fb0; }
+    .info-box.ibx-tan { background: #f5ecd9; border-right: 4px solid #a07830; }
+    .info-box.ibx-tan .info-box-title { color: #a07830; }
+    .info-box.ibx-yellow { background: #fdf6d8; border-right: 4px solid #c9a520; }
+    .info-box.ibx-yellow .info-box-title { color: #c9a520; }
+    .info-box.ibx-pink { background: #fbe9ee; border-right: 4px solid #c05070; }
+    .info-box.ibx-pink .info-box-title { color: #c05070; }
+    .info-box.ibx-purple { background: #f1eafb; border-right: 4px solid #7a52c9; }
+    .info-box.ibx-purple .info-box-title { color: #7a52c9; }
+    .info-box.ibx-cyan { background: #e5f7f7; border-right: 4px solid #2f9aa0; }
+    .info-box.ibx-cyan .info-box-title { color: #2f9aa0; }
+    .info-box.ibx-rose { background: #fcebeb; border-right: 4px solid #c04a4a; }
+    .info-box.ibx-rose .info-box-title { color: #c04a4a; }
+    .section-body ul.dot-list {
+      list-style: none;
+      padding-right: 4px;
+    }
+    .section-body ul.dot-list li {
+      position: relative;
+      padding-right: 20px;
+      margin-bottom: 8px;
+    }
+    .section-body ul.dot-list li::before {
+      content: "●";
+      position: absolute;
+      right: 0;
+      top: 2px;
+      font-size: .55rem;
+      color: var(--deep-gold);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 1px 9px;
+      border-radius: 20px;
+      font-size: .73rem;
+      font-weight: 700;
+      margin: 2px 2px;
+    }
+    .pill-good { background: #d4edda; color: #155724; }
+    .pill-bad  { background: #f8d7da; color: #721c24; }
+    .pill-info { background: #d1ecf1; color: #0c5460; }
+
+    .mnemonic {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .mnemonic-title { font-size: .78rem; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+    .mnemonic-body  { font-size: .8rem; line-height: 2; }
+    .mnemonic-body strong { font-size: .88rem; }
+
+    .key-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kf {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: .76rem;
+      line-height: 1.8;
+    }
+    .kf-label { font-weight: 700; font-size: .7rem; margin-bottom: 2px; }
+
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    .back-link { text-align:center; padding: 6px 0 0; }
+    .back-link a { color: var(--brown); font-size: .8rem; text-decoration: none; font-weight: 600; }
+
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+  <div class="group-label">گروپ ۱: ابرک، تنکار، حجرالیہود، خبث الحدید</div>
+</header>
+
+<div class="back-link"><a href="./">⬅ فہرست کی طرف واپس</a></div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="abrak" onclick="showTab('abrak')">✨ ابرک</button>
+  <button class="tab-btn" data-tab="tankar" onclick="showTab('tankar')">🧂 تنکار</button>
+  <button class="tab-btn" data-tab="hajarul" onclick="showTab('hajarul')">🫒 حجرالیہود</button>
+  <button class="tab-btn" data-tab="khabsul" onclick="showTab('khabsul')">🔩 خبث الحدید</button>
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مزاج</th>
+        <th>نفع خاص</th>
+        <th>مضر</th>
+        <th>خوراک</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="badge-abrak">ابرک</td>
+        <td>سرد و خشک<br/><small>(درجہ ۲)</small></td>
+        <td>سرفہ و ضیق النفس</td>
+        <td>گردے کے لیے مضر</td>
+        <td>۱ رتی</td>
+      </tr>
+      <tr>
+        <td class="badge-tankar">تنکار</td>
+        <td>گرم و خشک<br/><small>(درجہ ۳)</small></td>
+        <td>کاسر ریاح، نافع بواسیر</td>
+        <td>سمیات میں شامل</td>
+        <td>نصف ماشہ</td>
+      </tr>
+      <tr>
+        <td class="badge-hajarul">حجرالیہود</td>
+        <td>گرم و خشک<br/><small>(درجہ ۲)</small></td>
+        <td>مفتتِ سنگ گردہ و مثانہ</td>
+        <td>امراضِ جگر</td>
+        <td>۱ تا ۱٫۵ ماشہ</td>
+      </tr>
+      <tr>
+        <td class="badge-khabsul">خبث الحدید</td>
+        <td>گرم و خشک<br/><small>(درجہ ۱)</small></td>
+        <td>مقوی جگر</td>
+        <td>خشکی پیدا کرتا ہے</td>
+        <td>۱ تا ۲ رتی</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="main">
+
+  <div class="card" data-card="abrak">
+    <div class="card-header">
+      <h2>ابرک ✨</h2>
+      <div class="en">Talc · Talcmica · Talcum Purification</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: کوکب الارض، طلق، عرق العروس</span>
+        <span class="name-chip">فارسی: ستارہ زمین، ابرک</span>
+        <span class="name-chip">ہندی: بھو ڈال، ابہرک</span>
+        <span class="name-chip">گجراتی: ابرکھ</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"چمکتی تہہ والا ورق"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف ابرک کی خاصیت ہے (باقی تینوں میں نہیں):</em> یہ پتلے <strong>چمکدار سیاہی مائل ورقوں</strong> کی شکل میں ملتا ہے (پتھر یا ڈلی نہیں)، اور خاص طور پر <strong>منی گاڑھی</strong> کرنے کے ساتھ <strong>کھانسی و ضیق النفس</strong> میں مستعمل ہے۔<br/>
+        <em>تصویر بنائیں:</em> چمکتے سیاہی مائل ورق کسی کھانسی والے کی چھاتی پر رکھے جا رہے ہیں<br/>
+        <em>جملہ:</em> <strong>"چمکتی تہہ، کھانسی روکے، منی گاڑھی کرے"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>سرد و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>چمکدار سیاہی<br/>مائل ورق</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>سرفہ و<br/>ضیق النفس</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>گردے کے<br/>لیے مضر</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>سفید رنگ کے چمکدار سیاہی مائل <strong>ورق</strong></span></div>
+            <div class="info-box-body"><span class="ibx-li">نہایت آسانی سے ٹوٹ جاتے ہیں۔</span></div>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>یہ معدن سے نکلتے ہیں اور <span class="pill pill-info">سیاہ</span> و <span class="pill pill-info">سفید</span> دو قسم کے ہوتے ہیں۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">قابض، حابس الدم</span> — سیلان خون روکتا ہے</li>
+            <li><span class="pill pill-good">مجفف</span> — رطوبات خشک کرتا ہے</li>
+            <li><span class="pill pill-good">مغلظ و ممسک منی</span> — منی گاڑھی و روکنے والا</li>
+            <li><span class="pill pill-good">مقوی باہ</span> — طاقتِ مردانہ بڑھاتا ہے</li>
+            <li><span class="pill pill-good">دافع حمیٰ</span> — بخار دور کرتا ہے</li>
+            <li><span class="pill pill-good">نافع سرفہ و ضیق النفس</span> — کھانسی و دمہ میں مفید</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>کشتہ بنانے کے بعد امراض بلغمی</span></div>
+            <div class="info-box-body"><span class="ibx-li">نزلہ و زکام، کھانسی اور ضیق النفس میں کثرت سے استعمال کرتے ہیں۔</span></div>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>قابض، مجفف اور حابس الدم</span></div>
+            <div class="info-box-body"><span class="ibx-li">ہر عضو کے سیلان خون، سیلان الرحم، سوزاک کو زائل کرنے اور جریان و رقتِ منی، ضعف باہ دور کرنے کے لیے مستعمل ہے۔</span></div>
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>جملہ اقسام کے بخاروں حتیٰ کہ <strong>تپ دق</strong> میں بھی مستعمل ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title"><span>💡</span><span>بغیر کشتہ کیے ہوئے ابرک کو پیس کر سفیدی بیضہ مرغ میں ملا کر <strong>سوختگیِ آتش</strong> پر طلاء کرتے ہیں۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> گردے کے لیے مضر ہے<br/>
+          <span class="pill pill-info">مصلح</span> تخم کرفس<br/>
+          <span class="pill pill-info">بدل</span> گل قیمولیا
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">1 رتی</span><br/>
+          <strong>مرکبات:</strong> کشتہ ابرک
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card abrak -->
+
+
+  <div class="card" data-card="tankar">
+    <div class="card-header">
+      <h2>تنکار 🧂</h2>
+      <div class="en">Borax · Sodium Biborate</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: بورق</span>
+        <span class="name-chip">ہندی: سہاگہ</span>
+        <span class="name-chip">فارسی: تنکار</span>
+        <span class="name-chip">گجراتی: ٹنکن کھار</span>
+        <span class="name-chip">سندھی: سہاگو</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"دانت اکھاڑنے والا زہریلا نمک"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف تنکار کی خاصیت ہے:</em> زیادہ کھانے سے <strong>زہریلی علامات</strong> (جلد خشک، الٹی، متلی، دست) پیدا کرتا ہے، اور <strong>ماؤف دانت کو اکھاڑنے</strong> کے لیے متواتر لگایا جاتا ہے۔<br/>
+        <em>تصویر بنائیں:</em> سفید نمکین ڈلی خراب دانت پر لگائی جا رہی ہے، وہ ہل کر گر رہا ہے<br/>
+        <em>جملہ:</em> <strong>"شور والی ڈلی، خراب دانت اکھاڑے، زیادہ کھائیں تو زہر بن جائے"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ سوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>معدنی و مصنوعی<br/>دو اقسام</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>کاسر ریاح<br/>نافع بواسیر</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>سمیات<br/>میں شامل</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>سفید رنگ کی ڈلیاں</span></div>
+            <div class="info-box-body"><span class="ibx-li">مزہ <span class="pill pill-info">شور</span>۔</span></div>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>معدنی اور مصنوعی دو قسم کا ہوتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>قدرتی سہاگہ سفیدی مائل</span></div>
+            <div class="info-box-body"><span class="ibx-li">میلا اور تیل لگا ہوا ہوتا ہے (سہاگہ تیلیا)۔</span></div>
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title"><span>💡</span><span>معدنی سہاگہ نیپال اور تبت سے</span></div>
+            <div class="info-box-body"><span class="ibx-li">اور مصنوعی نمک، سجی اور بورہ ارمنی سے بنایا جاتا ہے۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">قاتل جراثیم</span> — جراثیم مارتا ہے</li>
+            <li><span class="pill pill-good">جالی، اکال</span> — میل صاف کرے، زائد گوشت گرائے</li>
+            <li><span class="pill pill-good">ہاضم، کاسر ریاح</span> — ہضم بہتر، گیس توڑے</li>
+            <li><span class="pill pill-good">منفث و مخرج بلغم</span> — بلغم خارج کرے</li>
+            <li><span class="pill pill-good">مدر بول و حیض</span> — پیشاب و حیض جاری کرے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>کاسر ریاح و ہاضم</span></div>
+            <div class="info-box-body"><span class="ibx-li">امراض معدہ میں شامل۔</span></div>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>منفث بلغم ہونے سے کھانسی و ضیق النفس میں مستعمل۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>صلابتِ طحال تحلیل کرنے کے لیے بھی۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title"><span>💡</span><span>قاتل جراثیم، جالی اور اکال</span></div>
+            <div class="info-box-body"><span class="ibx-li">آب مطبوخ سے زخم دھوتے، زخموں پر چھڑکتے اور مرہم میں شامل کرتے ہیں۔</span></div>
+          </div>
+          <div class="info-box ibx-pink">
+            <div class="info-box-title"><span>🌸</span><span>سیلان الاذن اور سوزاک میں پچکاری۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-purple">
+            <div class="info-box-title"><span>🔮</span><span>بہق و داد میں طلاء۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-cyan">
+            <div class="info-box-title"><span>🩺</span><span>بواسیری مسے پر طلاء سے اسے گرا دیتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-rose">
+            <div class="info-box-title"><span>❤️</span><span>دانتوں پر ملنے سے جلا بخشتا ہے؛ <strong>ماؤف دانت یا داڑھ</strong> پر متواتر لگانے سے اسے اکھاڑ ڈالتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>زیادہ مقدار میں کھانے سے زہریلی علامات پیدا ہو جاتی ہیں: جلد خشک</span></div>
+            <div class="info-box-body"><span class="ibx-li">الٹی، متلی اور دست۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> سمیات میں شامل ہے<br/>
+          <span class="pill pill-info">مصلح</span> کتیرا اور گوند<br/>
+          <span class="pill pill-info">بدل</span> بورہ ارمنی
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">نصف ماشہ تک</span><br/>
+          <strong>مرکبات:</strong> سفوف چٹکی، حب تنکار، حب کبد نوشادری
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card tankar -->
+
+
+  <div class="card" data-card="hajarul">
+    <div class="card-header">
+      <h2>حجرالیہود 🫒</h2>
+      <div class="en">Lapis Judaicus · Jew's Stone</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: حجر الیہود، حجر زیتون</span>
+        <span class="name-chip">ہندی: پتھر بیر</span>
+        <span class="name-chip">فارسی: سنگ یہود</span>
+        <span class="name-chip">سندھی: یہود دانہ</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"دونوں سروں پر نوکیلا زیتونی پتھر"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف حجرالیہود کی خاصیت ہے:</em> شکل میں <strong>بلوط/زیتون جیسا</strong>، لمبا اور دونوں سروں سے نوکدار، اور اس گروپ میں واحد پتھر جو خاص طور پر <strong>گردے و مثانے کی پتھری توڑنے</strong> کے لیے مشہور ہے۔<br/>
+        <em>تصویر بنائیں:</em> دو نوکوں والا لمبا پتھر گردے کی پتھری پر ضرب لگا رہا ہے<br/>
+        <em>جملہ:</em> <strong>"دو نوکوں والا زیتونی پتھر، گردے کی پتھری توڑے"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>بلوطی شکل کا<br/>نوکدار پتھر</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مفتت سنگ<br/>گردہ و مثانہ</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>امراضِ<br/>جگر کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>ایک قسم کا پتھر</span></div>
+            <div class="info-box-body"><span class="ibx-li"><strong>بلوطی شکل</strong> کا لمبا، دونوں طرف سے نوکدار ہوتا ہے۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مدرِ بول</span> — پیشاب جاری کرتا ہے</li>
+            <li><span class="pill pill-good">مفتتِ سنگ</span> — گردہ و مثانہ کی پتھری توڑتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>سنگِ گردہ و مثانہ کو خارج کرنے کے لیے تنہا یا مناسب ادویہ کے ہمراہ استعمال کرتے ہیں۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>اس کا <strong>کشتہ</strong> بھی اسی غرض سے کھلایا جاتا ہے۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> امراضِ جگر کے لیے مضر ہے<br/>
+          <span class="pill pill-info">مصلح</span> دودھ اور روغنِ بادام<br/>
+          <span class="pill pill-info">بدل</span> حب القلت اور سنگ سرماہی
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">1 ماشہ سے ڈیڑھ ماشہ تک</span><br/>
+          <strong>مرکبات:</strong> کشتہ حجرالیہود، معجون سنگ سرماہی، معجون حجرالیہود
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card hajarul -->
+
+
+  <div class="card" data-card="khabsul">
+    <div class="card-header">
+      <h2>خبث الحدید 🔩</h2>
+      <div class="en">Iron Rust / Slag</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: خبث الحدید</span>
+        <span class="name-chip">ہندی: لوہے کا میل، لوہ کیٹ</span>
+        <span class="name-chip">فارسی: چرک آہن، ریم آہن</span>
+        <span class="name-chip">سندھی: منڈورا</span>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 امتیازی نشانی — <strong>"لوہے کا میل، جگر کا سنگ"</strong></div>
+        <div class="mnemonic-body">
+          <em>یہ صرف خبث الحدید کی خاصیت ہے:</em> یہ فولاد بنانے کے دوران الگ ہونے والا <strong>ضائع شدہ میل/زنگ</strong> ہے، پھر بھی فولاد کی طرح <strong>جگر و معدے کو طاقت</strong> دیتا ہے اور بواسیرِ خونی روکتا ہے۔<br/>
+        <em>تصویر بنائیں:</em> لوہار کی بھٹی سے گرتا سیاہ میل، ایک کمزور جگر کو طاقت دے رہا ہے<br/>
+        <em>جملہ:</em> <strong>"لوہے کا میل نکلے، جگر کو طاقت دے، خشکی کا خیال رکھے"</strong>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ اول</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>لوہا پگھلاتے<br/>وقت جدا ہونے والا میل</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مقوی<br/>جگر</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>خشکی<br/>پیدا کرتا ہے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت (کیا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>یہ لوہے کا میل</span></div>
+            <div class="info-box-body"><span class="ibx-li">لوہے کو پگھلانے کے وقت اس سے جدا ہوتا ہے، اور اسے الگ کر لیا جاتا ہے۔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال (کیا کرتا ہے؟)</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مقوی معدہ</span> — معدے کو طاقت دیتا ہے</li>
+            <li><span class="pill pill-good">مقوی جگر و مثانہ</span> — جگر و مثانہ کو تقویت</li>
+            <li><span class="pill pill-good">مجفف رطوبات معدہ</span> — معدے کی رطوبات خشک کرے</li>
+            <li><span class="pill pill-good">دافع سلسل البول</span> — بار بار پیشاب آنا روکے</li>
+            <li><span class="pill pill-good">حابس خون بواسیر و حیض</span> — خون بہنا بند کرے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال (کب کام آتا ہے؟)</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title"><span>🌿</span><span>خبث الحدید کو مدبر اور مغسول کرنے کے بعد استعمال کیا جاتا ہے۔</span></div>
+            
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title"><span>💧</span><span>ضعفِ معدہ</span></div>
+            <div class="info-box-body"><span class="ibx-li">ضعفِ جگر، استسقاء، عظمِ طحال، سلسل البول، بواسیرِ خونی و بادی اور کثرتِ حیض میں بکثرت مستعمل ہے۔</span></div>
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title"><span>🍯</span><span>معجونِ خبث الحدید میں یہ بطور <strong>جزءِ اعظم</strong> داخل ہے</span></div>
+            <div class="info-box-body"><span class="ibx-li">اور تقویتِ معدہ، بھوک لگانے اور بواسیرِ خونی کے ازالے کے لیے استعمال کی جاتی ہے۔</span></div>
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title"><span>💡</span><span>اس کا کشتہ بھی بنایا جاتا ہے۔</span></div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> خشکی پیدا کرتا ہے<br/>
+          <span class="pill pill-info">مصلح</span> دودھ، گھی اور تر چیزیں<br/>
+          <span class="pill pill-info">بدل</span> فولاد
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">مدبر یا کشتہ 1 رتی سے 2 رتی تک</span><br/>
+          <strong>مرکبات:</strong> معجون خبث الحدید، معجون فنجنوش، کشتہ خبث الحدید، حب خبث الحدید
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end card khabsul -->
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function showTab(key) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.querySelector('.tab-btn[data-tab="' + key + '"]').classList.add('active');
+    document.querySelector('.card[data-card="' + key + '"]').classList.add('active');
+  }
+
+  document.querySelector('.tab-btn[data-tab="abrak"]').classList.add('active');
+  document.querySelector('.card[data-card="abrak"]').classList.add('active');
+</script>
+
+</body>
+</html>
