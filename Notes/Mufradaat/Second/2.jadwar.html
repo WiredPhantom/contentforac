@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – جوا کھار، جدوار، جوز ماثل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f5f0e8;
+      color: #2c1a0e;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3d6b3a 0%, #2a4f27 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 1px; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 3px solid #d4c9a8;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #eee8d5;
+      border: 2px solid #c4b99a;
+      color: #3d2b1a;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #3d6b3a; color: #fff; border-color: #3d6b3a; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #4a7c59, #2e5c3a); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #7a5c2e, #5a3d1a); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #5c2e2e, #8b0000); }
+
+    .hero-card .drug-name-urdu { font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en { font-size: 0.82rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val { font-size: 0.95rem; color: #2c1a0e; font-weight: 600; }
+
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #4a7c59; }
+    .drug-2 .info-card { border-right-color: #7a5c2e; }
+    .drug-3 .info-card { border-right-color: #8b0000; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #4a7c59; }
+    .drug-2 .info-card h2 .icon { background: #7a5c2e; }
+    .drug-3 .info-card h2 .icon { background: #8b0000; }
+    .info-card p { color: #3a2a1a; font-size: 0.97rem; line-height: 2.1; }
+
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #e6f0e8; color: #2e5c3a; border: 1px solid #a8d5b5; }
+    .drug-2 .tag { background: #f0e8d6; color: #5a3d1a; border: 1px solid #d5b88a; }
+    .drug-3 .tag { background: #f0dede; color: #7a0000; border: 1px solid #d5a8a8; }
+
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .highlight-green  { background: #e8f5e9; border-right: 4px solid #4a7c59; color: #1b4d2e; }
+    .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .highlight-brown  { background: #f3e9d6; border-right: 4px solid #7a5c2e; color: #3d2a0e; }
+    .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #c0392b, #922b21); }
+
+    .quick-summary {
+      background: linear-gradient(135deg, #fefefe, #fdf6e3);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #d4c9a8;
+    }
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #d4c9a8; font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; }
+    .summary-row .s-val { font-weight: 700; color: #2c1a0e; }
+
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #e0d8c8;
+      font-size: 0.93rem; line-height: 1.8;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #4a7c59; }
+    .drug-2 .chem-list .num { background: #7a5c2e; }
+    .drug-3 .chem-list .num { background: #8b0000; }
+
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #d4edda; color: #1a5c30; }
+    .drug-2 .murakkab-chip { background: #fce8c3; color: #5c3a0a; }
+    .drug-3 .murakkab-chip { background: #f8d7da; color: #721c24; }
+
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    .tafarruq-card {
+      background: #e8eaf6; border-right: 5px solid #3949ab;
+      border-radius: 12px; padding: 13px 15px;
+      font-size: 0.92rem; line-height: 2; color: #1a237e;
+    }
+
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 14px 15px; margin-top: 6px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    /* ===== COMPARISON BOX ===== */
+    .compare-box {
+      background: #f5f0e8;
+      border-radius: 18px; padding: 20px 14px 24px;
+      margin-bottom: 22px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.25rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #2c1a0e; direction: rtl;
+    }
+    .cb-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      background: #2d5a35;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+    }
+    .cb-header span {
+      color: #fff; font-weight: 700; font-size: 1rem;
+      text-align: center;
+    }
+    .cb-header span:first-child { text-align: right; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+      border-bottom: 1px solid #ede8d8;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f9f5ec; }
+    .cb-row span { font-size: 0.93rem; text-align: center; line-height: 1.8; color: #2c1a0e; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1.05rem; color: #1a3a20; }
+
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 مفردات</h1>
+  <p>ادویہ مفردہ – آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug1', this)">🌿 جدوار</button>
+  <button class="tab-btn" onclick="showDrug('drug2', this)">🧂 جوا کھار</button>
+  <button class="tab-btn" onclick="showDrug('drug3', this)">⚠️ جوز ماثل</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON BOX ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span>
+        <span>مزاج</span>
+        <span>نفع خاص</span>
+        <span>مضر</span>
+        <span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">جدوار</span>
+        <span>گرم خشک (۳)</span>
+        <span>تریاقِ سموم</span>
+        <span>گرم مزاج والوں کو</span>
+        <span>½-۱ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">جوا کھار</span>
+        <span>گرم ۲ خشک ۳</span>
+        <span>مفتت حصاۃ، مقوی معدہ</span>
+        <span>طحال و آنتیں</span>
+        <span>½-۱ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">جوز ماثل</span>
+        <span>سرد خشک (۴)</span>
+        <span>مسکن و مخدر</span>
+        <span>ہذیان و جنون</span>
+        <span>1 چاول-½ رتی</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 1: جدوار ===== -->
+  <div id="drug1" class="drug-section drug-1 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">جدوار</div>
+      <div class="drug-name-en">Delphinium | Tiryak</div>
+      <div class="drug-name-bn">B.N.: Delphinium denudatum Wall.</div>
+      <div class="family-badge">Family: Ranunculaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ سوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">تریاقِ سموم، مقویِ اعضائے رئیسہ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">نصف ماشہ سے ایک ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">تازہ دودھ، ماء الشعیر</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">زرنباد، تریاقِ فاروق</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">گرم مزاج والوں کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">ماہ پروین</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">جدوار</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">نربشی</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">جدوار، نریشی</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">ویشالا کارانی</span></div>
+        <div class="name-chip"><span class="lang">پشتو</span><span class="val">زہر بوٹی</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-brown">
+        🌿 <strong>جڑ:</strong> بچھناک (بیش) سے مشابہ، وزنی اور قدرے سخت<br>
+        😋 <strong>ذائقہ:</strong> شروع میں شیریں، بعد میں نہایت تلخ<br>
+        🎨 <strong>رنگ:</strong> باہر سے خاکستری، اندر سے بنفشی
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> کوہستانِ خطاء، نیپال، تبت<br>
+        🔗 جہاں بیش (زہریلا پودا) ملتا ہے، وہیں جدوار بھی ملتی ہے
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "بیش زہر ہے، جدوار اس کا تریاق" — دونوں ساتھ ساتھ اگتے ہیں مگر اثر الٹ ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔢</span> اقسام (۵ اقسام)</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <strong>جدوارِ خطائی:</strong> سیاہ باہر، بنفشی مائل سرخی اندر، مخروطی شکل۔ سب سے زیادہ مستعمل</li>
+        <li><span class="num">۲</span> سیاہ مائل بہ زردی، عقربی شکل، تلخ — نیپال و تبت</li>
+        <li><span class="num">۳</span> سیاہ، پسینے سے نیلگوں ہو جائے — نیپال و تبت</li>
+        <li><span class="num">۴</span> مائل بہ سیاہی، زیتون کے برابر — نیپال و تبت</li>
+        <li><span class="num">۵</span> <strong>جدوارِ اندلسی (انتلہ):</strong> سیاہ و نرم، نہایت تلخ، ایک بالشت لمبی</li>
+      </ul>
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🔍 <strong>جدوار اور بیش میں فرق:</strong><br>
+        • بیش عموماً جدوار سے چھوٹی ہوتی ہے<br>
+        • بیش زبان پر سوزش اور خدر (سُن پن) پیدا کرتی ہے<br>
+        • بعد میں جدوار چٹانے سے بیش کا ضرر دور ہو جاتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و خشک – درجہ سوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">تریاقِ سموم</span>
+        <span class="tag">مفرح</span>
+        <span class="tag">مقویِ اعضائے رئیسہ</span>
+        <span class="tag">مقویِ اعصاب</span>
+        <span class="tag">مفتح</span>
+        <span class="tag">محلل</span>
+        <span class="tag">ملطف</span>
+        <span class="tag">منضج</span>
+        <span class="tag">مبہی</span>
+        <span class="tag">مدر</span>
+        <span class="tag">مفتتِ حصاۃ</span>
+        <span class="tag">مسکنِ اوجاع</span>
+        <span class="tag">جالی</span>
+        <span class="tag">دافعِ تپِ بلغمی و سوداوی</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-red">
+        🐍 <strong>زہروں کے خلاف (نفع خاص):</strong><br>
+        • ہر قسم کے سموم (حار و بارد) میں پلائی یا زخم پر طلاء کی جاتی ہے<br>
+        • بچھناک کے زہر کے لیے خاص مفید — دودھ میں گھس کر<br>
+        • مار اور بچھو کے کاٹے پر شراب میں گھس کر
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🦠 <strong>وبائی امراض:</strong><br>
+        طاعون اور ہیضہ میں حفظ ما تقدم اور علاج دونوں کے لیے
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🩹 <strong>درد اور ورم:</strong><br>
+        ظاہری دردوں پر طلاء، باطنی دردوں میں ½ ماشہ بطور خوراک<br>
+        طاعون، خنازیر، خناق کے ورم پر طلاء سے تحلیل یا پکا کر توڑتی ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        ✨ <strong>جلدی داغ:</strong><br>
+        بہقِ ابیض، برص، جھائیں دور کرتی ہے (جالی اثر)
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🧠 <strong>دماغی امراض:</strong><br>
+        نزلہ، زکام، صرع، فالج، لقوہ، استرخاء، رعشہ، خدر میں مفید<br>
+        بچوں میں ام الصبیان کے لیے بھی
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        💧 <strong>دیگر:</strong><br>
+        ضعف معدہ، سدہ جگر، سدہ ماساریقا، استسقاء، قولنج، یرقان، عسر البول
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "جدوار = زہر کا توڑ + دماغ کا محافظ" — سانپ کاٹے سے فالج تک، ہر جگہ مستعمل!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🔥 گرم مزاج والوں کے لیے مضر</strong>
+        گرم مزاج رکھنے والے افراد احتیاط سے استعمال کریں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <strong>Delphinine</strong> – کیماوی تجزیہ سے علیحدہ کیا گیا جوہرِ مؤثرہ</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حبِ جدوار</span>
+        <span class="murakkab-chip">خمیرہ گاؤزباں عنبری جدوار عود صلیب والا</span>
+        <span class="murakkab-chip">ضمادِ ورمِ لوزتین</span>
+        <span class="murakkab-chip">مرہم جدوار</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ===== DRUG 2: جوا کھار ===== -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">جوا کھار</div>
+      <div class="drug-name-en">Potassium Carbonate | Barley Salt</div>
+      <div class="drug-name-bn">B.N.: Hordeum vulgare Linn.</div>
+      <div class="family-badge">Family: Gramineae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم درجہ ۲، خشک درجہ ۳</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مفتت حصاۃ، مقوی معدہ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">نصف ماشہ سے ایک ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا اور گوند</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">نمک شورہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">طحال اور آنتیں</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">نطرون، ملح الشعیر</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">لوچھار</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">جوا کھار</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">جَو کا نمک</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🌾 <strong>منبع:</strong> یہ ایک نمک ہے جو "جَو" کے پودے سے بنایا جاتا ہے<br>
+        🏷️ اسی لیے نام "جوا کھار" پڑا (جَو + کھار/نمک)
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "جَو کا نمک = جوا کھار" — آسان نام ہی ماہیت بتا دیتا ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم درجہ دوم، خشک درجہ سوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مدر بول</span>
+        <span class="tag">مفتت سنگِ گردہ و مثانہ</span>
+        <span class="tag">مقوی معدہ و ہاضم</span>
+        <span class="tag">مخرج بلغم</span>
+        <span class="tag">مقی و مسہل (زیادہ مقدار میں)</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 آسان فارمولا</div>
+        پیشاب ← پتھری ← ہاضمہ ← بلغم — یہی ۴ بنیادی افعال ہیں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-blue">
+        💧 <strong>پیشاب اور یرقان:</strong><br>
+        احتباس بول اور یرقان میں مفید (مدر بول ہونے کی وجہ سے)
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🪨 <strong>سنگِ گردہ و مثانہ:</strong><br>
+        مدر بول اور مفتت ہونے کی وجہ سے پتھری توڑنے میں مستعمل
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🍽️ <strong>ہاضمہ:</strong><br>
+        مقوی معدہ و ہاضم ہونے کے باعث چورنوں میں شامل، ضعفِ ہضم میں مفید
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🫁 <strong>سینے کے امراض:</strong><br>
+        مخرج بلغم ہونے کی وجہ سے کھانسی اور ضیق النفس میں مستعمل
+      </div>
+
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        ⚠️ <strong>زیادہ مقدار میں:</strong><br>
+        ایک ہی بار زیادہ دینے سے قے لاتا ہے؛ بار بار استعمال سے آنتوں کے عضلاتی طبقے کو مفلوج کر کے اسہال لاتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🩸 طحال اور آنتوں کے لیے مضر</strong>
+        احتیاط سے استعمال کریں، خصوصاً مسلسل خوراک میں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">سفوف ہاضم</span>
+        <span class="murakkab-chip">حب ضیق النفس</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ===== DRUG 3: جوز ماثل ===== -->
+  <div id="drug3" class="drug-section drug-3">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">جوز ماثل (دھتورہ)</div>
+      <div class="drug-name-en">Thorn Apple | Datura</div>
+      <div class="drug-name-bn">B.N.: Datura alba Nees / Datura stramonium Linn.</div>
+      <div class="family-badge">Family: Solanaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد و خشک – درجہ چہارم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">خارجاً مسکن و مخدر</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۱ چاول سے نصف رتی</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">فلفل سیاہ اور بادیان</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">افیون</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">ہذیان اور جنون</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">جوز ماثل</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">دھتورہ</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">تاتورہ، گوزماثل</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">چریوداتورد</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🌱 <strong>پودا:</strong> بینگن کے پودے جتنا یا بڑا، پتے بھی بینگن جیسے
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        <strong>🌸 دو اقسام:</strong><br>
+        ① سفید قسم: پھول سفید قیف نما، شاخیں سبز<br>
+        ② نیلگوں قسم: پھول اور شاخیں نیلگوں
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🌰 <strong>پھل:</strong> اخروٹ سے بڑا، باریک کانٹوں والا، اندر سماق جیسے تخم<br>
+        💊 زیادہ مستعمل اجزاء: پتے اور تخم
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "دھتورہ = کانٹے دار پھل + زہریلے تخم" — احتیاط سے استعمال!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">❄️ سرد و خشک – درجہ چہارم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">مسکن (بیرونی)</span>
+        <span class="tag">مخدر (بیرونی)</span>
+        <span class="tag">مجفف</span>
+        <span class="tag">دافع تشنج</span>
+      </div>
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        🧠 <strong>اندرونی طور پر:</strong> پہلے دماغ کو تحریک دیتا ہے → سکر اور ہذیان، پھر غفلت اور نیند پیدا کرتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-brown">
+        🩹 <strong>بیرونی استعمال:</strong><br>
+        پتوں کا روغن: وجع المفاصل، نقرس میں مالش<br>
+        درد سر: پیشانی پر ضماد
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🫁 <strong>سینے کے امراض:</strong><br>
+        دمہ کا دورہ روکنے کے لیے پتوں کی دھونی یا حقے میں<br>
+        تخموں کی گولیاں: کھانسی اور دمہ میں
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🤧 <strong>دیگر:</strong><br>
+        نزلہ روکنے اور بخار کی باری بند کرنے کے لیے بھی مستعمل
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "دھتورہ = درد کا سکون + سانس کی آرام" — مگر زہر میں بدلنے میں دیر نہیں لگتی!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">☠️</span> زہریلے اثرات (مسمومیت کی علامات)</h2>
+      <div class="highlight-box highlight-red">
+        • حواس پراگندہ، عقل زائل<br>
+        • زبان اور حلق خشک<br>
+        • آنکھیں سرخ، پتلیاں پھیل جانا<br>
+        • نظر کمزور، آواز بھرّا جانا<br>
+        • ہذیانی کیفیت — بھاگنے کی کوشش، شرابی جیسی چال<br>
+        • خیالی چیزیں دیکھنا اور پکڑنے کی کوشش<br>
+        • کپڑے نوچنا اور پھاڑنا<br>
+        • 1-2 دن میں اثر ختم ہو سکتا ہے، یا غفلت سے تنفس و قلب رک کر موت بھی ہو سکتی ہے
+      </div>
+      <div class="tafarruq-card" style="margin-top:10px;">
+        <strong>🏥 علاج زہر خوردگی کا:</strong><br>
+        1) مقی دوا (جوا کھار یا جوز القے) سے قے کرائیں تاکہ معدہ صاف ہو<br>
+        2) تازہ گھی/مکھن یا گائے کا تازہ دودھ پلائیں<br>
+        3) دھتورے کے زہر کا تریاق دیں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – بہت ضروری احتیاط!</h2>
+      <div class="warning-card">
+        <strong>⚡ ہذیان اور جنون پیدا کرتا ہے</strong>
+        مہلک مقدار: ۱ سے ڈیڑھ ماشہ — صرف 1 چاول سے نصف رتی تک محفوظ خوراک ہے۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <strong>Atropine</strong></li>
+        <li><span class="num">۲</span> <strong>Hyoscyamine</strong></li>
+        <li><span class="num">۳</span> <strong>Hyoscine</strong></li>
+      </ul>
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        ⚠️ یہ Alkaloids بیجوں اور پتوں دونوں میں پائے جاتے ہیں۔
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حب شفاء</span>
+        <span class="murakkab-chip">روغن چہار برگ</span>
+        <span class="murakkab-chip">روغن ہفت برگ</span>
+        <span class="murakkab-chip">معجون فلک سیر</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – حنا، حنظل، حلتیت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f5f0e8;
+      color: #2c1a0e;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+    }
+
+    header {
+      background: linear-gradient(135deg, #c0392b 0%, #7a2e8a 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 1px; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 3px solid #d4c9a8;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #eee8d5;
+      border: 2px solid #c4b99a;
+      color: #3d2b1a;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #c0392b; color: #fff; border-color: #c0392b; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #d8527a, #a01f4d); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #7cb342, #4e7a23); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #d99a2b, #a8650f); }
+
+    .hero-card .drug-name-urdu { font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en { font-size: 0.82rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val { font-size: 0.95rem; color: #2c1a0e; font-weight: 600; }
+
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #d8527a; }
+    .drug-2 .info-card { border-right-color: #7cb342; }
+    .drug-3 .info-card { border-right-color: #d99a2b; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #d8527a; }
+    .drug-2 .info-card h2 .icon { background: #7cb342; }
+    .drug-3 .info-card h2 .icon { background: #d99a2b; }
+    .info-card p { color: #3a2a1a; font-size: 0.97rem; line-height: 2.1; }
+
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #fbe1e9; color: #8e1140; border: 1px solid #e9a8c0; }
+    .drug-2 .tag { background: #e8f3da; color: #3e5c1e; border: 1px solid #b8d895; }
+    .drug-3 .tag { background: #faedd2; color: #8a5a0c; border: 1px solid #e9c47a; }
+
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .highlight-green  { background: #e8f5e9; border-right: 4px solid #4a7c59; color: #1b4d2e; }
+    .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .highlight-brown  { background: #f3e9d6; border-right: 4px solid #7a5c2e; color: #3d2a0e; }
+    .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+    .highlight-pink   { background: #fce4ec; border-right: 4px solid #d8527a; color: #7a1438; }
+    .highlight-olive  { background: #f1f5e3; border-right: 4px solid #7cb342; color: #33480f; }
+    .highlight-amber  { background: #fff4e0; border-right: 4px solid #d99a2b; color: #6b4a08; }
+
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #e6739b, #a01f4d); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #d9272c, #8a1010); }
+
+    .quick-summary {
+      background: linear-gradient(135deg, #fefefe, #fdf6e3);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #d4c9a8;
+    }
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #d4c9a8; font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; }
+    .summary-row .s-val { font-weight: 700; color: #2c1a0e; text-align: left; }
+
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #e0d8c8;
+      font-size: 0.93rem; line-height: 1.8;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #d8527a; }
+    .drug-2 .chem-list .num { background: #7cb342; }
+    .drug-3 .chem-list .num { background: #d99a2b; }
+
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #fbe1e9; color: #8e1140; }
+    .drug-2 .murakkab-chip { background: #e8f3da; color: #3e5c1e; }
+    .drug-3 .murakkab-chip { background: #faedd2; color: #8a5a0c; }
+
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 14px 15px; margin-top: 6px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    /* ===== COMPARISON BOX ===== */
+    .compare-box {
+      background: #f5f0e8;
+      border-radius: 18px; padding: 20px 14px 24px;
+      margin-bottom: 22px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.25rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #2c1a0e; direction: rtl;
+    }
+    .cb-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      background: #7a2e8a;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+    }
+    .cb-header span {
+      color: #fff; font-weight: 700; font-size: 1rem;
+      text-align: center;
+    }
+    .cb-header span:first-child { text-align: right; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+      border-bottom: 1px solid #ede8d8;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f9f5ec; }
+    .cb-row span { font-size: 0.93rem; text-align: center; line-height: 1.8; color: #2c1a0e; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1.05rem; color: #5a2a66; }
+
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 مفردات</h1>
+  <p>ادویہ مفردہ – آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug3', this)">🟡 حلتیت</button>
+  <button class="tab-btn" onclick="showDrug('drug1', this)">🌸 حنا</button>
+  <button class="tab-btn" onclick="showDrug('drug2', this)">🍈 حنظل</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON BOX ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span>
+        <span>مزاج</span>
+        <span>نفع خاص</span>
+        <span>مضر</span>
+        <span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">حلتیت</span>
+        <span>گرم (۴) خشک (۲)</span>
+        <span>محرکِ اعصاب، کاسرِ ریاح</span>
+        <span>دماغ و گرم مزاج</span>
+        <span>1 ماشہ تک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">حنا</span>
+        <span>گرم تر (۱)</span>
+        <span>دافعِ امراضِ جلدیہ، مصفیٔ خون</span>
+        <span>حلق و پھیپھڑے</span>
+        <span>برگ 1-3، گل 5-7 ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">حنظل</span>
+        <span>گرم خشک (۲)</span>
+        <span>جوڑوں کے درد کے لیے</span>
+        <span>مروڑ پیدا کرتا ہے</span>
+        <span>1-2 ماشہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 3: حلتیت ===== -->
+  <div id="drug3" class="drug-section drug-3 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">حلتیت</div>
+      <div class="drug-name-en">Assafoetida</div>
+      <div class="drug-name-bn">B.N.: Ferula assafoetida Linn / Ferula foetida Regel</div>
+      <div class="family-badge">Family: Umbelliferae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥🔥 گرم (۴) و خشک (۲)</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">محرکِ اعصاب، کاسرِ ریاح، مخرجِ بلغم</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۱ ماشہ تک</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا، انیسون، انارین</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">جاؤشیر، خردل، زیرہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">دماغ اور گرم مزاج والوں کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">حلتیت</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">ہینگ، ہینگڑا</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">انگوزہ، انگژہ، انگشت گندہ</span></div>
+        <div class="name-chip"><span class="lang">تیلگو</span><span class="val">انگووا</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-amber">
+        🟡 درخت <strong>انجدان</strong> کا گوند، ڈلیوں کی شکل میں <strong>گہرا زرد</strong><br>
+        👃 بو تیز، مثلِ بوئے لہسن؛ مزہ تلخ و خراب
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        <strong>🔀 دو اقسام:</strong><br>
+        ① <strong>حلتیت طیب</strong> — انجدانِ سفید سے، "ہیرا ہینگ" کہلاتا ہے<br>
+        ② <strong>حلتیت مَنَش</strong> — انجدانِ سیاہ سے، "مطلق ہینگ / ہینگڑا" کہلاتا ہے
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> پنجاب، افغانستان، ایران، ترکستان
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "حلتیت = لہسن جیسی بو والا زرد گوند" — دو اقسام: سفید درخت سے طیب (ہیرا)، سیاہ درخت سے منش (ہینگڑا)!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥🔥 گرم درجہ چہارم، خشک درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">مخرجِ بلغم</span>
+        <span class="tag">محرکِ اعصاب</span>
+        <span class="tag">دافعِ تعفن</span>
+        <span class="tag">دافعِ تشنج</span>
+        <span class="tag">مدرِ بول و حیض</span>
+        <span class="tag">محمرِ جلد</span>
+        <span class="tag">مقوی باہ</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-brown">
+        🌬️ <strong>نفخِ شکم (کاسرِ ریاح):</strong><br>
+        نفخِ شکم کو تحلیل کرنے کے لیے کھلانا، طلاء اور حقنہ تینوں طرح استعمال
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        ⚡ <strong>تشنجی امراض (دافعِ تشنج):</strong><br>
+        امراضِ تشنجی خصوصاً اختناق الرحم میں مستعمل
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        💪 <strong>باہ (محرکِ اعصاب):</strong><br>
+        اعضاء میں تحریک پیدا کر کے انتشار کو قوی کرتی ہے؛ محمرِ جلد ہونے کے باعث اطلیہ میں شامل، عضوِ خاص میں تقویت پیدا کرتی ہے
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🫁 <strong>سینے کے امراض (مخرجِ بلغم):</strong><br>
+        کھانسی اور دمہ میں استعمال
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "حلتیت = تین م" — محرکِ اعصاب، کاسرِ ریاح، مخرجِ بلغم؛ یہی اس کا نفعِ خاص بھی ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> نفع خاص و مضر</h2>
+      <div class="highlight-box highlight-green">
+        ✅ <strong>نفع خاص:</strong> محرکِ اعصاب، کاسرِ ریاح اور مخرجِ بلغم
+      </div>
+      <div class="warning-card" style="margin-top:10px;">
+        <strong>⚠️ مضر:</strong>
+        دماغ اور گرم مزاج والوں کے لیے مضر ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حب حلتیت</span>
+        <span class="murakkab-chip">حب جند</span>
+        <span class="murakkab-chip">ضمادِ خنازیر</span>
+        <span class="murakkab-chip">سفوفِ طحال</span>
+        <span class="murakkab-chip">سفوفِ نمکِ سلیمانی سادہ</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+  <!-- ===== DRUG 1: حنا ===== -->
+  <div id="drug1" class="drug-section drug-1">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">حنا</div>
+      <div class="drug-name-en">Henna</div>
+      <div class="drug-name-bn">B.N.: Lawsonia alba Lam / Lawsonia inermis Linn.</div>
+      <div class="family-badge">Family: Lythraceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و تر – درجہ اول</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">دافعِ امراضِ جلدیہ، مصفیٔ خون</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">برگ: 1-3 ماشہ، گل: 5-7 ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا اور اسپغول</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">گل منڈی اور شاہترہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">حلق اور پھیپھڑے کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">فاغیہ، حنا</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">مہندی، حنا</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">مہدی</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">گل حنا</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">کیسرنجن</span></div>
+        <div class="name-chip"><span class="lang">تیلگو</span><span class="val">گورنتی، کرومی</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-pink">
+        🌸 مہندی کا پودا پھول دار، نہایت خوش منظر ہوتا ہے<br>
+        🍃 پتے باریک، لمبے اور نازک<br>
+        ⚫ تخم چھوٹے دانہ الائچی کے مشابہ، سیاہی مائل<br>
+        🌺 پھول سرخ، گلابی اور نیلگوں — مختلف رنگوں کے
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "حنا = خوبصورت پودا، رنگین پھول" — یہی پودا بالوں اور ہاتھوں کو رنگ دیتا ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و تر – درجہ اول</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مدرِ بول</span>
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">منفثِ بلغم</span>
+        <span class="tag">مجفف</span>
+        <span class="tag">مصفیٔ خون</span>
+        <span class="tag">مسکنِ الم</span>
+        <span class="tag">ضماد سے بالوں کو سرخ کرنے والی</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-red">
+        🤕 <strong>دردِ سر و شقیقہ:</strong><br>
+        مہندی کو پانی میں پیس کر پیشانی پر ضماد کرتے ہیں
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🦶 <strong>سوزش (محللِ اورام):</strong><br>
+        ہاتھ پاؤں کی سوزش دور کرنے کے لیے ہتھیلی اور تلوؤں پر لگاتے ہیں
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🩹 <strong>زخم اور درد:</strong><br>
+        جفت اور روغنِ گل کے ہمراہ سر کے زخموں پر لیپ؛ آبِ برگد و بیدانجیر کے ہمراہ درد زانو پر لگانا
+      </div>
+
+      <div class="highlight-box highlight-pink" style="margin-top:10px;">
+        💇 <strong>بال (مجفف):</strong><br>
+        سفید بال سرخ کرنے کے لیے صرف مہندی کا ضماد؛ سیاہ کرنے کے لیے مہندی کے ہمراہ وسمہ ملا کر لگانا
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        💛 <strong>یرقان (مدرِ بول):</strong><br>
+        اس کا جوشاندہ تیار کر کے پلایا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🩸 <strong>مصفیٔ خون:</strong><br>
+        فسادِ خون، جذام، آتشک، خارش، امراضِ طحال اور احتباسِ طمث میں مستعمل
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        ❄️ <strong>ٹھنڈک:</strong><br>
+        اس کے تیل کی جسم پر مالش کرنے سے جسم ٹھنڈا ہو جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-amber" style="margin-top:10px;">
+        🌺 <strong>پھول (گل حنا) کے خاص استعمال:</strong><br>
+        گوشت کے ہمراہ پکا کر کھانا — مقوی باہ؛ شاخوں اور تنے کا اچار بنانا؛ تخموں کو پیس کر خروجِ مقعد میں ذرور کرنا؛ پتوں اور پھولوں کا پانی نچوڑ کر جلے ہوئے اعضاء پر طلاء — مسکنِ حرارت و سوزش؛ بعض اطباء کے نزدیک مقوی معدہ، مقوی بدن اور مفرح بھی ہے
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "پتے = رنگ و ٹھنڈک کے کام، پھول = طاقت کے کام" — برگ سے بال اور سوزش کا علاج، گل سے باہ اور معدہ کی تقویت!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> نفع خاص و مضر</h2>
+      <div class="highlight-box highlight-green">
+        ✅ <strong>نفع خاص:</strong> دافعِ امراضِ جلدیہ اور مصفیٔ خون (برگ)؛ مقوی باہ و معدہ اور مسکنِ حرارت (گل)
+      </div>
+      <div class="warning-card" style="margin-top:10px;">
+        <strong>⚠️ مضر:</strong>
+        حلق اور پھیپھڑے کے لیے مضر ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">عرقِ مرکب مصفیٔ خون</span>
+        <span class="murakkab-chip">مرہم حنا</span>
+        <span class="murakkab-chip">مرہم جدوار</span>
+        <span class="murakkab-chip">روغنِ جذام</span>
+        <span class="murakkab-chip">روغنِ حنا</span>
+        <span class="murakkab-chip">روغنِ آملہ خاص</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ===== DRUG 2: حنظل ===== -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">حنظل</div>
+      <div class="drug-name-en">Colocynth | Bitter Apple | Bitter Cucumber</div>
+      <div class="drug-name-bn">B.N.: Citrullus colocynthis Schrad.</div>
+      <div class="family-badge">Family: Cucurbitaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">جوڑوں کے درد کے لیے مفید</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۱ سے ۲ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">کتیرا اور روغنِ بادام</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">ایلوا</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">مروڑ پیدا کرتا ہے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">حنظل</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">خرپزہ تلخ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">اندرائن، پھیرپھیندورا</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">اندروانی، مہاکال</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">ٹوہ</span></div>
+        <div class="name-chip"><span class="lang">بنگلہ</span><span class="val">ماکال، مکھل</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-olive">
+        🍈 بیل دار بوٹی، پتے اور بیل خربوزے جیسے<br>
+        🟢 پھل بھی چھوٹے خربوزے یا ٹینڈے جیسے — خام ہونے پر <strong>سبز</strong>، پختہ ہونے پر <strong>سرخی مائل زرد</strong>
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🥥 <strong>شحم حنظل:</strong> پھل کا گودا، نہایت کڑوا — اسی لیے انگریزی میں "Bitter cucumber" کہلاتا ہے۔ زیادہ تر یہی گودا دواءً مستعمل ہے
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🗺️ <strong>پیداوار:</strong> ہندوستان، ایران، عرب ممالک، شام، یونان، شمالی افریقہ، فرانس
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "حنظل = کڑوا تربوز" — خربوزے جیسی شکل مگر گودا انتہائی کڑوا، اسی لیے زبردست مسہل ہے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و خشک – درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مسہلِ بلغم و سودا</span>
+        <span class="tag">محلل</span>
+        <span class="tag">مسقطِ حمل</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-red">
+        🚽 <strong>مسہل (جگر کی خرابی سے قبض):</strong><br>
+        دائمی قبض جو جگر کی خرابی سے ہو، اس میں بکثرت استعمال
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🦴 <strong>اعصابی و مفصلی امراض:</strong><br>
+        استسقاء، ضیق النفس، وجع المفاصل، عرق النساء، نقرس، فالج، لقوہ، جذام، داء الفیل
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🤰 <strong>اسقاطِ حمل:</strong><br>
+        بطور فرزجہ استعمال کیا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-amber" style="margin-top:10px;">
+        ⚠️ <strong>احتیاطی تدبیر:</strong><br>
+        کھلانے سے آنتوں میں مروڑ ہوتی ہے، اس لیے ہمراہ کتیرا اور روغنِ بادام شامل کیا جاتا ہے؛ عموماً دوسری دواؤں کے ساتھ گولیاں بنا کر استعمال کرتے ہیں
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        "حنظل = طاقتور مسہل، مگر مروڑ دیتا ہے" — اسی لیے ہمیشہ کتیرا و روغنِ بادام کے ساتھ دیا جائے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> نفع خاص و مضر</h2>
+      <div class="highlight-box highlight-green">
+        ✅ <strong>نفع خاص:</strong> جوڑوں کے درد کے لیے مفید
+      </div>
+      <div class="warning-card" style="margin-top:10px;">
+        <strong>⚠️ مضر:</strong>
+        مروڑ پیدا کرتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <strong>Colocynthin</strong> – ایک تلخ مادہ، شحمِ حنظل سے حاصل کیا گیا</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حب ایارج</span>
+        <span class="murakkab-chip">اطریفل دیدان</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

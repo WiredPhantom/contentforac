@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #ede9fe;
+      --primary-mid: #c4b5fd;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --text: #1e1b4b;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 2px 12px rgba(124,58,237,0.08);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+      color: white;
+      text-align: center;
+      padding: 14px 16px 12px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.82;
+    }
+
+    /* TABS */
+    .tabs-wrapper {
+      background: #fff;
+      border-bottom: 2px solid var(--primary-mid);
+      padding: 10px 12px 0;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border: 2px solid var(--primary-mid);
+      background: white;
+      color: var(--primary);
+      border-radius: 24px 24px 0 0;
+      cursor: pointer;
+      transition: all 0.22s;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* COMPARISON TABLE */
+    .comparison-section {
+      padding: 18px 12px 6px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-align: center;
+      padding: 6px 0;
+      border-bottom: 2px dashed var(--primary-mid);
+    }
+
+    .comparison-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.82rem;
+      min-width: 480px;
+    }
+
+    table thead tr {
+      background: linear-gradient(90deg, #4c1d95, #7c3aed);
+      color: white;
+    }
+
+    table th {
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    table td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid #f0eaff;
+      vertical-align: middle;
+      line-height: 1.7;
+    }
+
+    table tbody tr:nth-child(even) {
+      background: #faf8ff;
+    }
+
+    table tbody tr:hover {
+      background: var(--primary-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-warm { background: #fef3c7; color: #92400e; }
+    .badge-name { background: var(--primary-light); color: var(--primary); }
+    .badge-benefit { background: var(--green-light); color: #065f46; }
+    .badge-harm { background: var(--red-light); color: #991b1b; }
+
+    /* CONTENT AREA */
+    .content-area {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* DRUG CARD */
+    .drug-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #7c3aed 100%);
+      color: white;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .drug-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .drug-header .latin {
+      font-size: 0.76rem;
+      opacity: 0.82;
+      font-family: Georgia, serif;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .names-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .name-tag {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 3px 11px;
+      font-size: 0.76rem;
+    }
+
+    /* INFO GRID */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      border-right: 4px solid var(--primary);
+    }
+
+    .info-card.accent { border-right-color: var(--accent); }
+    .info-card.green { border-right-color: var(--green); }
+    .info-card.red { border-right-color: var(--red); }
+    .info-card.blue { border-right-color: var(--blue); }
+
+    .info-card .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .info-card.default .card-title { color: var(--primary); }
+    .info-card.accent .card-title { color: var(--accent); }
+    .info-card.green .card-title { color: var(--green); }
+    .info-card.red .card-title { color: var(--red); }
+    .info-card.blue .card-title { color: var(--blue); }
+
+    .info-card p, .info-card li {
+      font-size: 0.82rem;
+      line-height: 2;
+      color: #374151;
+    }
+
+    .info-card ul {
+      padding-right: 6px;
+      list-style: none;
+    }
+
+    .info-card ul li::before {
+      content: "• ";
+      color: var(--primary);
+    }
+
+    .info-card.accent ul li::before { color: var(--accent); }
+    .info-card.green ul li::before { color: var(--green); }
+    .info-card.red ul li::before { color: var(--red); }
+    .info-card.blue ul li::before { color: var(--blue); }
+
+    /* FULL WIDTH CARD */
+    .full-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      border-right: 4px solid var(--primary);
+    }
+
+    .full-card .card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .full-card p {
+      font-size: 0.82rem;
+      line-height: 2.1;
+      color: #374151;
+    }
+
+    .full-card.accent { border-right-color: var(--accent); }
+    .full-card.accent .card-title { color: var(--accent); }
+
+    /* TAGS */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+
+    .tag-purple { background: var(--primary-light); color: var(--primary); border-color: var(--primary-mid); }
+    .tag-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .tag-green { background: var(--green-light); color: #065f46; border-color: #6ee7b7; }
+    .tag-red { background: var(--red-light); color: #991b1b; border-color: #fca5a5; }
+    .tag-blue { background: var(--blue-light); color: #1e40af; border-color: #93c5fd; }
+
+    /* QUICK FACTS */
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 400px) {
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+    }
+
+    .qf-box {
+      background: white;
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qf-box .qf-icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .qf-box .qf-label { font-size: 0.67rem; color: var(--text-muted); margin-bottom: 2px; }
+    .qf-box .qf-value { font-size: 0.78rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+    /* MNEMONIC */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px dashed #d97706;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mnemonic-box .mnemonic-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mnemonic-box .mnemonic-text {
+      font-size: 0.84rem;
+      line-height: 2.1;
+      color: #78350f;
+    }
+
+    .mnemonic-highlight {
+      background: #d97706;
+      color: white;
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: inline-block;
+      margin: 2px;
+    }
+
+    /* MISC ROW */
+    .misc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .misc-row { grid-template-columns: 1fr; }
+    }
+
+    .misc-card {
+      background: white;
+      border-radius: 11px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.8rem;
+      line-height: 1.9;
+    }
+
+    .misc-card .mc-title {
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .misc-card p, .misc-card span {
+      color: #374151;
+    }
+
+    .mrakabat-card {
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .mrakabat-card .mc-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mrakabat-card .tags-wrap { margin-top: 0; }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-mid), transparent);
+      margin: 14px 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 24px;
+    }
+
+    /* Scrollbar hide */
+    ::-webkit-scrollbar { height: 4px; width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--primary-mid); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <button class="tab-btn active" onclick="showTab('zaranbad')">🌱 زرنباد</button>
+  <button class="tab-btn" onclick="showTab('zarawand')">🌿 زراوند مدحرج</button>
+  <button class="tab-btn" onclick="showTab('zafran')">🌸 زعفران</button>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="comparison-section">
+  <div class="section-heading">⚖️ تینوں ادویہ کا موازنہ</div>
+  <div class="comparison-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-name">زرنباد</span></td>
+          <td><span class="badge badge-warm">گرم ۲ خشک ۳</span></td>
+          <td><span class="badge badge-benefit">کاسر ریاح، مقوی جگر</span></td>
+          <td><span class="badge badge-harm">مصدع</span></td>
+          <td>۱ تا ۳ ماشہ</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-name">زراوند مدحرج</span></td>
+          <td><span class="badge badge-warm">گرم ۲ خشک ۲</span></td>
+          <td><span class="badge badge-benefit">مسہل بلغم</span></td>
+          <td><span class="badge badge-harm">یبوست اعصاب</span></td>
+          <td>۳ تا ۵ ماشہ</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-name">زعفران</span></td>
+          <td><span class="badge badge-warm">گرم ۲ خشک ۱</span></td>
+          <td><span class="badge badge-benefit">مفرح، اصلاح ادویہ</span></td>
+          <td><span class="badge badge-harm">مضعف گردہ و اشتہا</span></td>
+          <td>۱ تا ۲ ماشہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CONTENT AREA -->
+<div class="content-area">
+
+  <!-- ==================== TAB 1: ZARANBAD ==================== -->
+  <div class="tab-panel active" id="tab-zaranbad">
+
+    <div class="drug-header">
+      <h2>🌱 زرنباد</h2>
+      <div class="latin">Curcuma zedoaria Rosc | C. Zerumbet Koenig</div>
+      <div class="latin">Family: Scitaminaceae &nbsp;|&nbsp; EN: Zedoary</div>
+      <div class="names-row">
+        <span class="name-tag">مراٹھی: کچور</span>
+        <span class="name-tag">ہندی: کچور، نرکچور</span>
+        <span class="name-tag">بنگالی: شٹی، آکنگی</span>
+        <span class="name-tag">عربی: عرق الکافور</span>
+        <span class="name-tag">سنسکرت: کرچورا</span>
+      </div>
+    </div>
+
+    <!-- Quick Facts -->
+    <div class="quick-facts">
+      <div class="qf-box">
+        <div class="qf-icon">🌡️</div>
+        <div class="qf-label">مزاج</div>
+        <div class="qf-value">گرم ۲ خشک ۳</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">✅</div>
+        <div class="qf-label">نفع خاص</div>
+        <div class="qf-value">کاسر ریاح مقوی جگر</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚖️</div>
+        <div class="qf-label">خوراک</div>
+        <div class="qf-value">۱ تا ۳ ماشہ</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚠️</div>
+        <div class="qf-label">مضر</div>
+        <div class="qf-value">مصدع (سردرد)</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔄</div>
+        <div class="qf-label">مصلح</div>
+        <div class="qf-value">گل بنفشہ صندل</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔁</div>
+        <div class="qf-label">بدل</div>
+        <div class="qf-value">ایک قسم دوسرے کی</div>
+      </div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="full-card">
+      <div class="card-title">🔍 ماہیت — یہ کیا ہے؟</div>
+      <p>
+        زرنباد ایک پودے کی <strong>جڑ</strong> ہے جو <strong>ہلدی سے ملتی جلتی</strong> ہے۔ اس کی <strong>دو قسمیں</strong> ہیں:
+      </p>
+      <div class="tags-wrap" style="margin-top: 10px;">
+        <span class="tag tag-purple">قسم ۱: کچور — چھوٹی، تیز بو، سالم جوش دے کر خشک</span>
+        <span class="tag tag-amber">قسم ۲: نرکچور / کپور کچری — بڑی، لمبی، ٹکڑے کر کے خشک</span>
+      </div>
+      <p style="margin-top: 8px;">دونوں کا مزاج اور اثر تقریباً ایک جیسا ہے۔</p>
+    </div>
+
+    <!-- Afaal -->
+    <div class="full-card">
+      <div class="card-title">⚡ افعال — کیا کرتی ہے؟</div>
+      <div class="tags-wrap">
+        <span class="tag tag-purple">کاسر ریاح (گیس توڑے)</span>
+        <span class="tag tag-purple">مفتح سدد (رکاوٹ کھولے)</span>
+        <span class="tag tag-amber">مفرح قلب و دماغ</span>
+        <span class="tag tag-amber">مقوی معدہ و جگر</span>
+        <span class="tag tag-green">مطیب دہن (منہ خوشبودار)</span>
+        <span class="tag tag-green">منفث بلغم</span>
+        <span class="tag tag-blue">مدر بول و حیض</span>
+        <span class="tag tag-blue">مقوی باہ</span>
+        <span class="tag tag-red">محلل اورام (ورم گھلائے)</span>
+        <span class="tag tag-red">جالی (میل صاف کرے)</span>
+      </div>
+    </div>
+
+    <!-- Mnemonic -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🧠 یاد رکھنے کا آسان طریقہ — Mnemonic</div>
+      <div class="mnemonic-text">
+        <strong>جملہ یاد کریں:</strong><br/>
+        <span class="mnemonic-highlight">ک</span>اسر ریاح &nbsp;
+        <span class="mnemonic-highlight">م</span>قوی جگر &nbsp;
+        <span class="mnemonic-highlight">ج</span>الی &nbsp;
+        <span class="mnemonic-highlight">م</span>طیب دہن &nbsp;
+        <span class="mnemonic-highlight">ب</span>لغم نکالے
+        <br/><br/>
+        <strong>🔑 یاد رکھیں:</strong> زرنباد = <strong>ز</strong>ور سے <strong>ر</strong>یاح توڑے + <strong>ن</strong>ور دے قلب کو + <strong>ب</strong>لغم نکالے + <strong>ا</strong>ورام گھلائے + <strong>د</strong>ہن مہکائے
+        <br/><br/>
+        <strong>🌟 خاص حافظہ نکتہ:</strong> زرنباد کو یاد رکھیں <em>"زرد ہلدی جیسی جڑ — گیس توڑے، جگر مضبوط کرے"</em>
+        <br/><br/>
+        <strong>مصدع یاد کریں:</strong> "زرنباد زیادہ کھاؤ تو <em>سر درد</em> لاؤ" → اس لیے مصلح چاہیے: گل بنفشہ + صندل (ٹھنڈک دینے والے)
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="full-card">
+      <div class="card-title">💊 استعمال — کہاں کام آتی ہے؟</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+        <div style="background: var(--primary-light); border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: var(--primary);">🧪 اندرونی</strong><br/>
+          • معجونوں میں شامل (دل، جگر، معدہ)<br/>
+          • بچوں کے سفوف میں<br/>
+          • کھانسی و دمہ بلغمی میں<br/>
+          • منہ میں چبائیں — بدبو دور
+        </div>
+        <div style="background: #fef3c7; border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: #92400e;">🩺 بیرونی</strong><br/>
+          • ضماد — اورام و درد پر<br/>
+          • طلاء — جرب و کلف پر<br/>
+          • (چپچپا پن صاف کرے)
+        </div>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="mrakabat-card">
+      <div class="mc-title">📜 مشہور مرکبات</div>
+      <div class="tags-wrap">
+        <span class="tag tag-blue">سفوف چٹکی</span>
+        <span class="tag tag-blue">معجون چوب چینی</span>
+        <span class="tag tag-blue">روغن سرخ</span>
+        <span class="tag tag-blue">جوارش فواکہ</span>
+        <span class="tag tag-blue">جوارش عنبری</span>
+        <span class="tag tag-blue">حب کبد نوشادری</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TAB 2: ZARAWAND ==================== -->
+  <div class="tab-panel" id="tab-zarawand">
+
+    <div class="drug-header" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%);">
+      <h2>🌿 زراوند مدحرج</h2>
+      <div class="latin">Aristolochia rotunda Linn</div>
+      <div class="latin">Family: Aristolochiaceae &nbsp;|&nbsp; EN: Round Aristolochia</div>
+      <div class="names-row">
+        <span class="name-tag">فارسی: زراوند گرد</span>
+        <span class="name-tag">ہندی: گول زراوند</span>
+        <span class="name-tag">عربی: زراوند مدحرج</span>
+      </div>
+    </div>
+
+    <!-- Quick Facts -->
+    <div class="quick-facts">
+      <div class="qf-box">
+        <div class="qf-icon">🌡️</div>
+        <div class="qf-label">مزاج</div>
+        <div class="qf-value">گرم ۲ خشک ۲</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">✅</div>
+        <div class="qf-label">نفع خاص</div>
+        <div class="qf-value">مسہل بلغم</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚖️</div>
+        <div class="qf-label">خوراک</div>
+        <div class="qf-value">۳ تا ۵ ماشہ</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚠️</div>
+        <div class="qf-label">مضر</div>
+        <div class="qf-value">یبوست اعصاب</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔄</div>
+        <div class="qf-label">مصلح</div>
+        <div class="qf-value">روغن بنفشہ روغن کدو</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔁</div>
+        <div class="qf-label">بدل</div>
+        <div class="qf-value">زراوند طویل، ریوند چینی</div>
+      </div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="full-card" style="border-right-color: var(--green);">
+      <div class="card-title" style="color: var(--green);">🔍 ماہیت — یہ کیا ہے؟</div>
+      <p>
+        یہ ایک پودے کی <strong>گول جڑ</strong> ہے۔ حجم میں <strong>فندق (hazelnut) کے برابر</strong> یا تھوڑی چھوٹی بڑی، چپٹی ہوتی ہے۔
+      </p>
+      <div class="tags-wrap" style="margin-top: 8px;">
+        <span class="tag tag-amber">باہر سے: زرد رنگ</span>
+        <span class="tag tag-red">اندر سے: سرخی مائل</span>
+        <span class="tag tag-green">زیادہ مستعمل: مدحرج (گول)</span>
+      </div>
+      <p style="margin-top: 8px; font-size: 0.8rem; color: #6b7280;">نوٹ: زراوند کی دونوں قسموں کے افعال تقریباً ایک جیسے ہیں لیکن مدحرج زیادہ استعمال ہوتی ہے۔</p>
+    </div>
+
+    <!-- Afaal -->
+    <div class="full-card" style="border-right-color: var(--green);">
+      <div class="card-title" style="color: var(--green);">⚡ افعال — کیا کرتی ہے؟</div>
+      <div class="tags-wrap">
+        <span class="tag tag-green">محلل (ورم گھلائے)</span>
+        <span class="tag tag-green">ملطف (لطیف کرے)</span>
+        <span class="tag tag-green">مفتح (رکاوٹ کھولے)</span>
+        <span class="tag tag-purple">مخرج بلغم</span>
+        <span class="tag tag-purple">مسہل بلغم ⭐</span>
+        <span class="tag tag-amber">جالی</span>
+        <span class="tag tag-amber">مسکن (درد ٹھیک کرے)</span>
+        <span class="tag tag-blue">منبت لحم (گوشت اگائے)</span>
+        <span class="tag tag-blue">مدر حیض</span>
+        <span class="tag tag-red">مقوی باہ</span>
+      </div>
+    </div>
+
+    <!-- Mnemonic -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🧠 یاد رکھنے کا آسان طریقہ — Mnemonic</div>
+      <div class="mnemonic-text">
+        <strong>زراوند = گول جڑ → گول کام کرتی ہے (ہر طرف سے فائدہ)</strong>
+        <br/><br/>
+        <strong>🔑 MMJMM یاد کریں:</strong><br/>
+        <span class="mnemonic-highlight">م</span>حلل &nbsp;
+        <span class="mnemonic-highlight">م</span>لطف &nbsp;
+        <span class="mnemonic-highlight">ج</span>الی &nbsp;
+        <span class="mnemonic-highlight">م</span>سہل بلغم &nbsp;
+        <span class="mnemonic-highlight">م</span>دحرج (گول)
+        <br/><br/>
+        <strong>🌟 نفع خاص یاد کریں:</strong> "زراوند <em>مدحرج</em> = <em>بلغم کا مسہل</em>" → مدحرج (گول) = بلغم کو گول کر کے نکالے!
+        <br/><br/>
+        <strong>مضر یاد کریں:</strong> "زراوند اعصاب کو خشک (یابس) کر دیتی ہے" → اس لیے مصلح تیل ہیں: روغن بنفشہ + روغن کدو (چکنائی دینے والے)
+        <br/><br/>
+        <strong>خوراک یاد کریں:</strong> زراوند = زیادہ خوراک (۳ تا ۵ ماشہ) — زرنباد سے زیادہ!
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="full-card" style="border-right-color: var(--green);">
+      <div class="card-title" style="color: var(--green);">💊 استعمال — کہاں کام آتی ہے؟</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+        <div style="background: var(--green-light); border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: #065f46;">🧪 اندرونی</strong><br/>
+          • امراض بلغمی میں<br/>
+          • پرانی کھانسی، دمہ<br/>
+          • ادرار حیض<br/>
+          • مقوی باہ مرکبات میں
+        </div>
+        <div style="background: #fef3c7; border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: #92400e;">🩺 بیرونی</strong><br/>
+          • مرہم — قروح خبیثہ میں<br/>
+          • ضماد — ذات الجنب، نقرس<br/>
+          • عرق النساء، وجع الورک<br/>
+          • ورم طحال و جگر
+        </div>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="mrakabat-card">
+      <div class="mc-title" style="color: var(--green);">📜 مشہور مرکبات</div>
+      <div class="tags-wrap">
+        <span class="tag tag-green">مرہم مقل</span>
+        <span class="tag tag-green">تریاق فاروق</span>
+        <span class="tag tag-green">معجون مروح الارواح</span>
+        <span class="tag tag-green">دوائے ٹکور</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TAB 3: ZAFRAN ==================== -->
+  <div class="tab-panel" id="tab-zafran">
+
+    <div class="drug-header" style="background: linear-gradient(135deg, #78350f 0%, #d97706 100%);">
+      <h2>🌸 زعفران</h2>
+      <div class="latin">Crocus sativus Linn</div>
+      <div class="latin">Family: Iridaceae &nbsp;|&nbsp; EN: Saffron</div>
+      <div class="names-row">
+        <span class="name-tag">عربی: زعفران، کرکم</span>
+        <span class="name-tag">فارسی: کرکیماس</span>
+        <span class="name-tag">ہندی: کیسر، کم کم</span>
+        <span class="name-tag">سنسکرت: کمکما</span>
+        <span class="name-tag">بنگالی: جعفران</span>
+      </div>
+    </div>
+
+    <!-- Quick Facts -->
+    <div class="quick-facts">
+      <div class="qf-box">
+        <div class="qf-icon">🌡️</div>
+        <div class="qf-label">مزاج</div>
+        <div class="qf-value">گرم ۲ خشک ۱</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">✅</div>
+        <div class="qf-label">نفع خاص</div>
+        <div class="qf-value">مفرح، اصلاح ادویہ</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚖️</div>
+        <div class="qf-label">خوراک</div>
+        <div class="qf-value">۱ تا ۲ ماشہ</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">⚠️</div>
+        <div class="qf-label">مضر</div>
+        <div class="qf-value">گردہ و اشتہا کمزور</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔄</div>
+        <div class="qf-label">مصلح</div>
+        <div class="qf-value">انیسون، سکنجبین، زرشک</div>
+      </div>
+      <div class="qf-box">
+        <div class="qf-icon">🔁</div>
+        <div class="qf-label">بدل</div>
+        <div class="qf-value">تج قلمی، قسط</div>
+      </div>
+    </div>
+
+    <!-- Mahiyat -->
+    <div class="full-card" style="border-right-color: var(--accent);">
+      <div class="card-title" style="color: var(--accent);">🔍 ماہیت — یہ کیا ہے؟</div>
+      <p>
+        زعفران <strong>پھول کے اندر کے ریشے</strong> ہیں۔ رنگ <strong>شوخ سرخ زردی مائل</strong>، خوشبو تیز اور مزہ تلخ خوشبودار۔
+      </p>
+      <div class="tags-wrap" style="margin-top: 8px;">
+        <span class="tag tag-amber">پانی میں حل = گہرا زرد رنگ</span>
+        <span class="tag tag-red">پھول: کُسم جیسا</span>
+        <span class="tag tag-purple">جڑ: پیاز جیسی</span>
+      </div>
+      <p style="margin-top: 8px; font-size: 0.79rem; color: #374151;">
+        <strong>پیداوار:</strong> کشمیر، اسپین، چین، فرانس، اٹلی، ایران، ترکی — <strong>بہترین: اسپین کا</strong>
+      </p>
+    </div>
+
+    <!-- Afaal -->
+    <div class="full-card" style="border-right-color: var(--accent);">
+      <div class="card-title" style="color: var(--accent);">⚡ افعال — کیا کرتی ہے؟</div>
+      <div class="tags-wrap">
+        <span class="tag tag-amber">قابض</span>
+        <span class="tag tag-amber">محلل</span>
+        <span class="tag tag-amber">جالی</span>
+        <span class="tag tag-red">مقوی اعضائے رئیسہ ⭐</span>
+        <span class="tag tag-red">مقوی بدن</span>
+        <span class="tag tag-purple">محرک باہ</span>
+        <span class="tag tag-purple">مفرح قلب و دماغ ⭐</span>
+        <span class="tag tag-green">مدر بول و حیض</span>
+        <span class="tag tag-blue">دوا کا اثر جلد دل تک پہنچائے ⭐</span>
+      </div>
+    </div>
+
+    <!-- Mnemonic -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🧠 یاد رکھنے کا آسان طریقہ — Mnemonic</div>
+      <div class="mnemonic-text">
+        <strong>زعفران = سنہری ریشہ → سنہرے کام</strong>
+        <br/><br/>
+        <strong>🔑 "قمح" یاد کریں:</strong><br/>
+        <span class="mnemonic-highlight">ق</span>ابض &nbsp;
+        <span class="mnemonic-highlight">م</span>قوی اعضائے رئیسہ &nbsp;
+        <span class="mnemonic-highlight">ح</span>یض مدر &nbsp; + مفرح، محلل، جالی
+        <br/><br/>
+        <strong>🌟 نفع خاص یاد کریں:</strong> "زعفران = دوا کا <em>ڈاکیہ</em>" — دوسری دواؤں کا اثر جلد دل و دماغ تک پہنچاتی ہے!
+        <br/><br/>
+        <strong>مضر یاد کریں:</strong> زعفران مہنگی → گردہ کمزور کرے، اشتہا کم کرے → مصلح: <em>ٹھنڈی اور کھٹی چیزیں</em> (انیسون، سکنجبین، زرشک)
+        <br/><br/>
+        <strong>خوراک یاد کریں:</strong> زعفران مہنگی = کم خوراک (۱ تا ۲ ماشہ) — تینوں میں سب سے کم!
+        <br/><br/>
+        <strong>🌍 یاد رکھیں:</strong> "زعفران کا بہترین — اسپین کا، دوسرا کشمیر کا"
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="full-card" style="border-right-color: var(--accent);">
+      <div class="card-title" style="color: var(--accent);">💊 استعمال — کہاں کام آتی ہے؟</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+        <div style="background: #fef3c7; border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: #92400e;">🧪 اندرونی</strong><br/>
+          • دل و دماغ کو تقویت<br/>
+          • دوسری دواؤں کے ساتھ<br/>
+          • ضعف باہ کے مرکبات<br/>
+          • ادرار حیض
+        </div>
+        <div style="background: #fce7f3; border-radius: 9px; padding: 9px; font-size: 0.79rem; line-height: 1.9;">
+          <strong style="color: #9d174d;">🩺 بیرونی</strong><br/>
+          • ضماد — ورم جگر و رحم<br/>
+          • آنکھوں میں — ضعف بصر<br/>
+          • احلیل میں — پیشاب جاری کرے
+        </div>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="mrakabat-card" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+      <div class="mc-title" style="color: #92400e;">📜 مشہور مرکبات</div>
+      <div class="tags-wrap">
+        <span class="tag tag-amber">دواء الکرکم</span>
+        <span class="tag tag-amber">جوارش جالینوس</span>
+        <span class="tag tag-amber">مفرح یاقوتی سادہ</span>
+        <span class="tag tag-amber">دواء المسک معتدل سادہ</span>
+        <span class="tag tag-amber">معجون دبیدالورد</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- FINAL COMPARISON MNEMONIC -->
+  <div class="mnemonic-box" style="background: linear-gradient(135deg, #ede9fe, #dbeafe); border-color: var(--primary);">
+    <div class="mnemonic-title" style="color: var(--primary);">🧠 تینوں ادویہ ایک ساتھ یاد کریں</div>
+    <div class="mnemonic-text" style="color: #1e1b4b;">
+      <strong>جملہ:</strong> <em>"زرنباد ریاح توڑے، زراوند بلغم نکالے، زعفران دل کو تازہ کرے"</em>
+      <br/><br/>
+      <strong>مزاج فرق یاد کریں:</strong><br/>
+      <span class="mnemonic-highlight">زرنباد</span> گرم۲ خشک<strong>۳</strong> → سب سے خشک (جڑی بوٹی)<br/>
+      <span class="mnemonic-highlight">زراوند</span> گرم۲ خشک<strong>۲</strong> → درمیانی خشک (گول جڑ)<br/>
+      <span class="mnemonic-highlight">زعفران</span> گرم۲ خشک<strong>۱</strong> → سب سے کم خشک (ریشہ)<br/>
+      <br/>
+      <strong>خوراک فرق:</strong> زرنباد ۱-۳ → زعفران ۱-۲ → زراوند ۳-۵ (سب سے زیادہ)
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(tabName) {
+    // Hide all panels
+    document.querySelectorAll('.tab-panel').forEach(function(panel) {
+      panel.classList.remove('active');
+    });
+    // Remove active from all buttons
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    // Show selected panel
+    document.getElementById('tab-' + tabName).classList.add('active');
+    // Activate selected button
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
