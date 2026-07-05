@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – بادیان، بارتنگ، باوبڑنگ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f0f4f0;
+      color: #1a2a1a;
+      font-size: 17px;
+      line-height: 2.1;
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #1b6b3a 0%, #0f4425 100%);
+      color: #fff;
+      text-align: center;
+      padding: 30px 16px 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    header h1 { font-size: 2rem; font-weight: 700; position: relative; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    header p  { font-size: 0.9rem; opacity: 0.88; margin-top: 6px; position: relative; letter-spacing: 0.5px; }
+
+    /* ===== TAB BAR ===== */
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 3px solid #c8e0cc;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #e8f4eb;
+      border: 2px solid #a8d4b0;
+      color: #1b4d2a;
+      border-radius: 30px;
+      padding: 8px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #1b6b3a; color: #fff; border-color: #1b6b3a;
+      box-shadow: 0 3px 10px rgba(27,107,58,0.35);
+    }
+
+    /* ===== LAYOUT ===== */
+    .container { max-width: 820px; margin: 0 auto; padding: 18px 14px 36px; }
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    /* ===== HERO CARD ===== */
+    .hero-card {
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #2e8b47, #1b5c2e); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #2e6b8b, #1b3f5c); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #7a3520, #4a1f10); }
+
+    .hero-card .drug-name-urdu { font-size: 2.4rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en   { font-size: 0.84rem; opacity: 0.9; direction: ltr; font-family: Georgia, serif; margin-bottom: 3px; }
+    .hero-card .drug-name-bn   { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.22);
+      border-radius: 20px; padding: 4px 16px; font-size: 0.76rem;
+      margin-top: 10px; font-family: Georgia, serif; letter-spacing: 0.3px;
+    }
+
+    /* ===== QUICK SUMMARY ===== */
+    .quick-summary {
+      background: linear-gradient(135deg, #ffffff, #f5fdf7);
+      border-radius: 18px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.09); border: 2px dashed #b8dfc0;
+    }
+    .quick-summary h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; text-align: center; color: #1b4d2a; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px dotted #c0ddc8; font-size: 0.92rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #5a8a68; font-weight: 600; }
+    .summary-row .s-val   { font-weight: 700; color: #1a2a1a; }
+
+    /* ===== INFO CARD ===== */
+    .info-card {
+      background: #fff; border-radius: 18px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #2e8b47; }
+    .drug-2 .info-card { border-right-color: #2e6b8b; }
+    .drug-3 .info-card { border-right-color: #7a3520; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px; flex-direction: row-reverse; justify-content: flex-end;
+    }
+    .info-card h2 .icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+      font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+    }
+    .drug-1 .info-card h2 .icon { background: #2e8b47; }
+    .drug-2 .info-card h2 .icon { background: #2e6b8b; }
+    .drug-3 .info-card h2 .icon { background: #7a3520; }
+
+    .info-card p { color: #2a3a2a; font-size: 0.97rem; line-height: 2.2; }
+
+    /* ===== NAMES GRID ===== */
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 4px; }
+    .name-chip {
+      background: #f7fbf8; border-radius: 12px; padding: 9px 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #daeede;
+    }
+    .name-chip .lang { font-size: 0.68rem; color: #7aaa88; font-weight: 700; display: block; }
+    .name-chip .val  { font-size: 0.95rem; color: #1a2a1a; font-weight: 600; display: block; }
+
+    /* ===== TAGS ===== */
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag {
+      border-radius: 20px; padding: 5px 16px;
+      font-size: 0.86rem; font-weight: 600; display: inline-block;
+    }
+    .drug-1 .tag { background: #e4f5ea; color: #1b5c30; border: 1px solid #a8d8b5; }
+    .drug-2 .tag { background: #e2eff8; color: #1b3f5c; border: 1px solid #a8c8e0; }
+    .drug-3 .tag { background: #f8ede8; color: #6b2010; border: 1px solid #d8a898; }
+
+    /* ===== HIGHLIGHT BOXES ===== */
+    .highlight-box {
+      border-radius: 13px; padding: 13px 15px; margin-top: 10px;
+      font-size: 0.94rem; line-height: 2.1;
+    }
+    .highlight-green  { background: #e8f7ee; border-right: 4px solid #2e8b47; color: #1a4d28; }
+    .highlight-blue   { background: #e5f0f8; border-right: 4px solid #2e6b8b; color: #0d3050; }
+    .highlight-yellow { background: #fffbea; border-right: 4px solid #e6a817; color: #5a3e00; }
+    .highlight-red    { background: #fdecea; border-right: 4px solid #c0392b; color: #7a1a10; }
+    .highlight-brown  { background: #f5ede0; border-right: 4px solid #8b5e2e; color: #4a2e0a; }
+    .highlight-purple { background: #ede8f8; border-right: 4px solid #6a3d9a; color: #3a1070; }
+    .highlight-teal   { background: #e4f4f4; border-right: 4px solid #1a8a8a; color: #0d4848; }
+
+    /* ===== MZAJ BADGE ===== */
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 9px 24px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 6px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #3498db, #1a5c8b); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #e67e22, #c0392b); }
+
+    /* ===== WARNING ===== */
+    .warning-card {
+      background: #fff8e6; border-right: 5px solid #e6a817;
+      border-radius: 13px; padding: 14px 16px; font-size: 0.93rem;
+      line-height: 2.1; color: #5a3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 5px; font-size: 1rem; }
+
+    /* ===== MEMORY TIP ===== */
+    .memory-tip {
+      background: linear-gradient(135deg, #fffde7, #fff8e1);
+      border-radius: 14px; padding: 14px 16px; margin-top: 10px;
+      border: 2px solid #ffe082; font-size: 0.89rem; color: #4a3200; line-height: 2.1;
+    }
+    .memory-tip .tip-title {
+      font-weight: 700; font-size: 0.94rem; color: #c87000; margin-bottom: 5px;
+    }
+
+    /* ===== MURAKKAB CHIPS ===== */
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 15px; font-size: 0.86rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #d0edda; color: #1a5c30; }
+    .drug-2 .murakkab-chip { background: #d0e4f0; color: #1a3f5c; }
+    .drug-3 .murakkab-chip { background: #f0d8d0; color: #6b2010; }
+
+    /* ===== CHEM LIST ===== */
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px; flex-direction: row-reverse;
+      padding: 8px 0; border-bottom: 1px dotted #d8e8d8;
+      font-size: 0.94rem; line-height: 2;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 5px;
+      font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+    }
+    .drug-1 .chem-list .num { background: #2e8b47; }
+    .drug-2 .chem-list .num { background: #2e6b8b; }
+    .drug-3 .chem-list .num { background: #7a3520; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-box {
+      background: #edf7f0;
+      border-radius: 20px; padding: 20px 12px 24px;
+      margin-bottom: 24px;
+      border: 2px solid #c0ddc8;
+    }
+    .compare-box .cb-title {
+      font-size: 1.2rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #1b4d2a; direction: rtl;
+    }
+    .cb-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.4fr 1fr 1fr;
+      background: linear-gradient(135deg, #1b6b3a, #0f4425);
+      padding: 14px 10px;
+      direction: rtl;
+      gap: 4px;
+    }
+    .cb-header span {
+      color: #fff; font-weight: 700; font-size: 0.92rem;
+      text-align: center; line-height: 1.8;
+    }
+    .cb-header span:first-child { text-align: right; padding-right: 4px; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.4fr 1fr 1fr;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+      border-bottom: 1px solid #e4f0e8;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f3faf5; }
+    .cb-row span { font-size: 0.88rem; text-align: center; line-height: 1.9; color: #1a2a1a; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1.05rem; color: #1b4d2a; padding-right: 4px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748; color: white; text-align: center;
+      padding: 22px; font-size: 0.9em; font-family: sans-serif;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.9rem; }
+      header h1 { font-size: 1.55rem; }
+      .tab-btn { font-size: 0.87rem; padding: 7px 14px; }
+      .cb-header, .cb-row { grid-template-columns: 1.2fr 0.9fr 1.3fr 0.9fr 0.9fr; }
+      .cb-header span, .cb-row span { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 مفردات</h1>
+  <p>ادویہ مفردہ – آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug1', this)">🌿 بادیان</button>
+  <button class="tab-btn" onclick="showDrug('drug2', this)">🍃 بارتنگ</button>
+  <button class="tab-btn" onclick="showDrug('drug3', this)">🫘 باوبڑنگ</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span>
+        <span>مزاج</span>
+        <span>نفع خاص</span>
+        <span>مضر</span>
+        <span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">بادیان</span>
+        <span>گرم خشک (۲)</span>
+        <span>کاسرِ ریاح، ضعفِ ہضم</span>
+        <span>گردہ، صداع</span>
+        <span>۵–۷ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">بارتنگ</span>
+        <span>سرد خشک (۲)</span>
+        <span>قابض، حابس الدم</span>
+        <span>پھیپھڑے، طحال</span>
+        <span>۵–۷ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">باوبڑنگ</span>
+        <span>گرم خشک (۲)</span>
+        <span>قاتلِ کرمِ شکم</span>
+        <span>گرم مزاج، پھیپھڑے</span>
+        <span>۳–۵ ماشہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 1: بادیان ===== -->
+  <div id="drug1" class="drug-section drug-1 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">بادیان</div>
+      <div class="drug-name-en">Fennel Seed</div>
+      <div class="drug-name-bn">B.N.: Foeniculum vulgare Mill.</div>
+      <div class="family-badge">Family: Umbelliferae (Apiaceae)</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2><span style="font-family:sans-serif">⚡</span> ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">کاسرِ ریاح، ضعفِ ہضم و سدد جگر</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۵ سے ۷ ماشہ (≈ ۵–۷ گرام)</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">سکنجبین اور دھنیا</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">انیسون (Aniseed)</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">گردہ، گرم مزاج میں سردرد</span></div>
+    </div>
+
+    <!-- نام -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">سونف</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">مدھوریکا، شلویا</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">وریالی</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">رازیانج</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">بادیان</span></div>
+        <div class="name-chip"><span class="lang">مراٹھی</span><span class="val">بڈی شیپ</span></div>
+      </div>
+    </div>
+
+    <!-- ماہیت -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌱</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        بادیان ایک مشہور بوٹی کے <strong>تخم (بیج)</strong> ہیں۔<br>
+        ▪ شکل: <strong>چھوٹے، لمبوترے</strong><br>
+        ▪ رنگ: <strong>ہلکا سبز یا مائل بہ زرد</strong><br>
+        ▪ دھاریاں: لمبائی میں بنی ہوتی ہیں<br>
+        ▪ بو: <strong>تیز اور خوشبودار</strong><br>
+        ▪ ذائقہ: <strong>شیریں اور قدرے تلخ</strong>
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title"><span style="font-family:sans-serif">💡</span> یاد کریں</div>
+        "لمبوترا + سبزی مائل + خوشبودار + میٹھا تلخ = بادیان (سونف) !"
+      </div>
+    </div>
+
+    <!-- مزاج -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge"><span style="font-family:sans-serif">🔥</span> گرم و خشک – درجہ دوم</div>
+      <div class="highlight-box highlight-yellow" style="margin-top:12px;">
+        ⚠️ بعض اطباء کے نزدیک: <strong>گرم درجہ اول اور خشک درجہ دوم</strong> ہے — دونوں آراء یاد رکھیں۔
+      </div>
+    </div>
+
+    <!-- افعال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚡</span> افعال – کیا کیا کرتی ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">ہاضم</span>
+        <span class="tag">مقویِ معدہ</span>
+        <span class="tag">مدرِ بول و حیض</span>
+        <span class="tag">مقویِ بصر</span>
+        <span class="tag">جالی</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title"><span style="font-family:sans-serif">💡</span> ترکیب یاد کریں</div>
+        <strong>"کاسر محلل ہاضم مقوی — مدر بصر جالی"</strong><br>
+        (گیس توڑے + سوجن گھٹائے + ہضم کرے + معدہ مضبوط کرے + پیشاب–حیض لائے + نظر تیز کرے + صاف کرے)
+      </div>
+    </div>
+
+    <!-- استعمال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">💊</span> استعمال – کہاں کام آتی ہے؟</h2>
+
+      <div class="highlight-box highlight-green">
+        <strong>معدہ و آنتوں کے امراض:</strong><br>
+        نفخِ شکم (پیٹ کی گیس) ▪ دردِ شکم ▪ ضعفِ ہضم (بدہضمی) ▪ قے و متلی<br>
+        👉 سفوف، جوشاندہ یا عرق کی شکل میں پیتے ہیں
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:0;">
+        <strong>مدرِ بول و حیض:</strong><br>
+        ▪ احتباسِ بول (پیشاب بند ہو) → بادیان کھلائیں<br>
+        ▪ احتباسِ حیض (حیض بند ہو) → بادیان کھلائیں
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">👁️</span> نظر کی کمزوری اور موتیا (نزولِ الماء):</strong><br>
+        بادیان کا سفوف + مصری ملا کر کھلائیں — ابتدائی موتیے میں مفید
+      </div>
+
+      <div class="highlight-box highlight-teal" style="margin-top:0;">
+        <strong>جگر و تلی کے سدد (رکاوٹیں):</strong><br>
+        جالی اور محلل ہونے کی وجہ سے جگر اور تلی کی رکاوٹیں کھولتی ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">🤱</span> دودھ پلانے والی مائیں:</strong><br>
+        دودھ کی مقدار بڑھاتی ہے (رطوبتِ لبن میں اضافہ)
+      </div>
+    </div>
+
+    <!-- مضر، مصلح، بدل -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong><span style="font-family:sans-serif">🔴</span> گردوں کے لیے نقصاندہ ہو سکتی ہے</strong>
+        گرم مزاج والوں کو سردرد (صداع) پیدا کر سکتی ہے۔<br><br>
+        <strong>مصلح (نقصان دور کرنے والا):</strong> سکنجبین اور دھنیا<br>
+        <strong>بدل (متبادل):</strong> انیسون (Aniseed)
+      </div>
+    </div>
+
+    <!-- جدید تحقیق -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🔬</span> جدید سائنسی تحقیق</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <div><strong>اڑنے والا تیل (Volatile Oil)</strong> – اصل جوہرِ مؤثرہ</div></li>
+        <li><span class="num">۲</span> <div><strong>Anethole</strong> – تیل کا سب سے اہم جزو</div></li>
+        <li><span class="num">۳</span> <div><strong>Fenchone</strong> – دوسرا اہم جزو</div></li>
+        <li><span class="num">۴</span> <div><strong>Phytoestrogens</strong> – خواتین کے ہارمون متوازن کرتا ہے، دودھ بڑھاتا ہے</div></li>
+      </ul>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        <strong>کیسے کام کرتی ہے؟</strong><br>
+        Anethole آنتوں کے عضلات کو آرام دے کر اینٹھن اور گیس کا درد ختم کرتا ہے (Spasmolytic action)۔ جدید تحقیق نے اس کے اینٹی آکسیڈنٹ اور جگر کی حفاظت (Hepatoprotective) کے اثرات بھی ثابت کیے ہیں۔
+      </div>
+    </div>
+
+    <!-- مرکبات -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">عرقِ بادیان</span>
+        <span class="murakkab-chip">جوارشِ بادیان</span>
+        <span class="murakkab-chip">سفوفِ بادیان</span>
+        <span class="murakkab-chip">عرقِ مرکب مصفیٰ خون</span>
+        <span class="murakkab-chip">روغنِ بادیان</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ===== DRUG 2: بارتنگ ===== -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">بارتنگ</div>
+      <div class="drug-name-en">Cart Track Plant / Way Bread</div>
+      <div class="drug-name-bn">B.N.: Plantago major Linn.</div>
+      <div class="family-badge">Family: Plantaginaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2><span style="font-family:sans-serif">⚡</span> ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val"><span style="font-family:sans-serif">🧊</span> سرد و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قابض و حابس الدم</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">آبِ بارتنگ ۵–۷ تولہ / تخم ۵–۷ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">شہد</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">برگ بجائے تخم کے</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">پھیپھڑے اور طحال (تلی)</span></div>
+    </div>
+
+    <!-- نام -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">لسان الحمل، کثیر الاضلاع</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">بالتنگ، بارتنگ</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">بارتنگ</span></div>
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">کنٹرو</span></div>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title"><span style="font-family:sans-serif">💡</span> عربی نام کیوں؟</div>
+        اس کے پتے <strong>بھیڑ کی زبان</strong> جیسے ہوتے ہیں اس لیے عربی میں <strong>"لسان الحمل"</strong> (بھیڑ کی زبان) کہتے ہیں۔
+      </div>
+    </div>
+
+    <!-- ماہیت -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌿</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-blue">
+        ▪ پودا: <strong>۳ سے ۴ فٹ</strong> تک اونچا<br>
+        ▪ پتے: چوڑے، <strong>۴ سے ۶ انچ</strong> لمبے — بھیڑ کی زبان جیسے<br>
+        ▪ تخم: <strong>چھوٹے، سیاہ بنفشی مائل</strong><br>
+        ▪ دواءً مستعمل: <strong>پتے اور تخم دونوں</strong><br>
+        ▪ پیداوار: <strong>پنجاب، کشمیر اور بھوٹان</strong>
+      </div>
+      <div class="highlight-box highlight-teal" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">📚</span> تاریخی نکتہ:</strong><br>
+        بارتنگ کا استعمال <strong>عرب اطباء نے دریافت کیا</strong>۔ اس کی مشہور قسم <strong>اسپغول</strong> ہے جو عرب اطباء سے پہلے بھی مستعمل تھی، مگر بارتنگ کا استعمال عربی دور سے شروع ہوا۔
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title"><span style="font-family:sans-serif">💡</span> یاد کریں</div>
+        "بھیڑ کی زبان جیسے پتے + سیاہ بنفشی تخم + پنجاب کشمیر = بارتنگ!"
+      </div>
+    </div>
+
+    <!-- مزاج -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge"><span style="font-family:sans-serif">🧊</span> سرد و خشک – درجہ دوم</div>
+      <div class="highlight-box highlight-blue" style="margin-top:12px;">
+        ⚠️ یاد رہے: بارتنگ <strong>سرد و خشک</strong> ہے جبکہ بادیان اور باوبڑنگ <strong>گرم و خشک</strong> ہیں — یہ فرق امتحان میں آتا ہے!
+      </div>
+    </div>
+
+    <!-- افعال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">قابض</span>
+        <span class="tag">حابس الدم</span>
+        <span class="tag">مدرِ بول</span>
+        <span class="tag">معدل</span>
+        <span class="tag">مقوی جگر و گردہ</span>
+        <span class="tag">مسکنِ الم</span>
+        <span class="tag">مفتح سدد</span>
+      </div>
+    </div>
+
+    <!-- استعمال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-blue">
+        <strong><span style="font-family:sans-serif">🩸</span> خون بند کرنا (حابس الدم):</strong><br>
+        بارتنگ سبز کا نچوڑا پانی پلائیں:<br>
+        ▪ نکسیر (ناک سے خون) ▪ خونِ بواسیر ▪ کثرتِ حیض<br>
+        تخم بھی اسہال اور خونی اسہال بند کرنے میں مستعمل ہے
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">🫁</span> سل و دق (TB):</strong><br>
+        اندرونی استعمال میں سل و دق میں بھی مفید ہے
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">👂</span> کان کا درد:</strong><br>
+        برگِ بارتنگ کے جوشاندے سے بھپارا دیں <strong>یا</strong> پانی نچوڑ کر کان میں ٹپکائیں
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">🦷</span> دردِ دندان اور دردِ حلق:</strong><br>
+        بارتنگ کے پانی سے <strong>غرغرہ</strong> کرائیں — درد دور ہو گا
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:0;">
+        <strong><span style="font-family:sans-serif">🩹</span> گرم ورم (سوجن):</strong><br>
+        تسکینِ درد کے لیے بطور <strong>ضماد</strong> (لیپ) لگائیں
+      </div>
+    </div>
+
+    <!-- مضر -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong><span style="font-family:sans-serif">🔴</span> پھیپھڑوں اور طحال (تلی) کے لیے مضر ہے</strong>
+        ان کے مریضوں میں احتیاط سے استعمال کریں۔<br><br>
+        <strong>مصلح:</strong> شہد<br>
+        <strong>بدل:</strong> تخم کا بدل برگ (پتہ) ہے
+      </div>
+    </div>
+
+    <!-- مرکبات -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">سفوفِ طین</span>
+        <span class="murakkab-chip">عرقِ بارتنگ</span>
+        <span class="murakkab-chip">حبِ زہر مہرہ</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ===== DRUG 3: باوبڑنگ ===== -->
+  <div id="drug3" class="drug-section drug-3">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">باوبڑنگ</div>
+      <div class="drug-name-en">False Black Pepper / Embelia Fruit</div>
+      <div class="drug-name-bn">B.N.: Embelia ribes Burm. f.</div>
+      <div class="family-badge">Family: Myrsinaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2><span style="font-family:sans-serif">⚡</span> ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val"><span style="font-family:sans-serif">🔥</span> گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قاتلِ کرمِ شکم (پیٹ کے کیڑے)</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۳ سے ۵ ماشہ (بطورِ سفوف)</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">گوند کتیرا، دھنیا، روغنِ زیتون</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">کمبلہ (کمیلہ) یا تخمِ پپیتہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">گرم مزاج والے، پھیپھڑے</span></div>
+    </div>
+
+    <!-- نام -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">وایو بڈنگ، بڈنگ</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">وڈنگا، کرمگھنا</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">واؤڈنگ</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">برنج کابلی، برنج</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">باوبڑنگ، برنج کابلی</span></div>
+        <div class="name-chip"><span class="lang">مراٹھی</span><span class="val">واؤڈنگ، وایوڈنگ</span></div>
+      </div>
+    </div>
+
+    <!-- ماہیت -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🫘</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-brown">
+        باوبڑنگ ایک <strong>لکڑی دار جھاڑی</strong> کے خشک پھل (تخم) ہیں۔<br>
+        ▪ شکل و سائز: بالکل <strong>سیاہ مرچ</strong> جیسے — اسی لیے "فالس بلیک پیپر"<br>
+        ▪ رنگ: <strong>سرخی مائل سیاہ یا خاکی سیاہ</strong><br>
+        ▪ سطح پر: <strong>جھریاں اور دھاریاں</strong><br>
+        ▪ ذائقہ: <strong>ہلکا تیکھا، کسیلا اور تلخ</strong>
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title"><span style="font-family:sans-serif">💡</span> یاد کریں</div>
+        "سیاہ مرچ جیسا لیکن پیٹ کے کیڑوں کا دشمن = باوبڑنگ!"<br>
+        <em>(سنسکرت نام <strong>کرمگھنا</strong> = کیڑے مارنے والا — نام سے ہی یاد!)</em>
+      </div>
+    </div>
+
+    <!-- مزاج -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge"><span style="font-family:sans-serif">🔥</span> گرم و خشک – درجہ دوم</div>
+    </div>
+
+    <!-- افعال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">قاتلِ کرمِ شکم</span>
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">ہاضم</span>
+        <span class="tag">مخرجِ بلغم</span>
+        <span class="tag">مقویِ اعصاب</span>
+      </div>
+    </div>
+
+    <!-- استعمال -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-red">
+        <strong><span style="font-family:sans-serif">🪱</span> پیٹ کے کیڑے (نفع خاص):</strong><br>
+        کدو دانے (Tapeworms) اور گول کیڑے (Roundworms) ہلاک کر کے خارج کرتا ہے۔<br>
+        <br>
+        <strong>طریقۂ استعمال:</strong><br>
+        رات کو سوتے وقت سفوف دیں → صبح <strong>ملین دوا</strong> دیں → کیڑے نکل جائیں گے
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:0;">
+        <strong>نفخِ شکم و بدہضمی:</strong><br>
+        کاسرِ ریاح ہونے کی وجہ سے گیس، دردِ قولنج، بدہضمی اور بھوک کی کمی میں مستعمل
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:0;">
+        <strong>اعصابی و بلغمی امراض:</strong><br>
+        سستی، ریشہ (نزلہ) اور جوڑوں کے درد (وجع المفاصل) میں سفوف یا جوشاندہ فائدہ دیتا ہے
+      </div>
+    </div>
+
+    <!-- مضر -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong><span style="font-family:sans-serif">🔴</span> گرم مزاج والوں اور پھیپھڑوں کے لیے نقصاندہ</strong>
+        ان افراد میں احتیاط سے استعمال کریں۔<br><br>
+        <strong>مصلح:</strong> گوند کتیرا، دھنیا، روغنِ زیتون<br>
+        <strong>بدل:</strong> کمبلہ (کمیلہ) یا تخمِ پپیتہ
+      </div>
+    </div>
+
+    <!-- جدید تحقیق -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">🔬</span> جدید سائنسی تحقیق</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <div><strong>Embelin</strong> – اصل جوہرِ مؤثرہ (قلمی مادہ)</div></li>
+        <li><span class="num">۲</span> <div><strong>Embalic Acid</strong> – دوسرا اہم جزو</div></li>
+        <li><span class="num">۳</span> <div><strong>Fixed Oil</strong> – مستحکم روغن</div></li>
+      </ul>
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        <strong>Embelin کیسے کام کرتا ہے؟</strong><br>
+        آنتوں کے کیڑوں (خصوصاً Tapeworm) پر براہِ راست زہریلا اثر ڈال کر انہیں مفلوج اور ہلاک کرتا ہے — مگر انسانی آنتوں کے لیے <strong>بالکل محفوظ</strong> ہے۔
+      </div>
+      <div class="highlight-box highlight-green" style="margin-top:8px;">
+        جدید فارماکولوجی نے اس کے <strong>Antimicrobial، Anti-inflammatory اور Hepatoprotective</strong> اثرات بھی ثابت کیے ہیں۔
+      </div>
+    </div>
+
+    <!-- مرکبات -->
+    <div class="info-card">
+      <h2><span class="icon" style="font-family:sans-serif">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حبِّ کابلی</span>
+        <span class="murakkab-chip">سفوفِ دیدان</span>
+        <span class="murakkab-chip">اطریفلِ دیدان</span>
+        <span class="murakkab-chip">معجونِ نانخواہ</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

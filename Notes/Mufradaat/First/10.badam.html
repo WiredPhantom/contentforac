@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>مفردات – بادام اور بادام تلخ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background: #f7f6f1;
+    color: #2b2419;
+    font-size: 17px;
+    line-height: 2;
+    direction: rtl;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #1f4d3f 0%, #143329 100%);
+    color: #fff;
+    text-align: center;
+    padding: 30px 16px 24px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.25);
+  }
+  header h1 { font-size: 1.85rem; letter-spacing: 1px; font-weight: 700; }
+  header p { font-size: 0.9rem; opacity: 0.88; margin-top: 6px; }
+
+  /* ===== TABS ===== */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 12px;
+    background: #fff;
+    border-bottom: 3px solid #ddd5b8;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .tab-btn {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background: #f1ede0;
+    border: 2px solid #cfc6a4;
+    color: #3a2e1c;
+    border-radius: 30px;
+    padding: 9px 22px;
+    font-size: 1.02rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-weight: 600;
+  }
+  .tab-btn.active, .tab-btn:hover { background: #1f4d3f; color: #fff; border-color: #1f4d3f; }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 18px 14px 30px; }
+
+  .drug-section { display: none; }
+  .drug-section.active { display: block; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-box {
+    background: #ece8da;
+    border-radius: 18px;
+    padding: 18px 10px 22px;
+    margin-bottom: 24px;
+  }
+  .compare-box .cb-title {
+    font-size: 1.2rem; font-weight: 700; text-align: center;
+    margin-bottom: 14px; color: #2b2419;
+  }
+  .cb-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,0.10); }
+  .cb-colhead {
+    display: grid; grid-template-columns: 0.85fr 1fr 1fr;
+    background: #1f4d3f; padding: 12px 6px; gap: 4px;
+  }
+  .cb-colhead span { color: #fff; font-weight: 700; font-size: 0.92rem; text-align: center; }
+  .cb-row {
+    display: grid; grid-template-columns: 0.85fr 1fr 1fr;
+    padding: 10px 6px; gap: 4px;
+    border-bottom: 1px solid #eee4e4;
+    align-items: center;
+  }
+  .cb-row:last-child { border-bottom: none; }
+  .cb-row:nth-child(even) { background: #faf8f3; }
+  .cb-row .cb-label { font-size: 0.82rem; font-weight: 700; text-align: center; color: #555; }
+  .cb-row .cb-val { font-size: 0.8rem; text-align: center; line-height: 1.7; border-radius: 9px; padding: 6px 4px; }
+  .cb-val.sweet  { background: #fdf3de; color: #6b4d06; }
+  .cb-val.bitter { background: #fbe9ea; color: #7a1f26; }
+
+  /* ===== HERO ===== */
+  .hero-card {
+    border-radius: 18px; padding: 24px 20px 18px; margin-bottom: 18px;
+    text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.13); color: #fff;
+  }
+  .drug-sweet  .hero-card { background: linear-gradient(135deg, #c79a1e, #8a6308); }
+  .drug-bitter .hero-card { background: linear-gradient(135deg, #b8434b, #7a1f26); }
+  .hero-card .drug-name-urdu { font-size: 2.3rem; font-weight: 700; margin-bottom: 6px; }
+  .hero-card .drug-name-en { font-size: 0.82rem; opacity: 0.9; direction: ltr; font-family: Georgia, serif; }
+  .hero-card .drug-name-bn { font-size: 0.78rem; opacity: 0.8; font-family: Georgia, serif; margin-top: 2px; }
+  .hero-card .family-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+    margin-top: 9px; font-family: Georgia, serif;
+  }
+
+  /* ===== NAMES ===== */
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .name-chip {
+    background: #fff; border-radius: 12px; padding: 9px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+  }
+  .name-chip .lang { font-size: 0.7rem; color: #8a8a8a; font-weight: 600; }
+  .name-chip .val { font-size: 0.97rem; color: #2b2419; font-weight: 600; }
+
+  /* ===== INFO CARD ===== */
+  .info-card {
+    background: #fff; border-radius: 16px; padding: 18px 16px;
+    margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-right: 5px solid #ccc;
+  }
+  .drug-sweet  .info-card { border-right-color: #b8860b; }
+  .drug-bitter .info-card { border-right-color: #a8323a; }
+
+  .info-card h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .info-card h2 .icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #fff; flex-shrink: 0;
+  }
+  .drug-sweet  .info-card h2 .icon { background: #b8860b; }
+  .drug-bitter .info-card h2 .icon { background: #a8323a; }
+  .info-card p { color: #3a2a1a; font-size: 0.97rem; line-height: 2.1; }
+
+  /* ===== TAGS ===== */
+  .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+  .drug-sweet  .tag { background: #fdf3de; color: #6b4d06; border: 1px solid #e8c878; }
+  .drug-bitter .tag { background: #fbe9ea; color: #7a1f26; border: 1px solid #e3a7ac; }
+
+  /* ===== HIGHLIGHT BOXES ===== */
+  .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.94rem; line-height: 2; }
+  .highlight-green  { background: #e8f5e9; border-right: 4px solid #4a7c59; color: #1b4d2e; }
+  .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+  .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+  .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+  .highlight-brown  { background: #f3e9d6; border-right: 4px solid #8a6308; color: #3d2a0e; }
+  .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+
+  /* ===== MAZAJ ===== */
+  .mazaj-badge {
+    display: inline-block; border-radius: 25px; padding: 9px 22px;
+    font-size: 1.02rem; font-weight: 700; color: #fff; margin-top: 8px;
+  }
+  .drug-sweet  .mazaj-badge { background: linear-gradient(135deg, #d4a017, #8a6308); }
+  .drug-bitter .mazaj-badge { background: linear-gradient(135deg, #c0392b, #7a1f26); }
+
+  /* ===== QUICK SUMMARY ===== */
+  .quick-summary {
+    background: linear-gradient(135deg, #fefefe, #fdf6e3);
+    border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #ddd1a0;
+  }
+  .quick-summary h2 { font-size: 1.06rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0; border-bottom: 1px dotted #ddd1a0; font-size: 0.9rem; gap: 10px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .s-label { color: #8a8a8a; font-weight: 600; flex-shrink: 0; }
+  .summary-row .s-val { font-weight: 700; color: #2b2419; text-align: left; }
+
+  /* ===== CHEM LIST ===== */
+  .chem-list { list-style: none; padding: 0; }
+  .chem-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 7px 0; border-bottom: 1px dotted #e3dbcb;
+    font-size: 0.94rem; line-height: 1.85;
+  }
+  .chem-list li:last-child { border-bottom: none; }
+  .chem-list .num {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+  }
+  .drug-sweet  .chem-list .num { background: #b8860b; }
+  .drug-bitter .chem-list .num { background: #a8323a; }
+
+  /* ===== MURAKKABAT ===== */
+  .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+  .drug-sweet  .murakkab-chip { background: #fbeec7; color: #6b4d06; }
+  .drug-bitter .murakkab-chip { background: #f8d7da; color: #721c24; }
+
+  /* ===== WARNING / TAFARRUQ ===== */
+  .warning-card {
+    background: #fff3cd; border-right: 5px solid #ff8800;
+    border-radius: 12px; padding: 13px 15px; font-size: 0.93rem;
+    line-height: 2; color: #5d3e00;
+  }
+  .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+  .tafarruq-card {
+    background: #e8eaf6; border-right: 5px solid #3949ab;
+    border-radius: 12px; padding: 13px 15px;
+    font-size: 0.92rem; line-height: 2; color: #1a237e;
+  }
+
+  /* ===== MEMORY TIP ===== */
+  .memory-tip {
+    background: linear-gradient(135deg, #fff9c4, #fff3e0);
+    border-radius: 14px; padding: 14px 15px; margin-top: 10px;
+    border: 2px solid #ffe082; font-size: 0.9rem; color: #4a3000; line-height: 2;
+  }
+  .memory-tip .tip-title { font-weight: 700; font-size: 0.94rem; color: #e65100; margin-bottom: 4px; }
+
+  /* ===== FOOTER ===== */
+  .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+  @media (min-width: 600px) {
+    body { font-size: 17.5px; }
+    .container { padding: 22px 20px 36px; }
+    .hero-card .drug-name-urdu { font-size: 2.5rem; }
+  }
+
+  @media (max-width: 420px) {
+    body { font-size: 15.5px; }
+    .names-grid { grid-template-columns: 1fr; }
+    .hero-card .drug-name-urdu { font-size: 1.9rem; }
+    header h1 { font-size: 1.45rem; }
+    .tab-btn { font-size: 0.92rem; padding: 8px 16px; }
+    .cb-colhead span, .cb-row .cb-label, .cb-row .cb-val { font-size: 0.74rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drugSweet', this)">🌰 بادام (میٹھا)</button>
+  <button class="tab-btn" onclick="showDrug('drugBitter', this)">⚠️ بادام تلخ</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-colhead">
+        <span>خصوصیت</span>
+        <span>🌰 بادام</span>
+        <span>⚠️ بادام تلخ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">مزاج</span>
+        <span class="cb-val sweet">گرم و تر<br>درجہ اول</span>
+        <span class="cb-val bitter">گرم و خشک<br>درجہ سوم</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">ذائقہ</span>
+        <span class="cb-val sweet">شیریں و لذیذ</span>
+        <span class="cb-val bitter">بہت تلخ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">نفع خاص</span>
+        <span class="cb-val sweet">مقویِ دماغ</span>
+        <span class="cb-val bitter">جلدی امراض میں بیرونی استعمال</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">مصلح</span>
+        <span class="cb-val sweet">مصطگی اور شکر</span>
+        <span class="cb-val bitter">بادام شیریں اور شکر</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">بدل</span>
+        <span class="cb-val sweet">مغز اخروٹ</span>
+        <span class="cb-val bitter">حب المحلب</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">مضر</span>
+        <span class="cb-val sweet">دیر ہضم</span>
+        <span class="cb-val bitter">آنتوں کے لیے مضر، زہریلا</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-label">مقدار خوراک</span>
+        <span class="cb-val sweet">گری: 7 سے 11 دانے</span>
+        <span class="cb-val bitter">صرف 0.5 سے 1 دانہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 1: بادام (شیریں) ===== -->
+  <div id="drugSweet" class="drug-section drug-sweet active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">بادام</div>
+      <div class="drug-name-en">Almond | Sweet Almond</div>
+      <div class="drug-name-bn">B.N.: Prunus amygdalus Baill / Amygdalus communis Linn</div>
+      <div class="family-badge">Family: Rosaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥💧 گرم و تر – درجہ اول</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مقویِ دماغ</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">گری 7-11 دانے، روغن 3 ماشہ-1 تولہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">مصطگی اور شکر</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">مغز اخروٹ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">دیر ہضم</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">لوز الحلو</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">بادام</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">بادام شیریں</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">کاٹھ بادام</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🌳 <strong>درخت:</strong> درمیانے قد کا، چھال سرخی مائل نیلی یا بھوری<br>
+        🍃 <strong>پتے:</strong> سبز، لمبے اور درمیان سے چوڑے<br>
+        🌸 <strong>پھول:</strong> سرخ سفیدی مائل، ایک یا دو ملکر، پانچ پنکھڑیوں والے<br>
+        🍑 <strong>پھل:</strong> کچا ہو تو سبز، پک کر سرخ ہو جاتا ہے اور سوکھ جاتا ہے
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🥜 <strong>دو قسمیں ہیں:</strong><br>
+        ① <strong>کاغذی بادام</strong> – چھلکا نرم، آسانی سے ٹوٹ جاتا ہے۔ گری موٹی، ذائقہ دار اور وزنی۔ سب سے اعلیٰ قسم، باغوں میں کاشت ہوتی ہے<br>
+        ② <strong>کاٹھا بادام</strong> – چھلکا سخت، مشکل سے ٹوٹتا ہے۔ ہلکا ہوتا ہے، کبھی کبھی کڑوا بھی۔ پہاڑوں اور جنگلوں میں خودرو
+      </div>
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🟤 <strong>گری (مغز):</strong> تقریباً 1 انچ لمبی، ہلکی چپٹی، ایک سرا گول اور دوسرا نوکدار<br>
+        چھلکا بھورا اور جھری دار، اندر سے دو ٹکڑے، رنگ سفید، ذائقہ شیریں و لذیذ
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🗺️ <strong>کہاں ہوتا ہے:</strong> پاکستان (بلوچستان، کشمیر، پنجاب)، جنوبی ہندوستان کے پہاڑی علاقے، ایران، شام، فرانس، فلسطین<br>
+        🇦🇫 افغانستان کا بادام سب سے مشہور ہے، اسے <strong>"کابلی بادام"</strong> کہتے ہیں اور بہترین مانا جاتا ہے
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھیں</div>
+        "دو قسم – کاغذی (نرم، اعلیٰ) اور کاٹھا (سخت، ہلکا) – گری سفید، ذائقہ شیریں = بادام!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥💧 گرم و تر – درجہ اول</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مقوی و مرطبِ دماغ</span>
+        <span class="tag">مسمنِ بدن</span>
+        <span class="tag">مولدِ منی</span>
+        <span class="tag">مقویِ باہ</span>
+        <span class="tag">جالی</span>
+        <span class="tag">ملینِ صدر</span>
+        <span class="tag">ملینِ شکم</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-green">
+        🧠 <strong>دماغ اور جسم کی طاقت:</strong><br>
+        مغز بادام کھانے سے جسم کو غذائیت ملتی ہے۔ اس کا حریرہ بنا کر پلایا جاتا ہے، جس سے دماغ کو طاقت اور تری اور جسم کو غذا پہنچتی ہے
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        💪 <strong>منی اور باہ کی تقویت:</strong><br>
+        منی بنانے اور باہ (مردانہ قوت) کی طاقت کے لیے استعمال ہوتا ہے، اسی لیے مقویِ باہ معجونوں میں شامل کیا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        🫁 <strong>کھانسی میں فائدہ:</strong><br>
+        حلق اور سینے کو نرم کر کے بلغم کو آسانی سے باہر نکالتا ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        ✨ <strong>چہرے کی رنگت:</strong><br>
+        دوسری دواؤں کے ساتھ ملا کر چہرے پر لگانے سے رنگت نکھرتی ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🛢️</span> روغنِ بادام (Almond Oil)</h2>
+      <div class="highlight-box highlight-blue">
+        مغز بادام سے تیل نکالا جاتا ہے جسے <strong>روغنِ بادام</strong> کہتے ہیں:<br>
+        🧠 سر میں لگانے سے دماغ کو طاقت اور تری ملتی ہے<br>
+        🚽 دودھ میں ملا کر پینے سے پرانی (دائمی) قبض دور ہوتی ہے<br>
+        🩹 بعض جلدی بیماریوں میں جلن اور سوزش کم کرنے کے لیے بھی لگایا جاتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🦷</span> پوستِ بادام (چھلکا)</h2>
+      <div class="highlight-box highlight-brown">
+        بادام کا اوپر والا سخت چھلکا جلا کر منجن (دانت صاف کرنے کا پاؤڈر) میں شامل کیا جاتا ہے۔ دانتوں پر ملنے سے دانت صاف اور چمکدار ہو جاتے ہیں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> مزید تحقیقات – غذائی اہمیت</h2>
+      <ul class="chem-list">
+        <li><span class="num">1</span> <strong>پروٹین (موادِ لحمیہ) – 20%</strong> – گوشت اور مچھلی سے بھی زیادہ</li>
+        <li><span class="num">2</span> <strong>روغن (تیل) – 53% سے زیادہ</strong> – آسانی سے ہضم ہونے والا</li>
+        <li><span class="num">3</span> <strong>Vitamin B1</strong> – گائے کے گوشت سے 10 گنا زیادہ</li>
+        <li><span class="num">4</span> <strong>Riboflavin</strong> – انڈوں سے دگنی مقدار</li>
+        <li><span class="num">5</span> تھوڑی مقدار میں <strong>Vitamin C اور Vitamin E</strong></li>
+        <li><span class="num">6</span> <strong>کیلشیم</strong> – دودھ سے دگنی مقدار</li>
+        <li><span class="num">7</span> <strong>فولاد (Iron)</strong> – قابلِ قدر مقدار میں</li>
+      </ul>
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🩸 پروٹین جسم کی تعمیر اور خون بنانے میں مدد کرتا ہے<br>
+        💊 وٹامنز جسم کے کام درست رکھتے ہیں اور گوشت کی حفاظت کرتے ہیں<br>
+        🦴 کیلشیم بچوں اور نوجوانوں کی ہڈیوں اور دانتوں کی نشوونما کے لیے ضروری ہے، حاملہ عورت اور بچے کی نشوونما کے لیے بھی مفید، اور جوان و بوڑھے دونوں کے دل کو طاقتور رکھنے کے لیے اہم ہے
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        ⚠️ بادام ایک گاڑھی (مرتکز) غذائی دوا ہے، اس لیے زیادہ مقدار میں کھانا ہاضمے کے لیے اچھا نہیں<br>
+        ✅ روزانہ <strong>5 سے 11 دانے</strong> کھائے جا سکتے ہیں
+      </div>
+      <div class="memory-tip">
+        <div class="tip-title">💡 یاد رکھیں</div>
+        مسلسل استعمال سے بیماریوں کے خلاف قوتِ مدافعت بڑھتی ہے، اور انسان بغیر بیماری کے صحت کے ساتھ لمبی عمر پا سکتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">لعوقِ بادام</span>
+        <span class="murakkab-chip">لبوبِ صغیر</span>
+        <span class="murakkab-chip">لبوبِ کبیر</span>
+        <span class="murakkab-chip">روغنِ بادام شیریں</span>
+        <span class="murakkab-chip">روغنِ لبوبِ سبعہ</span>
+      </div>
+    </div>
+
+  </div><!-- /drugSweet -->
+
+  <!-- ===== DRUG 2: بادام تلخ ===== -->
+  <div id="drugBitter" class="drug-section drug-bitter">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">بادام تلخ</div>
+      <div class="drug-name-en">Bitter Almond</div>
+      <div class="drug-name-bn">B.N.: Amygdalus amara Philip Miller</div>
+      <div class="family-badge">Family: Rosaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥🔥🔥 گرم و خشک – درجہ سوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">جلدی امراض میں بیرونی استعمال</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">صرف 0.5 سے 1 دانہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">بادام شیریں اور شکر</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">حب المحلب</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">زہریلا، آنتوں کے لیے نقصان دہ</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">بادام تلخ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">کڑوا بادام</span></div>
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">لوز المر</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">ٹیتو کاٹھ بادام</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-red">
+        🌳 <strong>درخت:</strong> بادام شیریں کے درخت جیسا، مگر اس سے چھوٹا<br>
+        🍃 <strong>پتے:</strong> چھوٹے چھوٹے، سبز سرخی مائل<br>
+        🍑 <strong>پھل:</strong> بادام شیریں جیسا، مگر معمولی چھوٹا اور ذائقہ میں <strong>بہت تلخ</strong>
+      </div>
+      <div class="tafarruq-card" style="margin-top:10px;">
+        🔍 <strong>فرق یاد رکھیں:</strong><br>
+        🌰 بادام (میٹھا) = بڑا درخت، میٹھا ذائقہ، خوراک کا کام<br>
+        ⚠️ بادام تلخ = چھوٹا درخت، کڑوا ذائقہ، دوا کا کام (احتیاط سے)
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥🔥🔥 گرم و خشک – درجہ سوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال – کیا کیا کرتا ہے؟</h2>
+      <div class="tag-grid">
+        <span class="tag">مسہل</span>
+        <span class="tag">محلل</span>
+        <span class="tag">جالی</span>
+        <span class="tag">منفث بلغم</span>
+        <span class="tag">مدرِ بول و حیض</span>
+        <span class="tag">قاتلِ کرم</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال – کس کام آتا ہے؟</h2>
+
+      <div class="highlight-box highlight-yellow">
+        🫁 <strong>سینے کے امراض:</strong><br>
+        کھانسی، دمہ، پیشاب و حیض کی بندش اور گاڑھی رطوبتوں کے اخراج کے لیے مفید بتایا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-purple" style="margin-top:10px;">
+        🍷 <strong>نشہ کا تدارک:</strong><br>
+        ارسطو کا قول ہے کہ شراب پینے کے بعد 1.5 تولہ بادام تلخ کھانے سے نشہ نہیں ہوتا
+      </div>
+
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        🚨 <strong>اندرونی استعمال بہت کم:</strong><br>
+        چونکہ اس میں زہریلا پن ہے، اس لیے اندر کھلانے میں بہت احتیاط کی جاتی ہے اور یہ بہت کم استعمال ہوتا ہے
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        ✨ <strong>جلد کے لیے (ضماد):</strong><br>
+        زیادہ تر داد اور چہرے کی چھائیوں (دھبوں) کو دور کرنے اور رنگت نکھارنے کے لیے باہر سے ضماد کے طور پر لگایا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        👂 <strong>کان کا علاج:</strong><br>
+        اس کا روغن کان کے درد اور کان میں آوازیں آنے (طنین و دوی) کے لیے قطرے کی صورت میں ڈالا جاتا ہے۔ کان میں کیڑے پڑ جائیں تو انہیں مارنے کے لیے بھی یہی تیل ڈالا جاتا ہے
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🪮 <strong>جوؤں کا خاتمہ:</strong><br>
+        سر میں لگانے سے جوئیں مر جاتی ہیں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – بہت ضروری احتیاط!</h2>
+      <div class="warning-card">
+        <strong>☣️ آنتوں کے لیے نقصان دہ:</strong>
+        بادام تلخ زہریلا ہے، اس لیے اندرونی طور پر بہت احتیاط سے اور بہت کم مقدار میں استعمال کیا جاتا ہے۔<br>
+        ✅ اگر ضرورت پڑے تو صرف <strong>0.5 سے 1 دانہ</strong> تک ہی استعمال کریں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> مزید تحقیقات</h2>
+      <div class="highlight-box highlight-red">
+        کیمیائی تجزیے سے بادام تلخ میں <strong>Hydrocyanic Acid</strong> پایا گیا ہے۔ اسی تیزاب کی وجہ سے اسے زہریلا سمجھا جاتا ہے۔ مگر اسی Acid کی موجودگی کی وجہ سے یہ جلدی امراض میں استعمال کے لیے فائدہ مند بھی ثابت ہوتا ہے
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">روغنِ بادام تلخ</span>
+        <span class="murakkab-chip">روغنِ عقرب</span>
+        <span class="murakkab-chip">قرصِ افسنتین</span>
+      </div>
+    </div>
+
+  </div><!-- /drugBitter -->
+
+</div><!-- /container -->
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
