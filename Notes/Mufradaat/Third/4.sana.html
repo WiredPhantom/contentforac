@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fdf8f0; --card: #ffffff; --border: #e8d5b7;
+      --text: #2c1a0e; --muted: #7a5c42;
+      --shadow: 0 2px 12px rgba(139,94,60,0.10); --radius: 14px;
+      --t1: #2e7d32; --t1l: #f0faf0; --t1m: #a5d6a7; --t1d: #1b5e20;
+      --t2: #6a1b9a; --t2l: #faf5ff; --t2m: #ce93d8; --t2d: #4a0080;
+      --t3: #8b5e3c; --t3l: #fef9f5; --t3m: #e8c8a8; --t3d: #5a3010;
+    }
+    body { font-family: 'Noto Nastaliq Urdu', serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 2; direction: rtl; overflow-x: hidden; }
+    .header { background: linear-gradient(135deg, #4a2c0a 0%, #7a4a1e 50%, #5c3410 100%); color: #fff; text-align: center; padding: 18px 16px 14px; }
+    .header h1 { font-size: clamp(1.3rem,5vw,1.9rem); font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+    .header p { font-size: clamp(0.75rem,3vw,0.95rem); color: #f5d5a8; margin-top: 3px; }
+    .compare-section { padding: 18px 12px 10px; max-width: 900px; margin: 0 auto; }
+    .compare-title { text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--t1); margin-bottom: 10px; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); border: 1.5px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: clamp(0.72rem,2.5vw,0.88rem); min-width: 500px; }
+    thead tr { background: linear-gradient(90deg, #4a2c0a, #7a4a1e); color: #fff; }
+    th { padding: 10px 8px; text-align: center; font-weight: 700; border-left: 1px solid rgba(255,255,255,0.15); }
+    td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #f0e0cc; border-left: 1px solid #f0e0cc; vertical-align: middle; line-height: 1.9; }
+    tr:nth-child(even) td { background: #fdf3e8; }
+    .dn { font-weight: 700; font-size: 1rem; }
+    .dn1 { color: var(--t1d); } .dn2 { color: var(--t2d); } .dn3 { color: var(--t3d); }
+    .mhot { color: #c0451e; font-weight: 600; }
+    .nf { color: #2e7d32; font-weight: 600; } .mz2 { color: #b71c1c; } .dose { color: #1565c0; font-weight: 600; }
+    .tabs-section { max-width: 900px; margin: 10px auto 0; padding: 0 12px; }
+    .tab-btns { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .tab-btns::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 1; min-width: 110px; padding: 10px 8px; border: none; border-radius: 10px; font-family: 'Noto Nastaliq Urdu', serif; font-size: clamp(0.72rem,2.8vw,0.92rem); font-weight: 700; cursor: pointer; transition: all 0.22s; background: #ede0d0; color: var(--muted); box-shadow: 0 2px 6px rgba(0,0,0,0.07); line-height: 1.6; }
+    .tab-btn.t1.active { background: var(--t1); color: #fff; box-shadow: 0 3px 12px rgba(46,125,50,0.4); }
+    .tab-btn.t2.active { background: var(--t2); color: #fff; box-shadow: 0 3px 12px rgba(106,27,154,0.4); }
+    .tab-btn.t3.active { background: var(--t3); color: #fff; box-shadow: 0 3px 12px rgba(139,94,60,0.4); }
+    .tab-btn:not(.active):hover { background: #ddd0c0; }
+    .drug-panel { display: none; animation: fadein 0.3s ease; }
+    .drug-panel.active { display: block; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1.5px solid var(--border); margin-bottom: 14px; overflow: hidden; }
+    .p1 .card { border-top: 3px solid var(--t1); } .p2 .card { border-top: 3px solid var(--t2); } .p3 .card { border-top: 3px solid var(--t3); }
+    .card-header { padding: 12px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+    .card-icon { font-size: 1.3rem; } .card-title { font-size: clamp(0.88rem,3vw,1.05rem); font-weight: 700; }
+    .card-body { padding: 10px 16px 14px; }
+    .theme1 .card-header { background: linear-gradient(90deg, var(--t1l), #f8fff8); } .theme1 .card-title { color: var(--t1d); }
+    .theme2 .card-header { background: linear-gradient(90deg, var(--t2l), #fdfaff); } .theme2 .card-title { color: var(--t2d); }
+    .theme3 .card-header { background: linear-gradient(90deg, var(--t3l), #fffdfb); } .theme3 .card-title { color: var(--t3d); }
+    .drug-title-card { text-align: center; padding: 20px 16px; }
+    .drug-big-name { font-size: clamp(1.5rem,7vw,2.2rem); font-weight: 700; line-height: 1.5; }
+    .drug-latin { font-size: clamp(0.7rem,2.5vw,0.85rem); color: var(--muted); font-style: italic; font-family: Georgia, serif; margin-top: 2px; direction: ltr; }
+    .drug-family { font-size: clamp(0.68rem,2.3vw,0.8rem); color: var(--muted); font-family: Georgia, serif; direction: ltr; }
+    .names-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
+    .name-tag { background: #f5ebe0; border: 1px solid var(--border); border-radius: 20px; padding: 3px 12px; font-size: clamp(0.68rem,2.3vw,0.8rem); color: var(--muted); }
+    .mizaj-badge { display: inline-block; padding: 6px 20px; border-radius: 30px; font-weight: 700; font-size: clamp(0.82rem,3vw,1rem); margin-top: 6px; }
+    .hot { background: #fde8e0; color: #c0451e; border: 1.5px solid #f5bba0; }
+    .afaal-list { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 6px 0 0; }
+    .p1 .afaal-list li { background: linear-gradient(135deg, #e8f5e8, #c8e6c9); border: 1px solid var(--t1m); color: var(--t1d); }
+    .p2 .afaal-list li { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border: 1px solid var(--t2m); color: var(--t2d); }
+    .p3 .afaal-list li { background: linear-gradient(135deg, #fef3e8, #fde8cc); border: 1px solid var(--t3m); color: var(--t3d); }
+    .afaal-list li { border-radius: 8px; padding: 4px 12px; font-size: clamp(0.72rem,2.5vw,0.85rem); font-weight: 600; }
+    .use-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #f0dcc8; font-size: clamp(0.78rem,2.7vw,0.9rem); }
+    .use-item:last-child { border-bottom: none; }
+    .use-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 11px; flex-shrink: 0; }
+    .p1 .use-dot { background: var(--t1); } .p2 .use-dot { background: var(--t2); } .p3 .use-dot { background: var(--t3); }
+    .uses-text { color: var(--text); line-height: 2; }
+    .info-row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #f0dcc8; font-size: clamp(0.78rem,2.7vw,0.9rem); }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { min-width: 90px; font-weight: 700; flex-shrink: 0; }
+    .p1 .info-label { color: var(--t1d); } .p2 .info-label { color: var(--t2d); } .p3 .info-label { color: var(--t3d); }
+    .info-val { color: var(--text); line-height: 2; }
+    .morakkab-list { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+    .morakkab-tag { background: #f0f4f8; border: 1px solid #c8d8e8; border-radius: 8px; padding: 3px 11px; font-size: clamp(0.68rem,2.2vw,0.8rem); color: #2c4a5e; font-weight: 600; }
+    .warn-box { background: #fff3e0; border-right: 4px solid #e65100; border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: clamp(0.75rem,2.6vw,0.88rem); color: #bf360c; }
+    .mnemonic-box { border-radius: 12px; padding: 14px 16px; margin-top: 4px; }
+    .p1 .mnemonic-box { background: linear-gradient(135deg, var(--t1l), #e8f8e8); border: 1.5px solid var(--t1m); }
+    .p2 .mnemonic-box { background: linear-gradient(135deg, var(--t2l), #f5eeff); border: 1.5px solid var(--t2m); }
+    .p3 .mnemonic-box { background: linear-gradient(135deg, var(--t3l), #fff8f0); border: 1.5px solid var(--t3m); }
+    .mnemonic-title { font-size: clamp(0.78rem,2.6vw,0.9rem); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .p1 .mnemonic-title { color: var(--t1d); } .p2 .mnemonic-title { color: var(--t2d); } .p3 .mnemonic-title { color: var(--t3d); }
+    .mnemonic-text { font-size: clamp(0.75rem,2.5vw,0.88rem); line-height: 2.1; color: var(--text); }
+    .mnemonic-word { font-weight: 700; font-size: clamp(0.88rem,3vw,1rem); }
+    .highlight { background: rgba(255,255,255,0.75); border-radius: 4px; padding: 1px 6px; }
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; margin-top: 18px; font-family: 'Noto Nastaliq Urdu', serif; }
+    @media (max-width: 480px) { .tab-btn { min-width: 90px; padding: 8px 5px; } .info-label { min-width: 78px; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌿 مفردات</h1>
+  <p>ادویہ مفردہ — آسان فہم و حفظ</p>
+</div>
+
+<div class="compare-section">
+  <div class="compare-title">📊 تینوں ادویہ کا مختصر موازنہ</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>نام</th><th>مزاج</th><th>نفع خاص</th><th>مضر</th><th>خوراک</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="dn dn1">سناء</span></td>
+          <td><span class="mhot">گرم د۱ خشک د۲</span></td>
+          <td><span class="nf">اسہال اخلاط غلیظہ</span></td>
+          <td><span class="mz2">مغص، غثیان</span></td>
+          <td><span class="dose">۳ تا ۵ ماشہ</span></td>
+        </tr>
+        <tr>
+          <td><span class="dn dn2">سنبل الطیب</span></td>
+          <td><span class="mhot">گرم د۱ خشک د۲</span></td>
+          <td><span class="nf">مقوی جگر و دماغ</span></td>
+          <td><span class="mz2">گردے</span></td>
+          <td><span class="dose">۳ تا ۵ ماشہ</span></td>
+        </tr>
+        <tr>
+          <td><span class="dn dn3">سنبھالو</span></td>
+          <td><span class="mhot">گرم خشک د۲</span></td>
+          <td><span class="nf">محلل اورام، مسکن اوجاع</span></td>
+          <td><span class="mz2">گردے، زیادہ سے صداع</span></td>
+          <td><span class="dose">رس ۱-۲ تولہ</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="tabs-section">
+  <div class="tab-btns">
+    <button class="tab-btn t1 active" onclick="showTab(1)">🍃 سناء<br><small>Senna</small></button>
+    <button class="tab-btn t2" onclick="showTab(2)">🌸 سنبل الطیب<br><small>Spikenard</small></button>
+    <button class="tab-btn t3" onclick="showTab(3)">🌿 سنبھالو<br><small>Vitex</small></button>
+  </div>
+
+  <!-- ══ PANEL 1: سناء ══ -->
+  <div class="drug-panel p1 active" id="panel1">
+    <div class="card theme1">
+      <div class="drug-title-card">
+        <div class="drug-big-name" style="color:var(--t1d);">🍃 سناء (سنا)</div>
+        <div class="drug-latin">Cassia angustifolia Vahl / Senna alexandrina</div>
+        <div class="drug-family">Family: Leguminosae | EN: Senna Leaves</div>
+        <div class="names-grid">
+          <span class="name-tag">عربی: سناء مکی</span>
+          <span class="name-tag">ہندی: سنامکھی</span>
+          <span class="name-tag">سنسکرت: سورنمکھی</span>
+          <span class="name-tag">بنگالی: شونامکھی</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">🌱</span><span class="card-title">ماہیت (پہچان)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">چھوٹا جھاڑی دار پودا <strong>۲-۳ فٹ</strong></span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">دو قسمیں: <strong>سناء مکی</strong> (بہترین، حجاز) اور <strong>سناء ہندی</strong></span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">پیلے پھول، چپٹی پھلیاں — <strong>پتے (برگ سناء)</strong> کثرت سے مستعمل</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">کیمیا: <strong>Sennosides A, B, C, D</strong> — آنتوں کی حرکت تیز</span></div>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">🌡️</span><span class="card-title">مزاج</span></div>
+      <div class="card-body" style="padding-top:12px;">
+        <span class="mizaj-badge hot">🔥 گرم درجہ اول — خشک درجہ دوم</span>
+        <p style="margin-top:10px;font-size:0.85rem;color:var(--muted);">ہلکی گرمی، درمیانی خشکی — کثیر الاستعمال مسہل</p>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">⚗️</span><span class="card-title">افعال (کام)</span></div>
+      <div class="card-body">
+        <ul class="afaal-list">
+          <li>مسہل اخلاط ثلاثہ 🚽<br><small>تین خلط</small></li>
+          <li>منقی دماغ 🧠<br><small>دماغ صاف</small></li>
+          <li>مصفی خون 🩸<br><small>خون پاک</small></li>
+          <li>محلل اورام 💊<br><small>ورم دور</small></li>
+          <li>مفتح سدد 🔓<br><small>سدے کھولنا</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">💊</span><span class="card-title">استعمال (کہاں کام آتی ہے)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>دائمی قبض اور سدہ جگر</strong> — سب سے مستعمل دوا</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>مرگی، مالیخولیا، صداع مزمن، شقیقہ</strong> — دماغ صاف کرتی ہے</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>خارش، چمبل، آکلہ</strong> — جلدی بیماریاں</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>عرق النساء، نقرس، وجع المفاصل</strong></span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">⚠️ ہمیشہ <strong>مصلح کے ساتھ</strong> دیں — اکیلا کبھی نہیں!</span></div>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">📋</span><span class="card-title">اہم معلومات</span></div>
+      <div class="card-body">
+        <div class="info-row"><span class="info-label">✅ نفع خاص</span><span class="info-val" style="color:#2e7d32;font-weight:700;">اسہال اخلاط غلیظہ — قبض کشا</span></div>
+        <div class="info-row"><span class="info-label">⚠️ مضر</span><span class="info-val" style="color:#b71c1c;">مغص (پیٹ مروڑ) اور غثیان (متلی)</span></div>
+        <div class="info-row"><span class="info-label">🔧 مصلح</span><span class="info-val">انیسوں، بادیان، نمک طعام، گھی</span></div>
+        <div class="info-row"><span class="info-label">🔄 بدل</span><span class="info-val">ترپد یا برگ سرخ (گلاب)</span></div>
+        <div class="info-row"><span class="info-label">💊 خوراک</span><span class="info-val" style="color:#1565c0;font-weight:700;">۳-۵ ماشہ (جوشاندہ ۵-۷ ماشہ)</span></div>
+        <div class="info-row"><span class="info-label">📦 مرکبات</span><span class="info-val"><div class="morakkab-list"><span class="morakkab-tag">سفوف ملین</span><span class="morakkab-tag">معجون سناء</span><span class="morakkab-tag">اطریفل زمانی</span><span class="morakkab-tag">قرص ملین</span></div></span></div>
+      </div>
+    </div>
+
+    <div class="card theme1">
+      <div class="card-header"><span class="card-icon">🧠</span><span class="card-title">حفظ کا آسان طریقہ</span></div>
+      <div class="card-body">
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">💡 یاد رکھیں: <strong>سناء = تین اخلاط نکالو</strong></div>
+          <div class="mnemonic-text">
+            <strong>تین اخلاط:</strong> <span class="highlight">صفرا + سودا + بلغم — سناء تینوں نکالتی ہے</span><br><br>
+            <span class="mnemonic-word">Sennoside</span> = سناء + side (پہلو) → آنتوں کے پہلو سے کام<br>
+            مکی > ہندی → مکہ والی بہتر (یاد: مکی = اچھی)<br><br>
+            <strong>⚠️ یاد کریں:</strong> <span class="highlight">اکیلا کبھی نہیں</span> — مصلح ضروری<br>
+            مصلح: <span class="mnemonic-word">ا ب ن گ</span> = انیسوں + بادیان + نمک + گھی
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 2: سنبل الطیب ══ -->
+  <div class="drug-panel p2" id="panel2">
+    <div class="card theme2">
+      <div class="drug-title-card">
+        <div class="drug-big-name" style="color:var(--t2d);">🌸 سنبل الطیب</div>
+        <div class="drug-latin">Nardostachys jatamansi DC.</div>
+        <div class="drug-family">Family: Valerianaceae | EN: Indian Spikenard / Muskroot</div>
+        <div class="names-grid">
+          <span class="name-tag">ہندی: بالچھڑ</span>
+          <span class="name-tag">بنگالی: جٹامانسی</span>
+          <span class="name-tag">سندھی: سرہی مر</span>
+          <span class="name-tag">سنسکرت: سگندھ بالا</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">🌱</span><span class="card-title">ماہیت (پہچان)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">سیاہ، مائل بہ زرد جڑ — <strong>باریک ریشوں میں لپٹی</strong></span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">بو <strong>نہایت تیز اور خوشگوار</strong></span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>کوہ ہمالیہ</strong> پر پیدا ہوتی ہے</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">کیمیا: <strong>Glucoside + Valerianine + Jatamanine</strong> + روغن لطیف</span></div>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">🌡️</span><span class="card-title">مزاج</span></div>
+      <div class="card-body" style="padding-top:12px;">
+        <span class="mizaj-badge hot">🔥 گرم درجہ اول — خشک درجہ دوم</span>
+        <p style="margin-top:10px;font-size:0.85rem;color:var(--muted);">ہلکی گرمی — خوشبودار ادویہ میں سرفہرست</p>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">⚗️</span><span class="card-title">افعال (کام)</span></div>
+      <div class="card-body">
+        <ul class="afaal-list">
+          <li>مقوی جگر 🩺<br><small>جگر مضبوط</small></li>
+          <li>مقوی دماغ 🧠<br><small>دماغ قوی</small></li>
+          <li>مطیب دہن 😊<br><small>منہ خوشبودار</small></li>
+          <li>مطیب عرق 🌸<br><small>پسینہ خوشبو</small></li>
+          <li>کاسر ریاح 💨<br><small>گیس ختم</small></li>
+          <li>مدر حیض 🌸<br><small>حیض لانا</small></li>
+          <li>مقوی باہ 💪<br><small>قوت جنسی</small></li>
+          <li>جالی ✨<br><small>داغ صاف</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">💊</span><span class="card-title">استعمال (کہاں کام آتی ہے)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>اکثر معجونوں میں</strong> خوشبو کے لیے شامل</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>جھائیں دور</strong> کرنے کے لیے ضماد — جالی ہونے سے</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>پسینے کی کثرت، بغل کی بدبو</strong> — بدن پر ملنا</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>منہ کی بدبو</strong> — چبانا</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>جگر و معدہ بارد، استسقاء، یرقان</strong> — اندرونی</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>احتباس حیض</strong> — مدر حیض</span></div>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">📋</span><span class="card-title">اہم معلومات</span></div>
+      <div class="card-body">
+        <div class="info-row"><span class="info-label">✅ نفع خاص</span><span class="info-val" style="color:#2e7d32;font-weight:700;">مقوی جگر و دماغ</span></div>
+        <div class="info-row"><span class="info-label">⚠️ مضر</span><span class="info-val" style="color:#b71c1c;">گردے کے لیے مضر</span></div>
+        <div class="info-row"><span class="info-label">🔧 مصلح</span><span class="info-val">روغن گل</span></div>
+        <div class="info-row"><span class="info-label">🔄 بدل</span><span class="info-val">اذخر مکی</span></div>
+        <div class="info-row"><span class="info-label">💊 خوراک</span><span class="info-val" style="color:#1565c0;font-weight:700;">۳ سے ۵ ماشہ</span></div>
+        <div class="info-row"><span class="info-label">📦 مرکبات</span><span class="info-val"><div class="morakkab-list"><span class="morakkab-tag">جوارش جالینوس</span><span class="morakkab-tag">لبوب کبیر</span><span class="morakkab-tag">معجون دبیدالورد</span><span class="morakkab-tag">دواء الکرکم</span></div></span></div>
+      </div>
+    </div>
+
+    <div class="card theme2">
+      <div class="card-header"><span class="card-icon">🧠</span><span class="card-title">حفظ کا آسان طریقہ</span></div>
+      <div class="card-body">
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">💡 یاد رکھیں: <strong>خوشبودار = جگر + دماغ</strong></div>
+          <div class="mnemonic-text">
+            <strong>تصویر بنائیں:</strong> <span class="highlight">خوشبو = ذہن تازہ + جگر قوی</span><br><br>
+            <span class="mnemonic-word">بالچھڑ = بال + چھڑ</span> → دماغ کی باریک رگوں تک پہنچتی ہے<br>
+            ہمالیہ کی جڑ → پہاڑی قوت → جگر + دماغ → <strong>جد (بزرگ)</strong> کی طاقت<br><br>
+            <strong>⚠️ مضر:</strong> <span class="highlight">صرف گردے</span> → مصلح روغن گل (ٹھنڈا = گردے محفوظ)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL 3: سنبھالو ══ -->
+  <div class="drug-panel p3" id="panel3">
+    <div class="card theme3">
+      <div class="drug-title-card">
+        <div class="drug-big-name" style="color:var(--t3d);">🌿 سنبھالو</div>
+        <div class="drug-latin">Vitex negundo Linn.</div>
+        <div class="drug-family">Family: Verbenaceae | EN: Five-Leaved Chaste Tree</div>
+        <div class="names-grid">
+          <span class="name-tag">سنسکرت: نرگنڈی</span>
+          <span class="name-tag">عربی: ذو خمسۃ اوراق</span>
+          <span class="name-tag">فارسی: پنج انگشت</span>
+          <span class="name-tag">بنگالی: نِشِندا</span>
+          <span class="name-tag">سندھی: مروا</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">🌱</span><span class="card-title">ماہیت (پہچان)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>۶-۱۲ فٹ</strong> اونچا جھاڑی دار درختچہ</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">ایک ڈنڈی پر <strong>پانچ پتے</strong> (پنج انگشت — پانچ انگلیاں)</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>نیلگوں ارغوانی پھول</strong> — پھل گول، پختہ ہونے پر سیاہ</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text">کیمیا: <strong>Vitexine + Nishindine</strong> + اڑنے والا تیل (Anti-inflammatory ثابت)</span></div>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">🌡️</span><span class="card-title">مزاج</span></div>
+      <div class="card-body" style="padding-top:12px;">
+        <span class="mizaj-badge hot">🔥 گرم و خشک — درجہ دوم</span>
+        <p style="margin-top:10px;font-size:0.85rem;color:var(--muted);">درمیانی گرمی اور خشکی — ورم اور درد کی دوا</p>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">⚗️</span><span class="card-title">افعال (کام)</span></div>
+      <div class="card-body">
+        <ul class="afaal-list">
+          <li>محلل اورام 💊<br><small>ورم دور</small></li>
+          <li>مسکن اوجاع 😌<br><small>درد کم</small></li>
+          <li>مدر طمث 🌸<br><small>حیض لانا</small></li>
+          <li>مصفی خون 🩸<br><small>خون پاک</small></li>
+          <li>کاسر ریاح 💨<br><small>گیس ختم</small></li>
+          <li>دافع کرم 🪱<br><small>کیڑے ہلاک</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">💊</span><span class="card-title">استعمال (کہاں کام آتی ہے)</span></div>
+      <div class="card-body">
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>وجع المفاصل، عرق النساء، گٹھیا</strong> — پتوں کا ضماد یا نطول</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>خنازیر، خصیتین کے ورم</strong> — گرم پتے باندھنا</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>احتباس حیض، عسر طمث</strong> — تخم + پتوں کا جوشاندہ</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>رحم کے ورم</strong> — آبزن (Sitz bath)</span></div>
+        <div class="use-item"><span class="use-dot"></span><span class="uses-text"><strong>پرانے جلدی امراض، آتشک</strong> — مصفی خون</span></div>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">📋</span><span class="card-title">اہم معلومات</span></div>
+      <div class="card-body">
+        <div class="info-row"><span class="info-label">✅ نفع خاص</span><span class="info-val" style="color:#2e7d32;font-weight:700;">محلل اورام رحم و مفاصل — مسکن اوجاع</span></div>
+        <div class="info-row"><span class="info-label">⚠️ مضر</span><span class="info-val" style="color:#b71c1c;">گردوں کے لیے — زیادہ سے صداع (سردرد)</span></div>
+        <div class="info-row"><span class="info-label">🔧 مصلح</span><span class="info-val">صمغ عربی اور انیسوں</span></div>
+        <div class="info-row"><span class="info-label">🔄 بدل</span><span class="info-val">فلفل مہر (مسکن اوجاع)</span></div>
+        <div class="info-row"><span class="info-label">💊 خوراک</span><span class="info-val" style="color:#1565c0;font-weight:700;">رس: ۱-۲ تولہ | تخم سفوف: ۳-۵ ماشہ</span></div>
+        <div class="info-row"><span class="info-label">📦 مرکبات</span><span class="info-val"><div class="morakkab-list"><span class="morakkab-tag">روغن سنبھالو</span><span class="morakkab-tag">معجون پنج انگشت</span><span class="morakkab-tag">سفوف مدر طمث</span><span class="morakkab-tag">ضماد ورم خصیہ</span></div></span></div>
+      </div>
+    </div>
+
+    <div class="card theme3">
+      <div class="card-header"><span class="card-icon">🧠</span><span class="card-title">حفظ کا آسان طریقہ</span></div>
+      <div class="card-body">
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">💡 یاد رکھیں: <strong>پنج انگشت = پانچ کام</strong></div>
+          <div class="mnemonic-text">
+            <strong>پانچ پتے = پانچ کام:</strong><br>
+            <span class="highlight">اورام ہٹانا، درد کم، حیض لانا، خون صاف، کرم ہلاک</span><br><br>
+            <span class="mnemonic-word">Vitex = وِٹامن جوڑوں کا</span> → درد ختم (Anti-inflammatory ثابت)<br>
+            سنبھالو = جوڑوں کو <strong>سنبھالو!</strong><br><br>
+            <strong>⚠️ مضر:</strong> <span class="highlight">گردے + زیادہ = سردرد</span><br>
+            مصلح: صمغ عربی (چپکنے والا = جوڑتا ہے، یاد رہے!)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+function showTab(n) {
+  document.querySelectorAll('.drug-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel' + n).classList.add('active');
+  document.querySelectorAll('.tab-btn')[n - 1].classList.add('active');
+}
+</script>
+</body>
+</html>
