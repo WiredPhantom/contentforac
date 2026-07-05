@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ ۴–۶: خراطین، خرمہرہ، سرطان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #fdf6e3; --parchment: #f5e6c8; --warm-tan: #e8d5a3;
+      --gold: #c9a84c; --deep-gold: #a07830; --brown: #6b4226;
+      --dark: #3a2010; --text: #2c1a0e; --muted: #7a5c3a;
+      --radius: 14px; --shadow: 0 4px 18px rgba(60,30,10,.13);
+      --c1: #6b4226; --c2: #1a5e7c; --c3: #1e6b5e;
+    }
+    body { font-family:'Noto Nastaliq Urdu',serif; background:var(--cream); color:var(--text); min-height:100vh; line-height:2; }
+    header { background:linear-gradient(135deg,#3a2010 0%,#6b4226 60%,#a07830 100%); color:#fdf6e3; text-align:center; padding:14px 16px 10px; }
+    header h1 { font-size:1.5rem; margin-bottom:2px; }
+    header p { font-size:.85rem; color:var(--warm-tan); }
+    .compare-wrap { padding:14px 12px 0; overflow-x:auto; }
+    .compare-wrap h2 { text-align:center; font-size:1rem; color:var(--brown); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.78rem; min-width:340px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+    thead tr { background:var(--dark); color:#fdf6e3; }
+    thead th { padding:10px 8px; text-align:center; font-weight:600; }
+    tbody tr:nth-child(even) { background:var(--parchment); }
+    tbody tr:nth-child(odd) { background:#fff; }
+    tbody td { padding:9px 8px; text-align:center; vertical-align:top; line-height:1.8; }
+    tbody td:first-child { font-weight:700; }
+    .tab-bar { display:flex; justify-content:center; gap:8px; padding:14px 10px 0; flex-wrap:wrap; }
+    .tab-btn { font-family:'Noto Nastaliq Urdu',serif; font-size:.85rem; padding:8px 16px; border-radius:30px; border:2px solid transparent; cursor:pointer; font-weight:600; transition:all .25s; background:#fff; color:var(--muted); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .tab-btn[data-tab="a1"] { border-color:var(--c1); } .tab-btn[data-tab="a1"].active { background:var(--c1); color:#fff; }
+    .tab-btn[data-tab="a2"] { border-color:var(--c2); } .tab-btn[data-tab="a2"].active { background:var(--c2); color:#fff; }
+    .tab-btn[data-tab="a3"] { border-color:var(--c3); } .tab-btn[data-tab="a3"].active { background:var(--c3); color:#fff; }
+    .main { padding:12px 12px 20px; }
+    .card { display:none; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:14px; }
+    .card.active { display:block; }
+    .card[data-card="a1"] .card-header { background:var(--c1); }
+    .card[data-card="a2"] .card-header { background:var(--c2); }
+    .card[data-card="a3"] .card-header { background:var(--c3); }
+    .card[data-card="a1"] .section-title span { background:var(--c1); }
+    .card[data-card="a2"] .section-title span { background:var(--c2); }
+    .card[data-card="a3"] .section-title span { background:var(--c3); }
+    .card[data-card="a1"] .mnemonic { background:#f5ede0; border-right:4px solid var(--c1); }
+    .card[data-card="a2"] .mnemonic { background:#e0f0f8; border-right:4px solid var(--c2); }
+    .card[data-card="a3"] .mnemonic { background:#e0f5f0; border-right:4px solid var(--c3); }
+    .card[data-card="a1"] .kf { background:#f5ede0; }
+    .card[data-card="a2"] .kf { background:#e0f0f8; }
+    .card[data-card="a3"] .kf { background:#e0f5f0; }
+    .card-header { padding:14px 16px 10px; color:#fff; }
+    .card-header h2 { font-size:1.25rem; }
+    .card-header .en { font-family:Georgia,serif; font-size:.75rem; opacity:.85; margin-top:2px; }
+    .names-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .name-chip { background:rgba(255,255,255,.22); border-radius:20px; padding:2px 10px; font-size:.72rem; }
+    .card-body { padding:12px 14px 18px; }
+    .section { margin-bottom:14px; }
+    .section-title { font-size:.78rem; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+    .section-title span { padding:1px 10px; border-radius:20px; color:#fff; font-size:.74rem; }
+    .section-body { background:var(--cream); border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:2.1; }
+    .section-body ul { padding-right:18px; }
+    .section-body ul li { margin-bottom:3px; }
+    .info-box { border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:.82rem; line-height:2; }
+    .info-box:last-child { margin-bottom:0; }
+    .info-box-title { font-weight:700; font-size:.84rem; margin-bottom:4px; }
+    .ibx-green { background:#eaf7ea; border-right:4px solid #3a9142; } .ibx-green .info-box-title { color:#3a9142; }
+    .ibx-blue  { background:#eaf2fb; border-right:4px solid #2f6fb0; } .ibx-blue  .info-box-title { color:#2f6fb0; }
+    .ibx-tan   { background:#f5ecd9; border-right:4px solid #a07830; } .ibx-tan   .info-box-title { color:#a07830; }
+    .ibx-pink  { background:#fbe9ee; border-right:4px solid #c05070; } .ibx-pink  .info-box-title { color:#c05070; }
+    .ibx-yellow{ background:#fdf6d8; border-right:4px solid #c9a520; } .ibx-yellow .info-box-title { color:#c9a520; }
+    .ibx-rose  { background:#fcebeb; border-right:4px solid #c04a4a; } .ibx-rose  .info-box-title { color:#c04a4a; }
+    .ibx-cyan  { background:#e5f7f7; border-right:4px solid #2f9aa0; } .ibx-cyan  .info-box-title { color:#2f9aa0; }
+    .ibx-purple{ background:#f1eafb; border-right:4px solid #7a52c9; } .ibx-purple .info-box-title { color:#7a52c9; }
+    .pill { display:inline-block; padding:1px 9px; border-radius:20px; font-size:.73rem; font-weight:700; margin:2px; }
+    .pill-good { background:#d4edda; color:#155724; }
+    .pill-bad  { background:#f8d7da; color:#721c24; }
+    .pill-info { background:#d1ecf1; color:#0c5460; }
+    .mnemonic { border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+    .mnemonic-title { font-size:.8rem; font-weight:700; margin-bottom:6px; }
+    .mnemonic-body { font-size:.8rem; line-height:2.2; }
+    .key-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .kf { border-radius:10px; padding:9px 11px; font-size:.76rem; line-height:1.8; }
+    .kf-label { font-weight:700; font-size:.7rem; margin-bottom:2px; }
+    .footer { background:#2d3748; color:white; text-align:center; padding:20px; font-size:.9em; font-family:'Noto Nastaliq Urdu',serif; }
+    ::-webkit-scrollbar { width:0; height:0; }
+    * { scrollbar-width:none; -ms-overflow-style:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ جدول</h2>
+  <table>
+    <thead>
+      <tr><th>نام</th><th>مزاج</th><th>نفع خاص</th><th>مضر</th><th>خوراک</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--c1)">خراطین</td>
+        <td>گرم و تر<br/><small>درجہ اول</small></td>
+        <td>مقوی باہ</td>
+        <td>معدہ و امعاء کے لیے</td>
+        <td>۶ ماشہ تا ۱ تولہ</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c2)">خرمہرہ</td>
+        <td>گرم و خشک<br/><small>درجہ دوم</small></td>
+        <td>مجلی بصر، مجفف قروح</td>
+        <td>پھیپھڑے کے لیے</td>
+        <td>نصف تا ۱ ماشہ</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c3)">سرطان</td>
+        <td>سرد و تر<br/><small>درجہ دوم</small></td>
+        <td>نافع سل و دق</td>
+        <td>مثانے کے لیے</td>
+        <td>۱ تا ۳ ماشہ (محرق)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="a1" onclick="showTab('a1')">🪱 خراطین</button>
+  <button class="tab-btn" data-tab="a2" onclick="showTab('a2')">🐚 خرمہرہ</button>
+  <button class="tab-btn" data-tab="a3" onclick="showTab('a3')">🦀 سرطان</button>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════ خراطین ═══════════ -->
+  <div class="card active" data-card="a1">
+    <div class="card-header">
+      <h2>خراطین 🪱</h2>
+      <div class="en">Earthworm · Pheretima posthuma</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: خراطین، امعاء الارض</span>
+        <span class="name-chip">ہندی: کیچوے</span>
+        <span class="name-chip">پنجابی: گنڈوے</span>
+        <span class="name-chip">فارسی: کرم زمین</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "زمین کا طاقت بخش کیڑا"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> کیچوا زمین میں گھستا ہے — قوت سے، طاقت سے (مقوی باہ)۔ مگر اس کی حرکت معدے اور انتڑیوں کو ہلا دیتی ہے (معدہ و امعاء کو نقصان)۔
+          <br/><strong>علاج:</strong> روغنِ بادام یا روغنِ زیتون کیچوے کی حرکت کو ٹھنڈا کرتا ہے — یعنی مصلح ہیں۔
+          <br/><strong>بیرونی:</strong> تازہ کیچوا پیس کر زخم پر لگائیں — تین دن تک — جراحت ٹھیک ہو۔
+          <br/><em>جملہ: "کیچوا زمین کھودے — باہر طاقت دے، اندر معدہ ہلائے"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و تر درجہ اول<br/>(بعض کے نزدیک گرم و خشک درجہ سوم)</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>تانبے رنگ کے لمبے<br/>کیڑے — برسات میں</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مقوی باہ<br/>(جنسی قوت)</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>معدہ اور<br/>امعاء کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 اصل کیا ہے؟</div>
+            تانبے کے رنگ کے لمبے لمبے کیڑے جو موسمِ برسات اور مرطوب (نم) زمین میں پائے جاتے ہیں۔ دوائی مقصد کے لیے صاف (مصفیٰ) کر کے استعمال کیا جاتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مقوی باہ</span> — جنسی قوت بڑھاتا ہے</li>
+            <li><span class="pill pill-good">مسکن اورامِ حارہ</span> — گرم ورم کا درد کم کرتا ہے (شرباً و ضماداً)</li>
+            <li><span class="pill pill-good">نافع جراحات</span> — زخموں کے لیے مفید</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 بیرونی استعمال (زیادہ تر)</div>
+            <ul>
+              <li>مقوی باہ طلاؤں اور ضمادوں میں شامل کیا جاتا ہے</li>
+              <li>تازہ خراطین کو پیس کر زخموں پر ضماد کریں — ۳ دن تک</li>
+              <li>ضربہ (چوٹ)، سقطہ (گرنے)، وثی (موچ) اور سرد ورموں میں ضماد مفید</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">💊 اندرونی استعمال (کم)</div>
+            بعض اطباء تقویتِ باہ کے لیے اندرونی طور پر بھی دیتے ہیں۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> معدہ اور امعاء (انتڑیوں) کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> روغنِ بادام اور روغنِ زیتون<br/>
+          <span class="pill pill-info">بدل</span> بیر بہوٹی، جونک طلاء
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">۶ ماشہ سے ایک تولہ تک</span><br/>
+          <strong>مشہور مرکبات:</strong> طلاء خاص الخاص، طلاء مجلوقین، طلاء عجیب
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ خرمہرہ ═══════════ -->
+  <div class="card" data-card="a2">
+    <div class="card-header">
+      <h2>خرمہرہ 🐚</h2>
+      <div class="en">Cowry Shell · Cyprea moneta Linn</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: دوع</span>
+        <span class="name-chip">ہندی: کوڑی</span>
+        <span class="name-chip">فارسی: خرمہرہ</span>
+        <span class="name-chip">پنجابی: گوڈی</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "سمندر کی چمکتی کوڑی"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> سمندر سے ملی چمکدار کوڑی — جیسے آنکھ چمکتی ہے۔ کوڑی آنکھ کا جالا، پھولا صاف کرتی ہے (مجلی بصر) اور قروح (زخم) خشک کرتی ہے (مجفف قروح)۔
+          <br/><strong>مگر یاد رکھیں:</strong> سمندری جانور ہے — پھیپھڑوں کو نہیں پہچانتا، ان کو نقصان دیتا ہے۔
+          <br/><strong>مسے:</strong> سرکے میں پیس کر لگانے سے مسے ختم۔
+          <br/><em>جملہ: "سمندر کی کوڑی — آنکھ چمکائے، پھیپھڑے نہ بھائے"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>سمندری جانور<br/>کا خول (کوڑی)</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مجلی بصر<br/>مجفف قروح</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>پھیپھڑوں<br/>کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">🌊 اصل کیا ہے؟</div>
+            سیپ کے مانند ایک سمندری جانور کا خول ہے جو سمندر سے نکلتا ہے۔ دوائی استعمال کے لیے کشتہ بنایا جاتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مجفف</span> — رطوبت خشک کرتا ہے</li>
+            <li><span class="pill pill-good">قوی مسخن</span> — خوب گرم کرنے والا</li>
+            <li><span class="pill pill-good">جالی</span> — صاف کرنے والا</li>
+            <li><span class="pill pill-good">مقطع</span> — کاٹنے والا (موٹے مواد کو)</li>
+            <li><span class="pill pill-good">محلل اورامِ بلغمیہ</span> — بلغمی ورم تحلیل کرتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">👁️ آنکھوں کے لیے</div>
+            <ul>
+              <li>بیاضِ چشم (آنکھ کی سفیدی) دور کرتا ہے — جالی ہونے کی وجہ سے</li>
+              <li>عروقِ چشم (آنکھ کی رگیں) — مجفف ہونے کی وجہ سے فائدہ</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 جلد کے لیے</div>
+            <ul>
+              <li>جلد کے نشانات زائل کرتا ہے — جالی ہونے کی وجہ سے</li>
+              <li>مسے دور کرنے کے لیے: سرکہ میں پیس کر طلاء کریں</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">💊 اورامِ بلغمیہ میں</div>
+            ضماد کرنے سے اعضاء کی رطوبت خشک کرتا ہے اور بلغمی ورموں کو تحلیل (ختم) کرتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> پھیپھڑے کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> شہد اور سرکہ<br/>
+          <span class="pill pill-info">بدل</span> گھونگھا
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">نصف ماشہ سے ایک ماشہ تک</span><br/>
+          <strong>مشہور مرکبات:</strong> کشتہ خرمہرہ، قرص کہربا، دوائے خرمہرہ
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ سرطان ═══════════ -->
+  <div class="card" data-card="a3">
+    <div class="card-header">
+      <h2>سرطان 🦀</h2>
+      <div class="en">Crab · Scylla serrata</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: سرطان، عقرب البحر</span>
+        <span class="name-chip">ہندی: کیکڑا</span>
+        <span class="name-chip">فارسی: خرچنگ</span>
+        <span class="name-chip">لاطینی: کینسر</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "کیکڑے کی سخت پشت = ٹی بی کی ڈھال"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> کیکڑے کی سخت پشت اسے سمندر کی لہروں سے بچاتی ہے — بالکل اسی طرح سرطان سل و دق (ٹی بی) کے خلاف جسم کی ڈھال بنتا ہے۔
+          <br/><strong>مادہ بہتر:</strong> مادہ کیکڑے کی پشت میں سوئی چھبوئیں تو لیسدار رطوبت نکلتی ہے — یہ دوائی طور پر زیادہ بہتر ہے۔
+          <br/><strong>خطرہ:</strong> مثانہ کمزور — کیکڑا مثانے کا دشمن ہے۔ گل مختوم سے یہ اثر کم ہو۔
+          <br/><strong>یاد دہانی:</strong> نام "سرطان" = کینسر (لاطینی) مگر یہ کینسر کی نہیں، ٹی بی کی دوا ہے!
+          <br/><em>جملہ: "کیکڑے کی ڈھال — ٹی بی کا کال، مثانہ سنبھال"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>سرد و تر درجہ دوم<br/>(بعض: گرم و تر درجہ اول)</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>آبی جانور — سر، دُم نہیں<br/>مادہ بہتر دوا</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>نافع سل و دق<br/>(ٹی بی کا علاج)</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>مثانے<br/>کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-cyan">
+            <div class="info-box-title">🦀 اصل کیا ہے؟</div>
+            آبی جانور — دو جبڑے، چنگل، ناخن، سخت پشت۔ سر اور دُم نہیں ہوتی، آنکھیں شانوں پر، منہ سینے پر، تقریباً آٹھ پاؤں۔ <strong>مادہ دواءً بہتر</strong> — مادہ کی پشت میں سوئی چھبونے سے لیسدار رطوبت خارج ہوتی ہے (پہچان)۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">محلل اورامِ حارہ</span> — گرم ورم ختم کرتا ہے</li>
+            <li><span class="pill pill-good">جالی</span> — صاف کرنے والا</li>
+            <li><span class="pill pill-good">نافع سل و دق</span> — ٹی بی میں مفید</li>
+            <li><span class="pill pill-good">حابس نفث الدم و نفث المدہ</span> — خون کھانسی اور پیپ کھانسی روکتا ہے</li>
+            <li><span class="pill pill-good">تریاق سموم</span> — زہروں کا تریاق</li>
+            <li><span class="pill pill-good">مغذی و مسخن</span> — غذائیت بخش اور گرم</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 سل و دق (ٹی بی) میں</div>
+            <ul>
+              <li>سرطان محرق (جلا ہوا) سل و دق، نفث الدم، نفث المدہ میں دیتے ہیں</li>
+              <li>گرم و خشک کھانسی، خشونتِ صدر، خشکی اعضاء میں مفید</li>
+              <li>کیکڑے کے گوشت کا شوربہ مریضِ سل کو نان خورش کے طور پر</li>
+              <li>پتھری توڑنے کے لیے بھی یہ شوربہ مفید بتایا جاتا ہے</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">🌊 جلد کے لیے</div>
+            خاکسترِ سرطان کو بہق (جلد کا سفید داغ) اور کلف (جھائیں) پر طلاء کریں — جالی ہونے کی وجہ سے دور ہو جاتی ہیں۔
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🐍 زہروں میں</div>
+            سانپ، بچھو اور کتے کے کاٹے میں — شرباً (پی کر) اور ضماداً (لگا کر) دونوں طرح مفید ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> مثانے کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> گل مختوم (مضر اثر کم کرتا ہے)<br/>
+          <span class="pill pill-info">بدل</span> سیپی کا کیڑا
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک (محرق):</strong> <span class="pill pill-info">۱ سے ۳ ماشہ تک</span><br/>
+          <strong>مشہور مرکبات:</strong> قرص سرطان، قرص سرطان کافوری، عرق سرطان، مفرح شیخ الرئیس، معجون مروح الارواح
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
+  document.querySelector('.card[data-card="'+tab+'"]').classList.add('active');
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

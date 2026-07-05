@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ ۱۰–۱۲: کف دریا، لک مغسول، مرجان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #fdf6e3; --parchment: #f5e6c8; --warm-tan: #e8d5a3;
+      --gold: #c9a84c; --deep-gold: #a07830; --brown: #6b4226;
+      --dark: #3a2010; --text: #2c1a0e; --muted: #7a5c3a;
+      --radius: 14px; --shadow: 0 4px 18px rgba(60,30,10,.13);
+      --c1: #2a6b7c; --c2: #7c1a4a; --c3: #8b3020;
+    }
+    body { font-family:'Noto Nastaliq Urdu',serif; background:var(--cream); color:var(--text); min-height:100vh; line-height:2; }
+    header { background:linear-gradient(135deg,#3a2010 0%,#6b4226 60%,#a07830 100%); color:#fdf6e3; text-align:center; padding:14px 16px 10px; }
+    header h1 { font-size:1.5rem; margin-bottom:2px; }
+    header p { font-size:.85rem; color:var(--warm-tan); }
+    .compare-wrap { padding:14px 12px 0; overflow-x:auto; }
+    .compare-wrap h2 { text-align:center; font-size:1rem; color:var(--brown); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.78rem; min-width:340px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+    thead tr { background:var(--dark); color:#fdf6e3; }
+    thead th { padding:10px 8px; text-align:center; font-weight:600; }
+    tbody tr:nth-child(even) { background:var(--parchment); }
+    tbody tr:nth-child(odd) { background:#fff; }
+    tbody td { padding:9px 8px; text-align:center; vertical-align:top; line-height:1.8; }
+    tbody td:first-child { font-weight:700; }
+    .tab-bar { display:flex; justify-content:center; gap:8px; padding:14px 10px 0; flex-wrap:wrap; }
+    .tab-btn { font-family:'Noto Nastaliq Urdu',serif; font-size:.85rem; padding:8px 16px; border-radius:30px; border:2px solid transparent; cursor:pointer; font-weight:600; transition:all .25s; background:#fff; color:var(--muted); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .tab-btn[data-tab="a1"] { border-color:var(--c1); } .tab-btn[data-tab="a1"].active { background:var(--c1); color:#fff; }
+    .tab-btn[data-tab="a2"] { border-color:var(--c2); } .tab-btn[data-tab="a2"].active { background:var(--c2); color:#fff; }
+    .tab-btn[data-tab="a3"] { border-color:var(--c3); } .tab-btn[data-tab="a3"].active { background:var(--c3); color:#fff; }
+    .main { padding:12px 12px 20px; }
+    .card { display:none; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:14px; }
+    .card.active { display:block; }
+    .card[data-card="a1"] .card-header { background:var(--c1); }
+    .card[data-card="a2"] .card-header { background:var(--c2); }
+    .card[data-card="a3"] .card-header { background:var(--c3); }
+    .card[data-card="a1"] .section-title span { background:var(--c1); }
+    .card[data-card="a2"] .section-title span { background:var(--c2); }
+    .card[data-card="a3"] .section-title span { background:var(--c3); }
+    .card[data-card="a1"] .mnemonic { background:#e0f0f5; border-right:4px solid var(--c1); }
+    .card[data-card="a2"] .mnemonic { background:#f5e0ec; border-right:4px solid var(--c2); }
+    .card[data-card="a3"] .mnemonic { background:#f5e8e0; border-right:4px solid var(--c3); }
+    .card[data-card="a1"] .kf { background:#e0f0f5; }
+    .card[data-card="a2"] .kf { background:#f5e0ec; }
+    .card[data-card="a3"] .kf { background:#f5e8e0; }
+    .card-header { padding:14px 16px 10px; color:#fff; }
+    .card-header h2 { font-size:1.25rem; }
+    .card-header .en { font-family:Georgia,serif; font-size:.75rem; opacity:.85; margin-top:2px; }
+    .names-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .name-chip { background:rgba(255,255,255,.22); border-radius:20px; padding:2px 10px; font-size:.72rem; }
+    .card-body { padding:12px 14px 18px; }
+    .section { margin-bottom:14px; }
+    .section-title { font-size:.78rem; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+    .section-title span { padding:1px 10px; border-radius:20px; color:#fff; font-size:.74rem; }
+    .section-body { background:var(--cream); border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:2.1; }
+    .section-body ul { padding-right:18px; }
+    .section-body ul li { margin-bottom:3px; }
+    .info-box { border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:.82rem; line-height:2; }
+    .info-box:last-child { margin-bottom:0; }
+    .info-box-title { font-weight:700; font-size:.84rem; margin-bottom:4px; }
+    .ibx-green { background:#eaf7ea; border-right:4px solid #3a9142; } .ibx-green .info-box-title { color:#3a9142; }
+    .ibx-blue  { background:#eaf2fb; border-right:4px solid #2f6fb0; } .ibx-blue  .info-box-title { color:#2f6fb0; }
+    .ibx-tan   { background:#f5ecd9; border-right:4px solid #a07830; } .ibx-tan   .info-box-title { color:#a07830; }
+    .ibx-pink  { background:#fbe9ee; border-right:4px solid #c05070; } .ibx-pink  .info-box-title { color:#c05070; }
+    .ibx-yellow{ background:#fdf6d8; border-right:4px solid #c9a520; } .ibx-yellow .info-box-title { color:#c9a520; }
+    .ibx-rose  { background:#fcebeb; border-right:4px solid #c04a4a; } .ibx-rose  .info-box-title { color:#c04a4a; }
+    .ibx-cyan  { background:#e5f7f7; border-right:4px solid #2f9aa0; } .ibx-cyan  .info-box-title { color:#2f9aa0; }
+    .ibx-purple{ background:#f1eafb; border-right:4px solid #7a52c9; } .ibx-purple .info-box-title { color:#7a52c9; }
+    .ibx-orange{ background:#fef3e8; border-right:4px solid #c07020; } .ibx-orange .info-box-title { color:#c07020; }
+    .pill { display:inline-block; padding:1px 9px; border-radius:20px; font-size:.73rem; font-weight:700; margin:2px; }
+    .pill-good { background:#d4edda; color:#155724; }
+    .pill-bad  { background:#f8d7da; color:#721c24; }
+    .pill-info { background:#d1ecf1; color:#0c5460; }
+    .pill-warn { background:#fff3cd; color:#856404; }
+    .mnemonic { border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+    .mnemonic-title { font-size:.8rem; font-weight:700; margin-bottom:6px; }
+    .mnemonic-body { font-size:.8rem; line-height:2.2; }
+    .key-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .kf { border-radius:10px; padding:9px 11px; font-size:.76rem; line-height:1.8; }
+    .kf-label { font-weight:700; font-size:.7rem; margin-bottom:2px; }
+    .footer { background:#2d3748; color:white; text-align:center; padding:20px; font-size:.9em; font-family:'Noto Nastaliq Urdu',serif; }
+    ::-webkit-scrollbar { width:0; height:0; }
+    * { scrollbar-width:none; -ms-overflow-style:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ جدول</h2>
+  <table>
+    <thead>
+      <tr><th>نام</th><th>مزاج</th><th>نفع خاص</th><th>مضر</th><th>خوراک</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--c1)">کف دریا</td>
+        <td>گرم و خشک<br/><small>درجہ سوم</small></td>
+        <td>مجلیٔ چشم، مدرِ حیض</td>
+        <td>سر کے امراض، قریب بہ سم</td>
+        <td>۳ تا ۶ رتی (⚠️ زیادہ زہر)</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c2)">لُکِ مغسول</td>
+        <td>گرم درجہ دوم<br/><small>خشک درجہ سوم</small></td>
+        <td>حابس نفث الدم</td>
+        <td>امراضِ طحال میں</td>
+        <td>نصف تا ۲ ماشہ</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c3)">مرجان</td>
+        <td>سرد و خشک<br/><small>درجہ دوم</small></td>
+        <td>مقوی دماغ، قابض</td>
+        <td>گردوں کے لیے</td>
+        <td>نصف رتی تا ۱ رتی (کشتہ)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="a1" onclick="showTab('a1')">🌊 کف دریا</button>
+  <button class="tab-btn" data-tab="a2" onclick="showTab('a2')">🔴 لُکِ مغسول</button>
+  <button class="tab-btn" data-tab="a3" onclick="showTab('a3')">🪸 مرجان</button>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════ کف دریا ═══════════ -->
+  <div class="card active" data-card="a1">
+    <div class="card-header">
+      <h2>کف دریا 🌊</h2>
+      <div class="en">Cuttlefish Bone · Sepia officinalis</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: زبد البحر</span>
+        <span class="name-chip">ہندی: سمندر جھاگ</span>
+        <span class="name-chip">فارسی: کفِ دریا</span>
+        <span class="name-chip">سندھی: سمندراپھین</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "سمندر کا خطرناک جھاگ"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> سمندر کا جھاگ بظاہر معصوم لگتا ہے، نرم اور ہلکا — مگر اصل میں یہ ایک بحری جانور کی پشت کی ہڈی ہے۔ بالکل ایسے ہی یہ دوا خطرناک ہے — صرف ۳ سے ۶ رتی تک، اس سے زیادہ زہرِ قاتل!
+          <br/><strong>آنکھوں کے لیے:</strong> جالی ہے — بیاضِ چشم، جالا، پھولا صاف کرتی ہے۔
+          <br/><strong>حیض لاتی ہے:</strong> مدرِ حیض — (مدر = لانے والا)۔
+          <br/><strong>مگر سر کے لیے برا:</strong> صداع اور سر کے امراض میں نقصاندہ۔ روغنِ کدو مصلح ہے۔
+          <br/><em>جملہ: "جھاگ جیسی نرم — مگر خطرناک! آنکھ صاف، حیض لائے، سر سنبھالے"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ سوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>بحری جانور کی<br/>پشت کی ہڈی</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مجلیٔ چشم<br/>مدرِ حیض</div>
+        <div class="kf"><div class="kf-label">☠️ خطرہ</div>سرکی امراض<br/>زیادہ = زہر قاتل</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-cyan">
+            <div class="info-box-title">🌊 اصل کیا ہے؟</div>
+            ایک بحری جانور کی پشت کی ہڈی جو وقت گزرنے کے ساتھ خاص شکل اختیار کر لیتی ہے۔ بظاہر سمندر کے جھاگ جیسی دکھتی ہے — اسی لیے "کف دریا" (دریا کا جھاگ) کہتے ہیں۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">👁️ آنکھوں کے لیے (جالی)</div>
+            بیاضِ چشم، جالا، پھولا دور کرنے کے لیے اکتحالاً (سرمے کی طرح) — تنہا یا سرسوں میں ملا کر۔
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🦷 دانتوں کے لیے</div>
+            تنہا یا دیگر ادویہ کے ساتھ جلا کر دانتوں کے لیے بطور منجن استعمال کیا جاتا ہے۔
+          </div>
+          <div class="info-box ibx-pink">
+            <div class="info-box-title">🌸 جلد کے لیے</div>
+            بہق (سفید داغ) اور کلف (جھائیں) دور کرنے کے لیے طلاء کریں۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> سر کے امراض کے لیے نقصاندہ — قریب بہ سم<br/>
+          <span class="pill pill-warn">⚠️ خطرہ</span> ۶ رتی سے زیادہ زہرِ قاتل ہے!<br/>
+          <span class="pill pill-info">مصلح</span> روغنِ کدو<br/>
+          <span class="pill pill-info">بدل</span> حجر قیشور
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-bad">صرف ۳ سے ۶ رتی تک</span> — اس سے زیادہ زہرِ قاتل<br/>
+          <strong>مشہور مرکبات:</strong> مرہم اشق، کحل الجواہر
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ لُکِ مغسول ═══════════ -->
+  <div class="card" data-card="a2">
+    <div class="card-header">
+      <h2>لُکِ مغسول 🔴</h2>
+      <div class="en">Washed Lac · Tachardia lacca</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: لک</span>
+        <span class="name-chip">ہندی: لاکھ</span>
+        <span class="name-chip">سنسکرت: لاکشا</span>
+        <span class="name-chip">بنگالی: گالال</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "دھلی ہوئی لال لاکھ"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> سرخ لاکھ کو گرم پانی میں پگھلایا اور اوپر آنے والا صاف حصہ — یہ "لک مغسول" (دھلی ہوئی لاکھ) ہے۔ یہ جتنی صاف ہوئی اتنی زیادہ اثر والی۔
+          <br/><strong>خون روکتی ہے:</strong> حابس نفث الدم — بکری کے دودھ کے ساتھ دیں۔
+          <br/><strong>وزن کم کرتی ہے:</strong> مجفف رطوباتِ بدن — فالتو پانی نکالتی ہے۔
+          <br/><strong>یرقان:</strong> جگر کی بیماری میں مفید۔
+          <br/><strong>طحال کو نقصان</strong> — مصطگی سے ٹھیک کریں۔
+          <br/><em>جملہ: "لال لاکھ دھو کر صاف — خون روکے، وزن گھٹائے"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم درجہ دوم<br/>خشک درجہ سوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>برگد-بیری کا<br/>صاف عصارہ (لاکھ)</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>حابس نفث الدم<br/>(خون کھانسی روکتا)</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>امراضِ طحال<br/>(تلی) میں</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-pink">
+            <div class="info-box-title">🔴 اصل کیا ہے؟</div>
+            Tachardia lacca ایک کیڑا ہے جو برگد اور بیری کے درختوں کا رس چوستا ہے۔ اس کے جسم کے ارد گرد سرخ رنگ کا Resinous مادہ بنتا ہے جو لاکھ ہے۔ رنگت شہتوت جیسی سرخ، مزہ تلخ۔
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🧪 لاکھ کی مختلف شکلیں</div>
+            <ul>
+              <li><strong>گلاں:</strong> لاکھ کا جوشاندہ منعقد کر کے بنا رنگ</li>
+              <li><strong>مہاور:</strong> جوشاندے میں دوائی بھگو کر باریک قرص</li>
+              <li><strong>چپڑا:</strong> پکی لاکھ کے ثفل کے باریک پترے</li>
+              <li><strong>لک مغسول:</strong> گرم پانی میں پگھلا کر اوپر آیا صاف حصہ (سب سے بہترین)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">جالی</span> — صاف کرنے والا</li>
+            <li><span class="pill pill-good">محلل</span> — تحلیل کرنے والا</li>
+            <li><span class="pill pill-good">حابس الدم</span> — خون روکتا ہے</li>
+            <li><span class="pill pill-good">منفث بلغم</span> — بلغم نکالتا ہے</li>
+            <li><span class="pill pill-good">مجفف رطوباتِ بدن</span> — بدن کی فالتو رطوبت خشک کرتا ہے</li>
+            <li><span class="pill pill-good">مقوی معدہ و جگر</span> — معدہ اور جگر مضبوط کرتا ہے</li>
+            <li><span class="pill pill-good">منقی بدن</span> — بدن صاف کرتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-rose">
+            <div class="info-box-title">🩸 خون کھانسی (نفث الدم) میں</div>
+            لک مغسول نصف ماشہ سے ایک ماشہ — بکری کے تازہ دودھ کے ساتھ — نفث الدم (خون کھانسی) بند کرنے کے لیے۔
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 معدہ، جگر اور دیگر امراض</div>
+            <ul>
+              <li>استسقائے زقی اور لحمی (پانی بھرنا) میں</li>
+              <li>یرقان (جنڈس) میں</li>
+              <li>کھانسی اور دمہ میں</li>
+              <li>معدے اور جگر کے کئی امراض میں</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">⚖️ وزن کم کرنے کے لیے</div>
+            مجفف رطوباتِ بدن ہونے کی وجہ سے — نصف ماشہ سے ایک ماشہ تک — بدن کو لاغر (پتلا) کرنے کے لیے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> امراضِ طحال (تلی) میں نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> مصطگی<br/>
+          <span class="pill pill-info">بدل</span> طباشیر
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">نصف ماشہ سے دو ماشہ تک</span><br/>
+          <strong>مشہور مرکبات:</strong> سفوف مہزل، معجون مہزل، معجون دبیدالورد، سنون مقوی دندان
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ مرجان ═══════════ -->
+  <div class="card" data-card="a3">
+    <div class="card-header">
+      <h2>مرجان (مونگا) 🪸</h2>
+      <div class="en">Coral · Corallium rubrum</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: مرجان، بسد</span>
+        <span class="name-chip">ہندی: مونگا</span>
+        <span class="name-chip">فارسی: کاسہ</span>
+        <span class="name-chip">سنسکرت: پروالا</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "سمندر کا سرخ کیلشیم"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> سمندر کی گہرائی میں سرخ مونگا — جیسے دماغ کی سرخ رگیں — مرجان دماغ کو طاقت دیتا ہے (مقوی دماغ)۔ نزلہ زکام کا دشمن — رطوبت سکھاتا ہے (مجفف)۔
+          <br/><strong>کیلشیم خزانہ:</strong> مرجان اصل میں کیلشیم سے بنا ہے — اس لیے دل، پھیپھڑے، ہڈیاں مضبوط کرتا ہے۔ فولاد بھی ہے — خون بناتا ہے۔
+          <br/><strong>گردے کا دشمن:</strong> کتیرا مصلح ہے۔ بدل: بُسد (بیخ مرجان)۔
+          <br/><em>جملہ: "سرخ مونگا = دماغ مضبوط، نزلہ دور — مگر گردہ سنبھالو"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>سرد و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>سرخ جسم حجری<br/>دو قسم: شاخ و بیخ</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مقوی دماغ<br/>قابض و مجفف</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>گردوں<br/>کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-rose">
+            <div class="info-box-title">🪸 اصل کیا ہے؟</div>
+            سرخ رنگ کا جسم حجری (پتھر نما)۔ دو قسم بازار میں ملتی ہیں:
+            <ul>
+              <li><strong>شاخِ مرجان:</strong> باریک شاخوں کی شکل</li>
+              <li><strong>بیخ مرجان (بسد):</strong> سخت اور سوراخ دار</li>
+            </ul>
+            بحرِ عمان، بحرِ احمر اور خلیج فارس سے نکالا جاتا ہے۔
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🔬 جدید تحقیق — کیلشیم خزانہ</div>
+            مرجان اصل میں کیلشیم پر مشتمل ہے + فولاد بھی پایا جاتا ہے۔ دل، پھیپھڑے، ہڈیاں، خون — سب کے لیے مفید۔ قدرتی شکل میں کیلشیم جسم آسانی سے جذب کر لیتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">قابض</span> — قبض کرنے والا</li>
+            <li><span class="pill pill-good">حابس سیلانِ رطوبات</span> — رطوبت بہنا روکتا ہے</li>
+            <li><span class="pill pill-good">حابس نزف الدم</span> — خون بہنا روکتا ہے</li>
+            <li><span class="pill pill-good">مجفف</span> — خشک کرنے والا</li>
+            <li><span class="pill pill-good">مقوی دماغ</span> — دماغ مضبوط کرتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-purple">
+            <div class="info-box-title">🧠 دماغ و نزلہ میں</div>
+            مرجان کو سوختہ یا کشتہ کر کے استعمال کرتے ہیں۔ دائمی نزلہ و زکام دور کرتا ہے اور دماغ کو تقویت دیتا ہے۔ ضعفِ دماغ میں کھلایا جاتا ہے۔
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 بسد کے فوائد</div>
+            جو فوائد بُسد (بیخ مرجان) سے حاصل ہوتے ہیں، وہی مرجان سے بھی — ایک جیسے افعال۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> گردوں کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> کتیرا<br/>
+          <span class="pill pill-info">بدل</span> بُسد (بیخ مرجان)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک (کشتہ مرجان):</strong> <span class="pill pill-info">نصف رتی سے ایک رتی تک</span><br/>
+          <strong>مشہور مرکبات:</strong> کشتہ مرجان، دوائے مرجان، دواء المسک، قرص کہربا
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
+  document.querySelector('.card[data-card="'+tab+'"]').classList.add('active');
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

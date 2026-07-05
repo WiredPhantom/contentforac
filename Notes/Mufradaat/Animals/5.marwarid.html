@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ ۱۳–۱۴: مروارید، موم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #fdf6e3; --parchment: #f5e6c8; --warm-tan: #e8d5a3;
+      --gold: #c9a84c; --deep-gold: #a07830; --brown: #6b4226;
+      --dark: #3a2010; --text: #2c1a0e; --muted: #7a5c3a;
+      --radius: 14px; --shadow: 0 4px 18px rgba(60,30,10,.13);
+      --c1: #4a5a7a; --c2: #8a6a20;
+    }
+    body { font-family:'Noto Nastaliq Urdu',serif; background:var(--cream); color:var(--text); min-height:100vh; line-height:2; }
+    header { background:linear-gradient(135deg,#3a2010 0%,#6b4226 60%,#a07830 100%); color:#fdf6e3; text-align:center; padding:14px 16px 10px; }
+    header h1 { font-size:1.5rem; margin-bottom:2px; }
+    header p { font-size:.85rem; color:var(--warm-tan); }
+    .compare-wrap { padding:14px 12px 0; overflow-x:auto; }
+    .compare-wrap h2 { text-align:center; font-size:1rem; color:var(--brown); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.78rem; min-width:340px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+    thead tr { background:var(--dark); color:#fdf6e3; }
+    thead th { padding:10px 8px; text-align:center; font-weight:600; }
+    tbody tr:nth-child(even) { background:var(--parchment); }
+    tbody tr:nth-child(odd) { background:#fff; }
+    tbody td { padding:9px 8px; text-align:center; vertical-align:top; line-height:1.8; }
+    tbody td:first-child { font-weight:700; }
+    .tab-bar { display:flex; justify-content:center; gap:8px; padding:14px 10px 0; flex-wrap:wrap; }
+    .tab-btn { font-family:'Noto Nastaliq Urdu',serif; font-size:.85rem; padding:8px 16px; border-radius:30px; border:2px solid transparent; cursor:pointer; font-weight:600; transition:all .25s; background:#fff; color:var(--muted); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .tab-btn[data-tab="a1"] { border-color:var(--c1); } .tab-btn[data-tab="a1"].active { background:var(--c1); color:#fff; }
+    .tab-btn[data-tab="a2"] { border-color:var(--c2); } .tab-btn[data-tab="a2"].active { background:var(--c2); color:#fff; }
+    .main { padding:12px 12px 20px; }
+    .card { display:none; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:14px; }
+    .card.active { display:block; }
+    .card[data-card="a1"] .card-header { background:var(--c1); }
+    .card[data-card="a2"] .card-header { background:var(--c2); }
+    .card[data-card="a1"] .section-title span { background:var(--c1); }
+    .card[data-card="a2"] .section-title span { background:var(--c2); }
+    .card[data-card="a1"] .mnemonic { background:#e8ecf5; border-right:4px solid var(--c1); }
+    .card[data-card="a2"] .mnemonic { background:#fdf3d8; border-right:4px solid var(--c2); }
+    .card[data-card="a1"] .kf { background:#e8ecf5; }
+    .card[data-card="a2"] .kf { background:#fdf3d8; }
+    .card-header { padding:14px 16px 10px; color:#fff; }
+    .card-header h2 { font-size:1.25rem; }
+    .card-header .en { font-family:Georgia,serif; font-size:.75rem; opacity:.85; margin-top:2px; }
+    .names-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .name-chip { background:rgba(255,255,255,.22); border-radius:20px; padding:2px 10px; font-size:.72rem; }
+    .card-body { padding:12px 14px 18px; }
+    .section { margin-bottom:14px; }
+    .section-title { font-size:.78rem; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+    .section-title span { padding:1px 10px; border-radius:20px; color:#fff; font-size:.74rem; }
+    .section-body { background:var(--cream); border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:2.1; }
+    .section-body ul { padding-right:18px; }
+    .section-body ul li { margin-bottom:3px; }
+    .info-box { border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:.82rem; line-height:2; }
+    .info-box:last-child { margin-bottom:0; }
+    .info-box-title { font-weight:700; font-size:.84rem; margin-bottom:4px; }
+    .ibx-green { background:#eaf7ea; border-right:4px solid #3a9142; } .ibx-green .info-box-title { color:#3a9142; }
+    .ibx-blue  { background:#eaf2fb; border-right:4px solid #2f6fb0; } .ibx-blue  .info-box-title { color:#2f6fb0; }
+    .ibx-tan   { background:#f5ecd9; border-right:4px solid #a07830; } .ibx-tan   .info-box-title { color:#a07830; }
+    .ibx-pink  { background:#fbe9ee; border-right:4px solid #c05070; } .ibx-pink  .info-box-title { color:#c05070; }
+    .ibx-yellow{ background:#fdf6d8; border-right:4px solid #c9a520; } .ibx-yellow .info-box-title { color:#c9a520; }
+    .ibx-rose  { background:#fcebeb; border-right:4px solid #c04a4a; } .ibx-rose  .info-box-title { color:#c04a4a; }
+    .ibx-purple{ background:#f1eafb; border-right:4px solid #7a52c9; } .ibx-purple .info-box-title { color:#7a52c9; }
+    .ibx-cyan  { background:#e5f7f7; border-right:4px solid #2f9aa0; } .ibx-cyan  .info-box-title { color:#2f9aa0; }
+    .pill { display:inline-block; padding:1px 9px; border-radius:20px; font-size:.73rem; font-weight:700; margin:2px; }
+    .pill-good { background:#d4edda; color:#155724; }
+    .pill-bad  { background:#f8d7da; color:#721c24; }
+    .pill-info { background:#d1ecf1; color:#0c5460; }
+    .mnemonic { border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+    .mnemonic-title { font-size:.8rem; font-weight:700; margin-bottom:6px; }
+    .mnemonic-body { font-size:.8rem; line-height:2.2; }
+    .key-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .kf { border-radius:10px; padding:9px 11px; font-size:.76rem; line-height:1.8; }
+    .kf-label { font-weight:700; font-size:.7rem; margin-bottom:2px; }
+    .footer { background:#2d3748; color:white; text-align:center; padding:20px; font-size:.9em; font-family:'Noto Nastaliq Urdu',serif; }
+    ::-webkit-scrollbar { width:0; height:0; }
+    * { scrollbar-width:none; -ms-overflow-style:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ جدول</h2>
+  <table>
+    <thead>
+      <tr><th>نام</th><th>مزاج</th><th>نفع خاص</th><th>مضر</th><th>خوراک</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--c1)">مروارید</td>
+        <td>معتدل<br/><small>(بعض: سرد و خشک درجہ دوم)</small></td>
+        <td>مقوی قلب</td>
+        <td>مثانے کے لیے</td>
+        <td>نصف رتی / کشتہ ۲–۴ چاول</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c2)">موم</td>
+        <td>معتدل<br/><small>(بعض: گرم درجہ دوم)</small></td>
+        <td>محلل و ملین ورم</td>
+        <td>مقللِ اشتہا، مسدہ</td>
+        <td>نصف تا ۱ ماشہ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="a1" onclick="showTab('a1')">💎 مروارید</button>
+  <button class="tab-btn" data-tab="a2" onclick="showTab('a2')">🕯️ موم</button>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════ مروارید ═══════════ -->
+  <div class="card active" data-card="a1">
+    <div class="card-header">
+      <h2>مروارید (موتی) 💎</h2>
+      <div class="en">Pearl · Mytilus margaritiferus</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: لؤلؤ</span>
+        <span class="name-chip">ہندی: موتی</span>
+        <span class="name-chip">فارسی: مروارید</span>
+        <span class="name-chip">سنسکرت: مکتا</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "سیپی کی تکلیف سے موتی — دل کی تکلیف میں موتی"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> سیپی کو تکلیف ہوتی ہے تب موتی بنتا ہے — اسی طرح جب دل کو تکلیف ہو (ضعفِ قلب، خفقان، گھبراہٹ) تو موتی (مروارید) کام آتا ہے۔ یہ دل کا سب سے قیمتی دوست ہے!
+          <br/><strong>خصوصی یاد:</strong> جنون، جدری (چیچک)، حصبہ، موتی جھرا میں دانے نکلنے سے پہلے مروارید نگلواتے ہیں — دانے جلد نمودار ہو جاتے ہیں۔
+          <br/><strong>پہچان:</strong> اصلی موتی آبِ لیموں میں نرم ہو جاتا ہے — نقلی نہیں ہوتا۔
+          <br/><strong>مثانے کا دشمن:</strong> موتی دل کا دوست مگر مثانے کا دشمن۔ بدل: صدفِ صادق۔
+          <br/><em>جملہ: "سیپی کی تکلیف = موتی — دل کی تکلیف = موتی کا علاج"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>معتدل<br/>(بعض: سرد و خشک درجہ دوم)</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>خاص سیپی سے<br/>نکلنے والے موتی</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مقوی قلب<br/>(دل مضبوط کرتا)</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>مثانے<br/>کے لیے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">💎 اصل کیا ہے؟</div>
+            خاص قسم کی سیپی سے چھوٹے بڑے موتی نکلتے ہیں۔ جو موتی چھوٹے دانہء خشخاش کے برابر بے ڈول ہوتے ہیں، وہی دوائی طور پر استعمال ہوتے ہیں۔
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🔍 اصلی موتی کی پہچان</div>
+            <ul>
+              <li>آبِ لیموں میں تر کرنے سے نرم ہو جاتا ہے</li>
+              <li>چبانے پر نرم اور ہموار محسوس ہوتا ہے</li>
+              <li>رنگ سفید و براق — ذرا زردی یا سرخی والا زیادہ پسندیدہ</li>
+              <li>نقلی (کانچ یا پلاسٹک): یکساں گول، سخت، لیموں میں نہیں پگھلتا</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-pink">
+            <div class="info-box-title">🌊 مروارید اور صدف</div>
+            مروارید اور صدف کا مادہ ایک ہی ہے — فرق: مروارید گول، صدف ٹکڑوں کی شکل میں۔ اس لیے صدف کا اندرونی چمکدار حصہ مروارید کی جگہ استعمال کیا جاتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مقوی اعضائے رئیسہ</span> — دل، دماغ، جگر کو طاقت دیتا ہے</li>
+            <li><span class="pill pill-good">مقوی بصارت</span> — آنکھیں تیز کرتا ہے</li>
+            <li><span class="pill pill-good">قابض</span> — قبض کرنے والا</li>
+            <li><span class="pill pill-good">حابس الدم</span> — خون روکتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-purple">
+            <div class="info-box-title">💜 دل و دماغ کے لیے</div>
+            <ul>
+              <li>ضعفِ قلب (دل کمزوری)، جنون (پاگل پن)، خفقان (گھبراہٹ) میں</li>
+              <li>ضعفِ معدہ، جگر اور گردہ میں</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-rose">
+            <div class="info-box-title">🩸 خون روکنے کے لیے</div>
+            جریان، سیلان الرحم، کثرتِ حیض، اسہالِ دموی اور خونی بواسیر روکنے کے لیے — قابض و حابس الدم ہونے کی وجہ سے۔
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">👁️ آنکھوں کے لیے</div>
+            مقوی بصر — سرموں میں شامل کر کے آنکھوں میں لگاتے ہیں۔
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title">🌟 چیچک، حصبہ، موتی جھرا میں</div>
+            دانے نکلنے سے پہلے مروارید مسلم نگلواتے ہیں — دانے جلد اور آسانی سے نمودار ہو جاتے ہیں۔
+          </div>
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 مروارید کی دو دوائی شکلیں</div>
+            <ul>
+              <li><strong>خمیرہ مروارید:</strong> ضعفِ قلب، خفقان، حصبہ، جدری، تقویتِ قلب و دماغ</li>
+              <li><strong>کشتہ مروارید:</strong> زیادہ قوی اور سریع الاثر — مذکورہ امراض میں</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> مثانے کے امراض کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> بیخ مرجان اور بُسد<br/>
+          <span class="pill pill-info">بدل</span> صدفِ صادق
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">نصف رتی</span> | کشتہ مروارید: <span class="pill pill-info">۲ سے ۴ چاول تک</span><br/>
+          <strong>مشہور مرکبات:</strong> خمیرہ مروارید، کشتہ مروارید، مفرح بارد، معجون مروح الارواح
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ موم ═══════════ -->
+  <div class="card" data-card="a2">
+    <div class="card-header">
+      <h2>موم 🕯️</h2>
+      <div class="en">Beeswax · Wax</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: شمع</span>
+        <span class="name-chip">ہندی: موم</span>
+        <span class="name-chip">فارسی: موم</span>
+        <span class="name-chip">گجراتی: مِن، مِنا</span>
+        <span class="name-chip">سنسکرت: مدھوجان، سِکھتا</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "موم آگ سے نرم — ورم کو نرم"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> موم آگ سے پگھل کر نرم ہو جاتی ہے — بالکل اسی طرح موم سخت اور پرانے ورموں کو نرم کر کے تحلیل کرتی ہے (محلل ملین اورامِ صلبہ)۔
+          <br/><strong>درد میں:</strong> موم کی قیروطی (paste) بنا کر دردوں میں مالش کرتے ہیں — مسکن اوجاع۔
+          <br/><strong>مرہموں کی بنیاد:</strong> ہر مرہم میں موم ہوتا ہے — یہ اسے موٹا اور لگانے کے قابل بناتا ہے۔
+          <br/><strong>بھوک کم کرتا ہے:</strong> مقلل اشتہا — اس لیے کم استعمال کریں۔
+          <br/><strong>روغنِ کنجد مصلح ہے</strong> — بھوک والا اثر کم کرتا ہے۔
+          <br/><em>جملہ: "موم نرم — ورم نرم، درد کم، مرہم کی بنیاد"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>معتدل<br/>(بعض: گرم درجہ دوم)</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>شہد کی مکھیوں کے<br/>شکم کے غدود کا فضلہ</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>محلل و ملین<br/>اورامِ صلبہ</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>بھوک کم کرتا ہے<br/>(مسدہ)</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title">🕯️ اصل کیا ہے؟</div>
+            شہد کی مکھیوں کے چھتے سے حاصل ہونے والا مادہ — یہ ان کے شکم کے غدود کا فضلہ ہے۔ مشہور چیز ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">محلل اورامِ صلبہ</span> — سخت ورم کو تحلیل (ختم) کرتا ہے</li>
+            <li><span class="pill pill-good">ملین اورامِ صلبہ</span> — سخت ورم کو نرم کرتا ہے</li>
+            <li><span class="pill pill-good">مسکنِ اوجاع</span> — درد کم کرتا ہے</li>
+            <li><span class="pill pill-good">منبتِ لحم</span> — گوشت (نئی جلد) اگاتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 مرہموں میں</div>
+            موم کو مرہموں میں بکثرت استعمال کرتے ہیں — یہ مرہم کو صحیح گاڑھاپن دیتا ہے اور جلد پر ٹکتا ہے۔
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">💊 قیروطی (Paste) بنا کر</div>
+            دیگر ادویہ کے ساتھ موم کی قیروطی بنا کر دردوں کی جگہ مالش کرتے ہیں۔ اورامِ صلبہ (سخت ورم) کو نرم کرنے اور ختم کرنے کے لیے بھی۔
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🍯 کھا کر</div>
+            <ul>
+              <li>خشک کھانسی میں — گلے کو نرم کرتا ہے</li>
+              <li>آواز صاف کرنے کے لیے</li>
+              <li>دردِ سینہ (سینے کا درد) میں</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> مقللِ اشتہا (بھوک کم کرتا ہے) اور مسدہ (نالیاں بند کرتا ہے)<br/>
+          <span class="pill pill-info">مصلح</span> روغنِ کنجد (تل کا تیل)<br/>
+          <span class="pill pill-info">بدل</span> آردِ باقلا (چنے کا آٹا)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور استعمال</span></div>
+        <div class="section-body">
+          <strong>خوراک (اندرونی):</strong> <span class="pill pill-info">نصف سے ایک ماشہ تک</span><br/>
+          <strong>مشہور استعمال:</strong> مرہمات میں بطور بیس، قیروطی بطور ضماد
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
+  document.querySelector('.card[data-card="'+tab+'"]').classList.add('active');
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

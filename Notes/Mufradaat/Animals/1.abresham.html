@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ ۱–۳: ابریشم، بیر بہوٹی، بیضۂ مرغ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #fdf6e3; --parchment: #f5e6c8; --warm-tan: #e8d5a3;
+      --gold: #c9a84c; --deep-gold: #a07830; --brown: #6b4226;
+      --dark: #3a2010; --text: #2c1a0e; --muted: #7a5c3a;
+      --radius: 14px; --shadow: 0 4px 18px rgba(60,30,10,.13);
+      --c1: #8a6814; --c2: #8b2c2c; --c3: #4a7a3a;
+    }
+    body { font-family:'Noto Nastaliq Urdu',serif; background:var(--cream); color:var(--text); min-height:100vh; line-height:2; }
+
+    header { background:linear-gradient(135deg,#3a2010 0%,#6b4226 60%,#a07830 100%); color:#fdf6e3; text-align:center; padding:14px 16px 10px; }
+    header h1 { font-size:1.5rem; margin-bottom:2px; }
+    header p { font-size:.85rem; color:var(--warm-tan); }
+
+
+    .compare-wrap { padding:14px 12px 0; overflow-x:auto; }
+    .compare-wrap h2 { text-align:center; font-size:1rem; color:var(--brown); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.78rem; min-width:340px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+    thead tr { background:var(--dark); color:#fdf6e3; }
+    thead th { padding:10px 8px; text-align:center; font-weight:600; }
+    tbody tr:nth-child(even) { background:var(--parchment); }
+    tbody tr:nth-child(odd) { background:#fff; }
+    tbody td { padding:9px 8px; text-align:center; vertical-align:top; line-height:1.8; }
+    tbody td:first-child { font-weight:700; }
+
+    .tab-bar { display:flex; justify-content:center; gap:8px; padding:14px 10px 0; flex-wrap:wrap; }
+    .tab-btn { font-family:'Noto Nastaliq Urdu',serif; font-size:.85rem; padding:8px 16px; border-radius:30px; border:2px solid transparent; cursor:pointer; font-weight:600; transition:all .25s; background:#fff; color:var(--muted); box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .tab-btn[data-tab="a1"] { border-color:var(--c1); } .tab-btn[data-tab="a1"].active { background:var(--c1); color:#fff; }
+    .tab-btn[data-tab="a2"] { border-color:var(--c2); } .tab-btn[data-tab="a2"].active { background:var(--c2); color:#fff; }
+    .tab-btn[data-tab="a3"] { border-color:var(--c3); } .tab-btn[data-tab="a3"].active { background:var(--c3); color:#fff; }
+
+    .main { padding:12px 12px 20px; }
+    .card { display:none; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:14px; }
+    .card.active { display:block; }
+    .card[data-card="a1"] .card-header { background:var(--c1); }
+    .card[data-card="a2"] .card-header { background:var(--c2); }
+    .card[data-card="a3"] .card-header { background:var(--c3); }
+    .card[data-card="a1"] .section-title span { background:var(--c1); }
+    .card[data-card="a2"] .section-title span { background:var(--c2); }
+    .card[data-card="a3"] .section-title span { background:var(--c3); }
+    .card[data-card="a1"] .mnemonic { background:#fdf3dc; border-right:4px solid var(--c1); }
+    .card[data-card="a2"] .mnemonic { background:#fdeaea; border-right:4px solid var(--c2); }
+    .card[data-card="a3"] .mnemonic { background:#eaf5ea; border-right:4px solid var(--c3); }
+    .card[data-card="a1"] .kf { background:#fdf3dc; }
+    .card[data-card="a2"] .kf { background:#fdeaea; }
+    .card[data-card="a3"] .kf { background:#eaf5ea; }
+
+    .card-header { padding:14px 16px 10px; color:#fff; }
+    .card-header h2 { font-size:1.25rem; }
+    .card-header .en { font-family:Georgia,serif; font-size:.75rem; opacity:.85; margin-top:2px; }
+    .names-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .name-chip { background:rgba(255,255,255,.22); border-radius:20px; padding:2px 10px; font-size:.72rem; }
+    .card-body { padding:12px 14px 18px; }
+    .section { margin-bottom:14px; }
+    .section-title { font-size:.78rem; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+    .section-title span { padding:1px 10px; border-radius:20px; color:#fff; font-size:.74rem; }
+    .section-body { background:var(--cream); border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:2.1; }
+    .section-body ul { padding-right:18px; }
+    .section-body ul li { margin-bottom:3px; }
+
+    .info-box { border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:.82rem; line-height:2; }
+    .info-box:last-child { margin-bottom:0; }
+    .info-box-title { font-weight:700; font-size:.84rem; margin-bottom:4px; }
+    .ibx-green { background:#eaf7ea; border-right:4px solid #3a9142; } .ibx-green .info-box-title { color:#3a9142; }
+    .ibx-blue  { background:#eaf2fb; border-right:4px solid #2f6fb0; } .ibx-blue  .info-box-title { color:#2f6fb0; }
+    .ibx-tan   { background:#f5ecd9; border-right:4px solid #a07830; } .ibx-tan   .info-box-title { color:#a07830; }
+    .ibx-pink  { background:#fbe9ee; border-right:4px solid #c05070; } .ibx-pink  .info-box-title { color:#c05070; }
+    .ibx-yellow{ background:#fdf6d8; border-right:4px solid #c9a520; } .ibx-yellow .info-box-title { color:#c9a520; }
+    .ibx-purple{ background:#f1eafb; border-right:4px solid #7a52c9; } .ibx-purple .info-box-title { color:#7a52c9; }
+    .ibx-rose  { background:#fcebeb; border-right:4px solid #c04a4a; } .ibx-rose  .info-box-title { color:#c04a4a; }
+    .ibx-cyan  { background:#e5f7f7; border-right:4px solid #2f9aa0; } .ibx-cyan  .info-box-title { color:#2f9aa0; }
+
+    .pill { display:inline-block; padding:1px 9px; border-radius:20px; font-size:.73rem; font-weight:700; margin:2px; }
+    .pill-good { background:#d4edda; color:#155724; }
+    .pill-bad  { background:#f8d7da; color:#721c24; }
+    .pill-info { background:#d1ecf1; color:#0c5460; }
+
+    .mnemonic { border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+    .mnemonic-title { font-size:.8rem; font-weight:700; margin-bottom:6px; }
+    .mnemonic-body { font-size:.8rem; line-height:2.2; }
+
+    .key-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .kf { border-radius:10px; padding:9px 11px; font-size:.76rem; line-height:1.8; }
+    .kf-label { font-weight:700; font-size:.7rem; margin-bottom:2px; }
+
+    .footer { background:#2d3748; color:white; text-align:center; padding:20px; font-size:.9em; font-family:'Noto Nastaliq Urdu',serif; }
+    ::-webkit-scrollbar { width:0; height:0; }
+    * { scrollbar-width:none; -ms-overflow-style:none; }
+    @media(max-width:480px) { .key-facts{grid-template-columns:1fr 1fr;} header h1{font-size:1.3rem;} }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+</div>
+
+<div class="compare-wrap">
+  <h2>📊 موازنہ جدول</h2>
+  <table>
+    <thead>
+      <tr><th>نام</th><th>مزاج</th><th>نفع خاص</th><th>مضر</th><th>خوراک</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--c1)">ابریشم</td>
+        <td>گرم و خشک<br/><small>درجہ اول</small></td>
+        <td>منفث بلغم، مفرح</td>
+        <td>گردے کے لیے</td>
+        <td>۳ تا ۵ ماشہ</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c2)">بیر بہوٹی</td>
+        <td>گرم و خشک<br/><small>درجہ سوم</small></td>
+        <td>مقوی باہ</td>
+        <td>گرم مزاج والوں کے لیے</td>
+        <td>۱ تا ۲ عدد</td>
+      </tr>
+      <tr>
+        <td style="color:var(--c3)">بیضۂ مرغ</td>
+        <td>زردی: گرم و تر<br/><small>درجہ اول</small></td>
+        <td>بہترین غذا، مقوی باہ</td>
+        <td>گرم مزاج میں حرارت بڑھاتا ہے</td>
+        <td>۲ تا ۴ عدد</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="a1" onclick="showTab('a1')">🪺 ابریشم</button>
+  <button class="tab-btn" data-tab="a2" onclick="showTab('a2')">🐞 بیر بہوٹی</button>
+  <button class="tab-btn" data-tab="a3" onclick="showTab('a3')">🥚 بیضۂ مرغ</button>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════ کارڈ ۱: ابریشم ═══════════ -->
+  <div class="card active" data-card="a1">
+    <div class="card-header">
+      <h2>ابریشم 🪺</h2>
+      <div class="en">Silk cocoon · Bombyx mori Moth</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: حریر، قشام</span>
+        <span class="name-chip">ہندی: ریشم</span>
+        <span class="name-chip">فارسی: ابریشم</span>
+        <span class="name-chip">سنسکرت: پٹ</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "کوکون میں بند بلغم"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> ریشم کا کیڑا اپنے لعاب سے ایک گھر (کوکون) بناتا ہے — بالکل اسی طرح بلغم سینے میں جم کر بند ہو جاتا ہے۔ ابریشم اس بند کوکون کو توڑ کر (جیسے قینچی — ابریشم مقرض) بلغم باہر نکال دیتا ہے۔
+          <br/><strong>دوسری بات:</strong> کیڑا کوکون میں رہ کر پروانہ بن جاتا ہے — خوشی اور طاقت! ابریشم بھی دل کو خوش اور مضبوط کرتا ہے (مفرح و مقوی قلب)۔
+          <br/><strong>خطرہ:</strong> ریشم کا دھاگہ بہت باریک ہے — گردے کی نالیاں بھی باریک ہیں، اس لیے گردے کو نقصان۔
+          <br/><em>جملہ یاد کریں: "کوکون کاٹو، بلغم نکالو — دل خوش ہو، گردہ سنبھالو"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ اول</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>ریشم کے کیڑے کا<br/>کوکون (گھر)</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>منفث بلغم<br/>مفرح قلب</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>گردے کے لیے<br/>نقصاندہ</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 اصل کیا ہے؟</div>
+            ریشم کے کیڑے کا گھر (کوکون)۔ یہ کیڑا شہتوت کے پتے کھا کر اپنے لعاب سے گھر بناتا ہے۔ اس کے اوپر سے ریشم کا دھاگہ اتارنے کے بعد جو رواں بچتا ہے، وہی دوا ہے — اسے قینچی سے کاٹ کر <strong>ابریشم مقرض</strong> کہا جاتا ہے۔
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">💧 پہچان</div>
+            رنگ: <span class="pill pill-info">زرد</span> &nbsp; بو: <span class="pill pill-info">قدرے بو دار</span> &nbsp; مزہ: <span class="pill pill-info">تلخ و لعاب دار</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مفرح و مقوی قلب</span> — دل کو خوش اور مضبوط کرتا ہے</li>
+            <li><span class="pill pill-good">مقوی حافظہ و ذہن</span> — دماغ و یادداشت تیز کرتا ہے</li>
+            <li><span class="pill pill-good">منفث بلغم</span> — بلغم کو باہر نکالتا ہے</li>
+            <li><span class="pill pill-good">ملطف</span> — غلیظ بلغم نرم کرتا ہے</li>
+            <li><span class="pill pill-good">محرق (جلا ہوا) = جالی</span> — صاف کرنے والا اثر</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 اندرونی استعمال</div>
+            <ul>
+              <li>خفقان (دل کی گھبراہٹ) اور ضعفِ قلب میں مفید</li>
+              <li>رنگت نکھارتا اور پھیپھڑوں کو طاقت دیتا ہے</li>
+              <li>نزلہ، زکام، کھانسی، دمہ — بلغم نرم کر کے نکالتا ہے</li>
+              <li>مفرحات اور معجونوں میں شامل کیا جاتا ہے</li>
+              <li><strong>کھانسی کا نسخہ:</strong> ابریشم مقرض ۳ ماشہ + عرق گاؤزباں ۱۰۰ ملی لیٹر جوش دیں، لعوق سپستاں ۲۰ گرام ملا کر پلائیں</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">👁️ بیرونی استعمال (ابریشم محرق = جلا ہوا)</div>
+            امراضِ چشم: قروح چشم، خارش چشم، دمعہ (آنسو بہنا) — بطور سرمہ آنکھوں میں لگایا جاتا ہے
+          </div>
+          <div class="info-box ibx-tan">
+            <div class="info-box-title">🔬 جدید تحقیق</div>
+            ابریشم میں ضربات قلب کی بے قاعدگی اور ہائی بلڈ پریشر کے خلاف اثر ہے۔ اس میں امینو ایسڈ، نیوکلیو پروٹین، وٹامن بی کامپلیکس اور رائبوفلاوین پائے جاتے ہیں۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> گردے کے لیے نقصاندہ ہے<br/>
+          <span class="pill pill-info">مصلح</span> اسارون (مضر اثر کم کرتا ہے)<br/>
+          <span class="pill pill-info">بدل</span> گاؤزباں (متبادل)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">۳ سے ۵ ماشہ</span><br/>
+          <strong>مشہور مرکبات:</strong> خمیرہ ابریشم سادہ، خمیرہ ابریشم حکیم ارشد والا، خمیرہ گاؤزباں سادہ، شربت صدر، شربت ابریشم سادہ، دواء المسک حار
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end a1 -->
+
+  <!-- ═══════════ کارڈ ۲: بیر بہوٹی ═══════════ -->
+  <div class="card" data-card="a2">
+    <div class="card-header">
+      <h2>بیر بہوٹی 🐞</h2>
+      <div class="en">Red Velvet Mite · Mutilla occidentalis</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: دود المطر</span>
+        <span class="name-chip">ہندی: اندرا گوپا، بیرا بوٹی</span>
+        <span class="name-chip">فارسی: کرم عروسک</span>
+        <span class="name-chip">گجراتی: مخملی کیڑا</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "برسات کا طاقت ور کیڑا"</div>
+        <div class="mnemonic-body">
+          <strong>تصور کریں:</strong> موسمِ برسات میں سرخ مخمل جیسا نرم کیڑا زمین سے ابھر کر آتا ہے — جیسے زمین سے طاقت پھوٹ رہی ہو۔ یہ کیڑا چھوٹا ہے مگر بہت طاقتور — بس ۱-۲ عدد کافی ہیں۔
+          <br/><strong>خطرے کی نشانی:</strong> یہ کیڑا خود گرم ہے اور درجہ سوم کا گرم — اگر گرم مزاج والا لے تو آگ پر آگ! اس لیے گرم مزاج والوں سے دور رکھیں۔
+          <br/><strong>زیادہ تر بیرونی طور پر:</strong> طلاء (لیپ) کر کے استعمال ہوتا ہے، اندرونی طور پر بھی مگر کم۔
+          <br/><em>جملہ: "برسات کا سرخ کیڑا — طاقت دے، مگر گرم مزاج والوں کو آگ لگائے"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج</div>گرم و خشک<br/>درجہ سوم</div>
+        <div class="kf"><div class="kf-label">🔬 ماہیت</div>موسمِ برسات کا<br/>سرخ مخملی کیڑا</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>مقوی باہ<br/>(جنسی طاقت)</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>گرم مزاج والوں<br/>کے لیے نقصاندہ</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — یہ کیا ہے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 اصل کیا ہے؟</div>
+            سرخ رنگ کا خوبصورت کیڑا جو سرخ مخمل کی مانند نرم اور ملائم ہوتا ہے۔ موسمِ برسات کی ابتداء میں زمین سے نکلتا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚙️</span><span>افعال — کیا کرتا ہے؟</span></div>
+        <div class="section-body">
+          <ul>
+            <li><span class="pill pill-good">مقوی باہ</span> — جنسی قوت بڑھاتا ہے</li>
+            <li><span class="pill pill-good">مقوی اعصاب</span> — اعصاب کو مضبوط کرتا ہے</li>
+            <li><span class="pill pill-good">معاون بزور جدری</span> — بعض اطباء کے نزدیک چیچک نکالنے میں مدد دیتا ہے</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 بیرونی استعمال (زیادہ تر)</div>
+            عضوِ خاص کو تقویت دینے کے لیے طلاء (لیپ) اور ضماد (پٹی) کی شکل میں استعمال کیا جاتا ہے۔
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">💊 اندرونی استعمال (کم)</div>
+            بعض اطباء تقویتِ باہ کے لیے اندرونی طور پر بھی دیتے ہیں۔
+          </div>
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title">💡 چیچک میں</div>
+            جب چیچک کے دانے اندر چلے جائیں تو انہیں باہر نکالنے کے لیے مفید بتائی جاتی ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر</span> گرم مزاج والوں کے لیے نقصاندہ<br/>
+          <span class="pill pill-info">مصلح</span> شہد اور روغنیات (تیل) سے مضر اثر کم ہوتا ہے<br/>
+          <span class="pill pill-info">بدل</span> مالکنگنی (متبادل)
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک:</strong> <span class="pill pill-info">۱ سے ۲ عدد تک</span><br/>
+          <strong>مشہور مرکبات:</strong> طلاء عروسک، طلاء مسمن، قرص خراطین
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end a2 -->
+
+  <!-- ═══════════ کارڈ ۳: بیضۂ مرغ ═══════════ -->
+  <div class="card" data-card="a3">
+    <div class="card-header">
+      <h2>بیضۂ مرغ 🥚</h2>
+      <div class="en">Egg · Gallus domesticus</div>
+      <div class="names-row">
+        <span class="name-chip">عربی: بیضہ</span>
+        <span class="name-chip">ہندی: انڈا</span>
+        <span class="name-chip">فارسی: تخم مرغ</span>
+        <span class="name-chip">گجراتی: انڈو</span>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="mnemonic">
+        <div class="mnemonic-title">🧠 یاد کرنے کا طریقہ — "انڈے کے تین حصے = تین کام"</div>
+        <div class="mnemonic-body">
+          <strong>زردی (گرم و تر):</strong> سنہری زردا = خون بناتا ہے، طاقت دیتا ہے، جنسی قوت بڑھاتا ہے — "سنہری = گرم طاقت"<br/>
+          <strong>سفیدی (ٹھنڈی):</strong> سفید = ٹھنڈک — جلے ہوئے مقام پر لگاؤ، جلن بجھاتی ہے — "سفید = ٹھنڈا علاج"<br/>
+          <strong>خول (سرد و خشک):</strong> سخت خول = قابض — خون روکتا ہے، آنکھوں کا علاج — "سخت = روکنا، بند کرنا"<br/>
+          <em>یاد کریں: "زردہ گرم — سفید ٹھنڈی — خول قابض"</em>
+        </div>
+      </div>
+
+      <div class="key-facts">
+        <div class="kf"><div class="kf-label">🌡️ مزاج (زردی)</div>گرم و تر<br/>درجہ اول</div>
+        <div class="kf"><div class="kf-label">🌡️ مزاج (خول)</div>سرد و خشک<br/>درجہ دوم</div>
+        <div class="kf"><div class="kf-label">✅ نفع خاص</div>بہترین غذا<br/>مقوی باہ</div>
+        <div class="kf"><div class="kf-label">⚠️ مضر</div>گرم مزاج میں<br/>حرارت بڑھاتا ہے</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">📌</span><span>ماہیت — تین حصے</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-yellow">
+            <div class="info-box-title">💛 زردی (Yolk)</div>
+            مزاج: گرم و تر درجہ اول۔ افعال: مولد خون، مقوی بدن، مقوی باہ۔ نیم برشت (ہاف بوائلڈ) کھانا سب سے بہتر — زود ہضم اور کثیر الغذاء۔
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">🤍 سفیدی (White)</div>
+            مزاج: مسکن و مبرد (ٹھنڈی)۔ غذائیت کم، دیر ہضم۔ جلنے کی جگہ اور جلن والے زخموں پر لگائی جاتی ہے۔
+          </div>
+          <div class="info-box ibx-pink">
+            <div class="info-box-title">🥚 خول (پوست بیضہ مرغ)</div>
+            مزاج: سرد و خشک درجہ دوم۔ افعال: قابض، مجفف، جالی۔ سوختہ کر کے یا کشتہ بنا کر: امراضِ چشم (گل چشم) میں بطور سرمہ، نکسیر روکنے کے لیے ناک میں پھونکتے ہیں، جریان، سیلان الرحم، ذیابیطس میں کھلاتے ہیں۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">💊</span><span>استعمال — کب اور کیسے؟</span></div>
+        <div class="section-body">
+          <div class="info-box ibx-green">
+            <div class="info-box-title">🌿 زردی کا استعمال</div>
+            <ul>
+              <li>نیم برشت انڈا کھائیں — زود ہضم، خون بناتا ہے</li>
+              <li>ضعفِ باہ دور کرنے کے لیے حلوہ بنا کر کھلاتے ہیں</li>
+              <li>تقویتِ بدن کے لیے عام غذا کے طور پر</li>
+              <li><strong>نوٹ:</strong> زیادہ پکانے سے دیر ہضم ہو جاتا ہے</li>
+            </ul>
+          </div>
+          <div class="info-box ibx-blue">
+            <div class="info-box-title">🤍 سفیدی کا استعمال</div>
+            جلے ہوئے مقام پر اور جلن والے زخموں کے مرہموں میں شامل کرتے ہیں — ٹھنڈک دیتی ہے۔
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">⚠️</span><span>مضر، مصلح اور بدل</span></div>
+        <div class="section-body">
+          <span class="pill pill-bad">مضر (زردی)</span> بعض گرم مزاج والوں میں حرارت زیادہ کرتا ہے<br/>
+          <span class="pill pill-info">مصلح (زردی)</span> دودھ سے مضر اثر کم ہوتا ہے<br/>
+          <span class="pill pill-info">بدل (زردی)</span> مرغ کے خصیہ<br/>
+          <span class="pill pill-info">بدل (خول)</span> کشتہ پوست بیضہ مرغ
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="icon">🥄</span><span>خوراک اور مشہور مرکبات</span></div>
+        <div class="section-body">
+          <strong>خوراک (زردی):</strong> <span class="pill pill-info">۲ سے ۴ عدد تک</span><br/>
+          <strong>مشہور مرکبات:</strong> روغن بیضہ مرغ، حلواۓ بیضہ مرغ، کشتہ پوست بیضہ مرغ
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end a3 -->
+
+</div><!-- end main -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
+  document.querySelector('.card[data-card="'+tab+'"]').classList.add('active');
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
