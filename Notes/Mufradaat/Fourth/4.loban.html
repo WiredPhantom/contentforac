@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fdf8f0;
+      --card-bg: #ffffff;
+      --accent1: #7c3d12;   /* warm brown - lobaan */
+      --accent2: #1e4d6b;   /* deep teal - lodh */
+      --accent3: #3d6b1e;   /* herb green - lehsan */
+      --soft1: #fef3e2;
+      --soft2: #e2f0fb;
+      --soft3: #e8f5e2;
+      --border: #e0d5c5;
+      --text: #2c1a0e;
+      --muted: #6b5a4e;
+      --highlight: #fff3cd;
+      --tag-bg: #f5ebe0;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 2.2;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #3b2108 0%, #6b3a1f 50%, #8b5e3c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px 10px;
+    }
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 2;
+    }
+    .header p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      line-height: 2;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .table-section {
+      padding: 14px 12px 6px;
+      overflow-x: auto;
+    }
+    .table-section h2 {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--accent1);
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-width: 340px;
+    }
+    thead {
+      background: linear-gradient(90deg, #3b2108, #6b3a1f);
+      color: #fff;
+    }
+    thead th {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      line-height: 2;
+    }
+    tbody tr:nth-child(even) { background: #fdf5ec; }
+    tbody tr:nth-child(odd)  { background: #ffffff; }
+    tbody td {
+      padding: 9px 7px;
+      text-align: center;
+      border-bottom: 1px solid #ede4d8;
+      vertical-align: middle;
+      line-height: 2;
+      font-size: 0.82rem;
+    }
+    .drug-name-cell { font-weight: 700; font-size: 0.9rem; }
+    .l-color { color: var(--accent1); }
+    .lo-color { color: var(--accent2); }
+    .lh-color { color: var(--accent3); }
+
+    /* ── TABS ── */
+    .tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px 6px;
+      flex-wrap: nowrap;
+    }
+    .tab-btn {
+      flex: 1;
+      max-width: 120px;
+      padding: 9px 6px;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .tab-btn.lobaan   { background: var(--soft1); color: var(--accent1); border-color: #d4a574; }
+    .tab-btn.lodh     { background: var(--soft2); color: var(--accent2); border-color: #7ab3d4; }
+    .tab-btn.lehsan   { background: var(--soft3); color: var(--accent3); border-color: #8fbd6e; }
+    .tab-btn.lobaan.active  { background: var(--accent1); color: #fff; border-color: var(--accent1); }
+    .tab-btn.lodh.active    { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+    .tab-btn.lehsan.active  { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+
+    /* ── DRUG PANELS ── */
+    .panel { display: none; padding: 6px 12px 16px; animation: fadeIn 0.3s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px 14px 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid;
+    }
+    .lobaan-theme .card { border-color: var(--accent1); }
+    .lodh-theme .card   { border-color: var(--accent2); }
+    .lehsan-theme .card { border-color: var(--accent3); }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 2;
+    }
+    .card-title .icon { font-size: 1.2rem; }
+
+    /* Drug hero card */
+    .drug-hero {
+      border-radius: 14px;
+      padding: 16px 14px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .lobaan-theme .drug-hero { background: linear-gradient(135deg, #fef3e2, #fde8c8); border: 2px solid #d4a574; }
+    .lodh-theme .drug-hero   { background: linear-gradient(135deg, #e2f0fb, #c8dff5); border: 2px solid #7ab3d4; }
+    .lehsan-theme .drug-hero { background: linear-gradient(135deg, #e8f5e2, #d0edca); border: 2px solid #8fbd6e; }
+
+    .drug-hero h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 2;
+    }
+    .lobaan-theme .drug-hero h2 { color: var(--accent1); }
+    .lodh-theme .drug-hero h2   { color: var(--accent2); }
+    .lehsan-theme .drug-hero h2 { color: var(--accent3); }
+
+    .drug-hero .sci-name {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      line-height: 1.8;
+    }
+    .drug-hero .family-row {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 2;
+    }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 2;
+    }
+    .lobaan-theme .tag { background: #fde8c8; color: var(--accent1); border: 1px solid #d4a574; }
+    .lodh-theme .tag   { background: #c8dff5; color: var(--accent2); border: 1px solid #7ab3d4; }
+    .lehsan-theme .tag { background: #d0edca; color: var(--accent3); border: 1px solid #8fbd6e; }
+
+    /* List items */
+    .detail-list { list-style: none; padding: 0; }
+    .detail-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.87rem;
+      line-height: 2.2;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .detail-list li:last-child { border-bottom: none; }
+    .detail-list li .dot {
+      min-width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    .lobaan-theme .dot { background: var(--accent1); }
+    .lodh-theme .dot   { background: var(--accent2); }
+    .lehsan-theme .dot { background: var(--accent3); }
+
+    /* Mnemonic box */
+    .mnemonic-box {
+      border-radius: 12px;
+      padding: 14px 14px 10px;
+      margin-bottom: 12px;
+      border: 2px dashed;
+    }
+    .lobaan-theme .mnemonic-box { background: #fff8ee; border-color: #c8895a; }
+    .lodh-theme .mnemonic-box   { background: #eef6ff; border-color: #5a8fc8; }
+    .lehsan-theme .mnemonic-box { background: #eefff0; border-color: #5ac87a; }
+
+    .mnemonic-box .mnemo-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 2;
+    }
+    .lobaan-theme .mnemo-title { color: #8b4513; }
+    .lodh-theme .mnemo-title   { color: #1e4d6b; }
+    .lehsan-theme .mnemo-title { color: #2d6b1e; }
+
+    .mnemo-story {
+      font-size: 0.88rem;
+      line-height: 2.3;
+      color: #3a2a1a;
+    }
+    .mnemo-highlight {
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    .lobaan-theme .mnemo-highlight { background: #fde8c8; color: var(--accent1); }
+    .lodh-theme .mnemo-highlight   { background: #c8dff5; color: var(--accent2); }
+    .lehsan-theme .mnemo-highlight { background: #d0edca; color: var(--accent3); }
+
+    /* Info row */
+    .info-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .info-pill {
+      flex: 1;
+      min-width: 100px;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .lobaan-theme .info-pill { background: #fef3e2; border: 1px solid #d4a574; }
+    .lodh-theme .info-pill   { background: #e2f0fb; border: 1px solid #7ab3d4; }
+    .lehsan-theme .info-pill { background: #e8f5e2; border: 1px solid #8fbd6e; }
+
+    .info-pill .pill-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      line-height: 1.8;
+    }
+    .info-pill .pill-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: block;
+      line-height: 2;
+    }
+    .lobaan-theme .pill-val { color: var(--accent1); }
+    .lodh-theme .pill-val   { color: var(--accent2); }
+    .lehsan-theme .pill-val { color: var(--accent3); }
+
+    /* Warning & benefit boxes */
+    .warn-box, .benefit-box, .extra-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 2.2;
+      margin-bottom: 10px;
+    }
+    .warn-box   { background: #fff5f5; border-right: 4px solid #e53e3e; color: #742a2a; }
+    .benefit-box { background: #f0fff4; border-right: 4px solid #38a169; color: #1a4731; }
+    .extra-box  { background: #fffff0; border-right: 4px solid #d69e2e; color: #744210; }
+
+    .warn-box .box-title, .benefit-box .box-title, .extra-box .box-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Section divider */
+    .sec-divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 4px 0 10px;
+      position: relative;
+    }
+    .sec-divider::before, .sec-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: var(--border);
+    }
+    .sec-divider::before { right: 0; }
+    .sec-divider::after  { left: 0; }
+
+    /* Usages grid */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .usage-item {
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      line-height: 2;
+    }
+    .lobaan-theme .usage-item { background: #fef3e2; border: 1px solid #d4a574; color: #5c2e08; }
+    .lodh-theme .usage-item   { background: #e2f0fb; border: 1px solid #7ab3d4; color: #0e2d45; }
+    .lehsan-theme .usage-item { background: #e8f5e2; border: 1px solid #8fbd6e; color: #1e3d0e; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      line-height: 2;
+      margin-top: 10px;
+    }
+
+    /* No scrollbar */
+    ::-webkit-scrollbar { width: 0; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #c8a98a; border-radius: 4px; }
+
+    @media (max-width: 380px) {
+      body { font-size: 14px; }
+      .tab-btn { font-size: 0.74rem; padding: 7px 4px; }
+      .drug-hero h2 { font-size: 1.2rem; }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- ══════════════ COMPARISON TABLE ══════════════ -->
+<div class="table-section">
+  <h2>📊 تقابلی جدول</h2>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="drug-name-cell l-color">لوبان</td>
+          <td>گرم خشک<br/><small>(درجہ دوم)</small></td>
+          <td>مقوی باہ<br/>محلل اورام</td>
+          <td>گرم مزاج</td>
+          <td>۱ ماشہ<br/><small>ست: ۱ رتی</small></td>
+        </tr>
+        <tr>
+          <td class="drug-name-cell lo-color">لودھ پٹھانی</td>
+          <td>سرد خشک<br/><small>(درجہ دوم)</small></td>
+          <td>امراض چشم</td>
+          <td>سرد مزاج</td>
+          <td>۱ تا ۳ ماشہ</td>
+        </tr>
+        <tr>
+          <td class="drug-name-cell lh-color">لہسن</td>
+          <td>گرم خشک<br/><small>(درجہ سوم)</small></td>
+          <td>بلغمی و عصبی امراض</td>
+          <td>حاملہ عورت</td>
+          <td>۲ تا ۳ ماشہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ TABS ══════════════ -->
+<div class="tabs-wrapper">
+  <button class="tab-btn lobaan active" onclick="showPanel('lobaan')">🌳 لوبان</button>
+  <button class="tab-btn lodh"          onclick="showPanel('lodh')">🌲 لودھ پٹھانی</button>
+  <button class="tab-btn lehsan"        onclick="showPanel('lehsan')">🧄 لہسن</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     PANEL 1 — LOBAAN
+══════════════════════════════════════ -->
+<div id="panel-lobaan" class="panel lobaan-theme active">
+
+  <!-- Hero -->
+  <div class="drug-hero">
+    <h2>🌳 لوبان</h2>
+    <div class="sci-name">Styrax benzoin Dryand | Family: Styraceae</div>
+    <div class="family-row">بنزوئن کا درخت • گم بنزوئن • اسٹائریکس رال</div>
+    <div class="tags">
+      <span class="tag">عربی: لوبان / حصى لبان</span>
+      <span class="tag">ہندی: راج دھوپ</span>
+      <span class="tag">فارسی: حُسن لُبّہ</span>
+      <span class="tag">سنسکرت: دیو دھوپ</span>
+    </div>
+  </div>
+
+  <!-- Quick pills -->
+  <div class="info-row">
+    <div class="info-pill">
+      <span class="pill-label">مزاج</span>
+      <span class="pill-val">گرم خشک</span>
+      <span class="pill-label">درجہ دوم</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">خوراک</span>
+      <span class="pill-val">۱ ماشہ</span>
+      <span class="pill-label">ست: ۱ رتی</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">بدل</span>
+      <span class="pill-val">مصطگی</span>
+      <span class="pill-label">لاذن</span>
+    </div>
+  </div>
+
+  <!-- Mnemonic -->
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🧠 یاد رکھنے کا آسان طریقہ</div>
+    <div class="mnemo-story">
+      <strong>تصویر بنائیں ذہن میں:</strong><br/>
+      سوچیں — ایک <span class="mnemo-highlight">جاوا کا گرم، خشک جنگل</span> ہے۔ درخت سے چمکدار <span class="mnemo-highlight">سفید رال</span> ٹپک رہی ہے — یہ لوبان ہے۔
+      اس کی <span class="mnemo-highlight">گرم و خشک</span> بو سانس کی نالیوں کو کھول دیتی ہے۔ بیمار آدمی اسے سونگھتا ہے تو <span class="mnemo-highlight">بلغم نکل جاتا ہے</span>۔
+      پھر وہی رال زخم پر لگتی ہے — <span class="mnemo-highlight">تعفن رک جاتا ہے</span>۔ لوبان کو یاد رکھیں: <span class="mnemo-highlight">سانس + زخم + گرمی = لوبان</span>۔
+    </div>
+  </div>
+
+  <!-- Mahiyat -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🔍</span> ماہیت (کیا ہے؟)</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span>درخت ضرو (کمکام) کا <strong>عصارہ (رال)</strong> ہے</li>
+      <li><span class="dot"></span>باہر سے <strong>بھورا سرخی مائل یا زرد</strong> — اندر سے <strong>دودھ جیسا سفید</strong></li>
+      <li><span class="dot"></span>ایک قسم سفید اور بھورا چتکبرا — اسے <strong>کوڑ لوبان</strong> کہتے ہیں</li>
+      <li><span class="dot"></span>تصعید سے جوہر نکالتے ہیں جسے <strong>ست لوبان</strong> کہتے ہیں (زیادہ قوی)</li>
+      <li><span class="dot"></span>ملیشیا → <em>Styrax benzoin</em> | جاوا → <em>Styrax japonicum</em></li>
+    </ul>
+  </div>
+
+  <!-- Afaal -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> افعال (کیا کرتا ہے؟)</div>
+    <div class="usage-grid">
+      <div class="usage-item">🛡️ دافع تعفن<br/><small>جراثیم کو روکتا ہے</small></div>
+      <div class="usage-item">🫁 منفث بلغم<br/><small>بلغم نکالتا ہے</small></div>
+      <div class="usage-item">💪 مقوی معدہ<br/><small>معدہ مضبوط کرتا ہے</small></div>
+      <div class="usage-item">🔥 محرک کبد<br/><small>جگر کو حرکت دیتا ہے</small></div>
+      <div class="usage-item">💊 دافع حمّیٰ<br/><small>بخار اتارتا ہے</small></div>
+      <div class="usage-item">❤️ مقوی باہ<br/><small>جنسی طاقت بڑھاتا ہے</small></div>
+    </div>
+  </div>
+
+  <!-- Istemaal -->
+  <div class="card">
+    <div class="card-title"><span class="icon">💊</span> استعمال (کیسے؟)</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span><strong>مرہم میں:</strong> زخموں کو تعفن سے بچانے کے لیے</li>
+      <li><span class="dot"></span><strong>اُبٹن میں:</strong> جلد صاف اور خوشبودار بنانے کے لیے</li>
+      <li><span class="dot"></span><strong>پی کر + لگا کر:</strong> فالج، لقوہ، نقرس، جوڑوں کا درد</li>
+      <li><span class="dot"></span><strong>سونگھ کر:</strong> امراض سینہ، کھانسی، دمہ</li>
+      <li><span class="dot"></span><strong>سفوف:</strong> بخار ختم کرتا ہے</li>
+      <li><span class="dot"></span><strong>کان میں روغن ملا کر:</strong> کان کا درد ٹھیک ہوتا ہے</li>
+      <li><span class="dot"></span><strong>شرباً + ضماداً:</strong> جنسی کمزوری میں</li>
+    </ul>
+  </div>
+
+  <!-- Benefit / Muzir / Muslih -->
+  <div class="benefit-box">
+    <span class="box-title">✅ نفع خاص</span>
+    مقوی باہ (جنسی طاقت) اور محلل اورام (ورم تحلیل کرنا)
+  </div>
+  <div class="warn-box">
+    <span class="box-title">⚠️ مضر اور مصلح</span>
+    گرم مزاج والوں کے لیے نقصاندہ ہے۔ نقصان دور کرنے کو <strong>روغن بنفشہ</strong> یا <strong>روغن کاہو</strong> ساتھ لیں
+  </div>
+  <div class="extra-box">
+    <span class="box-title">💡 مشہور مرکبات</span>
+    روغن لوبان — ست لوبان — تریاق فاروق — حب مومیائی سادہ
+  </div>
+
+  <!-- Logic note -->
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🔗 منطقی ربط — سمجھ کر یاد رکھیں</div>
+    <div class="mnemo-story">
+      لوبان <span class="mnemo-highlight">گرم و خشک</span> ہے → اس لیے بلغم کو خشک کر کے نکالتا ہے (سانس کی تکلیف)۔<br/>
+      گرمی → جراثیم مرتے ہیں → زخم ٹھیک ہوتے ہیں۔<br/>
+      درخت کی رال → قدرتی طور پر ایک <span class="mnemo-highlight">حفاظتی تہہ</span> بناتی ہے → اس لیے مرہم میں استعمال۔<br/>
+      <strong>یاد رہے:</strong> جتنا گرم — اتنا زیادہ گرم مزاج والوں کے لیے نقصاندہ!
+    </div>
+  </div>
+
+</div><!-- end panel-lobaan -->
+
+
+<!-- ══════════════════════════════════════
+     PANEL 2 — LODH PATHANI
+══════════════════════════════════════ -->
+<div id="panel-lodh" class="panel lodh-theme">
+
+  <div class="drug-hero">
+    <h2>🌲 لودھ پٹھانی</h2>
+    <div class="sci-name">Symplocos racemosa Roxb | Family: Symplocaceae</div>
+    <div class="family-row">Lodh tree — Lotur bark</div>
+    <div class="tags">
+      <span class="tag">فارسی: لودھ پٹھانی</span>
+      <span class="tag">ہندی: لودھ</span>
+      <span class="tag">سنسکرت: لودہرا</span>
+      <span class="tag">گجراتی: لودھ</span>
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-pill">
+      <span class="pill-label">مزاج</span>
+      <span class="pill-val">سرد خشک</span>
+      <span class="pill-label">درجہ دوم</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">خوراک</span>
+      <span class="pill-val">۱ تا ۳</span>
+      <span class="pill-label">ماشہ</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">بدل</span>
+      <span class="pill-val">ہلیلہ</span>
+      <span class="pill-label">زرد</span>
+    </div>
+  </div>
+
+  <!-- Mnemonic -->
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🧠 یاد رکھنے کا آسان طریقہ</div>
+    <div class="mnemo-story">
+      <strong>تصویر بنائیں:</strong><br/>
+      <span class="mnemo-highlight">آنکھیں سرخ، جل رہی ہیں</span> — کوئی درخت کی <span class="mnemo-highlight">چھال</span> پیس کر ٹھنڈی پٹی لگاتا ہے — درد بند!<br/>
+      یہ لودھ پٹھانی کی <span class="mnemo-highlight">ٹھنڈی خشک</span> چھال ہے۔ ٹھنڈی ہے تو <span class="mnemo-highlight">جلن بجھاتی</span> ہے اور خشک ہے تو <span class="mnemo-highlight">رطوبتیں روکتی</span> ہے — اسی لیے خون اور سیلان روکتی ہے۔<br/>
+      <strong>قاعدہ:</strong> <span class="mnemo-highlight">آنکھ + روکنا + ٹھنڈک = لودھ</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔍</span> ماہیت</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span>درخت کا <strong>پوست (چھال)</strong> ہے</li>
+      <li><span class="dot"></span>اندر اور باہر سے <strong>سرخی مائل بہ سفیدی</strong></li>
+      <li><span class="dot"></span>آسام، بنگال اور بہار کے جنگلات میں پایا جاتا ہے</li>
+      <li><span class="dot"></span>کیمیاوی اجزاء: Loturine، Loturedine، Kendoin، Soda carbonate اور رنگین مواد</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> افعال</div>
+    <div class="usage-grid">
+      <div class="usage-item">👁️ امراض چشم<br/><small>آنکھ کا خاص علاج</small></div>
+      <div class="usage-item">🩹 قابض<br/><small>رطوبت روکتا ہے</small></div>
+      <div class="usage-item">😌 مسکن الم<br/><small>درد کم کرتا ہے</small></div>
+      <div class="usage-item">💪 مقوی باہ<br/><small>اوعیہ منی مضبوط</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">💊</span> استعمال</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span><strong>آنکھ کے گرد ضماد:</strong> آشوب چشم میں درد ختم</li>
+      <li><span class="dot"></span><strong>پوٹلی بنا کر آنکھ پر پھیرنا:</strong> پانی یا عرق میں بھگو کر</li>
+      <li><span class="dot"></span><strong>قابض ہونے کی وجہ سے:</strong> خون حیض، خونی اسہال، بواسیر، سوزاک، سیلان الرحم</li>
+      <li><span class="dot"></span><strong>جریان و باہ:</strong> اوعیہ منی کو قابض کرتی ہے — معجونوں میں شامل</li>
+      <li><span class="dot"></span><strong>رحم کو طاقت:</strong> بطور دوا استعمال</li>
+      <li><span class="dot"></span><strong>سنون میں ملانے سے:</strong> دانت مضبوط ہوتے ہیں</li>
+      <li><span class="dot"></span><strong>کان میں ڈالنے سے:</strong> کان بہنا بند ہوتا ہے</li>
+    </ul>
+  </div>
+
+  <div class="benefit-box">
+    <span class="box-title">✅ نفع خاص</span>
+    امراض چشم (آنکھ کی بیماریاں) کے لیے خاص طور پر مفید ہے
+  </div>
+  <div class="warn-box">
+    <span class="box-title">⚠️ مضر اور مصلح</span>
+    سرد مزاج والوں کے لیے نقصاندہ ہے۔ نقصان دور کرنے کو <strong>مروقین</strong> ساتھ لیں
+  </div>
+  <div class="extra-box">
+    <span class="box-title">💡 مشہور مرکبات</span>
+    سفوف سیلان الرحم — سفوف لودھ — سفوف خاص — سفوف کلاں — سفوف گوند کتیرے والا
+  </div>
+
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🔗 منطقی ربط</div>
+    <div class="mnemo-story">
+      لودھ <span class="mnemo-highlight">سرد و خشک</span> ہے → سردی سے جلن ٹھنڈی ہوتی ہے → آنکھ کی سوزش میں کام آتی ہے۔<br/>
+      خشکی → رطوبتیں روکتی ہے → خون، سیلان، بہاؤ بند کرتی ہے۔<br/>
+      <span class="mnemo-highlight">قابض</span> (روکنے والی) ہے → ہر جگہ جہاں <span class="mnemo-highlight">غیر ضروری بہاؤ</span> ہو — لودھ لگاؤ۔<br/>
+      <strong>مصلح یاد رکھیں:</strong> سردی کی مصلح → مروقین (گرم تیل)
+    </div>
+  </div>
+
+</div><!-- end panel-lodh -->
+
+
+<!-- ══════════════════════════════════════
+     PANEL 3 — LEHSAN
+══════════════════════════════════════ -->
+<div id="panel-lehsan" class="panel lehsan-theme">
+
+  <div class="drug-hero">
+    <h2>🧄 لہسن</h2>
+    <div class="sci-name">Allium sativum Linn | Family: Liliaceae</div>
+    <div class="family-row">Garlic</div>
+    <div class="tags">
+      <span class="tag">عربی: ثوم</span>
+      <span class="tag">فارسی: سیر</span>
+      <span class="tag">ہندی: لہسن</span>
+      <span class="tag">سنسکرت: لسونا</span>
+      <span class="tag">پنجابی/سندھی: تھوم</span>
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-pill">
+      <span class="pill-label">مزاج</span>
+      <span class="pill-val">گرم خشک</span>
+      <span class="pill-label">درجہ سوم</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">خوراک</span>
+      <span class="pill-val">۲ تا ۳</span>
+      <span class="pill-label">ماشہ</span>
+    </div>
+    <div class="info-pill">
+      <span class="pill-label">بدل</span>
+      <span class="pill-val">جنگلی</span>
+      <span class="pill-label">لہسن / پیاز</span>
+    </div>
+  </div>
+
+  <!-- Mnemonic -->
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🧠 یاد رکھنے کا آسان طریقہ</div>
+    <div class="mnemo-story">
+      <strong>تصویر بنائیں:</strong><br/>
+      لہسن کھاتے ہی <span class="mnemo-highlight">جسم گرم، پسینہ آنے لگتا ہے</span> — یہ اس کی <strong>گرم درجہ سوم</strong> طاقت ہے۔<br/>
+      اس کی تیز بو ناک سے گزر کر <span class="mnemo-highlight">سانس کی نالی صاف</span> کرتی ہے — بلغم نکال باہر کرتی ہے۔<br/>
+      فالج کا مریض — <span class="mnemo-highlight">سخت سردی</span> کی وجہ سے اعصاب سن — لہسن کی <span class="mnemo-highlight">گرمی</span> اعصاب جگاتی ہے۔<br/>
+      <strong>قاعدہ:</strong> <span class="mnemo-highlight">تیز بو + گرمی + اعصاب = لہسن</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔍</span> ماہیت</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span>مشہور جڑی بوٹی — بطور <strong>مصالحہ</strong> بھی استعمال ہوتی ہے</li>
+      <li><span class="dot"></span>پیاز سے مشابہ لیکن <strong>چھوٹے پتے</strong> اور متعدد دانوں کا مجموعہ</li>
+      <li><span class="dot"></span>خاص قسم: <strong>یک پوتھیہ لہسن</strong> — صرف ایک دانہ ہوتا ہے</li>
+      <li><span class="dot"></span>اجزاء: <strong>روغن فراری</strong> (بو و ذائقہ اسی سے) + گندھک کے مرکبات + Hypotensive جواہر</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> افعال</div>
+    <div class="usage-grid">
+      <div class="usage-item">🌡️ مسخن بدن<br/><small>جسم گرم کرتا ہے</small></div>
+      <div class="usage-item">🫁 منفث بلغم<br/><small>بلغم نکالتا ہے</small></div>
+      <div class="usage-item">💧 مدر بول و حیض<br/><small>پیشاب اور حیض جاری</small></div>
+      <div class="usage-item">💨 مخرج ریاح<br/><small>گیس نکالتا ہے</small></div>
+      <div class="usage-item">💪 مقوی باہ<br/><small>جنسی طاقت بڑھاتا ہے</small></div>
+      <div class="usage-item">☠️ تریاقیت<br/><small>زہر کا اثر توڑتا ہے</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">💊</span> استعمال</div>
+    <ul class="detail-list">
+      <li><span class="dot"></span><strong>پھوڑے پھنسی پر ضماد:</strong> پیپ نہ ہو تو تحلیل کرتا ہے، ہو تو پھاڑتا ہے</li>
+      <li><span class="dot"></span><strong>روغن کنجد میں پکا کر:</strong> جوڑوں کے درد (سردی والے) پر مالش</li>
+      <li><span class="dot"></span><strong>نوشادر کے ساتھ:</strong> برص، بہق اور داد پر لگاتے ہیں</li>
+      <li><span class="dot"></span><strong>بلغمی امراض میں کھاتے ہیں:</strong> فالج، لقوہ، رعشہ، عرق النساء، جوڑوں کا درد</li>
+      <li><span class="dot"></span><strong>کھانسی، دمہ، پرانا بخار:</strong> کھلانے سے فائدہ</li>
+      <li><span class="dot"></span><strong>سفر میں:</strong> نئے پانی کا ضرر دور کرتا ہے</li>
+      <li><span class="dot"></span><strong>وبا کے زمانے میں:</strong> وبائی امراض سے بچاتا ہے</li>
+      <li><span class="dot"></span><strong>زہریلے جانور کے کاٹنے پر:</strong> زہر جذب کرتا ہے، درد تسکین</li>
+      <li><span class="dot"></span><strong>Hypertension میں:</strong> بلڈ پریشر کم کرتا ہے — فالج، لقوہ میں ماء العسل کے ساتھ بہترین</li>
+    </ul>
+  </div>
+
+  <div class="benefit-box">
+    <span class="box-title">✅ نفع خاص</span>
+    بلغمی اور عصبی امراض (فالج، لقوہ، رعشہ، دمہ) کے لیے خاص مفید
+  </div>
+  <div class="warn-box">
+    <span class="box-title">⚠️ مضر اور مصلح</span>
+    <strong>حاملہ عورتوں</strong> کے لیے مضر ہے۔ مصلح: <strong>روغن بادام</strong>، کشنیز خشک، نمک اور پانی میں پکا لینا
+  </div>
+  <div class="extra-box">
+    <span class="box-title">💡 مشہور مرکبات</span>
+    روغن سیر — روغن فرفیون — معجون سیر — معجون سیر علوی خان
+  </div>
+
+  <div class="mnemonic-box">
+    <div class="mnemo-title">🔗 منطقی ربط</div>
+    <div class="mnemo-story">
+      لہسن <span class="mnemo-highlight">گرم درجہ سوم</span> ہے (تینوں میں سب سے زیادہ گرم) → اس لیے سردی سے جمے ہوئے اعصاب کو جگاتا ہے → فالج، لقوہ میں کام آتا ہے۔<br/>
+      Hypotensive جواہر → بلڈ پریشر کم → فالج کا خطرہ کم۔<br/>
+      روغن فراری → پھیپھڑے سے خارج ہوتا ہے → راستے میں <span class="mnemo-highlight">بلغم صاف</span> کرتا ہے۔<br/>
+      تریاقیت → زہر توڑتا ہے → وبائی امراض میں بچاتا ہے۔<br/>
+      <strong>یاد رہے:</strong> <span class="mnemo-highlight">حاملہ</span> کے لیے بہت گرم ہونے کی وجہ سے نقصاندہ!
+    </div>
+  </div>
+
+</div><!-- end panel-lehsan -->
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showPanel(name) {
+    // hide all panels
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    // deactivate all tabs
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // show selected
+    document.getElementById('panel-' + name).classList.add('active');
+    // activate correct tab
+    document.querySelector('.tab-btn.' + name).classList.add('active');
+    // scroll to tabs
+    document.querySelector('.tabs-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+
+</body>
+</html>

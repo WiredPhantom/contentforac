@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gajar-primary: #e85d04;
+      --gajar-light: #fff3e8;
+      --gajar-mid: #ffd5a8;
+      --gajar-accent: #c1440e;
+
+      --gurmar-primary: #2e7d32;
+      --gurmar-light: #e8f5e9;
+      --gurmar-mid: #a5d6a7;
+      --gurmar-accent: #1b5e20;
+
+      --text-dark: #1a1a2e;
+      --text-mid: #3d3d5c;
+      --bg-page: #f5f0eb;
+      --white: #ffffff;
+      --shadow: 0 2px 12px rgba(0,0,0,0.10);
+      --radius: 14px;
+
+      --active-primary: var(--gajar-primary);
+      --active-light: var(--gajar-light);
+      --active-mid: var(--gajar-mid);
+      --active-accent: var(--gajar-accent);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      color: white;
+      text-align: center;
+      padding: 14px 16px 10px;
+    }
+
+    .header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    /* ─── TAB NAV ─── */
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.25s;
+      background: #e2e8f0;
+      color: #4a5568;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .tab-btn.gajar-tab.active {
+      background: var(--gajar-primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(232, 93, 4, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.gurmar-tab.active {
+      background: var(--gurmar-primary);
+      color: white;
+      box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* ─── COMPARISON TABLE ─── */
+    .compare-wrap {
+      padding: 14px 12px 6px;
+    }
+
+    .compare-title {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+    }
+
+    .compare-table thead tr {
+      background: linear-gradient(135deg, #2d3748, #4a5568);
+      color: white;
+    }
+
+    .compare-table th {
+      padding: 9px 7px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .compare-table td {
+      padding: 8px 7px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      vertical-align: middle;
+      line-height: 1.7;
+    }
+
+    .compare-table tbody tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .compare-table tbody tr:hover {
+      background: #eef2ff;
+      transition: background 0.2s;
+    }
+
+    .gajar-row td:first-child {
+      font-weight: 700;
+      color: var(--gajar-accent);
+    }
+
+    .gurmar-row td:first-child {
+      font-weight: 700;
+      color: var(--gurmar-accent);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main {
+      padding: 10px 12px 20px;
+    }
+
+    .advia-panel {
+      display: none;
+    }
+
+    .advia-panel.active {
+      display: block;
+    }
+
+    /* ─── CARD BASE ─── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--active-primary);
+    }
+
+    .panel-gajar .card {
+      border-right-color: var(--gajar-primary);
+    }
+
+    .panel-gurmar .card {
+      border-right-color: var(--gurmar-primary);
+    }
+
+    /* ─── HERO BANNER ─── */
+    .hero-banner {
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-gajar .hero-banner {
+      background: linear-gradient(135deg, var(--gajar-light) 0%, var(--gajar-mid) 100%);
+      border: 2px solid var(--gajar-primary);
+    }
+
+    .panel-gurmar .hero-banner {
+      background: linear-gradient(135deg, var(--gurmar-light) 0%, var(--gurmar-mid) 100%);
+      border: 2px solid var(--gurmar-primary);
+    }
+
+    .hero-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hero-name-ur {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .panel-gajar .hero-name-ur { color: var(--gajar-accent); }
+    .panel-gurmar .hero-name-ur { color: var(--gurmar-accent); }
+
+    .hero-name-en {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      font-family: Georgia, serif;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .hero-family {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: white;
+      font-family: Georgia, serif;
+    }
+
+    .panel-gajar .hero-family { background: var(--gajar-primary); }
+    .panel-gurmar .hero-family { background: var(--gurmar-primary); }
+
+    /* ─── NAMES GRID ─── */
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .name-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: #f8f9fa;
+      border: 1px solid #e2e8f0;
+    }
+
+    .name-lang {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      color: white;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .panel-gajar .name-lang { background: var(--gajar-primary); }
+    .panel-gurmar .name-lang { background: var(--gurmar-primary); }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 18px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .panel-gajar .section-title::before { background: var(--gajar-primary); }
+    .panel-gurmar .section-title::before { background: var(--gurmar-primary); }
+
+    /* ─── MAHIYAT ─── */
+    .mahiyat-text {
+      font-size: 0.88rem;
+      line-height: 2.2;
+      color: var(--text-mid);
+    }
+
+    /* ─── MIZAJ BADGE ─── */
+    .mizaj-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .panel-gajar .mizaj-badge { background: var(--gajar-primary); }
+    .panel-gurmar .mizaj-badge { background: var(--gurmar-primary); }
+
+    .mizaj-note {
+      font-size: 0.78rem;
+      color: #718096;
+      line-height: 1.8;
+    }
+
+    /* ─── AFAL PILLS ─── */
+    .afal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .afal-pill {
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 2px solid;
+    }
+
+    .panel-gajar .afal-pill {
+      border-color: var(--gajar-primary);
+      color: var(--gajar-accent);
+      background: var(--gajar-light);
+    }
+
+    .panel-gurmar .afal-pill {
+      border-color: var(--gurmar-primary);
+      color: var(--gurmar-accent);
+      background: var(--gurmar-light);
+    }
+
+    /* ─── ISTEMAL LIST ─── */
+    .istemal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .istemal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.85rem;
+      line-height: 2;
+      color: var(--text-mid);
+    }
+
+    .istemal-list li .bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 10px;
+    }
+
+    .panel-gajar .bullet { background: var(--gajar-primary); }
+    .panel-gurmar .bullet { background: var(--gurmar-primary); }
+
+    /* ─── QUICK FACTS ROW ─── */
+    .qfacts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .qfact {
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .panel-gajar .qfact { background: var(--gajar-light); border: 1px solid var(--gajar-mid); }
+    .panel-gurmar .qfact { background: var(--gurmar-light); border: 1px solid var(--gurmar-mid); }
+
+    .qfact-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.7;
+      margin-bottom: 3px;
+    }
+
+    .qfact-value {
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .panel-gajar .qfact-value { color: var(--gajar-accent); }
+    .panel-gurmar .qfact-value { color: var(--gurmar-accent); }
+
+    /* ─── CHEMICALS ─── */
+    .chem-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chem-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.9;
+    }
+
+    .panel-gajar .chem-item { background: var(--gajar-light); border-right: 3px solid var(--gajar-primary); }
+    .panel-gurmar .chem-item { background: var(--gurmar-light); border-right: 3px solid var(--gurmar-primary); }
+
+    .chem-num {
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .panel-gajar .chem-num { color: var(--gajar-accent); }
+    .panel-gurmar .chem-num { color: var(--gurmar-accent); }
+
+    /* ─── MURAKKABAT ─── */
+    .mur-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mur-tag {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .panel-gajar .mur-tag { background: var(--gajar-accent); }
+    .panel-gurmar .mur-tag { background: var(--gurmar-accent); }
+
+    /* ─── MNEMONIC CARD ─── */
+    .mnemonic-card {
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-gajar .mnemonic-card {
+      background: linear-gradient(135deg, #fff8f0, #ffe8cc);
+      border: 2px dashed var(--gajar-primary);
+    }
+
+    .panel-gurmar .mnemonic-card {
+      background: linear-gradient(135deg, #f0fff4, #ccf0d4);
+      border: 2px dashed var(--gurmar-primary);
+    }
+
+    .mnemonic-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mnemonic-icon {
+      font-size: 1.4rem;
+    }
+
+    .mnemonic-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .panel-gajar .mnemonic-title { color: var(--gajar-accent); }
+    .panel-gurmar .mnemonic-title { color: var(--gurmar-accent); }
+
+    .mnemonic-sub {
+      font-size: 0.75rem;
+      color: #718096;
+    }
+
+    /* ─── STORY MNEMONIC ─── */
+    .story-box {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 2.2;
+      color: var(--text-mid);
+      border-right: 3px solid;
+    }
+
+    .panel-gajar .story-box { border-right-color: var(--gajar-primary); }
+    .panel-gurmar .story-box { border-right-color: var(--gurmar-primary); }
+
+    /* ─── ACRONYM MNEMONIC ─── */
+    .acronym-box {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .acronym-word {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .panel-gajar .acronym-word { color: var(--gajar-accent); }
+    .panel-gurmar .acronym-word { color: var(--gurmar-accent); }
+
+    .acronym-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .acronym-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .acronym-letter {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      flex-shrink: 0;
+      font-family: Georgia, serif;
+    }
+
+    .panel-gajar .acronym-letter { background: var(--gajar-primary); }
+    .panel-gurmar .acronym-letter { background: var(--gurmar-primary); }
+
+    .acronym-meaning {
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+
+    /* ─── CHAIN MNEMONIC ─── */
+    .chain-box {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .chain-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chain-word {
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .panel-gajar .chain-word { background: var(--gajar-primary); }
+    .panel-gurmar .chain-word { background: var(--gurmar-primary); }
+
+    .chain-arrow {
+      color: #a0aec0;
+      font-size: 0.8rem;
+    }
+
+    /* ─── NOTE BOX ─── */
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #f6e05e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 2;
+      color: #744210;
+      margin-top: 8px;
+    }
+
+    .note-box strong {
+      color: #744210;
+    }
+
+    /* ─── ALERT BOX ─── */
+    .alert-box {
+      background: #fff5f5;
+      border: 1px solid #fc8181;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 2;
+      color: #c53030;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .alert-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .names-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .qfacts { grid-template-columns: 1fr 1fr 1fr 1fr; }
+      .compare-table { font-size: 0.88rem; }
+      .main { padding: 14px 20px 24px; }
+    }
+
+    @media (min-width: 900px) {
+      .main { max-width: 820px; margin: 0 auto; }
+      .compare-wrap { max-width: 820px; margin: 0 auto; }
+    }
+
+    /* Scrollbar hide */
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- ════════════ TAB NAV ════════════ -->
+<div class="tab-nav">
+  <button class="tab-btn gajar-tab active" onclick="showPanel('gajar')">🥕 گاجر</button>
+  <button class="tab-btn gurmar-tab" onclick="showPanel('gurmar')">🌿 گڑمار بوٹی</button>
+</div>
+
+<!-- ════════════ COMPARISON TABLE ════════════ -->
+<div class="compare-wrap">
+  <p class="compare-title">📊 موازناتی جدول</p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مزاج</th>
+        <th>نفع خاص</th>
+        <th>مضر</th>
+        <th>خوراک</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="gajar-row">
+        <td>🥕 گاجر</td>
+        <td>گرم و خشک<br/><small>درجہ دوم</small></td>
+        <td>مفرح، منفث بلغم، مقوی باہ</td>
+        <td>دیر ہضم</td>
+        <td>بقدر ہضم</td>
+      </tr>
+      <tr class="gurmar-row">
+        <td>🌿 گڑمار</td>
+        <td>گرم و خشک<br/><small>درجہ دوم</small></td>
+        <td>تقلیل شکر خون، انسداد اشتہائے شیرینی</td>
+        <td>ہائپوگلیسیمیا (زیادہ استعمال سے)</td>
+        <td>۳ تا ۵ ماشہ (سفوف)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════ MAIN PANELS ════════════ -->
+<div class="main">
+
+  <!-- ══════ GAJAR PANEL ══════ -->
+  <div id="panel-gajar" class="advia-panel panel-gajar active">
+
+    <!-- HERO -->
+    <div class="hero-banner">
+      <span class="hero-emoji">🥕</span>
+      <div class="hero-name-ur">گاجر</div>
+      <div class="hero-name-en">Daucus carota Linn — Carrot</div>
+      <span class="hero-family">Family: Umbelliferae</span>
+    </div>
+
+    <!-- NAMES -->
+    <div class="card">
+      <div class="section-title">🌍 مختلف زبانوں میں نام</div>
+      <div class="names-grid">
+        <div class="name-chip"><span class="name-lang">عربی</span> جزر</div>
+        <div class="name-chip"><span class="name-lang">تلنگی</span> گرنجن</div>
+        <div class="name-chip"><span class="name-lang">ہندی</span> گاجر</div>
+        <div class="name-chip"><span class="name-lang">فارسی</span> زردک، گزر</div>
+        <div class="name-chip"><span class="name-lang">سنسکرت</span> گونجر</div>
+        <div class="name-chip"><span class="name-lang">سندھی</span> گجر</div>
+      </div>
+    </div>
+
+    <!-- MAHIYAT -->
+    <div class="card">
+      <div class="section-title">📖 ماہیت (کیا ہے؟)</div>
+      <p class="mahiyat-text">
+        گاجر ایک <strong>مخروطی شکل (cone shaped)</strong> کی مشہور جڑ ہے جو بکثرت کھائی جاتی ہے۔ اس کا مزہ <strong>شاداب اور شیریں</strong> (تازہ و میٹھا) ہوتا ہے۔ اسے کچا اور پکا کر دونوں طرح کھایا جاتا ہے۔
+      </p>
+    </div>
+
+    <!-- MIZAJ -->
+    <div class="card">
+      <div class="section-title">🌡️ مزاج</div>
+      <div class="mizaj-badge">🔥 گرم و خشک — درجہ دوم</div>
+      <p class="mizaj-note">یعنی طبیعت میں گرمی اور خشکی ہے، لیکن زیادہ نہیں — صرف دوسرے درجے کی۔</p>
+    </div>
+
+    <!-- AFAL -->
+    <div class="card">
+      <div class="section-title">⚡ افعال (کام کیا کرتی ہے؟)</div>
+      <div class="afal-pills">
+        <span class="afal-pill">مفرح 💛 (دل کو خوش کرے)</span>
+        <span class="afal-pill">مقوی اعضائے رئیسہ 💪 (دل، دماغ، جگر کو طاقت)</span>
+        <span class="afal-pill">منفث بلغم 🫁 (بلغم نکالے)</span>
+        <span class="afal-pill">مدر بول 🫘 (پیشاب لائے)</span>
+        <span class="afal-pill">مقوی باہ ❤️ (جنسی طاقت بڑھائے)</span>
+      </div>
+    </div>
+
+    <!-- ISTEMAL -->
+    <div class="card">
+      <div class="section-title">💊 استعمال (کہاں کام آتی ہے؟)</div>
+      <ul class="istemal-list">
+        <li><span class="bullet"></span><span>کچی اور پکی کھانے سے <strong>غذائیت</strong> ملتی ہے۔ زیادہ کھانے سے <strong>نفخ (گیس)</strong> ہوتی ہے۔</span></li>
+        <li><span class="bullet"></span><span>بھوبھل میں پکا کر، رات شبنم میں رکھ کر، صبح عرقِ کیوڑہ اور شکر ملا کر <strong>خفقان (دھڑکن گھبراہٹ) ختم</strong> کرنے کے لیے کھلاتے ہیں۔</span></li>
+        <li><span class="bullet"></span><span><strong>کھانسی اور دمہ</strong> میں مفید — کیونکہ بلغم نکالتی ہے۔</span></li>
+        <li><span class="bullet"></span><span><strong>سوزشِ بول (جلن پیشاب)</strong> اور <strong>گردہ و مثانہ کی پتھری</strong> میں فائدہ مند۔</span></li>
+        <li><span class="bullet"></span><span>اس کا <strong>مربہ، حلوہ، عرق</strong> بنایا جاتا ہے — تقویت اور تفریح کے لیے۔</span></li>
+        <li><span class="bullet"></span><span>گاجر کے <strong>تخم (بیج) کا جوشاندہ</strong> پیشاب اور حیض لانے کے لیے پلاتے ہیں۔</span></li>
+      </ul>
+    </div>
+
+    <!-- QUICK FACTS -->
+    <div class="card">
+      <div class="section-title">📌 فوری حوالہ</div>
+      <div class="qfacts">
+        <div class="qfact">
+          <div class="qfact-label">نفع خاص</div>
+          <div class="qfact-value">مفرح، منفث بلغم، مقوی باہ</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">مضر (نقصان)</div>
+          <div class="qfact-value">دیر ہضم</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">مصلح (تدارک)</div>
+          <div class="qfact-value">سرد اشیاء</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">بدل (متبادل)</div>
+          <div class="qfact-value">شلجم</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEMISTRY -->
+    <div class="card">
+      <div class="section-title">🔬 جدید تحقیق (کیا پایا جاتا ہے؟)</div>
+      <div class="chem-grid">
+        <div class="chem-item"><span class="chem-num">①</span><span><strong>نشاستہ</strong> — توانائی کا ذریعہ</span></div>
+        <div class="chem-item"><span class="chem-num">②</span><span><strong>فولاد (Iron)</strong> — خون بناتا ہے، خون کی کمی (Anemia) میں مفید</span></div>
+        <div class="chem-item"><span class="chem-num">③</span><span><strong>کیلشیم</strong> — ہڈیاں مضبوط کرتا ہے</span></div>
+        <div class="chem-item"><span class="chem-num">④</span><span><strong>فاسفورس</strong> — دماغ و اعصاب کے لیے ضروری</span></div>
+        <div class="chem-item"><span class="chem-num">⑤</span><span><strong>وٹامن الف (A)</strong> — آنکھ، ہڈی، دماغ، اعصاب کو تقویت۔ رات کا اندھاپن ختم کرے</span></div>
+        <div class="chem-item"><span class="chem-num">⑥</span><span><strong>وٹامن ب (B) اور ج (C)</strong> — مدافعت بڑھائے</span></div>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <strong>💡 خاص بات:</strong> فولاد کی وجہ سے سوءالقنیہ (Anemia / خون کی کمی) کے مریضوں کے لیے بہت مفید ہے۔
+      </div>
+    </div>
+
+    <!-- MURAKKABAT -->
+    <div class="card">
+      <div class="section-title">⚗️ مشہور مرکبات</div>
+      <div class="mur-list">
+        <span class="mur-tag">عرق گزر</span>
+        <span class="mur-tag">حلوائے گزر</span>
+        <span class="mur-tag">لبوب کبیر</span>
+        <span class="mur-tag">مفرح اعظم</span>
+        <span class="mur-tag">جوارش زرعونی</span>
+      </div>
+    </div>
+
+    <!-- MNEMONIC -->
+    <div class="mnemonic-card">
+      <div class="mnemonic-header">
+        <span class="mnemonic-icon">🧠</span>
+        <div>
+          <div class="mnemonic-title">یادداشتی ترکیب (Mnemonics)</div>
+          <div class="mnemonic-sub">گاجر یاد کرنے کے آسان طریقے</div>
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <div class="story-box">
+        <strong>🎭 کہانی یاد رکھیں:</strong><br/>
+        ایک <strong>گاجر 🥕</strong> نے کہا: "میں دل کو <strong>خوش</strong> کرتی ہوں (مفرح)، <strong>بلغم</strong> نکالتی ہوں (منفث)، <strong>پیشاب</strong> لاتی ہوں (مدر)، اور اعضائے رئیسہ کو <strong>طاقت</strong> دیتی ہوں — لیکن بہت زیادہ کھانے سے میں <strong>دیر سے ہضم</strong> ہوتی ہوں! میرا متبادل <strong>شلجم</strong> ہے اور تدارک <strong>ٹھنڈی چیزیں</strong> ہیں۔"
+      </div>
+
+      <!-- VISUAL LINK MNEMONIC -->
+      <div class="acronym-box">
+        <div class="acronym-word">🖼️ ہر خاصیت کو ایک منظر سے جوڑیں</div>
+        <div class="acronym-rows">
+          <div class="acronym-row">
+            <span class="acronym-letter">😊</span>
+            <span class="acronym-meaning">گاجر <strong>دل سے لپٹ کر مسکرا رہی ہے</strong> — مفرح، دل کو خوش کرے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">🧹</span>
+            <span class="acronym-meaning">گاجر <strong>سینے میں جھاڑو پھیر رہی ہے</strong> — منفث، بلغم نکالے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">🚰</span>
+            <span class="acronym-meaning">گاجر سے <strong>پانی کی دھار بہہ رہی ہے</strong> — مدرِ بول، پیشاب لائے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">💪</span>
+            <span class="acronym-meaning">گاجر <strong>پہلوان بن کر کھڑی ہے</strong> — مقوی باہ، طاقت دے</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAIN -->
+      <div style="font-size:0.8rem; font-weight:700; color:#718096; margin-bottom:5px;">⛓️ سلسلہ وار یاد رکھیں — بیماری سے فائدہ:</div>
+      <div class="chain-box">
+        <div class="chain-item"><span class="chain-word">کھانسی</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">دمہ</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">جلن پیشاب</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">گردہ پتھری</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">خفقان</span></div>
+      </div>
+      <div class="note-box">
+        <strong>💡 ٹپ:</strong> گاجر کا رنگ <strong>نارنجی (Orange)</strong> ہے → وٹامن A کی علامت → آنکھوں کے لیے بہترین۔ "نارنجی گاجر آنکھ سنوارے!"
+      </div>
+    </div>
+
+  </div><!-- end gajar panel -->
+
+
+  <!-- ══════ GURMAR PANEL ══════ -->
+  <div id="panel-gurmar" class="advia-panel panel-gurmar">
+
+    <!-- HERO -->
+    <div class="hero-banner">
+      <span class="hero-emoji">🌿</span>
+      <div class="hero-name-ur">گڑمار بوٹی</div>
+      <div class="hero-name-en">Gymnema sylvestre — Sugar Destroyer</div>
+      <span class="hero-family">Family: Asclepiadaceae / Apocynaceae</span>
+    </div>
+
+    <!-- NAMES -->
+    <div class="card">
+      <div class="section-title">🌍 مختلف زبانوں میں نام</div>
+      <div class="names-grid">
+        <div class="name-chip"><span class="name-lang">سنسکرت</span> مدھوناشنی، میشا شرنگی</div>
+        <div class="name-chip"><span class="name-lang">عربی</span> برکا، مدررِ بول</div>
+        <div class="name-chip"><span class="name-lang">ہندی</span> گڑمار، میندھاسنگھی</div>
+        <div class="name-chip"><span class="name-lang">فارسی</span> کشنیزِ کوہی</div>
+        <div class="name-chip"><span class="name-lang">سندھی</span> گڑمار بوٹی</div>
+        <div class="name-chip"><span class="name-lang">بنگالی</span> میشا شرنگی</div>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <strong>💡 نام کا مطلب:</strong> <strong>"گڑ" = گڑ/شکر</strong> اور <strong>"مار" = ختم کرنے والا</strong>۔ یعنی <em>شکر کو تباہ کرنے والی بوٹی!</em> انگریزی نام بھی <strong>Sugar Destroyer</strong> ہے۔
+      </div>
+    </div>
+
+    <!-- MAHIYAT -->
+    <div class="card">
+      <div class="section-title">📖 ماہیت (کیا ہے؟)</div>
+      <p class="mahiyat-text">
+        گڑمار ایک <strong>بارہ ماسی، لکڑی دار بیل (climbing shrub)</strong> ہے جو اوپر کی طرف چڑھتی ہے۔ اس کے پتے <strong>بیضوی یا نوکدار</strong> ہیں جن پر باریک روئیں ہوتے ہیں۔ پھول <strong>چھوٹا، زرد اور خوشوں میں</strong> نکلتا ہے۔ پھل <strong>لمبا، مخروطی</strong> ہے جس میں روئی دار تخم ہوتے ہیں۔ <strong>پتے سب سے زیادہ دوا میں استعمال</strong> ہوتے ہیں۔ پتوں کا ذائقہ پہلے <strong>تلخ و کسیلا</strong> ہوتا ہے اور چبانے کے بعد <strong>میٹھا محسوس کرنے کی طاقت عارضی طور پر ختم</strong> ہو جاتی ہے! یہ بوٹی <strong>ہندوستان (وسطی و جنوبی)، افریقہ اور آسٹریلیا</strong> کے جنگلات میں پائی جاتی ہے۔
+      </p>
+    </div>
+
+    <!-- MIZAJ -->
+    <div class="card">
+      <div class="section-title">🌡️ مزاج</div>
+      <div class="mizaj-badge">🔥 گرم و خشک — درجہ دوم</div>
+      <p class="mizaj-note">گاجر کی طرح یہ بھی گرم و خشک درجہ دوم ہے — دونوں یاد کرنا آسان!</p>
+    </div>
+
+    <!-- AFAL -->
+    <div class="card">
+      <div class="section-title">⚡ افعال (کام کیا کرتی ہے؟)</div>
+      <div class="afal-pills">
+        <span class="afal-pill">نافع ذیابیطس 🩺 (شوگر کم کرے)</span>
+        <span class="afal-pill">تریاق ☠️ (زہر کا تدارک)</span>
+        <span class="afal-pill">کاسر ریاح 💨 (گیس ختم کرے)</span>
+        <span class="afal-pill">ملطف 🌊 (نرم کرے)</span>
+        <span class="afal-pill">محرک قلب و دوران خون ❤️</span>
+        <span class="afal-pill">مدر بول 🫘 (پیشاب لائے)</span>
+        <span class="afal-pill">جالی 🧹 (صفائی کرے)</span>
+      </div>
+    </div>
+
+    <!-- ISTEMAL -->
+    <div class="card">
+      <div class="section-title">💊 استعمال (کہاں کام آتی ہے؟)</div>
+      <ul class="istemal-list">
+        <li><span class="bullet"></span><span><strong>ذیابیطس شکری (Diabetes)</strong> — خون میں شکر اعتدال پر لاتی ہے۔ سب سے خاص استعمال!</span></li>
+        <li><span class="bullet"></span><span>تازہ پتے چبانے سے <strong>میٹھے کا ذائقہ ختم</strong> ہو جاتا ہے → مریض میٹھا کھانا چھوڑ دیتا ہے (sugar craving ختم)۔</span></li>
+        <li><span class="bullet"></span><span><strong>معدے کی تکالیف، بدہضمی، گیس، پیٹ درد</strong> میں مفید۔</span></li>
+        <li><span class="bullet"></span><span><strong>پیشاب رکنا اور گردہ مثانہ کے امراض</strong> میں فائدہ مند (مدر بول)۔</span></li>
+        <li><span class="bullet"></span><span><strong>بچھو یا زہریلے کیڑے کا کاٹنا</strong> — لگا کر یا ضماد کر کے استعمال (تریاق)۔</span></li>
+        <li><span class="bullet"></span><span><strong>افیون وغیرہ کی عادت چھڑانا</strong> — قدیم اطباء کا استعمال۔</span></li>
+        <li><span class="bullet"></span><span><strong>موٹاپا اور کولیسٹرول</strong> — سفوفاً استعمال سے کم ہوتا ہے۔</span></li>
+      </ul>
+    </div>
+
+    <!-- QUICK FACTS -->
+    <div class="card">
+      <div class="section-title">📌 فوری حوالہ</div>
+      <div class="qfacts">
+        <div class="qfact">
+          <div class="qfact-label">نفع خاص</div>
+          <div class="qfact-value">شکر خون کم کرے، میٹھے کی خواہش ختم کرے</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">مضر (نقصان)</div>
+          <div class="qfact-value">زیادہ سے شکر بہت کم ہو جائے (Hypoglycemia)</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">مصلح (تدارک)</div>
+          <div class="qfact-value">کتیرا، گوند ببول، روغنِ زرد</div>
+        </div>
+        <div class="qfact">
+          <div class="qfact-label">بدل (متبادل)</div>
+          <div class="qfact-value">پنیر ڈوڈی یا تخمِ جامن</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="alert-box">
+          <span class="alert-icon">⚠️</span>
+          <span><strong>احتیاط:</strong> ذیابیطس کی دوا کے ساتھ استعمال میں خوراک ضرور دیکھیں — شکر بہت زیادہ گر سکتی ہے۔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEMISTRY -->
+    <div class="card">
+      <div class="section-title">🔬 جدید تحقیق (کیا پایا جاتا ہے؟)</div>
+      <div class="chem-grid">
+        <div class="chem-item"><span class="chem-num">①</span><span><strong>جمنیمک ایسڈ (Gymnemic Acids)</strong> — ٹرائی ٹرپینائڈ سیپوننز، آنتوں میں گلوکوز کا جذب روکتے ہیں، انسولین بہتر کرتے ہیں۔</span></div>
+        <div class="chem-item"><span class="chem-num">②</span><span><strong>گرمارین (Gurmarin)</strong> — پولی پیپٹائڈ جو زبان پر میٹھا بلاک کرتا ہے۔</span></div>
+        <div class="chem-item"><span class="chem-num">③</span><span><strong>رال اور شحمی مادے</strong></span></div>
+        <div class="chem-item"><span class="chem-num">④</span><span><strong>کوئرسیٹول اور فلیوونائڈز</strong> (Quercetin, Kaempferol) — اینٹی آکسیڈنٹ</span></div>
+        <div class="chem-item"><span class="chem-num">⑤</span><span><strong>کرومیم، آئرن، پوٹاشیم</strong> — لبلبے کے بیٹا سیلز کو بحال کرتے ہیں</span></div>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <strong>💡 خاص بات:</strong> جمنیمک ایسڈ وہی جزو ہے جو آنت میں میٹھا جذب نہیں ہونے دیتا → یہی ذیابیطس میں کام کرتا ہے!
+      </div>
+    </div>
+
+    <!-- MURAKKABAT -->
+    <div class="card">
+      <div class="section-title">⚗️ مشہور مرکبات</div>
+      <div class="mur-list">
+        <span class="mur-tag">سفوفِ ذیابیطس</span>
+        <span class="mur-tag">قرصِ ذیابیطس</span>
+        <span class="mur-tag">اینٹی ڈائبیٹک ہربل چائے</span>
+      </div>
+    </div>
+
+    <!-- MNEMONIC -->
+    <div class="mnemonic-card">
+      <div class="mnemonic-header">
+        <span class="mnemonic-icon">🧠</span>
+        <div>
+          <div class="mnemonic-title">یادداشتی ترکیب (Mnemonics)</div>
+          <div class="mnemonic-sub">گڑمار یاد کرنے کے آسان طریقے</div>
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <div class="story-box">
+        <strong>🎭 کہانی یاد رکھیں:</strong><br/>
+        <strong>گڑ مار!</strong> — ایک بوٹی نے شکر کو <strong>"مار"</strong> دیا! 🌿 جو مریض <strong>گڑ (شکر)</strong> کھاتا تھا، اس بوٹی نے اس کی <strong>میٹھے کی خواہش ختم</strong> کر دی۔ پتے چبائے تو <strong>زبان نے میٹھا پہچاننا چھوڑ دیا</strong>۔ خون کی شکر <strong>کم</strong> ہوئی، <strong>موٹاپا</strong> گھٹا، <strong>کولیسٹرول</strong> اعتدال پر آیا — مگر ہاں، زیادہ کھایا تو شکر <strong>بہت زیادہ</strong> گر گئی!
+      </div>
+
+      <!-- VISUAL LINK MNEMONIC -->
+      <div class="acronym-box">
+        <div class="acronym-word">🖼️ ہر خاصیت کو ایک منظر سے جوڑیں</div>
+        <div class="acronym-rows">
+          <div class="acronym-row">
+            <span class="acronym-letter">🍬🚫</span>
+            <span class="acronym-meaning">زبان پر پتہ رکھتے ہی <strong>میٹھا ذائقہ غائب ہو گیا</strong> — میٹھے کی خواہش ختم</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">📉</span>
+            <span class="acronym-meaning">خون میں شکر کا <strong>کانٹا نیچے گر رہا ہے</strong> — گلوکوز کم کرے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">🚰</span>
+            <span class="acronym-meaning">پتی سے <strong>پانی کی بوند ٹپک رہی ہے</strong> — مدرِ بول، پیشاب لائے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">⚖️</span>
+            <span class="acronym-meaning">ترازو <strong>برابر ہو رہا ہے</strong> — موٹاپا و کولیسٹرول کم کرے</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">☠️➡️✅</span>
+            <span class="acronym-meaning">زہر کے نشان پر پتہ رکھا اور <strong>نشان مٹ گیا</strong> — تریاق، زہر کا علاج</span>
+          </div>
+          <div class="acronym-row">
+            <span class="acronym-letter">💨</span>
+            <span class="acronym-meaning">پیٹ سے <strong>غبارہ نکل کر پھٹ گیا</strong> — کاسرِ ریاح، گیس ختم کرے</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY CHAIN -->
+      <div style="font-size:0.8rem; font-weight:700; color:#718096; margin-bottom:5px;">⛓️ ذیابیطس میں کام کا طریقہ:</div>
+      <div class="chain-box">
+        <div class="chain-item"><span class="chain-word">پتہ چبائیں</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">taste buds بند</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">میٹھا نہ کھائیں</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">گلوکوز کم</span><span class="chain-arrow">←</span></div>
+        <div class="chain-item"><span class="chain-word">شفا 🌿</span></div>
+      </div>
+
+      <div class="note-box">
+        <strong>💡 سپر ٹپ:</strong> سنسکرت نام <strong>"مدھوناشنی"</strong> یاد کریں → <strong>مدھو = شہد/میٹھا</strong>، <strong>ناشنی = ناش کرنے والی</strong> → شکر ختم کرنے والی! نام خود بتاتا ہے کام!
+      </div>
+    </div>
+
+  </div><!-- end gurmar panel -->
+
+</div><!-- end main -->
+
+<!-- ════════════ FOOTER ════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showPanel(name) {
+    // hide all panels
+    document.querySelectorAll('.advia-panel').forEach(p => p.classList.remove('active'));
+    // deactivate all tabs
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    // show selected panel
+    document.getElementById('panel-' + name).classList.add('active');
+    // activate matching tab
+    document.querySelector('.' + name + '-tab').classList.add('active');
+
+    // scroll to top of page smoothly
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

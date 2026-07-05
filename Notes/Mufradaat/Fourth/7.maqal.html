@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    * {
+      scrollbar-width: none;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #fdf6ee;
+      color: #2c1a0e;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #7c5c38 0%, #a0784d 100%);
+      color: #fff8f0;
+      text-align: center;
+      padding: 14px 16px 10px;
+      border-bottom: 4px solid #c8a96e;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* ===== TAB BUTTONS ===== */
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fdf0e0;
+      border-bottom: 2px solid #e8d0aa;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: 2px solid #c8a96e;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: #fff8f0;
+      color: #7c5c38;
+      min-width: 90px;
+    }
+
+    .tab-btn:hover {
+      background: #f0d9b5;
+    }
+
+    .tab-btn.active {
+      background: #7c5c38;
+      color: #fff8f0;
+      border-color: #7c5c38;
+      box-shadow: 0 3px 10px rgba(124,92,56,0.3);
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .comparison-section {
+      padding: 16px 12px 8px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7c5c38;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed #c8a96e;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(124,92,56,0.12);
+      scrollbar-width: none;       /* Firefox */
+      -ms-overflow-style: none;    /* old Edge/IE */
+    }
+
+    .table-wrap::-webkit-scrollbar {
+      display: none;               /* Chrome/Safari/WebView */
+    }
+
+    .table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.82rem;
+      min-width: 480px;
+    }
+
+    .table-wrap thead tr {
+      background: linear-gradient(135deg, #7c5c38, #a0784d);
+      color: #fff8f0;
+    }
+
+    .table-wrap thead th {
+      padding: 10px 10px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid #c8a96e;
+    }
+
+    .table-wrap tbody tr:nth-child(1) { background: #fff9f2; }
+    .table-wrap tbody tr:nth-child(2) { background: #f5ffe8; }
+    .table-wrap tbody tr:nth-child(3) { background: #f0f5ff; }
+
+    .table-wrap tbody td {
+      padding: 9px 10px;
+      text-align: center;
+      border: 1px solid #e0ccaa;
+      line-height: 1.8;
+      vertical-align: middle;
+    }
+
+    .drug-label {
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .maqal-color { color: #8b4513; }
+    .mako-color  { color: #2d6a2d; }
+    .mundi-color { color: #1a4d7c; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hot   { background: #ffe0cc; color: #c0392b; }
+    .cold  { background: #d0eaff; color: #154f8a; }
+    .warm  { background: #fff0cc; color: #b8600a; }
+
+    /* ===== MAIN CARD AREA ===== */
+    .main-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 12px 20px;
+    }
+
+    .drug-panel {
+      display: none;
+    }
+
+    .drug-panel.active {
+      display: block;
+    }
+
+    /* ===== DRUG CARD ===== */
+    .drug-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 3px 16px rgba(124,92,56,0.13);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .drug-header {
+      padding: 14px 18px 10px;
+      border-bottom: 3px solid;
+    }
+
+    .maqal-theme .drug-header { background: linear-gradient(135deg, #fff3e8, #fde8cc); border-color: #c8824e; }
+    .mako-theme  .drug-header { background: linear-gradient(135deg, #edfff0, #d0f5d8); border-color: #4e8c5a; }
+    .mundi-theme .drug-header { background: linear-gradient(135deg, #eef3ff, #d8e4ff); border-color: #4e6faa; }
+
+    .drug-name-ur {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .maqal-theme .drug-name-ur { color: #8b4513; }
+    .mako-theme  .drug-name-ur { color: #2d6a2d; }
+    .mundi-theme .drug-name-ur { color: #1a4d7c; }
+
+    .drug-names-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .name-pill {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: #444;
+    }
+
+    /* ===== SECTIONS ===== */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1px;
+      background: #e8d8c0;
+    }
+
+    @media (max-width: 520px) {
+      .sections-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .section-block {
+      background: #fff;
+      padding: 13px 15px;
+      min-width: 0;
+    }
+
+    .section-block.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .sec-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .maqal-theme .sec-heading { background: #fff0e0; color: #8b4513; border: 1px solid #c8824e; }
+    .mako-theme  .sec-heading { background: #e8f8ec; color: #2d6a2d; border: 1px solid #4e8c5a; }
+    .mundi-theme .sec-heading { background: #eef2ff; color: #1a4d7c; border: 1px solid #4e6faa; }
+
+    .sec-text {
+      font-size: 0.83rem;
+      line-height: 2;
+      color: #3a2a1a;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 16px;
+      line-height: 1.9;
+    }
+
+    .maqal-theme .tag { background: #fff0e0; color: #8b4513; border: 1px solid #e0b898; }
+    .mako-theme  .tag { background: #e8f5ec; color: #2d6a2d; border: 1px solid #90c49a; }
+    .mundi-theme .tag { background: #edf0ff; color: #1a4d7c; border: 1px solid #90a8d8; }
+
+    /* ===== MEMORY AID ===== */
+    .memory-card {
+      margin: 0 0 18px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .memory-header {
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .maqal-theme .memory-header { background: #f5dfc0; color: #7c3d10; }
+    .mako-theme  .memory-header { background: #c8ecd0; color: #1a5c28; }
+    .mundi-theme .memory-header { background: #c8d8f8; color: #0e2f6e; }
+
+    .memory-body {
+      padding: 13px 16px;
+      background: #fffdf9;
+      font-size: 0.82rem;
+      line-height: 2.1;
+      color: #2c1a0e;
+    }
+
+    .memory-item {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .maqal-theme .memory-item { background: #fff8f0; border-right: 3px solid #c8824e; }
+    .mako-theme  .memory-item { background: #f3fcf5; border-right: 3px solid #4e8c5a; }
+    .mundi-theme .memory-item { background: #f0f4ff; border-right: 3px solid #4e6faa; }
+
+    .memory-item strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.85rem;
+    }
+
+    .maqal-theme .memory-item strong { color: #8b4513; }
+    .mako-theme  .memory-item strong { color: #2d6a2d; }
+    .mundi-theme .memory-item strong { color: #1a4d7c; }
+
+    /* highlight */
+    mark {
+      border-radius: 3px;
+      padding: 0 3px;
+    }
+
+    .maqal-theme mark { background: rgba(255, 217, 168, 0.45); color: #7c3d10; }
+    .mako-theme  mark { background: rgba(184, 236, 204, 0.45); color: #1a4a22; }
+    .mundi-theme mark { background: rgba(186, 208, 255, 0.45); color: #0e2a6a; }
+
+    /* ===== MAZAJ VISUAL ===== */
+    .mazaj-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ===== INFO ROW ===== */
+    .info-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .info-chip {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 16px;
+      font-weight: 600;
+    }
+
+    .warn-chip  { background: #ffe4e4; color: #c0392b; border: 1px solid #f5b8b8; }
+    .good-chip  { background: #e4f5e8; color: #1a5c28; border: 1px solid #a8d8b0; }
+    .dose-chip  { background: #fef3cc; color: #8b6200; border: 1px solid #f0d080; }
+
+    /* ===== MAHAYYAT ===== */
+    .mahiyat-text {
+      font-size: 0.83rem;
+      line-height: 2.1;
+      color: #3a2a1a;
+    }
+
+    /* ===== USEFUL TABLE inside card ===== */
+    .mini-table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 6px;
+    }
+
+    .mini-table td {
+      padding: 5px 8px;
+      border: 1px solid #e8d8c0;
+      line-height: 1.8;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .mini-table td:first-child {
+      font-weight: 600;
+      width: 40%;
+    }
+
+    .maqal-theme .mini-table td:first-child { color: #8b4513; background: #fff8f0; }
+    .mako-theme  .mini-table td:first-child { color: #2d6a2d; background: #f3fcf5; }
+    .mundi-theme .mini-table td:first-child { color: #1a4d7c; background: #f0f4ff; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 400px) {
+      .drug-name-ur { font-size: 1.3rem; }
+      .tab-btn { font-size: 0.82rem; padding: 7px 12px; min-width: 78px; }
+      .table-wrap thead th, .table-wrap tbody td { font-size: 0.74rem; padding: 7px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- ===== TAB BUTTONS ===== -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('maqal', this)">🟤 مقل</button>
+  <button class="tab-btn" onclick="showTab('mako', this)">🟢 مکو</button>
+  <button class="tab-btn" onclick="showTab('mundi', this)">🔵 منڈی</button>
+</div>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<div class="comparison-section">
+  <div class="section-title">📊 تینوں ادویہ کا موازنہ</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="drug-label maqal-color">🟤 مقل</span></td>
+          <td><span class="badge hot">گرم ۳، خشک ۲</span></td>
+          <td>نافع بواسیر<br>محلل اورام</td>
+          <td>پھیپھڑے، جگر</td>
+          <td>۱ تا ۱.۵ ماشہ</td>
+        </tr>
+        <tr>
+          <td><span class="drug-label mako-color">🟢 مکو</span></td>
+          <td><span class="badge cold">سرد ۲، خشک ۲</span></td>
+          <td>ملطف<br>محلل اورام (جگر)</td>
+          <td>مثانہ</td>
+          <td>خشک: ۵–۷ ماشہ<br>آب برگ: ۴–۶ تولہ</td>
+        </tr>
+        <tr>
+          <td><span class="drug-label mundi-color">🔵 منڈی</span></td>
+          <td><span class="badge warm">گرم ۲، تر ۲</span></td>
+          <td>مصفی خون</td>
+          <td>گرم مزاج والے</td>
+          <td>۷ ماشہ تا ۱ تولہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+  <!-- ============================== MAQAL ============================== -->
+  <div class="drug-panel active" id="panel-maqal">
+
+    <!-- MEMORY AID -->
+    <div class="memory-card maqal-theme">
+      <div class="memory-header">🧠 یاد رکھنے کا آسان طریقہ — مقل</div>
+      <div class="memory-body">
+
+        <div class="memory-item maqal-theme">
+          <strong>🌡️ مزاج یاد کریں — "گرم اور خشک صحرا"</strong>
+          مقل کا درخت <mark>صحرائی علاقوں</mark> (یمن، عمان) میں اُگتا ہے — صحرا <mark>گرم اور خشک</mark> ہوتا ہے۔
+          بالکل اسی طرح مقل کا مزاج <mark>گرم درجہ سوم، خشک درجہ دوم</mark> ہے۔ صحرا جتنا زیادہ جلاتا ہے اتنا ہی مقل گرم ہے۔
+        </div>
+
+        <div class="memory-item maqal-theme">
+          <strong>💡 گوند = گرم + جوڑنے والا</strong>
+          مقل ایک <mark>چپچپا گوند</mark> ہے۔ گوند چیزوں کو توڑنے کی بجائے <mark>جوڑتا ہے اور ملاتا ہے</mark>۔
+          اسی طرح مقل جسم میں بند گانٹھوں (اورام) کو <mark>محلل (تحلیل) کرتا ہے</mark> — یعنی گلاتا ہے۔
+          گوند خود بھی <mark>بہہ کر جمتا ہے</mark> — تو یہ خون بھی روکتا ہے (حابس خون)۔
+        </div>
+
+        <div class="memory-item maqal-theme">
+          <strong>🔥 گرم دوا → بلغم دشمن</strong>
+          جو چیز گرم ہو وہ بلغم (جو کہ ٹھنڈا ہوتا ہے) کو کاٹتی اور نکالتی ہے۔
+          اس لیے مقل: کھانسی، سانس کی تکلیف، فالج، جوڑوں کا درد میں مفید ہے — یہ سب <mark>بلغمی و باردہ امراض</mark> ہیں۔
+        </div>
+
+        <div class="memory-item maqal-theme">
+          <strong>🩸 بواسیر یاد کیسے رکھیں؟</strong>
+          مقل <mark>گرم + قابض گوند</mark> ہے — گرمی سے رگیں سکڑتی ہیں، گوند سے خون رکتا ہے۔
+          اس لیے بواسیر خونی (خون بند کرے) اور بواسیر بادی (ریاح توڑے) دونوں میں کام آتا ہے۔
+        </div>
+
+        <div class="memory-item maqal-theme">
+          <strong>⚠️ مضر کیوں؟ — "گرمی کا شکار"</strong>
+          پھیپھڑے اور جگر <mark>نازک اعضاء</mark> ہیں۔ مقل کی تیز گرمی ان کو نقصان دیتی ہے۔
+          مصلح: <mark>زعفران</mark> (گرم + معطر، اثر کو متوازن کرے) اور <mark>کتیرا</mark> (ٹھنڈا، گرمی کو کم کرے)۔
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DRUG CARD -->
+    <div class="drug-card maqal-theme">
+      <div class="drug-header">
+        <div class="drug-name-ur">🟤 مقل</div>
+        <div class="drug-names-row">
+          <span class="name-pill">Commiphora mukul</span>
+          <span class="name-pill">Gum Gugul</span>
+          <span class="name-pill">خاندان: Burseraceae</span>
+          <span class="name-pill">عربی: مقل ارزق</span>
+          <span class="name-pill">ہندی: گوگل</span>
+          <span class="name-pill">فارسی: مقل</span>
+          <span class="name-pill">سنسکرت: گوگل / کوشیکاہ</span>
+          <span class="name-pill">سندھی: گکر</span>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+
+        <div class="section-block">
+          <span class="sec-heading">🌿 ماہیت (کیا ہے؟)</span>
+          <p class="mahiyat-text">
+            مقل کا درخت <strong>۱ سے ڈیڑھ میٹر</strong> بلند ہوتا ہے۔ شاخیں جھکی اور کثیر، پتے تین تین کے جھنڈ میں۔ پھول چھوٹے بھورے رنگ کے۔<br><br>
+            <strong>سردیوں میں</strong> تنے پر چھری مار کر شگاف کرنے سے <mark>سرخی مائل زرد، تلخ، خوشبودار گوند</mark> نکلتا ہے — یہی مقل یا گوگل ہے۔<br><br>
+            پایا جاتا ہے: اٹلی، یمن، عمان کے ساحل، ہندوستان میں گجرات، میسور، راجپوتانہ۔
+          </p>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">🌡️ مزاج</span>
+          <div style="margin-bottom:8px;">
+            <span class="mazaj-pill" style="background:#ffe0cc;color:#c0392b;">🔥 گرم — درجہ سوم</span>
+          </div>
+          <div>
+            <span class="mazaj-pill" style="background:#f5e0c8;color:#8b4513;">🏜️ خشک — درجہ دوم</span>
+          </div>
+          <p class="sec-text" style="margin-top:10px;">
+            یعنی تیز گرم، کم خشک — یمن جیسے صحرا کی طرح۔
+          </p>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">⚡ افعال (کام)</span>
+          <div class="tag-list">
+            <span class="tag maqal-theme">محلل (گانٹھیں گلائے)</span>
+            <span class="tag maqal-theme">ملین (پیٹ نرم کرے)</span>
+            <span class="tag maqal-theme">منضج بلغم (بلغم پکائے)</span>
+            <span class="tag maqal-theme">مسہل بلغم (بلغم نکالے)</span>
+            <span class="tag maqal-theme">منفث بلغم (بلغم تھوکوائے)</span>
+            <span class="tag maqal-theme">مسخن (گرم کرے)</span>
+            <span class="tag maqal-theme">جالی (صاف کرے)</span>
+            <span class="tag maqal-theme">کاسر ریاح (گیس توڑے)</span>
+            <span class="tag maqal-theme">دافع بواسیر</span>
+            <span class="tag maqal-theme">حابس خون بواسیر</span>
+            <span class="tag maqal-theme">مدر بول و حیض</span>
+            <span class="tag maqal-theme">مفتت سنگ (پتھری توڑے)</span>
+            <span class="tag maqal-theme">مقوی باہ</span>
+          </div>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">💊 استعمال (کن بیماریوں میں؟)</span>
+          <table class="mini-table">
+            <tr><td>اورام (گانٹھیں، سوجن)</td><td>کھا کر اور لگا کر — خنازیر اور طاعونی گلٹیوں میں بھی ضماد</td></tr>
+            <tr><td>بلغمی امراض</td><td>فالج، جوڑوں کا درد، نقرس، عرق النساء</td></tr>
+            <tr><td>کھانسی / سانس</td><td>سرفہ، ضیق النفس بلغمی میں مفید</td></tr>
+            <tr><td>بواسیر</td><td>بادی و خونی دونوں — گولیوں اور معجونوں میں شامل</td></tr>
+            <tr><td>نفث الدم</td><td>خون بند کرنے کے لیے</td></tr>
+            <tr><td>داد</td><td>تنہا یا دیگر ادویہ کے ساتھ ضماد</td></tr>
+            <tr><td>ادرار حیض</td><td>کھا کر اور حمول کے طور پر</td></tr>
+            <tr><td>مسہل ادویہ کے ساتھ</td><td>آنتوں کو خراش سے بچانے کے لیے شامل کرتے ہیں</td></tr>
+          </table>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">✅ نفع خاص</span>
+          <div class="info-row">
+            <span class="info-chip good-chip">نافع بواسیر</span>
+            <span class="info-chip good-chip">محلل اورام</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚠️ مضر / مصلح / بدل</span>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip warn-chip">مضر: پھیپھڑے، جگر</span>
+          </div>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip dose-chip">مصلح: زعفران، کتیرا</span>
+          </div>
+          <div class="info-row">
+            <span class="info-chip" style="background:#f0eaff;color:#5a2d8a;border:1px solid #c8a8f0;">بدل: صبر زرد، مرمکی</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚖️ مقدار خوراک</span>
+          <p class="sec-text"><span class="info-chip dose-chip">۱ سے ۱.۵ ماشہ</span></p>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">💊 مشہور مرکبات</span>
+          <div class="tag-list">
+            <span class="tag maqal-theme">حب مقل</span>
+            <span class="tag maqal-theme">اطریفل مقل</span>
+            <span class="tag maqal-theme">حب جوگراج گوگل</span>
+            <span class="tag maqal-theme">معجون جوگراج گوگل</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end maqal panel -->
+
+  <!-- ============================== MAKO ============================== -->
+  <div class="drug-panel" id="panel-mako">
+
+    <!-- MEMORY AID -->
+    <div class="memory-card mako-theme">
+      <div class="memory-header">🧠 یاد رکھنے کا آسان طریقہ — مکو</div>
+      <div class="memory-body">
+
+        <div class="memory-item mako-theme">
+          <strong>❄️ مزاج یاد کریں — "سیاہ انگور ٹھنڈے ہوتے ہیں"</strong>
+          مکو کا دوسرا نام <mark>عنب الثعلب</mark> (لومڑی کا انگور) ہے۔ پکنے پر سیاہ رنگ کا پھل — انگور
+          کی طرح <mark>ٹھنڈا اور خشک</mark> ہوتا ہے۔ مزاج: <mark>سرد و خشک درجہ دوم</mark>۔
+          جب پھل ٹھنڈا ہو تو جگر (جو گرم ہو) کی سوجن کم کرے گا۔
+        </div>
+
+        <div class="memory-item mako-theme">
+          <strong>💡 ٹھنڈا = سوزش بجھانے والا</strong>
+          مکو <mark>سرد</mark> ہے اس لیے گرم سوجنوں (<mark>اورام حارہ</mark>) کو ٹھنڈا کرتا ہے۔
+          خاص طور پر <mark>جگر کی سوجن</mark>، معدے کی سوجن اور <mark>استسقاء (پانی بھر جانا)</mark> میں مفید۔
+          ابتداء میں رادع (روکے) پھر محلل (گلائے) — پہلے آگ بجھاؤ پھر صاف کرو۔
+        </div>
+
+        <div class="memory-item mako-theme">
+          <strong>🌿 پودینے جیسے پتے = ٹھنڈا اثر</strong>
+          مکو کے پتے <mark>پودینے جیسے</mark> ہیں — پودینہ بھی ٹھنڈک دیتا ہے۔
+          برگ مکو کا پانی <mark>کان اور آنکھ</mark> کی گرم تکلیفوں میں ٹپکاتے ہیں۔
+          درد گوش حار (گرم کان درد) کو سکون دیتا ہے۔
+        </div>
+
+        <div class="memory-item mako-theme">
+          <strong>🗣️ غرغرہ — زبان اور گلے کی سوجن</strong>
+          مکو کا جوشاندہ یا مغز املتاس کے ساتھ ملا کر <mark>غرغرہ</mark> کراتے ہیں —
+          ورم زبان اور <mark>خناق (ڈپتھیریا)</mark> میں۔ ٹھنڈا ہونے سے گرم سوجن بجھاتا ہے۔
+        </div>
+
+        <div class="memory-item mako-theme">
+          <strong>⚠️ مضر کیوں؟ — "مثانہ ٹھنڈا نہ ہو"</strong>
+          مثانہ ویسے ہی ٹھنڈی جگہ — اور مکو ٹھنڈا ہے، اس لیے مثانے کے لیے مضر ہے۔
+          مصلح: <mark>شہد</mark> (گرم ہے، ٹھنڈک متوازن کرے)۔
+          بدل: <mark>کاکنج</mark>۔
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DRUG CARD -->
+    <div class="drug-card mako-theme">
+      <div class="drug-header">
+        <div class="drug-name-ur">🟢 مکو</div>
+        <div class="drug-names-row">
+          <span class="name-pill">Solanum nigrum</span>
+          <span class="name-pill">Black Nightshade</span>
+          <span class="name-pill">خاندان: Solanaceae</span>
+          <span class="name-pill">عربی: عنب الثعلب</span>
+          <span class="name-pill">ہندی: مکوہ / کرکمائی</span>
+          <span class="name-pill">فارسی: روباہ تربک</span>
+          <span class="name-pill">سنسکرت: کک ماچی</span>
+          <span class="name-pill">سندھی: گرکوائی</span>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+
+        <div class="section-block">
+          <span class="sec-heading">🌿 ماہیت (کیا ہے؟)</span>
+          <p class="mahiyat-text">
+            پودا <strong>آدھ گز سے ایک گز</strong> تک بلند۔ شاخیں کثیر، رنگ <mark>سبز سیاہی مائل</mark>۔<br><br>
+            پھول: چھوٹا سفید۔ پھل: خوشوں میں، ابتداء میں سبز (تلخ)، پختہ ہونے پر <mark>سرخ / سیاہ (کچھ شیریں)</mark>۔ اندر خشخاش جیسے چھوٹے بیج۔<br><br>
+            دواء مستعمل: <mark>خام خشک پھل اور سبز پتے</mark>۔<br>
+            پایا جاتا ہے: ہندوستان، ایران، ترکستان، یورپ، شمالی امریکہ۔
+          </p>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">🌡️ مزاج</span>
+          <div style="margin-bottom:8px;">
+            <span class="mazaj-pill" style="background:#d0eaff;color:#154f8a;">❄️ سرد — درجہ دوم</span>
+          </div>
+          <div>
+            <span class="mazaj-pill" style="background:#e0f0e8;color:#2d6a2d;">🏔️ خشک — درجہ دوم</span>
+          </div>
+          <p class="sec-text" style="margin-top:10px;">
+            سرد و خشک — گرم سوجنوں کا دشمن۔
+          </p>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">⚡ افعال (کام)</span>
+          <div class="tag-list">
+            <span class="tag mako-theme">قابض (روکنے والا)</span>
+            <span class="tag mako-theme">رادع (ابتداء میں روکے)</span>
+            <span class="tag mako-theme">مجفف (خشک کرے)</span>
+            <span class="tag mako-theme">ملطف (لطیف کرے)</span>
+            <span class="tag mako-theme">مسکن حرارت (بخار اتارے)</span>
+            <span class="tag mako-theme">محلل اورام حارہ</span>
+          </div>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">💊 استعمال (کن بیماریوں میں؟)</span>
+          <table class="mini-table">
+            <tr><td>ورم جگر / معدہ / استسقاء</td><td>کھا کر اور ضماد لگا کر — پتوں کا پانی نچوڑ کر پلاتے ہیں</td></tr>
+            <tr><td>آگ سے جلنا، زخم، آبلہ</td><td>ضماد (تنہا یا دیگر ادویہ کے ساتھ)</td></tr>
+            <tr><td>قروح ساعیہ / سرطان</td><td>ضماد</td></tr>
+            <tr><td>ورم زبان / خناق</td><td>جوشاندے سے غرغرہ، مغز املتاس کے ساتھ بھی</td></tr>
+            <tr><td>امراض کان و آنکھ</td><td>برگ مکو کا نیم گرم پانی ٹپکانا</td></tr>
+            <tr><td>درد گوش حار</td><td>مسکن — ٹھنڈا اثر درد بجھائے</td></tr>
+          </table>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">✅ نفع خاص</span>
+          <div class="info-row">
+            <span class="info-chip good-chip">ملطف</span>
+            <span class="info-chip good-chip">محلل اورام (جگر)</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚠️ مضر / مصلح / بدل</span>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip warn-chip">مضر: مثانہ</span>
+          </div>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip dose-chip">مصلح: شہد</span>
+          </div>
+          <div class="info-row">
+            <span class="info-chip" style="background:#f0eaff;color:#5a2d8a;border:1px solid #c8a8f0;">بدل: کاکنج</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚖️ مقدار خوراک</span>
+          <div class="info-row">
+            <span class="info-chip dose-chip">خشک مکوہ: ۵–۷ ماشہ</span>
+            <span class="info-chip dose-chip">آب برگ سبز: ۴–۶ تولہ</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">💊 مشہور مرکبات</span>
+          <div class="tag-list">
+            <span class="tag mako-theme">عرق مکو</span>
+            <span class="tag mako-theme">عرق ماء اللحم مکوہ کاسنی والا</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end mako panel -->
+
+  <!-- ============================== MUNDI ============================== -->
+  <div class="drug-panel" id="panel-mundi">
+
+    <!-- MEMORY AID -->
+    <div class="memory-card mundi-theme">
+      <div class="memory-header">🧠 یاد رکھنے کا آسان طریقہ — منڈی</div>
+      <div class="memory-body">
+
+        <div class="memory-item mundi-theme">
+          <strong>🌸 مزاج یاد کریں — "گھنڈی دار پھول = گرم و تر دل"</strong>
+          منڈی کا پھول <mark>سرخ نیلگوں گھنڈی دار</mark> ہے — گھنڈی (bud) میں نمی ہوتی ہے اور رنگ گرم۔
+          اس لیے مزاج: <mark>گرم و تر درجہ دوم</mark>۔ گرم و تر = خون کی تصفیہ اور دل کی تقویت۔
+        </div>
+
+        <div class="memory-item mundi-theme">
+          <strong>🩸 مصفی خون — "خون گندا = جلد خراب"</strong>
+          جب خون صاف ہو تو جلد ٹھیک ہو۔ منڈی <mark>مصفی خون</mark> ہے اس لیے جلدی امراض میں مفید ہے:
+          دنبل، پھوڑے، کھجلی، داد، خارش — یہ سب خون کی خرابی سے ہوتے ہیں۔
+          <mark>گل منڈی ۲۱ ماشہ</mark> کا جوشاندہ خون صاف کرنے کے لیے خاص ہے — نمبر ۲۱ یاد رکھیں۔
+        </div>
+
+        <div class="memory-item mundi-theme">
+          <strong>👁️ روزانہ ایک پھول = تیز نظر</strong>
+          گل منڈی <mark>روزانہ صبح نہار منہ ایک عدد</mark> کھانے سے بینائی تیز ہوتی ہے۔
+          یہ مقوی بصر ہے۔ ایک پھول — ایک دن — ایک آنکھ کا فائدہ — آسان یاد۔
+        </div>
+
+        <div class="memory-item mundi-theme">
+          <strong>❤️ دل، دماغ، حواس — "گرم تر = جوش اور توانائی"</strong>
+          گرم تر چیز دل کو جوش دیتی ہے اور دماغ کو تازہ کرتی ہے۔
+          اس لیے منڈی: <mark>مقوی قلب، مقوی دماغ، مقوی حواس</mark> — مالیخولیا، خفقان، وسوسے میں مفید۔
+        </div>
+
+        <div class="memory-item mundi-theme">
+          <strong>⚠️ مضر کیوں؟ — "گرم کو گرم نہیں چاہیے"</strong>
+          جو پہلے سے <mark>گرم مزاج</mark> ہو، اسے مزید گرم دوا نقصان دے گی — سوزش بڑھے گی۔
+          مصلح: <mark>سرد خشک اشیاء اور بھنگرہ کا پانی</mark> (ٹھنڈا کرے)۔
+          بدل: <mark>برہم ڈنڈی اور سرپھوکہ</mark>۔
+        </div>
+
+        <div class="memory-item mundi-theme">
+          <strong>🔬 خاص بات — Sphaeranthine</strong>
+          اس پودے میں <mark>Sphaeranthine</mark> نامی جوہر پایا جاتا ہے — نام پودے کے نام سے ہی ہے (Sphaeranthus indicus)۔
+          یاد رکھنا آسان: پودے کا نام = جوہر کا نام۔
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DRUG CARD -->
+    <div class="drug-card mundi-theme">
+      <div class="drug-header">
+        <div class="drug-name-ur">🔵 منڈی</div>
+        <div class="drug-names-row">
+          <span class="name-pill">Sphaeranthus indicus</span>
+          <span class="name-pill">Globe Flower / Globe Thistle</span>
+          <span class="name-pill">خاندان: Compositae</span>
+          <span class="name-pill">فارسی: گل منڈی / کاماد ریوس</span>
+          <span class="name-pill">ہندی: منڈی / گورکھ منڈی</span>
+          <span class="name-pill">گجراتی: بیری کلار</span>
+          <span class="name-pill">تیلگو: بودا سورامو</span>
+        </div>
+      </div>
+
+      <div class="sections-grid">
+
+        <div class="section-block">
+          <span class="sec-heading">🌿 ماہیت (کیا ہے؟)</span>
+          <p class="mahiyat-text">
+            ملکی بوٹی، <mark>سخت زمین</mark> پر اُگتی ہے، مفروش (زمین پر پھیلی)۔ شاخیں لمبی اور کثیر — <strong>تقریباً ۳۰ سینٹی میٹر</strong> کے گھیرے میں۔<br><br>
+            پتے: پودینہ جیسے لیکن <mark>موٹے اور روئیں دار</mark>۔ پھول: <mark>سرخ نیلگوں گھنڈی دار</mark> — یہی گل منڈی دواء ہے۔<br><br>
+            پایا جاتا ہے: مہاراشٹر اور میسور کے علاقے میں۔
+          </p>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">🌡️ مزاج</span>
+          <div style="margin-bottom:8px;">
+            <span class="mazaj-pill" style="background:#fff0cc;color:#b8600a;">☀️ گرم — درجہ دوم</span>
+          </div>
+          <div>
+            <span class="mazaj-pill" style="background:#d8f0ff;color:#1a4d7c;">💧 تر — درجہ دوم</span>
+          </div>
+          <p class="sec-text" style="margin-top:10px;">
+            گرم و تر — دل، دماغ اور خون کا دوست۔
+          </p>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">⚡ افعال (کام)</span>
+          <div class="tag-list">
+            <span class="tag mundi-theme">مقوی قلب (دل مضبوط کرے)</span>
+            <span class="tag mundi-theme">مقوی حواس (حواس تیز کرے)</span>
+            <span class="tag mundi-theme">مقوی بصر (نظر تیز کرے)</span>
+            <span class="tag mundi-theme">مصفی خون (خون صاف کرے)</span>
+          </div>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">💊 استعمال (کن بیماریوں میں؟)</span>
+          <table class="mini-table">
+            <tr><td>جلدی امراض</td><td>دنبل، پھوڑے، خارش، کھجلی، داد، قوباء — شیرہ، نقوع یا سفوف کی صورت میں</td></tr>
+            <tr><td>تصفیہ خون</td><td>گل منڈی ۲۱ ماشہ کا جوشاندہ — خاص نسخہ</td></tr>
+            <tr><td>تیز نظر</td><td>روزانہ صبح نہار منہ ایک پھول کھانا</td></tr>
+            <tr><td>ضعف قلب / خفقان</td><td>مقوی قلب ہونے کی وجہ سے — عرق یا شربت کی صورت میں</td></tr>
+            <tr><td>مالیخولیا / ضعف دماغ</td><td>مقوی حواس ہونے کی وجہ سے</td></tr>
+            <tr><td>تقویت باہ / امراض باردہ</td><td>پھول آنے سے پہلے بوٹی + شہد یا مصری</td></tr>
+          </table>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">✅ نفع خاص</span>
+          <div class="info-row">
+            <span class="info-chip good-chip">مصفی خون</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚠️ مضر / مصلح / بدل</span>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip warn-chip">مضر: گرم مزاج والے</span>
+          </div>
+          <div class="info-row" style="margin-bottom:5px;">
+            <span class="info-chip dose-chip">مصلح: سرد خشک اشیاء، بھنگرہ پانی</span>
+          </div>
+          <div class="info-row">
+            <span class="info-chip" style="background:#f0eaff;color:#5a2d8a;border:1px solid #c8a8f0;">بدل: برہم ڈنڈی، سرپھوکہ</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">⚖️ مقدار خوراک</span>
+          <p class="sec-text"><span class="info-chip dose-chip">۷ ماشہ سے ۱ تولہ</span></p>
+        </div>
+
+        <div class="section-block">
+          <span class="sec-heading">🔬 تحقیقات</span>
+          <p class="sec-text">
+            جوہر: <mark>Sphaeranthine</mark><br>
+            نیز اس سے روغن بھی حاصل کیا گیا ہے۔
+          </p>
+        </div>
+
+        <div class="section-block full-width">
+          <span class="sec-heading">💊 مشہور مرکبات</span>
+          <div class="tag-list">
+            <span class="tag mundi-theme">عرق منڈی</span>
+            <span class="tag mundi-theme">شربت منڈی</span>
+            <span class="tag mundi-theme">اطریفل منڈی</span>
+            <span class="tag mundi-theme">عرق مرکب مصفی خون (نسخہ کلاں)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- end mundi panel -->
+
+</div><!-- end main-content -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(name, btn) {
+    // Hide all panels
+    document.querySelectorAll('.drug-panel').forEach(p => p.classList.remove('active'));
+    // Remove active from all tabs
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // Show selected panel
+    document.getElementById('panel-' + name).classList.add('active');
+    // Activate clicked btn
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

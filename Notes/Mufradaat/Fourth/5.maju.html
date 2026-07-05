@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌿 مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================
+       ROOT & RESET
+    ======================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream:       #fdf6ec;
+      --warm-white:  #fff9f2;
+      --amber-light: #fef3c7;
+      --amber:       #f59e0b;
+      --amber-dark:  #b45309;
+      --brown-light: #d97706;
+      --brown:       #92400e;
+      --brown-deep:  #78350f;
+      --sage:        #84a98c;
+      --sage-light:  #cfe1d0;
+      --sage-dark:   #52796f;
+      --rust:        #c0392b;
+      --rust-light:  #fde8e6;
+      --teal:        #0d7377;
+      --teal-light:  #d1f0ee;
+      --purple:      #6d28d9;
+      --purple-light:#ede9fe;
+      --navy:        #1e3a5f;
+      --slate:       #475569;
+      --text-main:   #1c1917;
+      --text-muted:  #57534e;
+      --border:      #e7d9c4;
+      --shadow:      rgba(120, 80, 20, 0.10);
+      --radius:      14px;
+      --font:        'Noto Nastaliq Urdu', serif;
+    }
+
+    html {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================
+       HEADER
+    ======================== */
+    .site-header {
+      background: linear-gradient(135deg, #fef9ee 0%, #fdf0d5 100%);
+      border-bottom: 2px solid var(--amber);
+      padding: 14px 16px 10px;
+      text-align: center;
+    }
+
+    .site-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      line-height: 1.6;
+    }
+
+    .site-header p {
+      font-size: 0.82rem;
+      color: var(--amber-dark);
+      margin-top: 2px;
+    }
+
+    /* ========================
+       COMPARISON TABLE
+    ======================== */
+    .comparison-section {
+      padding: 18px 12px 10px;
+    }
+
+    .section-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, transparent, var(--amber-light), transparent);
+      padding: 6px 0;
+      border-radius: 8px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.82rem;
+      min-width: 420px;
+    }
+
+    .comp-table thead tr {
+      background: linear-gradient(135deg, #78350f, #b45309);
+      color: #fff;
+    }
+
+    .comp-table thead th {
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .comp-table tbody tr:nth-child(even) {
+      background: var(--amber-light);
+    }
+
+    .comp-table tbody tr:nth-child(odd) {
+      background: #fff;
+    }
+
+    .comp-table tbody td {
+      padding: 9px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .comp-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--brown-deep);
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-cold  { background: #dbeafe; color: #1e40af; }
+    .badge-hot   { background: #fee2e2; color: #991b1b; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red   { background: #ffe4e6; color: #9f1239; }
+
+    /* ========================
+       TAB NAVIGATION
+    ======================== */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      justify-content: center;
+      background: var(--warm-white);
+      border-bottom: 2px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: var(--font);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      border-radius: 25px;
+      background: #fff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      border-color: var(--amber-dark);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(180,83,9,0.25);
+    }
+
+    .tab-btn[data-tab="mazo"].active   { background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #5b21b6; }
+    .tab-btn[data-tab="maize"].active  { background: linear-gradient(135deg, #047857, #065f46); border-color: #065f46; }
+    .tab-btn[data-tab="malka"].active  { background: linear-gradient(135deg, #b45309, #92400e); border-color: #92400e; }
+
+    /* ========================
+       MAIN CONTENT
+    ======================== */
+    main {
+      flex: 1;
+      padding: 0 0 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ========================
+       DRUG CARD
+    ======================== */
+    .drug-card {
+      margin: 14px 12px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    /* Per-drug color themes */
+    .drug-mazo   { --accent: #7c3aed; --accent-light: #ede9fe; --accent-mid: #a78bfa; }
+    .drug-malka  { --accent: #b45309; --accent-light: #fef3c7; --accent-mid: #fbbf24; }
+    .drug-maize  { --accent: #047857; --accent-light: #d1fae5; --accent-mid: #34d399; }
+
+    .card-header {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .card-header .drug-name-ur {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .card-header .drug-name-en {
+      font-size: 0.78rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .card-header .drug-family {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      margin-top: 1px;
+    }
+
+    /* ========================
+       NAMES RIBBON
+    ======================== */
+    .names-ribbon {
+      background: var(--accent-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .names-ribbon h3 {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+    }
+
+    .name-item {
+      font-size: 0.78rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .name-item span {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ========================
+       SECTION BLOCKS
+    ======================== */
+    .card-body {
+      background: var(--warm-white);
+    }
+
+    .info-block {
+      margin: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .info-block:last-child {
+      border-bottom: none;
+    }
+
+    .block-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .block-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .block-title-text {
+      color: var(--text-main);
+    }
+
+    .block-content {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 2.0;
+    }
+
+    /* ========================
+       MAHIYAT VISUAL BOX
+    ======================== */
+    .mahiyat-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 2.1;
+    }
+
+    .highlight-word {
+      background: #fde68a;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    /* ========================
+       MIZAJ VISUAL
+    ======================== */
+    .mizaj-visual {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .mizaj-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-cold { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .pill-hot  { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+    .pill-dry  { background: #fef3c7; color: #92400e; border: 1.5px solid #fde68a; }
+
+    /* ========================
+       AFAAL TAGS
+    ======================== */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .af-tag {
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+
+    .af-green  { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .af-blue   { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .af-purple { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+    .af-amber  { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .af-red    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .af-teal   { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+
+    /* ========================
+       ISTEMAAL LIST
+    ======================== */
+    .istemaal-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .istemaal-list li {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      line-height: 1.9;
+      padding: 5px 16px 5px 10px;
+      border-bottom: 1px dashed var(--border);
+      position: relative;
+    }
+
+    .istemaal-list li:last-child {
+      border-bottom: none;
+    }
+
+    .istemaal-list li::before {
+      content: '◆';
+      color: var(--accent-mid);
+      font-size: 0.6rem;
+      position: absolute;
+      right: 0;
+      top: 8px;
+    }
+
+    /* ========================
+       MNEMONIC BOX
+    ======================== */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 0;
+    }
+
+    .mnemonic-box .mnemo-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mnemo-story {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #1c4532;
+      line-height: 2.1;
+      border: 1px solid #bbf7d0;
+    }
+
+    .mnemo-logic {
+      margin-top: 8px;
+      background: #f0fdf4;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #14532d;
+      line-height: 2.0;
+      border: 1px dashed #4ade80;
+    }
+
+    .mnemo-logic .logic-label {
+      font-weight: 700;
+      color: #166534;
+    }
+
+    /* ========================
+       INFO ROW (نفع/مضر/مصلح/بدل)
+    ======================== */
+    .info-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .info-row-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .info-row-item .ir-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .info-row-item .ir-value {
+      font-size: 0.78rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .naf-box  { border-right: 3px solid #059669; }
+    .muzir-box { border-right: 3px solid #dc2626; }
+    .muslih-box { border-right: 3px solid #d97706; }
+    .badal-box { border-right: 3px solid #7c3aed; }
+
+    /* ========================
+       KHURAAK BOX
+    ======================== */
+    .khuraak-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-light), #fff);
+      border: 2px solid var(--accent-mid);
+      border-radius: 25px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* ========================
+       RESEARCH BOX
+    ======================== */
+    .research-box {
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.79rem;
+      color: var(--navy);
+      line-height: 2.0;
+    }
+
+    .chem-pill {
+      display: inline-block;
+      background: #1e3a5f;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 1px 2px;
+      font-family: monospace;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========================
+       MURAKKABAT
+    ======================== */
+    .murakkabat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .murakkabat-tag {
+      background: linear-gradient(135deg, var(--accent-light), #fff);
+      border: 1.5px solid var(--accent-mid);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* ========================
+       FOOTER
+    ======================== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ========================
+       DIVIDER
+    ======================== */
+    .section-divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent-mid), var(--accent-light));
+    }
+
+    /* ========================
+       RESPONSIVE
+    ======================== */
+    @media (max-width: 400px) {
+      .names-grid { grid-template-columns: 1fr; }
+      .info-row-grid { grid-template-columns: 1fr; }
+      .comp-table { font-size: 0.74rem; }
+      .comp-table thead th,
+      .comp-table tbody td { padding: 7px 5px; }
+    }
+
+    @media (min-width: 600px) {
+      .drug-card { margin: 14px 20px; }
+      .comp-table { font-size: 0.87rem; }
+    }
+
+    @media (min-width: 768px) {
+      .drug-card { max-width: 700px; margin: 14px auto; }
+      .comparison-section { max-width: 700px; margin: 0 auto; }
+    }
+
+    /* ========================
+       SCROLLBAR HIDE
+    ======================== */
+    .table-wrapper::-webkit-scrollbar { height: 0; }
+    .table-wrapper { scrollbar-width: none; }
+
+    /* ========================
+       ANIMATION
+    ======================== */
+    .tab-panel.active .drug-card {
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <h1>🌿مفردات</h1>
+    <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+  </header>
+
+  <!-- ===================== COMPARISON TABLE ===================== -->
+  <div class="comparison-section">
+    <div class="section-label">📊 تقابلی جدول — تین ادویہ</div>
+    <div class="table-wrapper">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>مزاج</th>
+            <th>نفع خاص</th>
+            <th>مضر</th>
+            <th>خوراک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مازو</td>
+            <td><span class="badge badge-cold">سرد اول</span><br><span class="badge badge-cold" style="margin-top:3px;display:inline-block">خشک دوم</span></td>
+            <td>قابض، حابس الدم، دافع تعفن</td>
+            <td>سینہ و حلق</td>
+            <td>۱ تا ۲ ماشہ</td>
+          </tr>
+          <tr>
+            <td>مالکنگنی</td>
+            <td><span class="badge badge-hot">گرم سوم</span><br><span class="badge badge-hot" style="margin-top:3px;display:inline-block">خشک سوم</span></td>
+            <td>مقوی باہ، دافع امراض بلغمیہ</td>
+            <td>گرم مزاج، نوجوان</td>
+            <td>½ تا ۱ ماشہ</td>
+          </tr>
+          <tr>
+            <td>مائیں</td>
+            <td><span class="badge badge-cold">سرد اول</span><br><span class="badge badge-cold" style="margin-top:3px;display:inline-block">خشک اول</span></td>
+            <td>قاطع، حابس الدم، قابض</td>
+            <td>معدہ</td>
+            <td>۳ تا ۵ ماشہ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== TABS ===================== -->
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" data-tab="mazo"  role="tab" onclick="switchTab('mazo')">🟣 مازو</button>
+    <button class="tab-btn"        data-tab="malka" role="tab" onclick="switchTab('malka')">🟠 مالکنگنی</button>
+    <button class="tab-btn"        data-tab="maize" role="tab" onclick="switchTab('maize')">🟢 مائیں</button>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         TAB 1 — مازو
+    ============================================================ -->
+    <div id="tab-mazo" class="tab-panel active">
+      <div class="drug-card drug-mazo">
+
+        <div class="card-header">
+          <div class="drug-name-ur">مازو</div>
+          <div class="drug-name-en">Oak Galls / Magic Nuts</div>
+          <div class="drug-family">Quercus infectoria Oliv | Family: Cupuliferae</div>
+        </div>
+
+        <!-- Names -->
+        <div class="names-ribbon">
+          <h3>🌐 مختلف زبانوں میں نام</h3>
+          <div class="names-grid">
+            <div class="name-item"><span>عربی:</span> عفص</div>
+            <div class="name-item"><span>فارسی:</span> مازو، مازوئے سبز</div>
+            <div class="name-item"><span>ہندی:</span> ماجو پھل</div>
+            <div class="name-item"><span>بنگالی:</span> ماجو</div>
+            <div class="name-item"><span>مراٹھی:</span> مائے پھل</div>
+            <div class="name-item"><span>گجراتی:</span> مازیان</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <!-- ماہیت -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#ede9fe;">🌿</div>
+              <span class="block-title-text">ماہیت (کیا ہے؟)</span>
+            </div>
+            <div class="mahiyat-box">
+              مازو دراصل <span class="highlight-word">ایک کیڑے کی کارستانی</span> ہے۔ جب کیڑا بلوط جیسے درخت کی شاخ میں سوراخ کر کے <span class="highlight-word">انڈے دیتا ہے</span> تو اس جگہ <span class="highlight-word">گانٹھ</span> بن جاتی ہے — یہی مازو ہے۔ اس کا حجم <span class="highlight-word">عناب کے برابر</span> ہوتا ہے، رنگ باہر سے <span class="highlight-word">گہرا سبز نیلگوں</span> اور اندر سے <span class="highlight-word">زرد یا بھورا</span> ہوتا ہے۔ مزہ <span class="highlight-word">تلخ</span> ہے۔ جو مازو کاٹنے پر کیڑا باہر نہ نکلا ہو وہ <span class="highlight-word">بہترین</span> قسم ہے۔ ہندوستان، ایران، ترکی، شام اور ایشیائے کوچک میں پایا جاتا ہے۔
+            </div>
+          </div>
+
+          <!-- مزاج -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#dbeafe;">🌡️</div>
+              <span class="block-title-text">مزاج</span>
+            </div>
+            <div class="mizaj-visual">
+              <div class="mizaj-pill pill-cold">❄️ سرد — درجہ اول</div>
+              <div class="mizaj-pill pill-dry">🍂 خشک — درجہ دوم</div>
+            </div>
+            <div class="block-content" style="margin-top:8px;">
+              (بعض علماء کے نزدیک سرد درجہ دوم و خشک درجہ سوم)
+            </div>
+          </div>
+
+          <!-- افعال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">⚡</div>
+              <span class="block-title-text">افعال (کام کیا کرتا ہے؟)</span>
+            </div>
+            <div class="tags-wrap">
+              <span class="af-tag af-blue">قابض</span>
+              <span class="af-tag af-red">حابس الدم</span>
+              <span class="af-tag af-amber">مجفف</span>
+              <span class="af-tag af-green">دافع تعفن</span>
+              <span class="af-tag af-purple">مسوّد شعر (بال سیاہ کرے)</span>
+            </div>
+          </div>
+
+          <!-- استعمال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">💊</div>
+              <span class="block-title-text">استعمال (کہاں کام آتا ہے؟)</span>
+            </div>
+            <ul class="istemaal-list">
+              <li><strong>پسینہ و بدبو:</strong> سفوف بنا کر بدن پر ملیں — قابض و مجفف ہونے سے پسینہ کم و بدبو دور</li>
+              <li><strong>معدے و آنتیں:</strong> قرحہ امعاء، پرانا اسہال، سیلان — اندرونی طور پر کھلایا جائے</li>
+              <li><strong>بہتا کان:</strong> مازو سفوف + آب خرفہ ملا کر کان میں ڈالیں</li>
+              <li><strong>دانت و مسوڑھے:</strong> مسوڑھے مضبوط کرے، خون بند کرے، منہ کی رطوبت روکے — سنون میں شامل</li>
+              <li><strong>منہ کی بدبو:</strong> جوش دے کر کلی (مضمضہ) کریں</li>
+              <li><strong>حلق کی تکالیف:</strong> ورم لثہ، قلاع، سوزش حلق، استرخاءلہات — غرغرہ و ذرور</li>
+              <li><strong>جلدی امراض:</strong> نملہ ساعیہ، آکلہ — سفوف چھڑکیں؛ سرکے سے داد، جھائیں، داء الثعلب پر لگائیں</li>
+              <li><strong>آنکھیں:</strong> دمعہ، سلاق، جرب چشم — سرمے کے طور پر</li>
+              <li><strong>زخم:</strong> تازہ زخموں پر سفوف چھڑکیں</li>
+              <li><strong>نکسیر:</strong> نسوار لینے سے خون بند ہو</li>
+              <li><strong>خواتین:</strong> کثرت حیض، بول الدم، اسہال دموی — شافہ، حمول یا حقنہ</li>
+              <li><strong>بواسیر:</strong> مقعد کے اورام و قروح پر ذرور؛ جوشاندے سے آب دست</li>
+              <li><strong>بال سیاہ کرنا:</strong> خضاب میں شامل کریں</li>
+            </ul>
+          </div>
+
+          <!-- Mnemonic -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#dcfce7;">🧠</div>
+              <span class="block-title-text">یاد رکھنے کا آسان طریقہ</span>
+            </div>
+            <div class="mnemonic-box">
+              <div class="mnemo-title">🧩 منطقی ربط — مازو کیوں کام کرتا ہے؟</div>
+              <div class="mnemo-story">
+                مازو میں <strong>60–70% Tannic Acid</strong> ہے — تصور کریں <strong>«تانبے کی دیوار»</strong>: تانبہ ہر چیز کو روکتا، بند کرتا، خشک کرتا، سڑنے نہیں دیتا۔<br><br>
+                اب سمجھیں: مازو <strong>جہاں بھی لگے — روکتا ہے:</strong><br>
+                🩸 خون بہے → روکے &nbsp;|&nbsp; 💧 رطوبت بہے → روکے<br>
+                🦠 بدبو آئے → روکے &nbsp;|&nbsp; 🔩 ڈھیلا پڑے → کسے<br><br>
+                <strong>«مازو = قابض + روکنے والا»</strong> — یہ ایک سوچ یاد کریں، سب افعال خود بخود یاد ہو جائیں گے۔
+              </div>
+              <div class="mnemo-logic">
+                <span class="logic-label">🔗 تسلسل:</span> کیڑا → گانٹھ بنی (قدرت نے روکا) → مازو بھی روکنے کا کام کرتا ہے — <strong>فطرت کا اشارہ یاد رکھیں!</strong><br><br>
+                <span class="logic-label">🎨 بالوں کی خاصیت:</span> Tannic Acid آئرن کے ساتھ <strong>سیاہ رنگ</strong> بناتا ہے — اسی لیے بال سیاہ کرتا ہے۔ یہ کیمسٹری یاد رہے تو خاصیت کبھی نہ بھولے!
+              </div>
+            </div>
+          </div>
+
+          <!-- نفع / مضر / مصلح / بدل -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fde8e6;">⚖️</div>
+              <span class="block-title-text">خلاصہ معلومات</span>
+            </div>
+            <div class="info-row-grid">
+              <div class="info-row-item naf-box">
+                <div class="ir-label">✅ نفع خاص</div>
+                <div class="ir-value">قابض، حابس الدم، دافع تعفن</div>
+              </div>
+              <div class="info-row-item muzir-box">
+                <div class="ir-label">⚠️ مضر</div>
+                <div class="ir-value">سینہ و حلق کے امراض</div>
+              </div>
+              <div class="info-row-item muslih-box">
+                <div class="ir-label">🛡️ مصلح</div>
+                <div class="ir-value">کتیرا، صمغ عربی، بیضہ نیم برشت</div>
+              </div>
+              <div class="info-row-item badal-box">
+                <div class="ir-label">🔄 بدل</div>
+                <div class="ir-value">مائیں خورد، پوست انار، جفت بلوط</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- خوراک -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">⚖️</div>
+              <span class="block-title-text">مقدار خوراک</span>
+            </div>
+            <div class="khuraak-box">📏 ۱ تا ۲ ماشہ</div>
+          </div>
+
+          <!-- تحقیقات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#e2e8f0;">🔬</div>
+              <span class="block-title-text">سائنسی تحقیق</span>
+            </div>
+            <div class="research-box">
+              مازو میں موجود اہم اجزاء:<br>
+              <span class="chem-pill">Tannic Acid 60–70%</span>
+              <span class="chem-pill">Gallic Acid 2–5%</span><br><br>
+              <strong>Tannic Acid</strong> ہی قابضیت، حبس دم اور دافع تعفن کا ذمہ دار ہے۔ <strong>Gallic Acid</strong> بھی حابس خون اور ضد تعفن ہے۔
+            </div>
+          </div>
+
+          <!-- مرکبات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#ede9fe;">💊</div>
+              <span class="block-title-text">مشہور مرکبات</span>
+            </div>
+            <div class="murakkabat-list">
+              <span class="murakkabat-tag">مرہم مازو</span>
+              <span class="murakkabat-tag">حب پیچش</span>
+              <span class="murakkabat-tag">حب رسوت</span>
+              <span class="murakkabat-tag">معجون بواسیر</span>
+            </div>
+          </div>
+
+        </div><!-- card-body -->
+      </div><!-- drug-card -->
+    </div><!-- tab-mazo -->
+
+
+    <!-- ============================================================
+         TAB 2 — مالکنگنی
+    ============================================================ -->
+    <div id="tab-malka" class="tab-panel">
+      <div class="drug-card drug-malka">
+
+        <div class="card-header">
+          <div class="drug-name-ur">مالکنگنی</div>
+          <div class="drug-name-en">Staff Tree</div>
+          <div class="drug-family">Celastrus paniculata Willd | Family: Celastraceae</div>
+        </div>
+
+        <!-- Names -->
+        <div class="names-ribbon">
+          <h3>🌐 مختلف زبانوں میں نام</h3>
+          <div class="names-grid">
+            <div class="name-item"><span>مراٹھی:</span> مال کنگونی</div>
+            <div class="name-item"><span>بنگالی:</span> لتا پھٹکی</div>
+            <div class="name-item"><span>ہندی:</span> مالکنگنی، بالا کنگھی</div>
+            <div class="name-item"><span>فارسی:</span> مالکنگنی</div>
+            <div class="name-item"><span>سنسکرت:</span> جیوتشی متی، سرسوتی</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <!-- ماہیت -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">🌿</div>
+              <span class="block-title-text">ماہیت (کیا ہے؟)</span>
+            </div>
+            <div class="mahiyat-box">
+              مالکنگنی <span class="highlight-word">جھاڑی دار بیل</span> ہے، تقریباً <span class="highlight-word">ڈیڑھ سے دو میٹر</span> اونچی۔ ہندوستان کے پہاڑی علاقوں میں عام ہے۔ پتے <span class="highlight-word">شہتوت کے پتوں جیسے</span> ہوتے ہیں۔ پھل <span class="highlight-word">زرد رنگ</span> کے، خوشوں میں لگتے ہیں — پکنے پر <span class="highlight-word">تین شقوں میں پھٹ جاتے ہیں</span> اور ہر شق سے <span class="highlight-word">دو تین تکونے تخم</span> نکلتے ہیں۔ مغز <span class="highlight-word">سفید اور روغنی</span>، مزہ <span class="highlight-word">تلخ</span>۔ تخم اور اس کا روغن دونوں دوا کے طور پر استعمال ہوتے ہیں۔
+            </div>
+          </div>
+
+          <!-- مزاج -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fee2e2;">🌡️</div>
+              <span class="block-title-text">مزاج</span>
+            </div>
+            <div class="mizaj-visual">
+              <div class="mizaj-pill pill-hot">🔥 گرم — درجہ سوم</div>
+              <div class="mizaj-pill pill-dry">🍂 خشک — درجہ سوم</div>
+            </div>
+            <div class="block-content" style="margin-top:8px; color:#991b1b; font-weight:600;">
+              ⚠️ مزاج بہت تیز ہے — احتیاط ضروری!
+            </div>
+          </div>
+
+          <!-- افعال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">⚡</div>
+              <span class="block-title-text">افعال (کام کیا کرتا ہے؟)</span>
+            </div>
+            <div class="tags-wrap">
+              <span class="af-tag af-purple">مقوی حافظہ و ذہن</span>
+              <span class="af-tag af-red">دافع امراض باردہ و بلغمیہ</span>
+              <span class="af-tag af-amber">مقوی معدہ</span>
+              <span class="af-tag af-teal">کاسر ریاح</span>
+              <span class="af-tag af-blue">مقوی باہ</span>
+              <span class="af-tag af-green">مصفی خون</span>
+              <span class="af-tag af-amber">منفث و مخرج بلغم</span>
+              <span class="af-tag af-teal">ملین شکم</span>
+            </div>
+          </div>
+
+          <!-- استعمال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">💊</div>
+              <span class="block-title-text">استعمال (کہاں کام آتا ہے؟)</span>
+            </div>
+            <ul class="istemaal-list">
+              <li><strong>دماغ و حافظہ:</strong> روزانہ ۲ تا ۳ تخم پانی سے نگلیں — ضعف دماغ و ضعف عام میں مفید، بدن چست رہے</li>
+              <li><strong>امراض بلغمی:</strong> وجع المفاصل، فالج، لقوہ، نقرس، عرق النساء — اندرونی و خارجی استعمال</li>
+              <li><strong>جوڑوں کا درد:</strong> روغن مالکنگنی بطور مالش</li>
+              <li><strong>قوت باہ:</strong> مختلف طریقوں سے کھلاتے ہیں؛ مقوی باہ طلاء میں شامل</li>
+              <li><strong>خون صاف کرنا:</strong> جذام، برص، جرب، کھجلی</li>
+              <li><strong>سینہ و پھیپھڑے:</strong> کھانسی، تنگی سانس — بلغم نکالے</li>
+            </ul>
+          </div>
+
+          <!-- Mnemonic -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#dcfce7;">🧠</div>
+              <span class="block-title-text">یاد رکھنے کا آسان طریقہ</span>
+            </div>
+            <div class="mnemonic-box">
+              <div class="mnemo-title">🧩 منطقی ربط — مالکنگنی کیوں کام کرتا ہے؟</div>
+              <div class="mnemo-story">
+                مالکنگنی کا سنسکرت نام ہے <strong>«جیوتشی متی»</strong> یعنی <strong>«روشن دماغ»</strong>۔<br><br>
+                سوچیں: مزاج <strong>گرم و خشک درجہ سوم</strong> — یعنی جسم میں <strong>گرمی اور حرکت</strong> پیدا کرے۔<br>
+                ➡️ گرمی سے <strong>دماغ متحرک</strong> ہو → یادداشت بہتر<br>
+                ➡️ گرمی سے <strong>بلغم پگھلے</strong> → باہر آئے<br>
+                ➡️ گرمی سے <strong>اعصاب متحرک</strong> → فالج، لقوہ، عرق النساء میں فائدہ<br>
+                ➡️ گرمی سے <strong>جوڑوں کی سردی دور</strong> → وجع المفاصل میں فائدہ
+              </div>
+              <div class="mnemo-logic">
+                <span class="logic-label">🔬 سائنسی ربط:</span> <strong>Celastrin</strong> دماغ کو براہ راست متحرک کرتا ہے — اور دوسرے محرکات کے برعکس <strong>بعد میں کمزوری نہیں آتی</strong>۔ یہ اسے خاص بناتا ہے!<br><br>
+                <span class="logic-label">⚠️ خطرے کا منطق:</span> گرم مزاج + نوجوان = پہلے سے گرمی زیادہ → مزید گرمی نقصاندہ۔ اسی لیے مضر ہے۔
+              </div>
+            </div>
+          </div>
+
+          <!-- نفع / مضر / مصلح / بدل -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fee2e2;">⚖️</div>
+              <span class="block-title-text">خلاصہ معلومات</span>
+            </div>
+            <div class="info-row-grid">
+              <div class="info-row-item naf-box">
+                <div class="ir-label">✅ نفع خاص</div>
+                <div class="ir-value">مقوی باہ، دافع امراض بلغمیہ</div>
+              </div>
+              <div class="info-row-item muzir-box">
+                <div class="ir-label">⚠️ مضر</div>
+                <div class="ir-value">گرم مزاج افراد، خصوصاً نوجوان</div>
+              </div>
+              <div class="info-row-item muslih-box">
+                <div class="ir-label">🛡️ مصلح</div>
+                <div class="ir-value">شیر گاؤ (دودھ)، روغن زرد</div>
+              </div>
+              <div class="info-row-item badal-box">
+                <div class="ir-label">🔄 بدل</div>
+                <div class="ir-value">روغن قرنفل</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- خوراک -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">⚖️</div>
+              <span class="block-title-text">مقدار خوراک</span>
+            </div>
+            <div class="khuraak-box">📏 نصف تا ۱ ماشہ</div>
+          </div>
+
+          <!-- تحقیقات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#e2e8f0;">🔬</div>
+              <span class="block-title-text">سائنسی تحقیق</span>
+            </div>
+            <div class="research-box">
+              تخم مالکنگنی سے دو اہم اجزاء ملے:<br>
+              <span class="chem-pill">Celastrin</span>
+              <span class="chem-pill">Paniculatin</span><br><br>
+              <strong>Celastrin</strong> دماغ پر براہ راست محرک اثر ڈالتا ہے — اور خاص بات یہ کہ اس کے بعد <strong>دماغ کمزور نہیں ہوتا</strong> (جیسا عام محرکات سے ہوتا ہے)۔ یہ مالکنگنی کو ممتاز بناتا ہے۔
+            </div>
+          </div>
+
+          <!-- مرکبات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#fef3c7;">💊</div>
+              <span class="block-title-text">مشہور مرکبات</span>
+            </div>
+            <div class="murakkabat-list">
+              <span class="murakkabat-tag">روغن مالکنگنی</span>
+              <span class="murakkabat-tag">حلوائے گھیکوار</span>
+              <span class="murakkabat-tag">طلاء خاص الخاص</span>
+              <span class="murakkabat-tag">طلاء عجیب</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- tab-malka -->
+
+
+    <!-- ============================================================
+         TAB 3 — مائیں
+    ============================================================ -->
+    <div id="tab-maize" class="tab-panel">
+      <div class="drug-card drug-maize">
+
+        <div class="card-header">
+          <div class="drug-name-ur">مائیں</div>
+          <div class="drug-name-en">Small & Large Galls</div>
+          <div class="drug-family">Tamarix articulata / T. gallica | Family: Tamaricaceae</div>
+        </div>
+
+        <!-- Names -->
+        <div class="names-ribbon">
+          <h3>🌐 مختلف زبانوں میں نام</h3>
+          <div class="names-grid">
+            <div class="name-item"><span>عربی:</span> طرفا (طرفہ)</div>
+            <div class="name-item"><span>فارسی:</span> گز</div>
+            <div class="name-item"><span>ہندی:</span> مائیں</div>
+            <div class="name-item"><span>سندھی:</span> لیٔ جودن</div>
+            <div class="name-item"><span>سنسکرت:</span> جھاوک</div>
+            <div class="name-item"><span>بنگالی:</span> جھاؤ، گاچھ</div>
+          </div>
+        </div>
+
+        <!-- دو اقسام -->
+        <div class="info-block" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-bottom: 1px solid #86efac;">
+          <div class="block-title">
+            <div class="block-icon" style="background:#dcfce7;">📦</div>
+            <span class="block-title-text">دو اقسام — ایک نظر میں</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+            <div style="background:#fff; border-radius:10px; padding:10px; border:1.5px solid #4ade80; text-align:center;">
+              <div style="font-weight:700; color:#047857; font-size:0.88rem; margin-bottom:4px;">مائیں خورد (چھوٹی)</div>
+              <div style="font-size:0.76rem; color:#065f46; line-height:1.8;">درخت فراش (اثل) کا پھل<br>دانہ نخود جتنا<br>عربی: عذبہ</div>
+            </div>
+            <div style="background:#fff; border-radius:10px; padding:10px; border:1.5px solid #34d399; text-align:center;">
+              <div style="font-weight:700; color:#047857; font-size:0.88rem; margin-bottom:4px;">مائیں کلاں (بڑی)</div>
+              <div style="font-size:0.76rem; color:#065f46; line-height:1.8;">درخت جھاؤ کا پھل<br>درخت فراش سے چھوٹا<br>عربی: ثمر الطرفہ</div>
+            </div>
+          </div>
+          <div style="margin-top:8px; font-size:0.76rem; color:#166534; text-align:center; background:#f0fdf4; border-radius:8px; padding:6px;">
+            مشترک نام: <strong>کزمازج / کزمازو</strong> | دریائے جمنا کنارے بکثرت
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <!-- مزاج -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#dbeafe;">🌡️</div>
+              <span class="block-title-text">مزاج</span>
+            </div>
+            <div class="mizaj-visual">
+              <div class="mizaj-pill pill-cold">❄️ سرد — درجہ اول</div>
+              <div class="mizaj-pill pill-dry">🍂 خشک — درجہ اول</div>
+            </div>
+            <div class="block-content" style="margin-top:8px;">
+              نوٹ: مازو سے بھی ہلکا (مازو سرد اول خشک دوم، مائیں سرد و خشک اول)
+            </div>
+          </div>
+
+          <!-- افعال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">⚡</div>
+              <span class="block-title-text">افعال</span>
+            </div>
+            <div class="tags-wrap">
+              <span class="af-tag af-blue">قابض</span>
+              <span class="af-tag af-red">حابس الدم</span>
+              <span class="af-tag af-amber">رادع</span>
+              <span class="af-tag af-green">جالی</span>
+              <span class="af-tag af-teal">مفتح</span>
+              <span class="af-tag af-purple">مقطع</span>
+              <span class="af-tag af-blue">مقوی معدہ، جگر، طحال</span>
+              <span class="af-tag af-amber">مجفف</span>
+            </div>
+          </div>
+
+          <!-- استعمال -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">💊</div>
+              <span class="block-title-text">استعمال</span>
+            </div>
+            <ul class="istemaal-list">
+              <li><strong>دانت و مسوڑھے:</strong> استرخاءلثہ، درد دانت — سنون و مضمضہ (قابض)</li>
+              <li><strong>گلے کی تکالیف:</strong> درد و ورم گلا — غرارے</li>
+              <li><strong>نکسیر:</strong> ناک میں نفوخاً (سونگھنے کے طور پر) — حابس الدم</li>
+              <li><strong>کثرت حیض:</strong> پینے سے (شرباً) اور حمول سے</li>
+              <li><strong>نفث الدم (خون کی کھانسی):</strong> کھانے سے (اکلاً)</li>
+              <li><strong>زخم کا خون:</strong> سفوف چھڑکیں (ذرور)</li>
+              <li><strong>سیلان الرحم:</strong> حمول و سفوف — مجفف و قابض</li>
+              <li><strong>سرعت و رقت منی:</strong> قابضیت سے مفید</li>
+              <li><strong>ورم طحال:</strong> جالی، مفتح، مقطع — اندر سے کھلائیں</li>
+            </ul>
+          </div>
+
+          <!-- Mnemonic -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#dcfce7;">🧠</div>
+              <span class="block-title-text">یاد رکھنے کا آسان طریقہ</span>
+            </div>
+            <div class="mnemonic-box">
+              <div class="mnemo-title">🧩 منطقی ربط — مائیں کیوں کام کرتی ہے؟</div>
+              <div class="mnemo-story">
+                مائیں میں <strong>80% Tannic Acid</strong> اور <strong>45% Tannin</strong> ہے — مازو سے بھی زیادہ!<br><br>
+                سوچیں: مائیں = <strong>«سپر قابض»</strong><br>
+                مازو نے 60–70% Tannic Acid سے خون روکا — مائیں نے 80% سے روکا۔<br><br>
+                ➡️ جہاں کہیں <strong>بہاؤ</strong> ہو — خون ہو، رطوبت ہو، پانی ہو — مائیں روک دے۔<br>
+                ➡️ ساتھ میں <strong>جالی و مفتح</strong> بھی ہے → صرف روکتی نہیں، صفائی بھی کرتی ہے — اس لیے طحال و جگر کے لیے بھی مفید!
+              </div>
+              <div class="mnemo-logic">
+                <span class="logic-label">🔗 مازو بمقابلہ مائیں:</span><br>
+                مازو = 60–70% Tannic Acid → معتدل قابض<br>
+                مائیں = 80% Tannic Acid → زیادہ قابض<br>
+                اس لیے <strong>مائیں خورد</strong> مازو کا بدل ہے — لیکن زیادہ طاقتور!<br><br>
+                <span class="logic-label">⚠️ معدہ پر کیوں نقصان:</span> اتنی زیادہ قابضیت معدے کی حرکت (peristalsis) کم کر دیتی ہے — اس لیے مضر برائے معدہ۔ شہد سے یہ نقصان کم ہو!
+              </div>
+            </div>
+          </div>
+
+          <!-- نفع / مضر / مصلح / بدل -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">⚖️</div>
+              <span class="block-title-text">خلاصہ معلومات</span>
+            </div>
+            <div class="info-row-grid">
+              <div class="info-row-item naf-box">
+                <div class="ir-label">✅ نفع خاص</div>
+                <div class="ir-value">قاطع، حابس الدم، قابض</div>
+              </div>
+              <div class="info-row-item muzir-box">
+                <div class="ir-label">⚠️ مضر</div>
+                <div class="ir-value">معدہ</div>
+              </div>
+              <div class="info-row-item muslih-box">
+                <div class="ir-label">🛡️ مصلح</div>
+                <div class="ir-value">شہد خالص</div>
+              </div>
+              <div class="info-row-item badal-box">
+                <div class="ir-label">🔄 بدل</div>
+                <div class="ir-value">ایک دوسرے کا بدل (خورد و کلاں)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- خوراک -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">⚖️</div>
+              <span class="block-title-text">مقدار خوراک</span>
+            </div>
+            <div class="khuraak-box">📏 ۳ تا ۵ ماشہ</div>
+          </div>
+
+          <!-- تحقیقات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#e2e8f0;">🔬</div>
+              <span class="block-title-text">سائنسی تحقیق</span>
+            </div>
+            <div class="research-box">
+              کیمیاوی تجزیے سے ثابت:<br>
+              <span class="chem-pill">Tannic Acid 80%</span>
+              <span class="chem-pill">Tannin 45%</span><br><br>
+              مائیں تینوں ادویہ میں سب سے زیادہ Tannic Acid والی ہے — اسی لیے قابضیت سب سے زیادہ اور خوراک بھی سب سے زیادہ (۳ تا ۵ ماشہ)۔
+            </div>
+          </div>
+
+          <!-- مرکبات -->
+          <div class="info-block">
+            <div class="block-title">
+              <div class="block-icon" style="background:#d1fae5;">💊</div>
+              <span class="block-title-text">مشہور مرکبات</span>
+            </div>
+            <div class="murakkabat-list">
+              <span class="murakkabat-tag">حب پیچش</span>
+              <span class="murakkabat-tag">سفوف حابس</span>
+              <span class="murakkabat-tag">سفوف ثعلب</span>
+              <span class="murakkabat-tag">سفوف سیلان الرحم</span>
+              <span class="murakkabat-tag">حب قابض</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- tab-maize -->
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="footer">
+    <p>© <span id="year"></span> Accela. All rights reserved</p>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function switchTab(name) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      // Show selected
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

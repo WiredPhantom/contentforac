@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --rose-primary: #c0392b;
+      --rose-light: #fadbd8;
+      --rose-mid: #f1948a;
+      --dhawa-primary: #e67e22;
+      --dhawa-light: #fdebd0;
+      --dhawa-mid: #f0a868;
+      --hibiscus-primary: #8e44ad;
+      --hibiscus-light: #f4ecf7;
+      --hibiscus-mid: #c39bd3;
+      --text-dark: #2c2c2c;
+      --text-medium: #4a4a4a;
+      --bg-main: #fdfaf6;
+      --card-bg: #ffffff;
+      --border-light: #e8e0d8;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      direction: rtl;
+      line-height: 2;
+      overflow-x: hidden;
+    }
+
+    /* ====== HEADER ====== */
+    .header {
+      background: linear-gradient(135deg, #2c2c2c 0%, #4a3728 100%);
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px 10px;
+      border-bottom: 4px solid #c0392b;
+    }
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f9e4b7;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    }
+    .header p {
+      font-size: 0.82rem;
+      color: #d4b896;
+      margin-top: 2px;
+    }
+
+    /* ====== TAB BUTTONS ====== */
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px 8px;
+      background: #f5f0ea;
+      border-bottom: 2px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: #fff;
+      color: #666;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .tab-btn.rose.active {
+      background: var(--rose-primary);
+      color: #fff;
+      border-color: var(--rose-primary);
+      box-shadow: 0 4px 12px rgba(192,57,43,0.35);
+    }
+    .tab-btn.dhawa.active {
+      background: var(--dhawa-primary);
+      color: #fff;
+      border-color: var(--dhawa-primary);
+      box-shadow: 0 4px 12px rgba(230,126,34,0.35);
+    }
+    .tab-btn.hibiscus.active {
+      background: var(--hibiscus-primary);
+      color: #fff;
+      border-color: var(--hibiscus-primary);
+      box-shadow: 0 4px 12px rgba(142,68,173,0.35);
+    }
+    .tab-btn.rose:not(.active):hover { border-color: var(--rose-primary); color: var(--rose-primary); }
+    .tab-btn.dhawa:not(.active):hover { border-color: var(--dhawa-primary); color: var(--dhawa-primary); }
+    .tab-btn.hibiscus:not(.active):hover { border-color: var(--hibiscus-primary); color: var(--hibiscus-primary); }
+
+    /* ====== COMPARISON TABLE ====== */
+    .comparison-section {
+      padding: 14px 12px 6px;
+      background: #f5f0ea;
+    }
+    .comparison-section h2 {
+      text-align: center;
+      font-size: 1rem;
+      color: #4a3728;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.78rem;
+      min-width: 420px;
+    }
+    thead tr {
+      background: linear-gradient(135deg, #4a3728, #2c2c2c);
+      color: #f9e4b7;
+    }
+    th {
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid #f0ebe4;
+      vertical-align: middle;
+      line-height: 1.8;
+    }
+    tr:nth-child(1) td { background: #fff5f5; }
+    tr:nth-child(2) td { background: #fff9f4; }
+    tr:nth-child(3) td { background: #fdf5ff; }
+    tr:last-child td { border-bottom: none; }
+    .rose-tag { color: var(--rose-primary); font-weight: 700; }
+    .dhawa-tag { color: var(--dhawa-primary); font-weight: 700; }
+    .hibiscus-tag { color: var(--hibiscus-primary); font-weight: 700; }
+
+    /* ====== CONTENT TABS ====== */
+    .content-area {
+      padding: 12px 12px 20px;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ====== DRUG CARD ====== */
+    .drug-header {
+      border-radius: 14px;
+      padding: 16px 16px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .drug-header.rose-theme {
+      background: linear-gradient(135deg, var(--rose-primary) 0%, #922b21 100%);
+      color: #fff;
+    }
+    .drug-header.dhawa-theme {
+      background: linear-gradient(135deg, var(--dhawa-primary) 0%, #ca6f1e 100%);
+      color: #fff;
+    }
+    .drug-header.hibiscus-theme {
+      background: linear-gradient(135deg, var(--hibiscus-primary) 0%, #6c3483 100%);
+      color: #fff;
+    }
+    .drug-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+    .drug-name-ur {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .drug-name-en {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 2px;
+    }
+    .drug-family {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+    }
+
+    /* ====== NAMES STRIP ====== */
+    .names-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      justify-content: center;
+    }
+    .name-badge {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .rose-badge { background: var(--rose-light); color: var(--rose-primary); border: 1px solid var(--rose-mid); }
+    .dhawa-badge { background: var(--dhawa-light); color: #b7590a; border: 1px solid var(--dhawa-mid); }
+    .hibiscus-badge { background: var(--hibiscus-light); color: var(--hibiscus-primary); border: 1px solid var(--hibiscus-mid); }
+
+    /* ====== INFO CARDS ====== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .info-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+    }
+    .info-card.full-width {
+      grid-column: 1 / -1;
+    }
+    .info-card.rose-border { border-color: var(--rose-primary); }
+    .info-card.dhawa-border { border-color: var(--dhawa-primary); }
+    .info-card.hibiscus-border { border-color: var(--hibiscus-primary); }
+    .info-card.neutral-border { border-color: #a0856e; }
+    .info-card.green-border { border-color: #27ae60; }
+    .info-card.red-border { border-color: #e74c3c; }
+    .info-card.blue-border { border-color: #2980b9; }
+    .info-card.purple-border { border-color: #8e44ad; }
+    .info-card.orange-border { border-color: #e67e22; }
+    .info-card.teal-border { border-color: #16a085; }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .card-title .icon { font-size: 0.9rem; }
+    .card-body {
+      font-size: 0.78rem;
+      color: var(--text-medium);
+      line-height: 2;
+    }
+    .card-body ul {
+      padding-right: 16px;
+      margin: 0;
+    }
+    .card-body li {
+      margin-bottom: 2px;
+    }
+
+    /* ====== HIGHLIGHT BOX ====== */
+    .highlight-box {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      line-height: 2;
+    }
+    .highlight-box.nafakhas {
+      background: linear-gradient(135deg, #d4efdf, #a9dfbf);
+      border-right: 4px solid #27ae60;
+      color: #1a5c31;
+    }
+    .highlight-box.muzir {
+      background: linear-gradient(135deg, #fadbd8, #f5b7b1);
+      border-right: 4px solid #e74c3c;
+      color: #78281f;
+    }
+    .highlight-box.musleh {
+      background: linear-gradient(135deg, #fef9e7, #fdebd0);
+      border-right: 4px solid #f39c12;
+      color: #784212;
+    }
+    .highlight-box.badal {
+      background: linear-gradient(135deg, #eaf2ff, #d6eaf8);
+      border-right: 4px solid #2980b9;
+      color: #1a4f7a;
+    }
+    .highlight-box.khuraq {
+      background: linear-gradient(135deg, #f5eef8, #ebdef0);
+      border-right: 4px solid #8e44ad;
+      color: #5b2c6f;
+    }
+    .highlight-box.murakkabat {
+      background: linear-gradient(135deg, #e8f8f5, #d1f2eb);
+      border-right: 4px solid #16a085;
+      color: #0e6251;
+    }
+
+    /* ====== MNEMONIC BOX ====== */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fff8e1, #fff3cd);
+      border: 2px dashed #f39c12;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .mnemonic-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #856404;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mnemonic-body {
+      font-size: 0.78rem;
+      color: #664d03;
+      line-height: 2;
+    }
+    .mnemonic-decode {
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: #5a3e00;
+    }
+    .mnemonic-decode p { margin-bottom: 2px; }
+
+    /* ====== SECTION DIVIDER ====== */
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4a3728;
+      margin: 12px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    /* ====== AFAAL TAGS ====== */
+    .afaal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .afaal-tag {
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      background: #f0ebe4;
+      color: #5a3e28;
+      border: 1px solid #ddd0c4;
+    }
+
+    /* ====== USAGE LIST ====== */
+    .usage-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #f0ebe4;
+      font-size: 0.78rem;
+      color: var(--text-medium);
+      line-height: 1.9;
+    }
+    .usage-item:last-child { border-bottom: none; }
+    .usage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .dot-rose { background: var(--rose-primary); }
+    .dot-dhawa { background: var(--dhawa-primary); }
+    .dot-hibiscus { background: var(--hibiscus-primary); }
+
+    /* ====== TAKHSIS CARDS ====== */
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .quick-pill {
+      flex: 1;
+      min-width: 120px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.74rem;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .pill-green { background: #d4efdf; color: #1a5c31; border: 1px solid #a9dfbf; }
+    .pill-red { background: #fadbd8; color: #78281f; border: 1px solid #f5b7b1; }
+    .pill-yellow { background: #fef9e7; color: #784212; border: 1px solid #fdebd0; }
+    .pill-blue { background: #eaf2ff; color: #1a4f7a; border: 1px solid #d6eaf8; }
+    .quick-pill strong { display: block; font-size: 0.72rem; margin-bottom: 2px; }
+
+    /* ====== CHEMICAL BOX (Dhawa) ====== */
+    .chem-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chem-item {
+      background: #fff9f4;
+      border: 1px solid #fad7a0;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      color: #784212;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ====== FOOTER ====== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ====== SCROLL ====== */
+    ::-webkit-scrollbar { width: 0; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #c0392b55; border-radius: 4px; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 480px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .quick-row { flex-direction: column; }
+      .drug-name-ur { font-size: 1.2rem; }
+      .drug-emoji { font-size: 2rem; }
+      .tab-btn { font-size: 0.75rem; padding: 7px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- ====== TAB NAVIGATION ====== -->
+<div class="tab-nav">
+  <button class="tab-btn rose active" onclick="switchTab('rose')">🌹 گل سرخ</button>
+  <button class="tab-btn dhawa" onclick="switchTab('dhawa')">🔶 گل دھاوا</button>
+  <button class="tab-btn hibiscus" onclick="switchTab('hibiscus')">🌺 گل گڑھل</button>
+</div>
+
+<!-- ====== COMPARISON TABLE ====== -->
+<div class="comparison-section">
+  <h2>📊 تقابلی جدول — تینوں ادویہ</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rose-tag">🌹 گل سرخ</span></td>
+          <td>سرد و خشک<br/>(درجہ دوم)</td>
+          <td>مفرح، محلل،<br/>مخرج مادۂ محتبسہ</td>
+          <td>قوتِ باہ<br/>کمزور کرے</td>
+          <td>۵ تا ۷ ماشہ</td>
+        </tr>
+        <tr>
+          <td><span class="dhawa-tag">🔶 گل دھاوا</span></td>
+          <td>سرد و خشک<br/>(درجہ دوم)</td>
+          <td>حبسِ خون،<br/>سیلانِ رحم</td>
+          <td>پھیپھڑے<br/>و سینہ</td>
+          <td>۳ تا ۵ ماشہ</td>
+        </tr>
+        <tr>
+          <td><span class="hibiscus-tag">🌺 گل گڑھل</span></td>
+          <td>معتدل</td>
+          <td>مفرح و مقوی<br/>قلب</td>
+          <td>نزلہ<br/>والوں کے لیے</td>
+          <td>۵ تا ۷ ماشہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== CONTENT AREA ====== -->
+<div class="content-area">
+
+  <!-- ==============================
+       TAB 1: GUL SURKH (ROSE)
+  ================================ -->
+  <div class="tab-content active" id="tab-rose">
+
+    <!-- Header -->
+    <div class="drug-header rose-theme">
+      <span class="drug-emoji">🌹</span>
+      <div class="drug-name-ur">گل سرخ</div>
+      <div class="drug-name-en">Rose / Persian Rose / Damask Rose</div>
+      <div class="drug-family">خاندان: Rosaceae | Rosa damascena Mill</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-strip">
+      <span class="name-badge rose-badge">🌹 اردو: گلاب</span>
+      <span class="name-badge rose-badge">عربی: ورد</span>
+      <span class="name-badge rose-badge">فارسی: گل سرخ</span>
+      <span class="name-badge rose-badge">ہندی: گلاب کا پھول</span>
+      <span class="name-badge rose-badge">سندھی: جرپھل</span>
+    </div>
+
+    <!-- Logic Chain (replaces useless letter-mnemonic) -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🔗 منطق سمجھیں (مزاج → افعال)</div>
+      <div class="mnemonic-body">
+        گل سرخ کا مزاج <strong>سرد و خشک</strong> ہے — سارے افعال اسی سے نکلتے ہیں، الگ سے رٹنے کی ضرورت نہیں:
+        <div class="mnemonic-decode">
+          <p>🌡️ <strong>سرد</strong> → گرمی و صفراء کو ساکن کرے، اسی لیے مفرح بھی ہے (زیادہ گرمی بے چینی دیتی ہے، سردی سکون)</p>
+          <p>🏜️ <strong>خشک</strong> → رطوبت خشک کرے، اسی لیے قبض کشا اور محلل ورم ہے</p>
+          <p>🌸 <strong>خوشبودار</strong> → دماغ و قلب کو روحانی تقویت دے (مقوی)</p>
+        </div>
+        <strong>ترکیب:</strong> "سرد+خشک+خوشبو" یاد رکھیں — باقی سب خودبخود اخذ ہو جائے گا۔
+      </div>
+    </div>
+
+    <!-- Mizaj + Mahiat -->
+    <div class="info-grid">
+      <div class="info-card rose-border">
+        <div class="card-title rose-tag"><span class="icon">🌿</span> ماہیت</div>
+        <div class="card-body">
+          مشہور خوشبودار پھول۔ <strong>پھول ہی دوا ہے۔</strong> کئی رنگوں میں ملتا ہے (سرخ، سفید، گلابی وغیرہ)
+        </div>
+      </div>
+      <div class="info-card neutral-border">
+        <div class="card-title" style="color:#7d5a3c"><span class="icon">🌡️</span> مزاج</div>
+        <div class="card-body">
+          <strong>مرکب القویٰ</strong><br/>
+          (بعض کے نزدیک)<br/>
+          سرد و خشک<br/>درجہ دوم
+        </div>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="section-label">⚡ افعال (کام)</div>
+    <div class="info-card rose-border full-width" style="margin-bottom:10px">
+      <div class="afaal-tags">
+        <span class="afaal-tag">🌹 مفرح</span>
+        <span class="afaal-tag">💪 مقوی بدن</span>
+        <span class="afaal-tag">❤️ مقوی قلب</span>
+        <span class="afaal-tag">🧠 مقوی دماغ</span>
+        <span class="afaal-tag">🫁 مقوی معدہ</span>
+        <span class="afaal-tag">🔓 قبض کشا</span>
+        <span class="afaal-tag">🌡️ محلل (ورم توڑے)</span>
+        <span class="afaal-tag">💊 مسکن درد</span>
+        <span class="afaal-tag">🔴 صفراء ساکن</span>
+        <span class="afaal-tag">🌬️ پسینہ خوشبودار</span>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="section-label">💊 استعمال (کہاں کام آتا ہے)</div>
+    <div class="info-card full-width rose-border" style="margin-bottom:10px">
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>🌹 <strong>سونگھنے سے:</strong> مفرح، مقوی قلب و دماغ — لیکن کمزوروں میں نزلہ بڑھائے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>👁️ <strong>آنکھ میں قطرے:</strong> آشوبِ چشم حار میں فائدہ</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>👂 <strong>کان میں ڈالنے سے:</strong> کان کے گرم درد میں فائدہ</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>🤕 <strong>پیشانی پر ضماد:</strong> سردرد میں آرام</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>🦷 <strong>غرغرہ:</strong> دانتوں کو مضبوط کرے، درد ختم کرے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>👄 <strong>منہ کے چھالوں (قلاع):</strong> خشک گل سرخ پیس کر لگائیں</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>❤️ <strong>خفقانِ حار، ضعفِ قلب:</strong> اندرونی طور پر استعمال</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>🩸 <strong>گرم دست، پیچش، خون آنا:</strong> مفید</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>💧 <strong>کثرتِ پسینہ و بدبو:</strong> پیس کر بدن پر ملیں</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-rose"></div>
+        <div>🍯 <strong>گلقند:</strong> قبض کشا، مقوی قلب و دماغ</div>
+      </div>
+    </div>
+
+    <!-- Quick Pills -->
+    <div class="quick-row">
+      <div class="quick-pill pill-green">
+        <strong>✅ نفع خاص</strong>
+        مفرح، محلل<br/>مخرج مادۂ محتبسہ
+      </div>
+      <div class="quick-pill pill-red">
+        <strong>⚠️ مضر</strong>
+        قوتِ باہ<br/>کو نقصان
+      </div>
+      <div class="quick-pill pill-yellow">
+        <strong>🛡️ مصلح</strong>
+        انیسون<br/>حب الزلم
+      </div>
+      <div class="quick-pill pill-blue">
+        <strong>🔄 بدل</strong>
+        بنفشہ<br/>مرزنجوش
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="highlight-box murakkabat">
+      <strong>🧪 مشہور مرکبات:</strong><br/>
+      معجون دبیدالورد • عرق گلاب • گلقند • سفوف قلاع • مفرح یاقوتی معتدل
+    </div>
+
+    <!-- Khuraq -->
+    <div class="highlight-box khuraq">
+      ⚖️ <strong>مقدار خوراک:</strong> ۵ سے ۷ ماشہ
+    </div>
+
+    <!-- Name-recognition technique (replaces useless letter-mnemonic) -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🔗 نام میں ہی کام چھپا ہے</div>
+      <div class="mnemonic-body">
+        اکثر مرکب کا نام خود اس کا کام بتاتا ہے — نام پڑھیں، کام سمجھ آ جائے گا:
+        <div class="mnemonic-decode">
+          <p>🌹 <strong>گلقند / عرق گلاب / معجون دبیدالورد</strong> = روزمرہ ٹانک، تقویتِ قلب و دماغ</p>
+          <p>🌹 <strong>سفوف قلاع</strong> = نام میں "قلاع" — صرف منہ کے چھالوں کے لیے</p>
+          <p>🌹 <strong>مفرح یاقوتی</strong> = نام میں "مفرح" — دل کی خوشی کے لیے</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end tab-rose -->
+
+
+  <!-- ==============================
+       TAB 2: GUL DHAWA
+  ================================ -->
+  <div class="tab-content" id="tab-dhawa">
+
+    <!-- Header -->
+    <div class="drug-header dhawa-theme">
+      <span class="drug-emoji">🔶</span>
+      <div class="drug-name-ur">گل دھاوا</div>
+      <div class="drug-name-en">Fire Flame Bush | Woodfordia</div>
+      <div class="drug-family">خاندان: Lythraceae | Woodfordia fruticosa</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-strip">
+      <span class="name-badge dhawa-badge">سنسکرت: دھاتکی</span>
+      <span class="name-badge dhawa-badge">عربی: اصابع الفتیات</span>
+      <span class="name-badge dhawa-badge">ہندی: دھاوا / دھائی کے پھول</span>
+      <span class="name-badge dhawa-badge">فارسی: گلِ دھاوا</span>
+      <span class="name-badge dhawa-badge">سندھی: دھائی پشپ</span>
+      <span class="name-badge dhawa-badge">بنگالی: دھائی پھول</span>
+    </div>
+
+    <!-- Logic Chain (replaces useless letter-mnemonic) -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🔗 منطق سمجھیں (وجہ → افعال)</div>
+      <div class="mnemonic-body">
+        گل دھاوا کی ہر خاصیت کی ایک ہی وجہ ہے: بھاری مقدار میں <strong>ٹیننز (Tannins)</strong> — اور ٹیننز کا کام ہر جگہ ایک جیسا ہے: ٹشو کو سکیڑنا (Astringent)۔
+        <div class="mnemonic-decode">
+          <p>🫀 رحم کے ٹشو کو سکیڑے → سیلانِ رحم و کثرتِ طمث بند</p>
+          <p>🩸 خون کی نالیوں کو سکیڑے → حابس الدم</p>
+          <p>🫁 آنتوں کی رطوبت سکیڑے → دست و پیچش بند</p>
+        </div>
+        <strong>ترکیب:</strong> "ٹینن = سکیڑنے والا" یاد رکھیں — باقی افعال خودبخود سمجھ آ جائیں گے۔
+      </div>
+    </div>
+
+    <!-- Mizaj + Mahiat -->
+    <div class="info-grid">
+      <div class="info-card dhawa-border">
+        <div class="card-title dhawa-tag"><span class="icon">🌿</span> ماہیت</div>
+        <div class="card-body">
+          جھاڑی نما درخت۔ ۵ تا ۱۲ فٹ اونچا۔ <strong>سرخ / نارنجی چھوٹے پھول</strong> گچھوں میں۔ <strong>خشک پھول دوا میں مستعمل۔</strong>
+        </div>
+      </div>
+      <div class="info-card neutral-border">
+        <div class="card-title" style="color:#7d5a3c"><span class="icon">🌡️</span> مزاج</div>
+        <div class="card-body">
+          <strong>سرد و خشک</strong><br/>
+          درجہ دوم<br/><br/>
+          (گل سرخ جیسا!)
+        </div>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="section-label">⚡ افعال (کام)</div>
+    <div class="info-card dhawa-border full-width" style="margin-bottom:10px">
+      <div class="afaal-tags">
+        <span class="afaal-tag">🛑 قابضِ قوی (Astringent)</span>
+        <span class="afaal-tag">🌵 مجفف (خشک کرے)</span>
+        <span class="afaal-tag">🩸 حابس الدم (خون روکے)</span>
+        <span class="afaal-tag">🔥 محلل اورام (سوجن ختم)</span>
+        <span class="afaal-tag">🫀 مقوی رحم (بچہ دانی)</span>
+        <span class="afaal-tag">💧 مصلح رطوبات</span>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="section-label">💊 استعمال (کہاں کام آتا ہے)</div>
+    <div class="info-card full-width dhawa-border" style="margin-bottom:10px">
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>💧 <strong>سیلانِ رحم (Leucorrhoea):</strong> زائد رطوبت ختم کرے، رحم کو طاقت دے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>🩸 <strong>کثرتِ طمث (Menorrhagia):</strong> حیض کا زیادہ خون روکے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>🩸 <strong>بواسیرِ خونی:</strong> سفوف یا جوشاندہ پی کر خون بند کرے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>🫁 <strong>اسہالِ مزمنہ / پیچش / سنگرہنی:</strong> آنتوں کو تقویت، دست بند</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>🩹 <strong>پرانے زخم و قروح:</strong> سفوف چھڑکنے سے رطوبت خشک، زخم جلد بھرے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>👁️ <strong>آشوبِ چشم:</strong> جوشاندے سے آنکھ دھوئیں</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-dhawa"></div>
+        <div>🦷 <strong>لوزتین (Tonsillitis) / ورمِ حلق:</strong> جوشاندے سے غرغرہ</div>
+      </div>
+    </div>
+
+    <!-- Quick Pills -->
+    <div class="quick-row">
+      <div class="quick-pill pill-green">
+        <strong>✅ نفع خاص</strong>
+        حبسِ خون<br/>سیلانِ رحم
+      </div>
+      <div class="quick-pill pill-red">
+        <strong>⚠️ مضر</strong>
+        پھیپھڑے<br/>و سینہ
+      </div>
+      <div class="quick-pill pill-yellow">
+        <strong>🛡️ مصلح</strong>
+        کتیرا<br/>گوند کیکر
+      </div>
+      <div class="quick-pill pill-blue">
+        <strong>🔄 بدل</strong>
+        موچرس<br/>گلِ انار
+      </div>
+    </div>
+
+    <!-- Chemical -->
+    <div class="section-label">🔬 کیمیاوی اجزاء</div>
+    <div class="info-card orange-border full-width" style="margin-bottom:10px">
+      <div class="card-body">
+        <div class="chem-grid">
+          <div class="chem-item">🍂 ٹیننز (Tannins)<br/><small>گیلک ایسڈ، ایلیجک ایسڈ</small></div>
+          <div class="chem-item">🌀 رال (Resin)</div>
+          <div class="chem-item">🔴 سرخ رنگ (Coloring matter)</div>
+          <div class="chem-item">🌾 نشاستہ (Starch)</div>
+          <div class="chem-item">⚗️ معدنی نمکیات</div>
+        </div>
+        <div style="margin-top:8px;font-size:0.74rem;color:#784212;background:#fff3cd;padding:6px 10px;border-radius:6px;line-height:1.8">
+          💡 <strong>راز:</strong> ٹیننز کی بھاری مقدار ہی قوی قابض اور خون روکنے کی اصل وجہ ہے!
+        </div>
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="highlight-box murakkabat">
+      <strong>🧪 مشہور مرکبات:</strong><br/>
+      سفوفِ سیلانِ رحم • سفوفِ استحاضہ • قرصِ حبس الدم • معجونِ موچرس
+    </div>
+
+    <!-- Khuraq -->
+    <div class="highlight-box khuraq">
+      ⚖️ <strong>مقدار خوراک:</strong> ۳ سے ۵ ماشہ (۳ سے ۵ گرام)
+    </div>
+
+    <!-- Name-recognition technique (replaces useless letter-mnemonic) -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🔗 نام میں ہی کام چھپا ہے</div>
+      <div class="mnemonic-body">
+        سب مرکبات کا مقصد ایک ہی ہے — خون یا رطوبت روکنا — نام خود بتا رہا ہے کس کے لیے:
+        <div class="mnemonic-decode">
+          <p>🔶 <strong>سفوفِ سیلانِ رحم / سفوفِ استحاضہ</strong> = نام میں "سیلان/استحاضہ" — زنانہ رطوبت کے امراض کے لیے</p>
+          <p>🔶 <strong>قرصِ حبس الدم</strong> = نام میں "حبس الدم" — عمومی خون بندی کے لیے</p>
+          <p>🔶 <strong>معجونِ موچرس</strong> = طاقت کے ساتھ رطوبت خشک کرنے کے لیے</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end tab-dhawa -->
+
+
+  <!-- ==============================
+       TAB 3: GUL GARHAL (HIBISCUS)
+  ================================ -->
+  <div class="tab-content" id="tab-hibiscus">
+
+    <!-- Header -->
+    <div class="drug-header hibiscus-theme">
+      <span class="drug-emoji">🌺</span>
+      <div class="drug-name-ur">گل گڑھل</div>
+      <div class="drug-name-en">China Rose | Shoe Flower | Hibiscus</div>
+      <div class="drug-family">خاندان: Malvaceae | Hibiscus rosa sinensis</div>
+    </div>
+
+    <!-- Names -->
+    <div class="names-strip">
+      <span class="name-badge hibiscus-badge">عربی: انغراء</span>
+      <span class="name-badge hibiscus-badge">ہندی: جاسون / جاسندی</span>
+      <span class="name-badge hibiscus-badge">بنگالی: جواپھولیر</span>
+      <span class="name-badge hibiscus-badge">فارسی: گل گڑھل</span>
+      <span class="name-badge hibiscus-badge">سنسکرت: جُپاپشپک</span>
+      <span class="name-badge hibiscus-badge">سندھی: روح دھان</span>
+    </div>
+
+    <!-- Logic Chain (replaces useless letter-mnemonic) -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🔗 منطق سمجھیں (مزاج → افعال)</div>
+      <div class="mnemonic-body">
+        گل گڑھل کا مزاج <strong>معتدل</strong> ہے — نہ گرم نہ سرد — اسی لیے یہ محفوظ اور سادہ دل کی دوا ہے:
+        <div class="mnemonic-decode">
+          <p>⚖️ معتدل ہونا → کسی خاص کیفیت کو دور نہیں کرتا، بس دل کو سکون اور طاقت دیتا ہے</p>
+          <p>❤️ اسی وجہ سے گرمی اور سردی — دونوں طرح کے خفقان میں بلاخطر دیا جا سکتا ہے</p>
+        </div>
+        <strong>لسانی نکتہ:</strong> "گڑھل" میں "گڑ" کی مٹھاس محسوس کریں — میٹھی دوا دل کو میٹھا سکون دیتی ہے۔ 🍯❤️
+      </div>
+    </div>
+
+    <!-- Mizaj + Mahiat -->
+    <div class="info-grid">
+      <div class="info-card hibiscus-border">
+        <div class="card-title hibiscus-tag"><span class="icon">🌿</span> ماہیت</div>
+        <div class="card-body">
+          باغوں کا درخت۔ <strong>پھول دوا ہے۔</strong> سرخ پھول — سرخ جڑ۔ سفید پھول — سفید جڑ۔ ذائقہ پھیکا اور لعابدار۔ میدانی باغوں میں کثرت سے ملے۔
+        </div>
+      </div>
+      <div class="info-card neutral-border">
+        <div class="card-title" style="color:#7d5a3c"><span class="icon">🌡️</span> مزاج</div>
+        <div class="card-body">
+          <strong style="color:#27ae60;font-size:1rem">معتدل</strong><br/><br/>
+          نہ گرم نہ سرد!<br/>
+          <small>(گل سرخ اور دھاوا سرد و خشک تھے)</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Afaal -->
+    <div class="section-label">⚡ افعال (کام)</div>
+    <div class="info-card hibiscus-border full-width" style="margin-bottom:10px">
+      <div class="afaal-tags">
+        <span class="afaal-tag">❤️ مفرح قلب</span>
+        <span class="afaal-tag">💪 مقوی قلب</span>
+        <span class="afaal-tag">🌡️ مسکن حرارت</span>
+        <span class="afaal-tag">🩸 ساکن جوشِ خون</span>
+        <span class="afaal-tag">😊 فرحت بخش</span>
+      </div>
+    </div>
+
+    <!-- Istemal -->
+    <div class="section-label">💊 استعمال (کہاں کام آتا ہے)</div>
+    <div class="info-card full-width hibiscus-border" style="margin-bottom:10px">
+      <div class="usage-item">
+        <div class="usage-dot dot-hibiscus"></div>
+        <div>❤️ <strong>امراضِ قلب:</strong> قلب کو فرحت اور قوت — گرمی سردی دونوں کا خفقان</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-hibiscus"></div>
+        <div>🍹 <strong>شربت کی شکل:</strong> امراضِ قلب میں سب سے زیادہ شربت کے طور پر</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-hibiscus"></div>
+        <div>💧 <strong>عرق کی شکل:</strong> عرق خفقان میں مستعمل</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-hibiscus"></div>
+        <div>🫖 <strong>نقوع (خیساندہ):</strong> بھی استعمال ہوتا ہے</div>
+      </div>
+      <div class="usage-item">
+        <div class="usage-dot dot-hibiscus"></div>
+        <div>🌡️ <strong>گرمی اور جوشِ خون:</strong> مسکن حرارت اور خون کی گرمی ٹھنڈی کرے</div>
+      </div>
+    </div>
+
+    <!-- Quick Pills -->
+    <div class="quick-row">
+      <div class="quick-pill pill-green">
+        <strong>✅ نفع خاص</strong>
+        مفرح و مقوی<br/>قلب
+      </div>
+      <div class="quick-pill pill-red">
+        <strong>⚠️ مضر</strong>
+        نزلہ والوں<br/>کے لیے مضر
+      </div>
+      <div class="quick-pill pill-yellow">
+        <strong>🛡️ مصلح</strong>
+        فلفل سیاہ<br/>شکر
+      </div>
+      <div class="quick-pill pill-blue">
+        <strong>🔄 بدل</strong>
+        گل چاندی
+      </div>
+    </div>
+
+    <!-- Murakkabat -->
+    <div class="highlight-box murakkabat">
+      <strong>🧪 مشہور مرکبات:</strong><br/>
+      شربت گڑھل • عرق خفقان
+    </div>
+
+    <!-- Khuraq -->
+    <div class="highlight-box khuraq">
+      ⚖️ <strong>مقدار خوراک:</strong> ۵ سے ۷ ماشہ
+    </div>
+
+    <!-- Comparison Mnemonic -->
+    <div class="mnemonic-box">
+      <div class="mnemonic-title">🧠 تینوں گلوں کا فرق یاد کریں</div>
+      <div class="mnemonic-body">
+        <div class="mnemonic-decode">
+          <p>🌹 <strong>گل سرخ</strong> = مفرح + قبض کشا + محلل (بہت کام)</p>
+          <p>🔶 <strong>گل دھاوا</strong> = روکنے والا (خون، رطوبت، دست)</p>
+          <p>🌺 <strong>گل گڑھل</strong> = صرف دل! (مفرح + مقوی قلب)</p>
+        </div>
+        <br/>
+        <strong>جملہ یاد کریں:</strong><br/>
+        "<span style="color:#b7410e;font-weight:700">سرخ بہت کام کرے — دھاوا روکے — گڑھل دل کو بھائے</span>" 🌹🔶🌺
+      </div>
+    </div>
+
+  </div><!-- end tab-hibiscus -->
+
+</div><!-- end content-area -->
+
+<!-- ====== FOOTER ====== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function switchTab(tab) {
+    // Remove active from all contents and buttons
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+    // Activate selected
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelector('.tab-btn.' + tab).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

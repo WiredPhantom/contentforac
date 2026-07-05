@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وج ترکی - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #fdf6e3;
+      --warm-white: #fffef9;
+      --amber-light: #fef3c7;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-deep: #b45309;
+      --brown-light: #fde8c8;
+      --brown: #92400e;
+      --brown-dark: #78350f;
+      --sage-light: #f0fdf4;
+      --sage: #86efac;
+      --sage-dark: #16a34a;
+      --teal-light: #f0fdfa;
+      --teal: #5eead4;
+      --teal-dark: #0d9488;
+      --rose-light: #fff1f2;
+      --rose: #fda4af;
+      --rose-dark: #e11d48;
+      --violet-light: #f5f3ff;
+      --violet: #c4b5fd;
+      --violet-dark: #7c3aed;
+      --blue-light: #eff6ff;
+      --blue: #93c5fd;
+      --blue-dark: #1d4ed8;
+      --text-dark: #1c1917;
+      --text-mid: #44403c;
+      --text-light: #78716c;
+      --border: #e7e5e4;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 2;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+      border-bottom: 3px solid var(--amber);
+      padding: 14px 16px 10px;
+      text-align: center;
+    }
+
+    .header-icon {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.6;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--amber-deep);
+      margin-top: 2px;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+    }
+
+    /* ===== HERO CARD ===== */
+    .hero-card {
+      background: linear-gradient(135deg, #78350f 0%, #92400e 40%, #b45309 100%);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .hero-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-card .sci-name {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      font-style: italic;
+      font-family: Georgia, serif;
+      direction: ltr;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero-card .family-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: 0.8rem;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .section-title .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ===== NAMES TABLE ===== */
+    .names-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .names-section .section-title {
+      color: var(--violet-dark);
+      border-color: var(--violet);
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .name-item {
+      background: var(--violet-light);
+      border-radius: 10px;
+      padding: 8px 12px;
+      border-right: 3px solid var(--violet-dark);
+    }
+
+    .name-item .lang {
+      font-size: 0.72rem;
+      color: var(--violet-dark);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .name-item .name-text {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+
+    .compare-section .section-title {
+      color: var(--teal-dark);
+      border-color: var(--teal);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 340px;
+    }
+
+    .compare-table th {
+      background: linear-gradient(135deg, var(--teal-dark), #0f766e);
+      color: white;
+      padding: 10px 10px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .compare-table th:first-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    .compare-table th:last-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .compare-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: var(--teal-light);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table .prop-name {
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* ===== MAHIYAT ===== */
+    .mahiyat-section {
+      background: linear-gradient(135deg, #fffbeb, #fef9ee);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid #fcd34d;
+      box-shadow: 0 2px 8px rgba(245,158,11,0.1);
+    }
+
+    .mahiyat-section .section-title {
+      color: var(--amber-deep);
+      border-color: var(--amber);
+    }
+
+    .mahiyat-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mahiyat-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: white;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border-right: 3px solid var(--amber);
+    }
+
+    .mahiyat-point .point-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .mahiyat-point p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+    }
+
+    /* ===== MIZAJ ===== */
+    .mizaj-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .mizaj-section .section-title {
+      color: var(--rose-dark);
+      border-color: var(--rose);
+    }
+
+    .mizaj-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mizaj-card {
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .mizaj-card.garam {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 2px solid #fda4af;
+    }
+
+    .mizaj-card.khushk {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #fcd34d;
+    }
+
+    .mizaj-card .m-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mizaj-card .m-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .mizaj-card .m-degree {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .mizaj-card.garam .m-title { color: var(--rose-dark); }
+    .mizaj-card.khushk .m-title { color: var(--amber-deep); }
+
+    /* ===== AFAAL ===== */
+    .afaal-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .afaal-section .section-title {
+      color: var(--sage-dark);
+      border-color: var(--sage);
+    }
+
+    .afaal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .afaal-chip {
+      background: var(--sage-light);
+      border: 1.5px solid var(--sage);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      text-align: center;
+    }
+
+    .afaal-chip .chip-icon {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    /* ===== ISTEMAAL ===== */
+    .istemaal-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .istemaal-section .section-title {
+      color: var(--blue-dark);
+      border-color: var(--blue);
+    }
+
+    .istemaal-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .use-category {
+      border-radius: 12px;
+      padding: 14px 14px;
+      border-right: 4px solid;
+    }
+
+    .use-category.neuro {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: var(--blue-dark);
+    }
+
+    .use-category.digest {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-color: var(--sage-dark);
+    }
+
+    .use-category.eye {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      border-color: var(--violet-dark);
+    }
+
+    .use-category.other {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: var(--amber-dark);
+    }
+
+    .use-category .cat-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .use-category.neuro .cat-title { color: var(--blue-dark); }
+    .use-category.digest .cat-title { color: var(--sage-dark); }
+    .use-category.eye .cat-title { color: var(--violet-dark); }
+    .use-category.other .cat-title { color: var(--amber-deep); }
+
+    .use-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .use-list li {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      padding-right: 18px;
+      position: relative;
+      line-height: 1.8;
+    }
+
+    .use-list li::before {
+      content: '←';
+      position: absolute;
+      right: 0;
+      font-size: 0.75rem;
+      top: 4px;
+    }
+
+    /* ===== QUICK INFO ===== */
+    .quick-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .quick-section .section-title {
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-item {
+      border-radius: 12px;
+      padding: 12px 12px;
+      text-align: center;
+    }
+
+    .quick-item.nafakhas {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1.5px solid #86efac;
+      grid-column: span 2;
+    }
+
+    .quick-item.muzir {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 1.5px solid #fda4af;
+    }
+
+    .quick-item.musleh {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1.5px solid #93c5fd;
+    }
+
+    .quick-item.badal {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      border: 1.5px solid #c4b5fd;
+    }
+
+    .quick-item.miqdar {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #fcd34d;
+    }
+
+    .quick-item .q-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .quick-item .q-value {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .quick-item.nafakhas .q-label { color: var(--sage-dark); }
+    .quick-item.muzir .q-label { color: var(--rose-dark); }
+    .quick-item.musleh .q-label { color: var(--blue-dark); }
+    .quick-item.badal .q-label { color: var(--violet-dark); }
+    .quick-item.miqdar .q-label { color: var(--amber-deep); }
+
+    /* ===== CHEMISTRY ===== */
+    .chem-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .chem-section .section-title {
+      color: #0f766e;
+      border-color: #5eead4;
+    }
+
+    .chem-main {
+      background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+      border: 2px solid #5eead4;
+      border-radius: 12px;
+      padding: 14px 14px;
+      margin-bottom: 12px;
+    }
+
+    .chem-main .chem-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f766e;
+      direction: ltr;
+      text-align: left;
+      font-family: Georgia, serif;
+    }
+
+    .chem-main .chem-desc {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      margin-top: 4px;
+    }
+
+    .chem-others {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .chem-chip {
+      background: #f0fdfa;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f766e;
+      text-align: center;
+      direction: ltr;
+      font-family: Georgia, serif;
+    }
+
+    /* ===== MURAKKABAT ===== */
+    .murak-section {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .murak-section .section-title {
+      color: var(--violet-dark);
+      border-color: var(--violet);
+    }
+
+    .murak-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .murak-item {
+      background: var(--violet-light);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--violet-dark);
+      border-right: 3px solid var(--violet-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== MEMORY AIDS ===== */
+    .memory-section {
+      background: linear-gradient(135deg, #fffbeb 0%, #fefce8 100%);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      border: 2px solid var(--amber);
+      box-shadow: 0 4px 16px rgba(245,158,11,0.15);
+    }
+
+    .memory-section .section-title {
+      color: var(--brown-dark);
+      border-color: var(--amber);
+    }
+
+    .memory-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--amber-light);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .memory-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .memory-card .mem-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--amber);
+    }
+
+    .memory-card .mem-body {
+      font-size: 0.86rem;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    .story-box {
+      background: linear-gradient(135deg, #fef9ee, #fef3c7);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border-right: 3px solid var(--amber-dark);
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      line-height: 2.1;
+    }
+
+    .highlight {
+      background: rgba(253, 230, 138, 0.45);
+      border-radius: 4px;
+      padding: 0 4px;
+      font-weight: 700;
+    }
+
+    .logic-chain {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .logic-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fef9ee;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .logic-step .step-num {
+      background: var(--amber-deep);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: sans-serif;
+    }
+
+    .logic-step p {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+    }
+
+    .analogy-box {
+      background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+      border: 1.5px solid #e879f9;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #86198f;
+      line-height: 2;
+    }
+
+    .vs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .vs-table th {
+      background: var(--amber-deep);
+      color: white;
+      padding: 8px;
+      text-align: right;
+    }
+
+    .vs-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--amber-light);
+    }
+
+    .vs-table tr:nth-child(even) td {
+      background: #fffbeb;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+
+      .hero-card h2 { font-size: 1.4rem; }
+
+      .names-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mizaj-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .afaal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-item.nafakhas {
+        grid-column: span 1;
+      }
+
+      .chem-others {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-table {
+        font-size: 0.76rem;
+      }
+
+      .section-title {
+        font-size: 0.98rem;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .names-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .afaal-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .istemaal-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-icon">🌿</span>
+  <h1>مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <span class="hero-emoji">🌾</span>
+    <h2>وج ترکی</h2>
+    <span class="sci-name">Acorus calamus Linn | A. odoratus Linn</span>
+    <span class="family-badge">Family: Aroideae &nbsp;|&nbsp; Sweet Flag</span>
+  </div>
+
+  <!-- NAMES TABLE -->
+  <div class="names-section">
+    <div class="section-title">
+      <span class="icon">🗺️</span>
+      <span>مختلف زبانوں میں نام</span>
+    </div>
+    <div class="names-grid">
+      <div class="name-item">
+        <span class="lang">🌍 عربی</span>
+        <span class="name-text">وج، عود الوج</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">🇮🇷 فارسی</span>
+        <span class="name-text">وج ترکی، بوج کارونک، اگر ترکی</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">🇮🇳 ہندی</span>
+        <span class="name-text">بچھ، بچ</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">🇵🇰 سندھی</span>
+        <span class="name-text">کمنی کاٹھی</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">📜 سنسکرت</span>
+        <span class="name-text">اگراگرنتھی، وچا</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">🇮🇳 گجراتی</span>
+        <span class="name-text">دیکھنڈ</span>
+      </div>
+      <div class="name-item">
+        <span class="lang">🇧🇩 بنگالی</span>
+        <span class="name-text">سفید بچ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="compare-section">
+    <div class="section-title">
+      <span class="icon">📊</span>
+      <span>خصوصیات کا خلاصہ</span>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>خاصیت</th>
+          <th>تفصیل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prop-name">ماہیت</td>
+          <td>گرہ دار جڑ — ہاتھ کی درمیانی انگلی جتنی موٹی</td>
+        </tr>
+        <tr>
+          <td class="prop-name">رنگ</td>
+          <td>سرخی مائل سفید</td>
+        </tr>
+        <tr>
+          <td class="prop-name">ذائقہ</td>
+          <td>تلخ (کڑوا)</td>
+        </tr>
+        <tr>
+          <td class="prop-name">بو</td>
+          <td>تیز اور ناخوشگوار</td>
+        </tr>
+        <tr>
+          <td class="prop-name">مزاج</td>
+          <td>گرم درجہ سوم، خشک درجہ دوم</td>
+        </tr>
+        <tr>
+          <td class="prop-name">نفع خاص</td>
+          <td>دماغ کے فضلات کا اخراج</td>
+        </tr>
+        <tr>
+          <td class="prop-name">مضر</td>
+          <td>گرم مزاج والوں کے لیے نقصاندہ</td>
+        </tr>
+        <tr>
+          <td class="prop-name">مصلح</td>
+          <td>بادیان اور سکنجبین سادہ</td>
+        </tr>
+        <tr>
+          <td class="prop-name">بدل</td>
+          <td>ریوند چینی اور زیرہ</td>
+        </tr>
+        <tr>
+          <td class="prop-name">مقدار خوراک</td>
+          <td>۱ سے ۳ ماشہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MAHIYAT -->
+  <div class="mahiyat-section">
+    <div class="section-title">
+      <span class="icon">🌿</span>
+      <span>ماہیت — پہچان کیسے کریں؟</span>
+    </div>
+    <div class="mahiyat-points">
+      <div class="mahiyat-point">
+        <span class="point-icon">🫚</span>
+        <p>یہ ایک <strong>گرہ دار جڑ</strong> ہے جس کی موٹائی <strong>ہاتھ کی درمیانی انگلی</strong> کے برابر ہوتی ہے۔</p>
+      </div>
+      <div class="mahiyat-point">
+        <span class="point-icon">🍃</span>
+        <p>پتے <strong>نرگس کے پتوں</strong> جیسے ہوتے ہیں — مل کر سونگھنے پر <strong>تیز بو</strong> آتی ہے۔</p>
+      </div>
+      <div class="mahiyat-point">
+        <span class="point-icon">🍂</span>
+        <p>جڑیں <strong>موسمِ خزاں</strong> میں اکٹھی کی جاتی ہیں، پھر کاٹ کر <strong>خشک</strong> کر لی جاتی ہیں۔</p>
+      </div>
+      <div class="mahiyat-point">
+        <span class="point-icon">🎨</span>
+        <p>رنگت <strong>سرخی مائل سفید</strong>، ذائقہ <strong>تلخ</strong> اور بو <strong>ناخوشگوار</strong> ہوتی ہے۔</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MIZAJ -->
+  <div class="mizaj-section">
+    <div class="section-title">
+      <span class="icon">🌡️</span>
+      <span>مزاج</span>
+    </div>
+    <div class="mizaj-cards">
+      <div class="mizaj-card garam">
+        <span class="m-icon">🔥</span>
+        <span class="m-title">گرم</span>
+        <span class="m-degree">درجہ سوم (۳)</span>
+      </div>
+      <div class="mizaj-card khushk">
+        <span class="m-icon">🏜️</span>
+        <span class="m-title">خشک</span>
+        <span class="m-degree">درجہ دوم (۲)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFAAL -->
+  <div class="afaal-section">
+    <div class="section-title">
+      <span class="icon">⚡</span>
+      <span>افعال — کیا کیا کرتی ہے؟</span>
+    </div>
+    <div class="afaal-grid">
+      <div class="afaal-chip">
+        <span class="chip-icon">✂️</span>
+        قاطع
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">💧</span>
+        مجفف بلغم
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">💨</span>
+        کاسر ریاح
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">🧠</span>
+        منقی فضلات دماغ
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">🚰</span>
+        مدر بول و حیض
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">🌊</span>
+        ملطف
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">✨</span>
+        جالی
+      </div>
+      <div class="afaal-chip">
+        <span class="chip-icon">💪</span>
+        مقوی باہ
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTEMAAL -->
+  <div class="istemaal-section">
+    <div class="section-title">
+      <span class="icon">💊</span>
+      <span>استعمال — کہاں کہاں فائدہ مند؟</span>
+    </div>
+    <div class="istemaal-cards">
+      <div class="use-category neuro">
+        <div class="cat-title">🧠 دماغی و اعصابی امراض</div>
+        <ul class="use-list">
+          <li>نسیان (بھولنا)</li>
+          <li>فالج</li>
+          <li>استرخاء</li>
+          <li>خدر (سُن ہونا)</li>
+          <li>لکنت زبان</li>
+          <li>بدحواسی و پاگل پن</li>
+          <li>مرگی</li>
+          <li>اعصاب کو تقویت</li>
+        </ul>
+      </div>
+      <div class="use-category digest">
+        <div class="cat-title">🫁 معدہ و انتڑیاں</div>
+        <ul class="use-list">
+          <li>پرانی پیچش</li>
+          <li>اسہال</li>
+          <li>نفخ (ریاح)</li>
+          <li>قراقر شکم</li>
+          <li>مقوی معدہ</li>
+          <li>بچوں کا بخار، کھانسی، قولنج (ملیٹھی کے ہمراہ)</li>
+        </ul>
+      </div>
+      <div class="use-category eye">
+        <div class="cat-title">👁️ امراضِ چشم</div>
+        <ul class="use-list">
+          <li>نزول الماء (موتیا)</li>
+          <li>شب کوری (رتوندھی)</li>
+          <li>ظلمت بصر (نظر کی کمزوری)</li>
+          <li>بطور سرمہ استعمال</li>
+        </ul>
+      </div>
+      <div class="use-category other">
+        <div class="cat-title">🌟 دیگر خاص استعمال</div>
+        <ul class="use-list">
+          <li>وبائی امراض سے بچاؤ — جڑ چباتے رہیں</li>
+          <li>بچوں کو بولنا سکھانا — شہد میں ملا کر چٹائیں</li>
+          <li>حیض و پیشاب جاری کرنا — جوشاندہ</li>
+          <li>برص و بہق — ضماد (لیپ)</li>
+          <li>حشرات بھگانا — سفوف چھڑکیں</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK INFO -->
+  <div class="quick-section">
+    <div class="section-title">
+      <span class="icon">📌</span>
+      <span>ضروری معلومات</span>
+    </div>
+    <div class="quick-grid">
+      <div class="quick-item nafakhas">
+        <span class="q-label">⭐ نفع خاص</span>
+        <span class="q-value">منقی فضلات دماغ (دماغ کو فضلات سے پاک کرنا)</span>
+      </div>
+      <div class="quick-item muzir">
+        <span class="q-label">⚠️ مضر</span>
+        <span class="q-value">گرم مزاج والوں کے لیے نقصاندہ</span>
+      </div>
+      <div class="quick-item musleh">
+        <span class="q-label">💧 مصلح</span>
+        <span class="q-value">بادیان اور سکنجبین سادہ</span>
+      </div>
+      <div class="quick-item badal">
+        <span class="q-label">🔄 بدل</span>
+        <span class="q-value">ریوند چینی اور زیرہ</span>
+      </div>
+      <div class="quick-item miqdar">
+        <span class="q-label">⚖️ مقدار خوراک</span>
+        <span class="q-value">۱ سے ۳ ماشہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="chem-section">
+    <div class="section-title">
+      <span class="icon">🔬</span>
+      <span>کیمیاوی تجزیہ</span>
+    </div>
+    <div class="chem-main">
+      <div class="chem-name">β-Asarone (B.asarone)</div>
+      <p class="chem-desc">🔑 یہ اہم ترین جزو ہے — اس میں <strong>Anti-convulsant activity</strong> پائی جاتی ہے (مرگی کو روکتا ہے)</p>
+    </div>
+    <div class="chem-others">
+      <div class="chem-chip">Calamen</div>
+      <div class="chem-chip">Calamenene</div>
+      <div class="chem-chip">Acorenon</div>
+      <div class="chem-chip">Calamenenol</div>
+      <div class="chem-chip">Eugenol</div>
+    </div>
+  </div>
+
+  <!-- MURAKKABAT -->
+  <div class="murak-section">
+    <div class="section-title">
+      <span class="icon">💉</span>
+      <span>مشہور مرکبات</span>
+    </div>
+    <div class="murak-list">
+      <div class="murak-item">🌀 حب بچ</div>
+      <div class="murak-item">🧠 معجون نسیان</div>
+      <div class="murak-item">💊 انقرودیا کبیر</div>
+      <div class="murak-item">💊 انقرودیا صغیر</div>
+      <div class="murak-item">💧 عرق ماء اللحم عنبری بہ نسخہ کلاں</div>
+    </div>
+  </div>
+
+  <!-- MEMORY AIDS -->
+  <div class="memory-section">
+    <div class="section-title">
+      <span class="icon">🧠</span>
+      <span>حفظ کے طریقے — یاد رکھنے کی چابیاں</span>
+    </div>
+
+    <!-- Card 1: Story Logic -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>📖</span>
+        <span>مزاج یاد کرنے کا طریقہ — "آگ ذرا کم"</span>
+      </div>
+      <div class="mem-body">
+        وج ترکی <span class="highlight">گرم درجہ ۳</span> اور <span class="highlight">خشک درجہ ۲</span> ہے۔
+        <div class="story-box">
+          سوچیں: ایک <strong>تیز آگ</strong> 🔥 (درجہ ۳) پر کھانا پکایا جا رہا ہے — آگ پوری تیز ہے۔ لیکن ساتھ میں صرف <strong>تھوڑا پانی</strong> ہے — خشکی ہے لیکن کم (درجہ ۲)۔ آگ نمبر ۳ پہلے ہے، پانی کی کمی (خشکی) نمبر ۲ بعد میں۔
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Nafs Logic -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>🧠</span>
+        <span>نفع خاص کو سمجھیں — "وج = دماغ کا جھاڑو"</span>
+      </div>
+      <div class="mem-body">
+        وج کا سب سے خاص کام ہے: <span class="highlight">منقی فضلات دماغ</span> — یعنی دماغ کا کوڑا کرکٹ صاف کرنا۔
+        <div class="analogy-box">
+          🧹 تصور کریں: دماغ ایک کمرہ ہے جس میں بلغم اور گندگی جمع ہو گئی ہے۔ وج ترکی ایک <strong>طاقتور جھاڑو</strong> ہے جو اس گندگی کو باہر نکال دیتا ہے۔ اسی لیے نسیان، بدحواسی، لکنت، پاگل پن — یہ سب بیماریاں جو دماغی گندگی سے ہوتی ہیں، وج سے ٹھیک ہوتی ہیں!
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Afaal Logic Chain -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>⛓️</span>
+        <span>افعال کو زنجیر سے جوڑیں</span>
+      </div>
+      <div class="mem-body">
+        وج گرم اور خشک ہے — اس کے افعال اسی وجہ سے ہیں۔ سوچیں:
+        <div class="logic-chain">
+          <div class="logic-step">
+            <span class="step-num">1</span>
+            <p>گرمی اور خشکی مل کر <strong>کاٹتی ہیں</strong> → <span class="highlight">قاطع</span> (گاڑھے مادے کاٹے)</p>
+          </div>
+          <div class="logic-step">
+            <span class="step-num">2</span>
+            <p>کاٹنے کے بعد <strong>بلغم خشک</strong> ہوتا ہے → <span class="highlight">مجفف بلغم</span></p>
+          </div>
+          <div class="logic-step">
+            <span class="step-num">3</span>
+            <p>بلغم ختم تو <strong>گیس بھی نکلتی ہے</strong> → <span class="highlight">کاسر ریاح</span></p>
+          </div>
+          <div class="logic-step">
+            <span class="step-num">4</span>
+            <p>دماغ کی <strong>گندگی باہر</strong> → <span class="highlight">منقی فضلات دماغ</span></p>
+          </div>
+          <div class="logic-step">
+            <span class="step-num">5</span>
+            <p>گرمی بڑھاتی ہے <strong>بہاؤ</strong> → <span class="highlight">مدر بول و حیض</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Uses Groups -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>🗂️</span>
+        <span>استعمال کو گروپوں میں سمجھیں</span>
+      </div>
+      <div class="mem-body">
+        <div class="story-box">
+          <strong>گروپ ۱ — "دماغی بیماریاں":</strong> نسیان، فالج، استرخاء، خدر، لکنت، بدحواسی، پاگل پن، مرگی
+          <br/><br/>
+          👉 یاد کرنے کا طریقہ: <span class="highlight">وج دماغ کو صاف کرتی ہے</span> — جو بھی دماغی بیماری ہو، وج وہاں کام آتی ہے!
+          <br/><br/>
+          <strong>گروپ ۲ — "پیٹ کی بیماریاں":</strong> پیچش، اسہال، نفخ، قراقر، معدہ
+          <br/><br/>
+          👉 وج گرم اور قاطع ہے → پیٹ کی ریاح اور بلغم ختم کرتی ہے۔
+          <br/><br/>
+          <strong>گروپ ۳ — "آنکھوں کی بیماریاں":</strong> موتیا، رتوندھی، کمزور نظر
+          <br/><br/>
+          👉 بطور <span class="highlight">سرمہ</span> لگائیں — یاد رہے صرف آنکھ کے لیے سرمہ کی شکل میں۔
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Special facts logic -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>💡</span>
+        <span>خاص باتیں — وجہ کے ساتھ یاد کریں</span>
+      </div>
+      <div class="mem-body">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>بات</th>
+              <th>کیوں؟ (منطق)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🦠 وبا میں جڑ چبائیں</td>
+              <td>اس کی تیز بو اور گرمی جراثیم سے بچاتی ہے</td>
+            </tr>
+            <tr>
+              <td>👶 شہد میں بچے کو چٹائیں</td>
+              <td>زبان کی گرہ کھلتی ہے، اعصاب مضبوط ہوتے ہیں</td>
+            </tr>
+            <tr>
+              <td>🐛 حشرات بھگانے کو سفوف</td>
+              <td>تیز بو کیڑوں کو بھگاتی ہے (قدرتی پیسٹیسائیڈ)</td>
+            </tr>
+            <tr>
+              <td>⚠️ گرم مزاج کو نقصان</td>
+              <td>پہلے سے گرم — مزید گرمی سے نقصان ہوگا</td>
+            </tr>
+            <tr>
+              <td>💧 مصلح: بادیان و سکنجبین</td>
+              <td>یہ ٹھنڈے ہیں — وج کی گرمی کو متوازن کریں</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Card 6: Chemistry memory -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>🔬</span>
+        <span>کیمسٹری یاد کرنے کا طریقہ</span>
+      </div>
+      <div class="mem-body">
+        <div class="story-box">
+          اہم بات صرف ایک یاد رکھیں:
+          <br/>
+          <span class="highlight">β-Asarone</span> = مرگی مخالف (Anti-convulsant)
+          <br/><br/>
+          👉 طریقہ: "<strong>اے سارون مرگی سے آزاد</strong>" — β-Asarone مرگی (convulsion) کو روکتا ہے۔ وج مرگی میں کیوں دیتے ہیں؟ کیونکہ اس میں β-Asarone ہے!
+          <br/><br/>
+          باقی اجزاء (Calamen, Eugenol وغیرہ) <span class="highlight">سب "Cal" یا "Acor" سے شروع</span> ہوتے ہیں — یہ سب Acorus (وج کا نباتاتی نام) سے آئے ہیں۔
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7: Badal Musleh Logic -->
+    <div class="memory-card">
+      <div class="mem-title">
+        <span>🔄</span>
+        <span>بدل و مصلح یاد کرنے کا طریقہ</span>
+      </div>
+      <div class="mem-body">
+        <div class="logic-chain">
+          <div class="logic-step">
+            <span class="step-num">🌿</span>
+            <p><strong>مصلح:</strong> بادیان (سونف) اور سکنجبین — دونوں <span class="highlight">ٹھنڈے اور میٹھے</span> ہیں → وج کی گرمی کو ٹھیک کرتے ہیں۔ سوچیں: گرم چیز کے بعد ٹھنڈی سونف کھائیں!</p>
+          </div>
+          <div class="logic-step">
+            <span class="step-num">🔄</span>
+            <p><strong>بدل:</strong> ریوند چینی اور زیرہ — دونوں <span class="highlight">معدہ اور آنتوں کی گندگی</span> نکالتے ہیں، جیسے وج نکالتی ہے۔ کام ملتا جلتا ہے اس لیے بدل ہیں۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- END MEMORY AIDS -->
+
+</div>
+<!-- END CONTAINER -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

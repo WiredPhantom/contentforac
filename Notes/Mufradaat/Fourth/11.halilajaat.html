@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ہلیلہ - مفردات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --siyah-main: #4a235a;
+      --siyah-light: #f3eaf7;
+      --siyah-mid: #9b59b6;
+      --siyah-border: #ce93d8;
+
+      --zard-main: #7d5a00;
+      --zard-light: #fffde7;
+      --zard-mid: #f9a825;
+      --zard-border: #ffe082;
+
+      --kabli-main: #1a4f3a;
+      --kabli-light: #e8f5e9;
+      --kabli-mid: #43a047;
+      --kabli-border: #a5d6a7;
+
+      --bg: #f8f7f2;
+      --text: #1a1a2e;
+      --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --radius: 14px;
+      --font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 2.1;
+      overflow-x: hidden;
+    }
+
+    /* ───── HEADER ───── */
+    .header {
+      background: #1a1a2e;
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px 10px;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    /* ───── COMPARISON TABLE ───── */
+    .compare-section {
+      padding: 18px 12px 10px;
+      background: #fff;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    .compare-section h2 {
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+    .compare-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      min-width: 420px;
+    }
+    th {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 9px 7px;
+      text-align: center;
+      font-weight: 600;
+    }
+    td {
+      padding: 8px 7px;
+      text-align: center;
+      border-bottom: 1px solid #e8e8e8;
+      vertical-align: top;
+      line-height: 1.9;
+    }
+    tr:nth-child(even) td { background: #fafafa; }
+    tr.siyah-row td:first-child { color: var(--siyah-main); font-weight: 700; }
+    tr.zard-row td:first-child  { color: var(--zard-main);  font-weight: 700; }
+    tr.kabli-row td:first-child { color: var(--kabli-main); font-weight: 700; }
+    tr.siyah-row td { border-right: 3px solid var(--siyah-mid); }
+    tr.zard-row  td { border-right: 3px solid var(--zard-mid);  }
+    tr.kabli-row td { border-right: 3px solid var(--kabli-mid); }
+
+    /* ───── TABS ───── */
+    .tabs-bar {
+      display: flex;
+      gap: 0;
+      padding: 14px 12px 0;
+      justify-content: center;
+    }
+    .tab-btn {
+      flex: 1;
+      max-width: 150px;
+      padding: 9px 6px;
+      border: 2px solid #ccc;
+      background: #fff;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 0;
+      color: #555;
+      font-weight: 600;
+    }
+    .tab-btn:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .tab-btn:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+    .tab-btn.active-siyah { background: var(--siyah-main); color: #fff; border-color: var(--siyah-main); }
+    .tab-btn.active-zard  { background: var(--zard-main);  color: #fff; border-color: var(--zard-main);  }
+    .tab-btn.active-kabli { background: var(--kabli-main); color: #fff; border-color: var(--kabli-main); }
+
+    /* ───── PANELS ───── */
+    .panel { display: none; padding: 14px 12px 20px; }
+    .panel.active { display: block; }
+
+    /* ───── BADGE / PILL ───── */
+    .badge {
+      display: inline-block;
+      border-radius: 50px;
+      padding: 2px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .badge-siyah { background: var(--siyah-light); color: var(--siyah-main); border: 1px solid var(--siyah-border); }
+    .badge-zard  { background: var(--zard-light);  color: var(--zard-main);  border: 1px solid var(--zard-border);  }
+    .badge-kabli { background: var(--kabli-light); color: var(--kabli-main); border: 1px solid var(--kabli-border); }
+
+    /* ───── HERO STRIP ───── */
+    .hero-strip {
+      border-radius: var(--radius);
+      padding: 14px 16px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-strip.s { background: var(--siyah-light); border: 1.5px solid var(--siyah-border); }
+    .hero-strip.z { background: var(--zard-light);  border: 1.5px solid var(--zard-border);  }
+    .hero-strip.k { background: var(--kabli-light); border: 1.5px solid var(--kabli-border); }
+    .hero-icon { font-size: 2.6rem; line-height: 1; }
+    .hero-info { flex: 1; }
+    .hero-info h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+    .hero-info small { font-size: 0.75rem; opacity: 0.7; }
+
+    /* ───── NAMES STRIP ───── */
+    .names-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .name-pill {
+      background: #fff;
+      border: 1.5px solid #ddd;
+      border-radius: 50px;
+      padding: 3px 12px;
+      font-size: 0.74rem;
+      line-height: 1.7;
+    }
+    .name-pill span { font-weight: 700; font-size: 0.68rem; opacity: 0.6; }
+
+    /* ───── SECTION CARD ───── */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .card-head .icon { font-size: 1.3rem; }
+    .card-head h3 { font-size: 0.95rem; font-weight: 700; }
+    .card-body { padding: 12px 14px 14px; font-size: 0.88rem; line-height: 2.1; }
+
+    /* color accents on card heads */
+    .card.s .card-head { background: var(--siyah-light); border-bottom-color: var(--siyah-border); }
+    .card.s .card-head h3 { color: var(--siyah-main); }
+    .card.z .card-head { background: var(--zard-light); border-bottom-color: var(--zard-border); }
+    .card.z .card-head h3 { color: var(--zard-main); }
+    .card.k .card-head { background: var(--kabli-light); border-bottom-color: var(--kabli-border); }
+    .card.k .card-head h3 { color: var(--kabli-main); }
+
+    /* ───── LIST ITEMS ───── */
+    .item-list { list-style: none; padding: 0; }
+    .item-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #f0f0f0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 2;
+    }
+    .item-list li:last-child { border-bottom: none; }
+    .dot { font-size: 1rem; margin-top: 4px; flex-shrink: 0; }
+
+    /* ───── HIGHLIGHT BOXES ───── */
+    .highlight {
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 2;
+    }
+    .hl-good { background: #e8f5e9; border-right: 4px solid #43a047; }
+    .hl-warn { background: #fff3e0; border-right: 4px solid #fb8c00; }
+    .hl-info { background: #e3f2fd; border-right: 4px solid #1e88e5; }
+    .hl-purple { background: #f3e5f5; border-right: 4px solid #8e24aa; }
+    .hl-label { font-weight: 700; font-size: 0.78rem; margin-bottom: 3px; display: block; }
+
+    /* ───── MEMORY AID ───── */
+    .memory-box {
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    .memory-box.s { background: linear-gradient(135deg, #f3eaf7 60%, #e1bee7); border: 1.5px solid var(--siyah-border); }
+    .memory-box.z { background: linear-gradient(135deg, #fffde7 60%, #fff9c4); border: 1.5px solid var(--zard-border); }
+    .memory-box.k { background: linear-gradient(135deg, #e8f5e9 60%, #c8e6c9); border: 1.5px solid var(--kabli-border); }
+    .memory-box h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .memory-box .mem-story {
+      font-size: 0.84rem;
+      line-height: 2.1;
+    }
+    .memory-box .mem-logic {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      background: rgba(255,255,255,0.6);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 2;
+    }
+
+    /* ───── KEY FACT CHIPS ───── */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+    .chip-s { background: var(--siyah-light); color: var(--siyah-main); border: 1px solid var(--siyah-border); }
+    .chip-z { background: var(--zard-light);  color: var(--zard-main);  border: 1px solid var(--zard-border);  }
+    .chip-k { background: var(--kabli-light); color: var(--kabli-main); border: 1px solid var(--kabli-border); }
+
+    /* ───── CHEM SECTION ───── */
+    .chem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .chem-item {
+      background: #f8f7f2;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      border: 1px solid #e8e8e8;
+    }
+    .chem-item strong { display: block; font-size: 0.72rem; color: #888; }
+
+    /* ───── FOOTER ───── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+      .tab-btn { font-size: 0.78rem; padding: 8px 4px; }
+      .chem-grid { grid-template-columns: 1fr; }
+      table { font-size: 0.74rem; }
+      .hero-icon { font-size: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .panel { padding: 20px 20px 30px; max-width: 780px; margin: 0 auto; }
+      .compare-section { max-width: 780px; margin: 0 auto; }
+      .tabs-bar { max-width: 780px; margin: 0 auto; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ═══════════ COMPARISON TABLE ═══════════ -->
+<div class="compare-section">
+  <h2>📊 تینوں اقسام کا موازنہ</h2>
+  <div class="compare-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>مزاج</th>
+          <th>نفع خاص</th>
+          <th>مضر</th>
+          <th>خوراک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="siyah-row">
+          <td>ہلیلہ سیاہ</td>
+          <td>سرد درجہ اول<br/>خشک درجہ دوم</td>
+          <td>مقوی دماغ<br/>نافع لقوہ<br/>مصفی خون</td>
+          <td>جگر کے لیے مضر</td>
+          <td>۵ تا ۷ ماشہ</td>
+        </tr>
+        <tr class="zard-row">
+          <td>ہلیلہ زرد</td>
+          <td>سرد درجہ اول<br/>خشک درجہ دوم</td>
+          <td>مقوی دماغ<br/>مقوی بصر</td>
+          <td>مروڑ و قولنج</td>
+          <td>۵ تا ۷ ماشہ<br/>مربہ ایک عدد</td>
+        </tr>
+        <tr class="kabli-row">
+          <td>ہلیلہ کابلی</td>
+          <td>سرد و خشک<br/>درجہ اول</td>
+          <td>مقوی دماغ و حافظہ<br/>مسہل اخلاط ثلاثہ</td>
+          <td>زیادتی دماغ کو مضر</td>
+          <td>۵ تا ۷ ماشہ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ TABS ═══════════ -->
+<div class="tabs-bar">
+  <button class="tab-btn active-siyah" onclick="showTab('siyah', this)">🖤 ہلیلہ سیاہ</button>
+  <button class="tab-btn" onclick="showTab('zard', this)">💛 ہلیلہ زرد</button>
+  <button class="tab-btn" onclick="showTab('kabli', this)">💚 ہلیلہ کابلی</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     PANEL 1 — ہلیلہ سیاہ
+════════════════════════════════════════ -->
+<div id="panel-siyah" class="panel active">
+
+  <!-- HERO -->
+  <div class="hero-strip s">
+    <div class="hero-icon">🖤</div>
+    <div class="hero-info">
+      <h2 style="color:var(--siyah-main);">ہلیلہ سیاہ</h2>
+      <small>عربی: ہلیلج اسود | فارسی: ہلیلہ زنگی | ہندی: کالی ہڑ</small>
+    </div>
+    <span class="badge badge-siyah">کچا گرا ہوا پھل</span>
+  </div>
+
+  <!-- NAMES -->
+  <div class="names-strip">
+    <div class="name-pill"><span>عربی </span> ہلیلج اسود / ہلیلج ہندی</div>
+    <div class="name-pill"><span>فارسی </span> ہلیلہ سیاہ / ہلیلہ زنگی</div>
+    <div class="name-pill"><span>ہندی </span> کالی ہڑ</div>
+  </div>
+
+  <!-- MAHIYAT -->
+  <div class="card s">
+    <div class="card-head"><span class="icon">📖</span><h3>ماہیت — یہ کیا ہے؟</h3></div>
+    <div class="card-body">
+      ہلیلہ کے درخت کا وہ پھل جو ابتداء میں <strong>گٹھلی پڑنے سے پہلے ہی</strong> گر جاتا ہے یا علیحدہ کر لیا جاتا ہے۔ یعنی یہ <em>کچا، ادھورا</em> پھل ہے۔
+    </div>
+  </div>
+
+  <!-- MEMORY AID -->
+  <div class="memory-box s">
+    <h4>🧠 یاد کیسے رکھیں؟ — منطقی تصویر</h4>
+    <div class="mem-story">
+      <strong>تصور کریں:</strong> ایک کالا، چھوٹا، کچا پھل جو درخت سے قبل از وقت گر گیا — بالکل اسی طرح جیسے دماغ کی یادداشت اور حواس گر کر کمزور ہو جاتے ہیں۔ اب یہی کالا پھل واپس آ کر <em>دماغ کو اٹھاتا ہے، خون صاف کرتا ہے اور آنت کو مضبوط کرتا ہے</em>۔
+    </div>
+    <div class="mem-logic">
+      💡 <strong>منطق:</strong> سیاہ رنگ → سوداء مزاج → سوداوی بیماریاں (مالیخولیا، بواسیر، جذام) → ہلیلہ سیاہ <em>مسہل سوداء</em> ہے یعنی سوداء کو نکالتا ہے — اس لیے انہی بیماریوں میں کام آتا ہے جو سوداء سے ہوتی ہیں۔
+    </div>
+  </div>
+
+  <!-- MIZAJ -->
+  <div class="card s">
+    <div class="card-head"><span class="icon">🌡️</span><h3>مزاج</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info">
+        <span class="hl-label">درجہ بندی</span>
+        <strong>سرد — درجہ اول</strong> اور <strong>خشک — درجہ دوم</strong>
+      </div>
+      <div class="mem-logic" style="border-radius:8px; background:#f3eaf7; padding:8px 12px; font-size:0.82rem; line-height:2;">
+        💡 <strong>یاد رکھیں:</strong> سرد کم (۱)، خشک زیادہ (۲) — یعنی خشکی طاقتور ہے — اسی لیے رطوبتیں جذب کرتا ہے اور مسہل بھی ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- AFAL -->
+  <div class="card s">
+    <div class="card-head"><span class="icon">⚡</span><h3>افعال — کیا کرتا ہے؟</h3></div>
+    <div class="card-body">
+      <ul class="item-list">
+        <li><span class="dot">🧠</span><span><strong>مقوی دماغ و معدہ و امعاء</strong> — دماغ، معدہ اور آنتوں کو قوت دیتا ہے</span></li>
+        <li><span class="dot">💧</span><span><strong>جاذب رطوبات</strong> — فاسد پانی کو جذب کرتا ہے</span></li>
+        <li><span class="dot">🔄</span><span><strong>مسہل سوداء</strong> — سوداء کو پاخانے کے راستے نکالتا ہے</span></li>
+        <li><span class="dot">🩸</span><span><strong>مصفی خون</strong> — خون صاف کرتا ہے</span></li>
+        <li><span class="dot">🔒</span><span><strong>بریاں قابض</strong> — بھون کر استعمال کرنے سے دست بند کرتا ہے</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ISTEMAL -->
+  <div class="card s">
+    <div class="card-head"><span class="icon">💊</span><h3>استعمال — کہاں کام آتا ہے؟</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-purple">
+        <span class="hl-label">🧠 دماغی امراض</span>
+        حافظہ کی کمزوری، ذہنی ضعف، حواس کی سستی میں استعمال۔ مالیخولیا اور لقوہ میں چباتے ہیں کیونکہ دماغ کی فاسد رطوبات کو جذب کرتا ہے۔
+      </div>
+      <div class="highlight hl-good">
+        <span class="hl-label">🩸 خون اور جلد کے امراض</span>
+        مالیخولیا، وسواس، بواسیر، جذام، خارش — سبھی سوداوی امراض میں مفید۔
+      </div>
+      <div class="highlight hl-warn">
+        <span class="hl-label">🍽️ معدہ و دست</span>
+        دستوں کو بند کرنے کے لیے <strong>روغن زرد یا روغن بادام</strong> سے چرب کر کے بھونیں اور سفوف بنا کر کھلائیں۔ معدہ و آنتوں کو طاقت دیتا ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY AID 2 -->
+  <div class="memory-box s">
+    <h4>🔗 بھولیں گے نہیں — افعال کا منطقی ربط</h4>
+    <div class="mem-story">
+      <strong>کچا پھل = کچی رطوبت کا دشمن</strong><br/>
+      جو پھل خود ابھی پختہ نہیں ہوا، وہ جسم کی <em>کچی اور فاسد رطوبتوں</em> کو جذب کرتا ہے — دماغ کی ہو یا معدے کی۔<br/>
+      پھر وہی خشکی خون کو صاف کرتی ہے (مصفی خون) اور سوداء کو نکالتی ہے (مسہل سوداء)۔<br/>
+      جب بھونیں تو خشکی مزید بڑھتی ہے — نتیجتاً دست بند ہو جاتے ہیں (قابض)۔
+    </div>
+  </div>
+
+  <!-- NAFA / MUZIR / MUSLIH -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+    <div class="highlight hl-good" style="margin:0; border-radius:10px;">
+      <span class="hl-label">✅ نفع خاص</span>
+      مقوی دماغ<br/>نافع لقوہ<br/>مصفی خون
+    </div>
+    <div class="highlight hl-warn" style="margin:0; border-radius:10px;">
+      <span class="hl-label">⚠️ مضر</span>
+      جگر کے لیے نقصاندہ ہے
+    </div>
+    <div class="highlight hl-info" style="margin:0; border-radius:10px;">
+      <span class="hl-label">🛡️ مصلح</span>
+      روغن بادام اور شہد
+    </div>
+    <div class="highlight" style="margin:0; background:#fce4ec; border-right:4px solid #e91e63; border-radius:10px;">
+      <span class="hl-label">🔄 بدل</span>
+      ہلیلہ کابلی<br/>مروڑ میں نصف مازو
+    </div>
+  </div>
+
+  <!-- DOSE -->
+  <div class="card s">
+    <div class="card-head"><span class="icon">⚖️</span><h3>مقدار خوراک</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info" style="margin:0;">
+        <strong>۵ سے ۷ ماشہ</strong> تک
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY RECAP -->
+  <div class="memory-box s">
+    <h4>🎯 آخری یادداشت — ۳ بڑے کام</h4>
+    <div class="chips">
+      <span class="chip chip-s">🧠 دماغ مضبوط</span>
+      <span class="chip chip-s">😶 لقوہ ٹھیک</span>
+      <span class="chip chip-s">🩸 خون صاف</span>
+    </div>
+    <div class="mem-logic">
+      جگر سے بچاؤ کے لیے <strong>بادام کا تیل یا شہد</strong> ساتھ لیں — کیونکہ جگر گرم و تر ہے اور ہلیلہ ٹھنڈا خشک، اس تضاد کو مصلح درست کرتا ہے۔
+    </div>
+  </div>
+
+</div><!-- /panel-siyah -->
+
+
+<!-- ════════════════════════════════════════
+     PANEL 2 — ہلیلہ زرد
+════════════════════════════════════════ -->
+<div id="panel-zard" class="panel">
+
+  <div class="hero-strip z">
+    <div class="hero-icon">💛</div>
+    <div class="hero-info">
+      <h2 style="color:var(--zard-main);">ہلیلہ زرد</h2>
+      <small>عربی: ہلیلج اصفر | فارسی: ہلیلہ زرد | ہندی: پیلی ہڑ</small>
+    </div>
+    <span class="badge badge-zard">پکا پورا پھل</span>
+  </div>
+
+  <div class="names-strip">
+    <div class="name-pill"><span>عربی </span> ہلیلج اصفر</div>
+    <div class="name-pill"><span>فارسی </span> ہلیلہ زرد</div>
+    <div class="name-pill"><span>ہندی </span> پیلی ہڑ</div>
+  </div>
+
+  <!-- MAHIYAT -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">📖</span><h3>ماہیت — یہ کیا ہے؟</h3></div>
+    <div class="card-body">
+      ہلیلہ زرد درخت کا <strong>پورا پکا ہوا پھل</strong> ہے جس میں <em>گٹھلی بھی موجود</em> ہوتی ہے۔ یعنی مکمل نشوونما پا چکا ہے، مگر ابھی غیر معمولی طور پر موٹا نہیں ہوا۔
+    </div>
+  </div>
+
+  <!-- MEMORY AID -->
+  <div class="memory-box z">
+    <h4>🧠 یاد کیسے رکھیں؟ — رنگ سے کام</h4>
+    <div class="mem-story">
+      <strong>پیلا رنگ = صفراء</strong><br/>
+      جیسے پیلا رنگ صفراء کی علامت ہے، ویسے ہی ہلیلہ زرد <em>صفراء کو نکالتا ہے</em> (مسہل صفراء)۔<br/>
+      پیلا رنگ آنکھوں کو بھی یاد دلاتا ہے — اور واقعی ہلیلہ زرد <em>آنکھوں کا دوست</em> ہے (مقوی بصر)!
+    </div>
+    <div class="mem-logic">
+      💡 <strong>منطق:</strong> پیلا پھل → پیلا رنگ → صفراء → مسہل صفراء + مقوی بصر (آنکھ کا رنگ بھی پیلا ہو تو یرقان، اور ہلیلہ زرد آنکھ کی سرخی اور کمزوری دونوں ٹھیک کرتا ہے)۔
+    </div>
+  </div>
+
+  <!-- MIZAJ -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">🌡️</span><h3>مزاج</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info">
+        <span class="hl-label">درجہ بندی</span>
+        <strong>سرد — درجہ اول</strong> اور <strong>خشک — درجہ دوم</strong>
+      </div>
+      <div class="mem-logic" style="border-radius:8px; background:#fffde7; padding:8px 12px; font-size:0.82rem; line-height:2;">
+        💡 سیاہ والا اور زرد والا مزاج ایک جیسا ہے — یہی بات بتاتی ہے کہ ایک ہی درخت کے پھل ہیں، فرق صرف پختگی کا ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- AFAL -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">⚡</span><h3>افعال</h3></div>
+    <div class="card-body">
+      <ul class="item-list">
+        <li><span class="dot">🧠</span><span><strong>مقوی دماغ</strong> — دماغ کو طاقت دیتا ہے</span></li>
+        <li><span class="dot">🍽️</span><span><strong>مقوی معدہ</strong> — معدے کو قوت دیتا ہے</span></li>
+        <li><span class="dot">👁️</span><span><strong>مقوی چشم</strong> — آنکھوں کو فائدہ دیتا ہے</span></li>
+        <li><span class="dot">🟡</span><span><strong>مسہل صفراء</strong> — صفراء کو باہر نکالتا ہے</span></li>
+        <li><span class="dot">🔒</span><span><strong>قابض</strong> — دستوں کو روکتا ہے</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ISTEMAL -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">💊</span><h3>استعمال — کہاں کام آتا ہے؟</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-purple">
+        <span class="hl-label">🧠 دماغی امراض</span>
+        اکثر امراض دماغی میں مختلف ترکیبوں سے استعمال کیا جاتا ہے۔
+      </div>
+      <div class="highlight" style="background:#e8f5e9; border-right:4px solid #2e7d32; border-radius:10px; padding:10px 13px; margin-bottom:10px;">
+        <span class="hl-label">👁️ آنکھوں کے امراض — خاص نسخہ</span>
+        <strong>شہد کے ساتھ گھس کر آنکھ میں لگائیں</strong> — ضعف بصارت، آنسو زیادہ آنا (دمعہ)، اور آنکھوں کی سرخی دور ہوتی ہے۔
+      </div>
+      <div class="highlight hl-warn">
+        <span class="hl-label">🍽️ معدے کی کمزوری</span>
+        ضعف معدہ میں استعمال کراتے ہیں۔
+      </div>
+      <div class="highlight hl-info">
+        <span class="hl-label">📋 استعمال کی ترتیب (طاقت کے لحاظ سے)</span>
+        <strong>خیساندہ &gt; جوشاندہ &gt; سفوف</strong><br/>
+        یعنی پانی میں بھگونا سب سے زیادہ موثر ہے، ابالنا درمیانہ، اور پاؤڈر سب سے کم۔
+      </div>
+      <div class="highlight hl-good">
+        <span class="hl-label">🍯 مربہ ہلیلہ</span>
+        معدہ و دماغ کو طاقت دیتا ہے اور قبض دور کرتا ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY AID 2 -->
+  <div class="memory-box z">
+    <h4>🔗 افعال کا منطقی ربط یاد کریں</h4>
+    <div class="mem-story">
+      <strong>پکا پھل = پوری طاقت</strong><br/>
+      پکا ہوا پھل تین جگہ طاقت دیتا ہے: <em>دماغ، معدہ اور آنکھ</em>۔<br/>
+      پیلا رنگ ہے تو <em>صفراء کا دشمن</em> ہے۔<br/>
+      قابض بھی ہے — لیکن اس کا مربہ نرم قبض دور کرتا ہے۔
+    </div>
+    <div class="mem-logic">
+      💡 آنکھ اور دماغ کا گہرا تعلق ہے — ہلیلہ زرد دونوں کو طاقت دیتا ہے۔ یہ ربط یاد رکھیں: <strong>پیلا پھل → پیلا روشنی → آنکھ مضبوط</strong>۔
+    </div>
+  </div>
+
+  <!-- CHEM -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">🔬</span><h3>کیمیاوی اجزاء</h3></div>
+    <div class="card-body">
+      <div class="chem-grid">
+        <div class="chem-item"><strong>مقدار</strong>Tannin — 40%</div>
+        <div class="chem-item"><strong>جوہر فعال</strong>Myrobalanin</div>
+        <div class="chem-item"><strong>تیزاب</strong>Chebulinic acid</div>
+        <div class="chem-item"><strong>دیگر</strong>رال اور روغن</div>
+      </div>
+      <div class="highlight hl-info" style="margin-top:10px;">
+        <span class="hl-label">Tannin کا فائدہ</span>
+        Tannin کی وجہ سے بواسیر میں مقامی طور پر مفید ہے۔ اس کا مرہم بنانے کے لیے موم کو روغن گل میں پگھلا کر اس میں ہلیلہ کا سفوف دگنی مقدار میں ملائیں۔
+      </div>
+    </div>
+  </div>
+
+  <!-- NAFA / MUZIR etc -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+    <div class="highlight hl-good" style="margin:0; border-radius:10px;">
+      <span class="hl-label">✅ نفع خاص</span>
+      مقوی دماغ<br/>مقوی بصر
+    </div>
+    <div class="highlight hl-warn" style="margin:0; border-radius:10px;">
+      <span class="hl-label">⚠️ مضر</span>
+      مروڑ اور قولنج پیدا کرتا ہے
+    </div>
+    <div class="highlight hl-info" style="margin:0; border-radius:10px;">
+      <span class="hl-label">🛡️ مصلح</span>
+      عناب اور سپستاں
+    </div>
+    <div class="highlight" style="margin:0; background:#fce4ec; border-right:4px solid #e91e63; border-radius:10px;">
+      <span class="hl-label">🔄 بدل</span>
+      ہلیلہ کابلی
+    </div>
+  </div>
+
+  <!-- DOSE -->
+  <div class="card z">
+    <div class="card-head"><span class="icon">⚖️</span><h3>مقدار خوراک</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info" style="margin:0;">
+        <strong>۵ سے ۷ ماشہ</strong> تک — مربہ ایک عدد
+      </div>
+    </div>
+  </div>
+
+  <div class="memory-box z">
+    <h4>🎯 آخری یادداشت — ۲ بڑے کام</h4>
+    <div class="chips">
+      <span class="chip chip-z">🧠 دماغ مضبوط</span>
+      <span class="chip chip-z">👁️ آنکھ قوی</span>
+    </div>
+    <div class="mem-logic">
+      مروڑ سے بچانے کے لیے <strong>عناب اور سپستاں</strong> — دونوں نرم اور تر ہیں، خشکی کو متوازن کرتے ہیں۔
+    </div>
+  </div>
+
+</div><!-- /panel-zard -->
+
+
+<!-- ════════════════════════════════════════
+     PANEL 3 — ہلیلہ کابلی
+════════════════════════════════════════ -->
+<div id="panel-kabli" class="panel">
+
+  <div class="hero-strip k">
+    <div class="hero-icon">💚</div>
+    <div class="hero-info">
+      <h2 style="color:var(--kabli-main);">ہلیلہ کابلی</h2>
+      <small>عربی: ہلیلج کابلی | فارسی: ہلیلہ کابلی | ہندی: کابلی ہڑ</small>
+    </div>
+    <span class="badge badge-kabli">سب سے بہترین قسم</span>
+  </div>
+
+  <div class="names-strip">
+    <div class="name-pill"><span>عربی </span> ہلیلج کابلی</div>
+    <div class="name-pill"><span>فارسی </span> ہلیلہ کابلی</div>
+    <div class="name-pill"><span>ہندی </span> کابلی ہڑ</div>
+  </div>
+
+  <!-- MAHIYAT -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">📖</span><h3>ماہیت — یہ کیا ہے؟</h3></div>
+    <div class="card-body">
+      جب ہلیلہ نشوونما پا کر <strong>غیر معمولی طور پر فربہ اور موٹا</strong> ہو جاتا ہے — یہ اس کی سب سے پختہ حالت ہے۔ یہ سب اقسام میں <em>سب سے قوی اور بہترین</em> ہے۔
+    </div>
+  </div>
+
+  <!-- MEMORY AID -->
+  <div class="memory-box k">
+    <h4>🧠 یاد کیسے رکھیں؟ — پختگی کا اصول</h4>
+    <div class="mem-story">
+      <strong>تین مراحل — تین اقسام:</strong><br/>
+      🖤 <em>سیاہ</em> = کچا، گرا ہوا (ابھی بچہ ہے) → ایک کام میں ماہر (دماغ + خون)<br/>
+      💛 <em>زرد</em> = پکا ہوا (جوان ہے) → دو کاموں میں ماہر (دماغ + آنکھ)<br/>
+      💚 <em>کابلی</em> = انتہائی پختہ، موٹا (بزرگ ہے) → سب کاموں کا استاد — <em>دماغ، حافظہ، تمام اخلاط</em>
+    </div>
+    <div class="mem-logic">
+      💡 <strong>کابل = طاقت کا شہر</strong> — جیسے کابل تجارت کا مرکز تھا جہاں سب کچھ ملتا تھا، ویسے ہی کابلی ہلیلہ <em>تمام اخلاط (بلغم، صفراء، سوداء)</em> کو نکالتا ہے — تینوں ایک ساتھ!
+    </div>
+  </div>
+
+  <!-- MIZAJ -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">🌡️</span><h3>مزاج</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info">
+        <span class="hl-label">درجہ بندی</span>
+        <strong>سرد و خشک — دونوں درجہ اول</strong>
+      </div>
+      <div class="mem-logic" style="border-radius:8px; background:#e8f5e9; padding:8px 12px; font-size:0.82rem; line-height:2;">
+        💡 <strong>فرق:</strong> سیاہ اور زرد میں خشکی درجہ ۲ تھی، کابلی میں دونوں درجہ ۱ ہیں — یعنی کابلی نسبتاً نرم اور متوازن ہے۔ اس لیے زیادہ محفوظ اور وسیع استعمال والا ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- AFAL -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">⚡</span><h3>افعال</h3></div>
+    <div class="card-body">
+      <ul class="item-list">
+        <li><span class="dot">🧠</span><span><strong>مقوی دماغ و حافظہ</strong> — دماغ اور یادداشت کو طاقت دیتا ہے</span></li>
+        <li><span class="dot">🌊</span><span><strong>مسہل بلغم</strong> — بلغم نکالتا ہے</span></li>
+        <li><span class="dot">🟡</span><span><strong>مسہل صفراء</strong> — صفراء نکالتا ہے</span></li>
+        <li><span class="dot">🖤</span><span><strong>مسہل سوداء</strong> — سوداء نکالتا ہے</span></li>
+        <li><span class="dot">🍽️</span><span><strong>مقوی معدہ</strong> — معدے کو قوت دیتا ہے</span></li>
+        <li><span class="dot">🔓</span><span><strong>مفتح سدد</strong> — بندشیں کھولتا ہے</span></li>
+        <li><span class="dot">💧</span><span><strong>مدر بول</strong> — پیشاب لاتا ہے</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ISTEMAL -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">💊</span><h3>استعمال — کہاں کام آتا ہے؟</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-purple">
+        <span class="hl-label">🧠 حافظہ اور دماغ</span>
+        تمام حواس خصوصاً قوت حافظہ کو طاقت دیتا ہے۔ <strong>ایک سال تک روزانہ ایک ہڑ کھانے سے بال سفید نہیں ہوتے</strong>۔
+      </div>
+      <div class="highlight hl-purple">
+        <span class="hl-label">😵 دماغی و اعصابی امراض</span>
+        سدر (سر گھومنا)، دوار (چکر)، مالیخولیا، صرع (مرگی) اور لقوہ (فالج چہرہ) میں مفید۔ <strong>لقوہ کے لیے منہ میں رکھنا کافی ہے۔</strong>
+      </div>
+      <div class="highlight hl-good">
+        <span class="hl-label">🌿 عمومی صحت</span>
+        جگر اور حواس کو قوت دیتا ہے۔ سدوں کو دور کرتا ہے۔ معدہ و دماغ کو طاقت دیتا ہے۔
+      </div>
+      <div class="highlight hl-warn">
+        <span class="hl-label">⏰ مربے کے لیے اہم بات</span>
+        مربہ <strong>ایک سال سے زیادہ پرانا نہ ہو</strong> — تازہ مربہ زیادہ مفید ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY AID 2 -->
+  <div class="memory-box k">
+    <h4>🔗 "تینوں اخلاط" کا فائدہ — منطق سمجھیں</h4>
+    <div class="mem-story">
+      بلغم، صفراء اور سوداء — جب ان تینوں میں سے کوئی بگڑے تو بیماری آتی ہے۔<br/>
+      <strong>کابلی ہلیلہ = تینوں کا مسہل</strong><br/>
+      یعنی یہ جسم کو ایک <em>مکمل صفائی</em> دیتا ہے — اس لیے یہ بدل (متبادل) نہیں ہے کسی کا، بلکہ باقی دونوں اس کے بدل ہیں!
+    </div>
+    <div class="mem-logic">
+      💡 <strong>یاد رکھیں:</strong> جتنا پختہ پھل، اتنا زیادہ کام — سیاہ ایک خلط (سوداء)، زرد ایک خلط (صفراء)، کابلی تینوں خلط۔
+    </div>
+  </div>
+
+  <!-- NAFA / MUZIR etc -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+    <div class="highlight hl-good" style="margin:0; border-radius:10px;">
+      <span class="hl-label">✅ نفع خاص</span>
+      مقوی دماغ و حافظہ<br/>مسہل اخلاط ثلاثہ
+    </div>
+    <div class="highlight hl-warn" style="margin:0; border-radius:10px;">
+      <span class="hl-label">⚠️ مضر</span>
+      زیادتی سے دماغ کو نقصان
+    </div>
+    <div class="highlight hl-info" style="margin:0; border-radius:10px;">
+      <span class="hl-label">🛡️ مصلح</span>
+      شہد اور روغن
+    </div>
+    <div class="highlight" style="margin:0; background:#fce4ec; border-right:4px solid #e91e63; border-radius:10px;">
+      <span class="hl-label">🔄 بدل</span>
+      ہلیلہ سیاہ اور زرد
+    </div>
+  </div>
+
+  <!-- DOSE -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">⚖️</span><h3>مقدار خوراک</h3></div>
+    <div class="card-body">
+      <div class="highlight hl-info" style="margin:0;">
+        <strong>۵ سے ۷ ماشہ</strong> تک
+      </div>
+    </div>
+  </div>
+
+  <!-- MURAKKABAT -->
+  <div class="card k">
+    <div class="card-head"><span class="icon">📜</span><h3>مشہور مرکبات</h3></div>
+    <div class="card-body">
+      <div class="chips" style="gap:6px;">
+        <span class="chip chip-k">معجون فنجنوش</span>
+        <span class="chip chip-k">حب کبد نوشادری</span>
+        <span class="chip chip-k">حب مقل</span>
+        <span class="chip chip-k">حب سورنجان</span>
+        <span class="chip chip-k">حب رسوت</span>
+        <span class="chip chip-k">اطریفل کشنیزی</span>
+        <span class="chip chip-k">اطریفل زمانی</span>
+        <span class="chip chip-k">تمام اطریفلات</span>
+        <span class="chip chip-k">سفوف ہلیلہ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="memory-box k">
+    <h4>🎯 آخری یادداشت — سب سے بڑے ۲ کام</h4>
+    <div class="chips">
+      <span class="chip chip-k">🧠 حافظہ مضبوط</span>
+      <span class="chip chip-k">🌊 تینوں اخلاط صاف</span>
+    </div>
+    <div class="mem-logic">
+      <strong>خاص بات:</strong> لقوہ (فالج چہرہ) میں صرف منہ میں رکھنا کافی ہے — نگلنا ضروری نہیں۔ یہ اس کی زبانی جذب کرنے کی طاقت کا ثبوت ہے۔
+    </div>
+  </div>
+
+</div><!-- /panel-kabli -->
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(type, btn) {
+    // hide all panels
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    // remove active classes from buttons
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-siyah', 'active-zard', 'active-kabli');
+    });
+    // show selected panel
+    document.getElementById('panel-' + type).classList.add('active');
+    // activate button
+    btn.classList.add('active-' + type);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #fdf6ec;
+      color: #2d2010;
+      direction: rtl;
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    /* ===== COLOUR PALETTE (warm amber / memory-friendly) =====
+       Research shows warm yellows + earthy tones + gentle contrast
+       improve memory retention vs cold/flat palettes.
+    */
+    :root {
+      --cream:      #fdf6ec;
+      --parchment:  #f5e9d0;
+      --amber-lt:   #f7c873;
+      --amber:      #e8a020;
+      --amber-dk:   #b97300;
+      --brown:      #6b3d0f;
+      --brown-lt:   #9c6128;
+      --green-soft: #5a7a3a;
+      --green-lt:   #dff0d0;
+      --red-soft:   #c0392b;
+      --red-lt:     #fde8e6;
+      --blue-soft:  #2471a3;
+      --blue-lt:    #d6eaf8;
+      --card-bg:    #fffdf7;
+      --shadow:     rgba(100,60,10,0.10);
+      --border:     #e3c97a;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, #fff8e7 0%, #fdecc8 100%);
+      border-bottom: 3px solid var(--amber);
+      padding: 14px 16px 10px;
+      text-align: center;
+    }
+    .site-header h1 {
+      font-size: 1.45rem;
+      color: var(--brown);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .site-header p {
+      font-size: 0.88rem;
+      color: var(--brown-lt);
+      margin-top: 2px;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-wrapper {
+      background: var(--parchment);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 10px;
+      overflow-x: auto;
+    }
+    .compare-wrapper h2 {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--brown);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 320px;
+    }
+    .compare-table th {
+      background: var(--amber);
+      color: #fff;
+      padding: 7px 8px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid var(--amber-dk);
+    }
+    .compare-table td {
+      background: var(--card-bg);
+      padding: 6px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      line-height: 1.8;
+    }
+    .compare-table tr:nth-child(even) td { background: #fffbe8; }
+    .compare-table tr:hover td { background: #fff3c4; transition: 0.2s; }
+    .tag-hot  { color: #c0392b; font-weight: 600; }
+    .tag-good { color: var(--green-soft); font-weight: 600; }
+    .tag-bad  { color: #c0392b; }
+
+    /* ===== TAB BUTTONS ===== */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 14px 10px 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.88rem;
+      padding: 7px 18px;
+      border: 2px solid var(--amber);
+      border-radius: 30px;
+      background: var(--card-bg);
+      color: var(--brown);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.22s;
+      line-height: 2;
+    }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 3px 10px var(--shadow);
+    }
+    .tab-btn:hover:not(.active) {
+      background: var(--amber-lt);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main { padding: 10px 10px 20px; max-width: 700px; margin: 0 auto; }
+
+    .advia-panel { display: none; }
+    .advia-panel.active { display: block; }
+
+    /* ===== IDENTITY CARD ===== */
+    .id-card {
+      background: linear-gradient(135deg, #fff8e7, #fff3cd);
+      border: 2px solid var(--amber);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .id-card .drug-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown);
+      text-align: center;
+      border-bottom: 2px dashed var(--amber);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .id-item {
+      background: #fffdf5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .id-item .lbl {
+      color: var(--brown-lt);
+      font-size: 0.76rem;
+      display: block;
+    }
+    .id-item .val { color: var(--brown); font-weight: 600; }
+    .id-item.full { grid-column: 1 / -1; }
+
+    /* ===== SECTION CARDS ===== */
+    .section {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid transparent;
+      box-shadow: 0 1px 8px var(--shadow);
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.8;
+    }
+    .section-body { font-size: 0.87rem; line-height: 2.1; }
+
+    /* colour coding per section type */
+    .sec-mazaj   { background: #fff8e1; border-color: #f0c040; }
+    .sec-afaal   { background: var(--green-lt); border-color: #a8d080; }
+    .sec-istemal { background: #e8f4fd; border-color: #90caf9; }
+    .sec-nafa    { background: #e9f7ef; border-color: #82c9a0; }
+    .sec-muzir   { background: var(--red-lt); border-color: #f5a0a0; }
+    .sec-musleh  { background: #fce4ec; border-color: #f48fb1; }
+    .sec-badal   { background: #ede7f6; border-color: #b39ddb; }
+    .sec-dose    { background: #e3f2fd; border-color: #64b5f6; }
+    .sec-kimia   { background: #f3e5f5; border-color: #ce93d8; }
+    .sec-marak   { background: #fff3e0; border-color: #ffb74d; }
+    .sec-mnemonic{ background: #fffde7; border-color: #ffd54f; border-width: 2px; }
+
+    /* ===== PILLS / BADGES ===== */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 2;
+    }
+    .pill-amber  { background: var(--amber-lt); color: var(--brown); }
+    .pill-green  { background: #c8e6c9; color: #2e7d32; }
+    .pill-red    { background: #ffcdd2; color: #c62828; }
+    .pill-purple { background: #e1bee7; color: #6a1b9a; }
+    .pill-blue   { background: #bbdefb; color: #1565c0; }
+    .pill-pink   { background: #f8bbd9; color: #880e4f; }
+
+    /* ===== MNEMONIC BOX ===== */
+    .mnemonic-box {
+      background: #fffde7;
+      border: 2px dashed #ffd54f;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .mnemonic-box .mn-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #7b5800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.8;
+    }
+    .mn-story {
+      font-size: 0.86rem;
+      line-height: 2.1;
+      color: #4a3800;
+    }
+    .mn-highlight {
+      background: #ffe082;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-weight: 700;
+    }
+    .mn-visual {
+      margin-top: 8px;
+      background: #fff8e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      line-height: 2;
+      color: #5d4000;
+      border-right: 4px solid var(--amber);
+    }
+
+    /* ===== MEMORY HOOKS ===== */
+    .hook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .hook-item {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    /* ===== STEP LIST ===== */
+    .step-list { counter-reset: step; padding: 0; }
+    .step-list li {
+      counter-increment: step;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      line-height: 2;
+    }
+    .step-list li::before {
+      content: counter(step);
+      min-width: 22px;
+      height: 22px;
+      background: var(--amber);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber-lt), transparent);
+      margin: 8px 0 14px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .id-grid { grid-template-columns: 1fr; }
+      .hook-grid { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 0.82rem; padding: 6px 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<div class="compare-wrapper">
+  <h2>⚖️ موازناتی جدول</h2>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مزاج</th>
+        <th>نفع خاص</th>
+        <th>مضر</th>
+        <th>خوراک</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ہیل خورد</strong><br/><small>(چھوٹی الائچی)</small></td>
+        <td><span class="tag-hot">گرم و خشک</span><br/>درجہ دوم</td>
+        <td><span class="tag-good">ہضم + دافع غثیان</span></td>
+        <td><span class="tag-bad">پھیپھڑے 🫁</span></td>
+        <td>½ تا ۱ ماشہ</td>
+      </tr>
+      <tr>
+        <td><strong>ہیل کلاں</strong><br/><small>(بڑی الائچی)</small></td>
+        <td><span class="tag-hot">گرم و خشک</span><br/>درجہ دوم</td>
+        <td><span class="tag-good">حابس اسہال + دافع غشیان</span></td>
+        <td><span class="tag-bad">آنتیں 🫀</span></td>
+        <td>½ تا ۱ ماشہ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== TAB BUTTONS ===== -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('hk')">🟢 ہیل خورد</button>
+  <button class="tab-btn"        onclick="showTab('hkl')">🔴 ہیل کلاں</button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- ════════════════════════════════════════
+       PANEL 1 — ہیل خورد (چھوٹی الائچی)
+  ════════════════════════════════════════ -->
+  <div class="advia-panel active" id="panel-hk">
+
+    <!-- Identity -->
+    <div class="id-card">
+      <div class="drug-name">ہیل خورد 🌱</div>
+      <div class="id-grid">
+        <div class="id-item">
+          <span class="lbl">اردو / فارسی</span>
+          <span class="val">ہیل خورد، ہیل بوا</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">ہندی</span>
+          <span class="val">چھوٹی الائچی</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">عربی</span>
+          <span class="val">قاقلہ صغار</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">انگریزی</span>
+          <span class="val">Cardamom / Lesser Cardamom</span>
+        </div>
+        <div class="id-item full">
+          <span class="lbl">سائنسی نام</span>
+          <span class="val">Elettaria cardamomum Maton — خاندان: Scitaminaceae</span>
+        </div>
+        <div class="id-item full">
+          <span class="lbl">سنسکرت</span>
+          <span class="val">اِلا · کرنگی · تری پُتا</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ماہیت -->
+    <div class="section sec-mazaj">
+      <div class="section-title">🌿 ماہیت (شناخت)</div>
+      <div class="section-body">
+        درخت کا <strong>پھل</strong> ہے۔ اوپر کا چھلکا <span style="color:green;font-weight:700">سبز سفیدی مائل</span> ہوتا ہے، اندر <span style="color:#333;font-weight:700">سیاہ چھوٹے تخم</span> بھرے ہیں جو <em>کسی قدر تلخ، تیز اور خوشبودار</em> ہوتے ہیں۔
+      </div>
+    </div>
+
+    <!-- مزاج -->
+    <div class="section sec-mazaj">
+      <div class="section-title">🌡️ مزاج</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-amber">🔥 گرم — درجہ دوم</span>
+          <span class="pill pill-amber">🏜️ خشک — درجہ دوم</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- افعال -->
+    <div class="section sec-afaal">
+      <div class="section-title">⚙️ افعال (کیا کرتی ہے؟)</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-green">💛 مفرح قلب</span>
+          <span class="pill pill-green">💪 مقوی قلب</span>
+          <span class="pill pill-green">👄 مطیب دہن</span>
+          <span class="pill pill-green">🫄 مقوی معدہ</span>
+          <span class="pill pill-green">🍽️ ہاضم</span>
+          <span class="pill pill-green">💨 کاسر ریاح</span>
+          <span class="pill pill-green">😌 مسکن</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- استعمال -->
+    <div class="section sec-istemal">
+      <div class="section-title">💊 استعمال (کب اور کیسے؟)</div>
+      <div class="section-body">
+        <ol class="step-list">
+          <li>تنہا یا <strong>پان کے ساتھ</strong> چبا کر منہ خوشبودار بنائیں۔</li>
+          <li><strong>درد شکم، نفخ، ضعف ہضم</strong> میں کھلائیں یا جوشاندہ پلائیں۔</li>
+          <li><strong>قوت قلب اور خفقان بارد</strong> (دل کی ٹھنڈ سے دھڑکن) میں مستعمل۔</li>
+          <li><strong>ابکائی، متلی، قے</strong> روکنے کو کھلائیں یا جوشاندہ دیں۔</li>
+          <li><strong>پیس کر سونگھیں</strong> — چھینک آتی ہے، ریحی سردرد اور مرگی فائدہ۔</li>
+          <li><strong>عرق گلاب میں جوش دے کر سکنجبین</strong> کے ساتھ پلانا — جگر درد اور سدے کھولے۔</li>
+          <li><strong>اسہال</strong> روکتی ہے۔</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- نفع خاص -->
+    <div class="section sec-nafa">
+      <div class="section-title">⭐ نفع خاص (خاص فائدہ)</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-green">✅ تقویت ہضم</span>
+          <span class="pill pill-green">✅ دافع غثیان (متلی دور)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- مضر -->
+    <div class="section sec-muzir">
+      <div class="section-title">⚠️ مضر (نقصان)</div>
+      <div class="section-body">
+        <span class="pill pill-red">🫁 پھیپھڑوں کے لیے مضر</span>
+      </div>
+    </div>
+
+    <!-- مصلح -->
+    <div class="section sec-musleh">
+      <div class="section-title">🩹 مصلح (نقصان ختم کرنے والا)</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-pink">کتیرا</span>
+          <span class="pill pill-pink">طباشیر</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- بدل -->
+    <div class="section sec-badal">
+      <div class="section-title">🔄 بدل (متبادل)</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-purple">ہیل کلاں</span>
+          <span class="pill pill-purple">حب بلسان</span>
+          <span class="pill pill-purple">کبابہ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- خوراک -->
+    <div class="section sec-dose">
+      <div class="section-title">⚖️ مقدار خوراک</div>
+      <div class="section-body">
+        <span class="pill pill-blue">نصف ماشہ سے ایک ماشہ</span>
+      </div>
+    </div>
+
+    <!-- کیمیاوی اجزاء -->
+    <div class="section sec-kimia">
+      <div class="section-title">🔬 کیمیاوی اجزاء</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-purple">روغن فراری</span>
+          <span class="pill pill-purple">نشاستہ</span>
+          <span class="pill pill-purple">نائٹروجنی مواد</span>
+          <span class="pill pill-purple">زرد رنگ کا مواد</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- مشہور مرکبات -->
+    <div class="section sec-marak">
+      <div class="section-title">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-amber">جوارش آملہ</span>
+          <span class="pill pill-amber">جوارش جالینوس</span>
+          <span class="pill pill-amber">جوارش انارین</span>
+          <span class="pill pill-amber">حب ہلتیت</span>
+          <span class="pill pill-amber">انوشدارو</span>
+          <span class="pill pill-amber">عرق عنبر</span>
+          <span class="pill pill-amber">دواء المسک</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- ===== MNEMONIC / MEMORY AIDS ===== -->
+    <div class="mnemonic-box">
+      <div class="mn-title">🧠 یاد رکھنے کے آسان طریقے</div>
+
+      <!-- Story 1 -->
+      <div class="mn-story">
+        <strong>🎭 کہانی سے یاد کریں:</strong><br/>
+        تصور کریں — آپ <span class="mn-highlight">چھوٹی الائچی</span> چبا رہے ہیں۔ اس کا <span class="mn-highlight">تیز اور خوشبودار</span> ذائقہ فوراً محسوس ہوتا ہے۔ یہی تیزی اس کا مزاج بتاتی ہے — <em>گرم اور خشک</em>۔
+      </div>
+
+      <div class="mn-visual">
+        <strong>🔥 مزاج کا منطقی ربط:</strong><br/>
+        الائچی کا <span class="mn-highlight">تیز جلتا ذائقہ</span> = گرم مزاج<br/>
+        الائچی منہ کو <span class="mn-highlight">خشک کرتی ہے</span> = خشک مزاج<br/>
+        دونوں صفات <span class="mn-highlight">دوسرے درجے</span> میں ہیں — نہ بہت زیادہ نہ بہت کم۔
+      </div>
+
+      <div class="mn-visual" style="margin-top:8px; border-right-color: #82c9a0;">
+        <strong>💡 افعال کا منطقی ربط:</strong><br/>
+        گرم چیز → <span class="mn-highlight">معدے کو گرم کرے</span> = ہضم بہتر + گیس ختم<br/>
+        خوشبو → <span class="mn-highlight">دل کو تازگی</span> = مفرح و مقوی قلب<br/>
+        تیز ذائقہ → <span class="mn-highlight">منہ کی بدبو دور</span> = مطیب دہن<br/>
+        پیسنے پر تیز بو → <span class="mn-highlight">ناک میں جھنجھناہٹ</span> = چھینک + سردرد دور
+      </div>
+
+      <div class="mn-visual" style="margin-top:8px; border-right-color: #f48fb1;">
+        <strong>⚠️ مضر یاد کرنے کی ترکیب:</strong><br/>
+        الائچی <span class="mn-highlight">گرم اور خشک</span> ہے — پھیپھڑے پہلے سے نازک عضو ہیں، گرمی و خشکی انہیں <span class="mn-highlight">مزید سکھا دیتی ہے</span>۔<br/>
+        اسی لیے پھیپھڑوں کے مریض سے بچائیں۔<br/>
+        <em>مصلح: کتیرا اور طباشیر — یہ دونوں ٹھنڈے و تر ہیں — گرمی خشکی کا توازن بناتے ہیں۔</em>
+      </div>
+
+      <div class="mn-visual" style="margin-top:8px; border-right-color: #b39ddb;">
+        <strong>🔄 بدل یاد کریں — ایک ہی خاندان:</strong><br/>
+        ہیل کلاں (بڑی الائچی) اسی خاندان کی بڑی بہن ہے — جب چھوٹی نہ ہو تو بڑی لو۔<br/>
+        حب بلسان اور کبابہ بھی اسی طرح <span class="mn-highlight">خوشبودار، گرم اور ہاضم</span> ہیں — اس لیے بدل ہیں۔
+      </div>
+    </div>
+
+    <!-- Hook Grid -->
+    <div class="section sec-mnemonic">
+      <div class="section-title">🪝 فوری یاد کرنے کے اشارے</div>
+      <div class="hook-grid">
+        <div class="hook-item" style="background:#fff8e1;border:1.5px solid #ffd54f;">
+          <div style="font-size:1.5rem">🌿</div>
+          <div><strong>سبز چھلکا</strong><br/>باہر سبز = چھوٹی الائچی</div>
+        </div>
+        <div class="hook-item" style="background:#e8f4fd;border:1.5px solid #90caf9;">
+          <div style="font-size:1.5rem">💨</div>
+          <div><strong>گیس + دل</strong><br/>دونوں کا علاج</div>
+        </div>
+        <div class="hook-item" style="background:#e9f7ef;border:1.5px solid #82c9a0;">
+          <div style="font-size:1.5rem">🤢</div>
+          <div><strong>متلی دور</strong><br/>نفع خاص — غثیان</div>
+        </div>
+        <div class="hook-item" style="background:#fde8e6;border:1.5px solid #f5a0a0;">
+          <div style="font-size:1.5rem">🫁</div>
+          <div><strong>پھیپھڑے بچیں</strong><br/>یہ ان کو نقصان دے</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end panel-hk -->
+
+
+  <!-- ════════════════════════════════════════
+       PANEL 2 — ہیل کلاں (بڑی الائچی)
+  ════════════════════════════════════════ -->
+  <div class="advia-panel" id="panel-hkl">
+
+    <!-- Identity -->
+    <div class="id-card" style="background: linear-gradient(135deg, #fff0f0, #fde8e8); border-color: #c0392b;">
+      <div class="drug-name" style="border-color:#c0392b;">ہیل کلاں 🌺</div>
+      <div class="id-grid">
+        <div class="id-item">
+          <span class="lbl">فارسی</span>
+          <span class="val">ہیل کلاں</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">ہندی / گجراتی</span>
+          <span class="val">بڑی الائچی / موٹی الائچی</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">عربی</span>
+          <span class="val">قاقلہ کبار</span>
+        </div>
+        <div class="id-item">
+          <span class="lbl">سندھی</span>
+          <span class="val">پھوٹا وڑا</span>
+        </div>
+        <div class="id-item full">
+          <span class="lbl">سائنسی نام</span>
+          <span class="val">Amomum subulatum Roxb — خاندان: Scitaminaceae</span>
+        </div>
+        <div class="id-item full">
+          <span class="lbl">انگریزی</span>
+          <span class="val">Ceylon Cardamom / Greater Cardamom</span>
+        </div>
+        <div class="id-item full">
+          <span class="lbl">سنسکرت</span>
+          <span class="val">اِلابرہن · اُپاکنچیکا</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ماہیت -->
+    <div class="section sec-mazaj" style="border-color:#c0392b;">
+      <div class="section-title">🌺 ماہیت (شناخت)</div>
+      <div class="section-body">
+        درخت کا <strong>پھل</strong> ہے۔ باہر کا چھلکا <span style="color:#c0392b;font-weight:700">سرخ سیاہی مائل</span> ہوتا ہے، اندر <span style="color:#333;font-weight:700">سیاہ تخم</span> بھرے ہیں — ذائقہ <em>تلخ، تیز اور خوشبودار</em>۔
+      </div>
+    </div>
+
+    <!-- مزاج -->
+    <div class="section sec-mazaj">
+      <div class="section-title">🌡️ مزاج</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-amber">🔥 گرم — درجہ دوم</span>
+          <span class="pill pill-amber">🏜️ خشک — درجہ دوم</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- افعال -->
+    <div class="section sec-afaal">
+      <div class="section-title">⚙️ افعال</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-green">👄 مطیب دہن</span>
+          <span class="pill pill-green">🫄 مقوی معدہ</span>
+          <span class="pill pill-green">🍽️ ہاضم</span>
+          <span class="pill pill-green">💨 کاسر ریاح</span>
+        </div>
+        <p style="font-size:0.82rem;margin-top:8px;color:#555;">
+          ⚡ <strong>نوٹ:</strong> ہیل کلاں میں مفرح و مقوی قلب اور مسکن کا ذکر نہیں — یہ ہیل خورد سے فرق ہے۔
+        </p>
+      </div>
+    </div>
+
+    <!-- استعمال -->
+    <div class="section sec-istemal">
+      <div class="section-title">💊 استعمال</div>
+      <div class="section-body">
+        <ol class="step-list">
+          <li><strong>گرم مسالہ</strong> کا لازمی جز ہے — نانخورس (نان، روٹی) میں بکثرت ڈالیں۔</li>
+          <li>بعض لوگ چھوٹی الائچی کی جگہ <strong>خوشبوئے دہن</strong> کے لیے چباتے ہیں۔</li>
+          <li><strong>ضعف معدہ، ضعف ہضم، نفخ، درد شکم</strong> میں بطور دوا استعمال۔</li>
+          <li>مقوی معدہ <strong>سفوفات اور معجونوں</strong> میں شامل کی جاتی ہے۔</li>
+          <li><strong>اسہال</strong> روکتی ہے۔</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- نفع خاص -->
+    <div class="section sec-nafa">
+      <div class="section-title">⭐ نفع خاص</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-green">✅ حابس اسہال (دست روکے)</span>
+          <span class="pill pill-green">✅ دافع غشیان (غشی دور کرے)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- مضر -->
+    <div class="section sec-muzir">
+      <div class="section-title">⚠️ مضر</div>
+      <div class="section-body">
+        <span class="pill pill-red">🫀 آنتوں کے لیے مضر</span>
+      </div>
+    </div>
+
+    <!-- مصلح -->
+    <div class="section sec-musleh">
+      <div class="section-title">🩹 مصلح</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-pink">قند سفید</span>
+          <span class="pill pill-pink">کتیرا</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- بدل -->
+    <div class="section sec-badal">
+      <div class="section-title">🔄 بدل</div>
+      <div class="section-body">
+        <span class="pill pill-purple">چھوٹی الائچی (ہیل خورد)</span>
+      </div>
+    </div>
+
+    <!-- خوراک -->
+    <div class="section sec-dose">
+      <div class="section-title">⚖️ مقدار خوراک</div>
+      <div class="section-body">
+        <span class="pill pill-blue">نصف ماشہ سے ایک ماشہ</span>
+      </div>
+    </div>
+
+    <!-- مشہور مرکبات -->
+    <div class="section sec-marak">
+      <div class="section-title">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <div class="pill-row">
+          <span class="pill pill-amber">جوارش جالینوس</span>
+          <span class="pill pill-amber">جوارش آملہ بہ نسخہ خاص</span>
+          <span class="pill pill-amber">ذرور کتھ</span>
+          <span class="pill pill-amber">حب سوزاک</span>
+          <span class="pill pill-amber">حب لیموں</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- ===== MNEMONIC ===== -->
+    <div class="mnemonic-box">
+      <div class="mn-title">🧠 یاد رکھنے کے آسان طریقے</div>
+
+      <div class="mn-story">
+        <strong>🎭 رنگ سے پہچانیں:</strong><br/>
+        بڑی الائچی کا چھلکا <span class="mn-highlight">سرخ سیاہی مائل</span> ہوتا ہے —
+        جیسے کھردری، پکی عمر کی چیز۔ یہی اس کی <em>"بڑائی"</em> کی نشانی ہے۔
+      </div>
+
+      <div class="mn-visual">
+        <strong>💡 ہیل خورد سے موازنہ — فرق یاد کریں:</strong><br/>
+        <table style="width:100%;font-size:0.82rem;border-collapse:collapse;margin-top:4px;">
+          <tr>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;"><strong>ہیل خورد</strong></td>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;"><strong>ہیل کلاں</strong></td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">سبز چھلکا</td>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">سرخ چھلکا</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">قلب کو بھی فائدہ</td>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">قلب کا ذکر نہیں</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">پھیپھڑے کو نقصان</td>
+            <td style="padding:4px;border-bottom:1px solid #ffd54f;">آنتوں کو نقصان</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;">دافع غثیان (متلی)</td>
+            <td style="padding:4px;">حابس اسہال (دست)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="mn-visual" style="margin-top:8px; border-right-color: #c0392b;">
+        <strong>⚠️ مضر — منطق سے یاد کریں:</strong><br/>
+        بڑی الائچی <span class="mn-highlight">گرم اور خشک</span> ہے۔<br/>
+        آنتیں نرم و تر رہنی چاہئیں — گرمی و خشکی انہیں <span class="mn-highlight">کمزور کر دیتی ہے</span>۔<br/>
+        مصلح: قند سفید (میٹھا = تر) + کتیرا (ٹھنڈا) — توازن بحال۔
+      </div>
+
+      <div class="mn-visual" style="margin-top:8px; border-right-color: #82c9a0;">
+        <strong>🍽️ یاد کریں — گرم مسالہ:</strong><br/>
+        کھانے میں <span class="mn-highlight">گرم مسالہ</span> کیوں ڈالتے ہیں؟ — ہضم آسان کرنے کو۔<br/>
+        ہیل کلاں گرم مسالہ میں ہے کیونکہ وہ <span class="mn-highlight">ہاضم، معدہ مقوی اور کاسر ریاح</span> ہے۔<br/>
+        جو چیز کھانے میں ڈالی جاتی ہے وہی دست بھی روکتی ہے — یعنی پیٹ کا دوست ہے۔
+      </div>
+    </div>
+
+    <!-- Hook Grid -->
+    <div class="section sec-mnemonic">
+      <div class="section-title">🪝 فوری یاد کرنے کے اشارے</div>
+      <div class="hook-grid">
+        <div class="hook-item" style="background:#fff0f0;border:1.5px solid #f5a0a0;">
+          <div style="font-size:1.5rem">🔴</div>
+          <div><strong>سرخ چھلکا</strong><br/>باہر سرخ = بڑی الائچی</div>
+        </div>
+        <div class="hook-item" style="background:#fff8e1;border:1.5px solid #ffd54f;">
+          <div style="font-size:1.5rem">🍛</div>
+          <div><strong>گرم مسالہ</strong><br/>کھانے میں استعمال</div>
+        </div>
+        <div class="hook-item" style="background:#e9f7ef;border:1.5px solid #82c9a0;">
+          <div style="font-size:1.5rem">🚿</div>
+          <div><strong>دست روکے</strong><br/>نفع خاص — حابس اسہال</div>
+        </div>
+        <div class="hook-item" style="background:#fde8e6;border:1.5px solid #f5a0a0;">
+          <div style="font-size:1.5rem">🪱</div>
+          <div><strong>آنتیں بچیں</strong><br/>ان کو نقصان دے</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end panel-hkl -->
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(id) {
+    // hide all panels
+    document.querySelectorAll('.advia-panel').forEach(p => p.classList.remove('active'));
+    // deactivate all btns
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // show target
+    document.getElementById('panel-' + id).classList.add('active');
+    // activate btn
+    const btns = document.querySelectorAll('.tab-btn');
+    const map = { hk: 0, hkl: 1 };
+    btns[map[id]].classList.add('active');
+    // smooth scroll to top of main
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
