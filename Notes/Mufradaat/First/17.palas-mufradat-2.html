@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات – پلاس پاپڑہ، گل ٹیسو، کمرکس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #f5f0e8;
+      color: #2c1a0e;
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #b5482e 0%, #7a2e1a 100%);
+      color: #fff;
+      text-align: center;
+      padding: 22px 16px 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    header h1 { font-size: 1.6rem; letter-spacing: 1px; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.88; margin-top: 4px; }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 3px solid #d4c9a8;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: #eee8d5;
+      border: 2px solid #c4b99a;
+      color: #3d2b1a;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #7a2e1a; color: #fff; border-color: #7a2e1a; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 16px 14px 30px; }
+
+    .drug-section { display: none; }
+    .drug-section.active { display: block; }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      color: #fff;
+    }
+    .drug-1 .hero-card { background: linear-gradient(135deg, #e8453d, #a8281c); }
+    .drug-2 .hero-card { background: linear-gradient(135deg, #e8893a, #b5601a); }
+    .drug-3 .hero-card { background: linear-gradient(135deg, #8b5cd6, #5c2d91); }
+
+    .hero-card .drug-name-urdu { font-size: 2.1rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-card .drug-name-en { font-size: 0.82rem; opacity: 0.88; direction: ltr; font-family: Georgia, serif; }
+    .hero-card .drug-name-bn { font-size: 0.78rem; opacity: 0.78; font-family: Georgia, serif; }
+    .hero-card .family-badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 14px; font-size: 0.75rem;
+      margin-top: 8px; font-family: Georgia, serif;
+    }
+
+    .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .name-chip {
+      background: #fff; border-radius: 12px; padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 2px;
+    }
+    .name-chip .lang { font-size: 0.7rem; color: #888; font-weight: 600; }
+    .name-chip .val { font-size: 0.95rem; color: #2c1a0e; font-weight: 600; }
+
+    .info-card {
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-right: 5px solid #ccc;
+    }
+    .drug-1 .info-card { border-right-color: #e8453d; }
+    .drug-2 .info-card { border-right-color: #e8893a; }
+    .drug-3 .info-card { border-right-color: #8b5cd6; }
+
+    .info-card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .info-card h2 .icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .drug-1 .info-card h2 .icon { background: #e8453d; }
+    .drug-2 .info-card h2 .icon { background: #e8893a; }
+    .drug-3 .info-card h2 .icon { background: #8b5cd6; }
+    .info-card p { color: #3a2a1a; font-size: 0.97rem; line-height: 2.1; }
+
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .tag { border-radius: 20px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    .drug-1 .tag { background: #fbe2e0; color: #9a2418; border: 1px solid #f0aca6; }
+    .drug-2 .tag { background: #faecd9; color: #9a5a14; border: 1px solid #edc48a; }
+    .drug-3 .tag { background: #ece2f9; color: #5c2d91; border: 1px solid #c9a8ed; }
+
+    .highlight-box { border-radius: 12px; padding: 13px 15px; margin-top: 10px; font-size: 0.93rem; line-height: 2; }
+    .highlight-green  { background: #e8f5e9; border-right: 4px solid #4a7c59; color: #1b4d2e; }
+    .highlight-yellow { background: #fff8e1; border-right: 4px solid #f9a825; color: #5d3e00; }
+    .highlight-red    { background: #ffebee; border-right: 4px solid #c62828; color: #7a0000; }
+    .highlight-blue   { background: #e3f2fd; border-right: 4px solid #1565c0; color: #0d3b73; }
+    .highlight-brown  { background: #f3e9d6; border-right: 4px solid #7a5c2e; color: #3d2a0e; }
+    .highlight-purple { background: #ede7f6; border-right: 4px solid #6a1b9a; color: #4a0080; }
+
+    .mazaj-badge {
+      display: inline-block; border-radius: 25px; padding: 8px 22px;
+      font-size: 1rem; font-weight: 700; color: #fff; margin-top: 8px;
+    }
+    .drug-1 .mazaj-badge { background: linear-gradient(135deg, #e8453d, #a8281c); }
+    .drug-2 .mazaj-badge { background: linear-gradient(135deg, #1565c0, #0d3b73); }
+    .drug-3 .mazaj-badge { background: linear-gradient(135deg, #8b5cd6, #5c2d91); }
+
+    .quick-summary {
+      background: linear-gradient(135deg, #fefefe, #fdf6e3);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 2px dashed #d4c9a8;
+    }
+    .quick-summary h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px dotted #d4c9a8; font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .s-label { color: #888; font-weight: 600; }
+    .summary-row .s-val { font-weight: 700; color: #2c1a0e; }
+
+    .chem-list { list-style: none; padding: 0; }
+    .chem-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dotted #e0d8c8;
+      font-size: 0.93rem; line-height: 1.8;
+    }
+    .chem-list li:last-child { border-bottom: none; }
+    .chem-list .num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff; flex-shrink: 0; margin-top: 4px;
+    }
+    .drug-1 .chem-list .num { background: #e8453d; }
+    .drug-2 .chem-list .num { background: #e8893a; }
+    .drug-3 .chem-list .num { background: #8b5cd6; }
+
+    .murakkab-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .murakkab-chip { border-radius: 10px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+    .drug-1 .murakkab-chip { background: #fbe2e0; color: #9a2418; }
+    .drug-2 .murakkab-chip { background: #faecd9; color: #9a5a14; }
+    .drug-3 .murakkab-chip { background: #ece2f9; color: #5c2d91; }
+
+    .warning-card {
+      background: #fff3cd; border-right: 5px solid #ff8800;
+      border-radius: 12px; padding: 13px 15px; font-size: 0.92rem;
+      line-height: 2; color: #5d3e00;
+    }
+    .warning-card strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    .memory-tip {
+      background: linear-gradient(135deg, #fff9c4, #fff3e0);
+      border-radius: 14px; padding: 14px 15px; margin-top: 6px;
+      border: 2px solid #ffe082; font-size: 0.88rem; color: #4a3000; line-height: 2;
+    }
+    .memory-tip .tip-title { font-weight: 700; font-size: 0.92rem; color: #e65100; margin-bottom: 4px; }
+
+    .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; font-family: sans-serif; }
+
+    /* ===== COMPARISON BOX ===== */
+    .compare-box {
+      background: #f5f0e8;
+      border-radius: 18px; padding: 20px 14px 24px;
+      margin-bottom: 22px;
+    }
+    .compare-box .cb-title {
+      font-size: 1.25rem; font-weight: 700; text-align: center;
+      margin-bottom: 16px; color: #2c1a0e; direction: rtl;
+    }
+    .cb-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .cb-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      background: #7a2e1a;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+    }
+    .cb-header span {
+      color: #fff; font-weight: 700; font-size: 1rem;
+      text-align: center;
+    }
+    .cb-header span:first-child { text-align: right; }
+    .cb-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+      padding: 13px 10px;
+      direction: rtl;
+      gap: 4px;
+      border-bottom: 1px solid #ede8d8;
+      align-items: center;
+    }
+    .cb-row:last-child { border-bottom: none; }
+    .cb-row:nth-child(even) { background: #f9f5ec; }
+    .cb-row span { font-size: 0.9rem; text-align: center; line-height: 1.8; color: #2c1a0e; }
+    .cb-row .cb-name { text-align: right; font-weight: 700; font-size: 1.02rem; color: #5c2010; }
+
+    @media (max-width: 500px) {
+      body { font-size: 15px; }
+      .names-grid { grid-template-columns: 1fr; }
+      .hero-card .drug-name-urdu { font-size: 1.8rem; }
+      header h1 { font-size: 1.35rem; }
+      .tab-btn { font-size: 0.88rem; padding: 7px 14px; }
+      .cb-row span, .cb-header span { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showDrug('drug1', this)">🌰 پلاس پاپڑہ</button>
+  <button class="tab-btn" onclick="showDrug('drug2', this)">🌸 گل ٹیسو</button>
+  <button class="tab-btn" onclick="showDrug('drug3', this)">💎 کمرکس</button>
+</div>
+
+<div class="container">
+
+  <!-- ===== COMPARISON BOX ===== -->
+  <div class="compare-box">
+    <div class="cb-title">📋 تقابلی جدول – فوری دہرائی</div>
+    <div class="cb-card">
+      <div class="cb-header">
+        <span>نام</span>
+        <span>مزاج</span>
+        <span>نفع خاص</span>
+        <span>مضر</span>
+        <span>خوراک</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">پلاس پاپڑہ</span>
+        <span>گرم خشک (۳)</span>
+        <span>قاتلِ دیدان</span>
+        <span>امعاء کو</span>
+        <span>۲ رتی - ۱ ماشہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">گل ٹیسو</span>
+        <span>سرد خشک (۱)</span>
+        <span>مدر بول و حیض</span>
+        <span>سرد مزاج کو</span>
+        <span>۷ ماشہ - ۱ تولہ</span>
+      </div>
+      <div class="cb-row">
+        <span class="cb-name">کمرکس</span>
+        <span>گرم خشک (۲)</span>
+        <span>حابسِ سیلان الرحم</span>
+        <span>سدہ پیدا کرے</span>
+        <span>۱ سے ۳ ماشہ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRUG 1: پلاس پاپڑہ ===== -->
+  <div id="drug1" class="drug-section drug-1 active">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">پلاس پاپڑہ</div>
+      <div class="drug-name-en">Butea Seed</div>
+      <div class="drug-name-bn">B.N.: Butea frondosa Roxb</div>
+      <div class="family-badge">Family: Papilionaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥🔥 گرم و خشک – درجہ سوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">قاتل و مخرجِ دیدانِ شکم</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۲ رتی سے ۱ ماشہ تک</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">عرق گلاب</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">رائی</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">امعاء کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">سندھی</span><span class="val">چھاچھرو</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">تخم ڈھاک، تخم پلاس</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">پلاس پاپڑہ، ڈھاک کے بیج</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">پلاش بیج</span></div>
+        <div class="name-chip"><span class="lang">گجراتی</span><span class="val">خاکرا</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌳</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-green">
+        🌳 <strong>درخت:</strong> پلاس/ڈھاک مشہور درخت ہے<br>
+        🍃 پتے: برگد جیسے مگر زیادہ گول، سخت، کھردرے – ہر شاخ میں ۳ پتے<br>
+        🌺 پھول: سرخ، نہایت خوشبودار
+      </div>
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🌲 <strong>پورا درخت کام آتا ہے:</strong><br>
+        گوند = چینا گوند / کمرکس<br>
+        پھول = گل پلاس / گل ٹیسو<br>
+        بیج = پلاس پاپڑہ / تخم ڈھاک
+      </div>
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🌰 <strong>بیج (دواءً مستعمل):</strong><br>
+        • پیسے کے برابر، گول، باریک، ہلکے<br>
+        • چھلکا: سرخی مائل زرد<br>
+        • مغز: سفید مائل بہ زردی<br>
+        • ذائقہ: <strong>قدرے تلخ</strong>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد کریں</div>
+        "گول + پیسے برابر + باہر زرد سرخی + اندر سفید زرد + ہلکا تلخ = پلاس پاپڑہ!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥🔥 گرم و خشک – درجہ سوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">کاسرِ ریاح</span>
+        <span class="tag">قاتلِ کرمِ شکم</span>
+        <span class="tag">دافعِ تپِ ربع</span>
+        <span class="tag">جالی و مقرح</span>
+        <span class="tag">تریاقِ عقرب و مارگزیدہ</span>
+        <span class="tag">محللِ اورام</span>
+        <span class="tag">مدرِ بول</span>
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 ترتیب یاد کریں</div>
+        کاسرِ ریاح ← قاتلِ دیدان ← دافعِ تپِ ربع ← جالی ← مدرِ بول
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-green">
+        🪱 <strong>پیٹ کے کیڑے (نفع خاص):</strong><br>
+        اکیلے یا دیگر ادویہ کے ساتھ جوشاندہ یا سفوف بنا کر دیں
+      </div>
+
+      <div class="highlight-box highlight-yellow" style="margin-top:10px;">
+        🤒 <strong>تپِ ربع (چوتھے دن کا بخار):</strong><br>
+        مغزِ کرنجوہ ہم وزن ملا کر گولیاں بنائیں، دورہ سے پہلے کھلائیں – خصوصاً مسہل سے تنقیہ کے بعد
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🧴 <strong>جلدی امراض (جالی و مقرح):</strong><br>
+        قوباء (داد) پر طلاء – زخم بنا کر فاسد مواد بہا دیتا ہے<br>
+        👁️ بیاضِ چشم بھی دور کرتا ہے
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        💪 <strong>ضعفِ باہ:</strong><br>
+        روغن نکال کر (پاتال جنتر سے) عضوِ مخصوص پر طلاء
+      </div>
+
+      <div class="highlight-box highlight-red" style="margin-top:10px;">
+        🐍 <strong>سانپ/بچھو کا زہر:</strong><br>
+        کھلانے اور لیپ – دونوں طرح استعمال
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"پلاس پاپڑہ = پیٹ کے کیڑوں کا دشمن"</strong><br>
+        کیڑے سے بخار – بخار سے داد – داد سے زہر = ہر جگہ پلاس پاپڑہ!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🚨 امعاء کے لیے مضر</strong>
+        زیادہ استعمال آنتوں کو نقصان پہنچا سکتا ہے۔<br>
+        ✅ مصلح: عرق گلاب کے ساتھ دیں
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🔬</span> کیمیاوی اجزاء</h2>
+      <ul class="chem-list">
+        <li><span class="num">۱</span> <strong>Butin</strong> – Glucoside</li>
+        <li><span class="num">۲</span> <strong>Butein</strong> – Glucoside</li>
+        <li><span class="num">۳</span> <strong>Butrin</strong> – Glucoside</li>
+        <li><span class="num">۴</span> تیل اور رال</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">حب دیدان</span>
+      </div>
+    </div>
+
+  </div><!-- /drug1 -->
+
+  <!-- ===== DRUG 2: گل ٹیسو ===== -->
+  <div id="drug2" class="drug-section drug-2">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">گل ٹیسو</div>
+      <div class="drug-name-en">Butea Flower | Flame of the Forest</div>
+      <div class="drug-name-bn">B.N.: Butea frondosa Roxb / B. monosperma Kuntze</div>
+      <div class="family-badge">Family: Papilionaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">❄️ سرد و خشک – درجہ اول</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مدرِ بول و حیض</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۷ ماشہ سے ایک تولہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">نمک اور پودینہ</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">گل بابونہ</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">سرد مزاج والوں کے لیے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">بوتیہ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">پلاس کے پھول، ڈھاک کے پھول</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">پلاس</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">گل ٹیسو</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">پلاشہ، برہمہ ورکشا</span></div>
+        <div class="name-chip"><span class="lang">تیلگو</span><span class="val">پلاسمو</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌸</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-yellow">
+        🌸 گل ٹیسو دراصل ڈھاک کے درخت کے پھول ہیں<br>
+        🎨 رنگ: نارنجی، سرخی مائل<br>
+        ✨ خوبصورت پھول
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد کریں</div>
+        "آگ جیسا نارنجی رنگ، مگر تاثیر برف جیسی ٹھنڈی – سرد و خشک = گل ٹیسو!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">❄️ سرد و خشک – درجہ اول</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">محلل</span>
+        <span class="tag">رادع</span>
+        <span class="tag">مدرِ بول و حیض</span>
+        <span class="tag">قابض</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-blue">
+        💧 <strong>ورم و درد (محلل + رادع + مدر):</strong><br>
+        ورمِ مثانہ، ورمِ رحم، عسرالبول، احتباسِ بول، ورمِ خصیہ میں<br>
+        جوشاندہ سے نطول (سینکائی) کریں، ثفل اوپر باندھیں
+      </div>
+
+      <div class="highlight-box highlight-green" style="margin-top:10px;">
+        🚿 <strong>سوزاک و اسہال (قابض):</strong><br>
+        خیساندہ یا سفوف بنا کر استعمال کرائیں
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"گل ٹیسو = پیشاب کا پھول"</strong><br>
+        ورم سے پیشاب – پیشاب سے حیض – سوزاک سے اسہال = سب میں گل ٹیسو!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>❄️ سرد مزاج والوں کے لیے مضر</strong>
+        سرد مزاج رکھنے والوں کو احتیاط سے دیں۔<br>
+        ✅ مصلح: نمک اور پودینہ
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">آبزن برائے احتباسِ بول</span>
+        <span class="murakkab-chip">مطبوخ محلل</span>
+      </div>
+    </div>
+
+  </div><!-- /drug2 -->
+
+  <!-- ===== DRUG 3: کمرکس ===== -->
+  <div id="drug3" class="drug-section drug-3">
+
+    <div class="hero-card">
+      <div class="drug-name-urdu">کمرکس (پلاش گوند)</div>
+      <div class="drug-name-en">Bengal Kino | Flame of the Forest Gum</div>
+      <div class="drug-name-bn">B.N.: Butea frondosa Roxb / Butea monosperma (Lam.) Taub.</div>
+      <div class="family-badge">Family: Papilionaceae / Fabaceae</div>
+    </div>
+
+    <div class="quick-summary">
+      <h2>⚡ ایک نظر میں</h2>
+      <div class="summary-row"><span class="s-label">مزاج</span><span class="s-val">🔥 گرم و خشک – درجہ دوم</span></div>
+      <div class="summary-row"><span class="s-label">نفع خاص</span><span class="s-val">مقویِ کمر و حابسِ سیلان الرحم</span></div>
+      <div class="summary-row"><span class="s-label">مقدار خوراک</span><span class="s-val">۱ ماشہ سے ۳ ماشہ</span></div>
+      <div class="summary-row"><span class="s-label">مصلح</span><span class="s-val">روغنِ گائے میں بریاں، کثیرا و شکر</span></div>
+      <div class="summary-row"><span class="s-label">بدل</span><span class="s-val">گوند ڈھاک، گوند کیکر، دم الاخوین</span></div>
+      <div class="summary-row"><span class="s-label">مضر</span><span class="s-val">شدید قابض – سدہ پیدا کر سکتا ہے</span></div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌍</span> مختلف زبانوں میں نام</h2>
+      <div class="names-grid">
+        <div class="name-chip"><span class="lang">عربی</span><span class="val">صمغ البوتیہ</span></div>
+        <div class="name-chip"><span class="lang">ہندی</span><span class="val">کمرکس، پلاس کی گوند</span></div>
+        <div class="name-chip"><span class="lang">بنگالی</span><span class="val">پلاس گوند</span></div>
+        <div class="name-chip"><span class="lang">فارسی</span><span class="val">چنیا گوند، گوند پلاش</span></div>
+        <div class="name-chip"><span class="lang">سنسکرت</span><span class="val">پلاشہ نریاسا</span></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💎</span> ماہیت – پہچان</h2>
+      <div class="highlight-box highlight-purple">
+        💎 کمرکس دراصل ڈھاک کے درخت کا گوند ہے<br>
+        🎨 رنگ: چمکدار، گہرا سرخی مائل سیاہ یا ارغوانی<br>
+        💧 شکل: چھوٹے ٹکڑے یا آنسوؤں جیسی<br>
+        👅 ذائقہ: <strong>نہایت کسیلا</strong> – چبانے پر دانتوں سے چپک جائے
+      </div>
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد کریں</div>
+        "ارغوانی/سیاہ رنگ + آنسو جیسی شکل + نہایت کسیلا + دانتوں سے چپکے = کمرکس!"
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">🌡️</span> مزاج</h2>
+      <div class="mazaj-badge">🔥 گرم و خشک – درجہ دوم</div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚡</span> افعال</h2>
+      <div class="tag-grid">
+        <span class="tag">قابض</span>
+        <span class="tag">حابسِ الدم</span>
+        <span class="tag">مغلظِ منی</span>
+        <span class="tag">مقویِ اعصاب و کمر</span>
+        <span class="tag">مجفف</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">💊</span> استعمال</h2>
+
+      <div class="highlight-box highlight-purple">
+        🤰 <strong>امراضِ رحم و نسواں (نفع خاص):</strong><br>
+        سیلان الرحم، کثرتِ حیض، زچگی کے بعد رحم کی رطوبتیں خشک کرنے اور کمر مضبوط کرنے کے لیے سفوف یا معجون میں
+      </div>
+
+      <div class="highlight-box highlight-blue" style="margin-top:10px;">
+        💪 <strong>ضعفِ باہ و جریان:</strong><br>
+        مردانہ کمزوری اور جریان (منی کی رقت) دور کرنے کے لیے مغلظِ منی کے طور پر
+      </div>
+
+      <div class="highlight-box highlight-brown" style="margin-top:10px;">
+        🤢 <strong>پرانے اسہال و پیچش:</strong><br>
+        روکنے کے لیے سفوف دیا جاتا ہے
+      </div>
+
+      <div class="memory-tip" style="margin-top:10px;">
+        <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+        <strong>"کمرکس = کمر کا محافظ"</strong><br>
+        لفظ "کمر" خود نام میں چھپا ہے – کمر کو طاقت دے، رحم کی رطوبتیں روکے، اسہال بند کرے!
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">⚠️</span> مضر – احتیاط</h2>
+      <div class="warning-card">
+        <strong>🚨 شدید قابض – سدہ کا خطرہ</strong>
+        امعاء کے لیے ثقیل ہے، سدہ پیدا کر سکتا ہے۔<br>
+        ✅ مصلح: روغنِ گائے میں بریاں کرنا یا کثیرا اور شکر شامل کرنا
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2><span class="icon">📜</span> مشہور مرکبات</h2>
+      <div class="murakkab-grid">
+        <span class="murakkab-chip">سفوف سیلان الرحم</span>
+        <span class="murakkab-chip">معجون موصلی پاک</span>
+        <span class="murakkab-chip">معجون سپاری پاک</span>
+        <span class="murakkab-chip">پنجیری</span>
+      </div>
+    </div>
+
+  </div><!-- /drug3 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function showDrug(id, btn) {
+    document.querySelectorAll('.drug-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

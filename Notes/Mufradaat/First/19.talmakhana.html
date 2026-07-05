@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مفردات - ادویہ مفردہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f6f1e7;
+    --card-bg: #ffffff;
+    --ink: #2e2a24;
+    --accent: #8a5a3b;       /* warm terracotta-brown */
+    --accent-dark: #6b4226;
+    --accent-light: #efe0cf;
+    --soft: #d9c7a8;
+    --highlight: #f4dcb0;
+    --danger: #b5483c;
+    --good: #4f7a5a;
+    --line: #e3d6bf;
+    --shadow: 0 4px 14px rgba(120,90,50,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Nastaliq Urdu", serif;
+    overflow-x:hidden;
+  }
+  ::-webkit-scrollbar{ width:0px; height:0px; background:transparent; }
+  *{ scrollbar-width:none; -ms-overflow-style:none; }
+
+  header{
+    padding:22px 16px 18px;
+    text-align:center;
+    background: linear-gradient(180deg, var(--accent-light), var(--bg));
+    border-bottom:2px solid var(--soft);
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.8em;
+    color:var(--accent-dark);
+    font-weight:700;
+  }
+  header p{
+    margin:0;
+    font-size:1em;
+    color:var(--accent);
+    opacity:0.85;
+  }
+
+  .container{
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 12px 30px;
+  }
+
+  /* Comparison table */
+  .compare-wrap{
+    margin:18px 0 26px;
+  }
+  .compare-wrap h2{
+    text-align:center;
+    color:var(--accent-dark);
+    font-size:1.25em;
+    margin-bottom:10px;
+  }
+  .table-scroll{
+    overflow-x:auto;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card-bg);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    font-size:0.92em;
+  }
+  thead th{
+    background:var(--accent-dark);
+    color:#fff;
+    padding:10px 6px;
+    text-align:center;
+    font-weight:700;
+  }
+  tbody td{
+    padding:9px 6px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){ background:var(--accent-light); }
+  tbody td:first-child{
+    font-weight:700;
+    color:var(--accent-dark);
+  }
+
+  /* Tabs */
+  .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .tab-btn{
+    background:var(--card-bg);
+    border:2px solid var(--soft);
+    color:var(--accent-dark);
+    padding:8px 16px;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:1em;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .tab-btn.active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+  }
+
+  .herb{
+    display:none;
+    background:var(--card-bg);
+    border-radius:14px;
+    padding:18px 16px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    animation:fadeIn .3s ease;
+  }
+  .herb.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .herb-title{
+    text-align:center;
+    margin-bottom:4px;
+  }
+  .herb-title h2{
+    margin:0;
+    font-size:1.6em;
+    color:var(--accent-dark);
+  }
+  .botanical{
+    text-align:center;
+    direction:ltr;
+    font-family: 'Times New Roman', serif;
+    color:var(--accent);
+    font-size:0.85em;
+    margin-bottom:14px;
+    line-height:1.6;
+  }
+
+  .names-box{
+    background:var(--accent-light);
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:16px;
+    font-size:0.95em;
+  }
+  .names-box div{ margin:3px 0; }
+  .names-box b{ color:var(--accent-dark); }
+
+  /* Outline / tree section */
+  .section{
+    margin-bottom:14px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .section-head{
+    background:var(--accent-light);
+    color:var(--accent-dark);
+    padding:9px 14px;
+    font-weight:700;
+    font-size:1.08em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-body{
+    padding:10px 16px 12px;
+    font-size:1em;
+    line-height:2;
+  }
+  .section-body ul{
+    margin:0;
+    padding-inline-start:22px;
+  }
+  .section-body li{
+    margin-bottom:6px;
+  }
+  .section-body li::marker{
+    color:var(--accent);
+  }
+  .sub-list{
+    margin-top:4px;
+    padding-inline-start:20px;
+    border-inline-start:2px dashed var(--soft);
+  }
+
+  /* highlight pill row for نفع خاص / مضر / مزاج etc */
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:14px 0;
+  }
+  .pill{
+    flex:1 1 140px;
+    background:var(--highlight);
+    border-radius:10px;
+    padding:8px 10px;
+    text-align:center;
+    font-size:0.92em;
+  }
+  .pill.danger{ background:#f3d9d4; }
+  .pill.good{ background:#dcebe0; }
+  .pill b{ display:block; color:var(--accent-dark); font-size:0.85em; margin-bottom:2px; }
+
+  /* concept map / mind tree */
+  .map{
+    margin-top:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .map-root{
+    background:var(--accent-dark);
+    color:#fff;
+    padding:8px 18px;
+    border-radius:10px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .map-branches{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+  }
+  .map-node{
+    background:var(--card-bg);
+    border:2px solid var(--accent);
+    border-radius:10px;
+    padding:8px 10px;
+    font-size:0.88em;
+    text-align:center;
+    min-width:90px;
+    flex:1 1 100px;
+    position:relative;
+  }
+  .map-node:before{
+    content:"";
+    position:absolute;
+    top:-10px;
+    right:50%;
+    width:2px;
+    height:10px;
+    background:var(--soft);
+  }
+
+  .memory-tip{
+    margin-top:14px;
+    background:#fff8e8;
+    border-inline-start:5px solid #d4a13d;
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:0.95em;
+  }
+  .memory-tip b{ color:#a3711f; }
+
+  .footer{
+    background:#2d3748;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:0.9em;
+    font-family: Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="container">
+
+  <!-- Comparison Table -->
+  <div class="compare-wrap">
+    <h2>تقابلی جدول</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>مزاج</th>
+            <th>نفع خاص</th>
+            <th>مضر</th>
+            <th>خوراک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تالمکھانہ</td>
+            <td>سرد و تر درجہ اول</td>
+            <td>مغلظ منی و مسمن بدن</td>
+            <td>نفاخ، دیر ہضم</td>
+            <td>5-7 ماشہ</td>
+          </tr>
+          <tr>
+            <td>تج</td>
+            <td>گرم و خشک درجہ دوم</td>
+            <td>مقوی معدہ و جگر</td>
+            <td>گردے</td>
+            <td>2-3 ماشہ</td>
+          </tr>
+          <tr>
+            <td>تخم بالنگا</td>
+            <td>سرد و تر درجہ اول</td>
+            <td>خفقان و ضعف قلب</td>
+            <td>معدہ</td>
+            <td>5-7 ماشہ</td>
+          </tr>
+          <tr>
+            <td>تخم سرس</td>
+            <td>گرم و خشک درجہ دوم</td>
+            <td>مغلظ منی و مصفیٰ خون</td>
+            <td>گرم مزاج و معدہ</td>
+            <td>3-5 ماشہ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="talmakhana">تالمکھانہ</button>
+    <button class="tab-btn" data-tab="taj">تج</button>
+    <button class="tab-btn" data-tab="balanga">تخم بالنگا</button>
+    <button class="tab-btn" data-tab="sars">تخم سرس</button>
+  </div>
+
+  <!-- ===================== تالمکھانہ ===================== -->
+  <div class="herb active" id="talmakhana">
+    <div class="herb-title"><h2>تالمکھانہ</h2></div>
+    <div class="botanical">B.N.: Asteracantha longifolia Ness · Family: Acanthaceae</div>
+
+    <div class="names-box">
+      <div><b>بنگالی:</b> کانتا کولیکا، کلیا کہارا</div>
+      <div><b>ہندی:</b> تالمکھانہ</div>
+      <div><b>مراٹھی:</b> کولا سنڈا</div>
+      <div><b>سنسکرت:</b> ایکچھورک، اکشو گندھا</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">🌱 ماہیت</div>
+      <div class="section-body">
+        <ul>
+          <li>ایک نبات کے تخم ہیں</li>
+          <li>کنجد/تلوں سے ملتے جلتے، مگر چھوٹے</li>
+          <li>رنگ خاکی</li>
+          <li>مزہ: پھیکا، لعابی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <div class="pill"><b>مزاج</b>سرد و تر، درجہ اول</div>
+      <div class="pill good"><b>نفع خاص</b>ممسک، مغلظ منی</div>
+      <div class="pill danger"><b>مضر</b>نفاخ، دیر ہضم</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">⚙️ افعال</div>
+      <div class="section-body">
+        <ul>
+          <li>مقوی باہ</li>
+          <li>مغلظ منی</li>
+          <li>مسمن بدن</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">💊 استعمال</div>
+      <div class="section-body">
+        <ul>
+          <li>زیادہ تر جریان کے لیے</li>
+          <li>کثرت احتلام کو زائل کرنے کے لیے</li>
+          <li>رقت منی کو زائل کرنے کے لیے</li>
+          <li>تنہا سفوف بنا کر دودھ کے ہمراہ</li>
+          <li>یا مناسب دواؤں کے ہمراہ معاجین بنا کر</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="map-root">تالمکھانہ</div>
+      <div class="map-branches">
+        <div class="map-node">مصلح: شہد و دودھ</div>
+        <div class="map-node">بدل: ثعلب مصری، ستاور، تودری</div>
+        <div class="map-node">خوراک: 5-7 ماشہ</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <ul>
+          <li>معجون تالمکھانہ</li>
+          <li>قرص جریان</li>
+          <li>حلوائے گھیکوار</li>
+          <li>سفوف خاص</li>
+          <li>سفوف سیلان</li>
+          <li>سفوف کشتہ قلعی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="memory-tip">
+      <b>یاد رکھنے کی ترکیب:</b> "تالمکھانہ" = منی کا محافظ۔ سرد و تر، جریان اور احتلام روکے، بدن موٹا کرے۔ لیکن ہضم میں سست۔
+    </div>
+  </div>
+
+  <!-- ===================== تج ===================== -->
+  <div class="herb" id="taj">
+    <div class="herb-title"><h2>تج</h2></div>
+    <div class="botanical">B.N.: Cinnamomum cassia Blume · Family: Lauraceae<br>E.N.: Chinese cassia / Cinnamon</div>
+
+    <div class="names-box">
+      <div><b>سندھی:</b> کیہڑو</div>
+      <div><b>فارسی:</b> تج قلمی</div>
+      <div><b>عربی:</b> سلیخہ، قرفہ</div>
+      <div><b>ہندی:</b> تج</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">🌱 ماہیت</div>
+      <div class="section-body">
+        <ul>
+          <li>ایک درخت کی چھال ہے</li>
+          <li>دار چینی کے مانند، مگر اس سے موٹی</li>
+          <li>مزہ اور بو دار چینی جیسی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <div class="pill"><b>مزاج</b>گرم و خشک، درجہ دوم</div>
+      <div class="pill good"><b>نفع خاص</b>مقوی معدہ و جگر</div>
+      <div class="pill danger"><b>مضر</b>گردے کے امراض</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">⚙️ افعال</div>
+      <div class="section-body">
+        <ul>
+          <li>کاسر ریاح</li>
+          <li>مقوی اعضائے بدن</li>
+          <li>قابض</li>
+          <li>مدر حیض</li>
+          <li>منفث بلغم</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">💊 استعمال</div>
+      <div class="section-body">
+        <ul>
+          <li>مصالحے میں شامل: خوشبو + معدے کو تقویت</li>
+          <li>اعضائے بدن خصوصاً معدہ و جگر کی تقویت کے لیے</li>
+          <li>ادرار حیض کے نسخوں میں شامل</li>
+          <li>قابض ہونے کے باعث دستوں کو بند کرنے کے لیے سفوف</li>
+          <li>نزلہ، زکام، کھانسی میں شہد کے ساتھ چٹاتے ہیں</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="map-root">تج</div>
+      <div class="map-branches">
+        <div class="map-node">مصلح: کتیرا</div>
+        <div class="map-node">بدل: دار چینی</div>
+        <div class="map-node">خوراک: 2-3 ماشہ</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <ul>
+          <li>جوارش جالینوس</li>
+          <li>جوارش عود شیریں</li>
+          <li>جوارش پودینہ ولایتی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="memory-tip">
+      <b>یاد رکھنے کی ترکیب:</b> "تج" = مصالحہ + دوا۔ گرم خشک، معدہ جگر کا دوست، گردے کا دشمن۔ موٹی دار چینی سمجھ لیں۔
+    </div>
+  </div>
+
+  <!-- ===================== تخم بالنگا ===================== -->
+  <div class="herb" id="balanga">
+    <div class="herb-title"><h2>تخم بالنگا</h2></div>
+    <div class="botanical">B.N.: Lallemantia royleana Benth · Family: Labiatae<br>E.N.: Cooling seed</div>
+
+    <div class="names-box">
+      <div><b>سندھی:</b> تخم بالا</div>
+      <div><b>فارسی:</b> تخم بالنگو، تخم بالنگا</div>
+      <div><b>ہندی:</b> بالنگا کے بیج، تخم ملنگا</div>
+      <div><b>پنجابی:</b> تخم لنگا</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">🌱 ماہیت</div>
+      <div class="section-body">
+        <ul>
+          <li>تلسی کی قسم کی نبات ہے</li>
+          <li>پتے تلسی جیسے، مگر کنارے کٹے اور نوکدار</li>
+          <li>پھول تلسی کے پھول جیسے</li>
+          <li>تخم تلسی کے تخم سے ملتے جلتے، مگر زیادہ لمبے</li>
+          <li>پانی میں بھگونے سے لعاب پیدا ہوتا ہے</li>
+          <li>ذائقہ: پھیکا، لعابدار</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <div class="pill"><b>مزاج</b>سرد و تر، درجہ اول</div>
+      <div class="pill good"><b>نفع خاص</b>خفقان و ضعف قلب</div>
+      <div class="pill danger"><b>مضر</b>معدہ کے لیے</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">⚙️ افعال</div>
+      <div class="section-body">
+        <ul>
+          <li>مفرح و مقوی قلب</li>
+          <li>لزج (چکنا/لیس دار)</li>
+          <li>قابض خفیف</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">💊 استعمال</div>
+      <div class="section-body">
+        <ul>
+          <li>مفرح و مقوی قلب ہونے کی وجہ سے:
+            <ul class="sub-list">
+              <li>خفقان دور کرنے کے لیے</li>
+              <li>وحشت دور کرنے کے لیے</li>
+              <li>ضعف قلب دور کرنے کے لیے</li>
+            </ul>
+          </li>
+          <li>قابض اور لزج ہونے کی وجہ سے:
+            <ul class="sub-list">
+              <li>اسہال دمووی میں مستعمل</li>
+              <li>زحیر میں مستعمل</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="map-root">تخم بالنگا</div>
+      <div class="map-branches">
+        <div class="map-node">مصلح: قند سفید</div>
+        <div class="map-node">بدل: تخم ریحان</div>
+        <div class="map-node">خوراک: 5-7 ماشہ</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <ul>
+          <li>خمیرہ گاؤزباں سادہ</li>
+          <li>خمیرہ گاؤزباں عنبری</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="memory-tip">
+      <b>یاد رکھنے کی ترکیب:</b> "بالنگا" = دل کا یار۔ سرد و تر، دل کو فرحت دے، لیکن معدے کا دشمن۔ لعاب دار تخم → اسہال میں قابض۔
+    </div>
+  </div>
+
+  <!-- ===================== تخم سرس ===================== -->
+  <div class="herb" id="sars">
+    <div class="herb-title"><h2>تخم سرس</h2></div>
+    <div class="botanical">B.N.: Albizia lebbeck (L.) Benth. · Family: Mimosaceae / Leguminosae<br>E.N.: Lebbeck leaved tree seeds / Flea tree seeds</div>
+
+    <div class="names-box">
+      <div><b>سندھی:</b> سرس جا بیج</div>
+      <div><b>فارسی:</b> تخم سرس، تخم سرش</div>
+      <div><b>ہندی:</b> سرس کے بیج</div>
+      <div><b>پنجابی:</b> سرینہہ دے بیج</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">🌱 ماہیت</div>
+      <div class="section-body">
+        <ul>
+          <li>سرس ایک مشہور، مضبوط تنا والا سایہ دار درخت ہے</li>
+          <li>اونچائی: تقریباً 60 سے 70 فٹ</li>
+          <li>شاخیں دور تک پھیلی ہوئی</li>
+          <li>پتے: آملہ کے پتوں جیسے، گہرے سبز، بڑے اور ملائم</li>
+          <li>پھول: ریشے دار، نرم، ہلکے سبز و زردی مائل، خوشبودار</li>
+          <li>پھلیاں: چپٹی، پتلی، زردی مائل بھوری، 8-12 انچ لمبی</li>
+          <li>ہر پھلی میں 8-10 تخم</li>
+          <li>تخم: چپٹے، سخت، بیضوی، چمکدار بھورے</li>
+          <li>دوا میں استعمال: تخم، چھال، پتے سبھی</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <div class="pill"><b>مزاج</b>گرم و خشک، درجہ دوم</div>
+      <div class="pill good"><b>نفع خاص</b>مغلظ منی و مصفیٰ خون</div>
+      <div class="pill danger"><b>مضر</b>گرم مزاج و معدہ</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">⚙️ افعال</div>
+      <div class="section-body">
+        <ul>
+          <li>مصفیٰ خون</li>
+          <li>مقوی و مغلظ منی</li>
+          <li>محلل اورام</li>
+          <li>جالی</li>
+          <li>مقوی بصر</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">💊 استعمال</div>
+      <div class="section-body">
+        <ul>
+          <li><b>امراض باہ و رقت منی:</b>
+            <ul class="sub-list">
+              <li>رقت منی اور سرعت انزال دور کرنے کے لیے</li>
+              <li>منی گاڑھی کر کے قوت باہ بڑھائے</li>
+            </ul>
+          </li>
+          <li><b>فساد خون و جلدی امراض:</b>
+            <ul class="sub-list">
+              <li>خارش، پھوڑے پھنسیاں، برص میں</li>
+              <li>سفوف یا جوشاندہ بطور اندرونی استعمال</li>
+            </ul>
+          </li>
+          <li><b>خنازیر اور اورام:</b>
+            <ul class="sub-list">
+              <li>باریک پیس کر شہد کے ساتھ معجون</li>
+              <li>زہریلے و غلیظ مادے خارج کرے</li>
+            </ul>
+          </li>
+          <li><b>امراض چشم:</b>
+            <ul class="sub-list">
+              <li>باریک پیس کر سرمے کی طرح آنکھوں میں</li>
+              <li>شب کوری، دھند، غبار چشم میں مفید</li>
+            </ul>
+          </li>
+          <li><b>نزلہ و زکام:</b>
+            <ul class="sub-list">
+              <li>باریک سفوف بطور ہلاّس سونگھنا</li>
+              <li>بند نزلہ کھل جائے</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="map-root">تخم سرس</div>
+      <div class="map-branches">
+        <div class="map-node">مصلح: روغن زرد / قند سفید</div>
+        <div class="map-node">بدل: تخم کونچ / تخم سنبھالو</div>
+        <div class="map-node">خوراک: 3-5 ماشہ</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">📋 مشہور مرکبات</div>
+      <div class="section-body">
+        <ul>
+          <li>سفوف مغلظ</li>
+          <li>معجون سرس</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="memory-tip">
+      <b>یاد رکھنے کی ترکیب:</b> "سرس" = بڑا درخت، 4 کام: منی گاڑھی کرے، خون صاف کرے، آنکھ تیز کرے، نزلہ کھولے۔ گرم خشک، گرم مزاج کو نقصان دے۔
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const tabs = document.querySelectorAll(".tab-btn");
+  const herbs = document.querySelectorAll(".herb");
+
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabs.forEach(b => b.classList.remove("active"));
+      herbs.forEach(h => h.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+</script>
+
+</body>
+</html>

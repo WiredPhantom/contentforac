@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مفردات - ادویہ مفردہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  body::-webkit-scrollbar, html::-webkit-scrollbar { display:none; }
+
+  body {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background: #f5f1e8;
+    color: #2f2a22;
+    line-height: 2;
+    padding-bottom: 10px;
+  }
+
+  /* Header */
+  header {
+    background: #6b4226;
+    color: #fbf3e1;
+    text-align: center;
+    padding: 22px 14px 18px;
+    border-bottom: 4px solid #c8973f;
+  }
+  header h1 {
+    font-size: 1.9em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 0.95em;
+    color: #e6cfa3;
+  }
+
+  /* Comparison table */
+  .table-wrap {
+    margin: 16px 10px;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #d8c9a3;
+    scrollbar-width: none;
+  }
+  .table-wrap::-webkit-scrollbar { display:none; }
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf8;
+    font-size: 0.85em;
+    min-width: 600px;
+  }
+  table.compare caption {
+    background: #c8973f;
+    color: #3a2a14;
+    font-weight: 700;
+    padding: 8px;
+    font-size: 1.05em;
+  }
+  table.compare th, table.compare td {
+    border: 1px solid #e3d6b4;
+    padding: 8px 6px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.compare thead th {
+    background: #6b4226;
+    color: #fbf3e1;
+    font-weight: 700;
+  }
+  table.compare tbody tr:nth-child(even) { background: #f7efdd; }
+  table.compare tbody tr:hover { background: #f0e2c0; }
+  table.compare td.name { font-weight: 700; color: #6b4226; white-space: nowrap; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 18px 10px 10px;
+  }
+  .tab-btn {
+    font-family: inherit;
+    background: #fffdf8;
+    border: 2px solid #c8973f;
+    color: #6b4226;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:active {
+    background: #6b4226;
+    color: #fbf3e1;
+    border-color: #6b4226;
+  }
+
+  /* Herb content */
+  .herb-panel { display:none; padding: 6px 12px 20px; max-width: 760px; margin: 0 auto; }
+  .herb-panel.active { display:block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero-card {
+    background: linear-gradient(135deg,#6b4226,#8a5a34);
+    color:#fbf3e1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  .hero-card h2 { font-size: 1.5em; margin-bottom: 6px; }
+  .hero-card .latin { font-size: 0.85em; color:#e6cfa3; font-style:italic; direction:ltr; display:block; text-align:left; }
+  .hero-card .family { font-size:0.85em; color:#e6cfa3; }
+
+  .names-box {
+    background:#fffdf8;
+    border: 1px dashed #c8973f;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.92em;
+  }
+  .names-box span.lbl { color:#6b4226; font-weight:700; }
+
+  .section {
+    background:#fffdf8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    border-right: 5px solid #c8973f;
+  }
+  .section h3 {
+    color:#6b4226;
+    font-size: 1.15em;
+    margin-bottom: 10px;
+  }
+  .section p { font-size: 0.97em; }
+
+  /* Hierarchical bullet outline */
+  .outline { list-style:none; font-size:0.95em; }
+  .outline > li {
+    position:relative;
+    padding-right: 22px;
+    margin-bottom: 8px;
+    color:#3a2a14;
+  }
+  .outline > li::before {
+    content: "◆";
+    position:absolute;
+    right:0; top:1px;
+    color:#c8973f;
+    font-size:0.8em;
+  }
+  .outline ul {
+    list-style:none;
+    margin: 6px 18px 4px 0;
+    border-right: 2px solid #e6cfa3;
+    padding-right: 14px;
+  }
+  .outline ul li {
+    position:relative;
+    padding-right: 18px;
+    margin-bottom: 6px;
+    font-size: 0.96em;
+    color:#4a3a24;
+  }
+  .outline ul li::before {
+    content: "›";
+    position:absolute;
+    right:0;
+    color:#a8651a;
+    font-weight:700;
+  }
+  .outline ul ul {
+    border-right: 2px dashed #d8c9a3;
+    margin: 4px 14px 2px 0;
+  }
+  .outline ul ul li::before { content:"·"; color:#8a5a34; }
+  .outline strong { color:#6b4226; }
+  .outline li.warn { color:#a13a1f; font-weight:700; }
+  .outline li.warn::before { content:"!"; color:#a13a1f; }
+
+  /* Flow / mapping nodes */
+  .flow-map {
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    align-items:center;
+    margin: 10px 0 4px;
+  }
+  .flow-row {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+  }
+  .flow-node {
+    background:#f7efdd;
+    border: 1.5px solid #c8973f;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.85em;
+    color:#6b4226;
+    font-weight:700;
+    text-align:center;
+    min-width: 70px;
+  }
+  .flow-node.root {
+    background:#6b4226;
+    color:#fbf3e1;
+    border-color:#6b4226;
+    font-size:0.95em;
+  }
+  .flow-node.leaf {
+    background:#fffdf8;
+    border-color:#e6cfa3;
+    color:#4a3a24;
+    font-weight:400;
+    font-size:0.82em;
+  }
+  .flow-arrow {
+    color:#c8973f;
+    font-size:1.3em;
+    line-height:1;
+    margin: 2px 0;
+  }
+
+  .highlight-box {
+    background:#fff3d6;
+    border: 1px solid #e6cfa3;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 0.95em;
+  }
+  .highlight-box .lbl { color:#a8651a; font-weight:700; }
+
+  .memory-tip {
+    background:#e9f3e6;
+    border-right: 5px solid #5b8c4a;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    font-size: 0.95em;
+  }
+  .memory-tip .lbl { color:#3f6b32; font-weight:700; display:block; margin-bottom:4px; }
+
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip {
+    background:#6b4226;
+    color:#fbf3e1;
+    padding: 5px 12px;
+    border-radius: 16px;
+    font-size: 0.85em;
+  }
+
+  .dose-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.9em;
+  }
+  .dose-grid div { background:#f7efdd; border-radius:8px; padding:8px; }
+  .dose-grid .k { color:#6b4226; font-weight:700; display:block; font-size:0.85em; }
+
+  footer.footer {
+    background: #2d3748;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  @media (min-width: 700px) {
+    header h1 { font-size: 2.3em; }
+    .tabs { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="table-wrap">
+  <table class="compare">
+    <caption>تقابلی جدول</caption>
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مزاج</th>
+        <th>نفع خاص</th>
+        <th>مضر</th>
+        <th>خوراک</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name">پرسیاوشاں</td>
+        <td>معتدل (بعض کے نزدیک گرم خشک)</td>
+        <td>مسہلِ اخلاطِ ثلاثہ، دافعِ نزلہ</td>
+        <td>امراضِ طحال</td>
+        <td>5-7 ماشہ</td>
+      </tr>
+      <tr>
+        <td class="name">پنبہ دانہ</td>
+        <td>گرم تر، درجہ دوم</td>
+        <td>مقویِ باہ، ملینِ صدر</td>
+        <td>گرم مزاج والوں کے لیے</td>
+        <td>3-7 ماشہ</td>
+      </tr>
+      <tr>
+        <td class="name">پنواڑ</td>
+        <td>گرم خشک</td>
+        <td>دافعِ قوباء، مصفیِ خون</td>
+        <td>گرم مزاج، زیادہ مقدار سے خراشِ امعاء</td>
+        <td>بیج 1-3 / پتے 5-7 ماشہ</td>
+      </tr>
+      <tr>
+        <td class="name">پودینہ</td>
+        <td>گرم خشک، درجہ دوم</td>
+        <td>کاسرِ ریاح، ملطف، مدرِ بول</td>
+        <td>آنتوں کے لیے</td>
+        <td>3-5 ماشہ</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="parsiaoshan">پرسیاوشاں</button>
+  <button class="tab-btn" data-tab="panbadana">پنبہ دانہ</button>
+  <button class="tab-btn" data-tab="panwar">پنواڑ</button>
+  <button class="tab-btn" data-tab="pudina">پودینہ</button>
+</div>
+
+<!-- پرسیاوشاں -->
+<section class="herb-panel active" id="parsiaoshan">
+  <div class="hero-card">
+    <h2>پرسیاوشاں</h2>
+    <span class="latin">Adiantum capillus-veneris</span>
+    <span class="family">خاندان: Polypodiaceae | انگریزی: Maiden-hair fern</span>
+  </div>
+
+  <div class="names-box">
+    <span class="lbl">ہندی:</span> ہنسراج، مبارکا &nbsp;|&nbsp;
+    <span class="lbl">گجراتی:</span> ہنس پڈی &nbsp;|&nbsp;
+    <span class="lbl">بنگالی:</span> گوپاۓلتا &nbsp;|&nbsp;
+    <span class="lbl">عربی:</span> شعر الجبال، شعر الارض، شعر الجن، کزبرۃ الماء &nbsp;|&nbsp;
+    <span class="lbl">فارسی:</span> سرسیاپیشاں &nbsp;|&nbsp;
+    <span class="lbl">پنجابی:</span> کوہ بوٹی
+  </div>
+
+  <div class="section">
+    <h3>پہچان (ماہیت)</h3>
+    <ul class="outline">
+      <li><strong>کہاں اگتی ہے:</strong> حوض، تالاب، کنوؤں کے کنارے — سایہ دار و نم جگہیں
+        <ul><li>وطن: ہندوستان، افغانستان، ایران</li></ul>
+      </li>
+      <li><strong>شکل:</strong>
+        <ul>
+          <li>پتے: دھنیے جیسے مگر چھوٹے</li>
+          <li>شاخیں: باریک، سیاہی مائل سرخ</li>
+        </ul>
+      </li>
+      <li><strong>مستعمل حصہ:</strong> پوری بوٹی (شاخ + پتے)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>افعال → استعمال (نقشہ)</h3>
+    <div class="flow-map">
+      <div class="flow-node root">پرسیاوشاں</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node">منضجِ بلغم</div>
+        <div class="flow-node">مدرِ بول</div>
+        <div class="flow-node">مدرِ حیض و نفاس</div>
+        <div class="flow-node">جالی</div>
+        <div class="flow-node">محلل</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node leaf">کھانسی، نزلہ، ذات الریہ</div>
+        <div class="flow-node leaf">پیشاب جاری</div>
+        <div class="flow-node leaf">اخراجِ مشیمہ</div>
+        <div class="flow-node leaf">داد، چھالے، گنجاپن</div>
+        <div class="flow-node leaf">گلٹیاں، ورم</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>اہم استعمالات (فہرست)</h3>
+    <ul class="outline">
+      <li><strong>سینہ و سانس</strong>
+        <ul>
+          <li>کھانسی، نزلہ زکام</li>
+          <li>ذات الریہ، ضیقِ نفس</li>
+          <li>بلغمی بخاروں میں منضج ادویہ کے ساتھ</li>
+        </ul>
+      </li>
+      <li><strong>پیشاب و حیض</strong>
+        <ul>
+          <li>مدرِ بول</li>
+          <li>مدرِ حیض و نفاس</li>
+          <li>اخراجِ مشیمہ</li>
+        </ul>
+      </li>
+      <li><strong>جلد</strong>
+        <ul>
+          <li>گیلے زخم (قروح رطبہ)</li>
+          <li>داء الثعلب، داء الحیہ (داد/گنجاپن)</li>
+          <li>بثور و قلاعِ دہن اطفال (بطور ذرور)</li>
+        </ul>
+      </li>
+      <li><strong>دیگر</strong>
+        <ul>
+          <li>صلابتِ خنازیر و اورام پر ضماد</li>
+          <li>جوشاندے سے سر دھونا → خشکی دور</li>
+          <li>سانپ/کتا کاٹے میں جوشاندہ پلانا</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lbl">نفع خاص:</span> مسہلِ اخلاطِ ثلاثہ اور دافعِ نزلہ &nbsp;|&nbsp;
+    <span class="lbl">مضر:</span> امراضِ طحال میں &nbsp;|&nbsp;
+    <span class="lbl">مصلح:</span> مصطگی، کتیرا &nbsp;|&nbsp;
+    <span class="lbl">بدل:</span> اصل السوس، زوفا، بنفشہ
+  </div>
+
+  <div class="section">
+    <h3>خوراک</h3>
+    <p>5 سے 7 ماشہ تک</p>
+  </div>
+
+  <div class="section">
+    <h3>مشہور مرکبات</h3>
+    <div class="chips">
+      <span class="chip">لعوق سپستان</span>
+      <span class="chip">شربت زوفا مرکب</span>
+      <span class="chip">شربت صدر</span>
+      <span class="chip">شربت اسطوخودوس</span>
+      <span class="chip">شربت مدرِ طمث</span>
+    </div>
+  </div>
+
+  <div class="memory-tip">
+    <span class="lbl">یاد رکھنے کی ترکیب:</span>
+    "پرسیاوشاں = پتلا بال" یاد کریں - یہ بال جیسی باریک گھاس ہے جو نمی والی جگہ اگتی ہے، اور بلغم کو "پانی کی طرح پتلا" کر کے نکالتی ہے۔ "پ" سے پرسیاوشاں اور "پ" سے پانی - مدرِ بول و حیض دونوں اس میں یاد رکھیں۔
+  </div>
+</section>
+
+<!-- پنبہ دانہ -->
+<section class="herb-panel" id="panbadana">
+  <div class="hero-card">
+    <h2>پنبہ دانہ</h2>
+    <span class="latin">Gossypium indicum / G. herbaceum</span>
+    <span class="family">خاندان: Malvaceae | انگریزی: Indian cotton seed</span>
+  </div>
+
+  <div class="names-box">
+    <span class="lbl">ہندی:</span> بنولہ، کپاس کے بیج &nbsp;|&nbsp;
+    <span class="lbl">سندھی:</span> ککڑا &nbsp;|&nbsp;
+    <span class="lbl">عربی:</span> حب القطن &nbsp;|&nbsp;
+    <span class="lbl">فارسی:</span> پنبہ دانہ
+  </div>
+
+  <div class="section">
+    <h3>پہچان (ماہیت)</h3>
+    <ul class="outline">
+      <li><strong>کیا ہے:</strong> کپاس کے بیج (بنولہ)</li>
+      <li><strong>شکل</strong>
+        <ul>
+          <li>روئی کے ساتھ → سفید</li>
+          <li>روئی صاف کرنے کے بعد → گہرا بھورا، نوک دار، بیضوی</li>
+        </ul>
+      </li>
+      <li><strong>مستعمل حصہ:</strong> مغز (تیل بھی اسی سے نکلتا ہے)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>افعال → استعمال (نقشہ)</h3>
+    <div class="flow-map">
+      <div class="flow-node root">پنبہ دانہ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node">مسمنِ بدن</div>
+        <div class="flow-node">مقویِ باہ</div>
+        <div class="flow-node">مولدِ منی و شیر</div>
+        <div class="flow-node">منفثِ بلغم</div>
+        <div class="flow-node">جالی</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node leaf">کھیر/حریرہ سے جسم موٹا</div>
+        <div class="flow-node leaf">طاقتِ باہ</div>
+        <div class="flow-node leaf">دودھ و منی بڑھے</div>
+        <div class="flow-node leaf">کھانسی میں مفید</div>
+        <div class="flow-node leaf">چہرے کی جھائیں صاف</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lbl">نفع خاص:</span> مقویِ باہ اور ملینِ صدر &nbsp;|&nbsp;
+    <span class="lbl">مضر:</span> گرم مزاج والوں کے لیے &nbsp;|&nbsp;
+    <span class="lbl">مصلح:</span> شربتِ بنفشہ، خمیرہ بنفشہ &nbsp;|&nbsp;
+    <span class="lbl">بدل:</span> تخمِ کیکر، تخمِ قرطم
+  </div>
+
+  <div class="section">
+    <h3>خوراک</h3>
+    <p>3 سے 7 ماشہ تک</p>
+  </div>
+
+  <div class="section">
+    <h3>اجزاء (نقشہ)</h3>
+    <div class="flow-map">
+      <div class="flow-node root">اجزاءِ پنبہ دانہ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node leaf">Protein (Globiolens, Glutines)</div>
+        <div class="flow-node leaf">Carbohydrate (Raffinose شکر)</div>
+        <div class="flow-node leaf">معدنیات (Phosphorus سب سے زیادہ)</div>
+        <div class="flow-node leaf">Vit B-Complex, A, D, E</div>
+      </div>
+    </div>
+    <p style="margin-top:8px; font-size:0.85em; color:#6b4226;">خاص بات: فاسفورس سب سے زیادہ → ہڈیوں کے لیے قوت بخش</p>
+  </div>
+
+  <div class="section">
+    <h3>مشہور مرکبات</h3>
+    <div class="chips">
+      <span class="chip">معجونِ پنبہ دانہ</span>
+      <span class="chip">معجونِ آرد خرما</span>
+      <span class="chip">روغنِ پنبہ دانہ</span>
+    </div>
+  </div>
+
+  <div class="memory-tip">
+    <span class="lbl">یاد رکھنے کی ترکیب:</span>
+    "پنبہ دانہ = پنجہ طاقت" - پنبہ (روئی) نرم و موٹی ہوتی ہے، اسی طرح یہ بدن کو موٹا اور باہ کو طاقتور بناتا ہے۔ یاد رکھیں: "موٹا، طاقت، دودھ، منی" - چاروں P سے ملتے الفاظ۔
+  </div>
+</section>
+
+<!-- پنواڑ -->
+<section class="herb-panel" id="panwar">
+  <div class="hero-card">
+    <h2>پنواڑ</h2>
+    <span class="latin">Cassia tora</span>
+    <span class="family">خاندان: Caesalpiniaceae / Fabaceae | انگریزی: Foetid Cassia, Sickle-pod</span>
+  </div>
+
+  <div class="names-box">
+    <span class="lbl">ہندی:</span> پواںڑ، پنواڑ، چکر مرد &nbsp;|&nbsp;
+    <span class="lbl">گجراتی:</span> چاکودیا، کوواڈیو &nbsp;|&nbsp;
+    <span class="lbl">بنگالی:</span> چاکوندا &nbsp;|&nbsp;
+    <span class="lbl">عربی:</span> قاصیہ، طرنشیش &nbsp;|&nbsp;
+    <span class="lbl">فارسی:</span> سن، تخمِ پنواڑ &nbsp;|&nbsp;
+    <span class="lbl">پنجابی:</span> پواڑ
+  </div>
+
+  <div class="section">
+    <h3>پہچان (ماہیت)</h3>
+    <ul class="outline">
+      <li><strong>قسم:</strong> خود رو برساتی بوٹی، 1 سے 3 فٹ اونچی</li>
+      <li><strong>شکل</strong>
+        <ul>
+          <li>پتے: چنے/میتھی جیسے، جوڑوں کی شکل، بیضوی</li>
+          <li>پھول: چھوٹے، زرد رنگ</li>
+          <li>پھلیاں: باریک، لمبی، ہلکی مڑی ہوئی</li>
+          <li>بیج: چمکیلے، بھورے</li>
+        </ul>
+      </li>
+      <li><strong>مستعمل حصہ:</strong> بیج + پتے دونوں</li>
+      <li><strong>کہاں ملے:</strong> پورا ہندوستان، خصوصاً نم و بارشی علاقے</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>افعال → استعمال (نقشہ)</h3>
+    <div class="flow-map">
+      <div class="flow-node root">پنواڑ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node">جالی + مصفیِ خون</div>
+        <div class="flow-node">محللِ اورام</div>
+        <div class="flow-node">قاتلِ کرمِ شکم</div>
+        <div class="flow-node">ملین</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node leaf">قوباء، بہک، خارش، برص</div>
+        <div class="flow-node leaf">نقرس، عرق النساء، جوڑوں کا درد</div>
+        <div class="flow-node leaf">پیٹ کے کیڑے</div>
+        <div class="flow-node leaf">پرانی قبض</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>اہم استعمالات (فہرست)</h3>
+    <ul class="outline">
+      <li><strong>جلدی امراض (سب سے اہم)</strong>
+        <ul>
+          <li>قوباء (داد)، بہک، خارش، برص</li>
+          <li>بیج + لیموں/سرکہ → داد پر ضماد</li>
+        </ul>
+      </li>
+      <li><strong>درد و ورم</strong>
+        <ul>
+          <li>پتے گرم کر کے باندھنا</li>
+          <li>نقرس، عرق النساء، جوڑوں کا درد</li>
+        </ul>
+      </li>
+      <li><strong>پیٹ</strong>
+        <ul>
+          <li>کرمِ شکم خارج کرنا</li>
+          <li>پرانی قبض دور کرنا</li>
+        </ul>
+      </li>
+      <li><strong>بچے</strong>
+        <ul><li>دانت نکلتے وقت بخار و پیٹ خرابی میں عرق/جوشاندہ</li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lbl">نفع خاص:</span> دافعِ قوباء اور مصفیِ خون &nbsp;|&nbsp;
+    <span class="lbl">مضر:</span> گرم مزاج، زیادہ مقدار سے آنتوں میں خراش &nbsp;|&nbsp;
+    <span class="lbl">مصلح:</span> گوند کتیرا، روغنِ گاؤ، شربتِ بنفشہ &nbsp;|&nbsp;
+    <span class="lbl">بدل:</span> بابچی، تخمِ سرس
+  </div>
+
+  <div class="section">
+    <h3>خوراک</h3>
+    <div class="dose-grid">
+      <div><span class="k">بیجوں کا سفوف</span>1 سے 3 ماشہ</div>
+      <div><span class="k">پتوں کا جوشاندہ</span>5 سے 7 ماشہ</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>مشہور مرکبات</h3>
+    <div class="chips">
+      <span class="chip">روغنِ پنواڑ</span>
+      <span class="chip">ضمادِ قوباء</span>
+      <span class="chip">مصفیِ خون جوشاندے و سفوف</span>
+    </div>
+  </div>
+
+  <div class="memory-tip">
+    <span class="lbl">یاد رکھنے کی ترکیب:</span>
+    "پنواڑ = پھوڑے، نواڑ کی طرح جلد کا داد" - "پنواڑ" کو "داد کا وار" سمجھیں - جلد کے ہر مرض پر وار کرتا ہے (قوباء، خارش، برص)۔ بیج تھوڑے (1-3) اور پتے زیادہ (5-7) - چھوٹی چیز کم خوراک، یاد رکھیں۔
+  </div>
+</section>
+
+<!-- پودینہ -->
+<section class="herb-panel" id="pudina">
+  <div class="hero-card">
+    <h2>پودینہ</h2>
+    <span class="latin">Mentha arvensis</span>
+    <span class="family">خاندان: Labiatae | انگریزی: Mint, Marsh mint</span>
+  </div>
+
+  <div class="names-box">
+    <span class="lbl">فارسی:</span> پودینہ &nbsp;|&nbsp;
+    <span class="lbl">عربی:</span> فودنج، فوتنج، نعناع &nbsp;|&nbsp;
+    <span class="lbl">ہندی:</span> پُدینہ
+  </div>
+
+  <div class="section">
+    <h3>پہچان (ماہیت)</h3>
+    <ul class="outline">
+      <li><strong>قسم:</strong> خوشبودار بوٹی، تلسی (ریحان) سے مشابہ</li>
+      <li><strong>اقسام</strong>
+        <ul>
+          <li>پودینہ کوہی (مشک طرامشیع)</li>
+          <li>پودینہ نہری (پودینہ بستانی) ← یہاں اسی کا ذکر ہے</li>
+          <li>پودینہ دشتی (پودینہ رومی)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>افعال → استعمال (نقشہ)</h3>
+    <div class="flow-map">
+      <div class="flow-node root">پودینہ</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node">مقویِ معدہ</div>
+        <div class="flow-node">کاسرِ ریاح</div>
+        <div class="flow-node">قاتلِ کرمِ شکم</div>
+        <div class="flow-node">مدرِ حیض</div>
+        <div class="flow-node">معرّق</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-node leaf">ضعفِ معدہ، متلی، قے</div>
+        <div class="flow-node leaf">پیٹ پھولنا</div>
+        <div class="flow-node leaf">آنتوں/کان کے کیڑے</div>
+        <div class="flow-node leaf">حیض جاری (حمل میں ممنوع)</div>
+        <div class="flow-node leaf">یرقان</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>اہم استعمالات (فہرست)</h3>
+    <ul class="outline">
+      <li><strong>معدہ (سب سے اہم)</strong>
+        <ul>
+          <li>ضعفِ معدہ، درد، نفخِ شکم</li>
+          <li>بھوک کی کمی</li>
+          <li>متلی و قے روکنا</li>
+          <li>ہیضہ میں (تریاقیت)</li>
+        </ul>
+      </li>
+      <li><strong>کیڑے</strong>
+        <ul>
+          <li>آنتوں کے کیڑے ہلاک</li>
+          <li>ناک/کان کے کیڑے</li>
+        </ul>
+      </li>
+      <li><strong>عورتوں کے امراض</strong>
+        <ul>
+          <li>مدرِ حیض (بہت قوی)</li>
+          <li class="warn">⚠ حمل میں ممنوع — اسقاط کا خطرہ</li>
+        </ul>
+      </li>
+      <li><strong>دیگر</strong>
+        <ul>
+          <li>دمہ، بلغم خارج کرنا</li>
+          <li>یرقان (معرّق ہونے کی وجہ سے)</li>
+          <li>جلد کی سیاہی دور کرنا (شراب کے ساتھ ضماد)</li>
+          <li>بچھو کے ڈسنے پر طلاء</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <span class="lbl">خاص نسخہ:</span> معجونِ فوتنیجی - منجمد خون پگھلانے (مثانہ یا معدہ میں)، معدہ و جگر کا درد دور کرنے اور بلغمی پرانے بخاروں میں مفید۔
+  </div>
+
+  <div class="highlight-box">
+    <span class="lbl">نفع خاص:</span> کاسرِ ریاح، ملطف اور مدرِ بول &nbsp;|&nbsp;
+    <span class="lbl">مضر:</span> آنتوں کے لیے &nbsp;|&nbsp;
+    <span class="lbl">مصلح:</span> کتیرا &nbsp;|&nbsp;
+    <span class="lbl">بدل:</span> پودینہ کی ایک قسم دوسری کا بدل ہے
+  </div>
+
+  <div class="section">
+    <h3>خوراک</h3>
+    <p>3 سے 5 ماشہ تک</p>
+  </div>
+
+  <div class="section">
+    <h3>مشہور مرکبات</h3>
+    <div class="chips">
+      <span class="chip">سکنجبینِ نعناعی</span>
+      <span class="chip">جوارشِ پودینہ</span>
+      <span class="chip">عرقِ پودینہ</span>
+      <span class="chip">عرقِ عجیب</span>
+    </div>
+  </div>
+
+  <div class="memory-tip">
+    <span class="lbl">یاد رکھنے کی ترکیب:</span>
+    "پودینہ = پیٹ کا دوست" - معدے، ریاح، اور قے کے لیے سب سے پہلے یاد آنے والی بوٹی۔ خیال رہے: "حمل میں منع" - کیونکہ یہ حیض بہت قوی جاری کرتا ہے۔
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.herb-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'instant'});
+    });
+  });
+</script>
+
+</body>
+</html>
