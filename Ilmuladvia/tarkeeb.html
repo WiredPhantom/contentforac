@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ترکیبِ ادویہ - کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fdf6ee;
+      --surface: #ffffff;
+      --surface2: #fef9f3;
+      --border: #e8d9c5;
+      --accent1: #c0874f;
+      --accent2: #8b5e3c;
+      --accent3: #d4a06a;
+      --accent4: #f0e0c8;
+      --text-main: #2c1a0e;
+      --text-muted: #6b4c35;
+      --text-light: #9c7355;
+      --tag-bg: #fdf0e0;
+      --tag-border: #d4a06a;
+      --mnemonic-bg: #fffbf0;
+      --mnemonic-border: #f5c842;
+      --mnemonic-accent: #b8860b;
+      --def-bg: #f0f7ff;
+      --def-border: #7aade8;
+      --def-text: #1a3a5c;
+      --num-colors: #c0874f, #7a9e6f, #6a85b5, #b07abf, #c07070, #5aab9e, #c09a40, #7a7abf;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 2.2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #3b2a1a 0%, #5c3d25 100%);
+      color: #f5e6d0;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 3px solid var(--accent1);
+    }
+
+    .header-emoji {
+      font-size: 1.7rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f5e6d0;
+      line-height: 1.8;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      color: #d4b896;
+      margin-top: 2px;
+      line-height: 1.8;
+    }
+
+    /* ─── MAIN CONTAINER ─── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* ─── DEFINITION BOX ─── */
+    .def-box {
+      background: var(--def-bg);
+      border: 1.5px solid var(--def-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .def-box .def-title {
+      font-size: 1.12rem;
+      color: #1a3a5c;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .def-box p {
+      font-size: 0.97rem;
+      color: #1a3a5c;
+      line-height: 2.3;
+    }
+
+    /* ─── TYPES CARDS ─── */
+    .types-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .type-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .type-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .type-card .type-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent2);
+      line-height: 2;
+    }
+
+    .type-card .type-en {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+
+    /* ─── QUOTE BOXES ─── */
+    .quotes-section {
+      margin-bottom: 24px;
+    }
+
+    .quotes-section .section-label {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .quote-card {
+      background: #fffaf4;
+      border-right: 4px solid var(--accent1);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    }
+
+    .quote-card .quote-text {
+      font-size: 0.97rem;
+      color: var(--text-main);
+      line-height: 2.2;
+    }
+
+    .quote-card .quote-author {
+      font-size: 0.82rem;
+      color: var(--accent1);
+      margin-top: 4px;
+      text-align: left;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ─── SECTION HEADING ─── */
+    .section-heading {
+      background: linear-gradient(90deg, var(--accent2) 0%, var(--accent1) 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ─── NEEDS LIST (overview) ─── */
+    .needs-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .need-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.04);
+    }
+
+    .need-pill .num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .n1 { background: #c0874f; }
+    .n2 { background: #7a9e6f; }
+    .n3 { background: #6a85b5; }
+    .n4 { background: #b07abf; }
+    .n5 { background: #c07070; }
+    .n6 { background: #5aab9e; }
+    .n7 { background: #c09a40; }
+    .n8 { background: #7a7abf; }
+
+    .need-pill .pill-text {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.9;
+    }
+
+    /* ─── DETAIL CARDS ─── */
+    .detail-card {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .detail-card-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .h1-color { background: linear-gradient(90deg, #c0874f22, #c0874f11); border-right: 4px solid #c0874f; }
+    .h2-color { background: linear-gradient(90deg, #7a9e6f22, #7a9e6f11); border-right: 4px solid #7a9e6f; }
+    .h3-color { background: linear-gradient(90deg, #6a85b522, #6a85b511); border-right: 4px solid #6a85b5; }
+    .h4-color { background: linear-gradient(90deg, #b07abf22, #b07abf11); border-right: 4px solid #b07abf; }
+    .h5-color { background: linear-gradient(90deg, #c0707022, #c0707011); border-right: 4px solid #c07070; }
+    .h6-color { background: linear-gradient(90deg, #5aab9e22, #5aab9e11); border-right: 4px solid #5aab9e; }
+    .h7-color { background: linear-gradient(90deg, #c09a4022, #c09a4011); border-right: 4px solid #c09a40; }
+    .h8-color { background: linear-gradient(90deg, #7a7abf22, #7a7abf11); border-right: 4px solid #7a7abf; }
+
+    .card-num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .b1 { background: #c0874f; }
+    .b2 { background: #7a9e6f; }
+    .b3 { background: #6a85b5; }
+    .b4 { background: #b07abf; }
+    .b5 { background: #c07070; }
+    .b6 { background: #5aab9e; }
+    .b7 { background: #c09a40; }
+    .b8 { background: #7a7abf; }
+
+    .card-title-block { flex: 1; }
+
+    .card-title-ur {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 2;
+    }
+
+    .card-title-en {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+
+    .detail-card-body {
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-card-body p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 2.3;
+      margin-bottom: 10px;
+    }
+
+    .detail-card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ─── SUB POINTS ─── */
+    .sub-point {
+      background: var(--surface2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sub-point-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--accent2);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 2;
+    }
+
+    .sub-point p {
+      font-size: 0.92rem;
+      margin-bottom: 0 !important;
+    }
+
+    /* ─── EXAMPLE TAG ─── */
+    .example-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 0.82rem;
+      color: var(--accent2);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ─── MNEMONIC BOX ─── */
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border: 2px dashed var(--mnemonic-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+
+    .mnemonic-title {
+      font-size: 0.82rem;
+      color: var(--mnemonic-accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mnemonic-title span {
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+
+    .mnemonic-body {
+      font-size: 0.9rem;
+      color: #5a4010;
+      line-height: 2.2;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    .mnemonic-highlight {
+      background: #fff3b0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-weight: 600;
+      color: #7a5500;
+    }
+
+    /* ─── NOTE BOX ─── */
+    .note-box {
+      background: #f0fff4;
+      border: 1.5px solid #82c996;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+    }
+
+    .note-box .note-title {
+      font-size: 0.85rem;
+      color: #2d6a4f;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .note-box p {
+      font-size: 0.9rem !important;
+      color: #1b4332 !important;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      border-top: 1.5px dashed var(--border);
+      margin: 24px 0;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      body { font-size: 15.5px; }
+      .header h1 { font-size: 1.15rem; }
+      .types-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .needs-overview { grid-template-columns: 1fr; gap: 8px; }
+      .detail-card-header { padding: 12px 14px; }
+      .detail-card-body { padding: 12px 14px 14px; }
+      .container { padding: 16px 12px 28px; }
+      .card-title-ur { font-size: 0.96rem; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      body { font-size: 16px; }
+      .needs-overview { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* scrollbar hidden globally */
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+  <span class="header-emoji">🌿</span>
+  <h1>کلیات ادویہ</h1>
+  <p>کلیات ادویہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="container">
+
+  <!-- DEFINITION -->
+  <div class="def-box">
+    <div class="def-title">📖 ترکیبِ ادویہ کیا ہے؟</div>
+    <p>
+      ایک سے زیادہ دواؤں کو آپس میں ملا کر مرکب بنانا <span style="color:#1a3a5c; font-weight:600;">"ترکیبِ ادویہ"</span> کہلاتا ہے۔
+      تمام دوائیں جنہیں مفرد کہا جاتا ہے وہ بھی قدرتی طور سے مرکب ہی ہیں، مگر طبی اصطلاح میں انہیں مفردات کہتے ہیں کیونکہ ان میں انسانی کاریگری کا دخل نہیں ہوتا۔
+      یہاں ترکیبِ ادویہ سے مراد مصنوعی طور سے مفرد ادویہ کو ملا کر نیا مرکب بنانا ہے۔
+    </p>
+  </div>
+
+  <!-- TYPES -->
+  <div class="types-row">
+    <div class="type-card">
+      <span class="icon">🍃</span>
+      <div class="type-name">قدرتی ترکیب</div>
+      <div class="type-en">Natural Composition</div>
+    </div>
+    <div class="type-card">
+      <span class="icon">⚗️</span>
+      <div class="type-name">مصنوعی ترکیب</div>
+      <div class="type-en">Artificial Composition</div>
+    </div>
+  </div>
+
+  <!-- QUOTES -->
+  <div class="quotes-section">
+    <div class="section-label">— اطباء کے اقوال —</div>
+    <div class="quote-card">
+      <div class="quote-text">
+        "مرضِ واحد میں قلیل تر دوائیں کثیر دواؤں سے افضل ہیں"
+      </div>
+      <div class="quote-author">— شیخ بو علی سینا</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">
+        "دوا مفرد کو اپنے مقصود کے لئے کافی و شافی پا کر کسی مرکب دوا کو ترجیح نہ دینا چاہیئے"
+      </div>
+      <div class="quote-author">— قرشی</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- NEEDS OVERVIEW -->
+  <div class="section-heading">
+    📋 ترکیبِ ادویہ کی ضرورتیں — ایک نظر میں
+  </div>
+
+  <div class="needs-overview">
+    <div class="need-pill">
+      <div class="num n1">۱</div>
+      <div class="pill-text">دواء کی اصلاح</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n2">۲</div>
+      <div class="pill-text">اضافۂ قوت</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n3">۳</div>
+      <div class="pill-text">تضعیفِ عمل</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n4">۴</div>
+      <div class="pill-text">سرعتِ نفوذ</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n5">۵</div>
+      <div class="pill-text">ابطاءِ نفوذ</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n6">۶</div>
+      <div class="pill-text">امراضِ مرکبہ کا علاج</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n7">۷</div>
+      <div class="pill-text">مقدار میں اضافہ</div>
+    </div>
+    <div class="need-pill">
+      <div class="num n8">۸</div>
+      <div class="pill-text">تحفظِ ادویہ</div>
+    </div>
+  </div>
+
+  <div class="mnemonic-box" style="margin-bottom: 28px;">
+    <div class="mnemonic-title">🧠 <span>Mnemonic — یاد کرنے کا طریقہ</span></div>
+    <div class="mnemonic-body">
+      آٹھ ضرورتوں کو یاد کرنے کے لیے یہ جملہ یاد رکھیں:<br/>
+      <span class="mnemonic-highlight">اِ قو تَض سَرُ اَبطُ اَمرُ مق تَح</span><br/>
+      <span style="font-size:0.82rem; color:#7a5500;">(اصلاح، قوت، تضعیف، سرعت، ابطاء، امراض، مقدار، تحفظ)</span>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ═══ DETAIL CARDS ═══ -->
+
+  <!-- 1. اصلاح -->
+  <div class="detail-card">
+    <div class="detail-card-header h1-color">
+      <div class="card-num-badge b1">۱</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">دواء کی اصلاح</div>
+        <div class="card-title-en">Correction of Drug</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>کسی مرض کے لئے مفرد دواء کافی تو ہوتی ہے مگر اس میں کچھ خرابیاں ہوتی ہیں جن کی وجہ سے مصلح دواء ملانا ضروری ہو جاتا ہے۔ اس کی دو صورتیں ہیں:</p>
+
+      <div class="sub-point">
+        <div class="sub-point-title">الف — نقصاندہ اثر کو دور کرنا</div>
+        <p>دواء علاج کے لئے تو کافی ہو مگر اس کے ساتھ کچھ نقصاندہ اثرات بھی ہوں۔ <span class="example-tag">مثال</span></p>
+        <p style="margin-top: 6px;">
+          حنظل قبض کو دور کرتا ہے مگر آنتوں میں شدید مروڑ پیدا کرتا ہے۔ اس لیے اس کے ساتھ مخدر دوا ملائی جاتی ہے جیسے اجوائن خراسانی یا لفاح — تاکہ مروڑ کم ہو۔
+        </p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">حَنظل + اجوائن</span> = قبض ٹھیک، مروڑ ختم<br/>
+            <span style="font-size:0.82rem;">"حنظل اکیلا مروڑ لاتا ہے، اجوائن اسے سنبھالتی ہے"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-point">
+        <div class="sub-point-title">ب — بدمزہ یا بدبودار دواء کو قابلِ قبول بنانا</div>
+        <p>دواء میں نقصان نہیں ہوتا مگر وہ اتنی بدمزہ، بدبودار یا بدرنگ ہوتی ہے کہ مریض پینے سے گھبراتا ہے۔ ایسے میں خوشبودار یا مزیدار چیز ملا دی جاتی ہے۔ <span class="example-tag">مثالیں</span></p>
+        <p style="margin-top:6px;">
+          کڑوی دواؤں میں شہد یا شکر ملانا — دواء کو کیپسول میں رکھنا — دواء پر شکری غلاف (Sugar Coating) چڑھانا
+        </p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">کیپسول، شہد، شکر</span> = تینوں اصلاحِ ظاہری کی مثالیں<br/>
+            <span style="font-size:0.82rem;">"کیپ شہد شکر" — تین لفظ یاد رکھو</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. اضافۂ قوت -->
+  <div class="detail-card">
+    <div class="detail-card-header h2-color">
+      <div class="card-num-badge b2">۲</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">اضافۂ قوت</div>
+        <div class="card-title-en">To Increase the Potency</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>کبھی مفرد دواء میں اتنی قوت نہیں ہوتی کہ وہ مرض کی شدت کو دور کر سکے۔ ایسے میں اس کے ساتھ ایسی دواء ملائی جاتی ہے جو اس کی قوت بڑھا دے۔</p>
+
+      <div class="note-box">
+        <div class="note-title">💡 اعتراض اور جواب</div>
+        <p>سوال: مقدارِ خوراک کیوں نہ بڑھا دیں؟ — جواب: مقدار بڑھانے سے نقصاندہ اثرات (Toxicity) بڑھتے ہیں، جبکہ دو دوائیں کم مقدار میں دینے سے نقصان بھی نہیں اور فائدہ بھی ہوتا ہے۔</p>
+      </div>
+
+      <div class="sub-point" style="margin-top:10px;">
+        <div class="sub-point-title">📌 مثال <span class="example-tag">جدید طب</span></div>
+        <p>Ibuprofen + Paracetamol — یہ دونوں ملا کر دینے سے زیادہ فائدہ ہوتا ہے بہ نسبت کہ Ibuprofen کی مقدار بڑھا دی جائے۔</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">Ibu + Para</span> = ایک سے زیادہ طاقت، کم نقصان<br/>
+            <span style="font-size:0.82rem;">"آئبو پارا — دونوں مل کر طاقتور"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. تضعیفِ عمل -->
+  <div class="detail-card">
+    <div class="detail-card-header h3-color">
+      <div class="card-num-badge b3">۳</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">تضعیفِ عمل</div>
+        <div class="card-title-en">To Decrease the Action</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>کبھی مفرد دواء کی قوت بہت زیادہ ہوتی ہے اور مرض اتنا شدید نہیں ہوتا۔ یہ بڑھی ہوئی قوت نہ مقصود ہوتی ہے نہ مفید، اس لیے اس کی مخالف قوت کی دواء ملا دی جاتی ہے۔</p>
+      <div class="sub-point">
+        <div class="sub-point-title">📌 مثال <span class="example-tag">آسان</span></div>
+        <p>مریض کو ہلکے مسہل کی ضرورت ہو مگر دستیاب دواء شدید مسہل ہو — تو اس کے ساتھ قابض دواء ملا دی جاتی ہے تاکہ اثر کم ہو جائے۔</p>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <div class="note-title">🔑 یاد رکھیں</div>
+        <p>اضافۂ قوت میں ہم قوت بڑھاتے ہیں — تضعیفِ عمل میں ہم قوت گھٹاتے ہیں۔ دونوں آپس میں مخالف ہیں۔</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. سرعتِ نفوذ -->
+  <div class="detail-card">
+    <div class="detail-card-header h4-color">
+      <div class="card-num-badge b4">۴</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">سرعتِ نفوذ</div>
+        <div class="card-title-en">To Increase the Rate of Absorption</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>بعض دوائیں دھیرے دھیرے جذب ہوتی ہیں مگر مرض کی شدت میں تیز جذب کی ضرورت ہوتی ہے۔ ایسے میں دوسری ایسی دواء ملائی جاتی ہے جو جذب کی رفتار بڑھا دے۔</p>
+      <div class="sub-point">
+        <div class="sub-point-title">📌 مثال <span class="example-tag">عملی</span></div>
+        <p>بعض دوائیں شراب کے ساتھ اور بعض دوائیں شحم (چربی) کے ساتھ ملا دینے سے سریع النفوذ ہو جاتی ہیں۔ اسی لئے دواؤں کا عصارہ شراب میں نکالا جائے تو بہتر مانا جاتا ہے۔</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">شراب + شحم</span> = جذب تیز کرنے والے<br/>
+            <span style="font-size:0.82rem;">"شَش" — شراب اور شحم دونوں "ش" سے یاد رکھیں</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ابطاءِ نفوذ -->
+  <div class="detail-card">
+    <div class="detail-card-header h5-color">
+      <div class="card-num-badge b5">۵</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">ابطاءِ نفوذ</div>
+        <div class="card-title-en">To Decrease the Rate of Absorption</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>بعض دوائیں بہت تیزی سے جذب ہو جاتی ہیں جبکہ اتنی تیز جذب کی ضرورت نہیں ہوتی۔ ایسے میں دوسری دواء ملا کر جذب کی رفتار کم کی جاتی ہے۔ اس کی دو قسمیں ہیں:</p>
+
+      <div class="sub-point">
+        <div class="sub-point-title">الف — ابطاءِ ذاتی</div>
+        <p>سریع النفوذ دواء کے ساتھ دوسری ایسی دواء ملائی جائے جو براہِ راست اس کے جذب کو کم کر دے۔ <span class="example-tag">مثال</span></p>
+        <p style="margin-top:6px;">سنکھیا اور کچلہ کے ساتھ روغن، گھی یا مکھن ملا دینا۔</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">سنکھیا/کچلہ + روغن/گھی/مکھن</span><br/>
+            <span style="font-size:0.82rem;">"زہریلی دواء کو چکنائی روک لیتی ہے"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-point">
+        <div class="sub-point-title">ب — ابطاءِ عرضی</div>
+        <p>دواء کا جذب براہِ راست کم نہیں ہوتا بلکہ ایک اور دواء ایسی تبدیلی پیدا کرتی ہے جس سے اصل دواء کا اثر کم ہو جاتا ہے۔ <span class="example-tag">مثال</span></p>
+        <p style="margin-top:6px;">شدید مسہل کے ساتھ معرق دواء ملا دیں تو اسہال کم ہو جاتا ہے کیونکہ معرق دوا پانی کو پسینے کی صورت میں نکال دیتی ہے۔</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">مسہل + معرق</span> = اسہال کم، پسینہ زیادہ<br/>
+            <span style="font-size:0.82rem;">"پانی پسینے میں نکل گیا، اسہال کم ہو گیا"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. امراضِ مرکبہ -->
+  <div class="detail-card">
+    <div class="detail-card-header h6-color">
+      <div class="card-num-badge b6">۶</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">امراضِ مرکبہ کا علاج</div>
+        <div class="card-title-en">Treatment of Compound Diseases</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>اکثر اوقات مریض ایک سے زیادہ بیماریوں میں مبتلا ہوتا ہے۔ جب یہ بیماریاں مختلف کیفیات کی ہوں تو ہر ایک کے لئے الگ الگ دوا دینا ضروری ہو جاتا ہے۔</p>
+      <div class="sub-point">
+        <div class="sub-point-title">📌 مثال <span class="example-tag">آسان</span></div>
+        <p>نزلہ کے ساتھ بخار بھی ہو — تو صرف ایک دوا کافی نہیں، دونوں کے لئے الگ الگ دوائیں ضروری ہوتی ہیں۔</p>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <div class="note-title">🔑 اصول</div>
+        <p>ایک مرض = ممکنہ طور پر ایک دوا — دو یا زیادہ امراض = ضرور زیادہ دوائیں</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. مقدار میں اضافہ -->
+  <div class="detail-card">
+    <div class="detail-card-header h7-color">
+      <div class="card-num-badge b7">۷</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">دواء کی مقدارِ خوراک بڑھانا</div>
+        <div class="card-title-en">To Increase the Volume / Dose</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>کچھ دواؤں کی مقدار اتنی کم ہوتی ہے کہ تنہا استعمال کرنے پر مقدارِ خوراک صحیح نہیں ہو پاتی، یا وہ منہ میں ضائع ہو سکتی ہیں، یا وہ زہریلی ہوتی ہیں جو آلاتِ ہضم کو نقصان پہنچاتی ہیں۔</p>
+      <div class="sub-point">
+        <div class="sub-point-title">📌 مثالیں <span class="example-tag">دو مثالیں یاد کریں</span></div>
+        <p>جوہرِ سین کو منقیٰ میں رکھ کر دینا — سفوف چٹکی کو ماں کے دودھ کے ساتھ استعمال کرانا</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">جوہرِ سین ← منقیٰ</span> &nbsp;|&nbsp; <span class="mnemonic-highlight">سفوف ← ماں کا دودھ</span><br/>
+            <span style="font-size:0.82rem;">"جوہر منقیٰ میں چھپا، سفوف ماں کے دودھ میں"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. تحفظِ ادویہ -->
+  <div class="detail-card">
+    <div class="detail-card-header h8-color">
+      <div class="card-num-badge b8">۸</div>
+      <div class="card-title-block">
+        <div class="card-title-ur">تحفظِ ادویہ</div>
+        <div class="card-title-en">Preservation of Drugs</div>
+      </div>
+    </div>
+    <div class="detail-card-body">
+      <p>بعض دوائیں جلد خراب ہو جاتی ہیں یا موسمی ہوتی ہیں — جیسے آملہ — جبکہ ان کی ضرورت سارا سال ہوتی ہے۔ ایسے میں دواء کے خواص کو دیر تک قائم رکھنے کے لئے انہیں محافظ مادوں میں ملا کر رکھا جاتا ہے۔</p>
+      <div class="sub-point">
+        <div class="sub-point-title">📌 محافظ مادے <span class="example-tag">مثال</span></div>
+        <p>شکر — شہد — سرکہ ← ان میں ملا کر رکھنے سے دوا محفوظ رہتی ہے۔</p>
+        <p style="margin-top:6px;">مثال: آملہ کو شکر میں ملا کر مربۂ آملہ بنایا جاتا ہے۔</p>
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 <span>یاد رکھیں</span></div>
+          <div class="mnemonic-body">
+            <span class="mnemonic-highlight">شَشَس</span> = شکر، شہد، سرکہ — تینوں محافظ<br/>
+            <span style="font-size:0.82rem;">"آملہ کو شکر نے بچا لیا → مربۂ آملہ"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL SUMMARY -->
+  <hr class="divider" />
+  <div class="section-heading" style="margin-bottom:14px;">
+    📝 مختصر خلاصہ — جلدی دہرائیں
+  </div>
+
+  <div style="background: var(--surface); border-radius: 14px; border: 1.5px solid var(--border); padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+    <table style="width:100%; border-collapse: collapse; font-size:0.88rem; direction: rtl;">
+      <thead>
+        <tr style="background: #f5ece0;">
+          <th style="padding: 8px 10px; text-align:right; border-bottom: 2px solid var(--border); color: var(--accent2); font-size:0.85rem;">نمبر</th>
+          <th style="padding: 8px 10px; text-align:right; border-bottom: 2px solid var(--border); color: var(--accent2); font-size:0.85rem;">ضرورت</th>
+          <th style="padding: 8px 10px; text-align:right; border-bottom: 2px solid var(--border); color: var(--accent2); font-size:0.85rem;">سادہ مطلب</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding:7px 10px; color:#c0874f; font-weight:700;">۱</td>
+          <td style="padding:7px 10px;">اصلاح</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">خرابی یا بدمزگی دور کرنا</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border); background:#fdfaf7;">
+          <td style="padding:7px 10px; color:#7a9e6f; font-weight:700;">۲</td>
+          <td style="padding:7px 10px;">اضافۂ قوت</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">دواء کا اثر بڑھانا</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding:7px 10px; color:#6a85b5; font-weight:700;">۳</td>
+          <td style="padding:7px 10px;">تضعیفِ عمل</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">دواء کا اثر گھٹانا</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border); background:#fdfaf7;">
+          <td style="padding:7px 10px; color:#b07abf; font-weight:700;">۴</td>
+          <td style="padding:7px 10px;">سرعتِ نفوذ</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">جذب تیز کرنا</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding:7px 10px; color:#c07070; font-weight:700;">۵</td>
+          <td style="padding:7px 10px;">ابطاءِ نفوذ</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">جذب سست کرنا</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border); background:#fdfaf7;">
+          <td style="padding:7px 10px; color:#5aab9e; font-weight:700;">۶</td>
+          <td style="padding:7px 10px;">امراضِ مرکبہ</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">ایک سے زیادہ بیماریاں</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding:7px 10px; color:#c09a40; font-weight:700;">۷</td>
+          <td style="padding:7px 10px;">مقدار بڑھانا</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">دوا کو درست مقدار میں لانا</td>
+        </tr>
+        <tr>
+          <td style="padding:7px 10px; color:#7a7abf; font-weight:700;">۸</td>
+          <td style="padding:7px 10px;">تحفظِ ادویہ</td>
+          <td style="padding:7px 10px; color: var(--text-muted);">دوا کو محفوظ رکھنا</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

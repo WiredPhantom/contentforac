@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تناقضِ ادویہ - کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fffdf9;
+      --gold: #c9952a;
+      --gold-light: #f0d080;
+      --gold-pale: #fdf0d0;
+      --brown: #7a4f1e;
+      --brown-light: #a06830;
+      --brown-pale: #f5e8d0;
+      --teal: #2a7a6e;
+      --teal-light: #3a9a8a;
+      --teal-pale: #d0f0ea;
+      --rose: #c0444a;
+      --rose-pale: #fde8e8;
+      --indigo: #3a4a8a;
+      --indigo-pale: #e8eafd;
+      --slate: #4a5568;
+      --text-main: #2d2416;
+      --text-muted: #6b5a3e;
+      --border: #e8d8b8;
+      --shadow: 0 2px 12px rgba(180,140,60,0.10);
+      --shadow-md: 0 4px 20px rgba(180,140,60,0.15);
+    }
+
+    html {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 17px;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 2;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #3a2e1a 0%, #5a3e1e 100%);
+      color: #f5e8c8;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-emoji {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.01em;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: #d4b87a;
+      margin-top: 2px;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      flex: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+      width: 100%;
+    }
+
+    /* ─── INTRO CARD ─── */
+    .intro-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card .section-label {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .intro-card h2 {
+      font-size: 1.22rem;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .intro-card p {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 2.1;
+      margin-bottom: 10px;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ─── HIGHLIGHT BOX ─── */
+    .highlight-box {
+      background: var(--gold-pale);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--brown);
+      line-height: 2.6;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 1.12rem;
+      color: var(--brown);
+      text-align: center;
+      margin: 28px 0 16px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 6px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── TYPES OVERVIEW ─── */
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .type-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .type-pill:active {
+      transform: scale(0.98);
+    }
+
+    .type-pill-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .num-1 { background: var(--teal); }
+    .num-2 { background: var(--rose); }
+    .num-3 { background: var(--indigo); }
+
+    .type-pill-text .urdu-name {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .type-pill-text .eng-name {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      text-align: right;
+      display: block;
+    }
+
+    /* ─── DETAIL CARDS ─── */
+    .detail-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header-1 { background: linear-gradient(135deg, #d0f5ee 0%, #a8e6da 100%); border-bottom: 2px solid var(--teal-light); }
+    .card-header-2 { background: linear-gradient(135deg, #fde8e8 0%, #f8c8c8 100%); border-bottom: 2px solid var(--rose); }
+    .card-header-3 { background: linear-gradient(135deg, #e8eafd 0%, #c8ccf5 100%); border-bottom: 2px solid var(--indigo); }
+
+    .card-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-num-1 { background: var(--teal); }
+    .card-num-2 { background: var(--rose); }
+    .card-num-3 { background: var(--indigo); }
+
+    .card-title-wrap .card-title-ur {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .card-title-wrap .card-title-en {
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      text-align: right;
+      display: block;
+    }
+
+    .card-title-en-1 { color: var(--teal); }
+    .card-title-en-2 { color: var(--rose); }
+    .card-title-en-3 { color: var(--indigo); }
+
+    .card-body {
+      padding: 18px 18px 20px;
+    }
+
+    .card-body p {
+      font-size: 0.93rem;
+      color: var(--slate);
+      line-height: 2.2;
+      margin-bottom: 14px;
+    }
+
+    /* ─── SUB CASES ─── */
+    .sub-cases {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .sub-case {
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.90rem;
+      line-height: 2.1;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .sub-case-alif {
+      background: #e8fdf8;
+      border: 1px solid #b0e8d8;
+    }
+
+    .sub-case-bay {
+      background: #fff3e8;
+      border: 1px solid #f0c898;
+    }
+
+    .sub-case-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sub-case-text {
+      color: var(--slate);
+    }
+
+    .sub-case-label {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 12px;
+      font-size: 0.80rem;
+      margin-left: 6px;
+      margin-bottom: 4px;
+    }
+
+    .label-alif { background: var(--teal); color: #fff; }
+    .label-bay  { background: var(--gold); color: #fff; }
+
+    /* ─── THREE OUTCOMES ─── */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .outcome {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      line-height: 2;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .outcome-good   { background: #e8fdf0; border: 1px solid #90d8a8; }
+    .outcome-bad    { background: #fde8e8; border: 1px solid #f0a8a8; }
+    .outcome-neutral{ background: #f0f0f0; border: 1px solid #c8c8c8; }
+
+    .outcome-icon { font-size: 1.15rem; flex-shrink: 0; margin-top: 2px; }
+    .outcome-text { color: var(--slate); }
+
+    .outcome-marker {
+      display: inline-block;
+      padding: 1px 9px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      margin-left: 6px;
+    }
+
+    .marker-alif { background: #2a8a4a; color: #fff; }
+    .marker-bay  { background: var(--rose); color: #fff; }
+    .marker-jeem { background: #6a6a6a; color: #fff; }
+
+    /* ─── MNEMONIC ─── */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fdf8e8 0%, #f8f0d0 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-top: 16px;
+    }
+
+    .mnemonic-label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mnemonic-label::before {
+      content: '🧠';
+    }
+
+    .mnemonic-title {
+      font-size: 0.93rem;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .mnemonic-content {
+      font-size: 0.90rem;
+      color: var(--slate);
+      line-height: 2.6;
+    }
+
+    .mnemonic-highlight {
+      background: rgba(240, 208, 128, 0.3);
+      padding: 0 6px;
+      border-radius: 4px;
+      color: var(--brown);
+      font-size: 0.93rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* ─── NOTE BOX ─── */
+    .note-box {
+      background: var(--indigo-pale);
+      border: 1.5px solid #b0b8e8;
+      border-right: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.90rem;
+      color: var(--slate);
+      line-height: 2.6;
+    }
+
+    .note-box .note-label {
+      color: var(--indigo);
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* ─── EXAMPLE TAG ─── */
+    .example-inline {
+      background: var(--teal-pale);
+      border-radius: 6px;
+      padding: 0 8px;
+      color: var(--teal);
+      font-size: 0.88rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* ─── SUMMARY TABLE ─── */
+    .summary-section {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-section h3 {
+      font-size: 1.05rem;
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .summary-table th {
+      background: #3a2e1a;
+      color: var(--gold-light);
+      padding: 10px 8px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .summary-table th:first-child { border-radius: 0 8px 0 0; }
+    .summary-table th:last-child  { border-radius: 8px 0 0 0; }
+
+    .summary-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+      line-height: 1.9;
+      vertical-align: top;
+    }
+
+    .summary-table tr:nth-child(even) td { background: var(--gold-pale); }
+    .summary-table tr:last-child td { border-bottom: none; }
+
+    .tag-teal   { background: var(--teal-pale);  color: var(--teal);  border-radius: 6px; padding: 1px 8px; font-size: 0.82rem; display: inline-block; }
+    .tag-rose   { background: var(--rose-pale);  color: var(--rose);  border-radius: 6px; padding: 1px 8px; font-size: 0.82rem; display: inline-block; }
+    .tag-indigo { background: var(--indigo-pale); color: var(--indigo); border-radius: 6px; padding: 1px 8px; font-size: 0.82rem; display: inline-block; }
+
+    /* ─── KEY POINTS ─── */
+    .keypoints-section {
+      background: linear-gradient(135deg, #fdf6e8 0%, #f5ead0 100%);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .keypoints-section h3 {
+      font-size: 1.05rem;
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .keypoint-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--gold-light);
+      font-size: 0.92rem;
+      color: var(--slate);
+      line-height: 2.1;
+    }
+
+    .keypoint-item:last-child { border-bottom: none; }
+
+    .kp-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament-divider {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin: 6px 0 18px;
+      letter-spacing: 4px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 520px) {
+      .types-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .types-grid .type-pill:last-child {
+        grid-column: span 2;
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .outcomes-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .outcomes-grid .outcome:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 680px) {
+      html { font-size: 18px; }
+      .types-grid { grid-template-columns: repeat(3, 1fr); }
+      .types-grid .type-pill:last-child { grid-column: auto; max-width: none; }
+      .outcomes-grid { grid-template-columns: repeat(3, 1fr); }
+      .outcomes-grid .outcome:last-child { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <span class="header-emoji">🌿 کلیات ادویہ</span>
+  <h1>تناقضِ ادویہ</h1>
+  <p>کلیات ادویہ — آسان فہم و حفظ</p>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <span class="section-label">تعارف</span>
+    <h2>تناقضِ ادویہ کیا ہے؟</h2>
+    <p>
+      علاج کے لیے اکثر دو یا دو سے زیادہ دوائیں ایک ساتھ دی جاتی ہیں۔ ہر دوا کی اپنی الگ کیفیت اور فعل ہوتا ہے۔ جب ایسی دوائیں ایک ساتھ دی جائیں جن کے اثرات ایک دوسرے کے مخالف ہوں — تو یہ آپس میں ٹکراتی ہیں۔
+    </p>
+    <div class="highlight-box">
+      ایسی دوائیں جو ایک دوسرے کے مخالف کام کریں — انہیں <span class="example-inline">متناقض (Antagonist)</span> کہتے ہیں اور اس عمل کو <span class="example-inline">تناقضِ ادویہ (Antagonism)</span> کہا جاتا ہے۔
+    </div>
+    <p style="margin-top:14px;">
+      متناقض دوائیں جسم کے لیے مفید بھی ہو سکتی ہیں اور نقصان دہ بھی۔ اس لیے نسخہ بناتے وقت ہمیشہ یہ دھیان رکھنا ضروری ہے کہ کون سی دوائیں آپس میں ٹکراتی ہیں۔ بہت سے مریضوں میں نئی علامات صرف تناقض ہی کی وجہ سے ظاہر ہوتی ہیں۔
+    </p>
+  </div>
+
+  <!-- TYPES OVERVIEW -->
+  <div class="section-title">تناقض کی تین قسمیں</div>
+
+  <div class="types-grid">
+    <a href="#type1" class="type-pill">
+      <div class="type-pill-num num-1">۱</div>
+      <div class="type-pill-text">
+        <span class="urdu-name">تناقضِ فعلی</span>
+        <span class="eng-name">Pharmacological</span>
+      </div>
+    </a>
+    <a href="#type2" class="type-pill">
+      <div class="type-pill-num num-2">۲</div>
+      <div class="type-pill-text">
+        <span class="urdu-name">تناقضِ صوری / کیمیائی</span>
+        <span class="eng-name">Chemical</span>
+      </div>
+    </a>
+    <a href="#type3" class="type-pill">
+      <div class="type-pill-num num-3">۳</div>
+      <div class="type-pill-text">
+        <span class="urdu-name">تناقضِ کیفی</span>
+        <span class="eng-name">Physical</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="ornament-divider">❧ ❧ ❧</div>
+
+  <!-- TYPE 1 -->
+  <div class="detail-card" id="type1">
+    <div class="card-header card-header-1">
+      <div class="card-num card-num-1">۱</div>
+      <div class="card-title-wrap">
+        <span class="card-title-ur">تناقضِ فعلی</span>
+        <span class="card-title-en card-title-en-1">Pharmacological Antagonism</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>
+        اس قسم میں ایک دوا کا فعل دوسری دوا کے بالکل مخالف ہوتا ہے۔ مثلاً ایک دوا قبض کرتی ہے تو دوسری اسہال لاتی ہے، یا ایک ٹھنڈک پیدا کرتی ہے تو دوسری گرمی۔ ایسی دوائیں اگر ایک ساتھ دی جائیں تو ان کے اثرات آپس میں ٹکراتے ہیں۔
+      </p>
+
+      <p style="margin-bottom:6px;">اس کی دو صورتیں ہیں:</p>
+
+      <div class="sub-cases">
+        <div class="sub-case sub-case-alif">
+          <span class="sub-case-icon">⚖️</span>
+          <div class="sub-case-text">
+            <span class="sub-case-label label-alif">الف</span>
+            اگر دونوں دواؤں کی قوت برابر ہو — تو دونوں ایک دوسرے کو بے اثر کر دیتی ہیں اور کوئی فائدہ نہیں ہوتا۔
+          </div>
+        </div>
+        <div class="sub-case sub-case-bay">
+          <span class="sub-case-icon">⚡</span>
+          <div class="sub-case-text">
+            <span class="sub-case-label label-bay">ب</span>
+            اگر ایک دوا زیادہ قوی اور دوسری کم قوی ہو — تو زیادہ قوی دوا کا اثر ظاہر ہوگا۔
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-label">📌 فائدہ مند استعمال</span>
+        کبھی کبھی ایک دوا کی شدت کم کرنے کے لیے اس کی مخالف دوا ملائی جاتی ہے۔ مثلاً شدید مسہل کے ساتھ قابض دوا ملا دی جائے تو اسہال میں کمی آ جاتی ہے۔
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TYPE 2 -->
+  <div class="detail-card" id="type2">
+    <div class="card-header card-header-2">
+      <div class="card-num card-num-2">۲</div>
+      <div class="card-title-wrap">
+        <span class="card-title-ur">تناقضِ صوری / تناقضِ کیمیائی</span>
+        <span class="card-title-en card-title-en-2">Chemical Antagonism</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>
+        اس قسم میں دو دوائیں آپس میں ملنے پر کیمیائی طور پر بدل جاتی ہیں اور ایک بالکل نئی چیز بن جاتی ہے — جس کی کیفیت دونوں اصل دواؤں سے الگ ہوتی ہے۔
+      </p>
+
+      <p style="margin-bottom:6px;">یہ نئی چیز تین طرح کی ہو سکتی ہے:</p>
+
+      <div class="outcomes-grid">
+        <div class="outcome outcome-good">
+          <span class="outcome-icon">✅</span>
+          <div class="outcome-text">
+            <span class="outcome-marker marker-alif">الف</span>
+            جسم کے لیے مفید
+          </div>
+        </div>
+        <div class="outcome outcome-bad">
+          <span class="outcome-icon">❌</span>
+          <div class="outcome-text">
+            <span class="outcome-marker marker-bay">ب</span>
+            جسم کے لیے نقصان دہ
+          </div>
+        </div>
+        <div class="outcome outcome-neutral">
+          <span class="outcome-icon">⭕</span>
+          <div class="outcome-text">
+            <span class="outcome-marker marker-jeem">ج</span>
+            نہ مفید نہ نقصان دہ
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-label">📌 یاد رکھیں</span>
+        صرف پہلی صورت (الف) کارآمد ہے۔ باقی دو صورتیں بیکار ہیں۔<br>
+        مفید مثال: حامض (تیزابی) اور بورقی (الکلائن) دوائیں ملائی جائیں تو معدے میں بخارات بنتے ہیں جو <span class="example-inline">ہاضم</span> اور <span class="example-inline">کاسرِ ریاح</span> ہوتے ہیں۔
+      </div>
+
+      <div class="mnemonic-box">
+        <div class="mnemonic-label">یادداشت کا طریقہ — مثال کے لیے</div>
+        <div class="mnemonic-title">یاد رکھیں: "سرکہ + سوڈا = بلبلے"</div>
+        <div class="mnemonic-content">
+          جیسے سرکہ (حامض) اور سوڈا (بورقی) ملانے سے <span class="mnemonic-highlight">بلبلے</span> بنتے ہیں —<br>
+          ویسے ہی حامض اور بورقی دوائیں ملانے سے معدے میں بخارات بنتے ہیں جو ہضم میں مدد کرتے ہیں اور گیس نکالتے ہیں۔
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPE 3 -->
+  <div class="detail-card" id="type3">
+    <div class="card-header card-header-3">
+      <div class="card-num card-num-3">۳</div>
+      <div class="card-title-wrap">
+        <span class="card-title-ur">تناقضِ کیفی</span>
+        <span class="card-title-en card-title-en-3">Physical Antagonism</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>
+        اس قسم میں دونوں دوائیں آپس میں ملنے کے باوجود اپنی اصل صورت و کیفیت برقرار رکھتی ہیں۔ ان کے درمیان کوئی کیمیائی ردِ عمل نہیں ہوتا — بس وہ ایک ساتھ رہتی ہیں مگر آپس میں ملتی نہیں۔
+      </p>
+
+      <div class="note-box">
+        <span class="note-label">📌 اہم باتیں</span>
+        — بہترین مثال: <span class="example-inline">تیل اور پانی</span> — کبھی نہیں ملتے۔<br>
+        — دواؤں میں اس کی مثالیں بہت کم ہیں۔<br>
+        — اس قسم کی کوئی معقول وجہ بھی نہیں ہوتی۔
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary-section">
+    <h3>📊 تینوں قسموں کا خلاصہ</h3>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>قسم</th>
+          <th>کیا ہوتا ہے</th>
+          <th>مثال</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag-teal">تناقضِ فعلی</span></td>
+          <td>ایک دوا دوسری کے مخالف کام کرتی ہے</td>
+          <td>قابض ↔ مسہل<br>مبرد ↔ مسخن</td>
+        </tr>
+        <tr>
+          <td><span class="tag-rose">تناقضِ صوری</span></td>
+          <td>کیمیائی تبدیلی سے نئی چیز بنتی ہے</td>
+          <td>حامض + بورقی = بخارات</td>
+        </tr>
+        <tr>
+          <td><span class="tag-indigo">تناقضِ کیفی</span></td>
+          <td>دونوں آپس میں ملتی ہی نہیں</td>
+          <td>تیل + پانی</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- KEY POINTS -->
+  <div class="keypoints-section">
+    <h3>🔑 اہم نکات — جو ضرور یاد رہیں</h3>
+
+    <div class="keypoint-item">
+      <span class="kp-icon">💡</span>
+      <span>تناقض اکثر نقصان دہ ہوتا ہے — اس لیے نسخہ بناتے وقت دھیان ضروری ہے۔</span>
+    </div>
+    <div class="keypoint-item">
+      <span class="kp-icon">⚠️</span>
+      <span>بہت سے مریضوں میں نئی علامات کا ظہور تناقض ہی کی وجہ سے ہوتا ہے۔</span>
+    </div>
+    <div class="keypoint-item">
+      <span class="kp-icon">🔄</span>
+      <span>کبھی کبھی دو متضاد دوائیں ملانے سے ترکیب ہی فاسد ہو جاتی ہے اور کوئی اثر نہیں ہوتا۔</span>
+    </div>
+    <div class="keypoint-item">
+      <span class="kp-icon">✔️</span>
+      <span>تناقضِ فعلی میں برابر قوت والی دوائیں ایک دوسرے کو بے اثر کر دیتی ہیں۔</span>
+    </div>
+    <div class="keypoint-item">
+      <span class="kp-icon">✔️</span>
+      <span>تناقضِ صوری میں صرف مفید نتیجہ والی صورت (حامض + بورقی) ہی کارآمد ہے۔</span>
+    </div>
+    <div class="keypoint-item">
+      <span class="kp-icon">✔️</span>
+      <span>تناقضِ کیفی میں کوئی کیمیائی ردِ عمل نہیں ہوتا — مثال تیل اور پانی۔</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

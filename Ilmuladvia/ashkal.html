@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اشکال ادویہ - کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #4a7c59;
+      --primary-light: #e8f5ee;
+      --primary-mid: #c3e0cc;
+      --accent-blue: #2c5f8a;
+      --accent-blue-light: #ddeeff;
+      --accent-purple: #6b4a8a;
+      --accent-purple-light: #ede8f5;
+      --accent-orange: #b05e1a;
+      --accent-orange-light: #fdf0e3;
+      --accent-teal: #1a7a7a;
+      --accent-teal-light: #e0f5f5;
+      --accent-rose: #8a2c4a;
+      --accent-rose-light: #fde8ee;
+      --text-dark: #1a1a2e;
+      --text-mid: #3a3a5c;
+      --text-light: #5a5a7a;
+      --bg-page: #f7f9fc;
+      --bg-card: #ffffff;
+      --border: #dce4ee;
+      --shadow: 0 2px 12px rgba(0,0,0,0.07);
+      --shadow-hover: 0 6px 24px rgba(0,0,0,0.13);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-dark);
+      font-size: 17px;
+      line-height: 2;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, #1a2a4a 0%, #2c4a7a 100%);
+      color: white;
+      padding: 18px 20px 14px;
+      text-align: center;
+      border-bottom: 4px solid #4a7c59;
+    }
+
+    .site-header .header-top {
+      font-size: 22px;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .site-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #e8f5ee;
+    }
+
+    .site-header .subtitle {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+
+    /* ===== INTRO SECTION ===== */
+    .intro-section {
+      background: linear-gradient(135deg, #e8f0fb 0%, #ddeedd 100%);
+      padding: 20px 16px;
+      margin: 16px 12px;
+      border-radius: var(--radius);
+      border-right: 5px solid var(--accent-blue);
+    }
+
+    .intro-section p {
+      color: var(--text-mid);
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .intro-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 12px 30px;
+    }
+
+    /* ===== SECTION HEADING ===== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin: 24px 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      flex-direction: row-reverse;
+    }
+
+    .section-title .icon {
+      font-size: 24px;
+    }
+
+    .solid-title   { background: linear-gradient(135deg, #2c5f8a, #1a3f6a); }
+    .semi-title    { background: linear-gradient(135deg, #6b4a8a, #4a2a6a); }
+    .liquid-title  { background: linear-gradient(135deg, #1a7a7a, #0d5050); }
+    .gas-title     { background: linear-gradient(135deg, #8a2c4a, #6a1a2e); }
+
+    /* ===== CHART ===== */
+    .chart-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .chart-box h3 {
+      font-size: 17px;
+      color: var(--accent-blue);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-blue-light);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .chart-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .chart-cat {
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .chart-cat .cat-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      color: white;
+    }
+
+    .chart-cat .cat-item {
+      font-size: 12.5px;
+      color: white;
+      padding: 2px 0;
+      opacity: 0.92;
+      line-height: 1.8;
+    }
+
+    .cat-solid    { background: linear-gradient(160deg, #2c5f8a, #3a7ab0); }
+    .cat-semi     { background: linear-gradient(160deg, #6b4a8a, #8a65a8); }
+    .cat-liquid   { background: linear-gradient(160deg, #1a7a7a, #2a9a9a); }
+    .cat-gas      { background: linear-gradient(160deg, #8a2c4a, #aa4060); }
+
+    /* ===== DRUG CARD ===== */
+    .drug-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .drug-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .drug-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      flex-direction: row-reverse;
+    }
+
+    .drug-card-header .drug-name-ur {
+      font-size: 17px;
+      font-weight: 700;
+      color: white;
+      flex: 1;
+      text-align: right;
+    }
+
+    .drug-card-header .drug-name-en {
+      font-size: 12px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 8px;
+      border-radius: 20px;
+      color: white;
+      font-family: Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .solid-card   .drug-card-header { background: linear-gradient(135deg, #2c5f8a, #3a7ab0); }
+    .semi-card    .drug-card-header { background: linear-gradient(135deg, #6b4a8a, #8a65a8); }
+    .liquid-card  .drug-card-header { background: linear-gradient(135deg, #1a7a7a, #2a9a9a); }
+    .gas-card     .drug-card-header { background: linear-gradient(135deg, #8a2c4a, #aa4060); }
+
+    .drug-card-body {
+      padding: 14px 16px;
+    }
+
+    .definition-box {
+      background: #f8fafd;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-right: 4px solid var(--border);
+      font-size: 15.5px;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    .solid-card   .definition-box { border-right-color: #2c5f8a; background: #f0f5fb; }
+    .semi-card    .definition-box { border-right-color: #6b4a8a; background: #f5f0fb; }
+    .liquid-card  .definition-box { border-right-color: #1a7a7a; background: #f0fbfb; }
+    .gas-card     .definition-box { border-right-color: #8a2c4a; background: #fbf0f3; }
+
+    /* ===== BENEFITS LIST ===== */
+    .benefits-title {
+      font-size: 14.5px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      margin-top: 8px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 15px;
+      color: var(--text-mid);
+      flex-direction: row;
+      text-align: right;
+    }
+
+    .benefit-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 9px;
+    }
+
+    .solid-card   .benefit-dot { background: #2c5f8a; }
+    .semi-card    .benefit-dot { background: #6b4a8a; }
+    .liquid-card  .benefit-dot { background: #1a7a7a; }
+    .gas-card     .benefit-dot { background: #8a2c4a; }
+
+    /* ===== EXAMPLE TAG ===== */
+    .example-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin: 3px 2px;
+    }
+
+    .solid-card   .example-tag { background: #ddeeff; color: #1a3f6a; }
+    .semi-card    .example-tag { background: #ede8f5; color: #4a2a6a; }
+    .liquid-card  .example-tag { background: #e0f5f5; color: #0d5050; }
+    .gas-card     .example-tag { background: #fde8ee; color: #6a1a2e; }
+
+    .example-label {
+      font-size: 13.5px;
+      color: var(--text-light);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* ===== MNEMONIC BOX ===== */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fffbe8, #fff9d0);
+      border: 2px dashed #c8a200;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: #5a4800;
+    }
+
+    .mnemonic-box .mnem-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8a6800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-direction: row-reverse;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+
+    .compare-table th {
+      background: #e8eef7;
+      color: var(--accent-blue);
+      padding: 9px 12px;
+      text-align: right;
+      border: 1px solid #c8d4e8;
+    }
+
+    .compare-table td {
+      padding: 8px 12px;
+      border: 1px solid #e0e8f0;
+      text-align: right;
+      color: var(--text-mid);
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: #f5f8fd;
+    }
+
+    /* ===== NOTE BOX ===== */
+    .note-box {
+      background: linear-gradient(135deg, #e8f4e8, #d8eed8);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #2a4a2a;
+    }
+
+    .note-box .note-title {
+      font-size: 13px;
+      color: #1a3a1a;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-direction: row-reverse;
+    }
+
+    /* ===== SUB GROUP ===== */
+    .sub-group {
+      background: #f9fafb;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 10px;
+      border: 1px solid #e4e9f0;
+    }
+
+    .sub-group-title {
+      font-size: 16px;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* ===== INTRO CARD (main 4) ===== */
+    .four-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 600px) {
+      .four-types { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .type-card {
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: center;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    .type-card:hover { transform: translateY(-3px); }
+
+    .type-card .type-icon { font-size: 28px; margin-bottom: 6px; }
+    .type-card .type-ur   { font-size: 16px; font-weight: 700; }
+    .type-card .type-en   { font-size: 11px; opacity: 0.8; font-family: Arial, sans-serif; margin-top: 2px; }
+
+    .t1 { background: linear-gradient(135deg, #2c5f8a, #3a7ab0); }
+    .t2 { background: linear-gradient(135deg, #6b4a8a, #8a65a8); }
+    .t3 { background: linear-gradient(135deg, #1a7a7a, #2a9a9a); }
+    .t4 { background: linear-gradient(135deg, #8a2c4a, #aa4060); }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      body { font-size: 15.5px; }
+      .site-header h1 { font-size: 20px; }
+      .section-title { font-size: 17px; }
+      .drug-card-header .drug-name-ur { font-size: 15.5px; }
+      .definition-box { font-size: 14.5px; }
+      .compare-table { font-size: 13px; }
+    }
+
+    /* scrollbar hidden */
+    ::-webkit-scrollbar { width: 0; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 12px;
+      background: #e8f0fb;
+      color: #2c5f8a;
+      margin-right: 4px;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-top">🌿 کلیات ادویہ</div>
+  <h1>اشکال ادویہ</h1>
+  <div class="subtitle">کلیات ادویہ - آسان فہم و حفظ</div>
+</header>
+
+<div class="container">
+
+  <!-- ===== INTRO ===== -->
+  <div class="intro-section">
+    <p>دواء کی مختلف شکلوں سے مراد اس کی طبعی اشکال (جڑ، تنا، پتی وغیرہ) نہیں بلکہ وہ شکلیں ہیں جو <span style="color:#2c5f8a;">مختلف مقاصد اور معالجاتی ضروریات</span> کے پیش نظر مصنوعی طور پر تیار کی جاتی ہیں۔</p>
+    <p>مثلاً نظام ہضم کی دوائیں موٹی (دردرہ) رکھی جاتی ہیں تاکہ دیر تک معدے میں ٹھہریں، نظام قلب کی دوائیں لطیف ہوتی ہیں تاکہ جلد جذب ہوں، اور نظام تنفس کی دوائیں بخاری ہوتی ہیں۔</p>
+  </div>
+
+  <!-- ===== FOUR TYPES ===== -->
+  <div class="four-types">
+    <div class="type-card t1">
+      <div class="type-icon">🧱</div>
+      <div class="type-ur">جامد</div>
+      <div class="type-en">Solid</div>
+    </div>
+    <div class="type-card t2">
+      <div class="type-icon">🍯</div>
+      <div class="type-ur">نیم جامد</div>
+      <div class="type-en">Semi Solid</div>
+    </div>
+    <div class="type-card t3">
+      <div class="type-icon">💧</div>
+      <div class="type-ur">سیال</div>
+      <div class="type-en">Liquid</div>
+    </div>
+    <div class="type-card t4">
+      <div class="type-icon">💨</div>
+      <div class="type-ur">بخاری</div>
+      <div class="type-en">Gaseous</div>
+    </div>
+  </div>
+
+  <!-- ===== USE CHART ===== -->
+  <div class="chart-box">
+    <h3>📊 اشکال ادویہ کا مکمل چارٹ</h3>
+    <div class="chart-grid">
+      <div class="chart-cat cat-solid">
+        <div class="cat-label">🧱 جامد ادویہ</div>
+        <div class="cat-item">حب، قرص، شیاف</div>
+        <div class="cat-item">حمول، فرزجہ، فتیلہ</div>
+        <div class="cat-item">کبوس، سفوف</div>
+        <div class="cat-item">ابٹنہ، نورہ</div>
+        <div class="cat-item">مربہ، گلقند، رب</div>
+        <div class="cat-item">حلوہ، سنون، مضوغ</div>
+        <div class="cat-item">برود، کحل، ذرور</div>
+        <div class="cat-item">نفوخ، عطوس</div>
+        <div class="cat-item">غازہ، غالیہ</div>
+      </div>
+      <div class="chart-cat cat-semi">
+        <div class="cat-label">🍯 نیم جامد ادویہ</div>
+        <div class="cat-item">معجون، جوارش</div>
+        <div class="cat-item">اطریفل، انوشدارو</div>
+        <div class="cat-item">دواء المسک، مفرح</div>
+        <div class="cat-item">لبوب، یاقوتی</div>
+        <div class="cat-item">برشعشا، تریاق</div>
+        <div class="cat-item">زرعونی، دیاقوزہ</div>
+        <div class="cat-item">لعوق، خمیرہ</div>
+        <div class="cat-item">عصارہ، فالودہ</div>
+        <div class="cat-item">حریرہ، مرہم</div>
+        <div class="cat-item">قیروطی، ضماد</div>
+        <div class="cat-item">لزوق، لصوق، لطوخ</div>
+      </div>
+      <div class="chart-cat cat-liquid">
+        <div class="cat-label">💧 سیال ادویہ</div>
+        <div class="cat-item">ماء الجبن، ماء العسل</div>
+        <div class="cat-item">ماء الشعیر، ماء البقول</div>
+        <div class="cat-item">ماء الفواکہ، ماء اللحم</div>
+        <div class="cat-item">روح، شربت، سکنجبین</div>
+        <div class="cat-item">جوشاندہ، خیساندہ</div>
+        <div class="cat-item">زلال، حلیب، مزیج</div>
+        <div class="cat-item">لعاب، شراب، نبیذ</div>
+        <div class="cat-item">سرکہ، آبکامہ، محلول</div>
+        <div class="cat-item">نطول، سکوب، غسول</div>
+        <div class="cat-item">پاشویہ، نضوح، طلاء</div>
+        <div class="cat-item">مروخ، مسوح، دلوک</div>
+        <div class="cat-item">دہن، خضاب، صابغ</div>
+        <div class="cat-item">مضمضہ، غرغرہ، وجور</div>
+        <div class="cat-item">سعوط، نشوق، زروق</div>
+        <div class="cat-item">آبزن، حقنہ</div>
+      </div>
+      <div class="chart-cat cat-gas">
+        <div class="cat-label">💨 بخاری ادویہ</div>
+        <div class="cat-item">بخور</div>
+        <div class="cat-item">شموم</div>
+        <div class="cat-item">لخلخہ</div>
+        <div class="cat-item">انکباب / بھپارہ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================== -->
+  <!-- ===== 1. جامد ادویہ ===== -->
+  <!-- ======================================== -->
+  <div class="section-title solid-title">
+    <span class="icon">🧱</span>
+    <span>(۱) جامد ادویہ — Solid Drugs</span>
+  </div>
+
+  <!-- حب -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">حب</span>
+      <span class="drug-name-en">Pill</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">ایک یا ایک سے زیادہ دواؤں کے سفوف کو آپس میں ملا کر گول شکل میں بنائی گئی دواء۔ رائی کے دانے سے لے کر ریٹھے کے برابر تک ہو سکتی ہے۔</div>
+    </div>
+  </div>
+
+  <!-- قرص -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">قرص / ٹکیہ</span>
+      <span class="drug-name-en">Tablet</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">چپٹی گول دواء جو مشینوں کے ذریعہ بنائی جاتی ہے۔ مقاصد حب جیسے ہی ہیں، فرق صرف شکل میں ہے۔</div>
+      <div class="sub-group">
+        <div class="sub-group-title">فوائد (حب و قرص دونوں)</div>
+        <div class="benefit-item"><span class="benefit-dot"></span><span>مقدار خوراک آسانی سے متعین ہوتی ہے</span></div>
+        <div class="benefit-item"><span class="benefit-dot"></span><span>چاندی کا ورق یا شکر کا غلاف لگا کر تلخی اور بدمزگی دور کی جا سکتی ہے</span></div>
+        <div class="benefit-item"><span class="benefit-dot"></span><span>پانی کے ساتھ آسانی سے معدے تک پہنچائی جا سکتی ہے</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- شیاف / حمول / فرزجہ / فتیلہ -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">شیاف، حمول، فرزجہ، فتیلہ</span>
+      <span class="drug-name-en">Suppository / Pessary / Plug</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="sub-group" style="background:#f0f5fb;">
+        <div class="sub-group-title">ان چاروں میں فرق</div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>نام</th>
+              <th>مواد</th>
+              <th>مقام استعمال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>شیاف / بتی</td>
+              <td>صرف دواؤں سے بنی بتی</td>
+              <td>آنکھ، زخم، ناسور، مقعد</td>
+            </tr>
+            <tr>
+              <td>حمول</td>
+              <td>روئی یا کپڑے کی پوٹلی + دواء</td>
+              <td>مقعد اور فرج</td>
+            </tr>
+            <tr>
+              <td>فرزجہ</td>
+              <td>حمول کی ہی قسم</td>
+              <td>صرف فرج</td>
+            </tr>
+            <tr>
+              <td>فتیلہ</td>
+              <td>روئی/کپڑے کی بتی + سیال دواء</td>
+              <td>کوئی بھی سوراخ (ناک، کان، مقعد وغیرہ)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <div class="note-title">📌 مشترک بات</div>
+        سبھی مقامی طور سے سوراخوں میں استعمال ہوتی ہیں اور اثرات بھی مقامی ہوتے ہیں۔
+      </div>
+    </div>
+  </div>
+
+  <!-- کبوس -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">کبوس</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">کبوس کئی صورتوں میں استعمال ہوتا ہے:</div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span>خشک دواء کو قرص کی شکل دے کر مرض کے مقام پر رکھ کر تازہ پتے باندھنا</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span>ماش کی کچی روٹی پر دواء لگا کر گرم حالت میں باندھنا (سرسام میں)</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span>مرغ / کبوتر کا پیٹ چاک کر گرم حالت میں باندھنا</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span>ذرور (چھڑکی جانے والی دواء) کے معنی میں بھی استعمال</span></div>
+      <div class="note-box"><div class="note-title">🎯 مقصد</div>دواء کو مرض کے مقام پر دیر تک رکھنا</div>
+    </div>
+  </div>
+
+  <!-- سفوف اور اس کی اقسام -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">سفوف اور اس کی اقسام</span>
+      <span class="drug-name-en">Powder & Types</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">ایک یا ایک سے زیادہ خشک دواؤں کو پیس لیا جائے تو سفوف بنتا ہے۔ اندرونی اور بیرونی دونوں استعمال ہوتا ہے۔</div>
+
+      <div class="sub-group">
+        <div class="sub-group-title">بیرونی استعمال کے سفوفات کی اقسام</div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">سنون / منجن</span>
+            <span class="drug-name-en">Tooth Powder</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">دانتوں اور مسوڑھوں کی صفائی و علاج کے لئے استعمال ہونے والا سفوف۔</div>
+            <div class="example-label">مثال:</div>
+            <span class="example-tag">سنون مجلی دنداں</span>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">مضوغ</span>
+            <span class="drug-name-en">Masticatory</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">دانتوں کے درمیان رکھ کر چبایا جانے والا سفوف۔ منہ کے ترشحات بڑھتے ہیں اور دانتوں / مسوڑھوں کو آرام ملتا ہے۔</div>
+            <div class="example-label">مثال:</div>
+            <span class="example-tag">سفوف عاقر قرحا</span>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">برود</span>
+            <span class="drug-name-en">Eye Wash (Powder)</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">آنکھوں میں ٹھنڈک پیدا کرنے والا سفوف۔ ست پودینہ اس کا اہم جز ہے۔</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">کحل</span>
+            <span class="drug-name-en">Collyrium / Surma</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">وہ باریک سفوف جو آنکھوں میں سلائی کے ذریعہ لگایا جائے (سرمہ)۔ کبھی صاف پتھر پر گھس کر بھی لگایا جاتا ہے۔</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">ذرور</span>
+            <span class="drug-name-en">Dusting Powder</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">زخم یا چھالوں پر چھڑکا جانے والا باریک سفوف۔</div>
+            <div class="example-label">مثال:</div>
+            <span class="example-tag">ذرور قلاع</span>
+            <span class="example-tag">ذرور کتھ</span>
+            <div style="font-size:13.5px; color:var(--text-light); margin-top:5px;">(منہ کے چھالوں میں استعمال)</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">نفوخ</span>
+            <span class="drug-name-en">Insufflation</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">باریک پسی دواء جو ناک، حلق یا دوسرے سوراخوں میں کسی نلی کے ذریعہ پھونکی جائے۔</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">عطوس</span>
+            <span class="drug-name-en">Errhine</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">ایسا سفوف جسے سونگھنے سے چھینک آئے۔</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:10px;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">غازہ</span>
+            <span class="drug-name-en">Face Powder</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">خوشبودار باریک سفوف جو چہرے پر استعمال کیا جائے۔</div>
+          </div>
+        </div>
+
+        <div class="drug-card solid-card" style="box-shadow:none; border:1px solid #d0ddf0; margin-bottom:0;">
+          <div class="drug-card-header" style="padding:9px 13px;">
+            <span class="drug-name-ur">غالیہ</span>
+            <span class="drug-name-en">Perfumed Powder</span>
+          </div>
+          <div class="drug-card-body">
+            <div class="definition-box">خوشبودار باریک سفوف جو پورے بدن پر استعمال کیا جائے۔ (غازہ صرف چہرے پر، غالیہ پورے بدن پر)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-top:12px;">
+        <div class="mnem-title">💡 یاد رکھیں (سفوف کی اقسام یاد کرنے کا طریقہ)</div>
+        <span style="color:#5a4800; font-size:14.5px;">سنون = دانت &nbsp;|&nbsp; مضوغ = چبانا &nbsp;|&nbsp; برود = آنکھ + ٹھنڈک &nbsp;|&nbsp; کحل = سرمہ &nbsp;|&nbsp; ذرور = چھڑکنا &nbsp;|&nbsp; نفوخ = پھونکنا &nbsp;|&nbsp; عطوس = چھینک &nbsp;|&nbsp; غازہ = چہرہ &nbsp;|&nbsp; غالیہ = بدن</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ابٹنہ و نورہ -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">ابٹنہ و نورہ</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="sub-group">
+        <div class="benefit-item"><span class="benefit-dot"></span><span><em>ابٹنہ:</em> بدن کا میل چھڑانے اور رنگت نکھارنے کے لئے بدن پر استعمال کی جانے والی دواء (نیم منجمد میں رکھنا زیادہ مناسب)</span></div>
+        <div class="benefit-item"><span class="benefit-dot"></span><span><em>نورہ (Hair Remover):</em> بالوں کو جڑ سے صاف کرنے والی دواء۔ چونا اس کا خاص جز ہے۔</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مربہ / گلقند / رب / حلوہ -->
+  <div class="drug-card solid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">مربہ، گلقند، رب، حلوہ</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>تعریف</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مربہ (Preserve)</td>
+            <td>پھل کو شکر/شہد کے قوام میں محفوظ کرنا</td>
+            <td>مربہ آملہ</td>
+          </tr>
+          <tr>
+            <td>گلقند</td>
+            <td>پھول اور شکر/شہد کا مرکب (پھل کی جگہ پھول)</td>
+            <td>گلقند گلاب</td>
+          </tr>
+          <tr>
+            <td>رب (Extract)</td>
+            <td>پھل کا رس نکال کر خشک یا شکر سے گاڑھا کرنا</td>
+            <td>رب السوس، رب جامن</td>
+          </tr>
+          <tr>
+            <td>حلوہ (Sweet)</td>
+            <td>آٹا/میدہ/سوجی + شکر کا قوام + دوائیں</td>
+            <td>حلوہ بیضہ مرغ</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnem-title">💡 یاد کریں — مربہ آملہ، گلقند گلاب، رب السوس + جامن، حلوہ بیضہ مرغ</div>
+        <span style="color:#6a5000;">آملہ = پھل ✓ &nbsp;|&nbsp; گلاب = پھول ✓ &nbsp;|&nbsp; سوس/جامن = رس ✓ &nbsp;|&nbsp; بیضہ = انڈا ✓</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================== -->
+  <!-- ===== 2. نیم جامد ادویہ ===== -->
+  <!-- ======================================== -->
+  <div class="section-title semi-title">
+    <span class="icon">🍯</span>
+    <span>(۲) نیم جامد ادویہ — Semi Solid Drugs</span>
+  </div>
+
+  <div class="intro-section" style="border-right-color:#6b4a8a; background: linear-gradient(135deg,#f0ecfa,#ede0fa);">
+    <p style="color:#4a2a6a;">اس گروپ میں جامد اور سیال کے درمیان کی دوائیں شامل ہیں۔ اندرونی استعمال کی زیادہ تر دوائیں اسی گروپ سے ہیں۔</p>
+  </div>
+
+  <!-- معجون -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">معجون</span>
+      <span class="drug-name-en">Confection</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">عربی لفظ "عجن" سے — یعنی گوندھنا۔ چند دواؤں کے سفوف کو شکر یا شہد کے قوام میں ملا کر بنایا جانے والا نیم جامد مرکب۔ یہ ایک عام اور وسیع اصطلاح بھی ہے اور خاص مرکب بھی۔</div>
+      <div class="example-label">مثالیں:</div>
+      <span class="example-tag">معجون شیخ الرئیس</span>
+      <span class="example-tag">معجون ازاراقی</span>
+      <span class="example-tag">معجون کبد</span>
+    </div>
+  </div>
+
+  <!-- جوارش -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">جوارش</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">فارسی "گوارش" سے — ہضم کرنے والی دواء۔ نظام ہضم کے امراض کی خاص دواء۔ معجون سے فرق: جوارش کا قوام زیادہ گاڑھا، اجزاء موٹے، ذائقہ لذیذ، اور خاص طور سے ہضم کے لئے ہے۔</div>
+    </div>
+  </div>
+
+  <!-- اطریفل -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">اطریفل</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">معجون کی طرح تیار کیا جاتا ہے مگر ہلیلہ، بلیلہ اور آملہ اس کا ضروری جز ہیں (تین پھل = تری پھل)۔ خاص طور سے دماغی امراض میں مستعمل۔</div>
+      <div class="example-label">مثالیں:</div>
+      <span class="example-tag">اطریفل اسطوخودوس</span>
+      <span class="example-tag">اطریفل زمانی</span>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnem-title">💡 یاد کریں</div>
+        <span style="color:#5a4000;">ہ + ب + آ = ہلیلہ، بلیلہ، آملہ — تین پھل → اطریفل → دماغ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- انوشدارو -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">انوشدارو / پنج نوش</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">فارسی — ہضم کرنے والی دواء۔ آملہ جزو خاص ہے۔ پانچ دوائیں شامل: ہلیلہ، بلیلہ، آملہ، خبث الحدید، شہد۔ معجون کندی بھی کہا جاتا ہے۔ لذیذ و خوشبودار۔</div>
+      <div class="mnemonic-box">
+        <div class="mnem-title">💡 پنج نوش کے پانچ اجزاء یاد کریں</div>
+        <span style="color:#5a4000;">ہلیلہ + بلیلہ + آملہ + خبث الحدید + شہد &nbsp;→&nbsp; <em>"ہ ب آ خ ش"</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- دواء المسک / مفرح / یاقوتی / خمیرہ / لبوب -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">دواء المسک، مفرح، یاقوتی، خمیرہ، لبوب</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>جزو خاص</th><th>استعمال</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>دواء المسک</td>
+            <td>مشک</td>
+            <td>قلب و دماغ کی قوت</td>
+          </tr>
+          <tr>
+            <td>مفرح</td>
+            <td>لذیذ و مفرح اجزاء</td>
+            <td>قلب کی تفریح و تقویت</td>
+          </tr>
+          <tr>
+            <td>یاقوتی</td>
+            <td>یاقوت</td>
+            <td>قلب، دماغ، اعضاء رئیسہ</td>
+          </tr>
+          <tr>
+            <td>خمیرہ</td>
+            <td>عصارہ + قوام (پھولا ہوا)</td>
+            <td>قلب و اعضاء رئیسہ</td>
+          </tr>
+          <tr>
+            <td>لبوب</td>
+            <td>مغزیات</td>
+            <td>ضعف باہ، عام کمزوری</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnem-title">💡 خمیرہ کی مثالیں</div>
+        <span style="color:#5a4000;">خمیرہ آبریشم &nbsp;|&nbsp; خمیرہ مروارید</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- برشعشا / تریاق / زرعونی / دیاقوزہ -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">برشعشا، تریاق، زرعونی، دیاقوزہ</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>معنی / وجہ</th><th>جزو خاص / استعمال</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>برشعشا</td>
+            <td>فوری شفاء دینے والا (یونانی)</td>
+            <td>افیون — سرعت انزال، جوڑ، تریاق</td>
+          </tr>
+          <tr>
+            <td>تریاق</td>
+            <td>دافع زہر / سانپ بچھو</td>
+            <td>زہروں کا علاج، وبائی امراض</td>
+          </tr>
+          <tr>
+            <td>زرعونی</td>
+            <td>تخم (زرع) یا سنہری رنگ (زرگون)</td>
+            <td>نظام بول، عام کمزوری، خون</td>
+          </tr>
+          <tr>
+            <td>دیاقوزہ</td>
+            <td>شربت خشخاش (یونانی)</td>
+            <td>پوست خشخاش — کھانسی</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- لعوق -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">لعوق</span>
+      <span class="drug-name-en">Linctus</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="definition-box">عربی "لعق" سے — چاٹنا۔ تھوڑا تھوڑا کر کے چاٹی جانے والی دواء۔ کوئی بدرقہ نہیں دیا جاتا ورنہ معدے میں چلی جائے گی۔ اثرات گلے تک محدود رہتے ہیں۔ نظام تنفس کے بالائی امراض (کھانسی وغیرہ) میں خاص مفید۔</div>
+      <div class="example-label">مثالیں:</div>
+      <span class="example-tag">لعوق خیارشنبر</span>
+      <span class="example-tag">لعوق نزلی</span>
+    </div>
+  </div>
+
+  <!-- مرہم / قیروطی / ضماد / لزوق / لطوخ -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">مرہم، قیروطی، ضماد، لزوق، لطوخ</span>
+      <span class="drug-name-en">External Semi-Solids</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="note-box"><div class="note-title">📌 یہ سب خارجی استعمال کی دوائیں ہیں</div></div>
+      <table class="compare-table" style="margin-top:10px;">
+        <thead>
+          <tr><th>نام</th><th>تعریف</th><th>خاص بات</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مرہم (Ointment)</td>
+            <td>دواؤں کو موم یا روغن میں ملانا</td>
+            <td>براہ راست لگایا جاتا ہے</td>
+          </tr>
+          <tr>
+            <td>قیروطی (Poultice)</td>
+            <td>موم + روغن خاص طور سے</td>
+            <td>صرف سینے پر خارجی استعمال</td>
+          </tr>
+          <tr>
+            <td>ضماد (Paste)</td>
+            <td>گاڑھا نیم سیال لیپ</td>
+            <td>براہ راست مرض کے مقام پر</td>
+          </tr>
+          <tr>
+            <td>لزوق / لصوق</td>
+            <td>چپکنے والی دواء</td>
+            <td>کاغذ/کپڑے پر لگا کر چپکانا</td>
+          </tr>
+          <tr>
+            <td>لطوخ</td>
+            <td>ضماد سے پتلا قوام</td>
+            <td>لیپ کی طرح لگانا</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="example-label" style="margin-top:8px;">مثالیں:</div>
+      <span class="example-tag">قیروطی آرد کرسنہ</span>
+      <span class="example-tag">ضماد اشق</span>
+    </div>
+  </div>
+
+  <!-- عصارہ / فالودہ / حریرہ -->
+  <div class="drug-card semi-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">عصارہ، فالودہ، حریرہ</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>عصارہ (Juice):</em> دواؤں و میوہ جات کا نچوڑا ہوا پانی، کسی قدر گاڑھا کر کے استعمال</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>فالودہ:</em> نشاستہ اور دودھ سے تیار گاڑھا مرکب</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>حریرہ:</em> مغزیات سے تیار مقوی نیم منجمد مرکب، تھوڑا تھوڑا استعمال کریں</span></div>
+      <div class="example-label">مثال:</div>
+      <span class="example-tag">حریرہ مغز بادام</span>
+    </div>
+  </div>
+
+
+  <!-- ======================================== -->
+  <!-- ===== 3. سیال ادویہ ===== -->
+  <!-- ======================================== -->
+  <div class="section-title liquid-title">
+    <span class="icon">💧</span>
+    <span>(۳) سیال ادویہ — Liquid Drugs</span>
+  </div>
+
+  <div class="intro-section" style="border-right-color:#1a7a7a; background: linear-gradient(135deg,#e0f8f8,#d0f0f0);">
+    <p style="color:#0d5050;">سیال ادویہ میں زیادہ تر صرف دوائی فعال اجزاء (Active Principles) استعمال ہوتے ہیں۔ اندرونی اور بیرونی دونوں طرح استعمال ہوتی ہیں۔</p>
+  </div>
+
+  <!-- ماء الجبن وغیرہ -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">ماء الجبن، ماء العسل، ماء الشعیر، ماء البقول، ماء الفواکہ، ماء اللحم</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>معنی</th><th>بنانے کا طریقہ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ماء الجبن</td>
+            <td>Whey — پھٹے دودھ کا پانی</td>
+            <td>دودھ میں ترش چیز ملا کر، پھر چھاننا</td>
+          </tr>
+          <tr>
+            <td>ماء العسل</td>
+            <td>Hydromel — شہد + پانی (1:4)</td>
+            <td>ابال کر ٹھنڈا کرنا</td>
+          </tr>
+          <tr>
+            <td>ماء الشعیر</td>
+            <td>Barley Water — جو کا پانی</td>
+            <td>چھلکا اتار کر پکانا، پھر چھاننا</td>
+          </tr>
+          <tr>
+            <td>ماء البقول</td>
+            <td>Vegetable Juice — سبزی کا رس</td>
+            <td>سبزی نچوڑنا (مثلاً آب کدو)</td>
+          </tr>
+          <tr>
+            <td>ماء الفواکہ</td>
+            <td>Fruit Juice — پھل کا رس</td>
+            <td>آب انگور، آب انار</td>
+          </tr>
+          <tr>
+            <td>ماء اللحم</td>
+            <td>Soup — گوشت کا پانی (یخنی)</td>
+            <td>گوشت ابال کر یخنی بنانا بہتر</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnem-title">💡 یاد کریں — ماء کے ساتھ</div>
+        <span style="color:#5a4000;">جبن=دودھ &nbsp;|&nbsp; عسل=شہد &nbsp;|&nbsp; شعیر=جو &nbsp;|&nbsp; بقول=سبزی &nbsp;|&nbsp; فواکہ=پھل &nbsp;|&nbsp; لحم=گوشت</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- روح / شربت / سکنجبین -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">روح، شربت، سکنجبین</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>روح (Essence):</em> عرق میں پانی کم اور دوائی اجزاء زیادہ ہوں تو روح۔ (اگر پانی زیادہ ہو تو عرق)</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>شربت (Syrup):</em> دواؤں کے پانی میں شکر یا شہد ملا کر بنایا جاتا ہے</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>سکنجبین:</em> سرکہ + شہد (سرکہ + انگبین)۔ شکر ہو تو سکنجبین سادہ۔ اصولی میں جڑوں کا پانی، بزوری میں بیج شامل</span></div>
+      <div class="example-label">مثال:</div>
+      <span class="example-tag">شربت بنفشہ</span>
+      <span class="example-tag">سکنجبین اصولی</span>
+      <span class="example-tag">سکنجبین بزوری</span>
+    </div>
+  </div>
+
+  <!-- جوشاندہ / خیساندہ / زلال -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">جوشاندہ، خیساندہ، زلال</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>طریقہ</th><th>خاص بات</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>جوشاندہ (Decoction)</td>
+            <td>دوائیں ابال کر چھانی جائیں</td>
+            <td>صرف نباتی ادویہ (جڑ، پتے، پھول، چھال)</td>
+          </tr>
+          <tr>
+            <td>خیساندہ (Infusion)</td>
+            <td>دوائیں پانی میں بھگو کر چھانی جائیں</td>
+            <td>ابالا نہیں جاتا</td>
+          </tr>
+          <tr>
+            <td>زلال</td>
+            <td>بھگونے کے بعد بغیر ہلائے اوپر سے پانی لینا</td>
+            <td>نتھرا ہوا / لطیف اجزاء کے لئے</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box" style="margin-top:8px;"><div class="note-title">📌 نوٹ</div>جڑوں کا جوشاندہ = ماء الاصول &nbsp;|&nbsp; بیجوں کا جوشاندہ = ماء البزور</div>
+    </div>
+  </div>
+
+  <!-- حلیب / مزیج / لعاب -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">حلیب، مزیج، لعاب</span>
+    </div>
+    <div class="drug-card-body">
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>حلیب / شیرہ (Emulsion):</em> مغز یا بیج پانی میں پیسنے سے دودھ جیسا گاڑھا مرکب بنتا ہے (شیرہ مغز بادام)</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>مزیج (Mixture):</em> کوئی بھی دوائیں آپس میں ملانا — حلیب کی ہی ایک صورت</span></div>
+      <div class="benefit-item"><span class="benefit-dot"></span><span><em>لعاب:</em> لعابی ادویہ کو پانی میں بھگونے سے نکلنے والا لعاب (لعاب اسپغول، لعاب ریشہ خطمی)</span></div>
+    </div>
+  </div>
+
+  <!-- شراب / نبیذ / سرکہ / آبکامہ / محلول -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">شراب، نبیذ، سرکہ، آبکامہ، محلول</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>تعریف</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>شراب (Wine)</td>
+            <td>انگور، کھجور سے تیار لطیف مرکب — مقوی دماغ</td>
+          </tr>
+          <tr>
+            <td>نبیذ (آسو)</td>
+            <td>غیر مقطر کچی شراب — نشہ نہیں ہوتا</td>
+          </tr>
+          <tr>
+            <td>سرکہ (Vinegar)</td>
+            <td>میٹھا سیال + ہلکی حرارت → تخمیر → سرکہ</td>
+          </tr>
+          <tr>
+            <td>آبکامہ (کانجی)</td>
+            <td>رائی + نمک + اجوائن + پانی → دھوپ میں → ترش سیال</td>
+          </tr>
+          <tr>
+            <td>محلول (Solution)</td>
+            <td>آپس میں حل پذیر دواؤں کا مرکب</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- بیرونی سیال ادویہ -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">بیرونی سیال ادویہ</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>استعمال</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>نطول (Irrigation)</td><td>گرم سیال دواء کچھ دوری سے لگاتار گرانا — ورم دور کرنے کے لئے</td></tr>
+          <tr><td>سکوب (Douche)</td><td>نطول جیسا مگر کم دوری سے اور تھوڑا تھوڑا</td></tr>
+          <tr><td>غسول (Washing Lotion)</td><td>زخموں کی صفائی کے لئے</td></tr>
+          <tr><td>پاشویہ (Foot Bath)</td><td>پیر ڈال کر اوپر سے نیچے سونتنا</td></tr>
+          <tr><td>نضوح (Spray)</td><td>پریشر سے چھڑکنا — بیہوش کو ہوش میں لانا</td></tr>
+          <tr><td>طلاء (Liniment)</td><td>روغنی دواء بدن پر لگانا</td></tr>
+          <tr><td>مروخ</td><td>روغنی دواء چپڑنا</td></tr>
+          <tr><td>مسوح</td><td>لگا کر ہلکے ہاتھ پھیرنا</td></tr>
+          <tr><td>دلوک (Rubbing Agent)</td><td>لگا کر دباؤ سے مالش</td></tr>
+          <tr><td>دہن (Oil)</td><td>نباتی/حیوانی تیل — پانی میں غیر حل پذیر</td></tr>
+          <tr><td>خضاب (Hair Dyer)</td><td>سفید بالوں کو کالا کرنا</td></tr>
+          <tr><td>صابغ</td><td>جلد کا رنگ تبدیل کرنا</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- منہ / حلق / ناک کی سیال ادویہ -->
+  <div class="drug-card liquid-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">مضمضہ، غرغرہ، وجور، سعوط، نشوق، زروق، آبزن، حقنہ</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>طریقہ استعمال</th><th>مقام</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>مضمضہ (Mouth Wash)</td><td>پورے منہ میں پھرا کر تھوکنا</td><td>منہ</td></tr>
+          <tr><td>غرغرہ (Gargle)</td><td>حلق تک پہنچا کر تھوکنا</td><td>حلق</td></tr>
+          <tr><td>وجور (Throat Drop)</td><td>چمچہ سے حلق تک پہنچانا</td><td>حلق</td></tr>
+          <tr><td>سعوط (Nasal Drop)</td><td>ناک میں ٹپکانا</td><td>ناک</td></tr>
+          <tr><td>نشوق (Snuff)</td><td>ناک سے سڑکنا</td><td>ناک</td></tr>
+          <tr><td>زروق (Syringing)</td><td>سرنج سے منافذ میں ڈالنا</td><td>خاص طور سے احلیل</td></tr>
+          <tr><td>آبزن (Sitz Bath)</td><td>ٹب میں بیٹھنا</td><td>مقعد کے آس پاس</td></tr>
+          <tr><td>حقنہ (Enema)</td><td>معاء مستقیم تک پہنچانا</td><td>قبض، آنتوں کی صفائی</td></tr>
+        </tbody>
+      </table>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnem-title">💡 ناک کی ادویہ یاد کریں</div>
+        <span style="color:#5a4000;">سعوط = ٹپکانا &nbsp;|&nbsp; نشوق = سڑکنا &nbsp;|&nbsp; نفوخ = پھونکنا (یہ جامد ہے)</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================== -->
+  <!-- ===== 4. بخاری ادویہ ===== -->
+  <!-- ======================================== -->
+  <div class="section-title gas-title">
+    <span class="icon">💨</span>
+    <span>(۴) بخاری ادویہ — Gaseous Drugs</span>
+  </div>
+
+  <div class="intro-section" style="border-right-color:#8a2c4a; background: linear-gradient(135deg,#fce8ee,#fad8e4);">
+    <p style="color:#6a1a2e;">بخاری دوائیں نظام تنفس کے ذریعہ اثر کرتی ہیں۔ انکباب کو چھوڑ کر باقی تمام ناک اور منہ کے راستے استعمال ہوتی ہیں۔</p>
+  </div>
+
+  <div class="drug-card gas-card">
+    <div class="drug-card-header">
+      <span class="drug-name-ur">بخاری ادویہ کی اقسام</span>
+    </div>
+    <div class="drug-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>نام</th><th>تعریف</th><th>مثال</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>بخور (Fumigation)</td>
+            <td>دواء جلا کر دھونی — دھواں سانس کے ذریعہ اندر</td>
+            <td>دمہ میں دھتورہ کے پتوں کی دھونی</td>
+          </tr>
+          <tr>
+            <td>شموم (Olfaction)</td>
+            <td>دوائیں جن کے فراری اجزاء ناک سے جوف انف تک</td>
+            <td>خوشبودار اشیاء سونگھنا</td>
+          </tr>
+          <tr>
+            <td>لخلخہ (Inhalation)</td>
+            <td>چوڑے منہ کے برتن میں رکھ کر ناک سے کھینچنا — ہوا کی نالیوں تک</td>
+            <td>Aerosol کے مانند</td>
+          </tr>
+          <tr>
+            <td>انکباب / بھپارہ (Steam Bath)</td>
+            <td>دوائیں پانی میں جوش دے کر بھاپ بدن کے باہری حصے پر</td>
+            <td>سینک / بھپارہ</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box" style="margin-top:10px;">
+        <div class="note-title">📌 فرق یاد رکھیں</div>
+        شموم: ناک تک &nbsp;|&nbsp; لخلخہ: ہوا کی نالیوں تک &nbsp;|&nbsp; انکباب: بدن کے باہر سے
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK REVISION ===== -->
+  <div class="chart-box" style="border-top:4px solid var(--primary); margin-top:24px;">
+    <h3 style="color:var(--primary);">🔁 سریع مراجعہ — Quick Revision</h3>
+    <div style="display:grid; gap:10px; margin-top:12px;">
+      <div style="background:#f0f5fb; border-radius:8px; padding:12px 14px;">
+        <div style="font-size:14px; color:#2c5f8a; margin-bottom:6px;">🧱 جامد — یاد رکھنے کا نکتہ</div>
+        <div style="font-size:14px; color:var(--text-mid);">حب = گول &nbsp;|&nbsp; قرص = چپٹی &nbsp;|&nbsp; شیاف = بتی &nbsp;|&nbsp; سفوف = پاؤڈر &nbsp;|&nbsp; مربہ = پھل + شکر &nbsp;|&nbsp; گلقند = پھول + شکر</div>
+      </div>
+      <div style="background:#f5f0fb; border-radius:8px; padding:12px 14px;">
+        <div style="font-size:14px; color:#6b4a8a; margin-bottom:6px;">🍯 نیم جامد — یاد رکھنے کا نکتہ</div>
+        <div style="font-size:14px; color:var(--text-mid);">معجون = گوندھنا &nbsp;|&nbsp; جوارش = ہضم &nbsp;|&nbsp; اطریفل = تین پھل &nbsp;|&nbsp; لعوق = چاٹنا &nbsp;|&nbsp; مرہم = موم + روغن</div>
+      </div>
+      <div style="background:#f0fbfb; border-radius:8px; padding:12px 14px;">
+        <div style="font-size:14px; color:#1a7a7a; margin-bottom:6px;">💧 سیال — یاد رکھنے کا نکتہ</div>
+        <div style="font-size:14px; color:var(--text-mid);">جوشاندہ = ابال کر &nbsp;|&nbsp; خیساندہ = بھگو کر &nbsp;|&nbsp; زلال = نتھار کر &nbsp;|&nbsp; سکنجبین = سرکہ + شہد &nbsp;|&nbsp; حقنہ = معاء مستقیم</div>
+      </div>
+      <div style="background:#fbf0f3; border-radius:8px; padding:12px 14px;">
+        <div style="font-size:14px; color:#8a2c4a; margin-bottom:6px;">💨 بخاری — یاد رکھنے کا نکتہ</div>
+        <div style="font-size:14px; color:var(--text-mid);">بخور = دھونی &nbsp;|&nbsp; شموم = سونگھنا &nbsp;|&nbsp; لخلخہ = کھینچنا &nbsp;|&nbsp; انکباب = بھاپ بدن پر</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

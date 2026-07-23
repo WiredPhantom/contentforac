@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - دواؤں کی طبیعی خصوصیات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf8f0;
+      --warm-white: #fffef9;
+      --text-dark: #2c1810;
+      --text-medium: #4a3728;
+      --text-light: #6b5744;
+      --border-soft: #e8d5c0;
+      --section-bg: #fff9f2;
+
+      /* Category Colors */
+      --common-bg: #e8f4f0;
+      --common-border: #5b9e8c;
+      --common-accent: #3d7a6a;
+      --common-light: #c8e8e0;
+
+      --individual-bg: #eef0f8;
+      --individual-border: #6b7dbf;
+      --individual-accent: #4a5aa0;
+      --individual-light: #d0d7f0;
+
+      --modern-bg: #f5eef8;
+      --modern-border: #9b6bbf;
+      --modern-accent: #7a4aa0;
+      --modern-light: #e0c8f0;
+
+      --benefit-bg: #fdf2e8;
+      --benefit-border: #d4875a;
+      --benefit-accent: #b06035;
+      --benefit-light: #f5d5b8;
+
+      /* Card Colors for Individual Properties */
+      --card1: #fff3e0;
+      --card2: #e8f5e9;
+      --card3: #e3f2fd;
+      --card4: #fce4ec;
+      --card5: #f3e5f5;
+      --card6: #e0f7fa;
+      --card7: #fff9c4;
+      --card8: #fbe9e7;
+      --card9: #e8eaf6;
+      --card10: #f1f8e9;
+      --card11: #fff3e0;
+    }
+
+    html {
+      font-size: 22px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 2.2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 50%, #6b3d22 100%);
+      color: #fdf8f0;
+      text-align: center;
+      padding: 18px 20px 14px;
+      border-bottom: 4px solid #d4875a;
+    }
+
+    header .header-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f5d5a8;
+      margin-bottom: 2px;
+    }
+
+    header p.subtitle {
+      font-size: 1rem;
+      color: #d4b896;
+      font-weight: 400;
+    }
+
+    /* ========== MAIN CONTAINER ========== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 14px 10px;
+    }
+
+    /* ========== INTRO BOX ========== */
+    .intro-box {
+      background: var(--warm-white);
+      border: 2px solid var(--border-soft);
+      border-right: 5px solid #d4875a;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .intro-box .intro-title {
+      font-size: 1.15rem;
+      color: var(--benefit-accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 8px;
+    }
+
+    .intro-box p {
+      font-size: 0.95rem;
+      color: var(--text-medium);
+      line-height: 2.4;
+    }
+
+    /* ========== TREE DIAGRAM ========== */
+    .tree-section {
+      background: var(--warm-white);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .tree-title {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-soft);
+      font-weight: 700;
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .tree-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tree-node {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 2px solid transparent;
+    }
+
+    .tree-node.common {
+      background: var(--common-bg);
+      border-color: var(--common-border);
+    }
+
+    .tree-node.individual {
+      background: var(--individual-bg);
+      border-color: var(--individual-border);
+    }
+
+    .tree-node-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .tree-node.common .tree-node-title {
+      color: var(--common-accent);
+    }
+
+    .tree-node.individual .tree-node-title {
+      color: var(--individual-accent);
+    }
+
+    .tree-items {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tree-items li {
+      font-size: 0.88rem;
+      padding: 3px 8px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      color: var(--text-medium);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.8;
+    }
+
+    .tree-items li::before {
+      content: "◈";
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .tree-node.common .tree-items li::before {
+      color: var(--common-accent);
+    }
+
+    .tree-node.individual .tree-items li::before {
+      color: var(--individual-accent);
+    }
+
+    /* ========== SECTION HEADERS ========== */
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 0;
+    }
+
+    .section-header.common-header {
+      background: linear-gradient(135deg, var(--common-accent), #2d6b5a);
+      color: white;
+    }
+
+    .section-header.individual-header {
+      background: linear-gradient(135deg, var(--individual-accent), #3a4d8f);
+      color: white;
+    }
+
+    .section-header.modern-header {
+      background: linear-gradient(135deg, var(--modern-accent), #5d3a8f);
+      color: white;
+    }
+
+    .section-header.benefit-header {
+      background: linear-gradient(135deg, var(--benefit-accent), #8f4522);
+      color: white;
+    }
+
+    .section-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .section-subheading {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    .section-body {
+      background: var(--warm-white);
+      border: 2px solid var(--border-soft);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 20px 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .section-body.common-body {
+      border-color: var(--common-border);
+    }
+
+    .section-body.individual-body {
+      border-color: var(--individual-border);
+    }
+
+    .section-body.modern-body {
+      border-color: var(--modern-border);
+    }
+
+    .section-body.benefit-body {
+      border-color: var(--benefit-border);
+    }
+
+    /* ========== COMMON PROPERTIES GRID ========== */
+    .common-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .common-card {
+      background: white;
+      border: 2px solid var(--common-light);
+      border-top: 4px solid var(--common-accent);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .common-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .common-card .card-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .common-card .card-urdu {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--common-accent);
+      display: block;
+      line-height: 1.8;
+    }
+
+    .common-card .card-eng {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      display: block;
+      line-height: 1.6;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+
+    .note-box {
+      background: #f0faf6;
+      border-right: 4px solid var(--common-accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 2.2;
+    }
+
+    .note-label {
+      font-weight: 700;
+      color: var(--common-accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ========== INDIVIDUAL PROPERTY CARDS ========== */
+    .property-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prop-card {
+      border-radius: 12px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .prop-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    .prop-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .prop-title-wrap {
+      flex: 1;
+    }
+
+    .prop-urdu {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1.8;
+    }
+
+    .prop-eng {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      display: block;
+      line-height: 1.5;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+
+    .prop-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .prop-card-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .prop-card-body p {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 2.3;
+      margin-bottom: 10px;
+    }
+
+    .prop-card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Example tag */
+    .example-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      line-height: 2;
+      background: rgba(0,0,0,0.07);
+      color: var(--text-dark);
+    }
+
+    /* Mnemonic box */
+    .mnemonic-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px dashed;
+      font-size: 0.88rem;
+      line-height: 2.2;
+    }
+
+    .mnemonic-title {
+      font-size: 0.8rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      direction: ltr;
+      display: block;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Card color themes */
+    .p1 { background: #fff8ee; border-color: #f0c070; }
+    .p1 .prop-card-header { background: #fff0cc; }
+    .p1 .prop-number { background: #d4875a; }
+    .p1 .prop-urdu { color: #a05a20; }
+    .p1 .mnemonic-box { background: #fff4d5; border-color: #e8b84b; }
+    .p1 .mnemonic-title { color: #a05a20; }
+
+    .p2 { background: #f2fbf5; border-color: #7ecb9a; }
+    .p2 .prop-card-header { background: #dff5e8; }
+    .p2 .prop-number { background: #3a9b6a; }
+    .p2 .prop-urdu { color: #1e6e45; }
+    .p2 .mnemonic-box { background: #dff5e8; border-color: #7ecb9a; }
+    .p2 .mnemonic-title { color: #1e6e45; }
+
+    .p3 { background: #f0f4ff; border-color: #8899dd; }
+    .p3 .prop-card-header { background: #dde4f8; }
+    .p3 .prop-number { background: #4a5aa0; }
+    .p3 .prop-urdu { color: #3040a0; }
+    .p3 .mnemonic-box { background: #dde4f8; border-color: #8899dd; }
+    .p3 .mnemonic-title { color: #3040a0; }
+
+    .p4 { background: #fdf0f4; border-color: #d488aa; }
+    .p4 .prop-card-header { background: #fde0ea; }
+    .p4 .prop-number { background: #b04070; }
+    .p4 .prop-urdu { color: #8a2050; }
+    .p4 .mnemonic-box { background: #fde0ea; border-color: #d488aa; }
+    .p4 .mnemonic-title { color: #8a2050; }
+
+    .p5 { background: #f8f2fe; border-color: #c09ad8; }
+    .p5 .prop-card-header { background: #ede0fa; }
+    .p5 .prop-number { background: #8855bb; }
+    .p5 .prop-urdu { color: #6033a0; }
+    .p5 .mnemonic-box { background: #ede0fa; border-color: #c09ad8; }
+    .p5 .mnemonic-title { color: #6033a0; }
+
+    .p6 { background: #fff5f0; border-color: #e89070; }
+    .p6 .prop-card-header { background: #ffe8d8; }
+    .p6 .prop-number { background: #cc5533; }
+    .p6 .prop-urdu { color: #aa3311; }
+    .p6 .mnemonic-box { background: #ffe8d8; border-color: #e89070; }
+    .p6 .mnemonic-title { color: #aa3311; }
+
+    .p7 { background: #f0fbff; border-color: #70c8e0; }
+    .p7 .prop-card-header { background: #d8f4fc; }
+    .p7 .prop-number { background: #2288aa; }
+    .p7 .prop-urdu { color: #006688; }
+    .p7 .mnemonic-box { background: #d8f4fc; border-color: #70c8e0; }
+    .p7 .mnemonic-title { color: #006688; }
+
+    .p8 { background: #fffbf0; border-color: #e8cc80; }
+    .p8 .prop-card-header { background: #fdf5d5; }
+    .p8 .prop-number { background: #bb8822; }
+    .p8 .prop-urdu { color: #906600; }
+    .p8 .mnemonic-box { background: #fdf5d5; border-color: #e8cc80; }
+    .p8 .mnemonic-title { color: #906600; }
+
+    .p9 { background: #f2f8f0; border-color: #88c888; }
+    .p9 .prop-card-header { background: #dff0da; }
+    .p9 .prop-number { background: #338833; }
+    .p9 .prop-urdu { color: #1a6a1a; }
+    .p9 .mnemonic-box { background: #dff0da; border-color: #88c888; }
+    .p9 .mnemonic-title { color: #1a6a1a; }
+
+    .p10 { background: #fff0f8; border-color: #e888c0; }
+    .p10 .prop-card-header { background: #fdd8f0; }
+    .p10 .prop-number { background: #bb3388; }
+    .p10 .prop-urdu { color: #991166; }
+    .p10 .mnemonic-box { background: #fdd8f0; border-color: #e888c0; }
+    .p10 .mnemonic-title { color: #991166; }
+
+    .p11 { background: #f0f8ff; border-color: #88aadd; }
+    .p11 .prop-card-header { background: #d8eaf8; }
+    .p11 .prop-number { background: #3366aa; }
+    .p11 .prop-urdu { color: #114488; }
+    .p11 .mnemonic-box { background: #d8eaf8; border-color: #88aadd; }
+    .p11 .mnemonic-title { color: #114488; }
+
+    /* ========== MODERN METHODS ========== */
+    .modern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .modern-card {
+      background: white;
+      border: 2px solid var(--modern-light);
+      border-top: 4px solid var(--modern-accent);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .modern-card .m-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      background: var(--modern-accent);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      line-height: 28px;
+      text-align: center;
+      margin-bottom: 8px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .modern-card .m-urdu {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--modern-accent);
+      line-height: 2;
+    }
+
+    .modern-card .m-eng {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    /* ========== BENEFITS ========== */
+    .benefit-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .benefit-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .benefit-list li {
+      background: white;
+      border: 2px solid var(--benefit-light);
+      border-right: 4px solid var(--benefit-accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 2.1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .benefit-list li .b-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========== SUMMARY TABLE ========== */
+    .summary-section {
+      margin-bottom: 30px;
+    }
+
+    .summary-title {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      padding: 12px;
+      background: linear-gradient(135deg, #2c1810, #4a2c1a);
+      color: #f5d5a8;
+      border-radius: 10px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      font-size: 0.88rem;
+    }
+
+    .summary-table th {
+      background: #4a2c1a;
+      color: #f5d5a8;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #ecddc8;
+      color: var(--text-medium);
+      line-height: 2;
+      vertical-align: top;
+    }
+
+    .summary-table tr:nth-child(even) td {
+      background: #fdf5ea;
+    }
+
+    .summary-table tr:nth-child(odd) td {
+      background: #fffdf8;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .eng-inline {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.8rem;
+      direction: ltr;
+      display: inline;
+      color: var(--text-light);
+    }
+
+    /* ========== DIVIDER ========== */
+    .divider {
+      text-align: center;
+      margin: 10px 0 24px;
+      color: var(--text-light);
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 30px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ========== SCROLL OVERRIDE ========== */
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      html {
+        font-size: 20px;
+      }
+      header h1 {
+        font-size: 1.25rem;
+      }
+      .section-heading {
+        font-size: 1rem;
+      }
+      .common-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .common-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <span class="header-emoji">🌿</span>
+    <h1>کلیات ادویہ</h1>
+    <p class="subtitle">کلیات ادویہ - آسان فہم و حفظ</p>
+  </header>
+
+  <div class="container">
+
+    <!-- INTRO -->
+    <div class="intro-box" style="margin-top: 24px;">
+      <div class="intro-title">📖 تعارف</div>
+      <p>
+        دواؤں کی شناخت کا علم (Pharmacognosy) علم الادویہ کا اہم حصہ ہے۔ طب یونانی میں استعمال ہونے والی بیشتر دوائیں نباتات سے آتی ہیں۔ نباتی دواؤں کی تعداد زیادہ ہے اور آپس میں مشابہت بھی — اس لیے ان کی پہچان مشکل ہوتی ہے۔ یہی وجہ ہے کہ دواؤں کی ظاہری خصوصیات کو شناخت کا معیار بنایا گیا ہے۔
+      </p>
+    </div>
+
+    <!-- TREE OVERVIEW -->
+    <div class="tree-section">
+      <div class="tree-title">🌳 دواؤں کی طبیعی خصوصیات — ایک نظر میں</div>
+      <div class="tree-grid">
+        <div class="tree-node common">
+          <div class="tree-node-title">📦 اجتماعی خصوصیات (Common)</div>
+          <ul class="tree-items">
+            <li>رنگ — Colour</li>
+            <li>بو — Smell</li>
+            <li>مزہ — Taste</li>
+            <li>قوام — Consistency</li>
+            <li>وزن — Mass</li>
+          </ul>
+        </div>
+        <div class="tree-node individual">
+          <div class="tree-node-title">🔬 انفرادی خصوصیات (Individual)</div>
+          <ul class="tree-items">
+            <li>تجفیف — Siccation</li>
+            <li>تصعید — Distillation</li>
+            <li>تجذیب — Desiccation</li>
+            <li>تجمید — Condensation</li>
+            <li>تذویب — Melting</li>
+            <li>تحریق — Inflammability</li>
+            <li>تحلیل — Solubility</li>
+            <li>ترسیب — Precipitation</li>
+            <li>تقلیم — Crystallisation</li>
+            <li>ترکیب — Composition</li>
+            <li>تفتیح — Decomposition</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- SECTION 1: COMMON PROPERTIES -->
+    <div class="section">
+      <div class="section-header common-header">
+        <span class="section-icon">📦</span>
+        <div>
+          <div class="section-heading">اجتماعی خصوصیات — Common Properties</div>
+          <div class="section-subheading">ہر دواء میں پائی جانے والی خصوصیات</div>
+        </div>
+      </div>
+      <div class="section-body common-body">
+        <div class="common-grid">
+          <div class="common-card">
+            <span class="card-icon">🎨</span>
+            <span class="card-urdu">رنگ</span>
+            <span class="card-eng">Colour</span>
+          </div>
+          <div class="common-card">
+            <span class="card-icon">👃</span>
+            <span class="card-urdu">بو</span>
+            <span class="card-eng">Smell</span>
+          </div>
+          <div class="common-card">
+            <span class="card-icon">👅</span>
+            <span class="card-urdu">مزہ</span>
+            <span class="card-eng">Taste</span>
+          </div>
+          <div class="common-card">
+            <span class="card-icon">🫧</span>
+            <span class="card-urdu">قوام</span>
+            <span class="card-eng">Consistency</span>
+          </div>
+          <div class="common-card">
+            <span class="card-icon">⚖️</span>
+            <span class="card-urdu">وزن</span>
+            <span class="card-eng">Mass</span>
+          </div>
+        </div>
+        <div class="note-box">
+          <span class="note-label">📌 یاد رکھیں:</span>
+          یہ خصوصیات ہر دواء میں ہوتی ہیں — اس لیے ان سے دواء کی قطعی پہچان نہیں ہوتی، البتہ اصلی یا نقلی ہونے کا اندازہ ضرور لگایا جا سکتا ہے۔ ایک سے زیادہ دوائیں ایک ہی رنگ و بو کی ہو سکتی ہیں مگر مزہ اور قوام میں فرق ہوگا۔
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- SECTION 2: INDIVIDUAL PROPERTIES -->
+    <div class="section">
+      <div class="section-header individual-header">
+        <span class="section-icon">🔬</span>
+        <div>
+          <div class="section-heading">انفرادی خصوصیات — Individual Properties</div>
+          <div class="section-subheading">وہ خصوصیات جو صرف بعض دواؤں میں پائی جاتی ہیں</div>
+        </div>
+      </div>
+      <div class="section-body individual-body">
+        <div class="property-cards">
+
+          <!-- 1. تجفیف -->
+          <div class="prop-card p1">
+            <div class="prop-card-header">
+              <span class="prop-number">1</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تجفیف</span>
+                <span class="prop-eng">Siccation — خشک ہونا</span>
+              </div>
+              <span class="prop-icon">☀️</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بہت سی نباتی دوائیں تازہ حالت میں نم ہوتی ہیں۔ حرارت ملنے پر یہ نمی خشک ہو جاتی ہے اور ان کی خصوصیات بدل جاتی ہیں — جیسے رنگ، بو، مزہ۔ اس کے علاوہ لطیف اجزاء (Volatile parts) بھی حرارت سے اڑ جاتے ہیں۔
+              </p>
+              <p>
+                ایسی دوائیں دھوپ اور حرارت سے دور رکھنی چاہئیں۔
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. تصعید -->
+          <div class="prop-card p2">
+            <div class="prop-card-header">
+              <span class="prop-number">2</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تصعید</span>
+                <span class="prop-eng">Distillation — بخارات بن کر اڑنا</span>
+              </div>
+              <span class="prop-icon">💨</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بعض دواؤں میں ایسے اجزاء ہوتے ہیں جو مخصوص درجہ حرارت پر بخارات بن کر ہوا میں مل جاتے ہیں۔ یہ اجزاء صرف ایک جز بھی ہو سکتے ہیں یا پوری دواء ہی اڑ جائے۔
+              </p>
+              <span class="example-tag">مثال: مشک، عنبر، زعفران کے اجزاء فراریہ — اور کافور پوری طرح اڑ جاتا ہے</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: MAZ + K</span>
+                مشک، عنبر، زعفران = جزوی اڑنے والے | کافور = مکمل اڑنے والا
+                یاد رکھیں: "MAZ اجزاء، K مکمل"
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. تجذیب -->
+          <div class="prop-card p3">
+            <div class="prop-card-header">
+              <span class="prop-number">3</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تجذیب</span>
+                <span class="prop-eng">Desiccation — نمی جذب کرنا</span>
+              </div>
+              <span class="prop-icon">💧</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                کچھ دوائیں ماحول کی نمی اپنے اندر کھینچ لیتی ہیں۔ یہ خصوصیت زیادہ تر نمکیات اور کھاری چیزوں میں ہوتی ہے۔
+              </p>
+              <span class="example-tag">مثال: نمک — برسات میں نمی جذب کر کے گیلا ہو جاتا ہے</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: نمک بارش میں روتا ہے</span>
+                نمک + بارش = نمی جذب = تجذیب — یاد رہا؟
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. تجمید -->
+          <div class="prop-card p4">
+            <div class="prop-card-header">
+              <span class="prop-number">4</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تجمید</span>
+                <span class="prop-eng">Condensation — حرارت سے جمنا</span>
+              </div>
+              <span class="prop-icon">🥚</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                عام چیزیں گرمی سے پگھلتی ہیں لیکن کچھ چیزیں الٹا گرمی سے جم جاتی ہیں۔ یہ ایک غیر معمولی خصوصیت ہے جو عام دواؤں میں نہیں ہوتی۔
+              </p>
+              <span class="example-tag">مثال: انڈے کی سفیدی اور زردی — گرم ہونے پر جم جاتی ہیں</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: انڈا الٹا کام کرتا ہے</span>
+                گرمی → جمنا (الٹ) = تجمید | انڈا = تجمید کی پہچان
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. تذویب -->
+          <div class="prop-card p5">
+            <div class="prop-card-header">
+              <span class="prop-number">5</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تذویب</span>
+                <span class="prop-eng">Melting — پگھلنا</span>
+              </div>
+              <span class="prop-icon">🕯️</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بعض دوائیں معمولی حرارت سے پگھل جاتی ہیں۔ ایسی دوائیں زیادہ تر روغنی (چکنی) ہوتی ہیں۔ کچھ دوائیں ایسی بھی ہیں کہ دو کو ملایا جائے تو دونوں مل کر پگھل جاتی ہیں۔
+              </p>
+              <span class="example-tag">مثال ۱: موم، گھی — معمولی گرمی سے پگھل جاتے ہیں</span>
+              <span class="example-tag">مثال ۲: ست اجوائن + ست کافور — ملانے سے دونوں پگھل جاتے ہیں</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: SC Melt = ست کافور + ست اجوائن</span>
+                S = ست اجوائن | C = ست کافور | ملے تو Melt!
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. تحریق -->
+          <div class="prop-card p6">
+            <div class="prop-card-header">
+              <span class="prop-number">6</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تحریق</span>
+                <span class="prop-eng">Inflammability — آگ پکڑنا</span>
+              </div>
+              <span class="prop-icon">🔥</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بعض دوائیں معمولی حرارت سے جل اٹھتی ہیں — یعنی انہیں آگ لگنا بہت آسان ہے۔
+              </p>
+              <span class="example-tag">مثال: گندھک (Sulphur) — معمولی آگ سے جل اٹھتی ہے</span>
+            </div>
+          </div>
+
+          <!-- 7. تحلیل -->
+          <div class="prop-card p7">
+            <div class="prop-card-header">
+              <span class="prop-number">7</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تحلیل</span>
+                <span class="prop-eng">Solubility — حل پذیری</span>
+              </div>
+              <span class="prop-icon">🧪</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                کئی دوائیں کسی مناسب سیال میں گھل جاتی ہیں مگر سب ایک جیسی نہیں — کچھ پانی میں، کچھ روغن میں حل ہوتی ہیں، کچھ آپس میں ملنے سے سیال بن جاتی ہیں۔
+              </p>
+              <span class="example-tag">پانی میں: زیادہ تر نمکیات</span>
+              <span class="example-tag">روغن میں: کافور</span>
+              <span class="example-tag">آپس میں: ست پودینہ + ست اجوائن</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: کافور روغن کا دوست ہے</span>
+                کافور = روغن میں حل | ست پودینہ + ست اجوائن = آپس میں حل
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. ترسیب -->
+          <div class="prop-card p8">
+            <div class="prop-card-header">
+              <span class="prop-number">8</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">ترسیب</span>
+                <span class="prop-eng">Precipitation — تہہ نشینی</span>
+              </div>
+              <span class="prop-icon">🫗</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                کوئی سیال چیز ہو اور اس میں کوئی اور شے ملا دی جائے تو پہلی چیز کے کچھ اجزاء نیچے تہہ میں بیٹھ جاتے ہیں۔
+              </p>
+              <span class="example-tag">مثال: انڈے کی سفیدی + پانی کا محلول + پھٹکری → سفیدی تہہ میں بیٹھ جاتی ہے</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: پھٹکری نے سفیدی کو بٹھا دیا</span>
+                سفیدی + پانی + پھٹکری = تہہ نشینی = ترسیب
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. تقلیم -->
+          <div class="prop-card p9">
+            <div class="prop-card-header">
+              <span class="prop-number">9</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تقلیم</span>
+                <span class="prop-eng">Crystallisation — قلم بننا</span>
+              </div>
+              <span class="prop-icon">💎</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                کچھ دوائیں ایک خاص حالت میں قلموں (Crystals) کی شکل اختیار کر لیتی ہیں اور اسی شکل میں دستیاب بھی ہوتی ہیں۔
+              </p>
+              <span class="example-tag">مثال: شورہ قلمی (Potassium Nitrate) — قلمی شکل میں ملتا ہے</span>
+            </div>
+          </div>
+
+          <!-- 10. ترکیب -->
+          <div class="prop-card p10">
+            <div class="prop-card-header">
+              <span class="prop-number">10</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">ترکیب</span>
+                <span class="prop-eng">Composition — مرکب بنانا</span>
+              </div>
+              <span class="prop-icon">🔗</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بعض دوائیں دوسری دواؤں سے مل کر مرکب بناتی ہیں۔ ترکیب کی دو قسمیں ہیں:
+              </p>
+              <p>
+                ① ترکیب سادہ: دونوں کی اصل شکل برقرار رہتی ہے۔
+              </p>
+              <span class="example-tag">مثال: سکنجبین (سرکہ + شہد) | شربت (پانی + شکر)</span>
+              <p>
+                ② ترکیب حقیقی: دونوں کی ذاتی شکل (صورت نوعیہ) ختم ہو جاتی ہے۔ بعض ترکیبوں سے عجیب تبدیلیاں ہوتی ہیں۔
+              </p>
+              <span class="example-tag">مثال: لوہے کے چاقو سے امرود کاٹیں تو کٹا مقام کالا ہو جاتا ہے</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: سکنجبین = سادہ | امرود کالا = حقیقی</span>
+                سادہ = شکل رہے | حقیقی = شکل جائے
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. تفتیح -->
+          <div class="prop-card p11">
+            <div class="prop-card-header">
+              <span class="prop-number">11</span>
+              <div class="prop-title-wrap">
+                <span class="prop-urdu">تفتیح</span>
+                <span class="prop-eng">Decomposition — کھل کر ریزہ ریزہ ہونا</span>
+              </div>
+              <span class="prop-icon">🪨</span>
+            </div>
+            <div class="prop-card-body">
+              <p>
+                بعض چیزیں ماحول سے پانی جذب کر کے خود بخود ریزہ ریزہ ہو جاتی ہیں۔
+              </p>
+              <span class="example-tag">مثال: چونا — ہوا میں کھلا رکھنے سے ماحول کی نمی جذب کرتا ہے اور ریزہ ریزہ ہو جاتا ہے</span>
+              <div class="mnemonic-box">
+                <span class="mnemonic-title">🧠 یادداشت: چونا ہوا میں ٹوٹتا ہے</span>
+                چونا + ہوا = نمی جذب + ریزہ ریزہ = تفتیح
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end property-cards -->
+      </div>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- QUICK REFERENCE TABLE -->
+    <div class="summary-section">
+      <div class="summary-title">📋 انفرادی خصوصیات — فوری حوالہ جدول</div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:22%">نام</th>
+            <th style="width:28%">تعریف (آسان)</th>
+            <th style="width:45%">مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>۱</td>
+            <td>تجفیف <br><span class="eng-inline">Siccation</span></td>
+            <td>حرارت سے نمی اڑنا</td>
+            <td>نباتی دوائیں — دھوپ سے خراب</td>
+          </tr>
+          <tr>
+            <td>۲</td>
+            <td>تصعید <br><span class="eng-inline">Distillation</span></td>
+            <td>بخارات بن کر اڑنا</td>
+            <td>مشک، عنبر، زعفران (جزوی) | کافور (مکمل)</td>
+          </tr>
+          <tr>
+            <td>۳</td>
+            <td>تجذیب <br><span class="eng-inline">Desiccation</span></td>
+            <td>ماحول سے نمی جذب کرنا</td>
+            <td>نمک — برسات میں گیلا</td>
+          </tr>
+          <tr>
+            <td>۴</td>
+            <td>تجمید <br><span class="eng-inline">Condensation</span></td>
+            <td>گرمی سے جمنا (الٹ)</td>
+            <td>انڈے کی سفیدی و زردی</td>
+          </tr>
+          <tr>
+            <td>۵</td>
+            <td>تذویب <br><span class="eng-inline">Melting</span></td>
+            <td>معمولی حرارت سے پگھلنا</td>
+            <td>موم، گھی | ست اجوائن + ست کافور</td>
+          </tr>
+          <tr>
+            <td>۶</td>
+            <td>تحریق <br><span class="eng-inline">Inflammability</span></td>
+            <td>آسانی سے آگ پکڑنا</td>
+            <td>گندھک</td>
+          </tr>
+          <tr>
+            <td>۷</td>
+            <td>تحلیل <br><span class="eng-inline">Solubility</span></td>
+            <td>سیال میں گھل جانا</td>
+            <td>کافور (روغن) | ست پودینہ + ست اجوائن</td>
+          </tr>
+          <tr>
+            <td>۸</td>
+            <td>ترسیب <br><span class="eng-inline">Precipitation</span></td>
+            <td>تہہ میں بیٹھ جانا</td>
+            <td>سفیدی + پانی + پھٹکری</td>
+          </tr>
+          <tr>
+            <td>۹</td>
+            <td>تقلیم <br><span class="eng-inline">Crystallisation</span></td>
+            <td>قلمی شکل اختیار کرنا</td>
+            <td>شورہ قلمی</td>
+          </tr>
+          <tr>
+            <td>۱۰</td>
+            <td>ترکیب <br><span class="eng-inline">Composition</span></td>
+            <td>دوسری دوا سے مل کر مرکب بنانا</td>
+            <td>سکنجبین (سادہ) | امرود + چاقو (حقیقی)</td>
+          </tr>
+          <tr>
+            <td>۱۱</td>
+            <td>تفتیح <br><span class="eng-inline">Decomposition</span></td>
+            <td>ہوا سے نمی جذب کر کے ٹوٹنا</td>
+            <td>چونا — ہوا میں ریزہ ریزہ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- SECTION 3: MODERN METHODS -->
+    <div class="section">
+      <div class="section-header modern-header">
+        <span class="section-icon">🔭</span>
+        <div>
+          <div class="section-heading">جدید معیارات — Modern Standards</div>
+          <div class="section-subheading">آج کے دور میں شناخت و ملاوٹ جانچنے کے طریقے</div>
+        </div>
+      </div>
+      <div class="section-body modern-body">
+        <div class="modern-grid">
+          <div class="modern-card">
+            <span class="m-num">1</span>
+            <span class="m-urdu">عصاراتی تجزیہ</span>
+            <span class="m-eng">Extractive Values</span>
+          </div>
+          <div class="modern-card">
+            <span class="m-num">2</span>
+            <span class="m-urdu">مقدار اجزاء ارضیہ</span>
+            <span class="m-eng">Ash Values</span>
+          </div>
+          <div class="modern-card">
+            <span class="m-num">3</span>
+            <span class="m-urdu">ثقل اضافی</span>
+            <span class="m-eng">Specific Gravity</span>
+          </div>
+          <div class="modern-card">
+            <span class="m-num">4</span>
+            <span class="m-urdu">روغن کثیف کا فیصد</span>
+            <span class="m-eng">% of Fixed Oil</span>
+          </div>
+          <div class="modern-card">
+            <span class="m-num">5</span>
+            <span class="m-urdu">آبی تجزیہ</span>
+            <span class="m-eng">Moisture Contents</span>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top: 14px; background: #f3eeff; border-color: var(--modern-accent);">
+          <span class="note-label" style="color: var(--modern-accent);">📌 نوٹ:</span>
+          ان جدید طریقوں سے نہ صرف دوا کی پہچان ہوتی ہے بلکہ ملاوٹ کا بھی پتا لگایا جا سکتا ہے۔ تاہم قدیم معیارات کی افادیت بھی مسلّم ہے۔
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- SECTION 4: BENEFITS -->
+    <div class="section">
+      <div class="section-header benefit-header">
+        <span class="section-icon">✅</span>
+        <div>
+          <div class="section-heading">ان خصوصیات کے فوائد</div>
+          <div class="section-subheading">طبیعی خصوصیات صرف پہچان کے لیے نہیں</div>
+        </div>
+      </div>
+      <div class="section-body benefit-body">
+        <ul class="benefit-list">
+          <li>
+            <span class="b-icon">🔍</span>
+            ہر دواء کی الگ اور مستقل شناخت ممکن ہوتی ہے
+          </li>
+          <li>
+            <span class="b-icon">⚖️</span>
+            ملتی جلتی (متشابہ) دواؤں میں فرق معلوم ہوتا ہے
+          </li>
+          <li>
+            <span class="b-icon">🛡️</span>
+            دواؤں کی حفاظت کے صحیح طریقے معلوم ہوتے ہیں
+          </li>
+          <li>
+            <span class="b-icon">💊</span>
+            دواء کے مؤثر اجزاء حاصل کرنے اور استعمال کے طریقے معلوم ہوتے ہیں
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider">⬥ ⬥ ⬥</div>
+
+    <!-- FINAL NOTE -->
+    <div class="intro-box" style="border-right-color: var(--individual-accent); background: #f4f6ff;">
+      <div class="intro-title" style="color: var(--individual-accent);">📝 اہم بات</div>
+      <p>
+        کسی دواء میں انفرادی خصوصیات ہونے کا مطلب یہ نہیں کہ اجتماعی خصوصیات نہیں — بلکہ پانچ اجتماعی خصوصیات ہر دواء میں ہوتی ہیں، اور اس کے ساتھ ایک یا زیادہ انفرادی خصوصیات بھی ہو سکتی ہیں۔ نیز تلزیج، تلعیب، تعفین جیسی اور بھی خصوصیات ہو سکتی ہیں لیکن عموماً مذکورہ انفرادی خصوصیات کو ہی معیار مانا جاتا ہے۔
+      </p>
+    </div>
+
+  </div><!-- end container -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© <span id="year"></span> Accela. All rights reserved</p>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
