@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #4a6fa5;
+      --primary-light: #6b8fc7;
+      --primary-dark: #2c4a7c;
+      --accent: #e8734a;
+      --accent-light: #f5a07a;
+      --bg: #f4f1eb;
+      --bg-card: #fffdf8;
+      --bg-section: #eef2f8;
+      --text-main: #2b2b2b;
+      --text-muted: #555;
+      --border: #cdd8ea;
+      --errhines: #7c5cbf;
+      --sedatives: #3a9e7a;
+      --astringents: #c0732a;
+      --stimulant: #c0392b;
+      --depressant: #2471a3;
+      --trachea: #16817a;
+      --lungs: #6c3483;
+      --mnemonic-bg: #fffbe6;
+      --mnemonic-border: #f0c040;
+      --mnemonic-text: #7a5c00;
+      --tree-line: #4a6fa5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 2.2;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #2c4a7c 0%, #4a6fa5 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 20px 14px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header .emoji-icon {
+      font-size: 1.6rem;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.88;
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 30px;
+    }
+
+    /* ── CHAPTER BANNER ── */
+    .chapter-banner {
+      background: linear-gradient(135deg, #4a6fa5, #6b8fc7);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(74,111,165,0.18);
+    }
+
+    .chapter-banner .chapter-title-ur {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .chapter-banner .chapter-title-en {
+      font-size: 0.92rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* ── INTRO TEXT ── */
+    .intro-box {
+      background: var(--bg-card);
+      border-right: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      padding: 14px 18px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header .sec-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .section-header .sec-titles {
+      flex: 1;
+    }
+
+    .section-header .sec-title-ur {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .section-header .sec-title-en {
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+
+    .sec-nose { background: linear-gradient(135deg, #4a6fa5, #6b8fc7); }
+    .sec-resp { background: linear-gradient(135deg, #16817a, #2bbfb1); }
+
+    .section-body {
+      padding: 16px 16px 18px;
+    }
+
+    /* ── CATEGORY CARD ── */
+    .cat-group {
+      margin-bottom: 18px;
+    }
+
+    .cat-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 8px;
+      padding: 5px 14px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* sub-group inside trachea / lungs */
+    .sub-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 14px 0 8px;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 4px;
+    }
+
+    /* colours per category */
+    .cl-errhines   { background: var(--errhines); }
+    .cl-sedatives  { background: var(--sedatives); }
+    .cl-astringent { background: var(--astringent, #c0732a); }
+    .cl-stimulant  { background: var(--stimulant); }
+    .cl-depressant { background: var(--depressant); }
+    .cl-trachea    { background: var(--trachea); }
+    .cl-lungs      { background: var(--lungs); }
+    .cl-purple     { background: #6c3483; }
+    .cl-orange     { background: #c0732a; }
+    .cl-teal       { background: #0e7490; }
+    .cl-rose       { background: #be185d; }
+    .cl-indigo     { background: #3730a3; }
+    .cl-olive      { background: #5a7a00; }
+
+    /* ── DEFINITION BOX ── */
+    .def-box {
+      background: var(--bg-section);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 2;
+    }
+
+    .def-box .def-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid #dde4f0;
+    }
+
+    .def-box .def-row:last-child {
+      border-bottom: none;
+    }
+
+    .def-box .def-icon {
+      font-size: 1rem;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .def-box .def-text {}
+
+    .def-box .def-text .def-en {
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ── MEDICINES PILL ── */
+    .medicines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .med-pill {
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.82rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ── MNEMONIC BOX ── */
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border: 2px dashed var(--mnemonic-border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-top: 10px;
+    }
+
+    .mnemonic-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--mnemonic-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mnemonic-header .mn-badge {
+      background: var(--mnemonic-border);
+      color: #7a5c00;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 0.78rem;
+    }
+
+    .mnemonic-content {
+      color: var(--mnemonic-text);
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+
+    .mnemonic-word {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #b45309;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 4px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .mnemonic-breakdown {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: #78350f;
+      background: #fff8e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 4px;
+    }
+
+    .mnemonic-breakdown span {
+      display: inline-block;
+      background: #fde68a;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin: 1px;
+      font-weight: 600;
+    }
+
+    /* ── TREE DIAGRAM (mind map) ── */
+    .tree-section {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 16px 16px 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      overflow-x: hidden;
+    }
+
+    .tree-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .mindmap {
+      direction: rtl;
+      text-align: right;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .mindmap .mm-root {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #1e3a5f;
+      background: var(--bg-section);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .mindmap .mm-branch {
+      position: relative;
+      padding-right: 20px;
+      margin-bottom: 14px;
+      border-right: 2px solid var(--tree-line);
+    }
+
+    .mindmap .mm-branch:last-child { margin-bottom: 0; }
+
+    .mindmap .mm-branch-title {
+      position: relative;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .mindmap .mm-branch-title::before {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: 0.7em;
+      width: 14px;
+      height: 2px;
+      background: var(--tree-line);
+    }
+
+    .mindmap .mm-leaf {
+      position: relative;
+      padding-right: 18px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .mindmap .mm-leaf::before {
+      content: '';
+      position: absolute;
+      right: -18px;
+      top: 0.7em;
+      width: 12px;
+      height: 2px;
+      background: var(--tree-line);
+      opacity: 0.6;
+    }
+
+    .mindmap .mm-leaf:last-child { margin-bottom: 0; }
+
+    .mindmap .mm-c1 { color: var(--accent); }
+    .mindmap .mm-c2 { color: var(--trachea); }
+    .mindmap .mm-c3 { color: var(--lungs); }
+    .mindmap .mm-c4 { color: var(--errhines); }
+    .mindmap .mm-c5 { color: var(--sedatives); }
+    .mindmap .mm-c6 { color: var(--astringents); }
+
+    /* ── DIVIDER ── */
+    .chapter-divider {
+      border: none;
+      border-top: 3px dashed #cdd8ea;
+      margin: 28px 0;
+    }
+
+    /* ── SUMMARY TABLE ── */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .summary-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 12px;
+      text-align: center;
+    }
+
+    .summary-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .summary-table tr:nth-child(even) td {
+      background: #eef2f8;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ── QUICK-REF GRID ── */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .qr-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .qr-card .qr-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ── NOTE BOX ── */
+    .note-box {
+      background: #eef2f8;
+      border-right: 4px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .note-box .note-head {
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      body { font-size: 15.5px; }
+      .header h1 { font-size: 1.15rem; }
+      .chapter-banner .chapter-title-ur { font-size: 1.08rem; }
+      .section-header .sec-title-ur { font-size: 0.98rem; }
+      .qr-grid { grid-template-columns: 1fr; }
+      .mindmap { font-size: 0.85rem; }
+      .mindmap .mm-leaf { font-size: 0.78rem; }
+      .summary-table { font-size: 0.8rem; }
+      .mnemonic-word { font-size: 0.95rem; }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      body { font-size: 16.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="emoji-icon">🌿 کلیات ادویہ</div>
+  <h1>کلیات ادویہ - آسان فہم و حفظ</h1>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="container">
+
+  <!-- ════ CHAPTER 1: NOSE ════ -->
+  <div class="chapter-banner">
+    <div class="chapter-title-ur">ناک پر دواؤں کے اثرات</div>
+    <div class="chapter-title-en">Effects of Drugs on Nose</div>
+  </div>
+
+  <div class="intro-box">
+    ناک میں دواؤں کے اثرات عام طور سے دو جگہ ہوتے ہیں —
+    <br/>① <span style="color:var(--primary-dark)">غشاء مخاطی</span> (Nasal Mucosa) — ناک کی اندرونی جھلی
+    <br/>② <span style="color:var(--primary-dark)">عصب شامہ</span> (Olfactory Nerve) — سونگھنے کی رگ
+  </div>
+
+  <!-- ── Section 1: Mucosa ── -->
+  <div class="section-card">
+    <div class="section-header sec-nose">
+      <div class="sec-icon">👃</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">غشاء مخاطی پر اثر کرنے والی ادویہ</div>
+        <div class="sec-title-en">Drugs acting on Nasal Mucosa</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Errhines -->
+      <div class="cat-group">
+        <div class="cat-label cl-errhines">💜 الف — معطسات (Errhines)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🤧</div>
+            <div class="def-text">
+              ان دواؤں سے چھینکیں آتی ہیں۔ چھینکوں سے دماغی فضلات نتھنوں کے راستے باہر نکل جاتے ہیں اور ناک کی بلغمی رطوبات بھی صاف ہو جاتی ہیں۔
+              <span class="def-en">Cause sneezing → expels brain waste + nasal secretions through nostrils</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 آسان طریقہ یاد رکھنے کا</div>
+          معطسات = عطسہ (چھینک) — جو دوا چھینک دلائے وہ معطس ہے۔ نام ہی کام بتاتا ہے!
+        </div>
+      </div>
+
+      <!-- Sedatives -->
+      <div class="cat-group">
+        <div class="cat-label cl-sedatives">💚 ب — مسکنات (Sedatives)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">😌</div>
+            <div class="def-text">
+              ناک کی جھلی میں خراش اور سوزش کی وجہ سے جب درد، جلن اور چھینکیں ہوں تو یہ دوائیں آرام دیتی ہیں — درد کم کرتی ہیں اور چھینکیں روکتی ہیں۔
+              <span class="def-en">Reduce pain, irritation, and sneezing → provides comfort</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:var(--sedatives)">عطر موتیا</span>
+          <span class="med-pill" style="background:var(--sedatives)">عطر حنا</span>
+        </div>
+        <div class="mnemonic-box">
+          <div class="mnemonic-header">
+            <span>🧠</span>
+            <span>یادداشت کا طریقہ</span>
+            <span class="mn-badge">Mnemonic</span>
+          </div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-word">MH → "Mellow & Healing"</span>
+            <div class="mnemonic-breakdown">
+              <span>M</span> = موتیا &nbsp;
+              <span>H</span> = حنا
+              <br/>سوچیں: خوشبودار عطر — آرام دینے والے (مسکن = سکون)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Astringents -->
+      <div class="cat-group">
+        <div class="cat-label cl-orange">🟠 ج — قابضات (Astringents)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🛑</div>
+            <div class="def-text">
+              ناک سے آنے والی رطوبات اور خون کا بہاؤ بند کر دیتی ہیں — یعنی ناک بند کر کے (قبض لگا کر) رطوبات روکتی ہیں۔
+              <span class="def-en">Stop nasal discharge and bleeding → constrict tissues</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#c0732a">سنگ جراحت</span>
+          <span class="med-pill" style="background:#c0732a">پھٹکری</span>
+          <span class="med-pill" style="background:#c0732a">مازو</span>
+        </div>
+        <div class="mnemonic-box">
+          <div class="mnemonic-header">
+            <span>🧠</span>
+            <span>یادداشت کا طریقہ</span>
+            <span class="mn-badge">Mnemonic</span>
+          </div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-word">SPM → "Stop Pour More"</span>
+            <div class="mnemonic-breakdown">
+              <span>S</span> = سنگ جراحت &nbsp;
+              <span>P</span> = پھٹکری &nbsp;
+              <span>M</span> = مازو
+              <br/>یاد رکھیں: یہ تینوں "روکنے" کا کام کرتے ہیں
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Section 2: Olfactory Nerve ── -->
+  <div class="section-card">
+    <div class="section-header sec-nose">
+      <div class="sec-icon">🧠</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">عصب شامہ پر اثر کرنے والی ادویہ</div>
+        <div class="sec-title-en">Drugs acting on Olfactory Nerve</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Stimulants -->
+      <div class="cat-group">
+        <div class="cat-label cl-stimulant">🔴 الف — محرکات عصب شامہ (Olfactory Nerve Stimulants)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬆️</div>
+            <div class="def-text">
+              سونگھنے کی رگ (عصب شامہ) کو متحرک کرتی ہیں — یعنی سونگھنے کی طاقت بڑھا دیتی ہیں۔
+              <span class="def-en">Stimulate olfactory nerve → enhance sense of smell</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#c0392b">نوشادر</span>
+        </div>
+      </div>
+
+      <!-- Depressants -->
+      <div class="cat-group">
+        <div class="cat-label cl-depressant">🔵 ب — مضعفات عصب شامہ (Olfactory Nerve Depressants)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬇️</div>
+            <div class="def-text">
+              سونگھنے کی رگ کو کمزور کرتی ہیں — یعنی سونگھنے کی قوت کم ہو جاتی ہے۔
+              <span class="def-en">Depress olfactory nerve → reduce sense of smell</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#2471a3">ہینگ</span>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 آسان یادداشت</div>
+          نوشادر = تیز خوشبو → رگ کو جگاتا ہے (Stimulant) ↑<br/>
+          ہینگ = تیز بدبو → رگ کو سلاتا ہے (Depressant) ↓
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Nose Tree Diagram ── -->
+  <div class="tree-section">
+    <div class="tree-title">🌳 ناک — خلاصہ نقشہ (Mind Map)</div>
+    <div class="mindmap">
+      <div class="mm-root">ناک پر دواؤں کے اثرات (Effects of Drugs on Nose)</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title">👃 غشاء مخاطی (Nasal Mucosa)</div>
+        <div class="mm-leaf mm-c4">🤧 معطسات (Errhines) ← چھینکیں لاتی ہیں</div>
+        <div class="mm-leaf mm-c5">😌 مسکنات (Sedatives) ← عطر موتیا، عطر حنا</div>
+        <div class="mm-leaf mm-c6">🛑 قابضات (Astringents) ← سنگ جراحت، پھٹکری، مازو</div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title">🧠 عصب شامہ (Olfactory Nerve)</div>
+        <div class="mm-leaf mm-c2">⬆️ محرکات (Stimulants) ← نوشادر</div>
+        <div class="mm-leaf mm-c2">⬇️ مضعفات (Depressants) ← ہینگ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick Summary Table: Nose ── -->
+  <div class="section-card">
+    <div class="section-header sec-nose">
+      <div class="sec-icon">📋</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">ناک — فوری خلاصہ جدول</div>
+        <div class="sec-title-en">Nose — Quick Summary Table</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>قسم</th>
+            <th>Type</th>
+            <th>کام</th>
+            <th>مثالیں</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>معطسات</td>
+            <td>Errhines</td>
+            <td>چھینک لانا</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>مسکنات</td>
+            <td>Sedatives</td>
+            <td>درد و جلن کم کرنا</td>
+            <td>عطر موتیا، عطر حنا</td>
+          </tr>
+          <tr>
+            <td>قابضات</td>
+            <td>Astringents</td>
+            <td>رطوبت و خون روکنا</td>
+            <td>سنگ جراحت، پھٹکری، مازو</td>
+          </tr>
+          <tr>
+            <td>محرکات</td>
+            <td>Olf. Stimulants</td>
+            <td>سونگھنے کی طاقت بڑھانا</td>
+            <td>نوشادر</td>
+          </tr>
+          <tr>
+            <td>مضعفات</td>
+            <td>Olf. Depressants</td>
+            <td>سونگھنے کی طاقت کم کرنا</td>
+            <td>ہینگ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="chapter-divider"/>
+
+  <!-- ════ CHAPTER 2: RESPIRATORY SYSTEM ════ -->
+  <div class="chapter-banner" style="background: linear-gradient(135deg,#16817a,#2bbfb1);">
+    <div class="chapter-title-ur">نظام تنفس پر دواؤں کے اثرات</div>
+    <div class="chapter-title-en">Effects of Drugs on Respiratory System</div>
+  </div>
+
+  <div class="intro-box">
+    نظام تنفس کے تین خاص حصوں پر دواؤں کے اثرات سب سے زیادہ واضح ہوتے ہیں —
+    <br/>① <span style="color:var(--primary-dark)">مرکز تنفس</span> (Respiratory Centre)
+    <br/>② <span style="color:var(--primary-dark)">قصبۃ الریہ</span> (Trachea)
+    <br/>③ <span style="color:var(--primary-dark)">پھیپھڑے</span> (Lungs)
+  </div>
+
+  <!-- ── Part 1: Respiratory Centre ── -->
+  <div class="section-card">
+    <div class="section-header sec-resp">
+      <div class="sec-icon">🫁</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">① مرکز تنفس پر اثر کرنے والی ادویہ</div>
+        <div class="sec-title-en">Drugs acting on Respiratory Centre</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Stimulants -->
+      <div class="cat-group">
+        <div class="cat-label cl-stimulant">🔴 الف — محرکات / Stimulants</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬆️</div>
+            <div class="def-text">
+              جب سانس کی رفتار کم ہو جائے، سانس لینے میں دشواری ہو — جیسے نمونیا، ٹی بی میں — تو مرکز تنفس کو متحرک کیا جاتا ہے تاکہ سانس آسان ہو اور بلغم نکل سکے۔
+              <span class="def-en">Used in pneumonia/TB → stimulate breathing centre → easier breathing + mucus expulsion</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#c0392b">کچلہ</span>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 یاد رکھیں</div>
+          نمونیا/ٹی بی میں سانس کم ہوتا ہے → کچلہ مرکز کو جگاتا ہے → سانس چلتا ہے
+        </div>
+      </div>
+
+      <!-- Depressants -->
+      <div class="cat-group">
+        <div class="cat-label cl-depressant">🔵 ب — مضعفات / Depressants</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬇️</div>
+            <div class="def-text">
+              جب خشک کھانسی ہو اور ہوا کے راستے میں خراش ہو تو مریض کو سخت تکلیف ہوتی ہے — یہ دوائیں مرکز تنفس میں سستی لا کر کھانسی کم کر دیتی ہیں۔
+              <span class="def-en">Used in dry cough with irritation → depress respiratory centre → reduce cough</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#2471a3">افیون</span>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 یاد رکھیں</div>
+          خشک کھانسی، خراش → افیون مرکز کو سلاتا ہے → کھانسی ختم
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Part 2: Lungs ── -->
+  <div class="section-card">
+    <div class="section-header sec-resp">
+      <div class="sec-icon">🫀</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">② پھیپھڑوں پر اثر کرنے والی ادویہ</div>
+        <div class="sec-title-en">Drugs acting on Lungs</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Sensory Stimulants -->
+      <div class="cat-group">
+        <div class="cat-label cl-purple">🟣 الف — حسی اعصاب میں تحریک (Sensory Stimulants)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬆️</div>
+            <div class="def-text">
+              پھیپھڑوں کے حسی اعصاب کو متحرک کرتی ہیں۔
+              <span class="def-en">Stimulate sensory nerves of lungs</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#6c3483">کچلہ</span>
+          <span class="med-pill" style="background:#6c3483">تمباکو</span>
+        </div>
+      </div>
+
+      <!-- Sensory Depressants -->
+      <div class="cat-group">
+        <div class="cat-label cl-depressant">🔵 ب — حسی اعصاب میں سستی (Sensory Depressants)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">⬇️</div>
+            <div class="def-text">
+              پھیپھڑوں کے حسی اعصاب میں سستی پیدا کرتی ہیں۔
+              <span class="def-en">Depress sensory nerves of lungs</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#2471a3">افیون</span>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 نوٹ کریں</div>
+          کچلہ اور تمباکو — دونوں جگہ Stimulants ہیں (مرکز تنفس + پھیپھڑے)<br/>
+          افیون — دونوں جگہ Depressant ہے (مرکز تنفس + پھیپھڑے)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Part 3: Trachea ── -->
+  <div class="section-card">
+    <div class="section-header sec-resp">
+      <div class="sec-icon">🌬️</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">③ قصبۃ الریہ پر اثر کرنے والی ادویہ</div>
+        <div class="sec-title-en">Drugs acting on Trachea &amp; Bronchi</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Productive -->
+      <div class="cat-group">
+        <div class="cat-label cl-teal">🩵 الف — بلغم بڑھانے والی (Productives)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">💧</div>
+            <div class="def-text">
+              قصبۃ الریہ میں بلغم کی مقدار بڑھا دیتی ہیں۔
+              <span class="def-en">Increase mucus production in trachea/bronchi</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#0e7490">تمباکو</span>
+          <span class="med-pill" style="background:#0e7490">پیاز</span>
+        </div>
+      </div>
+
+      <!-- Antitussive -->
+      <div class="cat-group">
+        <div class="cat-label cl-depressant">🔵 ب — کھانسی کم کرنے والی (Antitussives)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🤫</div>
+            <div class="def-text">
+              کھانسی کم کرتی ہیں اور بلغم کے اخراج کو گھٹاتی ہیں۔
+              <span class="def-en">Reduce cough and decrease mucus expulsion</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#2471a3">دھتورہ</span>
+          <span class="med-pill" style="background:#2471a3">لفاح</span>
+        </div>
+        <div class="mnemonic-box">
+          <div class="mnemonic-header">
+            <span>🧠</span>
+            <span>یادداشت کا طریقہ</span>
+            <span class="mn-badge">Mnemonic</span>
+          </div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-word">DL → "Don't Let (cough)"</span>
+            <div class="mnemonic-breakdown">
+              <span>D</span> = دھتورہ &nbsp;
+              <span>L</span> = لفاح
+              <br/>دونوں کھانسی نہیں لینے دیتے!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antiseptics -->
+      <div class="cat-group">
+        <div class="cat-label cl-olive">🟢 ج — عفونت کم کرنے والی (Antiseptics)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🧹</div>
+            <div class="def-text">
+              قصبۃ الریہ میں جراثیم کی وجہ سے پیدا ہونے والی عفونت (infection) کو ختم کرتی ہیں۔
+              <span class="def-en">Eliminate infection in trachea/bronchi</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#5a7a00">ست اجوائن</span>
+          <span class="med-pill" style="background:#5a7a00">اشق</span>
+          <span class="med-pill" style="background:#5a7a00">اجوائن دیسی</span>
+        </div>
+        <div class="mnemonic-box">
+          <div class="mnemonic-header">
+            <span>🧠</span>
+            <span>یادداشت کا طریقہ</span>
+            <span class="mn-badge">Mnemonic</span>
+          </div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-word">SAA → "Sanitize All Airways"</span>
+            <div class="mnemonic-breakdown">
+              <span>S</span> = ست اجوائن &nbsp;
+              <span>A</span> = اشق &nbsp;
+              <span>A</span> = اجوائن دیسی
+              <br/>تینوں ہوا کے راستے صاف کرتے ہیں
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antispasmodics -->
+      <div class="cat-group">
+        <div class="cat-label cl-rose">🌸 د — دافع تشنج (Antispasmodics)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🌀</div>
+            <div class="def-text">
+              قصبۃ الریہ کی اینٹھن (spasm) کو دور کرتی ہیں — سانس کی نالی کھل جاتی ہے۔
+              <span class="def-en">Relieve bronchospasm → open airways</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#be185d">دھتورہ (پتوں کی دھونی)</span>
+        </div>
+        <div class="note-box">
+          <div class="note-head">💡 نوٹ کریں</div>
+          دھتورہ دو جگہ آتا ہے: Antitussive (کھانسی روکتا ہے) + Antispasmodic (اینٹھن دور کرتا ہے)
+        </div>
+      </div>
+
+      <!-- Mucolytics -->
+      <div class="cat-group">
+        <div class="cat-label cl-indigo">🔷 ہ — منفث بلغم (Mucolytics)</div>
+        <div class="def-box">
+          <div class="def-row">
+            <div class="def-icon">🫧</div>
+            <div class="def-text">
+              گاڑھے بلغم کو پتلا کر کے آسانی سے نکالتی ہیں — بلغم توڑتی ہیں۔
+              <span class="def-en">Thin/break down thick mucus → easy expulsion</span>
+            </div>
+          </div>
+        </div>
+        <div class="medicines">
+          <span class="med-pill" style="background:#3730a3">اصل السوس</span>
+          <span class="med-pill" style="background:#3730a3">اڑوسہ</span>
+        </div>
+        <div class="mnemonic-box">
+          <div class="mnemonic-header">
+            <span>🧠</span>
+            <span>یادداشت کا طریقہ</span>
+            <span class="mn-badge">Mnemonic</span>
+          </div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-word">AU → "Actually Unstick"</span>
+            <div class="mnemonic-breakdown">
+              <span>A</span> = اصل السوس &nbsp;
+              <span>U (اڑوسہ)</span> = اڑوسہ
+              <br/>بلغم کو "unstick" کرتے ہیں — گاڑھا بلغم پتلا کرتے ہیں
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Respiratory Tree Diagram ── -->
+  <div class="tree-section">
+    <div class="tree-title">🌳 نظام تنفس — خلاصہ نقشہ (Mind Map)</div>
+    <div class="mindmap">
+      <div class="mm-root">نظام تنفس پر دواؤں کے اثرات (Effects on Respiratory System)</div>
+      <div class="mm-branch">
+        <div class="mm-branch-title">🫁 مرکز تنفس (Respiratory Centre)</div>
+        <div class="mm-leaf mm-c1">⬆️ محرکات (Stimulants) ← کچلہ</div>
+        <div class="mm-leaf mm-c1">⬇️ مضعفات (Depressants) ← افیون</div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title">🌬️ قصبۃ الریہ (Trachea)</div>
+        <div class="mm-leaf mm-c2">💧 بلغم بڑھانے والی (Productives) ← تمباکو، پیاز</div>
+        <div class="mm-leaf mm-c2">🤫 کھانسی روکنے والی (Antitussives) ← دھتورہ، لفاح</div>
+        <div class="mm-leaf mm-c2">🧹 دافع عفونت (Antiseptics) ← ست اجوائن، اشق، اجوائن دیسی</div>
+        <div class="mm-leaf mm-c2">🌀 دافع تشنج (Antispasmodics) ← دھتورہ (دھونی)</div>
+        <div class="mm-leaf mm-c2">🫧 منفث بلغم (Mucolytics) ← اصل السوس، اڑوسہ</div>
+      </div>
+      <div class="mm-branch">
+        <div class="mm-branch-title">🫀 پھیپھڑے (Lungs)</div>
+        <div class="mm-leaf mm-c3">⬆️ حسی محرکات (Sensory Stimulants) ← کچلہ، تمباکو</div>
+        <div class="mm-leaf mm-c3">⬇️ حسی مضعفات (Sensory Depressants) ← افیون</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick Summary Table: Respiratory ── -->
+  <div class="section-card">
+    <div class="section-header sec-resp">
+      <div class="sec-icon">📋</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">نظام تنفس — فوری خلاصہ جدول</div>
+        <div class="sec-title-en">Respiratory System — Quick Summary Table</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>حصہ</th>
+            <th>قسم</th>
+            <th>کام</th>
+            <th>مثالیں</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مرکز تنفس</td>
+            <td>محرکات</td>
+            <td>سانس آسان کرنا</td>
+            <td>کچلہ</td>
+          </tr>
+          <tr>
+            <td>مرکز تنفس</td>
+            <td>مضعفات</td>
+            <td>کھانسی کم کرنا</td>
+            <td>افیون</td>
+          </tr>
+          <tr>
+            <td>قصبۃ الریہ</td>
+            <td>Productives</td>
+            <td>بلغم بڑھانا</td>
+            <td>تمباکو، پیاز</td>
+          </tr>
+          <tr>
+            <td>قصبۃ الریہ</td>
+            <td>Antitussives</td>
+            <td>کھانسی روکنا</td>
+            <td>دھتورہ، لفاح</td>
+          </tr>
+          <tr>
+            <td>قصبۃ الریہ</td>
+            <td>Antiseptics</td>
+            <td>عفونت ختم کرنا</td>
+            <td>ست اجوائن، اشق، اجوائن دیسی</td>
+          </tr>
+          <tr>
+            <td>قصبۃ الریہ</td>
+            <td>Antispasmodics</td>
+            <td>اینٹھن دور کرنا</td>
+            <td>دھتورہ (دھونی)</td>
+          </tr>
+          <tr>
+            <td>قصبۃ الریہ</td>
+            <td>Mucolytics</td>
+            <td>بلغم پتلا کرنا</td>
+            <td>اصل السوس، اڑوسہ</td>
+          </tr>
+          <tr>
+            <td>پھیپھڑے</td>
+            <td>Sensory Stimulants</td>
+            <td>اعصاب متحرک کرنا</td>
+            <td>کچلہ، تمباکو</td>
+          </tr>
+          <tr>
+            <td>پھیپھڑے</td>
+            <td>Sensory Depressants</td>
+            <td>اعصاب سست کرنا</td>
+            <td>افیون</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── All Mnemonics Together ── -->
+  <div class="section-card">
+    <div class="section-header" style="background: linear-gradient(135deg, #b45309, #f59e0b);">
+      <div class="sec-icon">🧠</div>
+      <div class="sec-titles">
+        <div class="sec-title-ur">تمام یادداشتی طریقے — یک جا</div>
+        <div class="sec-title-en">All Mnemonics at a Glance</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="mnemonic-box" style="margin-bottom:12px;">
+        <div class="mnemonic-header"><span>🧠</span><span>مسکنات (Sedatives)</span></div>
+        <div class="mnemonic-content">
+          <span class="mnemonic-word">MH → "Mellow & Healing"</span>
+          <div class="mnemonic-breakdown">
+            <span>M</span> = موتیا &nbsp; <span>H</span> = حنا
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-bottom:12px;">
+        <div class="mnemonic-header"><span>🧠</span><span>قابضات (Astringents)</span></div>
+        <div class="mnemonic-content">
+          <span class="mnemonic-word">SPM → "Stop Pour More"</span>
+          <div class="mnemonic-breakdown">
+            <span>S</span> = سنگ جراحت &nbsp; <span>P</span> = پھٹکری &nbsp; <span>M</span> = مازو
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-bottom:12px;">
+        <div class="mnemonic-header"><span>🧠</span><span>Antitussives</span></div>
+        <div class="mnemonic-content">
+          <span class="mnemonic-word">DL → "Don't Let (cough)"</span>
+          <div class="mnemonic-breakdown">
+            <span>D</span> = دھتورہ &nbsp; <span>L</span> = لفاح
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-bottom:12px;">
+        <div class="mnemonic-header"><span>🧠</span><span>Antiseptics</span></div>
+        <div class="mnemonic-content">
+          <span class="mnemonic-word">SAA → "Sanitize All Airways"</span>
+          <div class="mnemonic-breakdown">
+            <span>S</span> = ست اجوائن &nbsp; <span>A</span> = اشق &nbsp; <span>A</span> = اجوائن دیسی
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box">
+        <div class="mnemonic-header"><span>🧠</span><span>Mucolytics</span></div>
+        <div class="mnemonic-content">
+          <span class="mnemonic-word">AU → "Actually Unstick"</span>
+          <div class="mnemonic-breakdown">
+            <span>A</span> = اصل السوس &nbsp; <span>U</span> = اڑوسہ
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end .container -->
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

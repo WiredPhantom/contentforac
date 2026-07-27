@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0e8;
+      --card: #fffdf7;
+      --border: #e0d5c0;
+      --text: #2c2416;
+      --muted: #6b5c3e;
+      --accent1: #7b4f2e;   /* warm brown – main topic */
+      --accent2: #4a7c59;   /* sage green – antiseptics / body */
+      --accent3: #3a6186;   /* steel blue – parasites */
+      --accent4: #8b3a62;   /* plum – temperature */
+      --accent5: #b8860b;   /* golden – mnemonics */
+      --tag-bg: #fdf3e3;
+      --tag-border: #e8c98a;
+      --mnemonic-bg: #fffbe8;
+      --mnemonic-border: #f0c040;
+      --shadow: 0 2px 12px rgba(100,70,30,0.10);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 2.2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ===================== HEADER ===================== */
+    .site-header {
+      background: linear-gradient(135deg, #2c2416 0%, #4a3728 100%);
+      color: #f5e8c8;
+      text-align: center;
+      padding: 18px 20px 14px;
+    }
+    .site-header .emoji-title { font-size: 1.5rem; letter-spacing: 2px; }
+    .site-header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f5e8c8;
+      margin-top: 4px;
+    }
+    .site-header .subtitle {
+      font-size: 0.9rem;
+      color: #c8b89a;
+      margin-top: 2px;
+    }
+
+    /* ===================== NAV TABS ===================== */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: #3a2e1e;
+      padding: 12px 16px;
+    }
+    .nav-tab {
+      background: rgba(255,255,255,0.08);
+      color: #e8d5b0;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover, .nav-tab.active {
+      background: var(--accent1);
+      color: #fff;
+      border-color: var(--accent1);
+    }
+
+    /* ===================== MAIN ===================== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* ===================== SECTION ===================== */
+    .section { margin-bottom: 48px; display: none; }
+    .section.active { display: block; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .section-en {
+      font-size: 0.8rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.7;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Color themes per section */
+    .s1 .section-icon { background: #fdf0e3; color: var(--accent1); }
+    .s1 .section-title { color: var(--accent1); }
+    .s2 .section-icon { background: #e8f5ee; color: var(--accent2); }
+    .s2 .section-title { color: var(--accent2); }
+    .s3 .section-icon { background: #e3edf7; color: var(--accent3); }
+    .s3 .section-title { color: var(--accent3); }
+    .s4 .section-icon { background: #f5e8f0; color: var(--accent4); }
+    .s4 .section-title { color: var(--accent4); }
+
+    /* ===================== CARD ===================== */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .badge-brown { background: #fdf0e3; color: var(--accent1); border: 1px solid #e8c9a0; }
+    .badge-green { background: #e8f5ee; color: var(--accent2); border: 1px solid #a8d5b5; }
+    .badge-blue { background: #e3edf7; color: var(--accent3); border: 1px solid #a0bfd8; }
+    .badge-plum { background: #f5e8f0; color: var(--accent4); border: 1px solid #d8a0c0; }
+    .badge-gold { background: #fffbe8; color: #8b6914; border: 1px solid var(--mnemonic-border); }
+
+    /* ===================== TREE / HIERARCHY ===================== */
+    .tree {
+      background: #faf7f0;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      line-height: 2.4;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Courier New', monospace;
+      color: var(--muted);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* ===================== POINT LIST ===================== */
+    .point-list { list-style: none; padding: 0; }
+    .point-list li {
+      padding: 9px 0 9px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.97rem;
+    }
+    .point-list li:last-child { border-bottom: none; }
+    .point-list .bullet {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 6px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .b-brown { background: #fdf0e3; color: var(--accent1); }
+    .b-green { background: #e8f5ee; color: var(--accent2); }
+    .b-blue { background: #e3edf7; color: var(--accent3); }
+    .b-plum { background: #f5e8f0; color: var(--accent4); }
+    .b-gold { background: #fffbe8; color: #8b6914; }
+
+    /* ===================== GRID 2-COL ===================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ===================== MINI CARD ===================== */
+    .mini-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .mini-card .mc-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .mini-card p, .mini-card li {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ===================== HIGHLIGHT BOX ===================== */
+    .highlight {
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+    .hl-brown { background: #fdf6ee; border-right: 4px solid var(--accent1); }
+    .hl-green  { background: #edf7f1; border-right: 4px solid var(--accent2); }
+    .hl-blue   { background: #eaf1f8; border-right: 4px solid var(--accent3); }
+    .hl-plum   { background: #f8eef4; border-right: 4px solid var(--accent4); }
+    .hl-gold   { background: var(--mnemonic-bg); border-right: 4px solid var(--mnemonic-border); }
+
+    /* ===================== MNEMONIC ===================== */
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border: 2px dashed var(--mnemonic-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .mnemonic-label {
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #8b6914;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mnemonic-word {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7a5c00;
+      font-family: 'Segoe UI', sans-serif;
+      letter-spacing: 3px;
+      direction: ltr;
+      text-align: center;
+      display: block;
+      margin: 8px 0;
+    }
+    .mnemonic-breakdown {
+      direction: rtl;
+      font-size: 0.88rem;
+      line-height: 2;
+    }
+    .m-letter {
+      display: inline-block;
+      background: #f0c040;
+      color: #3a2800;
+      border-radius: 4px;
+      padding: 0 7px;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-left: 4px;
+    }
+
+    /* ===================== TAG PILLS ===================== */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      color: #6b4c00;
+    }
+
+    /* ===================== SUMMARY BOX ===================== */
+    .summary-box {
+      background: linear-gradient(135deg, #2c2416 0%, #4a3728 100%);
+      color: #f5e8c8;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-top: 16px;
+    }
+    .summary-box .sum-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd580;
+      margin-bottom: 12px;
+    }
+    .summary-box ul { list-style: none; padding: 0; }
+    .summary-box ul li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .summary-box ul li:last-child { border-bottom: none; }
+
+    /* ===================== DIVIDER ===================== */
+    .divider {
+      height: 2px;
+      background: linear-gradient(to left, transparent, var(--border), transparent);
+      margin: 36px 0;
+    }
+
+    /* ===================== SECTION INTRO ===================== */
+    .intro-text {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 2.3;
+      margin-bottom: 18px;
+    }
+
+    /* ===================== KEY POINT ===================== */
+    .key-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin: 8px 0;
+      font-size: 0.95rem;
+    }
+    .kp-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+    /* ===================== NUMBER STEPS ===================== */
+    .steps { counter-reset: step; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: 'Segoe UI', sans-serif;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .sn-brown { background: #fdf0e3; color: var(--accent1); border: 2px solid #e8c9a0; }
+    .sn-green  { background: #e8f5ee; color: var(--accent2); border: 2px solid #a8d5b5; }
+    .sn-blue   { background: #e3edf7; color: var(--accent3); border: 2px solid #a0bfd8; }
+    .sn-plum   { background: #f5e8f0; color: var(--accent4); border: 2px solid #d8a0c0; }
+
+    /* ===================== TABLE ===================== */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    .compare-table th {
+      background: #f0e8d8;
+      padding: 10px 12px;
+      text-align: right;
+      border: 1px solid var(--border);
+      color: var(--accent1);
+      font-weight: 700;
+    }
+    .compare-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+      background: var(--card);
+    }
+    .compare-table tr:nth-child(even) td { background: #faf7f0; }
+
+    /* ===================== FOOTER ===================== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===================== SCROLLBAR HIDE ===================== */
+    ::-webkit-scrollbar { width: 0; height: 0; }
+    * { scrollbar-width: none; }
+
+    /* ===================== MOBILE ===================== */
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .card { padding: 16px 14px; }
+      .container { padding: 16px 12px 32px; }
+      .section-title { font-size: 1.1rem; }
+      .site-header h1 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+  <div class="emoji-title">🌿 کلیات ادویہ</div>
+  <h1>کلیات ادویہ - آسان فہم و حفظ</h1>
+  <div class="subtitle">Effects of Drugs · Easy Understanding & Memorization</div>
+</header>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showTab('s1', event)">مواد مرض</button>
+  <button class="nav-tab" onclick="showTab('s2', event)">طفیلی کیڑے</button>
+  <button class="nav-tab" onclick="showTab('s3', event)">جسمانی حرارت</button>
+</nav>
+
+<!-- ==================== MAIN ==================== -->
+<main class="container">
+
+
+  <!-- ══════════ SECTION 1: MAWAD E MARZ ══════════ -->
+  <section class="section s1" id="s1">
+    <div class="section-header">
+      <div class="section-icon">🧬</div>
+      <div>
+        <div class="section-title">مواد مرض پر دواؤں کے اثرات
+          <span class="section-en">Effects of Drugs on Causative Agents of Diseases</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core concept -->
+    <div class="card">
+      <div class="card-title">🔑 بنیادی تصور <span class="badge badge-brown">Core Concept</span></div>
+      <p class="intro-text">ہر بیماری کا ایک مادہ (سبب) ہوتا ہے — مختلف بیماریوں کے مواد الگ الگ ہیں، اس لیے دوائیں بھی مخصوص مواد پر ہی اثر کرتی ہیں۔</p>
+      <div class="highlight hl-brown">
+        💡 جیسے ایک Antibiotic تمام جراثیم کو نہیں مارتی، اسی طرح ایک دوا تمام امراض کو ٹھیک نہیں کرتی — ہر دوا کا اپنا ہدف ہے۔
+      </div>
+    </div>
+
+    <!-- Types of diseases by mawad -->
+    <div class="card">
+      <div class="card-title">📋 بیماریوں کی اقسام — مواد کے لحاظ سے</div>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num sn-brown">۱</div>
+          <div><span style="color:var(--accent1); ">عفونی بیماریاں</span> — جن کا سبب عفونت (infection) ہے</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">۲</div>
+          <div><span style="color:var(--accent1); ">استحالاتی بیماریاں</span> (Metabolic) — جیسے نقرس جس کا مادہ یورک ایسڈ ہے</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">۳</div>
+          <div><span style="color:var(--accent1); ">نقص تغذیہ کی بیماریاں</span> — غذائی کمی سے پیدا ہونے والی بیماریاں</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key examples -->
+    <div class="card">
+      <div class="card-title">🔍 اہم مثالیں — مخصوص دوا، مخصوص مواد</div>
+      <div class="highlight hl-brown">⚠️ یاد رکھیں: ایک جیسے مواد والی بیماریوں میں ایک ہی دوا مفید ہو سکتی ہے</div>
+      <div class="steps" style="margin-top:10px;">
+        <div class="step-item">
+          <div class="step-num sn-brown">ا</div>
+          <div>سورنجان، بوزیدان ← وجع المفاصل اور نقرس میں مفید ✅ لیکن ورم جگر میں نہیں ❌</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">ب</div>
+          <div>مکوۓ، کاسنی ← ورم جگر میں مفید ✅ لیکن وجع المفاصل میں نہیں ❌</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">ج</div>
+          <div>گندھک ← جرب و حکہ میں مفید ✅ لیکن آتشک میں ضروری نہیں ❌</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tree diagram -->
+    <div class="card">
+      <div class="card-title">🌳 درختی خاکہ</div>
+      <div class="tree">Effects of Drugs on Causative Agents
+ ├── (1) Antiperiodics  مانعات نوبت
+ ├── (2) Antiseptics    مانعات عفونت
+ └── (3) Others         دیگر</div>
+    </div>
+
+    <!-- 1. Antiperiodics -->
+    <div class="card">
+      <div class="card-title">1️⃣ مانعات نوبت <span class="badge badge-brown">Antiperiodics</span></div>
+      <p style="font-size:0.97rem; color:var(--muted); margin-bottom:10px;">وہ دوائیں جو نوبتی بخاروں (باری) کو روک دیتی ہیں۔</p>
+      <div class="highlight hl-brown">
+        مثال: ملیریا کی باری میں → <span style="color:var(--accent1); ">سنکھیا، کرنجوہ، اتیسن</span>
+      </div>
+      <div class="mnemonic-box">
+        <div class="mnemonic-label">🧠 یادداشت کا طریقہ — کہانی سے یاد کریں</div>
+        <div class="mnemonic-breakdown">
+          تصور کریں: ایک <span style="color:#8b6914;">سنکھیا</span> (زہریلا سانپ) نے <span style="color:#8b6914;">کرنجوہ</span> کے درخت کو اتنی <span style="color:#8b6914;">اتیسن</span> (شدت) سے ڈسا کہ ملیریا کی باری وہیں رک گئی۔
+          <br/>
+          <span style="color:var(--muted); font-size:0.85rem;">اس تصویر کو ذہن میں دہرائیں — تینوں نام خودبخود یاد آ جائیں گے۔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Antiseptics -->
+    <div class="card">
+      <div class="card-title">2️⃣ مانعات عفونت <span class="badge badge-green">Antiseptics</span></div>
+      <p class="intro-text">وہ دوائیں جو عفونت کو دور کریں۔ عفونت بیرون جسم بھی ہو سکتی ہے اور بدنی رطوبات میں بھی۔</p>
+
+      <div class="highlight hl-green">
+        ⚠️ عفونت پھلنے کے لیے چاہیے: <br/>
+        حرارت غریبہ + رطوبات کی زیادتی + جسمانی مناعت کی کمی
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:0.97rem; margin-bottom:10px; color:var(--accent2);">مانعات عفونت کی ذیلی اقسام:</div>
+        <ul class="point-list">
+          <li>
+            <div class="bullet b-green">ا</div>
+            <div>حرارت کم کرنے والی دوائیں</div>
+          </li>
+          <li>
+            <div class="bullet b-green">ب</div>
+            <div>رطوبات خشک کرنے والی → مجففات — جیسے <span style="color:var(--accent2);">سنگ جراحت، شب یمانی، گیرو</span></div>
+          </li>
+          <li>
+            <div class="bullet b-green">ج</div>
+            <div>جسمانی قوت و مناعت بڑھانے والی</div>
+          </li>
+          <li>
+            <div class="bullet b-green">د</div>
+            <div>بدبو دور کرنے والی — جیسے <span style="color:var(--accent2);">لوبان، کافور</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Mnemonic for antiseptics medicines -->
+      <div style="margin-top:14px;">
+        <div style="font-size:0.97rem; margin-bottom:8px; color:var(--accent2);">عام مانعات عفونت دوائیں:</div>
+        <div class="tags">
+          <span class="tag">نیم</span>
+          <span class="tag">چرائتہ</span>
+          <span class="tag">منڈی</span>
+          <span class="tag">عناب</span>
+          <span class="tag">شاہترہ</span>
+          <span class="tag">عشبہ</span>
+          <span class="tag">دارچکنہ</span>
+          <span class="tag">کافور</span>
+          <span class="tag">گندھک</span>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-top:14px;">
+        <div class="mnemonic-label">🧠 یادداشت کا طریقہ — 9 دوائیں، ایک کہانی کے 3 منظر</div>
+        <div class="mnemonic-breakdown">
+          <b style="color:#8b6914;">منظر ۱:</b> <span style="color:#8b6914;">نیم</span> کے درخت کے نیچے بیٹھ کر <span style="color:#8b6914;">چرائتہ</span> پیا اور <span style="color:#8b6914;">منڈی</span> چلے گئے۔
+          <br/>
+          <b style="color:#8b6914;">منظر ۲:</b> وہاں <span style="color:#8b6914;">عناب</span> کھایا، <span style="color:#8b6914;">شاہترہ</span> کا بستر بچھایا، اور <span style="color:#8b6914;">عشبہ</span> کی خوشبو سونگھی۔
+          <br/>
+          <b style="color:#8b6914;">منظر ۳:</b> پھر <span style="color:#8b6914;">دارچکنہ</span> کی چائے میں <span style="color:#8b6914;">کافور</span> ملایا اور <span style="color:#8b6914;">گندھک</span> سے ہاتھ دھوئے۔
+          <br/>
+          <span style="color:var(--muted); font-size:0.85rem;">ہر منظر کو ذہن میں ایک تصویر کی طرح دیکھیں — ترتیب خودبخود یاد رہ جائے گی۔</span>
+        </div>
+      </div>
+
+      <div class="highlight hl-green" style="margin-top:10px;">
+        ✅ یہ مقامی اور عمومی دونوں قسم کی عفونت میں مفید ہیں
+      </div>
+    </div>
+
+    <!-- 3. Others -->
+    <div class="card">
+      <div class="card-title">3️⃣ دیگر اہم ادویہ <span class="badge badge-brown">Others</span></div>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num sn-brown">ا</div>
+          <div>محللات ورم جگر ← جگر و احشاء کے اورام میں مؤثر</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">ب</div>
+          <div>محللات اورام مفاصل ← <span style="color:var(--accent1);">سورنجان، بوزیدان</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">ج</div>
+          <div>دافع یرقان ← <span style="color:var(--accent1);">آب برگ ترب سبز</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">د</div>
+          <div>ورم جگر مزمن و ملیریا ← <span style="color:var(--accent1);">افسنتین رومی</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-brown">ہ</div>
+          <div>دماغی امراض کا تنقیہ ← <span style="color:var(--accent1);">اسطوخودوس</span> (خاص اہمیت)</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════ SECTION 2: PARASITES ══════════ -->
+  <section class="section s3" id="s2">
+    <div class="section-header">
+      <div class="section-icon">🦠</div>
+      <div>
+        <div class="section-title">طفیلی کیڑوں پر دواؤں کے اثرات
+          <span class="section-en">Effects of Drugs on Parasites</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Definition -->
+    <div class="card">
+      <div class="card-title">📖 تعریف <span class="badge badge-blue">Definition</span></div>
+      <p class="intro-text">ایسے چھوٹے جاندار جو دوسرے جانداروں کے جسم میں رہ کر اپنی غذا حاصل کریں — <span style="color:var(--accent3);">طفیلی کیڑے (Parasites)</span> کہلاتے ہیں۔</p>
+    </div>
+
+    <!-- Two types -->
+    <div class="card">
+      <div class="card-title">🔀 دو بنیادی اقسام — مقام کے لحاظ سے</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mc-title" style="color:var(--accent3);">🔵 بیرونی طفیلیات</div>
+          <p>جسم کے باہری حصوں پر رہنے والے</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">جوئیں</span>
+            <span class="tag">لیکھیں</span>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-title" style="color:var(--accent3);">🟣 اندرونی طفیلیات</div>
+          <p>جسم کے اندر رہنے والے</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">آنتوں کے کیڑے</span>
+            <span class="tag">پلازموڈیم</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medicines -->
+    <div class="card">
+      <div class="card-title">💊 متعلقہ ادویہ</div>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num sn-blue">ا</div>
+          <div>
+            <span style="color:var(--accent3); ">قاتل و مخرج دیدان</span> (Anthelmintics)
+            <br/><span style="color:var(--muted); font-size:0.88rem;">آنتوں کے طفیلیات کیلئے — چنونے، کدو دانے، حیات جیسے کیڑے</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-blue">ب</div>
+          <div>
+            <span style="color:var(--accent3); ">سنکونا</span> (Antimalarials)
+            <br/><span style="color:var(--muted); font-size:0.88rem;">ملیریا کے طفیلیات (پلازموڈیم) کیلئے</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-blue">ج</div>
+          <div>
+            <span style="color:var(--accent3); ">پارہ، گندھک، روغن بلسان</span>
+            <br/><span style="color:var(--muted); font-size:0.88rem;">بیرونی کیڑوں (جوئیں وغیرہ) کیلئے</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-blue">د</div>
+          <div>
+            <span style="color:var(--accent3); ">متفرق ادویہ</span>
+            <br/><span style="color:var(--muted); font-size:0.88rem;">نظام اور کیڑوں کی نوعیت کے لحاظ سے</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic-box" style="margin-top:14px;">
+        <div class="mnemonic-label">🧠 یادداشت — بیرونی کیڑوں کی دوائیں</div>
+        <div class="mnemonic-breakdown">
+          تصور کریں: <span style="color:#8b6914;">پارہ</span> زمین پر گرا، <span style="color:#8b6914;">گندھک</span> اس کے ساتھ جل اٹھی، اور <span style="color:#8b6914;">بلسان</span> کے روغن کی خوشبو نے جوئیں بھگا دیں۔
+          <br/>
+          <span style="color:var(--muted); font-size:0.85rem;">گرنا → جلنا → خوشبو پھیلنا: یہ ترتیب ذہن میں دہرائیں۔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tree -->
+    <div class="card">
+      <div class="card-title">🌳 درختی خاکہ</div>
+      <div class="tree">Effects of Drugs on Parasites
+ ├── External (بیرونی)
+ │    └── پارہ، گندھک، روغن بلسان
+ └── Internal (اندرونی)
+      ├── Anthelmintics  قاتل و مخرج دیدان
+      ├── Antimalarials  سنکونا
+      └── Others         دیگر</div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════ SECTION 3: BODY TEMPERATURE ══════════ -->
+  <section class="section s4" id="s3">
+    <div class="section-header">
+      <div class="section-icon">🌡️</div>
+      <div>
+        <div class="section-title">جسمانی حرارت پر دواؤں کے اثرات
+          <span class="section-en">Effects of Drugs on Body Temperature</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Normal temp -->
+    <div class="card">
+      <div class="card-title">🌡️ جسمانی حرارت کا معمول</div>
+      <div class="highlight hl-plum" style="text-align:center; font-size:1.1rem;">
+        اوسط جسمانی حرارت = <span style="color:var(--accent4); ">37°C / 98.6°F</span>
+      </div>
+      <div class="highlight hl-plum" style="margin-top:10px;">
+        💡 اس حرارت کو <span style="color:var(--accent4);">حرارت اصلیہ / حرارت غریزیہ / عنصری حرارت</span> کہا جاتا ہے۔
+      </div>
+    </div>
+
+    <!-- Two types of temp -->
+    <div class="card">
+      <div class="card-title">🔀 حرارت کی دو اقسام</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mc-title" style="color:var(--accent4);">Shell Temperature</div>
+          <p>جسم کے بیرونی حصوں کی حرارت</p>
+          <p style="margin-top:6px;">ہاتھ، پاؤں، جلد — ماحول سے متاثر ہوتی ہے، زیادہ نقصاندہ نہیں</p>
+        </div>
+        <div class="mini-card">
+          <div class="mc-title" style="color:var(--accent4);">Core Temperature</div>
+          <p>اندرونی اعضاء کی حرارت</p>
+          <p style="margin-top:6px;">قلب، دماغ، جگر — یہی اصل جسمانی حرارت ہے</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thermal balance -->
+    <div class="card">
+      <div class="card-title">⚖️ توازن حرارت — Thermal Balance</div>
+      <div class="grid-2">
+        <div class="mini-card" style="border-color: #f0b080;">
+          <div class="mc-title" style="color:#c87030;">🔥 تولید حرارت (Thermogenesis)</div>
+          <ul class="point-list" style="margin-top:6px;">
+            <li><div class="bullet b-gold">•</div><div>استحالہ (Metabolism)</div></li>
+            <li><div class="bullet b-gold">•</div><div>عضلات کا انقباض</div></li>
+            <li><div class="bullet b-gold">•</div><div>گرم اغذیہ و مشروبات</div></li>
+            <li><div class="bullet b-gold">•</div><div>قلب، ریہ، امعاء کی حرکات</div></li>
+          </ul>
+        </div>
+        <div class="mini-card" style="border-color: #80c0f0;">
+          <div class="mc-title" style="color:#306090;">❄️ نقصان حرارت (Thermolysis)</div>
+          <ul class="point-list" style="margin-top:6px;">
+            <li><div class="bullet b-blue">•</div><div>جلد (سب سے اہم)</div></li>
+            <li><div class="bullet b-blue">•</div><div>پھیپھڑے</div></li>
+            <li><div class="bullet b-blue">•</div><div>بول و براز</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight hl-plum" style="margin-top:12px;">
+        ⚖️ جب تولید = نقصان → توازن حرارت قائم رہتا ہے<br/>
+        🔥 جب تولید &gt; نقصان → <span style="color:var(--accent4);">بخار (حرارت غریبہ)</span><br/>
+        ❄️ جب نقصان &gt; تولید → <span style="color:#306090;">انتقاص حرارت (Hypothermia)</span>
+      </div>
+    </div>
+
+    <!-- Main division -->
+    <div class="card">
+      <div class="card-title">📊 دواؤں کی دو بنیادی اقسام — حرارت کے اثر کے لحاظ سے</div>
+      <div class="grid-2">
+        <div class="mini-card" style="border-color:#e8b080; background:#fffaf5;">
+          <div class="mc-title" style="color:#c87030;">🔥 مسخنات</div>
+          <p style="font-family:'Segoe UI',sans-serif; font-size:0.8rem; color:var(--muted);">Calorifics</p>
+          <p style="margin-top:4px;">حرارت بڑھانے والی دوائیں</p>
+        </div>
+        <div class="mini-card" style="border-color:#80c0f0; background:#f5faff;">
+          <div class="mc-title" style="color:#306090;">❄️ مبردات</div>
+          <p style="font-family:'Segoe UI',sans-serif; font-size:0.8rem; color:var(--muted);">Refrigerants / Antipyretics</p>
+          <p style="margin-top:4px;">حرارت کم کرنے والی دوائیں</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSAKHKHINAT -->
+    <div class="card">
+      <div class="card-title">🔥 مسخنات (Calorifics) — حرارت بڑھانے والی</div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="mini-card" style="border-color:#e8b080;">
+          <div class="mc-title" style="color:#c87030;">خارجی ادویہ</div>
+          <p style="font-size:0.88rem;">جلد پر لگانے سے حرارت بڑھے — عروق شعریہ پھیلیں، دوران خون بڑھے</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">رائی</span>
+            <span class="tag">لہسن</span>
+            <span class="tag">روغن مالکنگنی</span>
+            <span class="tag">جمالگوٹہ</span>
+          </div>
+          <div class="mnemonic-box" style="margin-top:12px;">
+            <div class="mnemonic-label">🧠 یادداشت — کہانی سے یاد کریں</div>
+            <div class="mnemonic-breakdown" style="font-size:0.85rem;">
+              جلد پر پہلے <span style="color:#8b6914;">رائی</span> چھڑکی، پھر <span style="color:#8b6914;">لہسن</span> ملا، اس کے بعد <span style="color:#8b6914;">مالکنگنی</span> کا تیل لگایا — اور آخر میں <span style="color:#8b6914;">جمالگوٹہ</span> سے اتنی جلن ہوئی کہ گرمی صاف محسوس ہونے لگی۔
+            </div>
+          </div>
+        </div>
+        <div class="mini-card" style="border-color:#e8b080;">
+          <div class="mc-title" style="color:#c87030;">داخلی ادویہ</div>
+          <p style="font-size:0.88rem; margin-bottom:8px;">اندرونی استعمال سے حرارت بڑھے</p>
+          <p style="font-size:0.88rem;"><span style="color:#c87030;">الف)</span> مقامی: امعاء کی غشاء میں ہیجان → مقامی حرارت</p>
+          <p style="font-size:0.88rem; margin-top:6px;"><span style="color:#c87030;">ب)</span> عمومی: پورے جسم کی حرارت بڑھے</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">چائے</span>
+            <span class="tag">قہوہ</span>
+            <span class="tag">لفاح</span>
+            <span class="tag">سمی ادویہ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUBRADDAT -->
+    <div class="card">
+      <div class="card-title">❄️ مبردات (Antipyretics) — حرارت کم کرنے والی</div>
+      <p class="intro-text">یہ دوائیں کئی طریقوں سے حرارت کم کرتی ہیں:</p>
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num sn-plum">ا</div>
+          <div><span style="color:var(--accent4); ">معرقات</span> — پسینہ لا کر حرارت کم کریں</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-plum">ب</div>
+          <div><span style="color:var(--accent4); ">فراری دوائیں</span> — جلد سے اڑتے وقت حرارت ساتھ لے جائیں</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-plum">ج</div>
+          <div><span style="color:var(--accent4); ">موسع عروق (Vasodilator)</span> — عروق پھیلا کر حرارت خارج کریں — جیسے <span style="color:var(--accent4);">کافور</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-plum">د</div>
+          <div><span style="color:var(--accent4); ">مرکز حرارت پر اثر</span> — اعصابی نظام سے تولید حرارت کم کریں</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-plum">ہ</div>
+          <div><span style="color:var(--accent4); ">تعفن دور کریں</span> — جیسے <span style="color:var(--accent4);">افسنتین، گلوۓ نیم</span></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num sn-plum">و</div>
+          <div><span style="color:var(--accent4); ">برف / ٹھنڈا پانی</span> — بیرونی طور پر حرارت کم کریں</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two types of antipyretics -->
+    <div class="card">
+      <div class="card-title">❄️ مبردات کی دو اقسام</div>
+      <div class="grid-2">
+        <div class="mini-card" style="border-color:#a0c8e8;">
+          <div class="mc-title" style="color:#306090;">مبردات خفیفہ</div>
+          <p style="font-family:'Segoe UI',sans-serif; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Light Antipyretics</p>
+          <p style="font-size:0.88rem;">بخار میں تسکین کیلئے — زیادہ افاقہ نہیں</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">لعاب اسپغول</span>
+            <span class="tag">لعاب بہدانہ</span>
+            <span class="tag">آب خیارین</span>
+          </div>
+          <div class="mnemonic-box" style="margin-top:10px;">
+            <div class="mnemonic-label">🧠 یادداشت — کہانی سے یاد کریں</div>
+            <div class="mnemonic-breakdown" style="font-size:0.85rem;">
+              پہلے <span style="color:#8b6914;">اسپغول</span> کا ٹھنڈا لعاب پیا، پھر <span style="color:#8b6914;">بہدانہ</span> ملایا، اور آخر میں <span style="color:#8b6914;">خیار</span> (کھیرے) کا رس پیا — تینوں ہلکی ٹھنڈک دیتے ہیں، تیز بخار نہیں توڑتے۔
+            </div>
+          </div>
+        </div>
+        <div class="mini-card" style="border-color:#6090c0;">
+          <div class="mc-title" style="color:#205080;">مبردات شدیدہ</div>
+          <p style="font-family:'Segoe UI',sans-serif; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Strong Antipyretics</p>
+          <p style="font-size:0.88rem;">شدید بخار میں جلد حرارت کم کرنے کیلئے</p>
+          <div class="tags" style="margin-top:8px;">
+            <span class="tag">سنکھیا</span>
+            <span class="tag">پارہ</span>
+            <span class="tag">گندھک</span>
+            <span class="tag">معرقات</span>
+            <span class="tag">صندل</span>
+            <span class="tag">کافور</span>
+            <span class="tag">گلاب</span>
+            <span class="tag">سرکہ</span>
+            <span class="tag">آب لیموں</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tree diagram -->
+    <div class="card">
+      <div class="card-title">🌳 درختی خاکہ</div>
+      <div class="tree">Effects of Drugs on Body Temperature
+ ├── Calorifics (مسخنات)
+ │    ├── External (خارجی)
+ │    │    ├── Local  مقامی
+ │    │    └── General  عمومی
+ │    └── Internal (داخلی)
+ │         ├── Local  مقامی
+ │         └── General  عمومی
+ └── Antipyretics (مبردات)
+      ├── Light (خفیفہ)
+      └── Strong (شدیدہ)</div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="card">
+      <div class="card-title">📊 مقابلاتی جدول — مسخنات بمقابلہ مبردات</div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>پہلو</th>
+              <th>🔥 مسخنات</th>
+              <th>❄️ مبردات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>اثر</td>
+              <td>حرارت بڑھائے</td>
+              <td>حرارت کم کرے</td>
+            </tr>
+            <tr>
+              <td>انگریزی نام</td>
+              <td>Calorifics</td>
+              <td>Refrigerants / Antipyretics</td>
+            </tr>
+            <tr>
+              <td>خارجی مثالیں</td>
+              <td>رائی، لہسن، جمالگوٹہ</td>
+              <td>کافور، ٹھنڈے ضمادات، برف</td>
+            </tr>
+            <tr>
+              <td>داخلی مثالیں</td>
+              <td>چائے، قہوہ، سمی ادویہ</td>
+              <td>افسنتین، گلوۓ نیم، صندل</td>
+            </tr>
+            <tr>
+              <td>اقسام</td>
+              <td>خارجی / داخلی</td>
+              <td>خفیفہ / شدیدہ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ SUMMARY ══════════ -->
+  <div class="summary-box">
+    <div class="sum-title">📚 مختصر خلاصہ — Quick Revision</div>
+    <ul>
+      <li><span>🧬</span><span>ہر دوا مخصوص مواد مرض پر اثر کرتی ہے — سب پر نہیں</span></li>
+      <li><span>🔁</span><span>مانعات نوبت: سنکھیا، کرنجوہ، اتیسن ← ملیریا کی باری</span></li>
+      <li><span>🛡️</span><span>مانعات عفونت: نیم چرائتہ منڈی | عناب شاہترہ عشبہ | دارچکنہ کافور گندھک</span></li>
+      <li><span>🦠</span><span>بیرونی کیڑے: پارہ، گندھک، بلسان</span></li>
+      <li><span>🌡️</span><span>معمول: 37°C = حرارت غریزیہ</span></li>
+      <li><span>🔥</span><span>مسخنات: رائی، لہسن، مالکنگنی، جمالگوٹہ (خارجی)</span></li>
+      <li><span>❄️</span><span>مبردات خفیفہ: اسپغول، بہدانہ، خیار | شدیدہ: سنکھیا، پارہ، گندھک</span></li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Show only the selected tab's section, hide the rest
+  function showTab(id, evt) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+    }
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    evt.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Show only the first section by default
+  document.getElementById('s1').classList.add('active');
+</script>
+
+</body>
+</html>

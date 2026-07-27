@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - نظام ہضم پر دواؤں کے اثرات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4a6fa5;
+      --primary-light: #e8eef7;
+      --primary-dark: #2c4a7c;
+      --accent: #c97b2e;
+      --accent-light: #fdf3e3;
+      --green: #3a7d5a;
+      --green-light: #e8f5ee;
+      --purple: #6b4fa5;
+      --purple-light: #f0ebff;
+      --red: #b54040;
+      --red-light: #fdf0f0;
+      --teal: #2d7d7d;
+      --teal-light: #e6f5f5;
+      --bg: #f5f0eb;
+      --card: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #555566;
+      --border: #d8cfc4;
+      --shadow: rgba(74, 111, 165, 0.12);
+      --section-tongue: #4a6fa5;
+      --section-teeth: #3a7d5a;
+      --section-saliva: #c97b2e;
+      --section-stomach: #6b4fa5;
+      --section-intestine: #b54040;
+      --section-liver: #2d7d7d;
+      --font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 2.2;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2c4a7c 100%);
+      color: white;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffd98a;
+      margin-bottom: 2px;
+    }
+
+    .header h2 {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #c9d8f0;
+    }
+
+    /* INTRO */
+    .intro-box {
+      background: linear-gradient(135deg, #e8eef7 0%, #fdf3e3 100%);
+      border-right: 5px solid var(--primary);
+      margin: 18px 14px 10px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .intro-box .intro-title {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* TOC */
+    .toc {
+      margin: 10px 14px 18px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: 0 2px 12px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .toc-title {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .toc-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toc-item.t1 { background: var(--section-tongue); }
+    .toc-item.t2 { background: var(--section-teeth); }
+    .toc-item.t3 { background: var(--section-saliva); }
+    .toc-item.t4 { background: var(--section-stomach); }
+    .toc-item.t5 { background: var(--section-intestine); }
+    .toc-item.t6 { background: var(--section-liver); }
+
+    .toc-num {
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      padding: 0 14px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* SECTION CARD */
+    .section-card {
+      background: var(--card);
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 16px var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      padding: 16px 18px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header.c1 { background: linear-gradient(135deg, #4a6fa5, #2c4a7c); }
+    .section-header.c2 { background: linear-gradient(135deg, #3a7d5a, #1f5c3a); }
+    .section-header.c3 { background: linear-gradient(135deg, #c97b2e, #9c5a18); }
+    .section-header.c4 { background: linear-gradient(135deg, #6b4fa5, #4a2d85); }
+    .section-header.c5 { background: linear-gradient(135deg, #b54040, #8c2020); }
+    .section-header.c6 { background: linear-gradient(135deg, #2d7d7d, #1a5555); }
+
+    .section-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .section-header-text .num {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .section-header-text .title-ur {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .section-header-text .title-en {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      font-family: sans-serif;
+    }
+
+    .section-body {
+      padding: 16px 16px 20px;
+    }
+
+    /* DESCRIPTION */
+    .desc {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      color: #333;
+      margin-bottom: 16px;
+      line-height: 2;
+    }
+
+    .desc.green { background: var(--green-light); border-right-color: var(--green); }
+    .desc.orange { background: var(--accent-light); border-right-color: var(--accent); }
+    .desc.purple { background: var(--purple-light); border-right-color: var(--purple); }
+    .desc.red { background: var(--red-light); border-right-color: var(--red); }
+    .desc.teal { background: var(--teal-light); border-right-color: var(--teal); }
+
+    /* DRUG CATEGORY CARD */
+    .drug-cat {
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .drug-cat-header {
+      padding: 11px 14px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+    }
+
+    .drug-cat-header.blue { background: #4a6fa5; }
+    .drug-cat-header.green { background: #3a7d5a; }
+    .drug-cat-header.orange { background: #c97b2e; }
+    .drug-cat-header.purple { background: #6b4fa5; }
+    .drug-cat-header.red { background: #b54040; }
+    .drug-cat-header.teal { background: #2d7d7d; }
+    .drug-cat-header.slate { background: #4a5568; }
+    .drug-cat-header.maroon { background: #7c3040; }
+    .drug-cat-header.navy { background: #2c3e6e; }
+    .drug-cat-header.forest { background: #2d5a3d; }
+    .drug-cat-header.brown { background: #7c5a2e; }
+    .drug-cat-header.grape { background: #5a2d7c; }
+    .drug-cat-header.crimson { background: #8c1f3f; }
+    .drug-cat-header.pine { background: #1f5a4a; }
+    .drug-cat-header.gold { background: #7c6010; }
+    .drug-cat-header.indigo { background: #3a2d7c; }
+
+    .cat-badge {
+      background: rgba(255,255,255,0.22);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-family: sans-serif;
+      flex-shrink: 0;
+    }
+
+    .drug-cat-body {
+      padding: 12px 14px;
+      background: #fafafa;
+    }
+
+    .drug-cat-body p {
+      font-size: 15.5px;
+      color: #333;
+      margin-bottom: 8px;
+      line-height: 2;
+    }
+
+    /* MEDICINE PILL TAGS */
+    .med-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+      direction: rtl;
+    }
+
+    .med-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 14.5px;
+      font-family: var(--font);
+    }
+
+    .med-pill.blue { background: #dce8f7; color: #2c4a7c; border: 1px solid #b0c8e8; }
+    .med-pill.green { background: #daf0e5; color: #1f5c3a; border: 1px solid #a0d4b8; }
+    .med-pill.orange { background: #fdebd5; color: #7c4010; border: 1px solid #f0c090; }
+    .med-pill.purple { background: #ede5ff; color: #4a2d85; border: 1px solid #c8b0f0; }
+    .med-pill.red { background: #fde0e0; color: #8c2020; border: 1px solid #f0b0b0; }
+    .med-pill.teal { background: #d8f0f0; color: #1a5555; border: 1px solid #a0d8d8; }
+    .med-pill.gold { background: #fdf5d5; color: #5a4a00; border: 1px solid #e0cc88; }
+
+    /* MNEMONIC */
+    .mnemonic {
+      background: linear-gradient(135deg, #fff8e1, #fff3c4);
+      border: 2px dashed #d4a017;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .mnemonic-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #7c5a00;
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-family: sans-serif;
+    }
+
+    .mnemonic-title {
+      color: #5a3d00;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .mnemonic-text {
+      color: #4a3000;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .mnemonic-letters {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 15px;
+      color: #333;
+      line-height: 2.2;
+    }
+
+    .mnemonic-letters .letter {
+      color: #c97b2e;
+      font-family: sans-serif;
+      font-size: 16px;
+    }
+
+    /* SUBSECTION */
+    .subsection {
+      margin-bottom: 16px;
+    }
+
+    .subsection-title {
+      font-size: 16.5px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      border-right: 3px solid var(--primary);
+    }
+
+    .subsection-title.green { background: var(--green-light); border-right-color: var(--green); color: var(--green); }
+    .subsection-title.orange { background: var(--accent-light); border-right-color: var(--accent); color: #7c4010; }
+    .subsection-title.purple { background: var(--purple-light); border-right-color: var(--purple); color: var(--purple); }
+    .subsection-title.red { background: var(--red-light); border-right-color: var(--red); color: var(--red); }
+    .subsection-title.teal { background: var(--teal-light); border-right-color: var(--teal); color: var(--teal); }
+
+    /* DIFFERENCE BOX */
+    .diff-box {
+      background: linear-gradient(135deg, #fff8f0, #fdf0ff);
+      border: 1px solid #e0c0f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .diff-box-title {
+      color: #6b4fa5;
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .diff-col {
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .diff-col.lax { background: #e8f5ee; border: 1px solid #b0d8c0; }
+    .diff-col.pur { background: #fde8e8; border: 1px solid #f0b8b8; }
+
+    .diff-col-title {
+      font-size: 15px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+
+    .diff-col.lax .diff-col-title { color: var(--green); }
+    .diff-col.pur .diff-col-title { color: var(--red); }
+
+    .diff-col p {
+      font-size: 14.5px;
+      color: #444;
+      line-height: 2;
+    }
+
+    /* NOTE BOX */
+    .note-box {
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      border: 1px solid #b8cce8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 15px;
+      color: #2c3e6e;
+      line-height: 2;
+    }
+
+    .note-box-label {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 4px;
+      font-family: sans-serif;
+    }
+
+    /* MINI GRID for tongue tastes */
+    .taste-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .taste-item {
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .taste-item .taste-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .taste-item .taste-info .taste-name {
+      font-size: 15px;
+      color: #222;
+    }
+
+    .taste-item .taste-info .taste-eg {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .taste-item.ta { background: #f0fdf4; border: 1px solid #c0e8d0; }
+    .taste-item.tb { background: #fff8f0; border: 1px solid #f0d8b8; }
+    .taste-item.tc { background: #f0f8ff; border: 1px solid #b8d8f0; }
+    .taste-item.td { background: #fff0f5; border: 1px solid #f0b8cc; }
+    .taste-item.te { background: #f8f0ff; border: 1px solid #d8b8f0; }
+    .taste-item.tf { background: #fffbf0; border: 1px solid #f0e0b0; }
+    .taste-item.tg { background: #f0fff8; border: 1px solid #b8f0d8; }
+    .taste-item.th { background: #f5f5ff; border: 1px solid #c8c8f0; }
+    .taste-item.ti { background: #fff5f0; border: 1px solid #f0c8b0; }
+    .taste-item.tj { background: #f8fff0; border: 1px solid #c8f0b8; }
+
+    /* ENEMA GRID */
+    .enema-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .enema-item {
+      border-radius: 10px;
+      padding: 11px 13px;
+      border: 1px solid;
+    }
+
+    .enema-item .en-num {
+      font-size: 11px;
+      font-family: sans-serif;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    .enema-item .en-name {
+      font-size: 15px;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .enema-item .en-eg {
+      font-size: 13.5px;
+      color: #555;
+    }
+
+    .e1 { background: #fdecea; border-color: #f5b0a8; }
+    .e2 { background: #e8f5ee; border-color: #a8d8b8; }
+    .e3 { background: #e8eef8; border-color: #a8b8d8; }
+    .e4 { background: #f5f0ff; border-color: #c8b0f0; }
+    .e5 { background: #fff8e0; border-color: #f0d890; }
+    .e6 { background: #e0f8f8; border-color: #90d8d8; }
+    .e7 { background: #fff0f8; border-color: #f0b0d0; }
+    .e8 { background: #f8fde0; border-color: #d8e890; }
+    .e9 { background: #f0f0ff; border-color: #c0c0f0; }
+    .e10 { background: #fff5e0; border-color: #f0d0a0; }
+    .e11 { background: #e8fff0; border-color: #a0f0c0; }
+    .e12 { background: #fde8f8; border-color: #f0a8e0; }
+    .e13 { background: #e8f8ff; border-color: #a0d8f0; }
+
+    /* LIVER FUNCTIONS */
+    .liver-funcs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .liver-func-item {
+      background: var(--teal-light);
+      border: 1px solid #90c8c8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: #1a4a4a;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .lf-num {
+      background: var(--teal);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-family: sans-serif;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* PURGATIVE TYPES */
+    .purg-types {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .purg-type-item {
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid;
+    }
+
+    .purg-type-item .pt-title {
+      font-size: 15.5px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .purg-type-item .pt-desc {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.9;
+      margin-bottom: 6px;
+    }
+
+    /* WORMS */
+    .worm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .worm-item {
+      background: #fff8f0;
+      border: 1px solid #f0c890;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .worm-icon { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+    .worm-name { font-size: 14px; color: #333; }
+    .worm-en { font-size: 12px; color: #777; font-family: sans-serif; }
+
+    /* DIVIDER */
+    .divider {
+      height: 2px;
+      background: linear-gradient(to left, transparent, var(--border), transparent);
+      margin: 16px 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .enema-grid { grid-template-columns: 1fr; }
+      .liver-funcs { grid-template-columns: 1fr; }
+      .taste-grid { grid-template-columns: 1fr; }
+      .worm-grid { grid-template-columns: 1fr; }
+      .section-header-text .title-ur { font-size: 1.05rem; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      body { font-size: 16.5px; }
+      .toc-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 769px) {
+      .container { padding: 0 22px 28px; }
+      .toc { margin: 10px 22px 20px; }
+      .intro-box { margin: 18px 22px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-emoji">🌿</span>
+  <h1>کلیات ادویہ</h1>
+  <h2>کلیات ادویہ - آسان فہم و حفظ</h2>
+</div>
+
+<!-- INTRO -->
+<div class="intro-box">
+  <span class="intro-title">📖 تعارف</span>
+  قناۃ غذائی (نظام ہضم) کا اطلاق منہ سے مقعد تک ہوتا ہے۔ کچھ اعضاء جو قناۃ غذائی کا حصہ نہیں ہیں لیکن نظام ہضم میں شامل کیے گئے ہیں جیسے جگر۔ اس نظام پر اثر انداز ہونے والی ادویہ کو 6 حصوں میں بانٹا گیا ہے۔
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc" style="margin: 10px 14px 18px;">
+  <div class="toc-title">📋 فہرست ابواب</div>
+  <div class="toc-grid">
+    <a class="toc-item t1" href="#tongue">
+      <span class="toc-num">۱</span>
+      <span>زبان</span>
+    </a>
+    <a class="toc-item t2" href="#teeth">
+      <span class="toc-num">۲</span>
+      <span>دانت و مسوڑھے</span>
+    </a>
+    <a class="toc-item t3" href="#saliva">
+      <span class="toc-num">۳</span>
+      <span>غدد لعابیہ</span>
+    </a>
+    <a class="toc-item t4" href="#stomach">
+      <span class="toc-num">۴</span>
+      <span>معدہ</span>
+    </a>
+    <a class="toc-item t5" href="#intestine">
+      <span class="toc-num">۵</span>
+      <span>امعاء (آنتیں)</span>
+    </a>
+    <a class="toc-item t6" href="#liver">
+      <span class="toc-num">۶</span>
+      <span>جگر</span>
+    </a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== SECTION 1: TONGUE ===== -->
+  <div class="section-card" id="tongue">
+    <div class="section-header c1">
+      <span class="section-icon">👅</span>
+      <div class="section-header-text">
+        <div class="num">(۱)</div>
+        <div class="title-ur">زبان پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Tongue</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc">
+        زبان پر اثر کرنے والی ادویہ میں طبی اعتبار سے ان دوائیں زیادہ اہم ہیں جو مختلف قسم کے ذائقوں سے متعلق ہیں اور زبان کے حسی اعصاب (Sensory Nerve) پر اثر کرتی ہیں۔
+      </div>
+
+      <div class="subsection-title">🌡️ ذائقوں کی اقسام — ۱۰ قسمیں</div>
+
+      <div class="taste-grid">
+        <div class="taste-item ta">
+          <span class="taste-icon">🌸</span>
+          <div class="taste-info">
+            <div class="taste-name">(الف) خوشبودار ادویہ</div>
+            <div class="taste-eg">مثال: سونف، الائچی</div>
+          </div>
+        </div>
+        <div class="taste-item tb">
+          <span class="taste-icon">😖</span>
+          <div class="taste-info">
+            <div class="taste-name">(ب) تلخ ادویہ</div>
+            <div class="taste-eg">مثال: پوست نیم، ایلوہ، افسنتین، چرائتہ</div>
+          </div>
+        </div>
+        <div class="taste-item tc">
+          <span class="taste-icon">💧</span>
+          <div class="taste-info">
+            <div class="taste-name">(ج) لعابی ادویہ</div>
+            <div class="taste-eg">مثال: صمغ عربی، کتیرا، اسپغول</div>
+          </div>
+        </div>
+        <div class="taste-item td">
+          <span class="taste-icon">🌶️</span>
+          <div class="taste-info">
+            <div class="taste-name">(د) حریف ادویہ (تیز)</div>
+            <div class="taste-eg">مثال: کالی مرچ</div>
+          </div>
+        </div>
+        <div class="taste-item te">
+          <span class="taste-icon">🤮</span>
+          <div class="taste-info">
+            <div class="taste-name">(ہ) مقی ادویہ (قے آور)</div>
+            <div class="taste-eg">مثال: نمک طعام</div>
+          </div>
+        </div>
+        <div class="taste-item tf">
+          <span class="taste-icon">🍯</span>
+          <div class="taste-info">
+            <div class="taste-name">(و) شیریں ادویہ (میٹھا)</div>
+            <div class="taste-eg">مثال: شہد، مصری</div>
+          </div>
+        </div>
+        <div class="taste-item tg">
+          <span class="taste-icon">🍃</span>
+          <div class="taste-info">
+            <div class="taste-name">(ز) عفص ادویہ (قابض)</div>
+            <div class="taste-eg">مثال: مازو، پھٹکری</div>
+          </div>
+        </div>
+        <div class="taste-item th">
+          <span class="taste-icon">🧂</span>
+          <div class="taste-info">
+            <div class="taste-name">(ح) مالح ادویہ (نمکین)</div>
+            <div class="taste-eg">مثال: نمکیات</div>
+          </div>
+        </div>
+        <div class="taste-item ti">
+          <span class="taste-icon">🍋</span>
+          <div class="taste-info">
+            <div class="taste-name">(ط) ترش ادویہ (کھٹا)</div>
+            <div class="taste-eg">مثال: لیموں، املی</div>
+          </div>
+        </div>
+        <div class="taste-item tj">
+          <span class="taste-icon">🫙</span>
+          <div class="taste-info">
+            <div class="taste-name">(ی) روغنی ادویہ</div>
+            <div class="taste-eg">مثال: گھی، تیل</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mnemonic">
+        <div class="mnemonic-label">🔑 یادداشت — Mnemonic</div>
+        <div class="mnemonic-title">تلخ ادویہ یاد کرنے کے لیے: "پ اے چ"</div>
+        <div class="mnemonic-letters">
+          <span class="letter">پ</span> = پوست نیم &nbsp;|&nbsp;
+          <span class="letter">ا</span> = ایلوہ &nbsp;|&nbsp;
+          <span class="letter">ا</span> = افسنتین &nbsp;|&nbsp;
+          <span class="letter">چ</span> = چرائتہ
+        </div>
+        <div class="mnemonic-text" style="margin-top:8px; font-size:14.5px; color:#666;">
+          یاد رکھیں: "پوست نیم ایلوہ افسنتین چرائتہ" — یہ سب کڑوے (تلخ) ہیں
+        </div>
+      </div>
+
+      <div class="mnemonic" style="margin-top:10px;">
+        <div class="mnemonic-label">🔑 یادداشت — Mnemonic</div>
+        <div class="mnemonic-title">لعابی ادویہ: "صکا"</div>
+        <div class="mnemonic-letters">
+          <span class="letter">ص</span> = صمغ عربی &nbsp;|&nbsp;
+          <span class="letter">ک</span> = کتیرا &nbsp;|&nbsp;
+          <span class="letter">ا</span> = اسپغول
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: TEETH & GUMS ===== -->
+  <div class="section-card" id="teeth">
+    <div class="section-header c2">
+      <span class="section-icon">🦷</span>
+      <div class="section-header-text">
+        <div class="num">(۲)</div>
+        <div class="title-ur">دانتوں اور مسوڑھوں پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Teeth &amp; Gums</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc green">
+        دانتوں اور مسوڑھوں پر 4 قسم کی دوائیں استعمال کی جاتی ہیں۔
+      </div>
+
+      <div class="drug-cat">
+        <div class="drug-cat-header green">
+          <span>۱</span>
+          <span>دافع عفونت</span>
+          <span class="cat-badge">Antiseptics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>دانتوں اور مسوڑھوں کی عفونت اور منہ کی بدبو دور کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill green">💊 ست اجوائن</span>
+            <span class="med-pill green">💊 ست پودینہ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drug-cat">
+        <div class="drug-cat-header forest">
+          <span>۲</span>
+          <span>مسکن الم</span>
+          <span class="cat-badge">Sedatives</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>دانت کے درد میں سکون دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill teal">💊 لونگ / لونگ کا تیل</span>
+          </div>
+          <div class="note-box" style="margin-top:10px;">
+            <div class="note-box-label">📌 طریقہ استعمال</div>
+            لونگ کا تیل لگانا یا لونگ چبانا یا دانت کے نیچے رکھنا — سب مؤثر ہیں
+          </div>
+        </div>
+      </div>
+
+      <div class="drug-cat">
+        <div class="drug-cat-header teal">
+          <span>۳</span>
+          <span>حابس و قابض</span>
+          <span class="cat-badge">Astringents</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>مسوڑھوں کو مضبوط بناتی ہیں اور خون بہنا روکتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill teal">💊 مازو</span>
+            <span class="med-pill teal">💊 پھٹکری</span>
+            <span class="med-pill teal">💊 ببول</span>
+          </div>
+          <div class="mnemonic" style="margin-top:10px;">
+            <div class="mnemonic-label">🔑 یادداشت</div>
+            <div class="mnemonic-title">"م پ ب" — مازو، پھٹکری، ببول</div>
+            <div class="mnemonic-text" style="font-size:14.5px;">
+              یاد رکھیں: <span style="color:#c97b2e;">مسوڑھے پکڑے بندھ کر</span> — م=مازو، پ=پھٹکری، ب=ببول
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drug-cat">
+        <div class="drug-cat-header navy">
+          <span>۴</span>
+          <span>دافع حموضت</span>
+          <span class="cat-badge">Anti-sensitivity</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>دانتوں میں کھٹے پن کا احساس اور پانی لگنے کو کم کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill blue">💊 عاقر قرحا</span>
+            <span class="med-pill blue">💊 پھٹکری</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: SALIVARY GLANDS ===== -->
+  <div class="section-card" id="saliva">
+    <div class="section-header c3">
+      <span class="section-icon">💦</span>
+      <div class="section-header-text">
+        <div class="num">(۳)</div>
+        <div class="title-ur">غدد لعابیہ پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Salivary Glands</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc orange">
+        غدد لعابیہ سے لعاب دہن (Saliva) کا ترشح ہوتا ہے۔ دوائیں دو طرح سے اثر کرتی ہیں:
+      </div>
+
+      <div class="drug-cat" style="margin-bottom:10px;">
+        <div class="drug-cat-header orange">
+          <span>الف</span>
+          <span>ترشح بڑھانے والی ادویہ</span>
+          <span class="cat-badge">Stimulants</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>لعاب دہن کی مقدار بڑھا دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill orange">💊 عاقر قرحا</span>
+            <span class="med-pill orange">💊 سونٹھ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drug-cat">
+        <div class="drug-cat-header brown">
+          <span>ب</span>
+          <span>ترشح کم کرنے والی ادویہ</span>
+          <span class="cat-badge">Depressants</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>لعاب دہن کے ترشح کو کم کر دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 جوہر لفاح (Atropine)</span>
+          </div>
+          <div class="note-box" style="margin-top:10px;">
+            <div class="note-box-label">📌 نوٹ</div>
+            ایٹروپین ایک اہم دوا ہے جو لعاب دہن کو کم کرتی ہے — یہ لفاح، دھتورہ اور اجوائن خراسانی میں پایا جاتا ہے۔
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: STOMACH ===== -->
+  <div class="section-card" id="stomach">
+    <div class="section-header c4">
+      <span class="section-icon">🫃</span>
+      <div class="section-header-text">
+        <div class="num">(۴)</div>
+        <div class="title-ur">معدہ پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Stomach</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc purple">
+        معدہ نظام ہضم کا اہم ترین عضو ہے۔ غذا کو ہضم کرنے کے لیے معدے میں متعینہ مدت تک ٹھہرنا ضروری ہے۔ معدے پر اثر کرنے والی ادویہ کئی اقسام میں تقسیم ہیں۔
+      </div>
+
+      <!-- Gastric Tonics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header purple">
+          <span>الف</span>
+          <span>مقویات معدہ</span>
+          <span class="cat-badge">Gastric Tonics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>ہضم غذا میں مدد دینے والی رطوبات کے ترشح کو بڑھاتی ہیں۔ اس لیے یہ دوائیں "ہاضم" بھی کہلاتی ہیں۔ تین اقسام ہیں:</p>
+
+          <div class="subsection">
+            <div style="background:#ede5ff; border-right:3px solid #6b4fa5; padding:8px 12px; border-radius:7px; margin-bottom:8px; font-size:15px; color:#4a2d85;">
+              ۱) ادویہ عطریہ (خوشبودار)
+            </div>
+            <p style="font-size:15px; color:#444; margin-bottom:6px;">ترشحات معدی میں اضافہ کر کے تقویت دیتی ہیں۔</p>
+            <div class="med-row">
+              <span class="med-pill purple">💊 سونف</span>
+              <span class="med-pill purple">💊 دارچینی</span>
+              <span class="med-pill purple">💊 الائچی</span>
+              <span class="med-pill purple">💊 سونٹھ</span>
+            </div>
+            <div class="mnemonic" style="margin-top:10px;">
+              <div class="mnemonic-label">🔑 یادداشت</div>
+              <div class="mnemonic-title">"سونف، دارچینی، الائچی، سونٹھ" — <span style="color:#c97b2e;">س د ا س</span></div>
+              <div class="mnemonic-letters">
+                <span class="letter">س</span> = سونف &nbsp;|&nbsp; <span class="letter">د</span> = دارچینی &nbsp;|&nbsp; <span class="letter">ا</span> = الائچی &nbsp;|&nbsp; <span class="letter">س</span> = سونٹھ
+              </div>
+              <div class="mnemonic-text" style="margin-top:6px; font-size:14px;">جملہ: "سدا سنو" — س-د-ا-س</div>
+            </div>
+          </div>
+
+          <div class="subsection" style="margin-top:10px;">
+            <div style="background:#ede5ff; border-right:3px solid #6b4fa5; padding:8px 12px; border-radius:7px; margin-bottom:8px; font-size:15px; color:#4a2d85;">
+              ۲) ادویہ مریہ (تلخ)
+            </div>
+            <p style="font-size:15px; color:#444; margin-bottom:6px;">تلخی کی وجہ سے معدے کے غدد کے ترشحات بڑھاتی ہیں۔</p>
+            <div class="med-row">
+              <span class="med-pill purple">💊 جنطیانہ</span>
+              <span class="med-pill purple">💊 چرائتہ</span>
+            </div>
+          </div>
+
+          <div class="subsection" style="margin-top:10px;">
+            <div style="background:#ede5ff; border-right:3px solid #6b4fa5; padding:8px 12px; border-radius:7px; margin-bottom:8px; font-size:15px; color:#4a2d85;">
+              ۳) ادویہ حریفہ (تیز)
+            </div>
+            <p style="font-size:15px; color:#444; margin-bottom:6px;">معدے کے ترشحات میں اضافہ کرتی ہیں۔</p>
+            <div class="med-row">
+              <span class="med-pill purple">💊 کالی مرچ</span>
+              <span class="med-pill purple">💊 رائی</span>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <div class="note-box-label">📌 نوٹ</div>
+            قابض ادویہ کو بھی مقوی معدہ میں شامل کیا جانا چاہیے — یہ معدے کا Tone بڑھا کر غذا کو دیر تک روکتی ہیں: جیسے صمغ عربی، مصطگی
+          </div>
+        </div>
+      </div>
+
+      <!-- Antisecretory -->
+      <div class="drug-cat">
+        <div class="drug-cat-header grape">
+          <span>ب</span>
+          <span>مقلل رطوبات</span>
+          <span class="cat-badge">Antisecretory</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے کی رطوبات اور حموضت کو کم کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill purple">💊 نوشادر</span>
+            <span class="med-pill purple">💊 سہاگہ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stimulants -->
+      <div class="drug-cat">
+        <div class="drug-cat-header navy">
+          <span>ج</span>
+          <span>محرکات معدہ</span>
+          <span class="cat-badge">Gastric Stimulants</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے کی حرکت کو بڑھا دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill blue">💊 کچلہ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depressants -->
+      <div class="drug-cat">
+        <div class="drug-cat-header indigo">
+          <span>د</span>
+          <span>مانع حرکات معدہ</span>
+          <span class="cat-badge">Gastric Depressants</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے کی حرکات کو کم کر دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill blue">💊 لفاح</span>
+            <span class="med-pill blue">💊 دھتورہ</span>
+            <span class="med-pill blue">💊 اجوائن خراسانی</span>
+          </div>
+          <div class="note-box" style="margin-top:10px;">
+            <div class="note-box-label">📌 اہم نکتہ</div>
+            ان تینوں دواؤں میں ایک مشترک جوہر ہوتا ہے — <span style="color:#c97b2e;">ایٹروپین (Atropine)</span> — جو حرکت کم کرنے کا ذمہ دار ہے
+          </div>
+        </div>
+      </div>
+
+      <!-- Antacid -->
+      <div class="drug-cat">
+        <div class="drug-cat-header green">
+          <span>ہ</span>
+          <span>دافع حموضت</span>
+          <span class="cat-badge">Antacid</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے کی تیزابیت کم کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill green">💊 سوڈا خوردنی</span>
+            <span class="med-pill green">💊 نوشادر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acidic -->
+      <div class="drug-cat">
+        <div class="drug-cat-header red">
+          <span>و</span>
+          <span>حامض</span>
+          <span class="cat-badge">Acidic</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے میں تیزابیت بڑھا کر جلن کا سبب بنتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 کالی مرچ</span>
+            <span class="med-pill red">💊 سرخ مرچ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antiseptics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header teal">
+          <span>ز</span>
+          <span>دافع تعفن</span>
+          <span class="cat-badge">Antiseptics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>معدے میں ہونے والے تعفن (سڑاند) کو دور کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill teal">💊 ست اجوائن</span>
+            <span class="med-pill teal">💊 کافور</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carminative -->
+      <div class="drug-cat">
+        <div class="drug-cat-header forest">
+          <span>ح</span>
+          <span>کاسر ریاح</span>
+          <span class="cat-badge">Carminative</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>غلیظ ریاح (گیس) کو اپنی حرارت سے رقیق بنا کر اور حرکت دے کر خارج کر دیتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill green">💊 انیسون</span>
+            <span class="med-pill green">💊 اجوائن</span>
+            <span class="med-pill green">💊 یوکلپٹس کا تیل</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emetics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header maroon">
+          <span>ط</span>
+          <span>مقیات</span>
+          <span class="cat-badge">Emetics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>ان دواؤں سے قے آتی ہے — زہر خوردگی (Poisoning) اور تخمہ میں مفید ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 گرم پانی + نمک طعام</span>
+            <span class="med-pill red">💊 رائی</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti Emetics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header slate">
+          <span>ی</span>
+          <span>مانعات قے</span>
+          <span class="cat-badge">Anti Emetics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>قے کو روکتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill blue">💊 بہدانہ</span>
+            <span class="med-pill blue">💊 عناب</span>
+            <span class="med-pill blue">💊 افیون</span>
+            <span class="med-pill blue">💊 لفاح</span>
+          </div>
+          <div class="mnemonic" style="margin-top:10px;">
+            <div class="mnemonic-label">🔑 یادداشت</div>
+            <div class="mnemonic-title">"ب ع ا ل" — بھاگو عناب اور لفاح</div>
+            <div class="mnemonic-letters">
+              <span class="letter">ب</span> = بہدانہ &nbsp;|&nbsp; <span class="letter">ع</span> = عناب &nbsp;|&nbsp; <span class="letter">ا</span> = افیون &nbsp;|&nbsp; <span class="letter">ل</span> = لفاح
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Summary Stomach -->
+      <div style="background: linear-gradient(135deg,#f0ebff,#ede5ff); border-radius:12px; padding:14px 16px; margin-top:14px; border:1px solid #c8b0f0;">
+        <div style="color:#4a2d85; font-size:15px; margin-bottom:10px;">📊 معدہ — فوری جائزہ (10 اقسام)</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; direction:rtl;">
+          <span style="background:#6b4fa5;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">مقوی معدہ</span>
+          <span style="background:#5a2d7c;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">مقلل رطوبات</span>
+          <span style="background:#2c4a7c;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">محرک معدہ</span>
+          <span style="background:#3a2d7c;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">مانع حرکت</span>
+          <span style="background:#3a7d5a;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">دافع حموضت</span>
+          <span style="background:#b54040;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">حامض</span>
+          <span style="background:#2d7d7d;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">دافع تعفن</span>
+          <span style="background:#1f5c3a;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">کاسر ریاح</span>
+          <span style="background:#7c3040;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">مقیات</span>
+          <span style="background:#4a5568;color:white;padding:4px 10px;border-radius:15px;font-size:13.5px;">مانعات قے</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: INTESTINE ===== -->
+  <div class="section-card" id="intestine">
+    <div class="section-header c5">
+      <span class="section-icon">🌀</span>
+      <div class="section-header-text">
+        <div class="num">(۵)</div>
+        <div class="title-ur">امعاء پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Intestine</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc red">
+        آنتوں کا کام ہضم شدہ غذا، پانی اور نمکیات کا انجذاب اور فضلات کا اخراج ہے۔ یونانی طب میں فاسد اخلاط کے اخراج کا سب سے اہم راستہ آنتوں کو قرار دیا گیا ہے۔
+      </div>
+
+      <!-- 1. LAXATIVES -->
+      <div class="subsection-title red">۱) ملینات — Laxatives</div>
+      <div class="drug-cat">
+        <div class="drug-cat-header red">
+          <span>ملینات</span>
+          <span class="cat-badge">Laxatives</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>آنتوں کی حرکات کو معمولی طور پر بڑھاتی ہیں، آنتوں میں پانی بڑھا کر اجابت کو نرم کرتی ہیں — ایک دو مرتبہ اجابت آتی ہے۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 روغن بیدانجیر</span>
+            <span class="med-pill red">💊 ترنجبین</span>
+            <span class="med-pill red">💊 منقیٰ</span>
+            <span class="med-pill red">💊 روغن بادام</span>
+            <span class="med-pill red">💊 اسپغول</span>
+          </div>
+          <div class="mnemonic" style="margin-top:10px;">
+            <div class="mnemonic-label">🔑 یادداشت</div>
+            <div class="mnemonic-title">"روغن ترنجبین منقیٰ" — <span style="color:#c97b2e;">ر ت م ر ا</span></div>
+            <div class="mnemonic-letters">
+              <span class="letter">ر</span> = روغن بیدانجیر &nbsp;|&nbsp; <span class="letter">ت</span> = ترنجبین &nbsp;|&nbsp; <span class="letter">م</span> = منقیٰ &nbsp;|&nbsp; <span class="letter">ر</span> = روغن بادام &nbsp;|&nbsp; <span class="letter">ا</span> = اسپغول
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PURGATIVES -->
+      <div class="subsection-title red" style="margin-top:14px;">۲) مسہلات — Purgatives</div>
+      <div class="drug-cat">
+        <div class="drug-cat-header maroon">
+          <span>مسہلات</span>
+          <span class="cat-badge">Purgatives</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>آنتوں کی حرکات کو بہت زیادہ بڑھاتی ہیں، جسمانی رطوبات بھی خارج کرتی ہیں — پتلے رقیق دست آتے ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 جمالگوٹہ</span>
+            <span class="med-pill red">💊 تربد</span>
+            <span class="med-pill red">💊 شحم حنظل</span>
+            <span class="med-pill red">💊 سقمونیا</span>
+          </div>
+          <div class="mnemonic" style="margin-top:10px;">
+            <div class="mnemonic-label">🔑 یادداشت</div>
+            <div class="mnemonic-title">"ج ت ش س" — جنگل تربد شحم سیکھو</div>
+            <div class="mnemonic-letters">
+              <span class="letter">ج</span> = جمالگوٹہ &nbsp;|&nbsp; <span class="letter">ت</span> = تربد &nbsp;|&nbsp; <span class="letter">ش</span> = شحم حنظل &nbsp;|&nbsp; <span class="letter">س</span> = سقمونیا
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIFFERENCE -->
+      <div class="diff-box">
+        <div class="diff-box-title">⚖️ فرق — ملینات اور مسہلات میں</div>
+        <div class="diff-grid">
+          <div class="diff-col lax">
+            <div class="diff-col-title">✅ ملینات</div>
+            <p>صرف معدہ و آنتوں کے مشمولات (contents) خارج ہوتے ہیں</p>
+            <p>نرم اجابت — 1-2 دفعہ</p>
+            <p>ہلکا اثر</p>
+          </div>
+          <div class="diff-col pur">
+            <div class="diff-col-title">⚠️ مسہلات</div>
+            <p>مشمولات کے علاوہ جسمانی رطوبات بھی خارج ہوتی ہیں</p>
+            <p>رقیق دست — بار بار</p>
+            <p>قوی اثر</p>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:10px;">
+          <div class="note-box-label">📌 اہم بات</div>
+          ملینات زیادہ مقدار میں لیں تو مسہل بن جاتی ہیں اور مسہلات کم مقدار میں ملین کا کام کرتی ہیں۔
+        </div>
+      </div>
+
+      <!-- TYPES OF PURGATIVES -->
+      <div class="subsection-title red" style="margin-top:14px;">مسہلات کی اقسام</div>
+
+      <!-- By Intensity -->
+      <div style="background: #fdeaea; border-radius:10px; padding:12px 14px; margin-bottom:12px; border:1px solid #f0b0b0;">
+        <div style="color:#8c2020; font-size:15.5px; margin-bottom:10px;">۱) شدت کے لحاظ سے</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0c0c0;">
+            <div style="color:#b54040; font-size:14.5px; margin-bottom:6px;">الف) مسہلات ضعیفہ</div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">ہلکے رقیق دست — ملینات سے قریب</div>
+            <div style="font-size:13.5px; color:#666;">سناء مکی، مغز فلوس خیارشنبر</div>
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0c0c0;">
+            <div style="color:#8c2020; font-size:14.5px; margin-bottom:6px;">ب) مسہلات قویہ</div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">چاول کی پیچ جیسے دست</div>
+            <div style="font-size:13.5px; color:#666;">جمالگوٹہ، تربد، سقمونیا، عصارہ ریوند</div>
+          </div>
+        </div>
+        <div class="mnemonic" style="margin-top:10px;">
+          <div class="mnemonic-label">🔑 مسہلات قویہ یادداشت</div>
+          <div class="mnemonic-title">"ج ت س ع" — جنگل تربد سقمونیا عصارہ</div>
+          <div class="mnemonic-letters">
+            <span class="letter">ج</span> = جمالگوٹہ &nbsp;|&nbsp; <span class="letter">ت</span> = تربد &nbsp;|&nbsp; <span class="letter">س</span> = سقمونیا &nbsp;|&nbsp; <span class="letter">ع</span> = عصارہ ریوند
+          </div>
+        </div>
+      </div>
+
+      <!-- By Mechanism -->
+      <div style="background: #fdf0ff; border-radius:10px; padding:12px 14px; margin-bottom:12px; border:1px solid #e0b0f0;">
+        <div style="color:#5a2d7c; font-size:15.5px; margin-bottom:10px;">۲) نوعیت عمل کے لحاظ سے (6 اقسام)</div>
+        <div class="purg-types">
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">الف) مسہل بالتحلیل و الجذب <span style="font-family:sans-serif; font-size:13px; color:#888;">(Cathartic)</span></div>
+            <div class="pt-desc">مادے کو چھوٹے ٹکڑوں میں توڑ کر قوت دافعہ بڑھا کر خارج کرتی ہے</div>
+            <div class="med-row"><span class="med-pill purple">💊 تربد</span></div>
+          </div>
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">ب) مسہل بالعصر <span style="font-family:sans-serif; font-size:13px; color:#888;">(Squeezer)</span></div>
+            <div class="pt-desc">آنتوں سے مادے کو نچوڑ کر خارج کرتی ہے</div>
+            <div class="med-row"><span class="med-pill purple">💊 ہلیلہ</span></div>
+          </div>
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">ج) مسہل بالتلئین <span style="font-family:sans-serif; font-size:13px; color:#888;">(Laxative)</span></div>
+            <div class="pt-desc">مادے کو نرم کر کے خارج کرتی ہے</div>
+            <div class="med-row"><span class="med-pill purple">💊 ترنجبین</span></div>
+          </div>
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">د) مسہل بالازلاق <span style="font-family:sans-serif; font-size:13px; color:#888;">(Lubricant)</span></div>
+            <div class="pt-desc">آنتوں میں چکناہٹ پیدا کر کے پھسلا کر خارج کرتی ہے</div>
+            <div class="med-row"><span class="med-pill purple">💊 اسپغول</span></div>
+          </div>
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">ہ) مسہل بالاذابت <span style="font-family:sans-serif; font-size:13px; color:#888;">(Melting)</span></div>
+            <div class="pt-desc">مادے کو پگھلا کر خارج کرتی ہے</div>
+            <div class="med-row"><span class="med-pill purple">💊 ترنجبین</span></div>
+          </div>
+          <div class="purg-type-item" style="background:#fff; border-color:#d8b8f0;">
+            <div class="pt-title">و) مسہل بالتقطیع و الجلاء <span style="font-family:sans-serif; font-size:13px; color:#888;">(Detergent)</span></div>
+            <div class="pt-desc">Detergent جیسی خصوصیت — مواد کو جذب کر کے آنتوں میں رطوبات بڑھاتی ہے</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- By Matter -->
+      <div style="background: #fff8f0; border-radius:10px; padding:12px 14px; margin-bottom:14px; border:1px solid #f0c890;">
+        <div style="color:#7c4010; font-size:15.5px; margin-bottom:10px;">۳) اخراج مادہ کے لحاظ سے (4 اقسام)</div>
+        <p style="font-size:14.5px; color:#555; margin-bottom:10px; line-height:2;">اخلاط میں بلغم، صفراء، سوداء اور خون شامل ہیں۔ پہلے تین کو مسہلات سے خارج کیا جاتا ہے۔ خون کی صرف مائیت خارج ہوتی ہے۔</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0d890;">
+            <div style="color:#c97b2e; font-size:14.5px; margin-bottom:5px;">الف) مسہلات صفراء <span style="font-family:sans-serif; font-size:12px; color:#888;">(Cholagogues)</span></div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">پورے بدن سے صفراء کو جگر کی طرف لا کر آنتوں سے خارج کرتی ہیں</div>
+            <div style="font-size:13.5px; color:#666;">سقمونیا، عصارہ ریوند</div>
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0d890;">
+            <div style="color:#c97b2e; font-size:14.5px; margin-bottom:5px;">ب) مسہلات بلغم <span style="font-family:sans-serif; font-size:12px; color:#888;">(Phlegmagogues)</span></div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">خلط بلغم کو آنتوں سے خارج کرتی ہیں</div>
+            <div style="font-size:13.5px; color:#666;">تربد، جلاپا، شحم حنظل، غاریقون</div>
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0d890;">
+            <div style="color:#c97b2e; font-size:14.5px; margin-bottom:5px;">ج) مسہلات سوداء <span style="font-family:sans-serif; font-size:12px; color:#888;">(Melanagogue)</span></div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">خلط سوداء کو آنتوں سے خارج کرتی ہیں</div>
+            <div style="font-size:13.5px; color:#666;">افتیمون، خربق سیاہ، تربد</div>
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; border:1px solid #f0d890;">
+            <div style="color:#c97b2e; font-size:14.5px; margin-bottom:5px;">د) مسہلات مائیت دم <span style="font-family:sans-serif; font-size:12px; color:#888;">(Hydragogue)</span></div>
+            <div style="font-size:13.5px; color:#444; margin-bottom:6px;">خون کی مائیت (پانی) کو جذب کر کے پانی جیسے دستوں سے خارج کرتی ہیں</div>
+            <div style="font-size:13.5px; color:#666;">تمام مسہلات میں یہ خصوصیت ہو سکتی ہے</div>
+          </div>
+        </div>
+        <div class="mnemonic" style="margin-top:10px;">
+          <div class="mnemonic-label">🔑 چاروں اقسام یاد رکھیں</div>
+          <div class="mnemonic-title">"ص ب س م" — صفراء، بلغم، سوداء، مائیت</div>
+          <div class="mnemonic-text" style="font-size:14.5px;">جملہ: <span style="color:#c97b2e;">"صبح سے مائیت"</span> — ص=صفراء، ب=بلغم، س=سوداء، م=مائیت دم</div>
+        </div>
+      </div>
+
+      <!-- 3. Astringents -->
+      <div class="subsection-title red">۳) قابضات امعاء — Astringents</div>
+      <div class="drug-cat">
+        <div class="drug-cat-header crimson">
+          <span>قابضات</span>
+          <span class="cat-badge">Astringents</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>دست کو کم کرتی ہیں اور قبض پیدا کرتی ہیں — تین طریقوں سے کام کرتی ہیں:</p>
+          <div style="display:grid; gap:8px; margin-top:8px;">
+            <div style="background:#fde8e8; border-radius:8px; padding:10px 12px; border:1px solid #f0b0b0;">
+              <div style="color:#8c2020; font-size:14.5px; margin-bottom:5px;">الف) عروق کو سکیڑ کر آنتوں میں رطوبات کم کرتی ہیں</div>
+              <div class="med-row"><span class="med-pill red">💊 انجبار</span> <span class="med-pill red">💊 پھٹکری</span> <span class="med-pill red">💊 مازو</span></div>
+            </div>
+            <div style="background:#fde8e8; border-radius:8px; padding:10px 12px; border:1px solid #f0b0b0;">
+              <div style="color:#8c2020; font-size:14.5px; margin-bottom:5px;">ب) غدد کے ترشحات کم کر کے قابض ہوتی ہیں</div>
+              <div class="med-row"><span class="med-pill red">💊 افیون</span></div>
+            </div>
+            <div style="background:#fde8e8; border-radius:8px; padding:10px 12px; border:1px solid #f0b0b0;">
+              <div style="color:#8c2020; font-size:14.5px; margin-bottom:5px;">ج) حرکات اور ترشحات دونوں کم کر کے قبض پیدا کرتی ہیں</div>
+              <div class="med-row"><span class="med-pill red">💊 لفاح</span> <span class="med-pill red">💊 اجوائن خراسانی</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Irritants -->
+      <div class="drug-cat" style="margin-top:10px;">
+        <div class="drug-cat-header maroon">
+          <span>۴</span>
+          <span>لاذعات امعاء</span>
+          <span class="cat-badge">Irritants</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>آنتوں کی غشاء مخاطی میں خراش پیدا کر کے درد، سوزش، متلی، قے اور خون بہانے کا سبب بنتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill red">💊 سرکہ خالص</span>
+            <span class="med-pill red">💊 نمک شورہ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Antiseptics -->
+      <div class="drug-cat" style="margin-top:10px;">
+        <div class="drug-cat-header teal">
+          <span>۵</span>
+          <span>مانعات عفونت</span>
+          <span class="cat-badge">Antiseptics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>آنتوں میں سڑان اور عفونت کو روکتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill teal">💊 ست پودینہ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Anthelmintics -->
+      <div class="drug-cat" style="margin-top:10px;">
+        <div class="drug-cat-header gold">
+          <span>۶</span>
+          <span>قاتل و مخرج دیدان</span>
+          <span class="cat-badge">Anthelmintics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>آنتوں میں رہنے والے کیڑوں کے لیے دوائیں۔</p>
+
+          <div class="worm-grid">
+            <div class="worm-item">
+              <span class="worm-icon">🪱</span>
+              <div class="worm-name">کدو دانے</div>
+              <div class="worm-en">Tapeworms</div>
+            </div>
+            <div class="worm-item">
+              <span class="worm-icon">🔴</span>
+              <div class="worm-name">چنونے</div>
+              <div class="worm-en">Threadworms</div>
+            </div>
+            <div class="worm-item">
+              <span class="worm-icon">🟡</span>
+              <div class="worm-name">حیات</div>
+              <div class="worm-en">Roundworms</div>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:8px;">
+            <div style="background:#fffde8; border-radius:8px; padding:10px 12px; border:1px solid #f0e090;">
+              <div style="color:#7c5a00; font-size:14.5px; margin-bottom:5px;">الف) صرف قاتل دیدان (کیڑے مار دیتی ہیں)</div>
+              <div class="med-row"><span class="med-pill gold">💊 سرخس</span> <span class="med-pill gold">💊 افسنتین</span></div>
+            </div>
+            <div style="background:#fffde8; border-radius:8px; padding:10px 12px; border:1px solid #f0e090;">
+              <div style="color:#7c5a00; font-size:14.5px; margin-bottom:5px;">ب) صرف مخرج دیدان (کیڑے زندہ نکال دیتی ہیں)</div>
+              <div class="med-row"><span class="med-pill gold">💊 سقمونیا</span></div>
+            </div>
+            <div style="background:#fffde8; border-radius:8px; padding:10px 12px; border:1px solid #f0e090;">
+              <div style="color:#7c5a00; font-size:14.5px; margin-bottom:5px;">ج) قاتل و مخرج دونوں (مار کر نکال دیتی ہیں)</div>
+              <div class="med-row">
+                <span class="med-pill gold">💊 کمیلہ</span>
+                <span class="med-pill gold">💊 باؤبڑنگ</span>
+                <span class="med-pill gold">💊 پلاس پاپڑا</span>
+              </div>
+              <div class="mnemonic" style="margin-top:8px;">
+                <div class="mnemonic-label">🔑 یادداشت</div>
+                <div class="mnemonic-title">"ک ب پ" — کمیلہ، باؤبڑنگ، پلاس</div>
+                <div class="mnemonic-text" style="font-size:14.5px;">جملہ: <span style="color:#c97b2e;">"کمال بڑا پلاس"</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. ENEMA -->
+      <div class="subsection-title red" style="margin-top:16px;">۷) حقنہ — Enema</div>
+      <div style="background:#fdeaea; border-radius:10px; padding:14px 14px; margin-bottom:12px; border:1px solid #f0b0b0;">
+        <div style="color:#8c2020; font-size:15px; margin-bottom:10px; line-height:2;">
+          حقنہ جات کا استعمال مقعد کے راستے دوا دینے کا بہت پرانا طریقہ ہے۔ مسہلات کے مقابلے میں نقصانات کم ہیں کیونکہ دوا صرف بڑی آنت کے آخری حصے تک پہنچتی ہے اور چھوٹی آنت سے جذب نہیں ہوتی۔
+        </div>
+        <div style="background:white; border-radius:8px; padding:10px 12px; font-size:14.5px; color:#555; line-height:2; border:1px solid #f0c0c0; margin-bottom:10px;">
+          حقنہ کے مقاصد: آنتوں کی صفائی، نقصاندہ مادوں کو جذب ہونے سے روکنا، آنتیں سن کرنا، رکاوٹ دور کرنا، کیڑے مارنا، غذا پہنچانا
+        </div>
+
+        <div style="color:#8c2020; font-size:15px; margin-bottom:10px;">حقنہ کی 13 اقسام:</div>
+        <div class="enema-grid">
+          <div class="enema-item e1">
+            <div class="en-num">1. Purgative Enema</div>
+            <div class="en-name">حقنہ مسہلہ</div>
+            <div class="en-eg">روغن بیدانجیر، مغز املتاس، صابون پانی، نمک پانی</div>
+          </div>
+          <div class="enema-item e2">
+            <div class="en-num">2. Astringent Enema</div>
+            <div class="en-name">حقنہ قابضہ</div>
+            <div class="en-eg">انجبار، مازو</div>
+          </div>
+          <div class="enema-item e3">
+            <div class="en-num">3. Styptic Enema</div>
+            <div class="en-name">حقنہ حابسہ</div>
+            <div class="en-eg">دم الاخوین، پھٹکری، انجبار</div>
+          </div>
+          <div class="enema-item e4">
+            <div class="en-num">4. Resolvent Enema</div>
+            <div class="en-name">حقنہ محللہ</div>
+            <div class="en-eg">ناخونہ، بابونہ، میتھی، خطمی</div>
+          </div>
+          <div class="enema-item e5">
+            <div class="en-num">5. Carminative Enema</div>
+            <div class="en-name">حقنہ ریاح</div>
+            <div class="en-eg">انیسون، اجوائن، بادیان، زیرہ سیاہ</div>
+          </div>
+          <div class="enema-item e6">
+            <div class="en-num">6. Nutrient Enema</div>
+            <div class="en-name">حقنہ مغذیہ</div>
+            <div class="en-eg">ماء العسل، ماء الفواکہ، ماء الشعیر</div>
+          </div>
+          <div class="enema-item e7">
+            <div class="en-num">7. Anaesthetic Enema</div>
+            <div class="en-name">حقنہ مخدرہ</div>
+            <div class="en-eg">مقامی مخدرات</div>
+          </div>
+          <div class="enema-item e8">
+            <div class="en-num">8. Sedative Enema</div>
+            <div class="en-name">حقنہ مسکنہ</div>
+            <div class="en-eg">افیون، اجوائن خراسانی، لفاح</div>
+          </div>
+          <div class="enema-item e9">
+            <div class="en-num">9. Antiseptic Enema</div>
+            <div class="en-name">حقنہ مانع عفونت</div>
+            <div class="en-eg">آب برگ نیم، کافور</div>
+          </div>
+          <div class="enema-item e10">
+            <div class="en-num">10. Antispasmodic Enema</div>
+            <div class="en-name">حقنہ دافع تشنج</div>
+            <div class="en-eg">لفاح، اجوائن خراسانی</div>
+          </div>
+          <div class="enema-item e11">
+            <div class="en-num">11. Anthelmintic Enema</div>
+            <div class="en-name">حقنہ قاتل دیدان</div>
+            <div class="en-eg">آب باؤبڑنگ</div>
+          </div>
+          <div class="enema-item e12">
+            <div class="en-num">12. Emollient Enema</div>
+            <div class="en-name">حقنہ مملسہ</div>
+            <div class="en-eg">لعاب اسپغول، لعاب بارتنگ، لعاب ریشہ خطمی</div>
+          </div>
+          <div class="enema-item e13">
+            <div class="en-num">13. Moderative Enema</div>
+            <div class="en-name">حقنہ معدلہ</div>
+            <div class="en-eg">آب تربوز، آب نیلوفر (حمیات میں)</div>
+          </div>
+        </div>
+
+        <!-- Purgative Enema subtypes -->
+        <div style="margin-top:12px; background:white; border-radius:8px; padding:12px; border:1px solid #f0b0b0;">
+          <div style="color:#8c2020; font-size:14.5px; margin-bottom:8px;">حقنہ مسہلہ کی 3 ذیلی اقسام:</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+            <div style="background:#fdf0f0; border-radius:6px; padding:8px 10px; text-align:center; border:1px solid #f0c0c0;">
+              <div style="font-size:13px; color:#8c2020; margin-bottom:3px;">حادّہ</div>
+              <div style="font-size:12px; color:#666;">Strong</div>
+              <div style="font-size:12.5px; color:#444; margin-top:4px;">عصارہ ریوند، صابون پانی</div>
+            </div>
+            <div style="background:#fdf0f0; border-radius:6px; padding:8px 10px; text-align:center; border:1px solid #f0c0c0;">
+              <div style="font-size:13px; color:#8c2020; margin-bottom:3px;">لینہ</div>
+              <div style="font-size:12px; color:#666;">Laxative</div>
+              <div style="font-size:12.5px; color:#444; margin-top:4px;">روغن بیدانجیر، روغن زیتون</div>
+            </div>
+            <div style="background:#fdf0f0; border-radius:6px; padding:8px 10px; text-align:center; border:1px solid #f0c0c0;">
+              <div style="font-size:13px; color:#8c2020; margin-bottom:3px;">متوسطہ</div>
+              <div style="font-size:12px; color:#666;">Ordinary</div>
+              <div style="font-size:12.5px; color:#444; margin-top:4px;">درمیانی کیفیت کی دوائیں</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mnemonic" style="margin-top:12px;">
+          <div class="mnemonic-label">🔑 حقنہ کی 13 اقسام یاد رکھنے کا طریقہ</div>
+          <div class="mnemonic-title">م ق ح م ر م م م م د ق م م</div>
+          <div class="mnemonic-text" style="font-size:14px; line-height:2.2;">
+            مسہلہ | قابضہ | حابسہ | محللہ | ریاح | مغذیہ | مخدرہ | مسکنہ | مانع عفونت | دافع تشنج | قاتل دیدان | مملسہ | معدلہ
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: LIVER ===== -->
+  <div class="section-card" id="liver">
+    <div class="section-header c6">
+      <span class="section-icon">🫀</span>
+      <div class="section-header-text">
+        <div class="num">(۶)</div>
+        <div class="title-ur">جگر پر اثر کرنے والی ادویہ</div>
+        <div class="title-en">Drugs Acting on Liver</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="desc teal">
+        جگر جسم کا سب سے بڑا غدہ ہے اور گوناگوں افعال کا مرکز ہے۔ اطباء نے اسے جسم کا مطبخ (Kitchen) قرار دیا ہے۔
+      </div>
+
+      <!-- Liver Functions -->
+      <div class="subsection-title teal">جگر کے اہم افعال (12 افعال)</div>
+      <div class="liver-funcs">
+        <div class="liver-func-item">
+          <span class="lf-num">1</span>
+          <span>اخلاط کی پیدائش کا مرکز</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">2</span>
+          <span>جگر اور صفراء کی پیدائش میں گہرا تعلق</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">3</span>
+          <span>نمکیات صفراوی شحمیات ہضم کے لیے ضروری</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">4</span>
+          <span>الوان صفراوی پیشاب و براز کے رنگ کے ذمہ دار</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">5</span>
+          <span>شحمیات کا بڑا ذخیرہ</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">6</span>
+          <span>فاضل شکر Glycogen کی صورت میں محفوظ</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">7</span>
+          <span>صفراء آنتوں کی حرکت بڑھاتا ہے</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">8</span>
+          <span>صفراء آنتوں میں دافع تعفن کا کام</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">9</span>
+          <span>صفراء دوسری ہضمی رطوبات کا محرک</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">10</span>
+          <span>زہریلے مادے و ادویہ صفراء سے خارج</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">11</span>
+          <span>خون کے انجماد کے مادے جگر میں بنتے ہیں</span>
+        </div>
+        <div class="liver-func-item">
+          <span class="lf-num">12</span>
+          <span>اجسام ضدیہ کی پیدائش بھی جگر میں</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="subsection-title teal">جگر پر اثر کرنے والی خاص ادویہ</div>
+
+      <!-- Cholagogue -->
+      <div class="drug-cat">
+        <div class="drug-cat-header teal">
+          <span>الف</span>
+          <span>مدرات صفراء</span>
+          <span class="cat-badge">Cholagogue</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>جگر میں صفراء کی پیدائش بڑھاتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill teal">💊 نوشادر</span>
+            <span class="med-pill teal">💊 سقمونیا</span>
+            <span class="med-pill teal">💊 سورنجان</span>
+          </div>
+          <div style="margin-top:12px; background:#e6f5f5; border-radius:8px; padding:10px 12px; border:1px solid #a0d8d8;">
+            <div style="color:#1a5555; font-size:14.5px; margin-bottom:8px;">صفراء کا ادرار دو طریقوں سے:</div>
+            <div style="display:grid; gap:6px;">
+              <div style="background:white; border-radius:6px; padding:8px 10px; border:1px solid #c0e8e8; font-size:14px; color:#333;">
+                ۱) جگر میں صفراء بڑھانے والی دوائیں: سورنجان، ایلوہ
+              </div>
+              <div style="background:white; border-radius:6px; padding:8px 10px; border:1px solid #c0e8e8; font-size:14px; color:#333;">
+                ۲) آنتوں کی حرکت بڑھانے والی دوائیں (مسہلات) — صفراء آنتوں سے خارج ہو سکے
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glycogenolytics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header pine">
+          <span>ب</span>
+          <span>شکر کم کرنے والی ادویہ</span>
+          <span class="cat-badge">Glycogenolytics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>جگر میں شکر (Glycogen) کی مقدار کم کرتی ہیں۔</p>
+          <div class="med-row">
+            <span class="med-pill green">💊 سنکھیا</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liver Tonics -->
+      <div class="drug-cat">
+        <div class="drug-cat-header teal">
+          <span>ج</span>
+          <span>مقویات جگر</span>
+          <span class="cat-badge">Liver Tonics</span>
+        </div>
+        <div class="drug-cat-body">
+          <p>جگر کو تقویت بخشتی ہیں اور اس کے افعال کو درست کرتی ہیں — 4 اقسام:</p>
+          <div style="display:grid; gap:8px; margin-top:8px;">
+            <div style="background:#e6f5f5; border-radius:8px; padding:10px 12px; border:1px solid #90c8c8;">
+              <div style="color:#1a5555; font-size:14px; margin-bottom:5px;">۱) مدرات صفراء</div>
+              <div class="med-row"><span class="med-pill teal">💊 نوشادر</span> <span class="med-pill teal">💊 سقمونیا</span></div>
+            </div>
+            <div style="background:#e6f5f5; border-radius:8px; padding:10px 12px; border:1px solid #90c8c8;">
+              <div style="color:#1a5555; font-size:14px; margin-bottom:5px;">۲) صفراء کی مقدار کم کرنے والی</div>
+              <div class="med-row"><span class="med-pill teal">💊 مکو</span></div>
+            </div>
+            <div style="background:#e6f5f5; border-radius:8px; padding:10px 12px; border:1px solid #90c8c8;">
+              <div style="color:#1a5555; font-size:14px; margin-bottom:5px;">۳) موادِ مراض کو دور کرنے والی</div>
+              <div class="med-row"><span class="med-pill teal">💊 افسنتین</span></div>
+            </div>
+            <div style="background:#e6f5f5; border-radius:8px; padding:10px 12px; border:1px solid #90c8c8;">
+              <div style="color:#1a5555; font-size:14px; margin-bottom:5px;">۴) مزاج کو درست کر کے تعدیل پیدا کرنے والی</div>
+              <div class="med-row"><span class="med-pill teal">💊 مکو</span> <span class="med-pill teal">💊 کاسنی</span></div>
+            </div>
+          </div>
+          <div class="mnemonic" style="margin-top:12px;">
+            <div class="mnemonic-label">🔑 جگر کی دوائیں یاد کرنے کے لیے</div>
+            <div class="mnemonic-title">مقویات جگر: "نوشادر، مکو، افسنتین، کاسنی"</div>
+            <div class="mnemonic-letters">
+              جملہ: <span class="letter">ن</span>=نوشادر &nbsp;|&nbsp; <span class="letter">م</span>=مکو &nbsp;|&nbsp; <span class="letter">ا</span>=افسنتین &nbsp;|&nbsp; <span class="letter">ک</span>=کاسنی
+            </div>
+            <div class="mnemonic-text" style="margin-top:6px; font-size:14px;"><span style="color:#c97b2e;">"نم اک"</span> — ن-م-ا-ک</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Summary -->
+      <div style="background: linear-gradient(135deg, #e6f5f5, #d8f0f0); border-radius:12px; padding:14px 16px; margin-top:16px; border:1px solid #90c8c8;">
+        <div style="color:#1a5555; font-size:15px; margin-bottom:10px;">📊 جگر پر اثر کرنے والی ادویہ — خلاصہ</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; direction:rtl;">
+          <span style="background:#2d7d7d;color:white;padding:4px 12px;border-radius:15px;font-size:13.5px;">مدرات صفراء (Cholagogue)</span>
+          <span style="background:#1f5c5c;color:white;padding:4px 12px;border-radius:15px;font-size:13.5px;">گلیکوجن کم کرنے والی</span>
+          <span style="background:#1a5555;color:white;padding:4px 12px;border-radius:15px;font-size:13.5px;">مقویات جگر (4 اقسام)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERALL SUMMARY -->
+  <div style="background: linear-gradient(135deg, #1a1a2e, #2c4a7c); border-radius:16px; padding:18px 16px; margin-bottom:20px; color:white;">
+    <div style="text-align:center; font-size:1.15rem; color:#ffd98a; margin-bottom:14px;">📚 مکمل خلاصہ — نظام ہضم پر دواؤں کے اثرات</div>
+    <div style="display:grid; gap:8px;">
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">👅</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">زبان</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">10 اقسام کے ذائقے: خوشبودار، تلخ، لعابی، حریف، مقی، شیریں، عفص، مالح، ترش، روغنی</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">🦷</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">دانت و مسوڑھے</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">4 اقسام: دافع عفونت، مسکن الم، قابض، دافع حموضت</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">💦</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">غدد لعابیہ</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">2 اقسام: محرک (عاقر قرحا، سونٹھ) اور مانع (ایٹروپین)</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">🫃</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">معدہ</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">10 اقسام: مقوی، مقلل رطوبات، محرک، مانع حرکت، دافع حموضت، حامض، دافع تعفن، کاسر ریاح، مقیات، مانعات قے</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">🌀</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">امعاء</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">ملینات، مسہلات (شدت/عمل/مادہ)، قابضات، لاذعات، مانعات عفونت، قاتل دیدان، حقنہ (13 اقسام)</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; display:flex; align-items:flex-start; gap:10px;">
+        <span style="font-size:1.3rem;">🫀</span>
+        <div>
+          <div style="color:#ffd98a; font-size:14.5px;">جگر</div>
+          <div style="font-size:13.5px; color:#c9d8f0;">مدرات صفراء، گلیکوجن کم کرنے والی، مقویات جگر (4 اقسام)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

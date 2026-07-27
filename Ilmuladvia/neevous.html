@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کلیات ادویہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --brain-color: #7c3aed;
+    --brain-light: #ede9fe;
+    --brain-mid: #c4b5fd;
+    --spinal-color: #0369a1;
+    --spinal-light: #e0f2fe;
+    --spinal-mid: #7dd3fc;
+    --nerve-color: #b45309;
+    --nerve-light: #fef3c7;
+    --nerve-mid: #fcd34d;
+    --stimulant-color: #15803d;
+    --stimulant-light: #dcfce7;
+    --depressant-color: #b91c1c;
+    --depressant-light: #fee2e2;
+    --mnemonic-color: #0f766e;
+    --mnemonic-light: #ccfbf1;
+    --mnemonic-mid: #5eead4;
+    --text-main: #1e293b;
+    --text-soft: #475569;
+    --bg-page: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-size: 20px;
+    line-height: 2.3;
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e3a5f 100%);
+    color: white;
+    text-align: center;
+    padding: 18px 16px 14px;
+    border-bottom: 3px solid #7c3aed;
+  }
+  .header-herb { font-size: 2rem; display: block; margin-bottom: 2px; }
+  .header-title-main { font-size: 1.45rem; font-weight: 700; color: #e2e8f0; }
+  .header-title-sub { font-size: 1rem; color: #94a3b8; margin-top: 2px; }
+
+  /* LEGEND */
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    justify-content: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; color: #475569; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+  /* INTRO */
+  .intro-section {
+    background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 100%);
+    border-bottom: 2px solid var(--border-color);
+    padding: 22px 16px 20px;
+  }
+  .intro-title {
+    font-size: 1.3rem;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #c4b5fd;
+  }
+  .intro-text {
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 2.2;
+    background: white;
+    border-radius: 12px;
+    padding: 16px 18px;
+    border: 1px solid #ddd6fe;
+    box-shadow: var(--shadow);
+  }
+
+  /* INDEX */
+  .index-section {
+    padding: 20px 16px;
+    background: white;
+    border-bottom: 2px solid var(--border-color);
+  }
+  .section-heading {
+    font-size: 1.2rem;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    background: linear-gradient(90deg, #ede9fe, #e0f2fe);
+    border-radius: 8px;
+  }
+  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .index-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .index-num {
+    display: inline-flex;
+    width: 26px; height: 26px; min-width: 26px;
+    align-items: center; justify-content: center;
+    background: #7c3aed;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* MAIN */
+  .main-content { max-width: 900px; margin: 0 auto; padding: 0 0 40px; }
+
+  /* SYSTEM SECTION */
+  .system-section {
+    margin: 24px 14px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+  }
+  .system-header { padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .system-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .system-title-ur { font-size: 1.2rem; font-weight: 700; color: white; display: block; }
+  .system-title-en { font-size: 0.82rem; color: rgba(255,255,255,0.8); font-family: 'Segoe UI', sans-serif; display: block; }
+  .system-body { padding: 18px 16px; background: var(--bg-card); }
+  .sys-nervous .system-header { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+
+  /* EFFECT TYPE ROW */
+  .effect-type-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .effect-badge { text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; }
+  .effect-badge.stimulant { background: var(--stimulant-light); color: var(--stimulant-color); border: 2px solid #86efac; }
+  .effect-badge.depressant { background: var(--depressant-light); color: var(--depressant-color); border: 2px solid #fca5a5; }
+  .effect-badge .badge-icon { font-size: 1.4rem; display: block; margin-bottom: 3px; }
+  .badge-en { font-size: 0.72rem; font-family: 'Segoe UI', sans-serif; margin-top: 2px; }
+
+  /* INTRO PARA */
+  .intro-para {
+    background: #f8fafc;
+    border-right: 4px solid #c4b5fd;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+    line-height: 2;
+  }
+
+  /* SUBSECTION */
+  .subsection { margin-bottom: 22px; border-radius: 12px; overflow: hidden; border: 2px solid var(--border-color); }
+  .subsection-header { padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
+  .subsection-icon { font-size: 1.3rem; }
+  .subsection-title-ur { font-size: 1rem; font-weight: 700; color: white; display: block; }
+  .subsection-title-en { font-size: 0.78rem; color: rgba(255,255,255,0.85); font-family: 'Segoe UI', sans-serif; display: block; }
+  .brain-header { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
+  .spinal-header { background: linear-gradient(90deg, #0369a1, #0284c7); }
+  .nerve-header { background: linear-gradient(90deg, #92400e, #b45309); }
+  .subsection-body { padding: 14px 14px; background: white; }
+
+  /* DRUG CARDS */
+  .drug-effects-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .drug-card { border-radius: 10px; padding: 13px 14px; border: 1.5px solid; }
+  .drug-card.stim { background: var(--stimulant-light); border-color: #86efac; }
+  .drug-card.dep { background: var(--depressant-light); border-color: #fca5a5; }
+  .drug-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .drug-type-label { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+  .stim .drug-type-label { background: #15803d; color: white; }
+  .dep .drug-type-label { background: #b91c1c; color: white; }
+  .drug-card-title-ur { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .stim .drug-card-title-ur { color: var(--stimulant-color); }
+  .dep .drug-card-title-ur { color: var(--depressant-color); }
+  .drug-card-title-en { font-size: 0.78rem; font-family: 'Segoe UI', sans-serif; color: #64748b; margin-bottom: 6px; }
+  .drug-card-desc { font-size: 0.9rem; color: #374151; line-height: 1.95; }
+  .drug-inner-divider { border-top: 1px dashed; padding-top: 10px; margin-bottom: 12px; }
+  .stim .drug-inner-divider { border-color: #86efac; }
+  .dep .drug-inner-divider { border-color: #fca5a5; }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border-radius: 8px;
+    padding: 4px 12px;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #1e293b;
+  }
+  .stim .example-box { border: 1.5px solid #86efac; }
+  .dep .example-box { border: 1.5px solid #fca5a5; }
+  .example-label { font-size: 0.75rem; color: #94a3b8; }
+
+  /* MNEMONIC */
+  .mnemonic-box {
+    background: var(--mnemonic-light);
+    border: 2px solid var(--mnemonic-mid);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .mnemonic-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .mnemonic-badge { background: var(--mnemonic-color); color: white; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+  .mnemonic-title { font-size: 0.95rem; color: var(--mnemonic-color); font-weight: 700; }
+  .mnemonic-text { font-size: 0.9rem; color: #134e4a; line-height: 2; }
+  .mnemonic-keyword {
+    display: inline-block;
+    background: white;
+    border: 1.5px solid var(--mnemonic-mid);
+    border-radius: 6px;
+    padding: 0 8px;
+    font-size: 0.85rem;
+    color: var(--mnemonic-color);
+    margin: 1px;
+  }
+  .mnemonic-phrase { color: #0f766e; font-weight: 700; }
+
+  /* OPIUM SCALE */
+  .opium-scale {
+    background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+    border: 2px solid #d8b4fe;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .opium-scale-title { font-size: 0.9rem; color: #6d28d9; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .opium-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }
+  .opium-step {
+    background: white;
+    border: 2px solid #d8b4fe;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+  .opium-step-ur { font-size: 0.82rem; color: #4c1d95; font-weight: 700; display: block; }
+  .opium-step-en { font-size: 0.7rem; color: #7c3aed; font-family: 'Segoe UI', sans-serif; display: block; }
+  .opium-step-hint { font-size: 0.7rem; color: #94a3b8; font-family: 'Segoe UI', sans-serif; }
+  .opium-arrow { color: #7c3aed; font-size: 1.1rem; flex-shrink: 0; }
+  .opium-note { text-align: center; margin-top: 10px; font-size: 0.82rem; color: #7c3aed; }
+
+  /* NERVE QUADRANT */
+  .nerve-subsection-divider { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .nerve-type-badge { text-align: center; padding: 10px 8px; border-radius: 10px; font-size: 0.88rem; }
+  .sensory-badge { background: #eff6ff; border: 2px solid #93c5fd; color: #1d4ed8; }
+  .motor-badge { background: #fff7ed; border: 2px solid #fdba74; color: #c2410c; }
+  .nerve-type-badge .badge-icon { font-size: 1.3rem; display: block; margin-bottom: 3px; }
+  .nerve-type-badge .nerve-desc { font-size: 0.78rem; margin-top: 4px; }
+
+  .nerve-quadrant-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .nerve-quadrant { border-radius: 10px; overflow: hidden; border: 2px solid #e2e8f0; }
+  .nq-header { display: flex; align-items: center; gap: 8px; padding: 9px 14px; }
+  .nq-header.sensory-stim { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+  .nq-header.sensory-dep { background: linear-gradient(90deg, #1e40af, #2563eb); }
+  .nq-header.motor-stim { background: linear-gradient(90deg, #c2410c, #ea580c); }
+  .nq-header.motor-dep { background: linear-gradient(90deg, #9a3412, #c2410c); }
+  .nq-title-ur { font-size: 0.92rem; font-weight: 700; color: white; display: block; }
+  .nq-title-en { font-size: 0.72rem; font-family: 'Segoe UI', sans-serif; color: rgba(255,255,255,0.85); display: block; }
+  .nq-body { padding: 12px 14px; background: white; }
+  .nq-desc { font-size: 0.9rem; color: #374151; line-height: 2; }
+  .nq-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+
+  .nq-example { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 4px 12px; margin-top: 7px; font-size: 0.85rem; }
+  .nq-example.blue-ex { background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; }
+  .nq-example.orange-ex { background: #fff7ed; border: 1.5px solid #fdba74; color: #c2410c; }
+  .nq-ex-label { font-size: 0.75rem; color: #94a3b8; }
+
+  /* EFFECT TAGS */
+  .effect-tag { display: inline-block; border-radius: 6px; padding: 2px 9px; font-size: 0.75rem; font-weight: 700; }
+  .effect-tag.s { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+  .effect-tag.d { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .effect-tag.sens { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+  .effect-tag.mot { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
+
+  /* TREE */
+  .tree-section {
+    margin: 24px 14px 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #e2e8f0;
+    overflow: hidden;
+  }
+  .tree-header { background: linear-gradient(135deg, #1e293b, #334155); padding: 14px 18px; color: white; }
+  .tree-title-ur { font-size: 1.1rem; font-weight: 700; }
+  .tree-title-en { font-size: 0.8rem; color: #94a3b8; font-family: 'Segoe UI', sans-serif; }
+  .tree-body { padding: 16px 14px; overflow-x: auto; }
+  .tree-container { min-width: 280px; }
+  .tree-root {
+    background: linear-gradient(135deg, #1e293b, #4c1d95);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .tree-level { padding-right: 14px; border-right: 2px dashed #c4b5fd; margin-right: 8px; }
+  .tree-node { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0; }
+  .tree-line { color: #94a3b8; font-family: monospace; flex-shrink: 0; padding-top: 2px; direction: ltr; }
+  .tree-label { border-radius: 8px; padding: 5px 12px; font-size: 0.88rem; display: inline-block; }
+  .tree-label.brain-l { background: var(--brain-light); color: var(--brain-color); border: 1.5px solid var(--brain-mid); }
+  .tree-label.spinal-l { background: var(--spinal-light); color: var(--spinal-color); border: 1.5px solid var(--spinal-mid); }
+  .tree-label.nerve-l { background: var(--nerve-light); color: var(--nerve-color); border: 1.5px solid var(--nerve-mid); }
+  .tree-label.stim-l { background: var(--stimulant-light); color: var(--stimulant-color); border: 1.5px solid #86efac; font-size: 0.82rem; }
+  .tree-label.dep-l { background: var(--depressant-light); color: var(--depressant-color); border: 1.5px solid #fca5a5; font-size: 0.82rem; }
+  .tree-label.sub-l { background: #f8fafc; color: #374151; border: 1.5px solid #e2e8f0; font-size: 0.8rem; }
+  .tree-label.blue-l { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; font-size: 0.82rem; }
+  .tree-label.orange-l { background: #fff7ed; color: #c2410c; border: 1.5px solid #fdba74; font-size: 0.82rem; }
+  .tree-sublevel { padding-right: 20px; }
+
+  /* SUMMARY TABLE */
+  .summary-section {
+    margin: 24px 14px 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #e2e8f0;
+    overflow: hidden;
+  }
+  .summary-header { background: linear-gradient(135deg, #0f172a, #1e3a5f); padding: 14px 18px; color: white; }
+  .summary-title-ur { font-size: 1.1rem; font-weight: 700; }
+  .summary-body { padding: 16px 14px; overflow-x: auto; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .summary-table th {
+    background: #f1f5f9;
+    padding: 10px 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+  }
+  .summary-table td {
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.9;
+  }
+  .summary-table tr:nth-child(even) td { background: #f8fafc; }
+  .tag-stim { display: inline-block; background: var(--stimulant-light); color: var(--stimulant-color); border: 1px solid #86efac; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; margin: 1px; }
+  .tag-dep { display: inline-block; background: var(--depressant-light); color: var(--depressant-color); border: 1px solid #fca5a5; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; margin: 1px; }
+
+  /* FOOTER */
+  .footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; margin-top: 30px; }
+
+  /* UTILITY */
+  .text-stim { color: #15803d; font-weight: 700; }
+  .text-dep { color: #b91c1c; font-weight: 700; }
+  .mt-8 { margin-top: 8px; }
+  .mt-10 { margin-top: 10px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-14 { margin-top: 14px; }
+  .mb-10 { margin-bottom: 10px; }
+  .mb-12 { margin-bottom: 12px; }
+
+  @media (max-width: 480px) {
+    body { font-size: 18px; }
+    .header-title-main { font-size: 1.2rem; }
+    .header-title-sub { font-size: 0.9rem; }
+    .index-grid { grid-template-columns: 1fr; }
+    .effect-type-row { grid-template-columns: 1fr; }
+    .coming-soon-grid { grid-template-columns: 1fr; }
+    .opium-flow { flex-direction: column; align-items: stretch; }
+    .nerve-subsection-divider { grid-template-columns: 1fr; }
+    .system-section { margin: 16px 8px 0; }
+    .tree-section { margin: 16px 8px 0; }
+    .summary-section { margin: 16px 8px 0; }
+  }
+
+  @media (min-width: 600px) {
+    .drug-effects-grid { grid-template-columns: 1fr 1fr; }
+    .nerve-quadrant-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 768px) {
+    body { font-size: 20px; }
+    .system-section, .tree-section, .summary-section { margin-left: 20px; margin-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <span class="header-herb">🌿</span>
+    <div class="header-title-main">کلیات ادویہ</div>
+    <div class="header-title-sub">کلیات ادویہ - آسان فہم و حفظ</div>
+  </header>
+
+  <!-- LEGEND -->
+  <div class="legend-strip">
+    <div class="legend-item"><div class="legend-dot" style="background:#15803d"></div><span>تحریک (Stimulation)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b91c1c"></div><span>تضعیف (Depression)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div><span>دماغ (Brain)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0369a1"></div><span>نخاع (Spinal Cord)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b45309"></div><span>اعصاب (Nerves)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0f766e"></div><span>یادداشت (Mnemonic)</span></div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="intro-title">📖 تعارف</div>
+    <div class="intro-text">
+      اندرونی طور سے استعمال کی گئی دوائیں یوں تو پورے جسم پر کچھ نہ کچھ اثرات مرتب کرتی ہیں لیکن ہر دواء کا خاص اثر کسی نہ کسی مخصوص عضو یا نظام پر زیادہ ہوتا ہے۔ اس لحاظ سے دواؤں کو ان اعضاء یا نظام کے ساتھ مخصوص کر دیا جاتا ہے۔ حالانکہ دوائیں نہ کسی نظام کی ہوتی ہیں نہ کسی خاص مرض کی بلکہ وہ اپنی مخصوص کیفیت سے جن اعضاء پر مطلوبہ اثر پیدا کرتی ہیں انہیں کے ساتھ منسوب کر دیا جاتا ہے۔
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section class="index-section">
+    <div class="section-heading">📋 نظام ہائے جسمانی — فہرست موضوعات</div>
+    <div class="index-grid">
+      <div class="index-item"><span class="index-num">١</span>نظام اعصاب</div>
+      <div class="index-item"><span class="index-num">٢</span>آنکھ</div>
+      <div class="index-item"><span class="index-num">٣</span>کان</div>
+      <div class="index-item"><span class="index-num">٤</span>نظام تنفس</div>
+      <div class="index-item"><span class="index-num">٥</span>نظام قلب و عروق</div>
+      <div class="index-item"><span class="index-num">٦</span>نظام ہضم</div>
+      <div class="index-item"><span class="index-num">٧</span>نظام بول</div>
+      <div class="index-item"><span class="index-num">٨</span>نظام تولید و تناسل</div>
+      <div class="index-item"><span class="index-num">٩</span>نظام جلد</div>
+      <div class="index-item"><span class="index-num">١٠</span>بدنی استحالات</div>
+      <div class="index-item"><span class="index-num">١١</span>مواد مرض</div>
+      <div class="index-item"><span class="index-num">١٢</span>طفیلی کیڑے</div>
+      <div class="index-item"><span class="index-num">١٣</span>حرارت بدن</div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- NERVOUS SYSTEM -->
+    <article class="system-section sys-nervous" id="nervous">
+      <div class="system-header">
+        <span class="system-icon">🧠</span>
+        <div>
+          <span class="system-title-ur">(١) نظام اعصاب پر دواؤں کے اثرات</span>
+          <span class="system-title-en">Effects of Drugs on Nervous System</span>
+        </div>
+      </div>
+
+      <div class="system-body">
+
+        <div class="effect-type-row">
+          <div class="effect-badge stimulant">
+            <span class="badge-icon">⚡</span>
+            تحریک
+            <div class="badge-en" style="color:#166534">Stimulation</div>
+          </div>
+          <div class="effect-badge depressant">
+            <span class="badge-icon">💤</span>
+            تضعیف
+            <div class="badge-en" style="color:#991b1b">Depression</div>
+          </div>
+        </div>
+
+        <!-- ===== BRAIN ===== -->
+        <div class="subsection">
+          <div class="subsection-header brain-header">
+            <span class="subsection-icon">🧠</span>
+            <div>
+              <span class="subsection-title-ur">(الف) دماغ پر اثر کرنے والی ادویہ</span>
+              <span class="subsection-title-en">Drugs acting on Brain</span>
+            </div>
+          </div>
+          <div class="subsection-body">
+
+            <p class="intro-para">
+              دماغ پر دواؤں کے اثرات دو قسم کے ہوتے ہیں: <span class="text-stim">تحریک</span> اور <span class="text-dep">تضعیف</span>
+            </p>
+
+            <div class="drug-effects-grid">
+
+              <!-- STIMULANTS -->
+              <div class="drug-card stim">
+                <div class="drug-card-header">
+                  <span class="drug-type-label">⚡ تحریک</span>
+                </div>
+
+                <div class="mb-12">
+                  <div class="drug-card-title-ur">ادویہ مہذیہ</div>
+                  <div class="drug-card-title-en">Euphoriants</div>
+                  <div class="drug-card-desc">
+                    ان دواؤں کے استعمال سے ہذیانی کیفیت اور دماغی افعال میں بے ترتیبی پیدا ہو جاتی ہے۔ دماغ میں خلل پڑتا ہے لیکن بے ترتیبی کے ساتھ۔
+                  </div>
+                  <div class="example-box">
+                    <span class="example-label">مثال:</span>
+                    <span>🌿 بھنگ</span>
+                  </div>
+                </div>
+
+                <div class="drug-inner-divider">
+                  <div class="drug-card-title-ur">ادویہ مفرحہ</div>
+                  <div class="drug-card-title-en">Refrigerants</div>
+                  <div class="drug-card-desc">
+                    یہ دوائیں دماغی افعال میں تحریک تو پہونچاتی ہیں لیکن ان کے استعمال سے فرحت کا احساس ہوتا ہے — مزاج بہتر ہوتا ہے۔
+                  </div>
+                  <div class="example-box">
+                    <span class="example-label">مثال:</span>
+                    <span>🌸 مشک، عنبر</span>
+                  </div>
+                </div>
+
+                <div class="mnemonic-box">
+                  <div class="mnemonic-header">
+                    <span class="mnemonic-badge">💡 یادداشت</span>
+                    <span class="mnemonic-title">محرک دماغ یاد کریں</span>
+                  </div>
+                  <div class="mnemonic-text">
+                    <span class="mnemonic-keyword">بھ</span> = بھنگ (مہذیہ — بے ترتیب خوشی)<br />
+                    <span class="mnemonic-keyword">م ع</span> = مشک + عنبر (مفرحہ — فرحت بخش)<br />
+                    <br />
+                    یاد رکھیں: <span class="mnemonic-phrase">"مہذیہ = مزاج بگاڑے، مفرحہ = مزاج سنوارے"</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DEPRESSANTS -->
+              <div class="drug-card dep">
+                <div class="drug-card-header">
+                  <span class="drug-type-label">💤 تضعیف</span>
+                </div>
+
+                <div class="mb-10">
+                  <div class="drug-card-title-ur">ادویہ مسکنہ</div>
+                  <div class="drug-card-title-en">Sedatives</div>
+                  <div class="drug-card-desc">قوت احساس میں کمی — درد محسوس نہیں ہوتا۔</div>
+                  <div class="example-box">
+                    <span class="example-label">مثال:</span>
+                    <span>🌺 افیون</span>
+                  </div>
+                </div>
+
+                <div class="drug-inner-divider mb-10">
+                  <div class="drug-card-title-ur">ادویہ منومہ</div>
+                  <div class="drug-card-title-en">Hypnotics</div>
+                  <div class="drug-card-desc">دماغی سستی قدرے زیادہ — نیند آجاتی ہے۔</div>
+                  <div class="example-box">
+                    <span class="example-label">مثال:</span>
+                    <span>🌺 افیون</span>
+                  </div>
+                </div>
+
+                <div class="drug-inner-divider">
+                  <div class="drug-card-title-ur">عمومی مخدرات</div>
+                  <div class="drug-card-title-en">General Anaesthetics</div>
+                  <div class="drug-card-desc">دماغی احساسات میں بہت زیادہ کمی — بے ہوشی پیدا ہوتی ہے۔</div>
+                  <div class="example-box">
+                    <span class="example-label">مثال:</span>
+                    <span>🌺 افیون</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- OPIUM SCALE -->
+            <div class="opium-scale">
+              <div class="opium-scale-title">🌺 افیون کی خوراک اور اثر — ایک ہی دواء تین درجے</div>
+              <div class="opium-flow">
+                <div class="opium-step">
+                  <span class="opium-step-ur">تسکین</span>
+                  <span class="opium-step-en">Sedation</span>
+                  <span class="opium-step-hint">کم خوراک</span>
+                </div>
+                <span class="opium-arrow">←</span>
+                <div class="opium-step">
+                  <span class="opium-step-ur">تنویم</span>
+                  <span class="opium-step-en">Hypnosis</span>
+                  <span class="opium-step-hint">درمیانی خوراک</span>
+                </div>
+                <span class="opium-arrow">←</span>
+                <div class="opium-step">
+                  <span class="opium-step-ur">تخدیر عمومی</span>
+                  <span class="opium-step-en">G. Anaesthesia</span>
+                  <span class="opium-step-hint">زیادہ خوراک</span>
+                </div>
+              </div>
+              <div class="opium-note">یہ تینوں CNS Depression کے مختلف درجات ہیں</div>
+
+              <div class="mnemonic-box mt-12">
+                <div class="mnemonic-header">
+                  <span class="mnemonic-badge">💡 یادداشت</span>
+                  <span class="mnemonic-title">افیون کے تین درجے یاد کریں</span>
+                </div>
+                <div class="mnemonic-text">
+                  <span class="mnemonic-phrase">"اَ تَ تَ تَ"</span> — <span class="mnemonic-keyword">اَ</span>فیون ← <span class="mnemonic-keyword">تَ</span>سکین ← <span class="mnemonic-keyword">تَ</span>نویم ← <span class="mnemonic-keyword">تَ</span>خدیر<br />
+                  <span style="font-size:0.82rem;color:#374151">یعنی افیون سے پہلے سکون، پھر نیند، پھر بے ہوشی آتی ہے</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== SPINAL CORD ===== -->
+        <div class="subsection">
+          <div class="subsection-header spinal-header">
+            <span class="subsection-icon">🦴</span>
+            <div>
+              <span class="subsection-title-ur">(ب) نخاع پر اثر کرنے والی ادویہ</span>
+              <span class="subsection-title-en">Drugs acting on Spinal Cord</span>
+            </div>
+          </div>
+          <div class="subsection-body">
+            <p class="intro-para" style="border-color:#7dd3fc">
+              نخاع پر بھی دوائیں دو طرح سے اثر کرتی ہیں: تحریک پیدا کر کے یا ضعف پیدا کر کے
+            </p>
+
+            <div class="drug-effects-grid">
+              <div class="drug-card stim">
+                <div class="drug-card-header">
+                  <span class="drug-type-label">⚡ تحریک</span>
+                </div>
+                <div class="drug-card-title-ur">تحریک پیدا کر کے</div>
+                <div class="drug-card-title-en">By Stimulation</div>
+                <div class="drug-card-desc">
+                  عضلات میں تشنج (Contraction) پیدا کرتی ہیں۔ فالج کے علاج میں مفید — ڈھیلے عضلات کو سکیڑتی ہیں۔
+                </div>
+                <div class="example-box">
+                  <span class="example-label">مثال:</span>
+                  <span>🌰 کچلہ</span>
+                </div>
+                <div class="mnemonic-box">
+                  <div class="mnemonic-header">
+                    <span class="mnemonic-badge">💡 یادداشت</span>
+                    <span class="mnemonic-title">کچلہ یاد کریں</span>
+                  </div>
+                  <div class="mnemonic-text">
+                    <span class="mnemonic-phrase">"کچلہ = کَس لو"</span><br />
+                    کچلہ عضلات کو <span class="mnemonic-keyword">کَس</span> دیتا ہے یعنی تشنج پیدا کرتا ہے<br />
+                    → فالج میں ڈھیلے عضلات کو کسنے کے لیے استعمال
+                  </div>
+                </div>
+              </div>
+
+              <div class="drug-card dep">
+                <div class="drug-card-header">
+                  <span class="drug-type-label">💤 ضعف</span>
+                </div>
+                <div class="drug-card-title-ur">ضعف پیدا کر کے</div>
+                <div class="drug-card-title-en">By Depression</div>
+                <div class="drug-card-desc">
+                  عضلات کا تشنج دور کرتی ہیں۔ کزاز (Tetanus) جیسے تشنج والے امراض میں مفید۔
+                </div>
+                <div class="example-box">
+                  <span class="example-label">مثال:</span>
+                  <span>🌺 افیون، 🔥 کافور</span>
+                </div>
+                <div class="mnemonic-box">
+                  <div class="mnemonic-header">
+                    <span class="mnemonic-badge">💡 یادداشت</span>
+                    <span class="mnemonic-title">افیون + کافور یاد کریں</span>
+                  </div>
+                  <div class="mnemonic-text">
+                    <span class="mnemonic-phrase">"اَ کا — آرام کا"</span><br />
+                    <span class="mnemonic-keyword">اَ</span>فیون + <span class="mnemonic-keyword">کا</span>فور → آرام = تشنج دور<br />
+                    → کزاز میں پٹھوں کو ڈھیلا کرتے ہیں
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== NERVES ===== -->
+        <div class="subsection">
+          <div class="subsection-header nerve-header">
+            <span class="subsection-icon">⚡</span>
+            <div>
+              <span class="subsection-title-ur">(ج) اعصاب پر اثر کرنے والی ادویہ</span>
+              <span class="subsection-title-en">Drugs acting on Nerves (Nerve Endings)</span>
+            </div>
+          </div>
+          <div class="subsection-body">
+            <p class="intro-para" style="border-color:#fcd34d">
+              یہ دوائیں زیادہ تر اعصاب کے آخری سروں (Nerve Endings) پر اثر کرتی ہیں۔ اعصاب دو طرح کے ہوتے ہیں:
+            </p>
+
+            <div class="nerve-subsection-divider">
+              <div class="nerve-type-badge sensory-badge">
+                <span class="badge-icon">👁️</span>
+                حسی اعصاب
+                <div style="font-size:0.72rem;font-family:'Segoe UI',sans-serif">Sensory Nerves</div>
+                <div class="nerve-desc" style="color:#1e40af">احساسات محسوس کرتے ہیں</div>
+              </div>
+              <div class="nerve-type-badge motor-badge">
+                <span class="badge-icon">💪</span>
+                حرکی اعصاب
+                <div style="font-size:0.72rem;font-family:'Segoe UI',sans-serif">Motor Nerves</div>
+                <div class="nerve-desc" style="color:#9a3412">حرکت پیدا کرتے ہیں</div>
+              </div>
+            </div>
+
+            <div class="nerve-quadrant-grid">
+
+              <!-- Sensory + Stimulant -->
+              <div class="nerve-quadrant">
+                <div class="nq-header sensory-stim">
+                  <span style="font-size:1.2rem">👁️⚡</span>
+                  <div>
+                    <span class="nq-title-ur">ادویہ لذّاعہ</span>
+                    <span class="nq-title-en">Sensory + Stimulant | Irritants</span>
+                  </div>
+                </div>
+                <div class="nq-body">
+                  <div class="nq-tags">
+                    <span class="effect-tag sens">حسی</span>
+                    <span class="effect-tag s">تحریک</span>
+                  </div>
+                  <div class="nq-desc">
+                    مقامی طور پر لذع (Irritation) پیدا ہوتی ہے۔ عروق پھیل جاتی ہیں، دوران خون بڑھ جاتا ہے، مقامی سرخی، سوزش اور جلن ہوتی ہے۔
+                  </div>
+                  <div class="nq-example blue-ex">
+                    <span class="nq-ex-label">مثال:</span>
+                    <span>🌶️ رائی کا ضماد</span>
+                  </div>
+                  <div class="mnemonic-box mt-10">
+                    <div class="mnemonic-header">
+                      <span class="mnemonic-badge">💡 یادداشت</span>
+                    </div>
+                    <div class="mnemonic-text">
+                      <span class="mnemonic-phrase">"رائی = جلائی"</span><br />
+                      رائی کا ضماد لگانے سے جلن = لذع = تحریک حسی
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sensory + Depressant -->
+              <div class="nerve-quadrant">
+                <div class="nq-header sensory-dep">
+                  <span style="font-size:1.2rem">👁️💤</span>
+                  <div>
+                    <span class="nq-title-ur">مسکن / مخدر موضعی</span>
+                    <span class="nq-title-en">Sensory + Depressant | Local Anaesthetics</span>
+                  </div>
+                </div>
+                <div class="nq-body">
+                  <div class="nq-tags">
+                    <span class="effect-tag sens">حسی</span>
+                    <span class="effect-tag d">تضعیف</span>
+                  </div>
+                  <div class="nq-desc">
+                    مقامی استعمال سے درد کا احساس ختم ہو جاتا ہے۔ اعصاب حسیہ کے آخری سرے سو جاتے ہیں۔
+                  </div>
+                  <div class="nq-example blue-ex">
+                    <span class="nq-ex-label">مثال:</span>
+                    <span>🍃 لفاح، 🌺 افیون</span>
+                  </div>
+                  <div class="mnemonic-box mt-10">
+                    <div class="mnemonic-header">
+                      <span class="mnemonic-badge">💡 یادداشت</span>
+                    </div>
+                    <div class="mnemonic-text">
+                      <span class="mnemonic-phrase">"لَ اَ — لاپرواہ"</span><br />
+                      <span class="mnemonic-keyword">لَ</span>فاح + <span class="mnemonic-keyword">اَ</span>فیون = درد سے لاپرواہ
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Motor + Stimulant -->
+              <div class="nerve-quadrant">
+                <div class="nq-header motor-stim">
+                  <span style="font-size:1.2rem">💪⚡</span>
+                  <div>
+                    <span class="nq-title-ur">عضلات کو کسنے والی</span>
+                    <span class="nq-title-en">Motor + Stimulant | Muscle Contractors</span>
+                  </div>
+                </div>
+                <div class="nq-body">
+                  <div class="nq-tags">
+                    <span class="effect-tag mot">حرکی</span>
+                    <span class="effect-tag s">تحریک</span>
+                  </div>
+                  <div class="nq-desc">
+                    اعصاب حرکیہ میں تحریک سے عضلات میں انقباضی قوت (Contraction) بڑھتی ہے — ڈھیلا پن دور ہوتا ہے۔
+                  </div>
+                  <div class="nq-example orange-ex">
+                    <span class="nq-ex-label">مثال:</span>
+                    <span>🌰 کچلہ، 🪴 بیش</span>
+                  </div>
+                  <div class="mnemonic-box mt-10">
+                    <div class="mnemonic-header">
+                      <span class="mnemonic-badge">💡 یادداشت</span>
+                    </div>
+                    <div class="mnemonic-text">
+                      <span class="mnemonic-phrase">"کَ بے — کَس بیشتر"</span><br />
+                      <span class="mnemonic-keyword">کَ</span>چلہ + <span class="mnemonic-keyword">بے</span>ش = عضلات کو کَس کر بیشتر طاقت دیں
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Motor + Depressant -->
+              <div class="nerve-quadrant">
+                <div class="nq-header motor-dep">
+                  <span style="font-size:1.2rem">💪💤</span>
+                  <div>
+                    <span class="nq-title-ur">عضلات کو ڈھیلا کرنے والی</span>
+                    <span class="nq-title-en">Motor + Depressant | Muscle Relaxants</span>
+                  </div>
+                </div>
+                <div class="nq-body">
+                  <div class="nq-tags">
+                    <span class="effect-tag mot">حرکی</span>
+                    <span class="effect-tag d">تضعیف</span>
+                  </div>
+                  <div class="nq-desc">
+                    عضلات کے انقباض میں کمی آتی ہے — تشنج دور ہوتا ہے۔ کزاز وغیرہ میں مفید۔
+                  </div>
+                  <div class="nq-example orange-ex">
+                    <span class="nq-ex-label">مثال:</span>
+                    <span>🍃 لفاح، 🌺 افیون</span>
+                  </div>
+                  <div class="mnemonic-box mt-10">
+                    <div class="mnemonic-header">
+                      <span class="mnemonic-badge">💡 یادداشت</span>
+                    </div>
+                    <div class="mnemonic-text">
+                      <span class="mnemonic-phrase">"لَ اَ — لاچار"</span><br />
+                      <span class="mnemonic-keyword">لَ</span>فاح + <span class="mnemonic-keyword">اَ</span>فیون = عضلات لاچار (ڈھیلے)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TREE DIAGRAM -->
+    <div class="tree-section">
+      <div class="tree-header">
+        <div class="tree-title-ur">🌳 نظام اعصاب پر ادویہ کا خلاصہ — درختی نقشہ</div>
+        <div class="tree-title-en">Summary Tree — Effects of Drugs on Nervous System</div>
+      </div>
+      <div class="tree-body">
+        <div class="tree-container">
+          <div class="tree-root">🧬 نظام اعصاب پر دواؤں کے اثرات</div>
+          <div class="tree-level">
+
+            <!-- Brain -->
+            <div class="tree-node">
+              <span class="tree-line">├──</span>
+              <span class="tree-label brain-l">🧠 دماغ — Brain</span>
+            </div>
+            <div class="tree-sublevel">
+              <div class="tree-node">
+                <span class="tree-line">│ ├──</span>
+                <span class="tree-label stim-l">⚡ محرکات (Stimulants)</span>
+              </div>
+              <div class="tree-sublevel">
+                <div class="tree-node">
+                  <span class="tree-line">│ │ ├──</span>
+                  <span class="tree-label sub-l">ادویہ مہذیہ — Euphoriants 🌿 بھنگ</span>
+                </div>
+                <div class="tree-node">
+                  <span class="tree-line">│ │ └──</span>
+                  <span class="tree-label sub-l">ادویہ مفرحہ — Refrigerants 🌸 مشک، عنبر</span>
+                </div>
+              </div>
+              <div class="tree-node">
+                <span class="tree-line">│ └──</span>
+                <span class="tree-label dep-l">💤 معطّلات (Depressants)</span>
+              </div>
+              <div class="tree-sublevel">
+                <div class="tree-node">
+                  <span class="tree-line">│   ├──</span>
+                  <span class="tree-label sub-l">ادویہ مسکنہ — Sedatives 🌺 افیون</span>
+                </div>
+                <div class="tree-node">
+                  <span class="tree-line">│   ├──</span>
+                  <span class="tree-label sub-l">ادویہ منومہ — Hypnotics 🌺 افیون</span>
+                </div>
+                <div class="tree-node">
+                  <span class="tree-line">│   └──</span>
+                  <span class="tree-label sub-l">عمومی مخدرات — G. Anaesthetics 🌺 افیون</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spinal -->
+            <div class="tree-node">
+              <span class="tree-line">├──</span>
+              <span class="tree-label spinal-l">🦴 نخاع — Spinal Cord</span>
+            </div>
+            <div class="tree-sublevel">
+              <div class="tree-node">
+                <span class="tree-line">│ ├──</span>
+                <span class="tree-label stim-l">⚡ تحریک — فالج میں 🌰 کچلہ</span>
+              </div>
+              <div class="tree-node">
+                <span class="tree-line">│ └──</span>
+                <span class="tree-label dep-l">💤 ضعف — کزاز میں 🌺 افیون، 🔥 کافور</span>
+              </div>
+            </div>
+
+            <!-- Nerves -->
+            <div class="tree-node">
+              <span class="tree-line">└──</span>
+              <span class="tree-label nerve-l">⚡ اعصاب — Nerves</span>
+            </div>
+            <div class="tree-sublevel">
+              <div class="tree-node">
+                <span class="tree-line">  ├──</span>
+                <span class="tree-label blue-l">👁️ حسی اعصاب — Sensory</span>
+              </div>
+              <div class="tree-sublevel">
+                <div class="tree-node">
+                  <span class="tree-line">  │ ├──</span>
+                  <span class="tree-label stim-l">⚡ تحریک — ادویہ لذّاعہ 🌶️ رائی</span>
+                </div>
+                <div class="tree-node">
+                  <span class="tree-line">  │ └──</span>
+                  <span class="tree-label dep-l">💤 تضعیف — مسکن/مخدر 🍃 لفاح، 🌺 افیون</span>
+                </div>
+              </div>
+              <div class="tree-node">
+                <span class="tree-line">  └──</span>
+                <span class="tree-label orange-l">💪 حرکی اعصاب — Motor</span>
+              </div>
+              <div class="tree-sublevel">
+                <div class="tree-node">
+                  <span class="tree-line">    ├──</span>
+                  <span class="tree-label stim-l">⚡ تحریک — عضلات کسنا 🌰 کچلہ، 🪴 بیش</span>
+                </div>
+                <div class="tree-node">
+                  <span class="tree-line">    └──</span>
+                  <span class="tree-label dep-l">💤 تضعیف — تشنج دور 🍃 لفاح، 🌺 افیون</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY TABLE -->
+    <div class="summary-section">
+      <div class="summary-header">
+        <div class="summary-title-ur">📊 مکمل خلاصہ جدول — نظام اعصاب</div>
+      </div>
+      <div class="summary-body">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>مقام</th>
+              <th>اثر</th>
+              <th>اردو اصطلاح</th>
+              <th style="font-family:'Segoe UI',sans-serif">English Term</th>
+              <th>مثال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="5" style="background:#ede9fe;color:#7c3aed;font-weight:700">🧠 دماغ</td>
+              <td><span class="tag-stim">تحریک</span></td>
+              <td>ادویہ مہذیہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Euphoriants</td>
+              <td>🌿 بھنگ</td>
+            </tr>
+            <tr>
+              <td><span class="tag-stim">تحریک</span></td>
+              <td>ادویہ مفرحہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Refrigerants</td>
+              <td>🌸 مشک، عنبر</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>ادویہ مسکنہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Sedatives</td>
+              <td>🌺 افیون</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>ادویہ منومہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Hypnotics</td>
+              <td>🌺 افیون</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>عمومی مخدرات</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">General Anaesthetics</td>
+              <td>🌺 افیون</td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="background:#e0f2fe;color:#0369a1;font-weight:700">🦴 نخاع</td>
+              <td><span class="tag-stim">تحریک</span></td>
+              <td>تشنج پیدا</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Stimulation</td>
+              <td>🌰 کچلہ</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>تشنج دور</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Depression</td>
+              <td>🌺 افیون، 🔥 کافور</td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="background:#eff6ff;color:#1d4ed8;font-weight:700">👁️ حسی اعصاب</td>
+              <td><span class="tag-stim">تحریک</span></td>
+              <td>ادویہ لذّاعہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Irritants</td>
+              <td>🌶️ رائی کا ضماد</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>مسکن/مخدر</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Local Anaesthetics</td>
+              <td>🍃 لفاح، 🌺 افیون</td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="background:#fff7ed;color:#c2410c;font-weight:700">💪 حرکی اعصاب</td>
+              <td><span class="tag-stim">تحریک</span></td>
+              <td>انقباض میں اضافہ</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Motor Stimulation</td>
+              <td>🌰 کچلہ، 🪴 بیش</td>
+            </tr>
+            <tr>
+              <td><span class="tag-dep">تضعیف</span></td>
+              <td>تشنج دور</td>
+              <td style="font-family:'Segoe UI',sans-serif;font-size:0.78rem">Motor Depression</td>
+              <td>🍃 لفاح، 🌺 افیون</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© <span id="year"></span> Accela. All rights reserved</p>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
