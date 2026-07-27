@@ -10,7 +10,8 @@ A static collection of Urdu-language Unani medicine (طب یونانی) educatio
   - `First/`, `Second/`, `Third/`, `Fourth/` — Botanical medicines
   - `Animals/` — Zoological medicines
   - `Minerals/` — Mineral/geological medicines
-- **`Jsons/Mufradaat/`** — JSON data files for medicines, organized by category
+- **`Jsons/Mufradaat/`** — JSON data files for medicines, organized by category (First–Sixth, each file has ~3 advia)
+- **`mufradat-scientific-names.html`** — Master reference: all 178 advia with Urdu names + scientific names, searchable
 
 ## How to Run
 
