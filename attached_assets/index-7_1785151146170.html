@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسالک ادویہ - کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fff9f2;
+      --gold: #c8922a;
+      --gold-light: #e8b84b;
+      --gold-pale: #faecd0;
+      --brown: #6b3f1a;
+      --brown-mid: #8b5e2c;
+      --brown-light: #c49a5a;
+      --teal: #2a7c7c;
+      --teal-light: #3fa8a8;
+      --teal-pale: #d4f0f0;
+      --rose: #c0392b;
+      --rose-pale: #fde8e6;
+      --rose-mid: #e85d4a;
+      --indigo: #3b4fa8;
+      --indigo-pale: #e8ecff;
+      --green: #2e7d4f;
+      --green-pale: #e6f4ec;
+      --purple: #6b3fa0;
+      --purple-pale: #f0e8ff;
+      --text-main: #2c1a0e;
+      --text-mid: #4a3020;
+      --text-light: #7a5c3a;
+      --border: #e2c99a;
+      --shadow: 0 2px 12px rgba(100,60,10,0.10);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 2.15;
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, #3b2a1a 0%, #5c3d1e 50%, #3b2a1a 100%);
+      color: #fff8ee;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .site-header .brand {
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .site-header .subtitle {
+      font-size: 1rem;
+      color: #e8d5b0;
+      opacity: 0.9;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* ===== INTRO CARD ===== */
+    .intro-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--gold);
+    }
+
+    .intro-card p {
+      color: var(--text-mid);
+      font-size: 0.97rem;
+      margin-bottom: 10px;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-label {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .label-main {
+      background: linear-gradient(90deg, #3b2a1a, #6b3f1a);
+      color: var(--gold-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .label-internal {
+      background: var(--teal-pale);
+      color: var(--teal);
+      border-right: 4px solid var(--teal);
+    }
+
+    .label-external {
+      background: var(--rose-pale);
+      color: var(--rose);
+      border-right: 4px solid var(--rose);
+    }
+
+    .label-natural {
+      background: var(--green-pale);
+      color: var(--green);
+      border-right: 4px solid var(--green);
+      font-size: 1.05rem;
+    }
+
+    .label-artificial {
+      background: var(--purple-pale);
+      color: var(--purple);
+      border-right: 4px solid var(--purple);
+      font-size: 1.05rem;
+    }
+
+    /* ===== OVERVIEW TREE ===== */
+    .overview-box {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .overview-title {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--brown);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tree-branch {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .tree-branch.internal {
+      background: var(--teal-pale);
+      border: 1.5px solid var(--teal-light);
+    }
+
+    .tree-branch.external {
+      background: var(--rose-pale);
+      border: 1.5px solid var(--rose-mid);
+    }
+
+    .tree-branch-title {
+      font-size: 1rem;
+      color: var(--teal);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--teal-light);
+    }
+
+    .tree-branch.external .tree-branch-title {
+      color: var(--rose);
+      border-bottom-color: var(--rose-mid);
+    }
+
+    .tree-sub {
+      margin-top: 6px;
+    }
+
+    .tree-sub-title {
+      font-size: 0.88rem;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .tree-branch.external .tree-sub-title {
+      color: var(--rose-mid);
+    }
+
+    .tree-items {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tree-items li {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tree-items li::before {
+      content: "◈";
+      color: var(--gold);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .tree-art-items {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tree-art-items li {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tree-art-items li::before {
+      content: "◈";
+      color: var(--purple);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== ROUTE CARDS ===== */
+    .route-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .route-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .route-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .route-card-body {
+      padding: 14px 18px;
+    }
+
+    .route-title {
+      font-size: 1.05rem;
+      color: var(--brown);
+      flex: 1;
+    }
+
+    .route-english {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .route-desc {
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      margin-bottom: 10px;
+    }
+
+    /* Color themes per route */
+    .rc-mouth .route-card-header { background: linear-gradient(135deg, #fef3e2, #fde8c0); }
+    .rc-mouth .route-icon { background: #f5a623; color: white; }
+
+    .rc-eye .route-card-header { background: linear-gradient(135deg, #e8f4ff, #cce4ff); }
+    .rc-eye .route-icon { background: #3b82f6; color: white; }
+
+    .rc-ear .route-card-header { background: linear-gradient(135deg, #f0ffe8, #d4f5c0); }
+    .rc-ear .route-icon { background: #22c55e; color: white; }
+
+    .rc-nose .route-card-header { background: linear-gradient(135deg, #fce8ff, #f0c8ff); }
+    .rc-nose .route-icon { background: #a855f7; color: white; }
+
+    .rc-resp .route-card-header { background: linear-gradient(135deg, #e8fff8, #b8f0e0); }
+    .rc-resp .route-icon { background: #0d9488; color: white; }
+
+    .rc-anal .route-card-header { background: linear-gradient(135deg, #fff0e8, #ffd4b8); }
+    .rc-anal .route-icon { background: #f97316; color: white; }
+
+    .rc-urethra .route-card-header { background: linear-gradient(135deg, #ffe8e8, #ffc8c8); }
+    .rc-urethra .route-icon { background: #ef4444; color: white; }
+
+    .rc-vagina .route-card-header { background: linear-gradient(135deg, #f8e8ff, #ecc8ff); }
+    .rc-vagina .route-icon { background: #9333ea; color: white; }
+
+    .rc-inject .route-card-header { background: linear-gradient(135deg, #e8eeff, #c8d4ff); }
+    .rc-inject .route-icon { background: #4f46e5; color: white; }
+
+    .rc-ext1 .route-card-header { background: linear-gradient(135deg, #fef9e8, #fdf0c0); }
+    .rc-ext1 .route-icon { background: #ca8a04; color: white; }
+
+    .rc-ext2 .route-card-header { background: linear-gradient(135deg, #fff0f0, #ffd8d8); }
+    .rc-ext2 .route-icon { background: #dc2626; color: white; }
+
+    /* ===== PILLS / TAGS ===== */
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .pill-gold {
+      background: var(--gold-pale);
+      color: var(--brown);
+      border: 1px solid var(--gold);
+    }
+
+    .pill-teal {
+      background: var(--teal-pale);
+      color: var(--teal);
+      border: 1px solid var(--teal-light);
+    }
+
+    .pill-rose {
+      background: var(--rose-pale);
+      color: var(--rose);
+      border: 1px solid var(--rose-mid);
+    }
+
+    .pill-purple {
+      background: var(--purple-pale);
+      color: var(--purple);
+      border: 1px solid #b07ade;
+    }
+
+    .pill-indigo {
+      background: var(--indigo-pale);
+      color: var(--indigo);
+      border: 1px solid #8899dd;
+    }
+
+    /* ===== PRO/CON ===== */
+    .pro-con-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pro-box, .con-box {
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .pro-box {
+      background: var(--green-pale);
+      border: 1px solid #82c9a0;
+    }
+
+    .con-box {
+      background: var(--rose-pale);
+      border: 1px solid #f0a090;
+    }
+
+    .pro-con-title {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed;
+    }
+
+    .pro-box .pro-con-title {
+      color: var(--green);
+      border-bottom-color: #82c9a0;
+    }
+
+    .con-box .pro-con-title {
+      color: var(--rose);
+      border-bottom-color: #f0a090;
+    }
+
+    .pro-con-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .pro-con-list li {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      gap: 6px;
+    }
+
+    .pro-con-list li .mark {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pro-box .mark { color: var(--green); }
+    .con-box .mark { color: var(--rose); }
+
+    /* ===== NOTE BOX ===== */
+    .note-box {
+      background: var(--indigo-pale);
+      border: 1.5px solid #99aaee;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: var(--indigo);
+    }
+
+    .note-box .note-label {
+      font-size: 0.82rem;
+      color: #5566cc;
+      margin-bottom: 3px;
+    }
+
+    /* ===== MNEMONIC BOX ===== */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fffbe8, #fef3c0);
+      border: 2px dashed var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+
+    .mnemonic-title {
+      font-size: 0.9rem;
+      color: var(--brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mnemonic-title .badge {
+      background: var(--gold);
+      color: white;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .mnemonic-key {
+      font-size: 1.05rem;
+      color: var(--brown);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .mnemonic-expansion {
+      list-style: none;
+      padding: 0;
+    }
+
+    .mnemonic-expansion li {
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .mnemonic-expansion li .letter {
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 18px;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th {
+      background: var(--brown);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .compare-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-mid);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: #fef9f2;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ===== QUICK RECALL ===== */
+    .recall-section {
+      margin-top: 30px;
+    }
+
+    .recall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .recall-card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      box-shadow: 0 1px 6px rgba(100,60,10,0.07);
+    }
+
+    .recall-card-title {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .recall-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .recall-card ul li {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      padding: 2px 0;
+      display: flex;
+      gap: 6px;
+    }
+
+    .recall-card ul li::before {
+      content: "▸";
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ===== DIVIDER ===== */
+    .section-divider {
+      border: none;
+      border-top: 2px dashed var(--border);
+      margin: 28px 0;
+    }
+
+    /* ===== NUMBERED BADGE ===== */
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .badge-gold { background: var(--gold); color: white; }
+    .badge-teal { background: var(--teal); color: white; }
+    .badge-rose { background: var(--rose); color: white; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 500px) {
+      html { font-size: 17px; }
+      body { font-size: 18px; }
+
+      .tree-grid { grid-template-columns: 1fr; }
+
+      .pro-con-grid { grid-template-columns: 1fr; }
+
+      .recall-grid { grid-template-columns: 1fr; }
+
+      .route-card-header { flex-wrap: wrap; }
+
+      .compare-table th, .compare-table td {
+        padding: 6px 8px;
+        font-size: 0.9rem;
+      }
+
+      main { padding: 14px 10px 24px; }
+
+      .site-header .brand { font-size: 1.35rem; }
+    }
+
+    @media (min-width: 501px) and (max-width: 768px) {
+      html { font-size: 18px; }
+      body { font-size: 19px; }
+      main { padding: 18px 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <span class="brand">🌿 کلیات ادویہ</span>
+  <span class="subtitle">کلیات ادویہ - آسان فہم و حفظ</span>
+</header>
+
+<main>
+
+  <!-- PAGE TITLE -->
+  <div style="text-align:center; margin-bottom:20px;">
+    <div style="font-size:1.3rem; color:var(--brown); margin-bottom:4px;">مسالک ادویہ</div>
+    <div style="font-size:0.92rem; color:var(--text-light); font-family:'Segoe UI',sans-serif; direction:ltr;">Routes of Drug Administration</div>
+    <div style="width:60px; height:3px; background:var(--gold); margin:10px auto 0; border-radius:2px;"></div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <p>دواؤں کی مختلف اشکال ایک ہی راستے سے نہیں دی جا سکتیں، اس لیے حالات اور ضروریات کے مطابق الگ الگ راستے چنے جاتے ہیں۔</p>
+    <p>دواء کبھی مقامی اثر کے لیے جسم کے باہر، کبھی خون میں پہنچانے کے لیے اندر استعمال کی جاتی ہے۔ طب یونانی میں انجکشن رائج نہیں، اس لیے عام طور پر منھ کا راستہ ہی مستعمل ہے۔</p>
+    <p>بنیادی طور پر دواؤں کے استعمال کے دو اہم راستے ہیں: <span style="color:var(--teal); font-weight:600;">داخلی</span> اور <span style="color:var(--rose); font-weight:600;">خارجی</span>۔</p>
+  </div>
+
+  <!-- OVERVIEW TREE -->
+  <div class="overview-box">
+    <div class="overview-title">📊 مسالک ادویہ — ایک نظر میں</div>
+    <div class="tree-grid">
+
+      <!-- INTERNAL -->
+      <div class="tree-branch internal">
+        <div class="tree-branch-title">🔵 داخلی راستے (Internal)</div>
+        <div class="tree-sub">
+          <div class="tree-sub-title">الف — طبعی (Natural)</div>
+          <ul class="tree-items">
+            <li>منھ (Oral)</li>
+            <li>آنکھ (Ophthalmic)</li>
+            <li>کان (Ear)</li>
+            <li>ناک (Nasal)</li>
+            <li>مجاری تنفس (Respiratory)</li>
+            <li>مقعد (Anal)</li>
+            <li>احلیل (Urethral)</li>
+            <li>مہبل (Vaginal)</li>
+          </ul>
+        </div>
+        <div class="tree-sub" style="margin-top:10px;">
+          <div class="tree-sub-title" style="color:var(--purple);">ب — غیر طبعی (Artificial)</div>
+          <ul class="tree-art-items">
+            <li>انجکشن (Injection)</li>
+            <li>شگاف (Incision)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- EXTERNAL -->
+      <div class="tree-branch external">
+        <div class="tree-branch-title">🔴 خارجی راستے (External)</div>
+        <div class="tree-sub">
+          <div class="tree-sub-title">الف — صرف لگانا</div>
+          <ul class="tree-items">
+            <li>طلاء، ضماد</li>
+            <li>مرہم، قیروطی</li>
+            <li>کبوس، آبزن</li>
+            <li>پاشویہ</li>
+          </ul>
+        </div>
+        <div class="tree-sub" style="margin-top:10px;">
+          <div class="tree-sub-title">ب — لگا کر مالش کرنا</div>
+          <ul class="tree-items">
+            <li>مسوح</li>
+            <li>دلوک</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MNEMONIC FOR NATURAL ROUTES -->
+  <div class="mnemonic-box">
+    <div class="mnemonic-title">
+      🧠 یاد رکھیں — طبعی راستے
+      <span class="badge">Mnemonic</span>
+    </div>
+    <div class="mnemonic-key">" م آ ک ن ت م ا م "</div>
+    <ul class="mnemonic-expansion">
+      <li><span class="letter">م</span> منھ (Oral)</li>
+      <li><span class="letter">آ</span> آنکھ (Ophthalmic)</li>
+      <li><span class="letter">ک</span> کان (Ear)</li>
+      <li><span class="letter">ن</span> ناک (Nasal)</li>
+      <li><span class="letter">ت</span> تنفس / مجاری ہوا (Respiratory)</li>
+      <li><span class="letter">م</span> مقعد (Anal)</li>
+      <li><span class="letter">ا</span> احلیل (Urethral)</li>
+      <li><span class="letter">م</span> مہبل (Vaginal)</li>
+    </ul>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- =================== INTERNAL ROUTES =================== -->
+  <div class="section-label label-internal">🔵 داخلی راستے — Internal Routes</div>
+
+  <div class="section-label label-natural" style="margin-top:0;">🌿 طبعی راستے — Natural Routes</div>
+
+  <!-- 1. MOUTH -->
+  <div class="route-card rc-mouth">
+    <div class="route-card-header">
+      <div class="route-icon">👄</div>
+      <div>
+        <div class="route-title">۱. براہ دہن — منھ کا راستہ</div>
+        <div class="route-english">Oral Route</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        یونانی دواؤں کا سب سے اہم اور زیادہ استعمال ہونے والا راستہ۔ جامد، نیم جامد اور سیال — تینوں طرح کی دوائیں دی جا سکتی ہیں۔ زیادہ تر دوائیں ہضم و جذب ہو کر خون میں پہنچتی ہیں۔
+      </p>
+
+      <div style="margin-bottom:8px; font-size:0.9rem; color:var(--brown);">استعمال ہونے والی اشکال:</div>
+
+      <div style="margin-bottom:6px; font-size:0.85rem; color:var(--text-light);">جامد:</div>
+      <div class="pills-wrap" style="margin-bottom:10px;">
+        <span class="pill pill-gold">قرص</span>
+        <span class="pill pill-gold">حب</span>
+        <span class="pill pill-gold">سفوف</span>
+      </div>
+
+      <div style="margin-bottom:6px; font-size:0.85rem; color:var(--text-light);">نیم جامد:</div>
+      <div class="pills-wrap" style="margin-bottom:10px;">
+        <span class="pill pill-teal">اطریفل</span>
+        <span class="pill pill-teal">خمیرہ</span>
+        <span class="pill pill-teal">جوارش</span>
+        <span class="pill pill-teal">لعوق</span>
+      </div>
+
+      <div style="margin-bottom:6px; font-size:0.85rem; color:var(--text-light);">سیال:</div>
+      <div class="pills-wrap" style="margin-bottom:12px;">
+        <span class="pill pill-indigo">شربت</span>
+        <span class="pill pill-indigo">سکنجبین</span>
+        <span class="pill pill-indigo">عرق</span>
+      </div>
+
+      <div class="mnemonic-box" style="margin:10px 0;">
+        <div class="mnemonic-title">🧠 جامد اشکال یاد کریں <span class="badge">Mnemonic</span></div>
+        <div class="mnemonic-key">"قَ حَ سَ" = قرص، حب، سفوف</div>
+        <div style="font-size:0.83rem; color:var(--text-light); margin-top:4px;">سوچیں: "قَہقہہ سنو" — ق ح س</div>
+      </div>
+
+      <div class="pro-con-grid">
+        <div class="pro-box">
+          <div class="pro-con-title">✅ فوائد</div>
+          <ul class="pro-con-list">
+            <li><span class="mark">✔</span> محفوظ ترین راستہ</li>
+            <li><span class="mark">✔</span> طریقہ آسان</li>
+            <li><span class="mark">✔</span> مریض خود لے سکتا ہے</li>
+            <li><span class="mark">✔</span> تکلیف نہیں ہوتی</li>
+            <li><span class="mark">✔</span> تینوں اشکال قابل استعمال</li>
+          </ul>
+        </div>
+        <div class="con-box">
+          <div class="pro-con-title">❌ حدود / نقصانات</div>
+          <ul class="pro-con-list">
+            <li><span class="mark">✘</span> ایمرجنسی میں کارگر نہیں</li>
+            <li><span class="mark">✘</span> بیہوش مریض میں ناممکن</li>
+            <li><span class="mark">✘</span> قے کی حالت میں بیکار</li>
+            <li><span class="mark">✘</span> تلخ دوا مشکل ہوتی ہے</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. EYE -->
+  <div class="route-card rc-eye">
+    <div class="route-card-header">
+      <div class="route-icon">👁️</div>
+      <div>
+        <div class="route-title">۲. براہ چشم — آنکھ کا راستہ</div>
+        <div class="route-english">Ophthalmic Route</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        آنکھ میں عام طور پر سیال دوائیں استعمال کی جاتی ہیں۔ اثرات مقامی ہوتے ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap">
+        <span class="pill pill-indigo">سیال / قطرے</span>
+        <span class="pill pill-gold">مرہم</span>
+        <span class="pill pill-teal">سفوف (بطور سرمہ)</span>
+        <span class="pill pill-rose">شیاف</span>
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <div class="note-label">📌 یاد رہے</div>
+        اثر صرف مقامی — یعنی آنکھ تک محدود۔
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. EAR -->
+  <div class="route-card rc-ear">
+    <div class="route-card-header">
+      <div class="route-icon">👂</div>
+      <div>
+        <div class="route-title">۳. براہ اذن — کان کا راستہ</div>
+        <div class="route-english">Ear Passage</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        کان میں دی جانے والی دوائیں غشاء طبلی (Tympanic Membrane) تک پہنچتی ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap">
+        <span class="pill pill-teal">قطور (Drops)</span>
+        <span class="pill pill-gold">مرہم</span>
+        <span class="pill pill-rose">شیاف</span>
+        <span class="pill pill-indigo">فتیلہ</span>
+        <span class="pill pill-purple">پچکاری</span>
+        <span class="pill pill-gold">سکوب</span>
+      </div>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnemonic-title">🧠 کان کی اشکال <span class="badge">Mnemonic</span></div>
+        <div class="mnemonic-key">"قَ مَ شَ فَ پَ سَ"</div>
+        <ul class="mnemonic-expansion">
+          <li><span class="letter">ق</span> قطور</li>
+          <li><span class="letter">م</span> مرہم</li>
+          <li><span class="letter">ش</span> شیاف</li>
+          <li><span class="letter">ف</span> فتیلہ</li>
+          <li><span class="letter">پ</span> پچکاری</li>
+          <li><span class="letter">س</span> سکوب</li>
+        </ul>
+        <div style="font-size:0.82rem; color:var(--text-light); margin-top:5px;">جملہ: "قمر شفق پس"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. NOSE -->
+  <div class="route-card rc-nose">
+    <div class="route-card-header">
+      <div class="route-icon">👃</div>
+      <div>
+        <div class="route-title">۴. براہ انف — ناک کا راستہ</div>
+        <div class="route-english">Nasal Passage</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        بخاری دواؤں کے لیے جن کا اثر پھیپھڑوں تک مطلوب ہو۔ ساتھ ہی مقامی اشکال بھی استعمال ہوتی ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap">
+        <span class="pill pill-purple">مرہم</span>
+        <span class="pill pill-gold">سعوط</span>
+        <span class="pill pill-teal">نشوق</span>
+        <span class="pill pill-indigo">قطور</span>
+        <span class="pill pill-rose">زروق</span>
+      </div>
+      <div class="mnemonic-box" style="margin-top:10px;">
+        <div class="mnemonic-title">🧠 ناک کی اشکال <span class="badge">Mnemonic</span></div>
+        <div class="mnemonic-key">"م س ن ق ز"</div>
+        <div style="font-size:0.83rem; color:var(--text-light);">جملہ: <span style="color:var(--brown);">"مَیں سنو ناک قرار زندہ"</span> — م،س،ن،ق،ز</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. RESPIRATORY -->
+  <div class="route-card rc-resp">
+    <div class="route-card-header">
+      <div class="route-icon">🫁</div>
+      <div>
+        <div class="route-title">۵. براہ مجاری تنفس — سانس کا راستہ</div>
+        <div class="route-english">Respiratory Passage</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        ناک کے دہانے سے الویولی (Alveoli) تک کا پورا راستہ۔ بخاری اور رقیق خوشبودار دوائیں اس راستے سے استعمال ہوتی ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap" style="margin-bottom:10px;">
+        <span class="pill pill-teal">لخلخہ</span>
+        <span class="pill pill-teal">شموم</span>
+      </div>
+      <div class="note-box">
+        <div class="note-label">📌 اہم نکات</div>
+        <ul style="list-style:none; padding:0;">
+          <li style="font-size:0.87rem; padding:2px 0;">▸ حلق تک: نیم جامد اور سیال دوائیں دی جا سکتی ہیں</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ نچلے راستے (LRT) میں: صرف بخاری دوائیں</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ پھیپھڑوں کی بڑی سطح سے تیزی سے جذب ہوتی ہیں</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ طب جدید میں بے ہوشی کے لیے سب سے زیادہ اسی راستے کا انتخاب</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ سانس کے ساتھ دواء باہر بھی آ جاتی ہے (فائدہ)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ANAL -->
+  <div class="route-card rc-anal">
+    <div class="route-card-header">
+      <div class="route-icon">💊</div>
+      <div>
+        <div class="route-title">۶. براہ مبرز — مقعد کا راستہ</div>
+        <div class="route-english">Anal Route</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        دوسرا بڑا اندرونی راستہ۔ خاص ضرورت یا مجبوری میں منتخب کیا جاتا ہے۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">کب استعمال؟</div>
+      <ul style="list-style:none; padding:0; margin-bottom:12px;">
+        <li style="font-size:0.87rem; color:var(--text-mid); padding:3px 0; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--gold); flex-shrink:0;">۱.</span> منھ سے دینا مشکل ہو (حلق کا کینسر، خناق)</li>
+        <li style="font-size:0.87rem; color:var(--text-mid); padding:3px 0; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--gold); flex-shrink:0;">۲.</span> مسلسل قے کی حالت</li>
+        <li style="font-size:0.87rem; color:var(--text-mid); padding:3px 0; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--gold); flex-shrink:0;">۳.</span> آنتوں کی صفائی — قبض یا آپریشن</li>
+        <li style="font-size:0.87rem; color:var(--text-mid); padding:3px 0; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--gold); flex-shrink:0;">۴.</span> مقامی طور پر آنتوں میں اثر مطلوب ہو</li>
+        <li style="font-size:0.87rem; color:var(--text-mid); padding:3px 0; display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--gold); flex-shrink:0;">۵.</span> درد زہ بڑھانے کے لیے رحم تک دواء</li>
+      </ul>
+
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap" style="margin-bottom:12px;">
+        <span class="pill pill-gold">حمول</span>
+        <span class="pill pill-teal">شیاف</span>
+        <span class="pill pill-rose">حقنہ</span>
+        <span class="pill pill-indigo">ذرور</span>
+      </div>
+
+      <div class="pro-con-grid">
+        <div class="pro-box">
+          <div class="pro-con-title">✅ فوائد</div>
+          <ul class="pro-con-list">
+            <li><span class="mark">✔</span> مخرش دوا خراش نہیں کرتی</li>
+            <li><span class="mark">✔</span> اثر کبھی منھ سے تیز</li>
+            <li><span class="mark">✔</span> مضر اثرات سے بچاؤ</li>
+          </ul>
+        </div>
+        <div class="con-box">
+          <div class="pro-con-title">❌ حدود</div>
+          <ul class="pro-con-list">
+            <li><span class="mark">✘</span> سماجی طور پر ناپسندیدہ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. URETHRA -->
+  <div class="route-card rc-urethra">
+    <div class="route-card-header">
+      <div class="route-icon">🔬</div>
+      <div>
+        <div class="route-title">۷. براہ احلیل — پیشاب کی نالی</div>
+        <div class="route-english">Urethral Passage</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        احلیل، مثانہ اور حالبین کے امراض جیسے سوزاک، ورم مثانہ، قروح مثانہ میں دوائیں مقامی طور پر زیادہ بہتر کام کرتی ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">طریقہ:</div>
+      <div class="pills-wrap">
+        <span class="pill pill-rose">سیال دواء</span>
+        <span class="pill pill-indigo">بذریعہ پچکاری</span>
+        <span class="pill pill-teal">مثانے تک</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. VAGINA -->
+  <div class="route-card rc-vagina">
+    <div class="route-card-header">
+      <div class="route-icon">🏥</div>
+      <div>
+        <div class="route-title">۸. براہ مہبل — مہبل کا راستہ</div>
+        <div class="route-english">Vaginal Passage</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        مہبل کے بعض امراض میں دوائیں مقامی طور پر زیادہ اچھا کام کرتی ہیں۔
+      </p>
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:6px;">اشکال:</div>
+      <div class="pills-wrap">
+        <span class="pill pill-purple">حمول</span>
+        <span class="pill pill-rose">فرزجہ</span>
+        <span class="pill pill-gold">قرص</span>
+        <span class="pill pill-teal">مرہم</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIFICIAL ROUTES -->
+  <div class="section-label label-artificial" style="margin-top:24px;">⚗️ غیر طبعی راستے — Artificial Routes</div>
+
+  <div class="route-card rc-inject">
+    <div class="route-card-header">
+      <div class="route-icon">💉</div>
+      <div>
+        <div class="route-title">انجکشن اور شگاف</div>
+        <div class="route-english">Injection / Incision</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">
+        جلد میں مصنوعی سوراخ کر کے دواء کو پہنچایا جاتا ہے۔ طب جدید میں بہت کثرت سے رائج۔ طب یونانی کے لیے غیر طبعی ہے۔
+      </p>
+
+      <div style="font-size:0.9rem; color:var(--brown); margin-bottom:8px;">انجکشن کی اقسام:</div>
+      <table class="compare-table" style="margin-bottom:12px;">
+        <tr>
+          <th>اختصار</th>
+          <th>مقام</th>
+        </tr>
+        <tr>
+          <td style="font-family:'Segoe UI', sans-serif; direction:ltr; text-align:left;">S.C (Sub-cutaneous)</td>
+          <td>نسیج تحت الجلد (جلد کے نیچے)</td>
+        </tr>
+        <tr>
+          <td style="font-family:'Segoe UI', sans-serif; direction:ltr; text-align:left;">I.M (Intra-muscular)</td>
+          <td>عضلات میں</td>
+        </tr>
+        <tr>
+          <td style="font-family:'Segoe UI', sans-serif; direction:ltr; text-align:left;">I.V (Intra-venous)</td>
+          <td>عروق (رگوں) میں</td>
+        </tr>
+      </table>
+
+      <div class="note-box">
+        <div class="note-label">📌 اہم بات</div>
+        <ul style="list-style:none; padding:0;">
+          <li style="font-size:0.87rem; padding:2px 0;">▸ اس راستے سے چند سیکنڈوں میں دواء مقام مرض تک پہنچ جاتی ہے</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ قدیم زمانے میں جلد میں شگاف دے کر دوائیں رکھی جاتی تھیں</li>
+          <li style="font-size:0.87rem; padding:2px 0;">▸ آج بھی Pellet Implantation اور Dermojet جیسی صورتیں رائج ہیں</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- =================== EXTERNAL ROUTES =================== -->
+  <div class="section-label label-external">🔴 خارجی راستے — External Routes</div>
+
+  <p style="font-size:0.93rem; color:var(--text-mid); margin-bottom:14px; padding:0 4px;">
+    وہ تمام دوائیں جو جلد پر استعمال کی جاتی ہیں — ادویہ خارجیہ کہلاتی ہیں۔ ان کے اثرات یا تو جلد تک محدود ہوتے ہیں یا کچھ جلد کے نیچے بھی جا سکتے ہیں۔
+  </p>
+
+  <!-- EXTERNAL 1 -->
+  <div class="route-card rc-ext1">
+    <div class="route-card-header">
+      <div class="route-icon">🧴</div>
+      <div>
+        <div class="route-title">الف — صرف جلد پر لگانا</div>
+        <div class="route-english">Application Only</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">دواء کو جلد پر لگا دیا جائے، مالش نہ کی جائے۔</p>
+      <div class="pills-wrap">
+        <span class="pill pill-gold">طلاء</span>
+        <span class="pill pill-gold">ضماد</span>
+        <span class="pill pill-gold">مرہم</span>
+        <span class="pill pill-gold">قیروطی</span>
+        <span class="pill pill-gold">کبوس</span>
+        <span class="pill pill-gold">آبزن</span>
+        <span class="pill pill-gold">پاشویہ</span>
+      </div>
+      <div class="mnemonic-box" style="margin-top:12px;">
+        <div class="mnemonic-title">🧠 صرف لگانا — اشکال <span class="badge">Mnemonic</span></div>
+        <div class="mnemonic-key">"طَ ضَ مَ قَ کَ آ پَ"</div>
+        <div style="font-size:0.83rem; color:var(--text-light);">جملہ: <span style="color:var(--brown);">"طبیب ضرور مرہم قطعی کرے آج پاک"</span></div>
+        <div style="font-size:0.82rem; color:var(--text-light); margin-top:3px;">ط، ض، م، ق، ک، آ، پ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTERNAL 2 -->
+  <div class="route-card rc-ext2">
+    <div class="route-card-header">
+      <div class="route-icon">🤲</div>
+      <div>
+        <div class="route-title">ب — جلد پر لگا کر مالش کرنا</div>
+        <div class="route-english">Application with Rubbing</div>
+      </div>
+    </div>
+    <div class="route-card-body">
+      <p class="route-desc">دواء لگانے کے بعد مالش کی جائے تاکہ اثر گہرا ہو۔</p>
+      <div class="pills-wrap">
+        <span class="pill pill-rose">مسوح</span>
+        <span class="pill pill-rose">دلوک</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- =================== COMPARISON TABLE =================== -->
+  <div style="font-size:1.1rem; color:var(--brown); margin-bottom:14px; padding:10px 16px; background:var(--gold-pale); border-radius:var(--radius-sm); border-right:4px solid var(--gold);">
+    📋 داخلی بمقابلہ خارجی — فرق ایک نظر میں
+  </div>
+
+  <div style="overflow-x:auto; border-radius:var(--radius-sm); box-shadow:var(--shadow);">
+    <table class="compare-table">
+      <tr>
+        <th>پہلو</th>
+        <th>داخلی راستے</th>
+        <th>خارجی راستے</th>
+      </tr>
+      <tr>
+        <td>جگہ</td>
+        <td>جسم کے اندر</td>
+        <td>جسم کی باہری سطح</td>
+      </tr>
+      <tr>
+        <td>اثر</td>
+        <td>مقامی یا عمومی (systemic)</td>
+        <td>زیادہ تر مقامی</td>
+      </tr>
+      <tr>
+        <td>خون میں</td>
+        <td>زیادہ تر پہنچتی ہیں</td>
+        <td>کچھ جذب ہو سکتی ہیں</td>
+      </tr>
+      <tr>
+        <td>مثالیں</td>
+        <td>منھ، کان، ناک، مقعد</td>
+        <td>طلاء، مرہم، مسوح</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- =================== QUICK RECALL =================== -->
+  <div class="recall-section">
+    <div style="font-size:1.1rem; color:var(--brown); margin-bottom:4px; padding:10px 16px; background:var(--gold-pale); border-radius:var(--radius-sm); border-right:4px solid var(--gold);">
+      ⚡ فوری یاد دہانی
+    </div>
+
+    <div class="recall-grid" style="margin-top:14px;">
+
+      <div class="recall-card">
+        <div class="recall-card-title">👁️ آنکھ، کان، ناک، مہبل</div>
+        <ul>
+          <li>اثر — مقامی</li>
+          <li>قطور تینوں میں مشترک</li>
+          <li>شیاف — آنکھ، کان، مقعد میں</li>
+        </ul>
+      </div>
+
+      <div class="recall-card">
+        <div class="recall-card-title">🫁 مجاری تنفس</div>
+        <ul>
+          <li>لخلخہ اور شموم</li>
+          <li>بخاری دوائیں LRT میں</li>
+          <li>بے ہوشی کے لیے مستعمل</li>
+        </ul>
+      </div>
+
+      <div class="recall-card">
+        <div class="recall-card-title">💊 مقعد — خاص صورتیں</div>
+        <ul>
+          <li>قے، کینسر، قبض</li>
+          <li>مقامی اثر، درد زہ</li>
+          <li>حمول، شیاف، حقنہ، ذرور</li>
+        </ul>
+      </div>
+
+      <div class="recall-card">
+        <div class="recall-card-title">💉 غیر طبعی راستے</div>
+        <ul>
+          <li>SC، IM، IV</li>
+          <li>چند سیکنڈ میں اثر</li>
+          <li>طب یونانی میں کم رائج</li>
+        </ul>
+      </div>
+
+      <div class="recall-card">
+        <div class="recall-card-title">🧴 خارجی — صرف لگانا</div>
+        <ul>
+          <li>طلاء، ضماد، مرہم</li>
+          <li>قیروطی، کبوس</li>
+          <li>آبزن، پاشویہ</li>
+        </ul>
+      </div>
+
+      <div class="recall-card">
+        <div class="recall-card-title">🤲 خارجی — مالش کے ساتھ</div>
+        <ul>
+          <li>مسوح</li>
+          <li>دلوک</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- FINAL NOTE -->
+  <div style="background:linear-gradient(135deg,#3b2a1a,#5c3d1e); color:#fef3d0; border-radius:var(--radius); padding:18px 18px; text-align:center;">
+    <div style="font-size:1rem; margin-bottom:8px; color:var(--gold-light);">🌟 اصول یاد رکھیں</div>
+    <p style="font-size:0.9rem; line-height:2.2; color:#f0ddb0;">
+      دواء کا راستہ — دواء کی شکل، بیماری کی نوعیت، مطلوبہ اثر اور مریض کی حالت دیکھ کر چنا جاتا ہے۔
+      <br />
+      طب یونانی کا سب سے اہم راستہ — منھ (Oral) ہے۔
+    </p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
