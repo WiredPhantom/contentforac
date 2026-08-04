@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>تریاقات سموم - کلیات ادویہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F1;
+    --surface:#FFFFFF;
+    --surface-2:#F3EDE3;
+    --text:#332C25;
+    --muted:#7A6F62;
+    --line:#E4D9C8;
+    --accent:#5B3A29;
+    --accent-2:#8B5E3C;
+
+    --mech:#2F6690;
+    --mech-bg:#E9F1F6;
+    --mech-bg-2:#DCEAF1;
+
+    --chem:#B4552E;
+    --chem-bg:#FBEDE4;
+    --chem-bg-2:#F6DFCC;
+
+    --pharm:#6A4C93;
+    --pharm-bg:#F0EAF7;
+    --pharm-bg-2:#E4D7F0;
+
+    --mnemonic-bg:#FFF6DE;
+    --mnemonic-line:#E9D48C;
+  }
+
+  *{box-sizing:border-box;}
+  html{scrollbar-width:none;-ms-overflow-style:none;}
+  html::-webkit-scrollbar{width:0;height:0;display:none;}
+  body{scrollbar-width:none;}
+  body::-webkit-scrollbar{width:0;height:0;display:none;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;
+    line-height:2.15;
+    font-size:17px;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 16px 10px;
+  }
+
+  /* ===== Header ===== */
+  header{
+    background:var(--surface);
+    border-bottom:2px solid var(--line);
+    padding:16px 16px 14px;
+    text-align:center;
+  }
+  header .title{
+    font-size:1.5em;
+    font-weight:700;
+    color:var(--accent);
+    margin:0;
+  }
+  header .subtitle{
+    font-size:0.85em;
+    color:var(--muted);
+    margin:4px 0 0;
+    font-family:'Noto Naskh Arabic',serif;
+    letter-spacing:0.3px;
+  }
+
+  /* ===== Section blocks ===== */
+  section{
+    margin-top:22px;
+  }
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .section-num{
+    flex:none;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.95em;
+    font-family:'Noto Naskh Arabic',serif;
+  }
+  .section-title{
+    font-size:1.25em;
+    font-weight:700;
+    color:var(--accent);
+    margin:0;
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .card + .card{margin-top:12px;}
+
+  p{margin:0 0 10px;}
+  p:last-child{margin-bottom:0;}
+
+  .eng{
+    font-family:'Noto Naskh Arabic',serif;
+    direction:ltr;
+    display:block;
+    background:var(--surface-2);
+    border-right:4px solid var(--accent-2);
+    padding:8px 12px;
+    margin:8px 0;
+    border-radius:6px;
+    font-size:0.9em;
+    color:var(--muted);
+    text-align:left;
+  }
+
+  .label{
+    display:inline-block;
+    font-size:0.85em;
+    color:var(--accent-2);
+    font-family:'Noto Naskh Arabic',serif;
+    margin-bottom:4px;
+  }
+
+  /* ===== Comparison table ===== */
+  .table-scroll{
+    width:100%;
+  }
+  table.compare{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    table-layout:fixed;
+  }
+  table.compare caption{
+    text-align:right;
+    padding:10px 12px;
+    font-size:0.85em;
+    color:var(--muted);
+    font-family:'Noto Naskh Arabic',serif;
+    background:var(--surface-2);
+  }
+  table.compare th, table.compare td{
+    border:1px solid var(--line);
+    padding:9px 8px;
+    font-size:0.85em;
+    text-align:center;
+    vertical-align:middle;
+    word-wrap:break-word;
+  }
+  table.compare thead th{
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    font-size:0.88em;
+  }
+  table.compare tbody tr:nth-child(1) td:first-child{color:var(--mech); font-weight:700;}
+  table.compare tbody tr:nth-child(2) td:first-child{color:var(--chem); font-weight:700;}
+  table.compare tbody tr:nth-child(3) td:first-child{color:var(--pharm); font-weight:700;}
+  table.compare tbody tr:nth-child(1){background:var(--mech-bg);}
+  table.compare tbody tr:nth-child(2){background:var(--chem-bg);}
+  table.compare tbody tr:nth-child(3){background:var(--pharm-bg);}
+
+  /* ===== Definition highlight boxes ===== */
+  .def-box{
+    background:var(--surface-2);
+    border:1px dashed var(--accent-2);
+    border-radius:10px;
+    padding:12px 14px;
+    margin:10px 0;
+    font-size:0.98em;
+  }
+  .def-box .tag{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-size:0.75em;
+    padding:2px 10px;
+    border-radius:20px;
+    margin-bottom:6px;
+    font-family:'Noto Naskh Arabic',serif;
+  }
+
+  /* ===== Mnemonic boxes (only for examples) ===== */
+  .mnemonic{
+    background:var(--mnemonic-bg);
+    border:1px solid var(--mnemonic-line);
+    border-radius:10px;
+    padding:10px 14px;
+    margin-top:10px;
+    font-size:0.95em;
+  }
+  .mnemonic .m-tag{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#8A6D1D;
+    font-size:0.8em;
+    font-family:'Noto Naskh Arabic',serif;
+    margin-bottom:4px;
+  }
+  .mnemonic p{margin:0;}
+
+  /* ===== Poison vs Medicine scale (signature visual) ===== */
+  .scale-box{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+  }
+  .scale-line{
+    position:relative;
+    height:10px;
+    border-radius:6px;
+    margin:8px 6px 10px;
+    background:linear-gradient(to left, #2F6690, #B4552E);
+  }
+  .scale-ticks{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    padding:0 2px;
+    margin-bottom:8px;
+  }
+  .scale-ticks span{
+    flex:1;
+    font-size:0.72em;
+    color:var(--muted);
+    font-family:'Noto Naskh Arabic',serif;
+    line-height:1.4;
+  }
+  .scale-ticks .tick-right{text-align:right;}
+  .scale-ticks .tick-left{text-align:left;}
+  .scale-labels{
+    display:flex;
+    justify-content:space-between;
+    margin-top:6px;
+    font-size:0.85em;
+    font-weight:700;
+  }
+  .scale-labels .s1{color:var(--mech);}
+  .scale-labels .s2{color:var(--chem);}
+  .scale-note{
+    margin-top:14px;
+    font-size:0.9em;
+    color:var(--muted);
+  }
+
+  /* ===== Mechanism cards ===== */
+  .mech-card{border-right:5px solid var(--mech); background:var(--mech-bg);}
+  .chem-card{border-right:5px solid var(--chem); background:var(--chem-bg);}
+  .pharm-card{border-right:5px solid var(--pharm); background:var(--pharm-bg);}
+  .mech-card, .chem-card, .pharm-card{
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .mech-title{color:var(--mech);}
+  .chem-title{color:var(--chem);}
+  .pharm-title{color:var(--pharm);}
+  .mtitle{
+    font-size:1.05em;
+    font-weight:700;
+    margin:0 0 6px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mtitle .eng-small{
+    font-size:0.7em;
+    font-family:'Noto Naskh Arabic',serif;
+    direction:ltr;
+    color:var(--muted);
+    font-weight:400;
+  }
+  .example-line{
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed var(--line);
+    font-size:0.95em;
+  }
+  .example-line .lbl{
+    font-size:0.8em;
+    font-family:'Noto Naskh Arabic',serif;
+    color:var(--muted);
+  }
+
+  /* ===== Tree diagram ===== */
+  .tree-box{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 16px;
+    text-align:center;
+  }
+  .tree-root{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    padding:8px 22px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:1.05em;
+  }
+  .tree-connector{
+    height:18px;
+    border-right:2px solid var(--line);
+    width:1px;
+    margin:0 auto;
+  }
+  .tree-branches{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    position:relative;
+    padding-top:6px;
+    border-top:2px solid var(--line);
+    margin-top:0;
+  }
+  .tree-node{
+    flex:1;
+    min-width:100px;
+    max-width:150px;
+    padding:10px 6px;
+    border-radius:8px;
+    font-size:0.82em;
+    font-weight:700;
+    margin-top:14px;
+  }
+  .tree-node.n1{background:var(--mech-bg-2); color:var(--mech); border:1px solid var(--mech);}
+  .tree-node.n2{background:var(--chem-bg-2); color:var(--chem); border:1px solid var(--chem);}
+  .tree-node.n3{background:var(--pharm-bg-2); color:var(--pharm); border:1px solid var(--pharm);}
+
+  /* ===== Recap / summary ===== */
+  .recap{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .recap ul{
+    margin:0;
+    padding-right:20px;
+  }
+  .recap li{
+    margin-bottom:8px;
+    font-size:0.95em;
+  }
+
+  .footer {
+    background: #2d3748;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+  }
+  .footer p{margin:0;}
+
+  @media (min-width:600px){
+    body{font-size:18px;}
+    header .title{font-size:1.7em;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="title">🌿 کلیات ادویہ</p>
+  <p class="subtitle">کلیات ادویہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="wrap">
+
+  <!-- Comparison table right after header -->
+  <section>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption>تریاقات کی تین اقسام - ایک نظر میں</caption>
+        <thead>
+          <tr>
+            <th>قسم</th>
+            <th>طریقہ عمل</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>آلیاتی</td>
+            <td>موجودگی سے سموم کا انجذاب روکے</td>
+            <td>سنکھیا پر گھی</td>
+          </tr>
+          <tr>
+            <td>کیمیائی</td>
+            <td>سمی جزو سے مل کر ترکیب بدل دے</td>
+            <td>شورہ پر تیزاب</td>
+          </tr>
+          <tr>
+            <td>فعلیاتی</td>
+            <td>سم کے اثر کے مخالف اثر پیدا کرے</td>
+            <td>مارفین پر کیفین</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 1: Poison -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۱</span>
+      <p class="section-title">زہر / سم</p>
+    </div>
+    <div class="card">
+      <div class="def-box">
+        <span class="tag">تعریف</span>
+        <p>زہر وہ چیز ہے جو اعضاء کی ساخت میں اس قسم کا خلل پیدا کر دے جس سے موت واقع ہونے کے امکانات ہوں، یا کم از کم جسمانی صحت میں خطرناک حد تک تغیر واقع ہو جائے۔</p>
+      </div>
+      <span class="eng">"Any substance, which, when introduced in the living organism tends to destroy its life or impairs its health"</span>
+      <span class="eng">"A substance which, when administered, inhaled or swallowed, is capable of acting deleteriously on the body"</span>
+    </div>
+  </section>
+
+  <!-- 2: Poisonous Drugs -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۲</span>
+      <p class="section-title">سمی ادویہ</p>
+    </div>
+    <div class="card">
+      <p>وہ اشیاء جو اپنی شدید درجہ کی گرم یا سرد کیفیات کی وجہ سے جسمانی انسجہ و خلیات میں اس حد تک فساد پیدا کر دیتی ہیں کہ نتیجہ ہلاکت تک پہنچ سکتا ہے۔</p>
+      <p><span class="label">مثالیں:</span> سنکھیا، افیون، بیش، دھتورہ، کچلہ</p>
+
+      <div class="mnemonic">
+        <div class="m-tag">🧠 یاد رکھنے کا آسان طریقہ</div>
+        <p>ہر مثال کا پہلا حرف لے لیں: <b style="font-weight:700;">سا</b>نکھیا، <b style="font-weight:700;">اَ</b>فیون، <b style="font-weight:700;">بی</b>ش، <b style="font-weight:700;">دھ</b>تورہ، <b style="font-weight:700;">کچ</b>لہ — مل کر بنے: "سا-اَ-بی-دھ-کچ" — اسے ایک لفظ کی طرح ذہن میں دہرائیں، پانچوں نام خود بخود یاد آ جائیں گے۔</p>
+      </div>
+
+      <p style="margin-top:12px;">احتیاط کے ساتھ استعمال کی جائیں تو یہی سمی ادویہ بہترین دواء کا کام بھی دے سکتی ہیں۔ زہر اور دوا کے درمیان کوئی مستقل حد فاصل نہیں - فرق صرف مقدار اور استعمال کے مقصد کا ہے۔</p>
+    </div>
+  </section>
+
+  <!-- Signature visual: poison vs medicine scale -->
+  <section>
+    <div class="scale-box">
+      <p class="label" style="margin-bottom:8px;">زہر اور دوا میں حقیقی فرق</p>
+      <div class="scale-ticks">
+        <span class="tick-right">زیادہ مقدار = زہر</span>
+        <span class="tick-left">کم مقدار = دوا</span>
+      </div>
+      <div class="scale-line"></div>
+      <div class="scale-labels">
+        <span class="s2">سمی دوا</span>
+        <span class="s1">مفید دوا</span>
+      </div>
+      <p class="scale-note">اصل فرق مقدار اور نیت کا ہے: مارنے کے لیے استعمال ہو تو زہر، زندگی بچانے کے لیے استعمال ہو تو دواء۔</p>
+    </div>
+  </section>
+
+  <!-- 3: Absolute Poison -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۳</span>
+      <p class="section-title">سم مطلق</p>
+    </div>
+    <div class="card">
+      <p>وہ اشیاء جو اپنی صورت نوعیہ سے جسمانی انسجہ و خلیات میں اس قسم کی توڑ پھوڑ اور فساد پیدا کریں کہ نتیجہ ہمیشہ ہلاکت ہو۔</p>
+      <p><span class="label">مثال:</span> پوٹاشیم سائینائیڈ (یونانی ادویہ میں سم مطلق کی کوئی مثال موجود نہیں)</p>
+      <p>یہ تنفسی انزائم کو برباد کر دیتا ہے جو خلیات میں آکسیجن کے استعمال کا ذمہ دار ہوتا ہے۔ چونکہ سم مطلق کم سے کم مقدار میں بھی کوئی دوائی افادیت نہیں رکھتا اور ہر حالت میں مہلک ہے، اس لیے اسے ادویہ کی بحث سے خارج رکھا جاتا ہے۔</p>
+    </div>
+  </section>
+
+  <!-- 4: Antidote definition -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۴</span>
+      <p class="section-title">تریاق / فاد زہر</p>
+    </div>
+    <div class="card">
+      <div class="def-box">
+        <span class="tag">تعریف</span>
+        <p>وہ مخصوص دوائیں (مفرد یا مرکب) جو مخصوص سمی مواد سے مل کر باہم فعل و انفعال کے بعد، یا بالواسطہ اثر انداز ہو کر، سمی مواد کے عمل کو کم یا ختم کر دیں - یا زہر سے پیدا شدہ علامات کو کم یا ختم کر دیں - تریاق کہلاتی ہیں۔</p>
+      </div>
+      <span class="eng">"A substance that counteracts a poison"</span>
+      <span class="eng">"Antidotes are remedies which counteract the effects of poison."</span>
+      <p style="margin-top:10px;"><span class="label">فاد زہر <span style="direction:ltr; display:inline-block; font-family:'Noto Naskh Arabic',serif; font-size:0.85em; color:var(--muted);">(Faad-e-Zahr)</span>:</span> مفرد تریاقی ادویہ کے لیے استعمال ہونے والی اصطلاح، جیسے جدوار، زہر مہرہ، حب الغار۔</p>
+      <p><span class="label">مرکب تریاقات:</span> تریاق اربعہ، تریاق فاروق، تریاق ثمانیہ۔</p>
+    </div>
+  </section>
+
+  <!-- 5: Mechanism of Action -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۵</span>
+      <p class="section-title">تریاقات کی نوعیت عمل</p>
+    </div>
+
+    <p style="margin-bottom:14px; font-size:0.95em; color:var(--muted);">اگر سم کی نوعیت معلوم ہو تو اس کا تریاق بھی معلوم ہو جاتا ہے، کیونکہ تریاق ہمیشہ سم کے مخالف کام کرتا ہے۔ اسی اصول پر تریاقات کی تین قسمیں ہیں:</p>
+
+    <div class="mech-card">
+      <p class="mtitle mech-title">① تریاقات آلیاتی <span class="eng-small">Physical / Mechanical</span></p>
+      <p>وہ تریاقات جو محض اپنی موجودگی سے سموم کے انجذاب کو روک دیتے ہیں - نہ کوئی کیمیائی عمل، نہ مخالف اثر، صرف رکاوٹ۔</p>
+      <div class="example-line">
+        <span class="lbl">مثالیں:</span> سنکھیا کھانے والے کو گھی پلا دینا (گھی سنکھیا کے انجذاب میں رکاوٹ ڈالتا ہے)۔ کوئلہ کچلہ کے الکلائیڈ (Strychnine) کو اپنے اندر جذب کر لیتا ہے۔ مزلقات غشاء مخاطی پر پرت بنا کر زہر کو جذب ہونے سے روکتے ہیں۔
+      </div>
+      <div class="mnemonic">
+        <div class="m-tag">🧠 یاد رکھنے کا آسان طریقہ</div>
+        <p>"گھی سنکھیا کو ڈھانپے، کوئلہ کچلہ کو باندھے" - دونوں مثالیں ایک ہی انداز میں کام کرتی ہیں: زہر کو جسم میں جذب ہونے سے پہلے ہی روک لینا۔</p>
+      </div>
+    </div>
+
+    <div class="chem-card">
+      <p class="mtitle chem-title">② تریاقات کیمیائی <span class="eng-small">Chemical</span></p>
+      <p>وہ تریاقات جو سمی اجزاء سے مل کر ان کی ترکیب و ترتیب بدل کر انہیں بے اثر بنا دیتے ہیں۔</p>
+      <div class="example-line">
+        <span class="lbl">مثال:</span> شورہ تیزابی مواد سے مل کر بے اثر بن جاتا ہے - یعنی اگر سمی مواد شورہ (الکلائی) ہے تو تریاق تیزابی ہوگا۔
+      </div>
+      <div class="mnemonic">
+        <div class="m-tag">🧠 یاد رکھنے کا آسان طریقہ</div>
+        <p>"جیسا زہر، ویسا ہی الٹ توڑ" - شورہ کا کیمیائی دشمن تیزاب ہے، یاد رکھیں: کیمیائی تریاق ہمیشہ سم کی مخالف کیمیائی نوعیت رکھتا ہے۔</p>
+      </div>
+    </div>
+
+    <div class="pharm-card">
+      <p class="mtitle pharm-title">③ تریاقات فعلیاتی <span class="eng-small">Pharmacological</span></p>
+      <p>یہ تریاقات نہ اپنی موجودگی سے اثر کرتے ہیں، نہ کیمیائی ردعمل سے - بلکہ سموم کے اثرات کے مخالف فعلیاتی اثر پیدا کر کے سمیت کو بے اثر بنا دیتے ہیں۔</p>
+      <div class="example-line">
+        <span class="lbl">مثالیں:</span> مارفین کی سمیت میں کیفین، اور پائلوکارپین کی سمیت میں ایٹروپین استعمال کی جاتی ہیں۔
+      </div>
+      <div class="mnemonic">
+        <div class="m-tag">🧠 یاد رکھنے کا آسان طریقہ</div>
+        <p>"مارفین کو کیفین جگائے، پائلوکارپین کو ایٹروپین دبائے" - دونوں جوڑے ایک دوسرے کے فعلیاتی اثر کو الٹ دیتے ہیں۔</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: Tree diagram -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۶</span>
+      <p class="section-title">تصویری خاکہ</p>
+    </div>
+    <div class="tree-box">
+      <div class="tree-root">تریاقات</div>
+      <div class="tree-connector"></div>
+      <div class="tree-branches">
+        <div class="tree-node n1">آلیاتی<br>Mechanical</div>
+        <div class="tree-node n2">کیمیائی<br>Chemical</div>
+        <div class="tree-node n3">فعلیاتی<br>Pharmacological</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7: Recap -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">۷</span>
+      <p class="section-title">خلاصہ برائے حفظ</p>
+    </div>
+    <div class="recap">
+      <ul>
+        <li>زہر: جسم کی صحت یا زندگی کو نقصان پہنچانے والی چیز۔</li>
+        <li>سمی ادویہ: شدید کیفیات والی ادویہ جو احتیاط سے دوا بھی بن سکتی ہیں - سنکھیا، افیون، بیش، دھتورہ، کچلہ۔</li>
+        <li>سم مطلق: ہمیشہ مہلک، کوئی دوائی افادیت نہیں - مثال: پوٹاشیم سائینائیڈ۔</li>
+        <li>تریاق: زہر کے اثر کو کم یا ختم کرنے والی دوا؛ مفرد کو "فاد زہر" کہتے ہیں۔</li>
+        <li>تریاقات آلیاتی: موجودگی سے رکاوٹ - گھی، کوئلہ، مزلقات۔</li>
+        <li>تریاقات کیمیائی: کیمیائی ترکیب بدل کر بے اثر - شورہ پر تیزاب۔</li>
+        <li>تریاقات فعلیاتی: مخالف فعلیاتی اثر - مارفین پر کیفین، پائلوکارپین پر ایٹروپین۔</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
