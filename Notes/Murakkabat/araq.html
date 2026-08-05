@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرق - ادویہ مرکبہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #5c7a5c;
+      --primary-light: #7a9e7a;
+      --primary-dark: #3d5c3d;
+      --accent: #c9a84c;
+      --accent-light: #e8c96d;
+      --bg: #f7f4ef;
+      --bg-card: #ffffff;
+      --bg-section: #f0ece4;
+      --text-main: #2c2c2c;
+      --text-muted: #5a5a5a;
+      --text-heading: #2d4a2d;
+      --border: #d4cfc6;
+      --highlight: #fff8e7;
+      --mnemonic-bg: #fff3e0;
+      --mnemonic-border: #e6a817;
+      --tag-bg: #e8f0e8;
+      --tag-text: #3d5c3d;
+      --table-head: #4a6b4a;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #f9f6f0 0%, #eee8da 100%);
+      border-bottom: 3px solid var(--accent);
+      padding: 18px 20px 14px;
+      text-align: center;
+    }
+
+    .header-title {
+      font-size: 1.65rem;
+      color: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 14px 30px;
+    }
+
+    /* ===== INTRO SECTION ===== */
+    .intro-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .intro-card .section-title {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .intro-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 2.1;
+      margin-bottom: 10px;
+    }
+
+    /* ===== PRINCIPLES ===== */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .principle-item {
+      background: var(--bg-section);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      border-right: 4px solid var(--primary);
+      font-size: 0.92rem;
+      line-height: 2;
+    }
+
+    .principle-num {
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .table-section {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px 16px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+
+    .table-section .section-title {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      direction: rtl;
+    }
+
+    .comparison-table th {
+      background: var(--table-head);
+      color: white;
+      padding: 10px 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .comparison-table td {
+      padding: 9px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.9;
+      vertical-align: middle;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background: #f8f5f0;
+    }
+
+    .comparison-table tr:hover {
+      background: var(--highlight);
+    }
+
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #eef4ee;
+      text-align: right;
+      padding-right: 14px;
+    }
+
+    .comparison-table tr:nth-child(even) td:first-child {
+      background: #e6f0e6;
+    }
+
+    /* ===== TABS ===== */
+    .tabs-section {
+      margin-bottom: 22px;
+    }
+
+    .tabs-label {
+      font-size: 1.05rem;
+      color: var(--text-heading);
+      text-align: center;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .tabs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--tag-bg);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 2px 8px rgba(92,122,92,0.3);
+    }
+
+    /* ===== ARAQ CARD ===== */
+    .araq-card {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .araq-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .araq-card-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 18px 22px 14px;
+      text-align: center;
+    }
+
+    .araq-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .araq-subtitle {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .araq-body {
+      padding: 20px 20px 24px;
+    }
+
+    /* ===== INFO ROWS ===== */
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .info-label {
+      background: var(--bg-section);
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-label .icon {
+      font-size: 1rem;
+    }
+
+    .info-value {
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      line-height: 2.1;
+      color: var(--text-main);
+    }
+
+    /* ===== AFAAL CARD ===== */
+    .afaal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .pill {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--primary-light);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      line-height: 1.9;
+    }
+
+    /* ===== DOSE BOX ===== */
+    .dose-box {
+      background: linear-gradient(135deg, #fff8e7 0%, #fff3d4 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dose-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .dose-text {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      line-height: 1.9;
+    }
+
+    /* ===== MNEMONIC ===== */
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border: 2px solid var(--mnemonic-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .mnemonic-title {
+      color: #b35a00;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mnemonic-content {
+      font-size: 0.9rem;
+      line-height: 2.1;
+      color: #5a3a00;
+    }
+
+    .mnemonic-highlight {
+      color: #b35a00;
+      font-weight: 700;
+    }
+
+    /* ===== NAWADRAT / NOTES ===== */
+    .notes-box {
+      background: #f0f7ff;
+      border: 1.5px solid #90b8d9;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      line-height: 2;
+      color: #1a3a5c;
+    }
+
+    .notes-title {
+      font-weight: 700;
+      color: #1a3a5c;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== MAHAAL TABLE ===== */
+    .mahaal-list {
+      padding: 10px 14px;
+    }
+
+    .mahaal-item {
+      padding: 5px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed var(--border);
+      line-height: 2;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .mahaal-item:last-child {
+      border-bottom: none;
+    }
+
+    .mahaal-dot {
+      color: var(--primary);
+      font-size: 0.7rem;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ===== AIJZA TABLE ===== */
+    .aijza-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .aijza-table th {
+      background: #e8f0e8;
+      color: var(--primary-dark);
+      padding: 7px 12px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .aijza-table td {
+      padding: 7px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      line-height: 1.9;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 30px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .header-title { font-size: 1.3rem; }
+      .araq-name { font-size: 1.2rem; }
+      .comparison-table { font-size: 0.72rem; }
+      .comparison-table th, .comparison-table td { padding: 7px 6px; }
+      .tab-btn { font-size: 0.78rem; padding: 6px 12px; }
+      .araq-body { padding: 16px 14px 20px; }
+      .intro-card { padding: 16px 14px; }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      .header-title { font-size: 1.45rem; }
+      .tab-btn { font-size: 0.83rem; }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Table horizontal scroll on small screens */
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .special-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .recipe-steps {
+      padding: 10px 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+      line-height: 2;
+      align-items: flex-start;
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .wajah-box {
+      background: #f3f0ff;
+      border-right: 4px solid #7c5cbf;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 2;
+      color: #3a2a6b;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-title">🌿 مرکبات</div>
+  <div class="header-subtitle">ادویہ مرکبہ - آسان فہم و حفظ</div>
+</header>
+
+<div class="container">
+
+  <!-- ===== INTRO SECTION ===== -->
+  <div class="intro-card">
+    <div class="section-title">📖 عرق کیا ہے؟</div>
+    <p class="intro-text">
+      عرق ایک سیال دوا ہے جو <b>عمل تعریق (تقطیر)</b> سے حاصل ہوتی ہے۔ اس میں کسی رقیق مادے کو گرم کر کے بخارات بناتے ہیں، پھر ان بخارات کو ٹھنڈا کر کے دوبارہ سیال بنا لیتے ہیں۔ یہ سیال قطرہ قطرہ ٹپک کر جمع ہوتا ہے۔
+    </p>
+    <p class="intro-text">
+      ⚗️ جس آلہ سے عرق حاصل کیا جاتا ہے اسے <b>آلہ تعریق</b> کہتے ہیں۔ مشہور آلات: <b>قرع انبیق، نل بھبکہ، حمام مائیہ/ناریہ، تعریق لولبی</b>۔
+    </p>
+    <p class="intro-text">
+      🏅 عرق کا موجد <b>جابر بن حیان</b> کو مانا جاتا ہے۔
+    </p>
+
+    <div class="section-title" style="margin-top:18px;">📏 بنیادی اصول و ضوابط</div>
+    <div class="principles-grid">
+      <div class="principle-item">
+        <span class="principle-num">اصول ۱</span> دوا کی پہچان اور معیار: دوا اعلیٰ معیار کی ہو تاکہ مطلوبہ مقدار میں بہتر عرق ملے۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۲</span> بھگونا: دوا کو کچھ گھنٹے یا رات بھر صاف پانی میں بھگو کر رکھیں تاکہ خشک دوائیں پھول جائیں اور خلیات اصل حالت پر آئیں۔ وقت دوا کی طبیعت پر منحصر ہے۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۳</span> منتقلی: قرع انبیق میں دوا اور پانی ڈالتے وقت کوئی حصہ ضائع نہ ہو۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۴</span> تناسب: دوا اور پانی کا تناسب عموماً <b>1:16</b> (دوا ایک، پانی سولہ حصے) لیکن یہ کم زیادہ ہو سکتا ہے۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۵</span> حاصل عرق: پانی کا نصف عرق ملتا ہے۔ پانی صاف اور مطہر ہو ورنہ عرق جلد خراب ہو جاتا ہے۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۶</span> محافظ ادویہ: عرق خراب ہونے سے بچانے کے لیے عرق حاصل ہونے کے بعد Preservative شامل کریں۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۷</span> خوشبودار یا نازک ادویہ: مشک، عنبر، زعفران یا تخم کثوث جیسی ادویہ کو کپڑے کی پوٹلی میں باندھ کر اس نلی کے اندر لٹکائیں جہاں سے عرق گرتا ہے۔ بخارات گزرتے وقت ان کے اجزاء بھی عرق میں شامل ہو جاتے ہیں۔
+      </div>
+      <div class="principle-item">
+        <span class="principle-num">اصول ۸</span> لعابی دوائیں: لعابی دواؤں کو تیز آنچ نہ دیں کیونکہ جھاگ بنتا ہے اور عرق کے ساتھ جوشاندہ شامل ہو کر عرق کی سالمیت خراب ہو جاتی ہے۔ بڑے برتن کا استعمال بہتر ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="table-section">
+    <div class="section-title">📊 تمام عروق کا موازنہ</div>
+    <div class="table-scroll">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>عرق کا نام</th>
+            <th>جز خاص</th>
+            <th>دوا</th>
+            <th>پانی</th>
+            <th>عرق</th>
+            <th>خاص فعل</th>
+            <th>خوراک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>گاؤ زباں</td>
+            <td>برگ گاؤ زباں</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>مقوی دماغ و قلب</td>
+            <td>60-120mL</td>
+          </tr>
+          <tr>
+            <td>گلاب</td>
+            <td>گل سرخ</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>مقوی قلب و دماغ</td>
+            <td>50-70mL</td>
+          </tr>
+          <tr>
+            <td>بادیان</td>
+            <td>بادیان</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>کاسر ریاح، ہاضم</td>
+            <td>60-120mL</td>
+          </tr>
+          <tr>
+            <td>اجوائن</td>
+            <td>اجوائن دیسی</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8-10 لیٹر</td>
+            <td>مشتہی، دافع بلغم</td>
+            <td>50mL</td>
+          </tr>
+          <tr>
+            <td>زیرہ</td>
+            <td>زیرہ سفید و سیاہ</td>
+            <td>مرکب</td>
+            <td>12 لیٹر</td>
+            <td>7.5 لیٹر</td>
+            <td>مدر بول، مہزل</td>
+            <td>75mL</td>
+          </tr>
+          <tr>
+            <td>مکوء</td>
+            <td>مکوء خشک</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>مسکن حرارت، مبرد</td>
+            <td>60-120mL</td>
+          </tr>
+          <tr>
+            <td>کاسنی</td>
+            <td>تخم کاسنی</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>محلل اورام جگر</td>
+            <td>50-100mL</td>
+          </tr>
+          <tr>
+            <td>افسنتین</td>
+            <td>افسنتین رومی</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>دافع حمیٰ، مفتح سدد</td>
+            <td>50mL</td>
+          </tr>
+          <tr>
+            <td>برنجاسف</td>
+            <td>برنجاسف</td>
+            <td>مرکب 120g</td>
+            <td>12 لیٹر</td>
+            <td>حسب دستور</td>
+            <td>دافع حمیٰ، محلل اورام</td>
+            <td>50-100mL</td>
+          </tr>
+          <tr>
+            <td>مصفی</td>
+            <td>برگ نیم</td>
+            <td>مرکب 125g</td>
+            <td>24 لیٹر</td>
+            <td>12 لیٹر</td>
+            <td>مصفی خون</td>
+            <td>125mL</td>
+          </tr>
+          <tr>
+            <td>شاہترہ</td>
+            <td>برگ شاہترہ</td>
+            <td>1 کلو</td>
+            <td>16 لیٹر</td>
+            <td>8 لیٹر</td>
+            <td>مصفی خون</td>
+            <td>50-110mL</td>
+          </tr>
+          <tr>
+            <td>عجیب</td>
+            <td>ست پودینہ، ست اجوائن، کافور</td>
+            <td>مرکب</td>
+            <td>—</td>
+            <td>سیال</td>
+            <td>کاسر ریاح، مسکن الم</td>
+            <td>2-5 قطرہ</td>
+          </tr>
+          <tr>
+            <td>ماء اللحم</td>
+            <td>گوشت حلوان</td>
+            <td>2kg گوشت</td>
+            <td>5 لیٹر</td>
+            <td>حسب دستور</td>
+            <td>مقوی باہ، مقوی عام</td>
+            <td>30-60mL</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== TABS ===== -->
+  <div class="tabs-section">
+    <div class="tabs-label">👇 کوئی بھی عرق منتخب کریں</div>
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="showAraq('gao-zaban', this)">عرق گاؤ زباں</button>
+      <button class="tab-btn" onclick="showAraq('gulab', this)">عرق گلاب</button>
+      <button class="tab-btn" onclick="showAraq('badian', this)">عرق بادیان</button>
+      <button class="tab-btn" onclick="showAraq('ajwain', this)">عرق اجوائن</button>
+      <button class="tab-btn" onclick="showAraq('zeera', this)">عرق زیرہ</button>
+      <button class="tab-btn" onclick="showAraq('makoh', this)">عرق مکوء</button>
+      <button class="tab-btn" onclick="showAraq('kasni', this)">عرق کاسنی</button>
+      <button class="tab-btn" onclick="showAraq('afsanteen', this)">عرق افسنتین</button>
+      <button class="tab-btn" onclick="showAraq('barnajasaf', this)">عرق برنجاسف</button>
+      <button class="tab-btn" onclick="showAraq('musaffi', this)">عرق مصفی</button>
+      <button class="tab-btn" onclick="showAraq('shahtra', this)">عرق شاہترہ</button>
+      <button class="tab-btn" onclick="showAraq('ajeeb', this)">عرق عجیب</button>
+      <button class="tab-btn" onclick="showAraq('maa-lahm', this)">عرق ماء اللحم</button>
+    </div>
+
+    <!-- ===========================
+         ARAQ GAO ZABAN
+    =========================== -->
+    <div class="araq-card active" id="card-gao-zaban">
+      <div class="araq-card-header">
+        <div class="araq-name">🌿 عرق گاؤ زباں</div>
+        <div class="araq-subtitle">دماغ اور قلب کی طاقت کا خزانہ</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: اس نسخہ میں <b>برگ گاؤ زباں</b> بطور جز خاص شامل ہے، اسی لیے یہ نام رکھا گیا۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>برگ گاؤ زباں</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>گاؤ زباں کو رات کے وقت پانی میں بھگو دیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح کے وقت قرع انبیق کی مدد سے حسب دستور 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مقوی دماغ</span>
+            <span class="pill">مقوی قلب</span>
+            <span class="pill">مبرد</span>
+            <span class="pill">مقوی عام</span>
+            <span class="pill">امراض سوداویہ میں مفید</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"سودا نکلے تو دل، دماغ اور جسم — سب کو سکون اور طاقت ملے"</span><br/>
+            گاؤ زباں سب سے پہلے <b>سودا (کالی صفراء)</b> کو بدن سے خارج کرتی ہے — یہی وجہ ہے کہ یہ <b>امراضِ سوداویہ</b> میں مفید ہے۔<br/>
+            سودا دل و دماغ پر بوجھ ڈالتی ہے، تو سودا نکلتے ہی سیدھا فائدہ دل اور دماغ کو ملتا ہے → <b>مقوی قلب</b> + <b>مقوی دماغ</b><br/>
+            اپنی سرد طبیعت سے یہ ٹھنڈک بھی بخشتی ہے → <b>مبرد</b>، اور بوجھ ہٹنے سے پورے بدن کو طاقت ملتی ہے → <b>مقوی عام</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف دماغ و اعصاب</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف اعضائے رئیسہ</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>خفقان (Palpitation)</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>نزلہ و زکام</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>کرب</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>عطش مفرط (بہت زیادہ پیاس)</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 60 تا 120mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ GULAB
+    =========================== -->
+    <div class="araq-card" id="card-gulab">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #a0405c 0%, #7a2d45 100%);">
+        <div class="araq-name">🌹 عرق گلاب</div>
+        <div class="araq-subtitle">قلب و دماغ کو سکون دینے والا</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>گل سرخ (گلاب)</b> بطور جز خاص شامل ہونے کی وجہ سے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>گل سرخ (گلاب)</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>گل سرخ کو پانی میں بھگو کر ایک روز (24 گھنٹے) رکھیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>اگلے روز نل بھپکہ کے ذریعے 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 خاص بات</div>
+          گاؤ زباں رات بھر بھگوتے ہیں، جبکہ گلاب کو پورا ایک روز (24 گھنٹے) بھگوتے ہیں۔ آلہ بھی مختلف ہے: <b>نل بھپکہ</b> استعمال ہوتا ہے (قرع انبیق نہیں)۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مقوی و محرک قلب</span>
+            <span class="pill">مقوی دماغ</span>
+            <span class="pill">مقوی معدہ</span>
+            <span class="pill">مسکن</span>
+            <span class="pill">مبرد</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"گلاب دل کو جگائے بھی، ٹھنڈا بھی کرے"</span><br/>
+            گلاب کی خوشبو دل کو تحریک دیتی ہے، اور جو چیز دل کو حرکت دے وہی دماغ کو بھی بیدار کرتی ہے → <b>محرک و مقوی قلب</b> + <b>مقوی دماغ</b><br/>
+            لیکن گلاب کی اصل طبیعت سرد ہے، اسی لیے تحریک کے باوجود یہ ٹھنڈک اور سکون بھی دیتا ہے → <b>مبرد</b> + <b>مسکن</b><br/>
+            یہ توازن (نہ زیادہ گرم نہ زیادہ سرد اثر) معدے کو بھی راس آتا ہے → <b>مقوی معدہ</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف قلب، خفقان</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف دماغ</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف معدہ</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>بدن کی بڑھی ہوئی حرارت کو کم کرتا ہے</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50 تا 70mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ BADIAN
+    =========================== -->
+    <div class="araq-card" id="card-badian">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #5a7a9e 0%, #3d5c7a 100%);">
+        <div class="araq-name">🫚 عرق بادیان</div>
+        <div class="araq-subtitle">معدہ اور گردے کی صفائی</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>بادیان</b> بطور جز خاص شامل ہونے کی بنیاد پر۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>بادیان</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>بادیان کو پانی میں رات بھر بھگو کر رکھیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح کو قرع انبیق کی مدد سے 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">کاسر ریاح</span>
+            <span class="pill">ہاضم</span>
+            <span class="pill">مقوی معدہ</span>
+            <span class="pill">مدر بول (Diuretic)</span>
+            <span class="pill">منقی گردہ و مثانہ</span>
+            <span class="pill">منقی معدہ و جگر</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"بادیان پہلے گیس توڑے، پھر پیشاب کے راستے صفائی کرے"</span><br/>
+            بادیان سب سے پہلے معدے میں پھنسی ریاح توڑتی ہے → <b>کاسر ریاح</b>، جس سے ہضم بہتر ہوتا ہے اور معدہ مضبوط ہوتا ہے → <b>ہاضم</b> + <b>مقوی معدہ</b><br/>
+            یہی خاصیت پیشاب آور بھی ہے، تو پیشاب کی راہ سے گردہ و مثانہ صاف ہوتے ہیں → <b>مدر بول</b> + <b>منقی گردہ و مثانہ</b><br/>
+            اسی طرح اندر ہی اندر معدہ و جگر کی بھی صفائی ہو جاتی ہے → <b>منقی معدہ و جگر</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>سوء ہضم، نفخ شکم</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>قلت و احتباس بول (پیشاب کم یا بند ہونا)</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>گردہ و مثانہ، معدہ و جگر کی صفائی</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>مسہل کے روز نیم گرم پلانا دست لانے میں مفید</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 60 تا 120mL صبح و شام، تنہا یا بدرقہ کے ساتھ</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ AJWAIN
+    =========================== -->
+    <div class="araq-card" id="card-ajwain">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #7a6b3d 0%, #5c4f2a 100%);">
+        <div class="araq-name">🌾 عرق اجوائن</div>
+        <div class="araq-subtitle">بھوک اور ہضم کا ساتھی</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>اجوائن دیسی (نانخواہ)</b> بطور جز خاص شامل ہونے کی بنیاد پر۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>اجوائن دیسی</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>اجوائن دیسی کو 16 لیٹر پانی میں رات بھر بھگوئیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح قرع انبیق کی مدد سے 8 تا 10 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 خاص بات</div>
+          عرق اجوائن سے 8 تا 10 لیٹر عرق حاصل ہوتا ہے جو عام 1:16 اصول سے کچھ زیادہ ہے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مشتہی (بھوک لگانا)</span>
+            <span class="pill">کاسر ریاح</span>
+            <span class="pill">دافع بلغم</span>
+            <span class="pill">مقوی معدہ و جگر</span>
+            <span class="pill">دافع حمی</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"اجوائن کی تیزی بھوک جگائے، ریاح و بلغم نکالے، معدہ جگر مضبوط کرے، بخار بھگائے"</span><br/>
+            اجوائن کی تیزی اور تیز مہک سب سے پہلے بھوک ابھارتی ہے → <b>مشتہی</b>، اور پیٹ کی ریاح توڑتی ہے → <b>کاسر ریاح</b><br/>
+            یہی تیزی گاڑھے بلغمی مادوں کو بھی خارج کرتی ہے → <b>دافع بلغم</b>، جس سے معدہ و جگر پر بوجھ کم ہو کر وہ مضبوط ہوتے ہیں → <b>مقوی معدہ و جگر</b><br/>
+            بلغم کے خاتمے سے بلغمی بخار بھی دور ہو جاتا ہے → <b>دافع حمی</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>بھوک کی کمی، ضعف ہضم، درد معدہ</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>نفخ شکم، فساد جگر</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف معدہ و جگر سے ہونے والے امراض</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>بلغمی بخاروں میں مفید</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50mL صبح و شام بعد از طعام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ ZEERA
+    =========================== -->
+    <div class="araq-card" id="card-zeera">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #6b5a8a 0%, #4a3d6b 100%);">
+        <div class="araq-name">🌿 عرق زیرہ</div>
+        <div class="araq-subtitle">موٹاپے اور پیشاب کی دوا</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>زیرہ سفید و سیاہ</b> بطور جز خاص شامل ہونے کی بنیاد پر۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>زیرہ سفید</td><td>250g</td></tr>
+              <tr><td>زیرہ سیاہ</td><td>250g</td></tr>
+              <tr><td>اجوائن دیسی</td><td>250g</td></tr>
+              <tr><td>زنجبیل (ادرک)</td><td>125g</td></tr>
+              <tr><td>پانی</td><td>12 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>تمام اجزاء کو نیم کوب کریں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>رات میں 12 لیٹر پانی میں بھگو دیں</div></div>
+            <div class="step"><div class="step-num">۳</div><div>صبح حسب دستور 7.5 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 خاص بات</div>
+          یہ واحد عرق ہے جس میں 4 اجزاء ہیں اور پانی 12 لیٹر (16 نہیں)۔ اجزاء کو نیم کوب کرنا ضروری ہے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مدر بول (Diuretic)</span>
+            <span class="pill">کاسر ریاح</span>
+            <span class="pill">مشتہی</span>
+            <span class="pill">مہزل (وزن کم کرنا)</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"زیرہ پیشاب لائے، گیس توڑے، بھوک بڑھائے، موٹاپا گھٹائے"</span><br/>
+            زیرہ سب سے پہلے پیشاب آور ہے → <b>مدر بول</b>، اور پیٹ میں پھنسی گیس کو بھی نکالتا ہے → <b>کاسر ریاح</b><br/>
+            گیس نکلنے سے ہضم بہتر ہوتا ہے، تو بھوک خود بخود بڑھ جاتی ہے → <b>مشتہی</b><br/>
+            اور اسی مسلسل صفائی و ادرار کی وجہ سے جسم کی زائد چربی بھی گھٹتی ہے → <b>مہزل</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>قلت بول (پیشاب کم آنا)</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>نفخ شکم، ضعف اشتہاء</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>موٹاپا جس میں چربی بڑھ گئی ہو (بکثرت)</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 75mL صبح کو (صرف ایک بار)</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ MAKOH
+    =========================== -->
+    <div class="araq-card" id="card-makoh">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #3d7a6b 0%, #2a5c4f 100%);">
+        <div class="araq-name">🍃 عرق مکوء</div>
+        <div class="araq-subtitle">جگر کی سوجن اور حرارت کی دوا</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>مکوء خشک</b> بطور جز خاص شامل ہونے کی وجہ سے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>مکوء خشک</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>مکوء کو 16 لیٹر پانی میں رات بھر بھگو دیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح قرع انبیق کے ذریعے 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">⚠️ احتیاط</div>
+          مکوء میں <b>لعابی مادے</b> ہوتے ہیں۔ آنچ تیز نہ ہو ورنہ جھاگ بنے گا اور عرق کے ساتھ جوشاندہ ملنے سے عرق کی سالمیت خراب ہو گی۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مسکن حرارت</span>
+            <span class="pill">محلل اورام</span>
+            <span class="pill">مبرد</span>
+            <span class="pill">مدر بول</span>
+            <span class="pill">مفتح سدد</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"مکوء ٹھنڈک دے، ورم بیٹھے، سدے کھلیں، پیشاب آئے"</span><br/>
+            مکوء اپنی سرد طبیعت سے سب سے پہلے جگر کی غیر طبعی حرارت کو ٹھنڈا کرتا ہے → <b>مسکن حرارت</b> + <b>مبرد</b><br/>
+            یہی ٹھنڈک سوجن کو بھی بیٹھا دیتی ہے → <b>محلل اورام</b>، اور رگوں کے بند سدے کھول دیتی ہے → <b>مفتح سدد</b><br/>
+            سدے کھلنے سے پیشاب کا اخراج بھی بہتر ہو جاتا ہے → <b>مدر بول</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>غیر طبیعی حرارت خاص طور پر جگر کی وجہ سے</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>اورام جگر میں بکثرت استعمال</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>عروق کے سدوں کو کھولنا</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ادرار بول لانا</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 60 تا 120mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ KASNI
+    =========================== -->
+    <div class="araq-card" id="card-kasni">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #4a7a9e 0%, #2d5c7a 100%);">
+        <div class="araq-name">🌼 عرق کاسنی</div>
+        <div class="araq-subtitle">جگر کی سوزش اور صفراء کا علاج</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>تخم کاسنی</b> بطور جز خاص شامل ہونے کی بنیاد پر۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>تخم کاسنی</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>تخم کاسنی کو رات بھر پانی میں بھگو کر رکھیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح قرع انبیق کی مدد سے 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">ملطف</span>
+            <span class="pill">مبرد</span>
+            <span class="pill">محلل اورام</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"کاسنی رطوبت پتلی کرے، ٹھنڈک دے، ورم توڑے"</span><br/>
+            کاسنی سب سے پہلے گاڑھی، جمی ہوئی رطوبات کو پتلا کرتی ہے → <b>ملطف</b><br/>
+            اپنی سرد طبیعت سے حدت صفراء کو بھی ٹھنڈا کرتی ہے → <b>مبرد</b><br/>
+            رطوبت پتلی اور حرارت کم ہونے سے جگر کا ورم خود بخود تحلیل ہو جاتا ہے → <b>محلل اورام</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>جگر کے ورموں کو تحلیل کرنا</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>حدت صفراء اور جوش خون دور کرنا</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>جگر کی وجہ سے بڑھی ہوئی حرارت کو معتدل کرنا</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50 تا 100mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ AFSANTEEN
+    =========================== -->
+    <div class="araq-card" id="card-afsanteen">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #7a5a3d 0%, #5c3d2a 100%);">
+        <div class="araq-name">🌿 عرق افسنتین</div>
+        <div class="araq-subtitle">جگر کے بخار اور سدوں کا علاج</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>افسنتین رومی</b> بطور جز خاص شامل ہونے کی وجہ سے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>افسنتین رومی</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>افسنتین کو رات بھر پانی میں بھگو کر رکھیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>صبح حسب دستور 8 لیٹر عرق حاصل کریں</div></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">محلل اورام</span>
+            <span class="pill">مفتح سدد</span>
+            <span class="pill">دافع حمیٰ</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"افسنتین ورم توڑے، سدہ کھولے، بخار اترے"</span><br/>
+            افسنتین سب سے پہلے جگر کے ورم کو تحلیل کرتی ہے → <b>محلل اورام</b><br/>
+            ورم بیٹھنے سے رگوں کے بند سدے کھل جاتے ہیں → <b>مفتح سدد</b><br/>
+            اور سدے کھلتے ہی وہ بخار جو سدوں کی وجہ سے چڑھا تھا، خود بخود اتر جاتا ہے → <b>دافع حمیٰ</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>اورام جگر (جگر کی سوجن)</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>اورام جگر سے ہونے والا بخار</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>جگر کے سدوں کو کھولنا</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ BARNAJASAF
+    =========================== -->
+    <div class="araq-card" id="card-barnajasaf">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #4a6b7a 0%, #2d4f5c 100%);">
+        <div class="araq-name">🌿 عرق برنجاسف</div>
+        <div class="araq-subtitle">احشاء کے اورام اور بلغمی بخار</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>برنجاسف</b> بطور جز خاص شامل ہونے کی وجہ سے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>برنجاسف</td><td>120g</td></tr>
+              <tr><td>شکاعی</td><td>120g</td></tr>
+              <tr><td>بادآورد</td><td>120g</td></tr>
+              <tr><td>بادرنجبویہ</td><td>120g</td></tr>
+              <tr><td>بادیان</td><td>120g</td></tr>
+              <tr><td>مویز منقی</td><td>120g</td></tr>
+              <tr><td>آب مکوء سبز</td><td>750ml</td></tr>
+              <tr><td>پانی</td><td>12 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>مویز منقی اور آب مکوء سبز کے علاوہ سب دواؤں کو نیم کوب کریں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>رات میں 12 لیٹر پانی میں بھگو دیں</div></div>
+            <div class="step"><div class="step-num">۳</div><div>صبح مویز منقی اور آب مکوء سبز ملا کر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 یاد رکھیں</div>
+          مویز منقی اور آب مکوء سبز کو رات میں نہیں بھگوتے، صبح ملاتے ہیں۔ پانی 12 لیٹر ہے (16 نہیں)۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">محلل اورام</span>
+            <span class="pill">دافع حمیٰ</span>
+            <span class="pill">مسکن حرارت</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ورم احشاء: جگر، معدہ، آنتوں اور رحم کے اورام</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>امراض جگر</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>حمیٰ بلغمیہ (بلغمی بخار)</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50 تا 100mL تنہا یا مناسب دواؤں کے ساتھ</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ MUSAFFI
+    =========================== -->
+    <div class="araq-card" id="card-musaffi">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #3d7a5a 0%, #2a5c3d 100%);">
+        <div class="araq-name">🌿 عرق مصفی</div>
+        <div class="araq-subtitle">خون کی صفائی کا خاص نسخہ</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: افعال کی بنیاد پر نام رکھا گیا — مصفی خون یعنی خون کے فاسد مادوں کو صاف کرنے والا۔ <b>جز خاص: نیم</b>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <div class="info-value" style="font-size:0.85rem;">
+            یہ 22 اجزاء پر مشتمل عرق ہے۔ ہر دوا <b>125g</b>:
+            برگ نیم، پوست نیم، برگ بکائن یا پوست بکائن، تخم کاسنی، برگ بھنگرہ، برگ جوانسہ، برگ حنا، برگ بید سادہ، برادہ صندل سفید، برادہ صندل سرخ، برادہ چوب شیشم، گل سرخ، گل نیلوفر، کچنال، پوست مولسری، پوست گولر، دودھی خورد، منڈی، شاہترہ، مدھوکہ، کشنیز خشک، مجیٹھ
+            <br/><br/>پانی: <b>24 لیٹر</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>تمام دواؤں کو <b>24 گھنٹے</b> پانی میں بھگوئیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>حسب دستور <b>12 لیٹر</b> عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 خاص باتیں</div>
+          سب سے زیادہ اجزاء والا عرق (22 دوائیں)۔ پانی بھی سب سے زیادہ 24 لیٹر اور حاصل عرق بھی سب سے زیادہ 12 لیٹر۔ بھگونے کا وقت بھی 24 گھنٹے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مصفی خون</span>
+            <span class="pill">دافع عفونت</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>تصفیہ خون کے لیے مخصوص دوا</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>خارش، پھوڑے، پھنسی</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>آتشک</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 125mL</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ SHAHTRA
+    =========================== -->
+    <div class="araq-card" id="card-shahtra">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #7a4a6b 0%, #5c2d4f 100%);">
+        <div class="araq-name">🌿 عرق شاہترہ</div>
+        <div class="araq-subtitle">جلدی امراض اور فساد خون</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>شاہترہ</b> بطور جز خاص شامل ہونے کی وجہ سے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>برگ شاہترہ</td><td>1 کلو</td></tr>
+              <tr><td>پانی</td><td>16 لیٹر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>برگ شاہترہ کو پانی میں رات بھر بھگوئیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>دوسرے روز حسب دستور 8 لیٹر عرق کشید کریں</div></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مصفی خون</span>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 فرق یاد رکھیں</div>
+          عرق مصفی اور عرق شاہترہ دونوں مصفی خون ہیں۔ فرق یہ ہے کہ عرق مصفی میں 22 اجزاء اور 24 لیٹر پانی ہے، جبکہ شاہترہ میں صرف 1 جز اور 16 لیٹر پانی ہے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>فساد خون اور خون کے ہر طرح کے امراض</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>جلدی امراض: پھوڑے، پھنسی وغیرہ</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 50 تا 110mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ AJEEB
+    =========================== -->
+    <div class="araq-card" id="card-ajeeb">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #3d5c8a 0%, #2a3f6b 100%);">
+        <div class="araq-name">⚡ عرق عجیب</div>
+        <div class="araq-subtitle">عجیب و غریب کارکردگی والا فوری علاج</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>عجیب و غریب کارکردگی</b> ہونے کی وجہ سے نام رکھا گیا۔ جز خاص: ست پودینہ، ست اجوائن، کافور
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <table class="aijza-table">
+            <thead><tr><th>دوا</th><th>مقدار</th></tr></thead>
+            <tbody>
+              <tr><td>کافور</td><td>20g</td></tr>
+              <tr><td>ست پودینہ</td><td>20g</td></tr>
+              <tr><td>ست اجوائن</td><td>10g</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>تمام اجزاء کو باہم ملا کر کسی شیشی میں رکھ دیں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>تمام اجزاء خود بخود حل ہو کر سیال شکل اختیار کر لیں گے</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 اہم خصوصیت</div>
+          یہ واحد عرق ہے جس میں تقطیر نہیں ہوتی! اجزاء خود ہی مل کر سیال بن جاتے ہیں۔ استعمال: داخلی (قطرے) اور خارجی (مالش، انکباب) دونوں طرح۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">کاسر ریاح</span>
+            <span class="pill">ہاضم</span>
+            <span class="pill">مسکن الم</span>
+            <span class="pill">دافع عفونت</span>
+            <span class="pill">دافع تشنج (Anti-spasm)</span>
+            <span class="pill">دافع درد معدہ و امعاء</span>
+            <span class="pill">دافع درد سر</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"عجیب ریاح توڑے، ہضم درست کرے، درد، عفونت، تشنج سب دور کرے"</span><br/>
+            کافور، ست پودینہ اور ست اجوائن تینوں شدید تیز اجزاء ہیں — اسی لیے یہ سب سے پہلے ریاح توڑ کر ہضم درست کرتے ہیں → <b>کاسر ریاح</b> + <b>ہاضم</b><br/>
+            یہی تیزی درد کو سُن کر دیتی ہے اور فاسد مادوں (عفونت) کو ختم کرتی ہے → <b>مسکن الم</b> + <b>دافع عفونت</b><br/>
+            اعصاب پر اثر سے اینٹھن (تشنج) رکتی ہے، اور اسی وجہ سے معدہ، امعاء اور سر کا درد بھی دور ہو جاتا ہے → <b>دافع تشنج</b> + <b>دافع درد معدہ و امعاء</b> + <b>دافع درد سر</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>نفخ شکم، قے، سوء ہضم، اسہال، ہیضہ، غثیان (Nausea)</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>وجع الفؤاد (Epigastric pain)، درد معدہ، قولنج</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>درد سر، شقیقہ (Migraine) — بیرونی استعمال</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>کیڑوں مکوڑوں کے کاٹنے پر — بیرونی استعمال</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>بطور انکباب نزلہ و زکام میں مفید</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 2 تا 5 قطرہ ہمراہ آب سادہ | بیرونی: بقدر ضرورت | انکباب: چند قطرے پانی میں</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===========================
+         ARAQ MAA LAHM
+    =========================== -->
+    <div class="araq-card" id="card-maa-lahm">
+      <div class="araq-card-header" style="background: linear-gradient(135deg, #8a5a3d 0%, #6b3d2a 100%);">
+        <div class="araq-name">🥩 عرق ماء اللحم</div>
+        <div class="araq-subtitle">قوت باہ اور عام کمزوری کا علاج</div>
+      </div>
+      <div class="araq-body">
+
+        <div class="wajah-box">
+          📌 وجہ تسمیہ: <b>لحم (گوشت) یا ماء اللحم</b> بطور جز خاص شامل ہونے کی بنا پر۔ جز خاص: گوشت حلوان (بکری کے دودھ پینے والے بچے کا گوشت)
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🌱</span> اجزائے ترکیبی</div>
+          <div class="info-value" style="font-size:0.85rem;">
+            گوشت حلوان: <b>2kg</b> | پانی: <b>5 لیٹر</b><br/><br/>
+            ہر ایک <b>20g</b>: کشنیز خشک، دانہ ہیل خورد، زیرہ سفید، صندل سفید، ساذج ہندی، برگ گاؤ زبان، گل سرخ، سعد کوفی، بسفائج فستقی، جوزبوا، بسباسہ، عود غرقی، بیخ سوسن، اشنہ<br/><br/>
+            ہر ایک <b>30g</b>: درونج عقربی، دارچینی، شقاقل مصری، بہمن سرخ، بہمن سفید، تودری سرخ، تودری زرد<br/><br/>
+            ثعلب مصری: <b>60g</b> | زعفران: <b>2g</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">⚗️</span> ترکیب تیاری</div>
+          <div class="recipe-steps">
+            <div class="step"><div class="step-num">۱</div><div>کشنیز خشک سے ساذج ہندی تک کی دواؤں کو نیم کوب کر کے بریاں کریں</div></div>
+            <div class="step"><div class="step-num">۲</div><div>گوشت کے ہمراہ پانی میں ڈال کر جوش دیں جب تک گوشت سفید ہو جائے</div></div>
+            <div class="step"><div class="step-num">۳</div><div>آگ سے اتار کر زعفران اور اشنہ کے علاوہ بقیہ دوائیں دیگ میں شامل کریں</div></div>
+            <div class="step"><div class="step-num">۴</div><div>زعفران اور اشنہ کو پوٹلی میں باندھ کر اس جگہ لٹکائیں جہاں سے بخارات قابلہ میں جائیں</div></div>
+            <div class="step"><div class="step-num">۵</div><div>پھر قرع انبیق کی مدد سے عرق حاصل کریں</div></div>
+          </div>
+        </div>
+
+        <div class="notes-box">
+          <div class="notes-title">📝 خاص بات</div>
+          زعفران اور اشنہ کو اصول ۷ کے مطابق پوٹلی میں باندھ کر لٹکایا جاتا ہے تاکہ ان کے اجزائے مؤثرہ بھی عرق میں شامل ہوں۔ پانی صرف 5 لیٹر ہے (سب سے کم) کیونکہ گوشت بھی شامل ہے۔
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">✨</span> افعال و خواص</div>
+          <div class="afaal-pills">
+            <span class="pill">مقوی باہ</span>
+            <span class="pill">مقوی اعضائے رئیسہ</span>
+            <span class="pill">مقوی عام</span>
+          </div>
+        </div>
+
+        <div class="mnemonic-box">
+          <div class="mnemonic-title">🧠 یادداشت کی ترکیب (Mnemonic)</div>
+          <div class="mnemonic-content">
+            <span class="mnemonic-highlight">"گوشت پہلے دل دماغ جگر کو طاقت دے، پھر باہ بڑھے، آخر پورا بدن مضبوط ہو"</span><br/>
+            گوشت کی گہری غذائیت سب سے پہلے اعضائے رئیسہ (دل، دماغ، جگر) کو طاقت دیتی ہے → <b>مقوی اعضائے رئیسہ</b><br/>
+            انہی اعضاء کی قوت بڑھنے سے جنسی قوت بھی خود بخود بڑھتی ہے → <b>مقوی باہ</b><br/>
+            اور جب اعضائے رئیسہ اور باہ دونوں مضبوط ہوں تو پورا بدن مجموعی طور پر طاقتور ہو جاتا ہے → <b>مقوی عام</b>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label"><span class="icon">🏥</span> محل استعمال</div>
+          <div class="mahaal-list">
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف باہ</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>اعضائے رئیسہ کی کمزوری سے ہونے والے امراض</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>مرض کے بعد کمزوری دور کرنا</span></div>
+            <div class="mahaal-item"><span class="mahaal-dot">●</span><span>ضعف عام</span></div>
+          </div>
+        </div>
+
+        <div class="dose-box">
+          <span class="dose-icon">💊</span>
+          <span class="dose-text">مقدار خوراک: 30 تا 60mL صبح و شام</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <!-- end tabs-section -->
+
+</div>
+<!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showAraq(id, btn) {
+    // Hide all cards
+    document.querySelectorAll('.araq-card').forEach(function(card) {
+      card.classList.remove('active');
+    });
+    // Deactivate all tabs
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    // Show selected card
+    var card = document.getElementById('card-' + id);
+    if (card) {
+      card.classList.add('active');
+    }
+    // Activate selected tab
+    btn.classList.add('active');
+
+    // Smooth scroll to card on mobile
+    if (window.innerWidth <= 768) {
+      setTimeout(function() {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+  }
+</script>
+
+</body>
+</html>
