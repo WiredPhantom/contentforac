@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تزایدِ ادویہ - کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #4a6fa5;
+      --primary-light: #e8f0fb;
+      --secondary: #c97b2e;
+      --secondary-light: #fdf3e3;
+      --accent: #5b8c5a;
+      --accent-light: #edf6ed;
+      --purple: #7c5cbf;
+      --purple-light: #f0ebfa;
+      --red-soft: #c0392b;
+      --red-light: #fdecea;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #2c3e50;
+      --text-muted: #5d6d7e;
+      --border: #dce3ec;
+      --shadow: 0 2px 12px rgba(74,111,165,0.10);
+      --radius: 14px;
+      --font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 2.1;
+      font-size: 20.1px;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #3a5a8c 0%, #2c4470 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 16px 14px;
+    }
+
+    .header .herb {
+      font-size: 1.89rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.47rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .header p {
+      font-size: 1.09rem;
+      opacity: 0.85;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 24px;
+    }
+
+    /* ─── INTRO CARD ─── */
+    .intro-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 20px 18px;
+      margin-bottom: 22px;
+      border-right: 5px solid var(--primary);
+    }
+
+    .intro-card .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .intro-card .title-row .icon {
+      font-size: 1.89rem;
+    }
+
+    .intro-card h2 {
+      font-size: 1.39rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .intro-card p {
+      color: var(--text);
+      font-size: 1.18rem;
+      line-height: 2.2;
+    }
+
+    .goal-box {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 13px;
+      border-right: 4px solid var(--primary);
+      color: var(--primary);
+      font-size: 1.14rem;
+      line-height: 2;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+
+    .section-title .icon {
+      font-size: 1.65rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.33rem;
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 3px;
+      flex: 1;
+    }
+
+    /* ─── TYPE CARDS ─── */
+    .type-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .type-card .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px 12px;
+    }
+
+    .type-card .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.24rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .type-card .card-header h3 {
+      font-size: 1.27rem;
+      font-weight: 700;
+    }
+
+    .type-card .card-body {
+      padding: 0 18px 16px;
+    }
+
+    .type-card .card-body p {
+      font-size: 1.14rem;
+      line-height: 2.1;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* additive */
+    .additive .card-header {
+      background: var(--secondary-light);
+      border-bottom: 2px solid #f0d9b5;
+    }
+    .additive .card-header h3 { color: var(--secondary); }
+    .additive .badge { background: var(--secondary); }
+
+    /* potentiation */
+    .potentiation .card-header {
+      background: var(--purple-light);
+      border-bottom: 2px solid #d9ccf0;
+    }
+    .potentiation .card-header h3 { color: var(--purple); }
+    .potentiation .badge { background: var(--purple); }
+
+    /* ─── FORMULA BOX ─── */
+    .formula-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .formula-box.add-formula {
+      background: #fff8ee;
+      border: 1.5px dashed var(--secondary);
+      color: var(--secondary);
+    }
+
+    .formula-box.pot-formula {
+      background: #f8f4ff;
+      border: 1.5px dashed var(--purple);
+      color: var(--purple);
+    }
+
+    .formula-box .eq {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* ─── BENEFIT BOX ─── */
+    .benefit-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .benefit-box.add-benefit {
+      background: #fff3e0;
+      color: #7a4a00;
+    }
+
+    .benefit-box.pot-benefit {
+      background: #f0ebff;
+      color: #4a2e8a;
+    }
+
+    .benefit-box .b-icon {
+      font-size: 1.3rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ─── IMPORTANCE SECTION ─── */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .imp-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 15px 17px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      border-right: 4px solid transparent;
+    }
+
+    .imp-card .imp-icon {
+      font-size: 1.77rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .imp-card .imp-content h4 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .imp-card .imp-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    .imp-card.c1 { border-color: var(--primary); }
+    .imp-card.c1 .imp-content h4 { color: var(--primary); }
+
+    .imp-card.c2 { border-color: var(--accent); }
+    .imp-card.c2 .imp-content h4 { color: var(--accent); }
+
+    .imp-card.c3 { border-color: var(--secondary); }
+    .imp-card.c3 .imp-content h4 { color: var(--secondary); }
+
+    .imp-card.c4 { border-color: var(--purple); }
+    .imp-card.c4 .imp-content h4 { color: var(--purple); }
+
+    /* ─── TANAQUD SECTION ─── */
+    .tanaqud-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+      border-top: 4px solid var(--red-soft);
+    }
+
+    .tanaqud-header {
+      background: var(--red-light);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tanaqud-header .icon { font-size: 1.65rem; }
+
+    .tanaqud-header h2 {
+      font-size: 1.3rem;
+      color: var(--red-soft);
+      font-weight: 700;
+    }
+
+    .tanaqud-body {
+      padding: 16px 18px 18px;
+    }
+
+    .tanaqud-item {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .tanaqud-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .tanaqud-item .t-num {
+      width: 30px;
+      height: 30px;
+      background: var(--red-soft);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.04rem;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .tanaqud-item .t-content h4 {
+      font-size: 1.18rem;
+      color: var(--red-soft);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tanaqud-item .t-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    /* ─── MEMORY AIDS ─── */
+    .memory-section {
+      background: linear-gradient(135deg, #edf6ed 0%, #e8f0fb 100%);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      margin-bottom: 22px;
+      border: 1.5px solid #c3dac3;
+    }
+
+    .memory-section .mem-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .memory-section .mem-title .icon { font-size: 1.53rem; }
+    .memory-section .mem-title h3 {
+      font-size: 1.24rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .mem-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.09rem;
+    }
+
+    .mem-table th {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 12px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.06rem;
+    }
+
+    .mem-table th:first-child { border-radius: 0 8px 0 0; }
+    .mem-table th:last-child { border-radius: 8px 0 0 0; }
+
+    .mem-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #d0e8d0;
+      line-height: 1.9;
+      vertical-align: top;
+    }
+
+    .mem-table tr:nth-child(even) td {
+      background: #f3faf3;
+    }
+
+    .mem-table tr:last-child td:first-child { border-radius: 0 0 8px 0; }
+    .mem-table tr:last-child td:last-child { border-radius: 0 0 0 8px; }
+
+    .tag-add {
+      background: #fff3e0;
+      color: var(--secondary);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 1.0rem;
+      display: inline-block;
+    }
+
+    .tag-pot {
+      background: #f0ebff;
+      color: var(--purple);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 1.0rem;
+      display: inline-block;
+    }
+
+    /* ─── QUICK RECAP ─── */
+    .recap-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+      margin-bottom: 22px;
+    }
+
+    .recap-section .recap-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .recap-section .recap-title .icon { font-size: 1.53rem; }
+    .recap-section .recap-title h3 {
+      font-size: 1.24rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .recap-list {
+      list-style: none;
+    }
+
+    .recap-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 1.12rem;
+      line-height: 2;
+      color: var(--text);
+    }
+
+    .recap-list li:last-child {
+      border-bottom: none;
+    }
+
+    .recap-list li .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.06em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 600px) {
+      .importance-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      body {
+        font-size: 20.6px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      body { font-size: 18.3px; }
+      .header h1 { font-size: 1.27rem; }
+      .type-card .card-header { padding: 12px 14px 10px; }
+      .type-card .card-body { padding: 0 14px 14px; }
+      .imp-card { padding: 13px 13px; }
+      main { padding: 14px 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="header">
+  <span class="herb">🌿 کلیات ادویہ</span>
+  <h1>کلیات ادویہ - آسان فہم و حفظ</h1>
+</header>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="title-row">
+      <span class="icon">💊</span>
+      <h2>تزایدِ ادویہ کیا ہے؟ (Synergism)</h2>
+    </div>
+    <p>
+      جب معالجاتی مقاصد کے لیے دو یا دو سے زیادہ دوائیں ایک ساتھ استعمال کی جائیں جو ایک دوسرے کے اثر کو بڑھاتی ہیں یا ایک دوسرے کی مدد کرتی ہیں، تو اس عمل کو <span style="color:var(--primary);font-weight:700;">تزایدِ ادویہ (Synergism)</span> کہا جاتا ہے۔ ایسی دواؤں کو <span style="color:var(--primary);font-weight:700;">متزاید ادویہ (Synergistic Drugs)</span> کہتے ہیں۔
+    </p>
+    <div class="goal-box">
+      🎯 بنیادی مقصد: دوا کا اثر قوی بنانا ← مطلوبہ نتائج جلد حاصل کرنا ← خوراک (Dose) کم رکھ کر مضرت و زہریلے اثرات سے بچنا
+    </div>
+  </div>
+
+  <!-- TYPES SECTION TITLE -->
+  <div class="section-title">
+    <span class="icon">📚</span>
+    <h2>تزاید کی قسمیں (Types of Synergistic Action)</h2>
+  </div>
+
+  <!-- TYPE 1: ADDITIVE -->
+  <div class="type-card additive">
+    <div class="card-header">
+      <div class="badge">۱</div>
+      <h3>تزایدِ جمعی — Additive Synergism</h3>
+    </div>
+    <div class="card-body">
+      <p>
+        جب دو ایسی دوائیں ایک ساتھ دی جائیں جن کا فعل اور اثر ایک جیسا ہو، تو ان کا مجموعی اثر دونوں دواؤں کے انفرادی اثرات کے مجموعہ کے برابر ہوتا ہے۔
+      </p>
+
+      <div class="formula-box add-formula">
+        <span>دوا 'الف' = 1</span>
+        <span class="eq">＋</span>
+        <span>دوا 'ب' = 1</span>
+        <span class="eq">＝</span>
+        <span>مجموعی اثر = 2</span>
+        <span style="font-size: 1.0rem;opacity:0.8;">(1 + 1 = 2)</span>
+      </div>
+
+      <div class="benefit-box add-benefit">
+        <span class="b-icon">✅</span>
+        <span>معالجاتی فائدہ: ایک دوا کی بڑی مقدار دینے کی بجائے دو مختلف ادویہ کی چھوٹی مقداریں ملا کر دی جاتی ہیں — اس طرح دوا کا زہریلا پن اور سائیڈ ایفیکٹ کم سے کم رہتا ہے۔</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPE 2: POTENTIATION -->
+  <div class="type-card potentiation">
+    <div class="card-header">
+      <div class="badge">۲</div>
+      <h3>تزایدِ تفاعلی / تقویت — Potentiation</h3>
+    </div>
+    <div class="card-body">
+      <p>
+        جب دو دوائیں ایک ساتھ دی جائیں تو ان کا مجموعی اثر دونوں کے انفرادی اثرات کے مجموعہ سے کہیں زیادہ ہوتا ہے — یعنی ایک دوا دوسری دوا کی طاقت کو کئی گنا بڑھا دیتی ہے۔
+      </p>
+
+      <div class="formula-box pot-formula">
+        <span>دوا 'الف' = 1</span>
+        <span class="eq">＋</span>
+        <span>دوا 'ب' = 1</span>
+        <span class="eq">＝</span>
+        <span>مجموعی اثر = 3 یا 4</span>
+        <span style="font-size: 1.0rem;opacity:0.8;">(1 + 1 > 2)</span>
+      </div>
+
+      <div class="benefit-box pot-benefit">
+        <span class="b-icon">⚡</span>
+        <span>معالجاتی فائدہ: شدید بیماریوں میں جہاں فوری اور قوی اثر کی ضرورت ہو، وہاں یہ قسم انتہائی مفید ثابت ہوتی ہے۔</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="memory-section">
+    <div class="mem-title">
+      <span class="icon">🧠</span>
+      <h3>یاد رکھنے کے لیے — فرق ایک نظر میں</h3>
+    </div>
+    <table class="mem-table">
+      <thead>
+        <tr>
+          <th>پہلو</th>
+          <th>تزایدِ جمعی</th>
+          <th>تزایدِ تفاعلی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>فارمولہ</td>
+          <td><span class="tag-add">1+1 = 2</span></td>
+          <td><span class="tag-pot">1+1 > 2</span></td>
+        </tr>
+        <tr>
+          <td>اثر کی نوعیت</td>
+          <td>مجموعے کے برابر</td>
+          <td>مجموعے سے زیادہ</td>
+        </tr>
+        <tr>
+          <td>بہترین استعمال</td>
+          <td>سائیڈ ایفیکٹ کم کرنا</td>
+          <td>شدید بیماریوں میں</td>
+        </tr>
+        <tr>
+          <td>دواؤں کا فعل</td>
+          <td>ایک جیسا</td>
+          <td>ایک دوسرے کو ملٹی پلائی کرے</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NUSKHA IMPORTANCE -->
+  <div class="section-title">
+    <span class="icon">📋</span>
+    <h2>نسخہ سازی میں تزایدِ ادویہ کی اہمیت</h2>
+  </div>
+
+  <div class="importance-grid">
+    <div class="imp-card c1">
+      <div class="imp-icon">⚖️</div>
+      <div class="imp-content">
+        <h4>مقدار (Dose) میں کمی</h4>
+        <p>دو متزاید ادویہ ملانے سے ہر دوا کی کم مقدار استعمال ہوتی ہے — جسم پر اضافی بوجھ نہیں پڑتا۔</p>
+      </div>
+    </div>
+
+    <div class="imp-card c2">
+      <div class="imp-icon">🛡️</div>
+      <div class="imp-content">
+        <h4>سمّیت سے بچاؤ</h4>
+        <p>کم مقدار میں پورا معالجاتی اثر ملتا ہے — اس لیے سائیڈ ایفیکٹس اور زہریلا پن کم ہوتا ہے۔</p>
+      </div>
+    </div>
+
+    <div class="imp-card c3">
+      <div class="imp-icon">⚡</div>
+      <div class="imp-content">
+        <h4>علاج میں تیزی</h4>
+        <p>دواؤں کا باہمی تزاید معالجاتی اثر کو تیز کر دیتا ہے — بیماری جلد قابو میں آتی ہے۔</p>
+      </div>
+    </div>
+
+    <div class="imp-card c4">
+      <div class="imp-icon">🔄</div>
+      <div class="imp-content">
+        <h4>جذب پذیری میں اضافہ</h4>
+        <p>بعض اوقات ایک دوا دوسری دوا کے جذب ہونے یا ہدف عضو (Target Organ) تک پہنچنے میں مددگار ہوتی ہے۔</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TANAQUD SECTION -->
+  <div class="tanaqud-card">
+    <div class="tanaqud-header">
+      <span class="icon">⚠️</span>
+      <h2>تناقضِ ادویہ — نسخہ سازی میں اہمیت</h2>
+    </div>
+    <div class="tanaqud-body">
+
+      <div class="tanaqud-item">
+        <div class="t-num">۱</div>
+        <div class="t-content">
+          <h4>غیر مطلوبہ اثرات سے بچاؤ</h4>
+          <p>متضاد اثرات والی دوائیں ایک ساتھ دینے سے مریض میں نئی بیماریاں یا علامات پیدا ہو جاتی ہیں — اس لیے تناقض سے بچنا ضروری ہے۔</p>
+        </div>
+      </div>
+
+      <div class="tanaqud-item">
+        <div class="t-num">۲</div>
+        <div class="t-content">
+          <h4>نسخہ فاسد ہونے سے بچانا</h4>
+          <p>غیر دانستہ طور پر متضاد دوائیں ملانے سے دوا بے اثر ہو جاتی ہے اور پورا نسخہ بیکار ہو جاتا ہے۔</p>
+        </div>
+      </div>
+
+      <div class="tanaqud-item">
+        <div class="t-num">۳</div>
+        <div class="t-content">
+          <h4>دوا کی شدت کو اعتدال پر لانا (مفید تناقض)</h4>
+          <p>معالجاتی ضرورت کے تحت بعض اوقات شدید دوا (مثلاً شدید مسہل) کے سائیڈ ایفیکٹس کو توڑنے کے لیے اس کے مخالف دوا (مثلاً قابض) تھوڑی مقدار میں ملائی جاتی ہے تاکہ علاج محفوظ رہے۔</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- QUICK RECAP -->
+  <div class="recap-section">
+    <div class="recap-title">
+      <span class="icon">📝</span>
+      <h3>سریع حفظ — اہم نکات یاد کریں</h3>
+    </div>
+    <ul class="recap-list">
+      <li>
+        <span class="dot" style="background:var(--primary);"></span>
+        <span>تزایدِ ادویہ میں دو یا زیادہ دوائیں مل کر کام کرتی ہیں اور ایک دوسرے کا اثر بڑھاتی ہیں۔</span>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--secondary);"></span>
+        <span>تزایدِ جمعی: اثر برابر ہوتا ہے (1+1=2) — فعل ایک جیسا ہو تو یہ ہوتا ہے۔</span>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--purple);"></span>
+        <span>تزایدِ تفاعلی (تقویت): اثر زیادہ ہوتا ہے (1+1>2) — شدید بیماریوں میں استعمال۔</span>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--accent);"></span>
+        <span>نسخہ میں فائدہ: Dose کم، سائیڈ ایفیکٹ کم، اثر تیز، جذب بہتر۔</span>
+      </li>
+      <li>
+        <span class="dot" style="background:var(--red-soft);"></span>
+        <span>تناقض سے بچیں: متضاد دوائیں نسخہ بیکار کر دیتی ہیں — الا یہ کہ شدید دوا کی سختی کم کرنی ہو (مفید تناقض)۔</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

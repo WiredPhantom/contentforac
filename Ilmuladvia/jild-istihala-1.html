@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #5c4033;
+      --primary-light: #8d6e63;
+      --accent: #b5863a;
+      --accent-light: #f5deb3;
+      --bg: #fdf6ee;
+      --card-bg: #fffaf4;
+      --section-a: #e8f4f0;
+      --section-b: #fef3e2;
+      --section-c: #eae4f5;
+      --section-d: #fce8e8;
+      --section-e: #e2f0fb;
+      --section-f: #e8f5e9;
+      --text-main: #2c1a0e;
+      --text-muted: #6d4c41;
+      --border: #d7b896;
+      --tag-bg: #fff3e0;
+      --tag-text: #7b4f1e;
+      --mnemonic-bg: #fff8e1;
+      --mnemonic-border: #f9a825;
+      --tree-bg: #f1f8e9;
+      --tree-border: #81c784;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 2.2;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: linear-gradient(135deg, #4a3728 0%, #7c5c45 100%);
+      color: #fff8f0;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .site-header .herb-title {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+      color: #fce4c8;
+    }
+
+    .site-header .sub-title {
+      font-size: 1rem;
+      color: #e0c9b5;
+      opacity: 0.9;
+    }
+
+    /* NAV TABS */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      background: #f5ebe0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .nav-tab {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.82rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.22s;
+      line-height: 1.8;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff8f0;
+      border-color: var(--primary);
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* SECTION WRAPPER */
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-right: 5px solid var(--accent);
+      padding-right: 12px;
+      margin-bottom: 14px;
+      line-height: 2;
+    }
+
+    .section-title .en-title {
+      font-size: 0.85rem;
+      color: var(--primary-light);
+      font-family: Georgia, serif;
+      display: block;
+      margin-top: -4px;
+      font-style: italic;
+      text-align: right;
+    }
+
+    /* INTRO BOX */
+    .intro-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    /* DRUG CARDS GRID */
+    .drug-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .drug-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* COLOR CODED CARDS */
+    .drug-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1.5px solid transparent;
+      position: relative;
+    }
+
+    .drug-card.color-a { background: var(--section-a); border-color: #80cbc4; }
+    .drug-card.color-b { background: var(--section-b); border-color: #ffcc80; }
+    .drug-card.color-c { background: var(--section-c); border-color: #b39ddb; }
+    .drug-card.color-d { background: var(--section-d); border-color: #ef9a9a; }
+    .drug-card.color-e { background: var(--section-e); border-color: #90caf9; }
+    .drug-card.color-f { background: var(--section-f); border-color: #a5d6a7; }
+
+    .drug-card .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 2;
+    }
+
+    .drug-card .card-title .en {
+      font-family: Georgia, serif;
+      font-size: 0.78rem;
+      color: var(--primary-light);
+      font-style: italic;
+      display: block;
+    }
+
+    .drug-card .card-def {
+      font-size: 0.91rem;
+      color: #3e2723;
+      line-height: 2.1;
+      margin-bottom: 8px;
+    }
+
+    /* EXAMPLES TAG */
+    .examples-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid #e0a050;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    /* SUB-TYPE LABEL */
+    .sub-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      line-height: 1.8;
+    }
+
+    /* MNEMONIC BOX */
+    .mnemonic-box {
+      background: var(--mnemonic-bg);
+      border-right: 4px solid var(--mnemonic-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #5d4037;
+    }
+
+    .mnemonic-box .mnemonic-label {
+      font-size: 0.8rem;
+      color: #f57f17;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mnemonic-box .mnemonic-text {
+      color: #4e342e;
+      line-height: 2;
+    }
+
+    .mnemonic-box .mnemonic-sentence {
+      margin-top: 4px;
+      color: #4e342e;
+      line-height: 2;
+    }
+
+    .mnemonic-word {
+      background: #ffe082;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 600;
+      margin: 0 2px;
+    }
+
+    /* STEPS / SUB-POINTS */
+    .sub-points {
+      margin-top: 10px;
+      padding-right: 0;
+      list-style: none;
+    }
+
+    .sub-points li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      line-height: 2.1;
+    }
+
+    .sub-points li .point-num {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* TREE DIAGRAM */
+    .tree-container {
+      background: var(--tree-bg);
+      border: 1.5px solid var(--tree-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .tree-title {
+      font-size: 1rem;
+      color: #2e7d32;
+      margin-bottom: 14px;
+      text-align: center;
+      line-height: 2;
+    }
+
+    .tree {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #1b5e20;
+      direction: ltr;
+      white-space: pre;
+      line-height: 1.7;
+    }
+
+    /* QUICK REFERENCE TABLE */
+    .quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .quick-table th {
+      background: var(--primary);
+      color: #fff8f0;
+      padding: 10px 14px;
+      text-align: right;
+      line-height: 2;
+    }
+
+    .quick-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 2;
+    }
+
+    .quick-table tr:nth-child(even) td {
+      background: #fdf0e3;
+    }
+
+    .quick-table tr:nth-child(odd) td {
+      background: #fff8f0;
+    }
+
+    /* PAGE SECTIONS (shown/hidden via tabs) */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 2px dashed var(--border);
+      margin: 22px 0;
+    }
+
+    /* METABOLISM CATEGORY HEADER */
+    .meta-cat {
+      background: linear-gradient(90deg, #6d4c41, #a1887f);
+      color: #fff8f0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      line-height: 2;
+    }
+
+    .meta-cat .meta-en {
+      font-family: Georgia, serif;
+      font-size: 0.78rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    /* KEY POINT HIGHLIGHT */
+    .key-point {
+      background: #fff3cd;
+      border-right: 4px solid #ffc107;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      line-height: 2;
+      color: #5d4037;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* EMOJI ICON */
+    .card-icon {
+      font-size: 1.4rem;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+      .section-title { font-size: 1.1rem; }
+      .drug-card { padding: 13px 14px; }
+      .nav-tab { font-size: 0.76rem; padding: 5px 10px; }
+    }
+
+    /* ANABOLISM / CATABOLISM VISUAL */
+    .meta-visual {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .meta-box {
+      flex: 1;
+      min-width: 150px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .meta-box.build {
+      background: #e8f5e9;
+      border: 2px solid #66bb6a;
+    }
+
+    .meta-box.break {
+      background: #fce4ec;
+      border: 2px solid #ef5350;
+    }
+
+    .meta-box .meta-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .meta-box .meta-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 2;
+    }
+
+    .meta-box .meta-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* SUMMARY PILL ROW */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pill {
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      border: 1.5px solid;
+    }
+
+    .pill-green { background: #e8f5e9; border-color: #66bb6a; color: #2e7d32; }
+    .pill-red { background: #fce4ec; border-color: #ef5350; color: #b71c1c; }
+    .pill-blue { background: #e3f2fd; border-color: #42a5f5; color: #0d47a1; }
+    .pill-orange { background: #fff3e0; border-color: #ffa726; color: #e65100; }
+    .pill-purple { background: #f3e5f5; border-color: #ab47bc; color: #6a1b9a; }
+
+    /* COMPARE TABLE */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin: 14px 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .compare-table th {
+      padding: 10px 12px;
+      text-align: center;
+      line-height: 2;
+    }
+
+    .compare-table th.h-green { background: #388e3c; color: #fff; }
+    .compare-table th.h-red { background: #c62828; color: #fff; }
+    .compare-table th.h-brown { background: var(--primary); color: #fff8f0; }
+
+    .compare-table td {
+      padding: 9px 12px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+      line-height: 2;
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td { background: #fafafa; }
+    .compare-table tr:nth-child(odd) td { background: #ffffff; }
+  
+    /* FONT-SIZE-FIX */
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { font-size: 18px; line-height: 2.1; }
+    @media (max-width: 480px) {
+      html { font-size: 16px; }
+      body { font-size: 16px; line-height: 2.05; }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      html { font-size: 17px; }
+      body { font-size: 17px; line-height: 2.08; }
+    }
+    @media (min-width: 769px) {
+      html { font-size: 18px; }
+      body { font-size: 19px; line-height: 2.15; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="herb-title">🌿 کلیات ادویہ</div>
+  <div class="sub-title">کلیات ادویہ - آسان فہم و حفظ</div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('skin')">💊 جلد پر اثرات</button>
+  <button class="nav-tab" onclick="showSection('metabolism')">🔥 استحالات پر اثرات</button>
+  <button class="nav-tab" onclick="showSection('quickref')">📋 فوری حوالہ</button>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- ===== SECTION 1: SKIN ===== -->
+  <div id="skin" class="page-section active">
+
+    <div class="section-block">
+      <div class="section-title">
+        جلد پر دواؤں کے اثرات
+        <span class="en-title">Effects of Drugs on Skin</span>
+      </div>
+
+      <div class="intro-box">
+        جلد کے نیچے پائی جانے والی ساختیں — غدد عرقیہ (پسینے کے غدود)، اعصاب، عروق شعریہ اور بال — ان سب پر دواؤں کے اثرات مرتب ہوتے ہیں۔ نیچے ہر قسم کو الگ الگ رنگ میں سمجھایا گیا ہے۔
+      </div>
+
+      <div class="drug-grid">
+
+        <!-- 1. معرقات -->
+        <div class="drug-card color-a">
+          <span class="card-icon">💧</span>
+          <div class="card-title">
+            معرقات
+            <span class="en">Diaphoretics — پسینہ بڑھانے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو غدد عرقیہ کو تحریک دے کر پسینے کی مقدار بڑھا دیتی ہیں۔
+          </div>
+          <div class="examples-label">📌 یہ تین طریقوں سے کام کرتی ہیں:</div>
+          <ul class="sub-points">
+            <li>
+              <span class="point-num">الف</span>
+              <span>براہ راست غدد عرقیہ پر اثر — مثلاً <span class="tag" style="display:inline">کافور</span></span>
+            </li>
+            <li>
+              <span class="point-num">ب</span>
+              <span>غدد کے اعصاب کو متحرک کریں — مثلاً خاکسی، بیدمشک، سورنجان، چائے، قہوہ، شراب</span>
+            </li>
+            <li>
+              <span class="point-num">ج</span>
+              <span>مسامات پھیلائیں — جیسے گرم پانی سے غسل، بیرونی حرارت</span>
+            </li>
+          </ul>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت — اعصابی معرقات</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">خا</span>کسی
+              <span class="mnemonic-word">بید</span>مشک
+              <span class="mnemonic-word">سو</span>رنجان
+              <span class="mnemonic-word">چا</span>ئے
+              <span class="mnemonic-word">ق</span>ہوہ
+              <span class="mnemonic-word">شرا</span>ب
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">خا</span>لہ <span class="mnemonic-word">بید</span>مشک، <span class="mnemonic-word">سو</span>رنجان کی <span class="mnemonic-word">چا</span>ئے، <span class="mnemonic-word">ق</span>ہوہ اور <span class="mnemonic-word">شرا</span>ب پیتی ہیں"
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. مانعات عرق -->
+        <div class="drug-card color-b">
+          <span class="card-icon">🚫</span>
+          <div class="card-title">
+            مانعات عرق
+            <span class="en">Anadiaphoretics — پسینہ کم کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو پسینے کے اخراج کو کم کر دیتی ہیں۔
+          </div>
+          <div class="examples-label">📌 یہ تین طریقوں سے کام کرتی ہیں:</div>
+          <ul class="sub-points">
+            <li>
+              <span class="point-num">الف</span>
+              <span>براہ راست غدد عرقیہ کا ترشح کم کریں — مثلاً <span class="tag" style="display:inline">فولاد</span></span>
+            </li>
+            <li>
+              <span class="point-num">ب</span>
+              <span>اعصاب کی تحریک کم کریں — مثلاً اجوائن خراسانی، دھتورہ، لفاح</span>
+            </li>
+            <li>
+              <span class="point-num">ج</span>
+              <span>مسامات تنگ کریں — جیسے ٹھنڈے پانی سے غسل، سردی</span>
+            </li>
+          </ul>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">اج</span>وائن خراسانی
+              <span class="mnemonic-word">دھ</span>تورہ
+              <span class="mnemonic-word">ل</span>فاح
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">اج</span> <span class="mnemonic-word">دھ</span>وپ میں <span class="mnemonic-word">ل</span>یٹ گیا"
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. مغیرات عرق -->
+        <div class="drug-card color-c">
+          <span class="card-icon">🔄</span>
+          <div class="card-title">
+            مغیرات عرق
+            <span class="en">Dressers — پسینے کی کیفیت بدلنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو پسینے کے ذریعے خارج ہو کر اس کا رنگ، بو، مزہ یا قوام بدل دیتی ہیں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">لوبان</span>
+            <span class="tag">گندھک</span>
+            <span class="tag">افیون</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">لو</span>بان
+              <span class="mnemonic-word">گ</span>ندھک
+              <span class="mnemonic-word">ا</span>فیون
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">لو</span>بان کی <span class="mnemonic-word">گ</span>لی میں <span class="mnemonic-word">ا</span>فیون کی بو"
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. مملسات -->
+        <div class="drug-card color-e">
+          <span class="card-icon">✋</span>
+          <div class="card-title">
+            مملسات
+            <span class="en">Lubricants — چکناہٹ پیدا کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو جلد کے کھردرے پن اور خراش کو کم کر کے چکناہٹ پیدا کریں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">گلسرین</span>
+            <span class="tag">صمغیات</span>
+            <span class="tag">لعابات</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">گل</span>سرین
+              <span class="mnemonic-word">صم</span>غیات
+              <span class="mnemonic-word">لعا</span>بات
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">گل</span>سرین، <span class="mnemonic-word">صم</span>غ اور <span class="mnemonic-word">لعا</span>ب — تینوں چکنے پن کے ساتھی"
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. مرخیات -->
+        <div class="drug-card color-f">
+          <span class="card-icon">🫧</span>
+          <div class="card-title">
+            مرخیات
+            <span class="en">Emollients — جلد نرم کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو جلد کو نرم، چکنی اور لچکدار بنائیں۔ جلد پر ایک تہ بنا کر پانی کو اڑنے سے روکتی ہیں جس سے Elasticity برقرار رہتی ہے۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">موم</span>
+            <span class="tag">روغن زیتون</span>
+            <span class="tag">روغن کتاں</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">مو</span>م
+              <span class="mnemonic-word">زی</span>تون
+              <span class="mnemonic-word">ک</span>تاں
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">مو</span>م، <span class="mnemonic-word">زی</span>تون اور <span class="mnemonic-word">ک</span>تان کا تیل — جلد نرم رکھیں"
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. مبثرات -->
+        <div class="drug-card color-d">
+          <span class="card-icon">🔥</span>
+          <div class="card-title">
+            مبثرات / مقرحات
+            <span class="en">Ulceratives — سوزش و قرحہ پیدا کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو جلد پر سوزش اور زخم (قرحہ) پیدا کریں — بیرونی استعمال میں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">بلادر</span>
+            <span class="tag">سنکھیا</span>
+            <span class="tag">کچلہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">ب</span>لادر
+              <span class="mnemonic-word">س</span>نکھیا
+              <span class="mnemonic-word">ک</span>چلہ
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">ب</span>ہت <span class="mnemonic-word">س</span>خت <span class="mnemonic-word">ک</span>ام" — (زخم بنانا سخت کام ہے)
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. منفطات -->
+        <div class="drug-card color-c">
+          <span class="card-icon">💢</span>
+          <div class="card-title">
+            منفطات
+            <span class="en">Vesicants — آبلے پیدا کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو جلد پر آبلے (چھالے) پیدا کریں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">سنکھیا</span>
+            <span class="tag">کچلہ</span>
+            <span class="tag">بلاذر</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">س</span>نکھیا
+              <span class="mnemonic-word">ک</span>چلہ
+              <span class="mnemonic-word">ب</span>لاذر
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">س</span>ب <span class="mnemonic-word">ک</span>چھ <span class="mnemonic-word">ب</span>ہہ گیا" — (آبلے سے پانی بہتا ہے)
+            </div>
+          </div>
+          <div class="key-point">
+            💡 یاد رکھیں: مبثرات اور منفطات میں سنکھیا اور کچلہ مشترک ہیں — فرق یہ ہے کہ مبثرات میں زخم بنتا ہے اور منفطات میں آبلہ۔
+          </div>
+        </div>
+
+        <!-- 8. اکالات -->
+        <div class="drug-card color-d">
+          <span class="card-icon">⚠️</span>
+          <div class="card-title">
+            اکالات
+            <span class="en">Corrosives — جلد گلانے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو جلد میں گہرے زخم پیدا کریں — تیزابی اثر۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">زنگار</span>
+            <span class="tag">توتیا</span>
+            <span class="tag">چونہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">ز</span>نگار
+              <span class="mnemonic-word">تو</span>تیا
+              <span class="mnemonic-word">چو</span>نہ
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">ز</span>ور سے <span class="mnemonic-word">تو</span>ڑا <span class="mnemonic-word">چو</span>نہ کی چٹان"
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. منبتات شعر -->
+        <div class="drug-card color-f">
+          <span class="card-icon">🌱</span>
+          <div class="card-title">
+            منبتات شعر
+            <span class="en">Hair Growers — بال اگانے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جو بالوں کے اگنے اور بڑھنے میں مدد کریں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">زفت</span>
+            <span class="tag">روغن بیضہ مرغ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">زفت</span> اور <span class="mnemonic-word">انڈے</span> کا تیل — انڈہ نئی زندگی کا نشان، بال اگاتا ہے!
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. مسودات شعر -->
+        <div class="drug-card color-a">
+          <span class="card-icon">🖤</span>
+          <div class="card-title">
+            مسودات شعر
+            <span class="en">Hair Blackeners — بال سیاہ کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جن کے استعمال سے بالوں میں سیاہی آئے۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">بھنگرہ سیاہ</span>
+            <span class="tag">ہلیلہ</span>
+            <span class="tag">آملہ</span>
+            <span class="tag">شیکاکائی</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">بھ</span>نگرہ
+              <span class="mnemonic-word">ہ</span>لیلہ
+              <span class="mnemonic-word">آ</span>ملہ
+              <span class="mnemonic-word">شی</span>کاکائی
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">بھ</span>ائی <span class="mnemonic-word">ہ</span>مارے <span class="mnemonic-word">آ</span>ج <span class="mnemonic-word">شی</span>شے میں دیکھیں" — بال سیاہ ہو گئے!
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. حالقات شعر -->
+        <div class="drug-card color-b">
+          <span class="card-icon">✂️</span>
+          <div class="card-title">
+            حالقات شعر
+            <span class="en">Hair Removers / Epilators — بال صاف کرنے والی</span>
+          </div>
+          <div class="card-def">
+            ایسی دوائیں جن کے استعمال سے بال صاف ہو جائیں (ہٹ جائیں)۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">ہڑتال</span>
+            <span class="tag">چونہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">ہ</span>ڑتال سے کام بند — بال بھی بند!<br/>
+              <span class="mnemonic-word">چو</span>نہ سے دیوار صاف — بال بھی صاف!
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. محمر -->
+        <div class="drug-card color-b">
+          <span class="card-icon">🔴</span>
+          <div class="card-title">
+            محمر
+            <span class="en">Rubefacients — سرخی پیدا کرنے والی</span>
+          </div>
+          <div class="card-def">
+            وہ ادویہ جو جلد پر مقامی طور پر لگانے سے سرخی (Redness) اور حدت پیدا کرتی ہیں۔
+          </div>
+          <div class="examples-label">⚙️ میکانزمِ عمل:</div>
+          <ul class="sub-points">
+            <li>
+              <span class="point-num">•</span>
+              <span>جلد کی سطح پر عروقِ شعریہ کو کشادہ (Vasodilation) کرتی ہیں جس سے وہاں خون کا بہاؤ بڑھ جاتا ہے۔</span>
+            </li>
+          </ul>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">خردل</span>
+            <span class="tag">رائی</span>
+            <span class="tag">فلفل سیاہ / کالی مرچ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">خر</span>دل
+              <span class="mnemonic-word">را</span>ئی
+              <span class="mnemonic-word">فل</span>فل سیاہ
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">خر</span>بوزے پر <span class="mnemonic-word">را</span>ئی اور <span class="mnemonic-word">فل</span>فل چھڑکی تو گال سرخ ہو گئے" — تینوں سے جلد سرخ (محمر)!
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. ملتزق / مدملِ جلد -->
+        <div class="drug-card color-f">
+          <span class="card-icon">🩹</span>
+          <div class="card-title">
+            ملتزق / مدملِ جلد
+            <span class="en">Multaziq / Mudammil-i-Jild — Healing / Adhesive Agents</span>
+          </div>
+          <div class="card-def">
+            وہ ادویہ جو جلد کے کٹے ہوئے یا زخمی حصوں کو باہم چپکانے اور جوڑنے کی صلاحیت رکھتی ہیں۔
+          </div>
+          <div class="examples-label">⚙️ میکانزمِ عمل:</div>
+          <ul class="sub-points">
+            <li>
+              <span class="point-num">•</span>
+              <span>جلد کے کنارے ملا کر رطوبت کو خشک کرتی ہیں اور لیس دار مادہ فراہم کر کے التیام (Healing) کے عمل کو آسان کرتی ہیں۔</span>
+            </li>
+          </ul>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">گوند مصلح</span>
+            <span class="tag">راشنہ</span>
+            <span class="tag">موم سفید</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">گوند</span> مصلح
+              <span class="mnemonic-word">را</span>شنہ
+              <span class="mnemonic-word">مو</span>م سفید
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">گوند</span> سے چپکایا، <span class="mnemonic-word">را</span>شنہ لگایا، <span class="mnemonic-word">مو</span>م سے ڈھانپا" — زخم جڑ گیا (ملتزق)!
+            </div>
+          </div>
+          <div class="key-point" style="margin-top: 8px;">
+            💡 فرق یاد رکھیں: مرخیات جلد کو نرم کرتی ہیں، جبکہ ملتزق/مدمل جلد زخم کو جوڑتی اور بھرتی ہیں۔
+          </div>
+        </div>
+
+      </div><!-- end drug-grid -->
+
+      <!-- TREE -->
+      <hr class="divider" />
+      <div class="tree-container">
+        <div class="tree-title">🌳 جلد پر اثرات — درختی خاکہ</div>
+        <div class="tree">
+Effects of Drugs on Skin
+├── پسینے سے متعلق
+│   ├── معرقات (Diaphoretics) — پسینہ بڑھائے
+│   ├── مانعات عرق (Anadiaphoretics) — پسینہ کم کرے
+│   └── مغیرات عرق (Dressers) — پسینہ بدلے
+├── جلد سے متعلق
+│   ├── محمر (Rubefacients) — سرخی و حدت
+│   ├── مملسات (Lubricants) — چکناہٹ
+│   ├── مرخیات (Emollients) — نرمی
+│   ├── مبثرات (Ulceratives) — زخم
+│   ├── منفطات (Vesicants) — آبلے
+│   ├── اکالات (Corrosives) — گلانا
+│   └── ملتزق / مدملِ جلد (Healing/Adhesive) — زخم جوڑنا
+└── بالوں سے متعلق
+    ├── منبتات شعر (Hair Growers)
+    ├── مسودات شعر (Hair Blackeners)
+    └── حالقات شعر (Epilators)
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- END SKIN SECTION -->
+
+
+  <!-- ===== SECTION 2: METABOLISM ===== -->
+  <div id="metabolism" class="page-section">
+
+    <div class="section-block">
+      <div class="section-title">
+        بدنی استحالات پر دواؤں کے اثرات
+        <span class="en-title">Effects of Drugs on Body Metabolism</span>
+      </div>
+
+      <div class="intro-box">
+        کسی چیز کا ایک صورت سے دوسری صورت میں بدلنا "استحالہ" ہے۔ جب یہ عمل زندہ جسم میں ہو تو "بدنی استحالہ" کہلاتا ہے۔ غذا، دوا اور ہوا جسم میں داخل ہوتے ہیں اور مسلسل تبدیلیوں سے گزرتے ہیں۔
+      </div>
+
+      <!-- Anabolism / Catabolism -->
+      <div class="section-title" style="font-size:1rem; margin-bottom:10px;">
+        استحالہ کی دو بنیادی قسمیں
+      </div>
+
+      <div class="meta-visual">
+        <div class="meta-box build">
+          <span class="meta-emoji">🧱</span>
+          <div class="meta-label">تکوینی — Anabolism</div>
+          <div class="meta-desc">نئے مادے بنتے ہیں، جسم کا تغذیہ ہوتا ہے</div>
+        </div>
+        <div class="meta-box break">
+          <span class="meta-emoji">⚡</span>
+          <div class="meta-label">تخریبی — Catabolism</div>
+          <div class="meta-desc">مادے ٹوٹتے ہیں، توانائی خارج ہوتی ہے</div>
+        </div>
+      </div>
+
+      <div class="key-point">
+        💡 جب تک استحالہ طبعی حالت پر ہو — صحت قائم۔ کمی یا زیادتی ہو — بیماری شروع۔
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Category 1: Stimulants -->
+      <div class="meta-cat">
+        ① محرکات استحالہ — Metabolism Stimulants
+        <span class="meta-en">(استحالہ بڑھانے والی — گرم دوائیں)</span>
+      </div>
+
+      <div class="intro-box">
+        یہ دوائیں جسم میں حرارت و تغذیہ کا عمل تیز کرتی ہیں۔ انہیں "ادویہ مسخنہ" یا "ادویہ حارہ" بھی کہتے ہیں۔
+      </div>
+
+      <!-- Sub: Local -->
+      <div class="section-title" style="font-size:0.98rem; border-right-color: #66bb6a;">
+        الف) مقامی محرکات — Local Metabolism Stimulants
+      </div>
+
+      <div class="drug-grid">
+
+        <div class="drug-card color-f">
+          <span class="card-icon">🌱</span>
+          <div class="card-title">
+            منبتات شعر
+            <span class="en">Hair Growers</span>
+          </div>
+          <div class="card-def">
+            بالوں کی جڑوں کا مقامی تغذیہ بڑھتا ہے، بال اگنے لگتے ہیں۔
+          </div>
+          <div class="tags">
+            <span class="tag">روغن بیضہ مرغ</span>
+            <span class="tag">روغن مالکنگنی</span>
+          </div>
+        </div>
+
+        <div class="drug-card color-a">
+          <span class="card-icon">💪</span>
+          <div class="card-title">
+            مسمنات بدن
+            <span class="en">Anabolics — فربہی لانے والی</span>
+          </div>
+          <div class="card-def">
+            کسی خاص عضو کا تغذیہ بڑھا کر اس میں موٹاپا اور طاقت لاتی ہیں۔
+          </div>
+          <div class="tags">
+            <span class="tag">روغن مالکنگنی</span>
+            <span class="tag">طلاء</span>
+          </div>
+        </div>
+
+        <div class="drug-card color-e">
+          <span class="card-icon">🌊</span>
+          <div class="card-title">
+            محللات اورام
+            <span class="en">Resolvents — ورم ختم کرنے والی</span>
+          </div>
+          <div class="card-def">
+            کسی حصے میں ورم یا سختی پیدا کرنے والے مواد ختم کریں۔
+          </div>
+          <div class="tags">
+            <span class="tag">مکو (جگر کے ورم کے لیے)</span>
+            <span class="tag">کاسنی (جگر کے ورم کے لیے)</span>
+            <span class="tag">ناخونہ</span>
+            <span class="tag">بابونہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">م</span>کو
+              <span class="mnemonic-word">کا</span>سنی
+              <span class="mnemonic-word">نا</span>خونہ
+              <span class="mnemonic-word">با</span>بونہ
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">م</span>یری <span class="mnemonic-word">کا</span>وش <span class="mnemonic-word">نا</span>کام نہیں — <span class="mnemonic-word">با</span>با کہتے ہیں" — ورم اترتا ہے
+            </div>
+          </div>
+        </div>
+
+        <div class="drug-card color-c">
+          <span class="card-icon">✨</span>
+          <div class="card-title">
+            مجلیات
+            <span class="en">Detergents — داغ دھبے دور کرنے والی</span>
+          </div>
+          <div class="card-def">
+            مقامی تغذیہ بڑھا کر فاسد مواد دفع کریں اور جلد کے داغ دھبے دور کریں۔
+          </div>
+          <div class="tags">
+            <span class="tag">اطریلال (سفید داغ)</span>
+            <span class="tag">بابچی (سفید داغ)</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">اطریلال</span> اور <span class="mnemonic-word">بابچی</span> — سفید داغ کے دو ساتھی، دونوں داغ مٹائیں
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sub: General -->
+      <div class="section-title" style="font-size:0.98rem; border-right-color: #42a5f5; margin-top: 20px;">
+        ب) عمومی محرکات — General Metabolism Stimulants
+      </div>
+
+      <div class="drug-card color-e" style="margin-bottom: 14px;">
+        <div class="card-title">عمومی محرکات — General Tonics</div>
+        <div class="card-def">
+          پورے جسم میں استحالہ تیز کریں۔ ہضم، جذب اور تغذیہ بہتر ہو، خون اچھا بنے۔ انہیں "عمومی مقویات" اور "عمومی مسخنات" بھی کہتے ہیں۔
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-blue">مقویات اعصاب</span>
+          <span class="pill pill-blue">مقویات قلب</span>
+          <span class="pill pill-blue">مقویات معدہ</span>
+          <span class="pill pill-blue">مقویات رحم</span>
+          <span class="pill pill-blue">مقویات گردہ و مثانہ</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Category 2: Enervatics -->
+      <div class="meta-cat">
+        ② مضعفات استحالہ — Enervatics
+        <span class="meta-en">(استحالہ کم کرنے والی — سرد دوائیں)</span>
+      </div>
+
+      <div class="intro-box">
+        یہ دوائیں استحالہ کم کرتی ہیں۔ چونکہ بارد (ٹھنڈی) ہوتی ہیں اس لیے انہیں "ادویہ باردہ" بھی کہتے ہیں۔
+      </div>
+
+      <div class="drug-grid">
+
+        <div class="drug-card color-b">
+          <span class="card-icon">🔵</span>
+          <div class="card-title">
+            مقامی مضعفات
+            <span class="en">Local Enervatics</span>
+          </div>
+          <div class="card-def">
+            کسی خاص جگہ کا دوران خون سست ہو، تغذیہ کم ہو اور حرارت گھٹے — نتیجہ: مقامی لاغری۔ یہ دوائیں قابض و حابس ہوتی ہیں۔
+          </div>
+        </div>
+
+        <div class="drug-card color-d">
+          <span class="card-icon">❄️</span>
+          <div class="card-title">
+            عمومی مضعفات
+            <span class="en">General Enervatics</span>
+          </div>
+          <div class="card-def">
+            پورے جسم میں خون سست ہو، تغذیہ کم ہو، کمزوری آئے۔ بیماری میں غیر طبعی حرکات کم کرنے کے لیے استعمال — جیسے بخار میں ٹھنڈک کا استعمال۔
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Category 3: Others -->
+      <div class="meta-cat">
+        ③ دیگر — Others
+        <span class="meta-en">(مخصوص دوائیں جو اعتدال لائیں)</span>
+      </div>
+
+      <div class="drug-grid">
+
+        <div class="drug-card color-a">
+          <span class="card-icon">🩸</span>
+          <div class="card-title">
+            مصفیات دم
+            <span class="en">Blood Purifiers</span>
+          </div>
+          <div class="card-def">
+            خون میں موجود فاسد مادے اور عفونت دور کریں۔ یہ مادے پیشاب، پسینہ اور براز سے نکل جاتے ہیں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">منڈی</span>
+            <span class="tag">عناب</span>
+            <span class="tag">چرائتہ</span>
+            <span class="tag">شاہترہ</span>
+            <span class="tag">صندل</span>
+            <span class="tag">سرپھوکہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">م</span>نڈی
+              <span class="mnemonic-word">ع</span>ناب
+              <span class="mnemonic-word">چ</span>رائتہ
+              <span class="mnemonic-word">شا</span>ہترہ
+              <span class="mnemonic-word">ص</span>ندل
+              <span class="mnemonic-word">سر</span>پھوکہ
+            </div>
+            <div class="mnemonic-sentence">
+              "<span class="mnemonic-word">م</span>ارکیٹ <span class="mnemonic-word">ع</span>مدہ — <span class="mnemonic-word">چ</span>ھ <span class="mnemonic-word">شا</span>ہراہوں پر — <span class="mnemonic-word">ص</span>اف <span class="mnemonic-word">سر</span>ک" — خون بھی صاف!
+            </div>
+          </div>
+        </div>
+
+        <div class="drug-card color-c">
+          <span class="card-icon">🍳</span>
+          <div class="card-title">
+            منضجات
+            <span class="en">Concoctives — فاسد مواد پکانے والی</span>
+          </div>
+          <div class="card-def">
+            فاسد مواد کو "پکا کر" خارج ہونے کے قابل بناتی ہیں۔ گاڑھے کو رقیق اور رقیق کو گاڑھا کرتی ہیں — مزمن امراض میں استعمال، مسہل سے پہلے ضروری۔
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-purple">منضج بلغم</span>
+            <span class="pill pill-purple">منضج سودا</span>
+            <span class="pill pill-purple">منضج صفراء</span>
+          </div>
+          <div class="examples-label" style="margin-top:8px;">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">آلو بخارا</span>
+            <span class="tag">املی</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">آلو بخارا</span> اور <span class="mnemonic-word">املی</span> — کھٹے پھل، مگر فاسد مواد کو پکائیں
+            </div>
+          </div>
+          <div class="key-point" style="margin-top: 10px; font-size: 0.85rem;">
+            💡 نضج = پکانا۔ مادہ "پک" کر نرم اور قابل اخراج ہو جاتا ہے — جیسے کچا پھل پکنے پر آسانی سے نکلتا ہے۔
+          </div>
+        </div>
+
+        <div class="drug-card color-f" style="grid-column: 1/-1;">
+          <span class="card-icon">💎</span>
+          <div class="card-title">
+            اکسیر بدن
+            <span class="en">Elixir — جسم کی اکسیر</span>
+          </div>
+          <div class="card-def">
+            اعضاء رئیسہ (قلب، دماغ، جگر) کے افعال بہتر کریں اور ان کی کمزوریاں دور کریں۔ عمومی مقویات سے زیادہ مؤثر ہوتی ہیں۔
+          </div>
+          <div class="examples-label">مثالیں:</div>
+          <div class="tags">
+            <span class="tag">سنکھیا</span>
+            <span class="tag">کچلہ</span>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-label">🧠 یادداشت</div>
+            <div class="mnemonic-text">
+              <span class="mnemonic-word">سنکھیا</span> اور <span class="mnemonic-word">کچلہ</span> — تھوڑی مقدار، زبردست اثر (اسی لیے اکسیر کہلاتی ہیں)
+            </div>
+          </div>
+          <div class="key-point" style="margin-top: 8px;">
+            ⚠️ اکسیر = طاقتور دوا۔ یہ دوائیں بہت زیادہ مؤثر ہیں اس لیے احتیاط ضروری ہے۔
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TREE Metabolism -->
+      <hr class="divider" />
+      <div class="tree-container">
+        <div class="tree-title">🌳 بدنی استحالات پر اثرات — درختی خاکہ</div>
+        <div class="tree">
+Effects of Drugs on Body Metabolism
+├── ① محرکات استحالہ (Stimulants)
+│   ├── مقامی (Local)
+│   │   ├── منبتات شعر (Hair Growers)
+│   │   ├── مسمنات بدن (Anabolics)
+│   │   ├── محللات اورام (Resolvents)
+│   │   └── مجلیات (Detergents)
+│   └── عمومی (General)
+│       └── عمومی مقویات (General Tonics)
+├── ② مضعفات استحالہ (Enervatics)
+│   ├── مقامی (Local)
+│   └── عمومی (General)
+└── ③ دیگر (Others)
+    ├── مصفیات دم (Blood Purifiers)
+    ├── منضجات (Concoctives)
+    └── اکسیر بدن (Elixir)
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- END METABOLISM SECTION -->
+
+
+  <!-- ===== SECTION 3: QUICK REFERENCE ===== -->
+  <div id="quickref" class="page-section">
+
+    <div class="section-block">
+      <div class="section-title">
+        فوری حوالہ — جلد پر اثرات
+        <span class="en-title">Quick Reference: Skin Effects</span>
+      </div>
+
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>انگریزی</th>
+            <th>اثر</th>
+            <th>اہم مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>معرقات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Diaphoretics</td>
+            <td>پسینہ بڑھائے</td>
+            <td>کافور، چائے</td>
+          </tr>
+          <tr>
+            <td>مانعات عرق</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Anadiaphoretics</td>
+            <td>پسینہ کم کرے</td>
+            <td>فولاد، دھتورہ</td>
+          </tr>
+          <tr>
+            <td>مغیرات عرق</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Dressers</td>
+            <td>پسینہ بدلے</td>
+            <td>لوبان، گندھک، افیون</td>
+          </tr>
+          <tr>
+            <td>محمر</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Rubefacients</td>
+            <td>سرخی و حدت</td>
+            <td>خردل، رائی، کالی مرچ</td>
+          </tr>
+          <tr>
+            <td>مملسات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Lubricants</td>
+            <td>چکناہٹ</td>
+            <td>گلسرین، لعابات</td>
+          </tr>
+          <tr>
+            <td>مرخیات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Emollients</td>
+            <td>نرمی و لچک</td>
+            <td>موم، روغن زیتون</td>
+          </tr>
+          <tr>
+            <td>مبثرات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Ulceratives</td>
+            <td>زخم بنائے</td>
+            <td>بلادر، سنکھیا، کچلہ</td>
+          </tr>
+          <tr>
+            <td>منفطات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Vesicants</td>
+            <td>آبلے بنائے</td>
+            <td>سنکھیا، کچلہ، بلاذر</td>
+          </tr>
+          <tr>
+            <td>اکالات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Corrosives</td>
+            <td>گلائے</td>
+            <td>زنگار، توتیا، چونہ</td>
+          </tr>
+          <tr>
+            <td>ملتزق / مدملِ جلد</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Healing/Adhesive</td>
+            <td>زخم جوڑے</td>
+            <td>گوند مصلح، راشنہ، موم سفید</td>
+          </tr>
+          <tr>
+            <td>منبتات شعر</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Hair Growers</td>
+            <td>بال اگائے</td>
+            <td>زفت، روغن بیضہ</td>
+          </tr>
+          <tr>
+            <td>مسودات شعر</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Hair Blackeners</td>
+            <td>بال سیاہ کرے</td>
+            <td>بھنگرہ، آملہ، شیکاکائی</td>
+          </tr>
+          <tr>
+            <td>حالقات شعر</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Epilators</td>
+            <td>بال ہٹائے</td>
+            <td>ہڑتال، چونہ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider" />
+
+      <div class="section-title">
+        فوری حوالہ — استحالات پر اثرات
+        <span class="en-title">Quick Reference: Metabolism Effects</span>
+      </div>
+
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th>نام</th>
+            <th>انگریزی</th>
+            <th>اثر</th>
+            <th>اہم مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>محرکات (مقامی)</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Local Stimulants</td>
+            <td>مقامی تغذیہ بڑھائے</td>
+            <td>روغن مالکنگنی</td>
+          </tr>
+          <tr>
+            <td>محرکات (عمومی)</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">General Tonics</td>
+            <td>پورے بدن کو تقویت</td>
+            <td>مقویات قلب، اعصاب</td>
+          </tr>
+          <tr>
+            <td>مضعفات (مقامی)</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Local Enervatics</td>
+            <td>مقامی حرارت کم کرے</td>
+            <td>قابض دوائیں</td>
+          </tr>
+          <tr>
+            <td>مضعفات (عمومی)</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">General Enervatics</td>
+            <td>پورے بدن کو ٹھنڈا کرے</td>
+            <td>بخار میں ٹھنڈک</td>
+          </tr>
+          <tr>
+            <td>مصفیات دم</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Blood Purifiers</td>
+            <td>خون صاف کرے</td>
+            <td>چرائتہ، شاہترہ، عناب</td>
+          </tr>
+          <tr>
+            <td>منضجات</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Concoctives</td>
+            <td>فاسد مواد پکائے</td>
+            <td>آلو بخارا، املی</td>
+          </tr>
+          <tr>
+            <td>اکسیر بدن</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Elixir</td>
+            <td>اعضاء رئیسہ کو تقویت</td>
+            <td>سنکھیا، کچلہ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider" />
+
+      <!-- COMPARE: معرقات vs مانعات -->
+      <div class="section-title" style="font-size: 1rem;">
+        موازنہ: معرقات بمقابلہ مانعات عرق
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="h-brown">پہلو</th>
+            <th class="h-green">معرقات (پسینہ بڑھانا)</th>
+            <th class="h-red">مانعات عرق (پسینہ کم کرنا)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>غدد پر براہ راست</td>
+            <td>کافور</td>
+            <td>فولاد</td>
+          </tr>
+          <tr>
+            <td>اعصاب کے ذریعے</td>
+            <td>چائے، قہوہ، بیدمشک</td>
+            <td>دھتورہ، اجوائن خراسانی</td>
+          </tr>
+          <tr>
+            <td>مسامات</td>
+            <td>پھیلاتی ہیں (گرم غسل)</td>
+            <td>تنگ کرتی ہیں (ٹھنڈا غسل)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider" />
+
+      <!-- Compare: Stimulants vs Enervatics -->
+      <div class="section-title" style="font-size: 1rem;">
+        موازنہ: محرکات بمقابلہ مضعفات استحالہ
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="h-brown">پہلو</th>
+            <th class="h-green">محرکات (بڑھانا)</th>
+            <th class="h-red">مضعفات (کم کرنا)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مزاج</td>
+            <td>گرم — حارہ</td>
+            <td>ٹھنڈی — باردہ</td>
+          </tr>
+          <tr>
+            <td>اثر</td>
+            <td>تغذیہ بڑھے، توانائی زیادہ</td>
+            <td>تغذیہ کم ہو، کمزوری آئے</td>
+          </tr>
+          <tr>
+            <td>استعمال</td>
+            <td>کمزوری، لاغری میں</td>
+            <td>بخار، غیر طبعی حرکات میں</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+  <!-- END QUICKREF -->
+
+</main>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showSection(id) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

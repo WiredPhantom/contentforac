@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - نظام قلب و دوران خون</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --card-bg: #ffffff;
+      --header-bg: #3b3b6b;
+      --header-text: #ffffff;
+      --heart-color: #c0392b;
+      --heart-light: #fdf0ef;
+      --heart-border: #e8a09a;
+      --vessel-color: #1a6b8a;
+      --vessel-light: #eaf4f8;
+      --vessel-border: #8ecae6;
+      --cap-color: #7b5ea7;
+      --cap-light: #f3eeff;
+      --cap-border: #c5a8e3;
+      --blood-color: #a0522d;
+      --blood-light: #fdf5ee;
+      --blood-border: #e8c4a0;
+      --text: #2c2c2c;
+      --muted: #666666;
+      --badge-radius: 8px;
+      --card-radius: 14px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 2.1;
+      direction: rtl;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 4px solid #5c5c9e;
+    }
+    .header .emoji-line {
+      font-size: 1.5rem;
+      margin-bottom: 2px;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .header p {
+      font-size: 0.92rem;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    /* ── INTRO BANNER ── */
+    .intro-banner {
+      background: linear-gradient(135deg, #e8f4fd 0%, #fef9ee 100%);
+      border-right: 5px solid #3b3b6b;
+      margin: 18px 14px 10px;
+      border-radius: var(--card-radius);
+      padding: 14px 18px;
+      font-size: 0.97rem;
+      color: #333;
+    }
+    .intro-banner .intro-title {
+      font-size: 1.05rem;
+      color: #3b3b6b;
+      margin-bottom: 6px;
+    }
+    .intro-banner ul {
+      padding-right: 6px;
+      list-style: none;
+    }
+    .intro-banner ul li {
+      padding: 3px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .intro-banner ul li .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      margin: 14px 14px 0;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      padding: 14px 18px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-header .icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .section-header .title-block {}
+    .section-header .title-block .sec-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .section-header .title-block .sec-sub {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-top: 0px;
+    }
+
+    /* HEART */
+    .heart .section-header { background: var(--heart-color); color: white; }
+    .heart .section-body { background: var(--heart-light); border: 2px solid var(--heart-border); border-top: none; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+
+    /* VESSEL */
+    .vessel .section-header { background: var(--vessel-color); color: white; }
+    .vessel .section-body { background: var(--vessel-light); border: 2px solid var(--vessel-border); border-top: none; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+
+    /* CAPILLARY */
+    .capillary .section-header { background: var(--cap-color); color: white; }
+    .capillary .section-body { background: var(--cap-light); border: 2px solid var(--cap-border); border-top: none; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+
+    /* BLOOD */
+    .blood .section-header { background: var(--blood-color); color: white; }
+    .blood .section-body { background: var(--blood-light); border: 2px solid var(--blood-border); border-top: none; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+
+    .section-body {
+      padding: 14px 16px 18px;
+    }
+
+    /* ── TYPE CARDS ── */
+    .type-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .type-card:last-child { margin-bottom: 0; }
+
+    .type-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* heart badges */
+    .badge-cardiotonic { background: #fde8e8; color: #c0392b; border: 1.5px solid #e8a09a; }
+    .badge-carddep { background: #e8eaf6; color: #5c5c9e; border: 1.5px solid #b0b4e0; }
+
+    /* vessel badges */
+    .badge-vasodil { background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; }
+    .badge-vasocon { background: #e0f7fa; color: #0e7490; border: 1.5px solid #67e8f9; }
+
+    /* capillary badges */
+    .badge-circulstim { background: #f3e8ff; color: #7b2d8b; border: 1.5px solid #d8b4fe; }
+    .badge-circuldep { background: #ede9fe; color: #5b21b6; border: 1.5px solid #c4b5fd; }
+
+    /* blood badges */
+    .badge-blood { background: #fff7ed; color: #92400e; border: 1.5px solid #fcd34d; }
+
+    /* extra-terms badges */
+    .badge-mudammil { background: #ecfdf5; color: #047857; border: 1.5px solid #6ee7b7; }
+    .badge-mujammid { background: #fef2f2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .badge-muwallid { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; }
+    .badge-habis    { background: #fdf4ff; color: #a21caf; border: 1.5px solid #e9a8f4; }
+
+    .mechanism-text {
+      background: #f8fafc;
+      border-right: 3px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 10px;
+      line-height: 2;
+    }
+    .mechanism-text .mech-label {
+      color: #334155;
+      font-weight: 600;
+    }
+
+    /* extra-terms section */
+    .extra .section-header { background: #0f766e; color: white; }
+    .extra .section-body { background: #f0fdfa; border: 2px solid #5eead4; border-top: none; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+
+    /* extra pill colors */
+    .pill-extra { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+
+    .type-card .def {
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 10px;
+      line-height: 2;
+    }
+
+    /* ── EXAMPLES ── */
+    .examples-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .examples-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      border: 1.5px solid;
+    }
+
+    /* pill colors by section */
+    .pill-heart { background: #fff0f0; color: #9b1c1c; border-color: #f4a5a5; }
+    .pill-vessel { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .pill-cap { background: #f5f3ff; color: #5b21b6; border-color: #c4b5fd; }
+    .pill-blood { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+
+    /* ── MNEMONIC BOX ── */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .mnemonic-box .mnemo-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #b45309;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .mnemonic-box .mnemo-text {
+      color: #78350f;
+      line-height: 2;
+    }
+    .mnemonic-box .mnemo-key {
+      background: #fde68a;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.85rem;
+      color: #92400e;
+      display: inline-block;
+      margin: 2px 2px;
+    }
+
+    /* ── SUB CARDS (for capillary sub-types) ── */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 420px) {
+      .sub-grid { grid-template-columns: 1fr; }
+    }
+    .sub-item {
+      background: #fff;
+      border-radius: 9px;
+      padding: 10px 12px;
+      border-right: 4px solid;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .sub-item .sub-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .sub-item .sub-eng {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .sub-item .sub-ex {
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    /* capillary sub-items colors */
+    .sub-kawi    { border-color: #ef4444; }
+    .sub-munfat  { border-color: #f97316; }
+    .sub-mubas   { border-color: #a855f7; }
+    .sub-muhm    { border-color: #ec4899; }
+    .sub-akkal   { border-color: #3b82f6; }
+    .sub-muqar   { border-color: #10b981; }
+    .sub-mam     { border-color: #f59e0b; }
+
+    /* ── BLOOD TABLE ── */
+    .blood-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .blood-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 13px;
+      border-right: 4px solid;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+    }
+    .blood-row .alph {
+      font-size: 0.88rem;
+      color: #999;
+      flex-shrink: 0;
+      min-width: 22px;
+    }
+    .blood-row .br-name {
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 120px;
+    }
+    .blood-row .br-eng {
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .blood-row .br-ex {
+      font-size: 0.82rem;
+      color: #555;
+      width: 100%;
+      padding-right: 32px;
+    }
+
+    /* alternating border colors for blood rows */
+    .br-1  { border-color: #60a5fa; }
+    .br-2  { border-color: #f87171; }
+    .br-3  { border-color: #34d399; }
+    .br-4  { border-color: #fb923c; }
+    .br-5  { border-color: #a78bfa; }
+    .br-6  { border-color: #f472b6; }
+    .br-7  { border-color: #4ade80; }
+    .br-8  { border-color: #ef4444; }
+    .br-9  { border-color: #22d3ee; }
+    .br-10 { border-color: #facc15; }
+
+    /* ── OVERVIEW TREE ── */
+    .tree-section {
+      margin: 18px 14px 0;
+      background: #fff;
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .tree-header {
+      background: #3b3b6b;
+      color: white;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+    }
+    .tree-body {
+      padding: 16px;
+      font-size: 0.88rem;
+      line-height: 2.3;
+      direction: ltr;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      color: #2c2c2c;
+    }
+    .tree-body .t-heart  { color: #c0392b; }
+    .tree-body .t-vessel { color: #1a6b8a; }
+    .tree-body .t-cap    { color: #7b5ea7; }
+    .tree-body .t-blood  { color: #a0522d; }
+    .tree-body .t-sub    { color: #555; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      text-align: center;
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 28px;
+      direction: ltr;
+    }
+
+    /* ── UTILITY ── */
+    .mt-10 { margin-top: 10px; }
+    .mb-0 { margin-bottom: 0 !important; }
+
+    /* note box */
+    .note-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: #166534;
+      margin-top: 10px;
+      line-height: 2;
+    }
+    .note-box .note-icon { margin-left: 4px; }
+
+  
+    /* FONT-SIZE-FIX */
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { font-size: 18px; line-height: 2.1; }
+    @media (max-width: 480px) {
+      html { font-size: 16px; }
+      body { font-size: 16px; line-height: 2.05; }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      html { font-size: 17px; }
+      body { font-size: 17px; line-height: 2.08; }
+    }
+    @media (min-width: 769px) {
+      html { font-size: 18px; }
+      body { font-size: 19px; line-height: 2.15; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<div class="header">
+  <div class="emoji-line">🌿 کلیات ادویہ</div>
+  <h1>کلیات ادویہ - آسان فہم و حفظ</h1>
+  <p>نظام قلب و دوران خون پر دواؤں کے اثرات</p>
+</div>
+
+<!-- ════════ INTRO ════════ -->
+<div class="intro-banner">
+  <div class="intro-title">📋 اس باب میں پانچ اہم عنوانات زیر بحث ہیں</div>
+  <ul>
+    <li><span class="dot" style="background:#c0392b;"></span> قلب (Heart) — دل کا عضو</li>
+    <li><span class="dot" style="background:#1a6b8a;"></span> عروق (Vessels) — خون کی بڑی نالیاں</li>
+    <li><span class="dot" style="background:#7b5ea7;"></span> عروق شعریہ (Capillaries) — باریک نالیاں</li>
+    <li><span class="dot" style="background:#a0522d;"></span> خون (Blood) — گو عضو نہیں، مگر اہم ہے</li>
+    <li><span class="dot" style="background:#0f766e;"></span> دیگر اصطلاحات — مدمل، مجمد، مولدِ خون، حابس</li>
+  </ul>
+</div>
+
+
+<!-- ════════════════════════════════════
+     1. HEART
+════════════════════════════════════ -->
+<div class="section heart">
+  <div class="section-header">
+    <span class="icon">❤️</span>
+    <div class="title-block">
+      <div class="sec-title">(۱) قلب پر اثر کرنے والی ادویہ</div>
+      <div class="sec-sub">Drugs Acting on Heart</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Cardiotonics -->
+    <div class="type-card">
+      <span class="type-badge badge-cardiotonic">الف — مقویات قلب</span>
+      <div class="def">
+        ایسی دوائیں جو عضلات قلب کی انقباضی قوت کو <em>بڑھاتی</em> ہیں۔ ضعف قلب کے خلل کو دور کرتی ہیں۔ یہ دوائیں مفرح قلب بھی ہوتی ہیں۔
+        <br/>تکنیکی اصطلاح: Cardiotonics
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-heart">🌿 کچلہ</span>
+        <span class="pill pill-heart">☕ قہوہ</span>
+        <span class="pill pill-heart">🍵 چائے</span>
+        <span class="pill pill-heart">🌳 ارجن</span>
+      </div>
+      <div class="mnemonic-box">
+        <div class="mnemo-head">💡 یاد رکھنے کا طریقہ</div>
+        <div class="mnemo-text">
+          جملہ یاد کریں:
+          <span class="mnemo-key">ک</span> <span class="mnemo-key">ق</span> <span class="mnemo-key">چ</span> <span class="mnemo-key">ا</span>
+          <br/>
+          <em>"کچلہ قہوہ چائے ارجن"</em>
+          <br/>ترتیب: <em>کچّا قہوہ چائے میں ارجن ڈالو</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cardiac Depressants -->
+    <div class="type-card mb-0">
+      <span class="type-badge badge-carddep">ب — مضعفات قلب</span>
+      <div class="def">
+        ان دواؤں سے عضلات قلب کے انقباض میں <em>کمی</em> آ جاتی ہے اور بطء قلب (دل کی دھڑکن سست) پیدا ہو جاتا ہے۔
+        <br/>تکنیکی اصطلاح: Cardiac Depressants
+      </div>
+      <div class="examples-label">مثال:</div>
+      <div class="examples-pills">
+        <span class="pill pill-heart">⚠️ بیش</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     2. VESSELS
+════════════════════════════════════ -->
+<div class="section vessel" style="margin-top:14px;">
+  <div class="section-header">
+    <span class="icon">🫀</span>
+    <div class="title-block">
+      <div class="sec-title">(۲) عروق پر اثر کرنے والی ادویہ</div>
+      <div class="sec-sub">Drugs Acting on Vessels</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="note-box">
+      <span class="note-icon">ℹ️</span> جسم میں شرائین (Arteries) اور وریدیں (Veins) خون پہنچاتی ہیں، جو پھر عروق شعریہ (Capillaries) میں تقسیم ہو جاتی ہیں۔ ان پر اثر کرنے والی دوائیں دو طرح کی ہیں۔
+    </div>
+
+    <!-- Vasodilators -->
+    <div class="type-card mt-10">
+      <span class="type-badge badge-vasodil">۱ — مفتحات عروق</span>
+      <div class="def">
+        ان سے شرائین اور وریدیں <em>پھیل</em> جاتی ہیں اور مقامی دوران خون بڑھ جاتا ہے۔
+        <br/>تکنیکی اصطلاح: Vasodilators — اندرونی اور بیرونی دونوں طرح استعمال ہوتی ہیں۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-vessel">🍵 چائے (اندرونی)</span>
+        <span class="pill pill-vessel">🍷 شراب (اندرونی)</span>
+        <span class="pill pill-vessel">🫙 روغن جمالگوٹہ (بیرونی)</span>
+        <span class="pill pill-vessel">🌸 روغن لونگ (بیرونی)</span>
+      </div>
+    </div>
+
+    <!-- Vasoconstrictors -->
+    <div class="type-card mb-0">
+      <span class="type-badge badge-vasocon">۲ — قابضات عروق</span>
+      <div class="def">
+        ان سے شرائین اور وریدیں <em>تنگ</em> ہو جاتی ہیں۔ جریان خون بھی رک جاتا ہے۔ اس لئے حابس الدم دوائیں بھی اسی زمرے میں آتی ہیں۔ بیرونی استعمال کی دوائیں زیادہ کارگر ہوتی ہیں۔
+        <br/>تکنیکی اصطلاح: Vasoconstrictors
+      </div>
+      <div class="examples-label">مثالیں (بیرونی):</div>
+      <div class="examples-pills">
+        <span class="pill pill-vessel">🪨 پھٹکری</span>
+        <span class="pill pill-vessel">🩸 دم الاخوین</span>
+        <span class="pill pill-vessel">🟤 گیرو</span>
+      </div>
+      <div class="mnemonic-box">
+        <div class="mnemo-head">💡 یاد رکھنے کا طریقہ</div>
+        <div class="mnemo-text">
+          <span class="mnemo-key">پ</span> <span class="mnemo-key">د</span> <span class="mnemo-key">گ</span>
+          <br/>
+          <em>"پھٹکری دم گیرو"</em>
+          <br/>جملہ: <em>پھٹکری دم لگا کر گیرو ملا دو</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     3. CAPILLARIES
+════════════════════════════════════ -->
+<div class="section capillary" style="margin-top:14px;">
+  <div class="section-header">
+    <span class="icon">🔬</span>
+    <div class="title-block">
+      <div class="sec-title">(۳) عروق شعریہ پر دواؤں کے اثرات</div>
+      <div class="sec-sub">Drugs Acting on Capillaries</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Circulatory Stimulants -->
+    <div class="type-card">
+      <span class="type-badge badge-circulstim">۱ — دوران خون کو بڑھانے والی ادویہ</span>
+      <div class="def">
+        Circulatory Stimulants — مقامی دوران خون بڑھا دیتی ہیں۔ یہ سات اقسام کی ہوتی ہیں:
+      </div>
+
+      <div class="sub-grid">
+        <div class="sub-item sub-kawi">
+          <div class="sub-name">الف — کاوی</div>
+          <div class="sub-eng">Cicatric (داغنے والی)</div>
+          <div class="sub-ex">مثال: تیزاب</div>
+        </div>
+        <div class="sub-item sub-munfat">
+          <div class="sub-name">ب — منفط</div>
+          <div class="sub-eng">Vesicant (آبلہ ڈالنے والی)</div>
+          <div class="sub-ex">مثال: بلادر</div>
+        </div>
+        <div class="sub-item sub-mubas">
+          <div class="sub-name">ج — مبثر</div>
+          <div class="sub-eng">Ulcerative (دانے پیدا کرنے والی)</div>
+          <div class="sub-ex">مثال: جمالگوٹہ</div>
+        </div>
+        <div class="sub-item sub-muhm">
+          <div class="sub-name">د — محمر</div>
+          <div class="sub-eng">Rubefacient (سرخی پیدا کرنے والی)</div>
+          <div class="sub-ex">مثال: رائی</div>
+        </div>
+        <div class="sub-item sub-akkal">
+          <div class="sub-name">ہ — اکال</div>
+          <div class="sub-eng">Corrosive (کھا جانے والی)</div>
+          <div class="sub-ex">مثال: توتیا</div>
+        </div>
+        <div class="sub-item sub-muqar">
+          <div class="sub-name">و — مقرح</div>
+          <div class="sub-eng">Caustic (زخم پیدا کرنے والی)</div>
+          <div class="sub-ex">مثال: ہڑتال</div>
+        </div>
+        <div class="sub-item sub-mam" style="grid-column: 1 / -1;">
+          <div class="sub-name">ز — ممیل</div>
+          <div class="sub-eng">Metastatic (مادے کا رخ موڑنے والی)</div>
+          <div class="sub-ex">مثال: کافور، صندل — پیشانی پر ضماد سے درد کا مادہ دوسری طرف پھر جاتا ہے</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Circulatory Depressants -->
+    <div class="type-card mb-0">
+      <span class="type-badge badge-circuldep">۲ — دوران خون کو سست کرنے والی</span>
+      <div class="def">
+        Circulatory Depressants — قابض اور حابس ہوتی ہیں۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-cap">🪨 پھٹکری</span>
+        <span class="pill pill-cap">🟤 گیرو</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     4. BLOOD
+════════════════════════════════════ -->
+<div class="section blood" style="margin-top:14px;">
+  <div class="section-header">
+    <span class="icon">🩸</span>
+    <div class="title-block">
+      <div class="sec-title">(۴) خون پر اثر کرنے والی دوائیں</div>
+      <div class="sec-sub">Drugs Acting on Blood</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="note-box">
+      <span class="note-icon">ℹ️</span> خون مختلف اجزاء کا مرکب ہے، اس لئے ہر جزء پر دواؤں کے اثرات الگ الگ ہیں۔
+    </div>
+
+    <div class="blood-list mt-10">
+
+      <div class="blood-row br-1">
+        <span class="alph">الف</span>
+        <span class="br-name">خون کو کھاری بنانے والی</span>
+        <span class="br-eng">Alkalinising</span>
+        <div class="br-ex">مثال: نوشادر</div>
+      </div>
+
+      <div class="blood-row br-2">
+        <span class="alph">ب</span>
+        <span class="br-name">خون کو تیزابی کرنے والی</span>
+        <span class="br-eng">Acidifying</span>
+        <div class="br-ex">مثال: سرکہ</div>
+      </div>
+
+      <div class="blood-row br-3">
+        <span class="alph">ج</span>
+        <span class="br-name">خون کو پتلا کرنے والی</span>
+        <span class="br-eng">Diluting</span>
+        <div class="br-ex">مثال: لہسن (کولیسٹرول کم کرتا ہے)</div>
+      </div>
+
+      <div class="blood-row br-4">
+        <span class="alph">د</span>
+        <span class="br-name">خون کو گاڑھا کرنے والی</span>
+        <span class="br-eng">Viscositive</span>
+        <div class="br-ex">مثال: مدرات، معرقات، مسہلات</div>
+      </div>
+
+      <div class="blood-row br-5">
+        <span class="alph">ہ</span>
+        <span class="br-name">جمنے کی صلاحیت بڑھانے والی</span>
+        <span class="br-eng">Coagulative</span>
+        <div class="br-ex">مثال: سرطان محرق، صدف</div>
+      </div>
+
+      <div class="blood-row br-6">
+        <span class="alph">و</span>
+        <span class="br-name">جمنے کی صلاحیت کم کرنے والی</span>
+        <span class="br-eng">Anticoagulants</span>
+        <div class="br-ex">مثال: کھٹے میوے</div>
+      </div>
+
+      <div class="blood-row br-7">
+        <span class="alph">ز</span>
+        <span class="br-name">سرخ ذرات (RBC) بڑھانے والی</span>
+        <span class="br-eng">Haematinics</span>
+        <div class="br-ex">مثال: فولاد، سنکھیا</div>
+      </div>
+
+      <div class="blood-row br-8">
+        <span class="alph">ح</span>
+        <span class="br-name">سرخ ذرات (RBC) کم کرنے والی</span>
+        <span class="br-eng">Haemolytics</span>
+        <div class="br-ex">مثال: سنکھیا کی زیادتی</div>
+      </div>
+
+      <div class="blood-row br-9">
+        <span class="alph">ط</span>
+        <span class="br-name">خون کی عفونت دور کرنے والی</span>
+        <span class="br-eng">Blood Purifiers — مصفیات دم</span>
+        <div class="br-ex">مثال: چرائتہ، منڈی، صندل</div>
+      </div>
+
+      <div class="blood-row br-10">
+        <span class="alph">ی</span>
+        <span class="br-name">خون کی حدت کم کر کے اعتدال لانے والی</span>
+        <span class="br-eng">Blood Moderators — معدلات دم</span>
+        <div class="br-ex">مثال: عناب، گل سرخ</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     5. EXTRA / MISSING TERMS
+════════════════════════════════════ -->
+<div class="section extra" style="margin-top:14px;">
+  <div class="section-header">
+    <span class="icon">🧬</span>
+    <div class="title-block">
+      <div class="sec-title">(۵) دیگر اہم اصطلاحات</div>
+      <div class="sec-sub">Other Important Terms (Cicatrizants, Coagulants, Hemopoietics, Hemostatics)</div>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Mudammil-i-Qurūḥ -->
+    <div class="type-card">
+      <span class="type-badge badge-mudammil">۱ — مدمل قروح</span>
+      <div class="def">
+        Cicatrizants / Healing Agents — وہ ادویہ جو عروق شعریہ اور زخموں پر گوشتِ نعم (Granulation tissue) پیدا کر کے زخموں کو بھرنے اور التیام (Healing) بخشنے کا کام کرتی ہیں۔
+      </div>
+      <div class="mechanism-text">
+        <span class="mech-label">میکانزم عمل:</span> یہ ادویہ مقامی طور پر خلیات کی پیداوار کو تیز کرتی ہیں اور رطوبتِ زخم کو خشک کر کے وہاں جلد کی نئی تہہ بنانے میں معاون ہوتی ہیں۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-extra">🌵 صبر زرد</span>
+        <span class="pill pill-extra">🌳 مر مکی</span>
+        <span class="pill pill-extra">🩸 دم الاخوین</span>
+      </div>
+    </div>
+
+    <!-- Mujammid -->
+    <div class="type-card">
+      <span class="type-badge badge-mujammid">۲ — مجمد</span>
+      <div class="def">
+        Coagulants — وہ ادویہ جو خون میں انجماد (Coagulation) کا عمل تیز کر کے رقیق خون کو گاڑھا کرتی ہیں تاکہ خون کا بہاؤ رک جائے۔
+      </div>
+      <div class="mechanism-text">
+        <span class="mech-label">میکانزم عمل:</span> یہ ادویہ خون میں موجود تجمدی عوامل (Clotting factors) کی فعالیت بڑھاتی ہیں اور عروق کے کٹنے یا پھٹنے پر تھرومبس بنانے میں مدد کرتی ہیں۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-extra">🪨 شبِ یمانی</span>
+        <span class="pill pill-extra">🌿 کثیرا</span>
+      </div>
+    </div>
+
+    <!-- Muwallid-i-Khūn -->
+    <div class="type-card">
+      <span class="type-badge badge-muwallid">۳ — مولد خون</span>
+      <div class="def">
+        Hemopoietics / Blood Generators — وہ ادویہ جو جسم میں نئے اور صالح خون کی پیدائش بڑھاتی ہیں اور خلطِ دم کی مقدار میں اضافہ کرتی ہیں۔
+      </div>
+      <div class="mechanism-text">
+        <span class="mech-label">میکانزم عمل:</span> یہ ادویہ جگر اور نخاعِ عظام کو تحریک دیتی ہیں تاکہ Erythropoiesis کا عمل تیز ہو اور ہیموگلوبن کی مقدار بڑھے۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-extra">⚙️ خبث الحدید</span>
+        <span class="pill pill-extra">🍎 سیب</span>
+        <span class="pill pill-extra">🍇 انار</span>
+        <span class="pill pill-extra">🍇 کشمکش</span>
+      </div>
+    </div>
+
+    <!-- Hābis -->
+    <div class="type-card mb-0">
+      <span class="type-badge badge-habis">۴ — حابس (حبسِ دم)</span>
+      <div class="def">
+        Hemostatics — وہ ادویہ جو کسی بھی عرق (Vessel) سے نکلنے والے خون کو فوراً روکنے کی صلاحیت رکھتی ہیں۔
+      </div>
+      <div class="mechanism-text">
+        <span class="mech-label">میکانزم عمل:</span> یہ ادویہ یا تو مقامی طور پر عروق کو سکیڑتی ہیں (Vasoconstriction) یا خون کا تھکّا بنا کر نزف الدم (Hemorrhage) کو بند کرتی ہیں۔
+      </div>
+      <div class="examples-label">مثالیں:</div>
+      <div class="examples-pills">
+        <span class="pill pill-extra">🪨 گلِ ارمنی</span>
+        <span class="pill pill-extra">🦂 عقربین</span>
+        <span class="pill pill-extra">🩸 دم الاخوین</span>
+      </div>
+    </div>
+
+    <div class="mnemonic-box">
+      <div class="mnemo-head">💡 یاد رکھنے کا طریقہ</div>
+      <div class="mnemo-text">
+        <span class="mnemo-key">مدمل</span> <span class="mnemo-key">مجمد</span> <span class="mnemo-key">مولد</span> <span class="mnemo-key">حابس</span>
+        <br/>
+        <em>"زخم بھرے (مدمل)، خون جمے (مجمد)، خون بنے (مولد)، بہاؤ رکے (حابس)"</em>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     OVERVIEW TREE
+════════════════════════════════════ -->
+<div class="tree-section">
+  <div class="tree-header">📊 مکمل خاکہ — ایک نظر میں</div>
+  <div class="tree-body">
+<pre>
+Effects of Drugs on CVS
+ │
+ ├── <span class="t-heart">❤️  Heart (قلب)</span>
+ │    ├── <span class="t-sub">Cardiotonics (مقویات) — کچلہ، قہوہ، چائے، ارجن</span>
+ │    └── <span class="t-sub">Cardiac Depressants (مضعفات) — بیش</span>
+ │
+ ├── <span class="t-vessel">🫀  Vessels (عروق)</span>
+ │    ├── <span class="t-sub">Vasodilators (مفتحات) — چائے، شراب، روغنیات</span>
+ │    └── <span class="t-sub">Vasoconstrictors (قابضات) — پھٹکری، دم الاخوین، گیرو</span>
+ │
+ ├── <span class="t-cap">🔬  Capillaries (عروق شعریہ)</span>
+ │    ├── <span class="t-sub">Stimulants (بڑھانے والی)</span>
+ │    │    ├── <span class="t-sub">Cicatric (کاوی) — تیزاب</span>
+ │    │    ├── <span class="t-sub">Vesicant (منفط) — بلادر</span>
+ │    │    ├── <span class="t-sub">Ulcerative (مبثر) — جمالگوٹہ</span>
+ │    │    ├── <span class="t-sub">Rubefacient (محمر) — رائی</span>
+ │    │    ├── <span class="t-sub">Corrosive (اکال) — توتیا</span>
+ │    │    ├── <span class="t-sub">Caustic (مقرح) — ہڑتال</span>
+ │    │    └── <span class="t-sub">Metastatic (ممیل) — کافور، صندل</span>
+ │    └── <span class="t-sub">Depressants (سست کرنے والی) — پھٹکری، گیرو</span>
+ │
+ └── <span class="t-blood">🩸  Blood (خون)</span>
+      ├── <span class="t-sub">Alkalinising — نوشادر</span>
+      ├── <span class="t-sub">Acidifying — سرکہ</span>
+      ├── <span class="t-sub">Diluting — لہسن</span>
+      ├── <span class="t-sub">Viscositive — مدرات، معرقات</span>
+      ├── <span class="t-sub">Coagulants — سرطان محرق، صدف</span>
+      ├── <span class="t-sub">Anticoagulants — کھٹے میوے</span>
+      ├── <span class="t-sub">Haematinics — فولاد، سنکھیا</span>
+      ├── <span class="t-sub">Haemolytics — سنکھیا (زیادتی)</span>
+      ├── <span class="t-sub">Blood Purifiers — چرائتہ، منڈی، صندل</span>
+      └── <span class="t-sub">Blood Moderators — عناب، گل سرخ</span>
+ │
+ └── <span class="t-cap">🧬  Other Terms (دیگر اصطلاحات)</span>
+      ├── <span class="t-sub">Cicatrizants (مدمل قروح) — صبر زرد، مر مکی، دم الاخوین</span>
+      ├── <span class="t-sub">Coagulants (مجمد) — شبِ یمانی، کثیرا</span>
+      ├── <span class="t-sub">Hemopoietics (مولد خون) — خبث الحدید، سیب، انار</span>
+      └── <span class="t-sub">Hemostatics (حابس) — گلِ ارمنی، عقربین، دم الاخوین</span>
+</pre>
+  </div>
+</div>
+
+
+<!-- ════════ FOOTER ════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

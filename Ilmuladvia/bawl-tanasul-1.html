@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf8f0;
+      --warm-white: #fffef9;
+      --text-dark: #2c2416;
+      --text-mid: #4a3b28;
+      --text-light: #7a6248;
+
+      /* Color palette for sections - warm, study-friendly */
+      --urine-hue: #e8f4f0;
+      --urine-border: #4a9080;
+      --urine-accent: #2d7060;
+
+      --repro-hue: #f0eaf8;
+      --repro-border: #7a5fa0;
+      --repro-accent: #5a3f80;
+
+      --male-hue: #eaf0f8;
+      --male-border: #4a70a0;
+      --male-accent: #2d5080;
+
+      --female-hue: #f8eaf0;
+      --female-border: #a0507a;
+      --female-accent: #803060;
+
+      --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html {
+      font-size: 17px;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 2;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, #3d2c6e 0%, #5a3f80 50%, #2d5080 100%);
+      color: white;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 4px solid #a07cc0;
+    }
+
+    .site-header .herb-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .site-header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    .site-header p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 2px;
+      line-height: 1.8;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 12px 10px;
+    }
+
+    /* ===== SECTION WRAPPERS ===== */
+    .chapter {
+      margin-bottom: 32px;
+    }
+
+    .chapter-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      color: white;
+      margin-bottom: 0;
+      line-height: 2;
+    }
+
+    .chapter-title .en {
+      font-size: 0.8rem;
+      opacity: 0.88;
+      display: block;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 500;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Chapter colors */
+    .ch-urine .chapter-title { background: var(--urine-accent); }
+    .ch-repro .chapter-title { background: var(--repro-accent); }
+    .ch-male .chapter-title { background: var(--male-accent); }
+    .ch-female .chapter-title { background: var(--female-accent); }
+
+    .chapter-body {
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 16px 14px;
+    }
+
+    .ch-urine .chapter-body { background: var(--urine-hue); border: 2px solid var(--urine-border); border-top: none; }
+    .ch-repro .chapter-body { background: var(--repro-hue); border: 2px solid var(--repro-border); border-top: none; }
+    .ch-male .chapter-body { background: var(--male-hue); border: 2px solid var(--male-border); border-top: none; }
+    .ch-female .chapter-body { background: var(--female-hue); border: 2px solid var(--female-border); border-top: none; }
+
+    /* ===== INTRO TEXT ===== */
+    .intro-text {
+      background: var(--warm-white);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 2.1;
+      border-right: 4px solid var(--urine-border);
+    }
+
+    .ch-repro .intro-text { border-right-color: var(--repro-border); }
+    .ch-male .intro-text { border-right-color: var(--male-border); }
+    .ch-female .intro-text { border-right-color: var(--female-border); }
+
+    /* ===== ORGANS LIST ===== */
+    .organs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .organ-item {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--card-shadow);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .organ-num {
+      background: var(--urine-accent);
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-family: 'Segoe UI', sans-serif;
+      flex-shrink: 0;
+    }
+
+    /* ===== DRUG CARDS ===== */
+    .drug-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .drug-card-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drug-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .drug-title-wrap {
+      flex: 1;
+    }
+
+    .drug-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    .drug-title .en-name {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.8;
+      display: block;
+      direction: ltr;
+    }
+
+    .drug-definition {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 2;
+      padding: 6px 14px 10px;
+    }
+
+    /* Card header colors per chapter */
+    .ch-urine .drug-card-header { background: linear-gradient(90deg, #c8e8e0, #e8f4f0); border-bottom: 2px solid var(--urine-border); }
+    .ch-male .drug-card-header { background: linear-gradient(90deg, #c8daf0, #eaf0f8); border-bottom: 2px solid var(--male-border); }
+    .ch-female .drug-card-header { background: linear-gradient(90deg, #f0c8de, #f8eaf0); border-bottom: 2px solid var(--female-border); }
+
+    /* ===== MECHANISM LIST ===== */
+    .mechanism-list {
+      list-style: none;
+      padding: 0 14px 10px;
+    }
+
+    .mechanism-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e0d8cc;
+      font-size: 0.92rem;
+      line-height: 2;
+      color: var(--text-mid);
+    }
+
+    .mechanism-list li:last-child {
+      border-bottom: none;
+    }
+
+    .mech-label {
+      background: var(--urine-accent);
+      color: white;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      flex-shrink: 0;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .ch-male .mech-label { background: var(--male-accent); }
+    .ch-female .mech-label { background: var(--female-accent); }
+
+    /* ===== EXAMPLES PILL ===== */
+    .examples-wrap {
+      padding: 4px 14px 12px;
+    }
+
+    .ex-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 5px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: #f0ede6;
+      border: 1px solid #c8b89a;
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    .ch-urine .pill { background: #d4eee8; border-color: var(--urine-border); color: var(--urine-accent); }
+    .ch-male .pill { background: #d4e4f0; border-color: var(--male-border); color: var(--male-accent); }
+    .ch-female .pill { background: #f0d4e4; border-color: var(--female-border); color: var(--female-accent); }
+
+    /* ===== MNEMONIC BOX ===== */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #fffbea, #fff8d4);
+      border: 2px solid #d4a800;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 10px 14px 12px;
+    }
+
+    .mnemonic-title {
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      color: #8a6800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mnemonic-content {
+      font-size: 0.9rem;
+      color: #5c4400;
+      line-height: 2;
+    }
+
+    .mnemonic-word {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #8a4400;
+      display: block;
+      margin-top: 4px;
+      direction: ltr;
+      text-align: left;
+      letter-spacing: 2px;
+    }
+
+    /* ===== NOTE BOX ===== */
+    .note-box {
+      background: #fff8e8;
+      border: 1.5px solid #e0b860;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 8px 0 4px;
+      font-size: 0.88rem;
+      color: #6a4c10;
+      line-height: 2;
+    }
+
+    .note-box .note-icon {
+      margin-left: 4px;
+    }
+
+    /* ===== SUMMARY / MIND MAP ===== */
+    .summary-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 8px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .summary-title {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed #c8b89a;
+    }
+
+    .tree {
+      font-family: 'Segoe UI', 'Courier New', monospace;
+      font-size: 0.8rem;
+      direction: ltr;
+      text-align: left;
+      background: #f8f5ef;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      line-height: 1.9;
+      color: var(--text-mid);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .tree .highlight-u { color: var(--urine-accent); font-weight: 700; }
+    .tree .highlight-m { color: var(--male-accent); font-weight: 700; }
+    .tree .highlight-f { color: var(--female-accent); font-weight: 700; }
+
+    /* ===== QUICK REF TABLE ===== */
+    .quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 8px;
+      background: white;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quick-table th {
+      padding: 8px 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .quick-table td {
+      padding: 7px 10px;
+      border-top: 1px solid #e8e0d4;
+      line-height: 1.9;
+      vertical-align: top;
+    }
+
+    .quick-table tr:nth-child(even) td { background: #faf7f2; }
+
+    .ch-urine .quick-table th { background: var(--urine-accent); color: white; }
+    .ch-repro .quick-table th { background: var(--repro-accent); color: white; }
+    .ch-male .quick-table th { background: var(--male-accent); color: white; }
+    .ch-female .quick-table th { background: var(--female-accent); color: white; }
+
+    /* ===== DIVIDER ===== */
+    .section-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c8b89a, transparent);
+      margin: 22px 0;
+      border: none;
+    }
+
+    /* ===== SUB-CHAPTER HEADING ===== */
+    .sub-chapter {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      margin: 16px 0 10px;
+      line-height: 1.9;
+    }
+
+    .sub-chapter .en {
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      display: block;
+      opacity: 0.88;
+    }
+
+    .sub-ch-male { background: linear-gradient(90deg, var(--male-accent), #4a80c0); }
+    .sub-ch-female { background: linear-gradient(90deg, var(--female-accent), #c06090); }
+    .sub-ch-breast { background: linear-gradient(90deg, #a04060, #c07090); }
+    .sub-ch-uterus { background: linear-gradient(90deg, var(--female-accent), #c05090); }
+
+    /* ===== URINE COLOR CHANGE DEMO ===== */
+    .color-demo {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 14px 12px;
+    }
+
+    .color-swatch {
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: white;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+      line-height: 2;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Segoe UI', sans-serif;
+      margin-top: 10px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      html { font-size: 15.5px; }
+      .organs-grid { grid-template-columns: 1fr; }
+      .site-header h1 { font-size: 1.1rem; }
+      .chapter-title { font-size: 1.05rem; }
+      .drug-title { font-size: 0.97rem; }
+      .container { padding: 14px 8px 8px; }
+      .mnemonic-box { margin: 10px 8px 12px; }
+    }
+
+    @media (min-width: 600px) {
+      html { font-size: 17px; }
+    }
+
+    @media (min-width: 820px) {
+      html { font-size: 17.5px; }
+    }
+  
+    /* FONT-SIZE-FIX */
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { font-size: 18px; line-height: 2.1; }
+    @media (max-width: 480px) {
+      html { font-size: 16px; }
+      body { font-size: 16px; line-height: 2.05; }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      html { font-size: 17px; }
+      body { font-size: 17px; line-height: 2.08; }
+    }
+    @media (min-width: 769px) {
+      html { font-size: 18px; }
+      body { font-size: 19px; line-height: 2.15; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <span class="herb-icon">🌿 کلیات ادویہ</span>
+    <h1>کلیات ادویہ - آسان فہم و حفظ</h1>
+    <p>Effects of Drugs on Body Systems</p>
+  </header>
+
+  <div class="container">
+
+    <!-- ============================================================ -->
+    <!--  CHAPTER 1 — URINARY SYSTEM                                  -->
+    <!-- ============================================================ -->
+    <div class="chapter ch-urine">
+      <div class="chapter-title">
+        نظام بول پر دواؤں کے اثرات
+        <span class="en">Effects of Drugs on Urinary System</span>
+      </div>
+
+      <div class="chapter-body">
+
+        <!-- Intro -->
+        <div class="intro-text">
+          نظام بول میں چار اعضاء شامل ہیں۔ ان میں گردے سب سے اہم ہیں کیونکہ پیشاب کا بننا انہی کے ذریعہ ہوتا ہے۔ باقی تین اعضاء کا کام پیشاب کو خارج کرنا ہے۔ دواؤں کے زیادہ تر اثرات بھی گردوں پر ہی ہوتے ہیں۔
+        </div>
+
+        <!-- Organs -->
+        <div class="organs-grid">
+          <div class="organ-item">
+            <div class="organ-num">1</div>
+            <div>گردے &nbsp;<span style="font-family:sans-serif;font-size:0.78rem;color:#666">Kidneys</span></div>
+          </div>
+          <div class="organ-item">
+            <div class="organ-num">2</div>
+            <div>حالبین &nbsp;<span style="font-family:sans-serif;font-size:0.78rem;color:#666">Ureters</span></div>
+          </div>
+          <div class="organ-item">
+            <div class="organ-num">3</div>
+            <div>مثانہ &nbsp;<span style="font-family:sans-serif;font-size:0.78rem;color:#666">Urinary Bladder</span></div>
+          </div>
+          <div class="organ-item">
+            <div class="organ-num">4</div>
+            <div>احلیل &nbsp;<span style="font-family:sans-serif;font-size:0.78rem;color:#666">Urethra</span></div>
+          </div>
+        </div>
+
+        <!-- Quick Ref Table -->
+        <div class="summary-box" style="margin-bottom:16px;">
+          <div class="summary-title">📋 نظام بول — ایک نظر میں</div>
+          <table class="quick-table">
+            <thead>
+              <tr>
+                <th>اردو نام</th>
+                <th>انگریزی</th>
+                <th>خلاصہ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>مدرات بول</td><td style="font-family:sans-serif;font-size:0.8rem">Diuretics</td><td>پیشاب بڑھائیں</td></tr>
+              <tr><td>مقللات بول</td><td style="font-family:sans-serif;font-size:0.8rem">Antidiuretics</td><td>پیشاب گھٹائیں</td></tr>
+              <tr><td>مفتت حصاة</td><td style="font-family:sans-serif;font-size:0.8rem">Lithotriptics</td><td>پتھری توڑیں</td></tr>
+              <tr><td>دافع تعفن</td><td style="font-family:sans-serif;font-size:0.8rem">Urinary Antiseptics</td><td>تعفن دور کریں</td></tr>
+              <tr><td>مسکنات</td><td style="font-family:sans-serif;font-size:0.8rem">Sedatives</td><td>درد سکون دیں</td></tr>
+              <tr><td>مغیرات بول</td><td style="font-family:sans-serif;font-size:0.8rem">Urine Alteratives</td><td>پیشاب بدلیں</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1. Diuretics -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">💧</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مدرات بول <span class="en-name">Diuretics</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            وہ دوائیں جو پیشاب بننے کی رفتار بڑھا دیتی ہیں۔ یہ تین طریقوں سے کام کرتی ہیں:
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label">الف</span>
+              گردوں میں خون کا بہاؤ بڑھا کر خون کے چھنے کا عمل تیز کریں — جیسے شورہ قلمی، جواکھار
+            </li>
+            <li>
+              <span class="mech-label">ب</span>
+              پورے جسم میں دوران خون تیز کر کے گردوں کی طرف زیادہ خون بھیجیں — جیسے چائے، قہوہ، شراب
+            </li>
+          </ul>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill">شورہ قلمی</span>
+              <span class="pill">جواکھار</span>
+              <span class="pill">چائے</span>
+              <span class="pill">قہوہ</span>
+              <span class="pill">شراب</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — شورہ قلمی، جواکھار، چائے، قہوہ</div>
+            <div class="mnemonic-content">
+              جملہ بنائیں: <br>
+              <span style="font-weight:600;color:#6a3300">"شور جا چقو"</span><br>
+              شـ = شورہ قلمی &nbsp;|&nbsp; جـ = جواکھار &nbsp;|&nbsp; چـ = چائے &nbsp;|&nbsp; ق = قہوہ
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Antidiuretics -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">🚫💧</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مقللات بول <span class="en-name">Antidiuretics</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں پیشاب بننے کی رفتار کم کر دیتی ہیں۔ بلڈ پریشر کم کرنے والی دوائیں بھی اس زمرے میں آتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill">کندر</span>
+              <span class="pill">کنجد</span>
+              <span class="pill">BP کم کرنے والی ادویہ</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — کندر، کنجد</div>
+            <div class="mnemonic-content">
+              دونوں "ک" سے شروع ہوتی ہیں — یاد کریں: <span style="font-weight:600;color:#6a3300">"کم کریں — دو کـ"</span><br>
+              کندر اور کنجد — پیشاب کم
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Lithotriptics -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">🪨</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مفتت حصاة <span class="en-name">Lithotriptics</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            وہ دوائیں جو پیشاب میں نمکیات کو جمنے (پتھری بننے) سے روکتی ہیں یا پہلے سے بنی پتھری کو توڑ کر پیشاب کے ساتھ خارج کرتی ہیں۔ مدرات بول جیسے شورہ قلمی اور جواکھار بھی مفتت حصاة ہیں کیونکہ پیشاب بڑھنے سے پتھری کے ریزے آسانی سے نکل جاتے ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill">سنگ سرماہی</span>
+              <span class="pill">کلتھی</span>
+              <span class="pill">حجر الیہود</span>
+              <span class="pill">شورہ قلمی</span>
+              <span class="pill">جواکھار</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — سنگ سرماہی، کلتھی، حجر الیہود</div>
+            <div class="mnemonic-content">
+              جملہ: <span style="font-weight:600;color:#6a3300">"سنگ کی حد"</span><br>
+              سـ = سنگ سرماہی &nbsp;|&nbsp; کـ = کلتھی &nbsp;|&nbsp; ح = حجر الیہود
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Antiseptics -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">🦠</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">دافع تعفن <span class="en-name">Urinary Antiseptics</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں نظام بول کے تعفن (UTI) کو دور کرتی ہیں — یعنی پیشاب کی نالی، مثانہ وغیرہ کے جراثیم مارتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill">بلسان</span>
+              <span class="pill">کباب چینی</span>
+              <span class="pill">کافور</span>
+              <span class="pill">صندل</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — بلسان، کباب چینی، کافور، صندل</div>
+            <div class="mnemonic-content">
+              جملہ: <span style="font-weight:600;color:#6a3300">"بکا کص"</span><br>
+              بـ = بلسان &nbsp;|&nbsp; کـ = کباب چینی &nbsp;|&nbsp; کـ = کافور &nbsp;|&nbsp; ص = صندل
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Sedatives -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">😌</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مسکنات <span class="en-name">Sedatives (Urinary)</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں نظام بول کے درد میں سکون دیتی ہیں۔ خاص طور پر حالبین (Ureters) میں تشنج سے جو شدید درد ہوتا ہے اسے کم کرتی ہیں۔ ان میں ایٹروپین نامی مادہ پایا جاتا ہے جو تشنج کم کرتا ہے۔ تعفن کی وجہ سے مثانہ کے درد میں دافع تعفن ادویہ جیسے کافور بھی مفید ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill">لفاح</span>
+              <span class="pill">اجوائن خراسانی</span>
+              <span class="pill">دھتورہ</span>
+              <span class="pill">کافور</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Alteratives -->
+        <div class="drug-card">
+          <div class="drug-card-header">
+            <div class="drug-icon">🔄</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مغیرات بول <span class="en-name">Urine Alteratives</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں پیشاب کی ترکیب اور خصوصیات میں تبدیلی پیدا کرتی ہیں۔ یہ تبدیلی تین طرح کی ہو سکتی ہے:
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label" style="background:#4a7040">کھاری</span>
+              پیشاب کو کھاری (Alkaline) بنائیں — جیسے نوشادر، شورہ قلمی
+            </li>
+            <li>
+              <span class="mech-label" style="background:#804040">تیزابی</span>
+              پیشاب کو تیزابی (Acidic) بنائیں — جیسے تیزابات، سرکہ
+            </li>
+            <li>
+              <span class="mech-label" style="background:#604080">رنگ</span>
+              پیشاب کا رنگ بدلیں — ریوند چینی (بنفشی)، سنکھیا (کالا)
+            </li>
+          </ul>
+          <div class="color-demo">
+            <div class="color-swatch" style="background:#7c4a8c">ریوند چینی<br><span style="font-size:0.78rem;font-family:sans-serif">بنفشی رنگ</span></div>
+            <div class="color-swatch" style="background:#2c2c2c">سنکھیا<br><span style="font-size:0.78rem;font-family:sans-serif">کالا رنگ</span></div>
+          </div>
+        </div>
+
+        <!-- Mind Map Tree -->
+        <div class="summary-box">
+          <div class="summary-title">🌳 نظام بول — درختی خاکہ</div>
+          <div class="tree"><span class="highlight-u">نظام بول پر اثرات</span>
+├── 💧 مدرات بول (Diuretics)
+│    ├── الف: گردوں میں خون بڑھائیں
+│    └── ب: دوران خون تیز کریں
+├── 🚫 مقللات بول (Antidiuretics)
+├── 🪨 مفتت حصاة (Lithotriptics)
+├── 🦠 دافع تعفن (Antiseptics)
+├── 😌 مسکنات (Sedatives)
+└── 🔄 مغیرات بول (Alteratives)
+     ├── کھاری (Alkaline)
+     ├── تیزابی (Acidic)
+     └── رنگ (Color Change)</div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- ============================================================ -->
+    <!--  CHAPTER 2 — REPRODUCTIVE SYSTEM                             -->
+    <!-- ============================================================ -->
+    <div class="chapter ch-repro">
+      <div class="chapter-title">
+        نظام تولید و تناسل پر دواؤں کے اثرات
+        <span class="en">Effects of Drugs on Reproductive System</span>
+      </div>
+
+      <div class="chapter-body">
+
+        <div class="intro-text">
+          نظام تناسل کو دو حصوں میں تقسیم کیا گیا ہے: مردانہ اور زنانہ۔ مردانہ نظام کا تعلق زیادہ تر جنسی خواہش اور جماع سے ہے، جبکہ زنانہ نظام زیادہ پیچیدہ ہے کیونکہ اس کا تعلق حیض، حمل اور رضاعت سے بھی ہے۔
+        </div>
+
+        <!-- Quick Ref Table -->
+        <div class="summary-box" style="margin-bottom:16px;">
+          <div class="summary-title">📋 نظام تناسل — ایک نظر میں</div>
+          <table class="quick-table">
+            <thead>
+              <tr>
+                <th>نظام</th>
+                <th>اردو نام</th>
+                <th>انگریزی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>مردانہ</td><td>مقویات باہ</td><td style="font-family:sans-serif;font-size:0.8rem">Aphrodisiac</td></tr>
+              <tr><td>مردانہ</td><td>مولدِ منی</td><td style="font-family:sans-serif;font-size:0.8rem">Spermatogenic</td></tr>
+              <tr><td>مردانہ</td><td>مغلظِ منی</td><td style="font-family:sans-serif;font-size:0.8rem">Semen Viscosifiers</td></tr>
+              <tr><td>مردانہ</td><td>مسک / ممسک</td><td style="font-family:sans-serif;font-size:0.8rem">Retention Agents</td></tr>
+              <tr><td>مردانہ</td><td>مضعفات باہ</td><td style="font-family:sans-serif;font-size:0.8rem">Anaphrodisiac</td></tr>
+              <tr><td>زنانہ — رحم</td><td>مدرات حیض</td><td style="font-family:sans-serif;font-size:0.8rem">Emmenagogue</td></tr>
+              <tr><td>زنانہ — رحم</td><td>مسقطات جنین</td><td style="font-family:sans-serif;font-size:0.8rem">Abortifacient</td></tr>
+              <tr><td>زنانہ — رحم</td><td>مضعفات رحم</td><td style="font-family:sans-serif;font-size:0.8rem">Uterine Relaxants</td></tr>
+              <tr><td>زنانہ — ثدین</td><td>مولدات لبن</td><td style="font-family:sans-serif;font-size:0.8rem">Lactogogue</td></tr>
+              <tr><td>زنانہ — ثدین</td><td>مقللات لبن</td><td style="font-family:sans-serif;font-size:0.8rem">Lactosupressants</td></tr>
+              <tr><td>زنانہ — ثدین</td><td>مغیرات لبن</td><td style="font-family:sans-serif;font-size:0.8rem">Milk Alteratives</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ====== MALE SUBSECTION ====== -->
+        <div class="sub-chapter sub-ch-male">
+          مردانہ نظام تناسل پر اثر کرنے والی ادویہ
+          <span class="en">Drugs acting on Male Reproductive System</span>
+        </div>
+
+        <!-- Aphrodisiac -->
+        <div class="drug-card">
+          <div class="drug-card-header ch-male" style="background:linear-gradient(90deg,#c8daf0,#eaf0f8);border-bottom:2px solid var(--male-border)">
+            <div class="drug-icon">⬆️</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مقویات باہ <span class="en-name">Aphrodisiac</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں مردانہ جنسی خواہش اور مردانگی بڑھاتی ہیں۔ یہ پانچ مختلف طریقوں سے اثر کرتی ہیں:
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">الف</span>
+              اعصابی نظام میں تحریک و حساسیت بڑھائیں — جیسے کچلہ
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">ب</span>
+              اعصاب میں سستی لا کر حساسیت کم کریں اور سرعت انزال روکیں — جیسے افیون، بھنگ
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">ج</span>
+              متصل اعضاء میں ہیجان سے ذکر میں خون بڑھائیں — جیسے روغن مالکنگنی (مالش/طلاء)
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">د</span>
+              جسمانی قوت بڑھا کر خواہش بڑھائیں — جیسے مشک و عنبر، زعفران، شراب
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">ہ</span>
+              مادہ منویہ گاڑھا کر کے سرعت انزال روکیں — جیسے مغزیات، ثعلب، ستاور، موسلی
+            </li>
+          </ul>
+          <div class="examples-wrap">
+            <div class="ex-label">اہم مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">کچلہ</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">افیون</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">بھنگ</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">مالکنگنی</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">مشک</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">عنبر</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">زعفران</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">ثعلب</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">ستاور</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">موسلی</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — مادہ گاڑھا کرنے والے (ہ): مغزیات، ثعلب، ستاور، موسلی</div>
+            <div class="mnemonic-content">
+              جملہ: <span style="font-weight:600;color:#6a3300">"م ث س م"</span> ← <span style="font-weight:600;color:#6a3300">"مثیل سموسہ"</span><br>
+              مـ = مغزیات &nbsp;|&nbsp; ثـ = ثعلب &nbsp;|&nbsp; سـ = ستاور &nbsp;|&nbsp; مـ = موسلی
+            </div>
+          </div>
+        </div>
+
+        <!-- Spermatogenic -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#c8daf0,#eaf0f8);border-bottom:2px solid var(--male-border)">
+            <div class="drug-icon">🧬</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مولدِ منی <span class="en-name">Spermatogenic / Semen Producer</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            وہ ادویہ جو خصیطین (Testes) میں مادہ منویہ (Semen) کی پیدائش کو بڑھاتی ہیں۔
+          </div>
+          <div class="mechanism-list" style="padding:10px 14px;background:#f4f8fc;border-radius:8px;margin:10px 14px;font-size:0.92rem;color:var(--text-mid)">
+            یہ ادویہ بدن میں حرارتِ غریزیہ اور خون کی فراہمی بڑھا کر خصیطین کی غذائیت اور Spermatogenesis کو تقویت دیتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">ثعلب مصری</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">شقاقل مصری</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">مغزِ بادام</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semen Viscosifiers -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#c8daf0,#eaf0f8);border-bottom:2px solid var(--male-border)">
+            <div class="drug-icon">💧➡️🍯</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مغلظِ منی <span class="en-name">Semen Viscosifiers</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            وہ ادویہ جو رقیق اور پتلی منی کو گاڑھا (Viscous) بناتی ہیں۔
+          </div>
+          <div class="mechanism-list" style="padding:10px 14px;background:#f4f8fc;border-radius:8px;margin:10px 14px;font-size:0.92rem;color:var(--text-mid)">
+            یہ ادویہ منی کے مائی اجزاء (Watery content) کو جذب کر کے اور اس کی قوام کو مضبوط کر کے سرعتِ انزال کو روکتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">اسبغول</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">سمنگھل / موچرس</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">گوند کتیرا</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retention Agents -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#c8daf0,#eaf0f8);border-bottom:2px solid var(--male-border)">
+            <div class="drug-icon">⏳</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مسک / ممسک <span class="en-name">Retention Agents / Delayers</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            وہ ادویہ جو وقتِ انزال کو طویل کرتی ہیں اور حبسِ منی (Retention) پیدا کرتی ہیں۔
+          </div>
+          <div class="mechanism-list" style="padding:10px 14px;background:#f4f8fc;border-radius:8px;margin:10px 14px;font-size:0.92rem;color:var(--text-mid)">
+            یہ ادویہ اعصابِ تناسلی کی حساسیت (Sensitivity) کو معتدل کرتی ہیں اور لزوجتِ منی کو بڑھا کر انزال کے عمل کو تاخیر میں ڈالتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">افیون (تحت حذر)</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">جائفل</span>
+              <span class="pill ch-male" style="background:#d4e4f0;border-color:var(--male-border);color:var(--male-accent)">تج</span>
+            </div>
+          </div>
+          <div class="note-box">
+            <span class="note-icon">📝</span> افیون (Opium) کا ذکر احتیاطاً "تحت حذر" کیا گیا ہے — یعنی محتاط استعمال کی دوا۔
+          </div>
+        </div>
+
+        <!-- Anaphrodisiac -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#c8daf0,#eaf0f8);border-bottom:2px solid var(--male-border)">
+            <div class="drug-icon">⬇️</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مضعفات باہ <span class="en-name">Anaphrodisiac</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں جنسی خواہش کم کرتی ہیں۔ ان کا عمل مقویات باہ کے الٹ ہوتا ہے:
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">الف</span>
+              اعصاب میں سستی لا کر خواہش کم کریں — جیسے بھنگ، افیون (زیادہ مقدار میں)
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">ب</span>
+              ترش ادویہ و اغذیہ بھی مضعف باہ ہیں (یونانی نظریہ)
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">ج</span>
+              اعضاء تناسل کے قریب ٹھنڈے تیلوں کی مالش/طلاء — سن پن پیدا کریں
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--male-accent)">د</span>
+              پیشاب کھاری بنانے والی ادویہ بھی مضعف باہ ہوں گی کیونکہ تیزابیت باہ کو ابھارتی ہے
+            </li>
+          </ul>
+          <div class="note-box">
+            <span class="note-icon">📝</span> یاد رہے: بھنگ اور افیون کم مقدار میں مقوی باہ اور زیادہ مقدار میں مضعف باہ ہو جاتی ہیں — مقدار کا اثر الٹ ہو جاتا ہے!
+          </div>
+        </div>
+
+        <!-- ====== FEMALE SUBSECTION ====== -->
+        <div class="sub-chapter sub-ch-female">
+          زنانہ نظام تناسل پر اثر کرنے والی ادویہ
+          <span class="en">Drugs acting on Female Reproductive Organs</span>
+        </div>
+
+        <!-- Uterus sub -->
+        <div class="sub-chapter sub-ch-uterus" style="font-size:0.95rem;padding:7px 14px;margin-top:0">
+          رحم پر اثر کرنے والی ادویہ
+          <span class="en">Drugs acting on Uterus</span>
+        </div>
+
+        <!-- Emmenagogue -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">🌺</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مدرات حیض <span class="en-name">Emmenagogue</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں حیض کی مقدار یا رفتار بڑھاتی ہیں۔ یہ پانچ طریقوں سے کام کرتی ہیں:
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">الف</span>
+              رحم کی طرف خون کا بہاؤ بڑھائیں — جیسے آبزن (Sitz bath) میں مستعمل ادویہ
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">ب</span>
+              رحم کے آس پاس جلن (لذع) پیدا کر کے رحم متحرک کریں — جیسے ایلوہ (مسہل کے طور پر)
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">ج</span>
+              رحم کے عضلات میں تحریک پیدا کریں — جیسے ابہل، پرسیاوشان
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">د</span>
+              رحم کے اعصاب میں تحریک — جیسے کچلہ
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">ہ</span>
+              مولد خون ادویہ خون بنا کر حیض میں مدد کریں — جیسے فولاد کے مرکبات
+            </li>
+          </ul>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">ابہل</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">پرسیاوشان</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">کچلہ</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">ایلوہ</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">فولاد مرکبات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abortifacient -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">⚠️</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مسقطات جنین <span class="en-name">Abortifacient</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            رحم کا اہم کام جنین کو محفوظ رکھنا ہے — یہ تبھی ممکن ہے جب عضلات رحم میں کم سے کم تحریک ہو۔ لیکن یہ دوائیں رحم کے عضلات میں انقباض (سکڑن) پیدا کرتی ہیں جس سے جنین اور مشیمہ خارج ہو جاتے ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">ابہل</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">برگ بانس</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">پوست بیخ کپاس</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — ابہل، برگ بانس، پوست بیخ کپاس</div>
+            <div class="mnemonic-content">
+              جملہ: <span style="font-weight:600;color:#6a3300">"ابھی برگ پوست"</span><br>
+              ابـ = ابہل &nbsp;|&nbsp; برـ = برگ بانس &nbsp;|&nbsp; پوـ = پوست بیخ کپاس
+            </div>
+          </div>
+          <div class="note-box">
+            <span class="note-icon">📝</span> ابہل مدرات حیض بھی ہے اور مسقطات جنین بھی — دونوں جگہ یاد رکھیں۔
+          </div>
+        </div>
+
+        <!-- Uterine Relaxants -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">😴</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مضعفات رحم <span class="en-name">Uterine Relaxants</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں رحم کے عضلات کی انقباضی کیفیت کو کم کر کے استرخاء (ڈھیلا پن) پیدا کرتی ہیں جس سے رحم کا طبعی فعل بگڑ جاتا ہے۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">افیون</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">بھنگ</span>
+            </div>
+          </div>
+          <div class="note-box">
+            <span class="note-icon">📝</span> افیون اور بھنگ مضعفات باہ (مردانہ) بھی ہیں اور مضعفات رحم (زنانہ) بھی — دونوں نظاموں کو ڈھیلا کر دیتی ہیں!
+          </div>
+        </div>
+
+        <!-- Breast sub -->
+        <div class="sub-chapter sub-ch-breast" style="font-size:0.95rem;padding:7px 14px">
+          ثدین (چھاتیوں) پر اثر کرنے والی ادویہ
+          <span class="en">Drugs acting on Breasts</span>
+        </div>
+
+        <!-- Lactogogue -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">🍼</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مولدات لبن <span class="en-name">Lactagogue / Lactogen</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں دودھ کی پیدائش بڑھاتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثالیں / Examples</div>
+            <div class="pills">
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">ستاور</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">ثعلب مصری</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">سنگھاڑا</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">زیرہ</span>
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">تخم شبت</span>
+            </div>
+          </div>
+          <div class="mnemonic-box">
+            <div class="mnemonic-title">💡 یادداشت — ستاور، ثعلب مصری، سنگھاڑا، زیرہ، تخم شبت</div>
+            <div class="mnemonic-content">
+              جملہ: <span style="font-weight:600;color:#6a3300">"ستا ث سز ت"</span> ← یاد کریں: <span style="font-weight:600;color:#6a3300">"سستی تھی"</span><br>
+              سـ = ستاور &nbsp;|&nbsp; ثـ = ثعلب مصری &nbsp;|&nbsp; سـ = سنگھاڑا &nbsp;|&nbsp; زـ = زیرہ &nbsp;|&nbsp; تـ = تخم شبت
+            </div>
+          </div>
+        </div>
+
+        <!-- Analactagogue -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">🚫🍼</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مقللات لبن <span class="en-name">Analactagogue / Lactosupressants</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں دودھ کی پیدائش گھٹا دیتی ہیں۔
+          </div>
+          <div class="examples-wrap">
+            <div class="ex-label">مثال / Example</div>
+            <div class="pills">
+              <span class="pill" style="background:#f0d4e4;border-color:var(--female-border);color:var(--female-accent)">افیون</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milk Alteratives -->
+        <div class="drug-card">
+          <div class="drug-card-header" style="background:linear-gradient(90deg,#f0c8de,#f8eaf0);border-bottom:2px solid var(--female-border)">
+            <div class="drug-icon">🔄🍼</div>
+            <div class="drug-title-wrap">
+              <div class="drug-title">مغیرات لبن <span class="en-name">Milk Alteratives</span></div>
+            </div>
+          </div>
+          <div class="drug-definition">
+            یہ دوائیں دودھ کی ترکیب، قوام، مزہ یا رنگ میں تبدیلی پیدا کرتی ہیں۔ وہ دوائیں بھی اس میں شامل ہیں جو ماں کے دودھ کے ساتھ بچے تک پہنچتی ہیں۔
+          </div>
+          <ul class="mechanism-list">
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">1</span>
+              سناء مکی اور ریوند چینی دودھ کے ذریعہ بچے میں اسہال کا سبب بنتی ہیں
+            </li>
+            <li>
+              <span class="mech-label" style="background:var(--female-accent)">2</span>
+              لہسن اور بھنگ دودھ کی بو کو بگاڑ دیتی ہیں
+            </li>
+          </ul>
+          <div class="note-box">
+            <span class="note-icon">📝</span> علاج کے دوران دودھ پلانے والی ماؤں کو دی جانے والی دوا کا خاص خیال رکھنا چاہیے — دوا دودھ کے ذریعے بچے پر اثر کر سکتی ہے!
+          </div>
+        </div>
+
+        <!-- Mind Map Tree — Reproductive -->
+        <div class="summary-box">
+          <div class="summary-title">🌳 نظام تناسل — درختی خاکہ</div>
+          <div class="tree"><span class="highlight-m">نظام تولید و تناسل پر اثرات</span>
+├── 👨 <span class="highlight-m">مردانہ (Male)</span>
+│    ├── ⬆️ مقویات باہ (Aphrodisiac)
+│    │    ├── الف: اعصابی تحریک (کچلہ)
+│    │    ├── ب:  اعصابی سستی (افیون، بھنگ)
+│    │    ├── ج:  دوران خون (مالکنگنی)
+│    │    ├── د:  جسمانی قوت (مشک، عنبر، زعفران)
+│    │    └── ہ:  مادہ گاڑھا (مغزیات، ثعلب، ستاور، موسلی)
+│    ├── 🧬 مولدِ منی (Spermatogenic) — ثعلب مصری، شقاقل مصری، مغزِ بادام
+│    ├── 💧➡️🍯 مغلظِ منی (Semen Viscosifiers) — اسبغول، سمنگھل/موچرس، گوند کتیرا
+│    ├── ⏳ مسک / ممسک (Retention Agents) — افیون (تحت حذر)، جائفل، تج
+│    └── ⬇️ مضعفات باہ (Anaphrodisiac)
+│
+└── 👩 <span class="highlight-f">زنانہ (Female)</span>
+     ├── 🏠 رحم (Uterus)
+     │    ├── 🌺 مدرات حیض (Emmenagogue)
+     │    │    ├── الف: خون بڑھائیں (آبزن)
+     │    │    ├── ب:  لذع (ایلوہ)
+     │    │    ├── ج:  عضلات (ابہل، پرسیاوشان)
+     │    │    ├── د:  اعصاب (کچلہ)
+     │    │    └── ہ:  خون بنائیں (فولاد)
+     │    ├── ⚠️ مسقطات جنین (Abortifacient)
+     │    │    └── (ابہل، برگ بانس، پوست بیخ کپاس)
+     │    └── 😴 مضعفات رحم (Uterine Relaxants)
+     │         └── (افیون، بھنگ)
+     └── 🍼 ثدین (Breasts)
+          ├── ⬆️ مولدات لبن (Lactogogue)
+          │    └── (ستاور، ثعلب، سنگھاڑا، زیرہ، تخم شبت)
+          ├── ⬇️ مقللات لبن (Lactosupressants)
+          │    └── (افیون)
+          └── 🔄 مغیرات لبن (Milk Alteratives)
+               └── (سناء مکی، ریوند چینی، لہسن، بھنگ)</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <p>© <span id="year"></span> Accela. All rights reserved</p>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

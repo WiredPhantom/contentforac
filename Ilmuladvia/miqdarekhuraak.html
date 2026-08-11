@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقدارِ خوراک — کلیات ادویہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fdf6e3;
+      --warm-white: #fffdf7;
+      --accent1: #c0392b;
+      --accent2: #8e44ad;
+      --accent3: #1a6a8a;
+      --accent4: #d35400;
+      --accent5: #27ae60;
+      --soft-gold: #f0c040;
+      --border-light: #e8dcc8;
+      --text-main: #2c2c2c;
+      --text-sub: #5a4a3a;
+      --card-bg: #ffffff;
+      --section-bg1: #fef9f0;
+      --section-bg2: #f0f4ff;
+      --section-bg3: #f4fff4;
+      --tag-bg: #fdebd0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 2.2;
+      direction: rtl;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 60%, #1a4a6e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 16px 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+    }
+
+    .header .brand {
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: #a8d8f0;
+      margin-bottom: 4px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.8;
+    }
+
+    /* ── INTRO BANNER ── */
+    .intro-banner {
+      background: linear-gradient(120deg, #fff8e1, #fdebd0);
+      border-right: 5px solid var(--accent4);
+      margin: 18px 14px 10px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text-sub);
+      line-height: 2.4;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .intro-banner .intro-title {
+      font-size: 1.15rem;
+      color: var(--accent4);
+      margin-bottom: 6px;
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 12px 30px;
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #1a3a5c, #2c5f8a);
+      color: #fff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      margin: 22px 0 14px;
+      font-size: 1.1rem;
+      box-shadow: 0 3px 10px rgba(26,58,92,0.18);
+    }
+
+    .section-heading .sec-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .section-heading .sec-num {
+      background: rgba(255,255,255,0.22);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FACTOR CARDS ── */
+    .factors-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .factor-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .factor-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+
+    .factor-header .fnum {
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .factor-body {
+      padding: 14px 16px 16px;
+    }
+
+    /* Factor color themes */
+    .fc-1 .factor-header { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+    .fc-2 .factor-header { background: linear-gradient(90deg, #8e44ad, #9b59b6); }
+    .fc-3 .factor-header { background: linear-gradient(90deg, #d35400, #e67e22); }
+    .fc-4 .factor-header { background: linear-gradient(90deg, #1a6a8a, #2980b9); }
+    .fc-5 .factor-header { background: linear-gradient(90deg, #c0392b, #922b21); }
+    .fc-6 .factor-header { background: linear-gradient(90deg, #27ae60, #1e8449); }
+    .fc-7 .factor-header { background: linear-gradient(90deg, #d4ac0d, #b7950b); }
+    .fc-8 .factor-header { background: linear-gradient(90deg, #1a6a8a, #154360); }
+
+    .fc-1 { border-top: 3px solid #c0392b; }
+    .fc-2 { border-top: 3px solid #8e44ad; }
+    .fc-3 { border-top: 3px solid #d35400; }
+    .fc-4 { border-top: 3px solid #1a6a8a; }
+    .fc-5 { border-top: 3px solid #922b21; }
+    .fc-6 { border-top: 3px solid #27ae60; }
+    .fc-7 { border-top: 3px solid #d4ac0d; }
+    .fc-8 { border-top: 3px solid #154360; }
+
+    /* ── BULLET ROWS ── */
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 10px 13px;
+      border: 1px solid #f0e8dc;
+      font-size: 0.97rem;
+      line-height: 2.1;
+    }
+
+    .bullet-item .b-icon {
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      margin-top: 3px;
+    }
+
+    .bullet-item .b-label {
+      color: var(--accent1);
+      font-size: 1rem;
+      margin-left: 4px;
+    }
+
+    .bullet-item.highlight {
+      background: #fff8f0;
+      border-color: #f5cba7;
+    }
+
+    /* ── MINI TABLE (for درجہ) ── */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.93rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mini-table thead tr {
+      background: #2c5f8a;
+      color: #fff;
+    }
+
+    .mini-table thead th {
+      padding: 9px 12px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .mini-table tbody tr:nth-child(odd) {
+      background: #f0f7ff;
+    }
+
+    .mini-table tbody tr:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .mini-table tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #dde8f0;
+      font-size: 0.92rem;
+      line-height: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      margin-right: 4px;
+    }
+
+    .badge-green { background: #d5f5e3; color: #1e8449; }
+    .badge-red   { background: #fadbd8; color: #922b21; }
+
+    /* ── PART 2 CARDS ── */
+    .part2-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .p2-card {
+      background: var(--card-bg);
+      border-radius: 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .p2-header {
+      padding: 11px 16px;
+      color: #fff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2c-1 .p2-header { background: linear-gradient(90deg, #2980b9, #1a6a8a); }
+    .p2c-2 .p2-header { background: linear-gradient(90deg, #8e44ad, #6c3483); }
+    .p2c-3 .p2-header { background: linear-gradient(90deg, #c0392b, #a93226); }
+    .p2c-4 .p2-header { background: linear-gradient(90deg, #27ae60, #1e8449); }
+
+    .p2c-1 { border-top: 3px solid #2980b9; }
+    .p2c-2 { border-top: 3px solid #8e44ad; }
+    .p2c-3 { border-top: 3px solid #c0392b; }
+    .p2c-4 { border-top: 3px solid #27ae60; }
+
+    .p2-body {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p2-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f9f9f9;
+      border-radius: 9px;
+      padding: 9px 13px;
+      border: 1px solid #ede8e0;
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+
+    .p2-row .icon { flex-shrink: 0; font-size: 1.05rem; }
+
+    /* ── MEMORY AIDS ── */
+    .memory-box {
+      background: linear-gradient(135deg, #fff3cd, #fdebd0);
+      border: 2px dashed #f0c040;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 20px 0 10px;
+    }
+
+    .memory-box .mem-title {
+      font-size: 1.05rem;
+      color: #856404;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mem-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+
+    .mem-chip {
+      background: #fff;
+      border: 1.5px solid #f0c040;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      color: #7d6008;
+      line-height: 1.8;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #2c5f8a 30%, #8e44ad 70%, transparent);
+      border-radius: 2px;
+      margin: 24px 0 10px;
+      opacity: 0.3;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 600px) {
+      body { font-size: 18px; }
+      .header h1 { font-size: 1.5rem; }
+      .intro-banner { margin: 20px 20px 10px; font-size: 1.05rem; }
+      .container { padding: 0 20px 40px; }
+    }
+
+    @media (min-width: 860px) {
+      body { font-size: 18.5px; }
+      .intro-banner { margin: 22px auto 10px; max-width: 820px; }
+      .container { padding: 0 30px 50px; }
+    }
+
+    /* ── NO SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 0px; background: transparent; }
+    * { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<div class="header">
+  <div class="brand">🌿 کلیات ادویہ</div>
+  <h1>کلیات ادویہ — آسان فہم و حفظ</h1>
+</div>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<div class="intro-banner">
+  <div class="intro-title">📖 مقدارِ خوراک (Miqdār-i-Khūrāq) کیا ہے؟</div>
+  طبِ یونانی میں مقدارِ خوراک سے مراد وہ مخصوص مقدار ہے جو کسی مریض کو اس کے مرض کے علاج اور صحت کی بحالی کے لیے دی جاتی ہے — اور جو نہ اتنی کم ہو کہ بے اثر رہے، اور نہ اتنی زیادہ ہو کہ نقصان یا زہریلے اثرات پیدا کرے۔
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="container">
+
+  <!-- ── SECTION 1 ── -->
+  <div class="section-heading">
+    <span class="sec-icon">⚖️</span>
+    <span class="sec-num">۱</span>
+    <span>اصولِ تعینِ مقدارِ خوراک</span>
+  </div>
+  <p style="color:var(--text-sub); font-size:0.95rem; margin-bottom:14px; padding: 0 4px;">
+    طبِ یونانی میں ہر مریض کے لیے دوا کی مقدار الگ ہوتی ہے۔ درج ذیل ۸ عوامل کو دیکھ کر مقدار طے کی جاتی ہے:
+  </p>
+
+  <!-- Memory chips -->
+  <div class="memory-box">
+    <div class="mem-title">🧠 یاد رکھنے کی ترکیب — ۸ عوامل</div>
+    <div class="mem-chips">
+      <span class="mem-chip">① سن (عمر)</span>
+      <span class="mem-chip">② مزاج</span>
+      <span class="mem-chip">③ جنس</span>
+      <span class="mem-chip">④ قوت و طاقت</span>
+      <span class="mem-chip">⑤ شدتِ مرض</span>
+      <span class="mem-chip">⑥ موسم / جغرافیہ</span>
+      <span class="mem-chip">⑦ عادت</span>
+      <span class="mem-chip">⑧ عضوِ ماؤف</span>
+    </div>
+  </div>
+
+  <div class="factors-grid">
+
+    <!-- Factor 1 -->
+    <div class="factor-card fc-1">
+      <div class="factor-header">
+        <span class="fnum">۱</span>
+        <span>👶 سن (عمر)</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="b-icon">🍼</span>
+            <span><span class="b-label">بچے:</span> اعضاء نازک اور قوتِ مدافعت ابھی بن رہی ہوتی ہے — اس لیے مقدار بہت کم رکھی جاتی ہے۔</span>
+          </li>
+          <li class="bullet-item highlight">
+            <span class="b-icon">🧑</span>
+            <span><span class="b-label">جوان:</span> قوت اور حرارتِ غریزیہ مکمل ہوتی ہے — پوری مقدارِ خوراک برداشت کر سکتے ہیں۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">👴</span>
+            <span><span class="b-label">بوڑھے (شیوخ):</span> قوت کمزور اور مزاج ٹھنڈا ہو جاتا ہے — مقدار میں کمی ضروری ہے۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 2 -->
+    <div class="factor-card fc-2">
+      <div class="factor-header">
+        <span class="fnum">۲</span>
+        <span>🌡️ مزاج</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="b-icon">🔥</span>
+            <span><span class="b-label">حار (گرم) مزاج:</span> گرم دوائیں کم مقدار میں دی جاتی ہیں تاکہ حرارت نہ بڑھے۔</span>
+          </li>
+          <li class="bullet-item highlight">
+            <span class="b-icon">❄️</span>
+            <span><span class="b-label">بارد (ٹھنڈا) مزاج:</span> مناسب مقدار میں دی جاتی ہیں — ٹھنڈا مزاج گرم دوا کو زیادہ سہہ سکتا ہے۔</span>
+          </li>
+        </ul>
+        <table class="mini-table" style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>دوا کا درجۂ مزاج</th>
+              <th>مقدارِ خوراک</th>
+              <th>وجہ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>۱st اور ۲nd درجہ</td>
+              <td><span class="badge badge-green">نسبتاً زیادہ</span></td>
+              <td>اثر ہلکا ہوتا ہے</td>
+            </tr>
+            <tr>
+              <td>۳rd اور ۴th درجہ</td>
+              <td><span class="badge badge-red">بہت کم</span></td>
+              <td>شدید / زہریلا اثر ہو سکتا ہے</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Factor 3 -->
+    <div class="factor-card fc-3">
+      <div class="factor-header">
+        <span class="fnum">۳</span>
+        <span>👩👨 جنس</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="b-icon">♂️</span>
+            <span><span class="b-label">مرد:</span> ساخت اور قوت عموماً زیادہ ہوتی ہے — مقدار معمول کے مطابق۔</span>
+          </li>
+          <li class="bullet-item highlight">
+            <span class="b-icon">♀️</span>
+            <span><span class="b-label">عورت:</span> ساخت اور قوت نرم و نازک ہوتی ہے — مقدار مردوں سے تھوڑی کم رکھی جاتی ہے۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 4 -->
+    <div class="factor-card fc-4">
+      <div class="factor-header">
+        <span class="fnum">۴</span>
+        <span>💪 قوت و طاقت</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item highlight">
+            <span class="b-icon">🏋️</span>
+            <span><span class="b-label">قوی الجثہ و طاقتور:</span> زیادہ مقدار برداشت کر سکتے ہیں — دوا جلد جذب اور ہضم ہو جاتی ہے۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">🤒</span>
+            <span><span class="b-label">ضعیف و نقیہ:</span> مقدار کم رکھی جاتی ہے تاکہ بقایا قوت کو نقصان نہ ہو۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 5 -->
+    <div class="factor-card fc-5">
+      <div class="factor-header">
+        <span class="fnum">۵</span>
+        <span>🏥 شدتِ مرض اور حالتِ مرض</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item highlight">
+            <span class="b-icon">⚡</span>
+            <span><span class="b-label">امراضِ حادہ (Acute):</span> مرض کی شدت فوری توڑنے کے لیے مقدار یا تعدد بڑھایا جا سکتا ہے۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">🐢</span>
+            <span><span class="b-label">امراضِ مزمنہ (Chronic):</span> تدریجی اثر کے لیے مقدار کم اور علاج طویل مدتی رکھا جاتا ہے۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 6 -->
+    <div class="factor-card fc-6">
+      <div class="factor-header">
+        <span class="fnum">۶</span>
+        <span>🌍 موسم اور جغرافیائی حالت</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item highlight">
+            <span class="b-icon">☀️</span>
+            <span><span class="b-label">گرم موسم / گرم ملک:</span> گرم ادویات کی مقدار کم رکھی جاتی ہے — تاکہ جسم میں حرارت نہ بڑھے۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">❄️</span>
+            <span><span class="b-label">سرد موسم / سرد ملک:</span> گرم دوا کی مقدار بڑھائی جا سکتی ہے — سردی اثر کو متوازن کر دیتی ہے۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 7 -->
+    <div class="factor-card fc-7">
+      <div class="factor-header">
+        <span class="fnum">۷</span>
+        <span>🔄 عادت و فطرت</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item highlight">
+            <span class="b-icon">✅</span>
+            <span>اگر مریض کسی دوا کا عادی ہو تو اس کا جسم اس دوا کو پہچانتا ہے — اسے عام فرد سے زیادہ مقدار کی ضرورت پڑتی ہے۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">⚠️</span>
+            <span>نئی دوا یا ناموافق عادت — مقدار کم سے شروع کی جاتی ہے۔</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Factor 8 -->
+    <div class="factor-card fc-8">
+      <div class="factor-header">
+        <span class="fnum">۸</span>
+        <span>🫀 عضوِ ماؤف کی نوعیت</span>
+      </div>
+      <div class="factor-body">
+        <ul class="bullet-list">
+          <li class="bullet-item highlight">
+            <span class="b-icon">🧠</span>
+            <span><span class="b-label">دماغ:</span> انتہائی حساس عضو — مقدارِ خوراک بہت احتیاط سے مقرر کی جاتی ہے۔</span>
+          </li>
+          <li class="bullet-item">
+            <span class="b-icon">❤️</span>
+            <span><span class="b-label">قلب:</span> اعضائے رئیسہ میں سب سے اہم — غلط مقدار جان لیوا ہو سکتی ہے۔</span>
+          </li>
+          <li class="bullet-item highlight">
+            <span class="b-icon">🫁</span>
+            <span><span class="b-label">جگر:</span> خون سازی اور ہاضمے کا مرکز — مقدار کا درست تعین لازم ہے۔</span>
+          </li>
+        </ul>
+        <div style="background:#e8f4fd; border-radius:8px; padding:9px 12px; margin-top:10px; font-size:0.9rem; color:#1a5276; border-right:3px solid #2980b9;">
+          💡 اعضائے رئیسہ (قلب، دماغ، جگر) کے امراض میں مقدارِ خوراک کا تعین نہایت احتیاط سے کیا جاتا ہے۔
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /factors-grid -->
+
+  <div class="divider"></div>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="section-heading">
+    <span class="sec-icon">💊</span>
+    <span class="sec-num">۲</span>
+    <span>ادویات کی افادیت میں مقدارِ خوراک کا کردار</span>
+  </div>
+
+  <div class="memory-box">
+    <div class="mem-title">🧠 یاد رکھنے کی ترکیب — ۴ نکات</div>
+    <div class="mem-chips">
+      <span class="mem-chip">① علاج گاہی اثر</span>
+      <span class="mem-chip">② افعال میں تبدیلی</span>
+      <span class="mem-chip">③ سمیت سے تحفظ</span>
+      <span class="mem-chip">④ تدبیر و تعدیل</span>
+    </div>
+  </div>
+
+  <div class="part2-grid">
+
+    <!-- P2 Card 1 -->
+    <div class="p2-card p2c-1">
+      <div class="p2-header">
+        <span>🎯</span>
+        <span>① مطلوبہ علاج گاہی اثر کا حصول</span>
+      </div>
+      <div class="p2-body">
+        <div class="p2-row">
+          <span class="icon">📉</span>
+          <span><span style="color:#c0392b;">ذیلی مقدار (کم):</span> دوا بالکل بے اثر ثابت ہوتی ہے — مرض جوں کا توں رہتا ہے۔</span>
+        </div>
+        <div class="p2-row">
+          <span class="icon">✅</span>
+          <span><span style="color:#1e8449;">مناسب مقدار:</span> مرض کو جڑ سے ختم کرنے میں مددگار ہوتی ہے — یہی اصل ہدف ہے۔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 Card 2 -->
+    <div class="p2-card p2c-2">
+      <div class="p2-header">
+        <span>🔄</span>
+        <span>② دوا کے افعال کی نوعیت میں تبدیلی</span>
+      </div>
+      <div class="p2-body">
+        <div class="p2-row">
+          <span class="icon">💚</span>
+          <span><span style="color:#1e8449;">کم مقدار میں:</span> بعض ادویات مقوی (طاقت بخش) ہوتی ہیں۔</span>
+        </div>
+        <div class="p2-row">
+          <span class="icon">⚠️</span>
+          <span><span style="color:#c0392b;">زیادہ مقدار میں:</span> وہی دوا سمی (زہریلی) یا مخدر (نشہ آور) بن جاتی ہے۔</span>
+        </div>
+        <div style="background:#f5eef8; border-radius:8px; padding:8px 12px; font-size:0.9rem; color:#6c3483; border-right:3px solid #8e44ad; margin-top:4px;">
+          💡 مثال: افیون کم مقدار میں درد کش، زیادہ مقدار میں جان لیوا۔
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 Card 3 -->
+    <div class="p2-card p2c-3">
+      <div class="p2-header">
+        <span>🛡️</span>
+        <span>③ سمیت اور سائیڈ ایفیکٹس سے تحفظ</span>
+      </div>
+      <div class="p2-body">
+        <div class="p2-row">
+          <span class="icon">✅</span>
+          <span>درست مقدارِ خوراک مریض کو نقصان سے بچاتی ہے۔</span>
+        </div>
+        <div class="p2-row">
+          <span class="icon">💀</span>
+          <span>غلط (زیادہ) مقدار مرگِ مفاجات (اچانک موت) کا سبب بھی بن سکتی ہے۔</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 Card 4 -->
+    <div class="p2-card p2c-4">
+      <div class="p2-header">
+        <span>⚗️</span>
+        <span>④ تدبیر اور تعدیلِ مزاج</span>
+      </div>
+      <div class="p2-body">
+        <div class="p2-row">
+          <span class="icon">⚖️</span>
+          <span>درست مقدارِ خوراک کے ذریعے خلطی ناہمواری کو بغیر جسمانی تحلیل (نقصان) کے درست کیا جاتا ہے۔</span>
+        </div>
+        <div class="p2-row">
+          <span class="icon">🌿</span>
+          <span>مزاج میں توازن لانا ہی علاج کا بنیادی مقصد ہے — اور یہ درست مقدار کے بغیر ممکن نہیں۔</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /part2-grid -->
+
+  <!-- ── QUICK REVISION ── -->
+  <div class="divider"></div>
+  <div style="background: linear-gradient(135deg, #e8f8f5, #d5f5e3); border-radius: 14px; padding: 18px; margin-top: 10px; border: 1.5px solid #a9dfbf;">
+    <div style="font-size:1.05rem; color:#1e8449; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+      📋 فوری دہرائی — اہم باتیں
+    </div>
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>بچے اور بوڑھوں کی مقدار — ہمیشہ جوانوں سے کم۔</span>
+      </li>
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>۳rd اور ۴th درجہ کی ادویات — بہت کم مقدار میں (زہریلی ہوتی ہیں)۔</span>
+      </li>
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>گرم موسم میں گرم دوا — کم مقدار میں۔</span>
+      </li>
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>عادی مریض — عام سے زیادہ مقدار کی ضرورت ہوتی ہے۔</span>
+      </li>
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>کم مقدار: بے اثر — زیادہ مقدار: نقصان دہ — درست مقدار: شفا۔</span>
+      </li>
+      <li style="display:flex; gap:10px; align-items:flex-start; font-size:0.93rem; line-height:2;">
+        <span>🔑</span>
+        <span>اعضائے رئیسہ کے امراض میں مقدار کا تعین نہایت احتیاط سے کریں۔</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
+<!-- /container -->
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fdf8f0;
+      --card-bg: #ffffff;
+      --header-bg: #4a3728;
+      --accent1: #7c4d2f;
+      --accent2: #b5722a;
+      --accent3: #d4a054;
+      --accent4: #e8c98a;
+      --text-main: #2c1a0e;
+      --text-sub: #5a3e28;
+      --tag-bg: #f3e6d0;
+      --tag-border: #c89a5a;
+      --section-border: #d4a054;
+      --method-bg: #fff8ee;
+      --method-border: #e8c98a;
+      --badge-1: #7c4d2f;
+      --badge-2: #2e7d6b;
+      --badge-3: #4a6fa5;
+      --badge-4: #7b5ea7;
+      --badge-5: #c0392b;
+      --highlight: #fef3dc;
+      --tip-bg: #e8f5e9;
+      --tip-border: #66bb6a;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 2;
+      font-size: 20.1px;
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 14px 20px 10px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent3);
+    }
+    header .header-emoji { font-size: 1.89rem; }
+    header h1 {
+      font-size: 1.59rem;
+      color: #f5deb3;
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+    }
+    header p {
+      font-size: 1.09rem;
+      color: #d4b896;
+      margin-top: 2px;
+    }
+
+    /* ===== MAIN WRAPPER ===== */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* ===== INTRO BANNER ===== */
+    .intro-banner {
+      background: linear-gradient(135deg, #fff8ee, #fdebd0);
+      border: 2px solid var(--accent3);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .intro-banner .big-icon { font-size: 2.6rem; }
+    .intro-banner h2 { font-size: 1.42rem; color: var(--accent1); margin-top: 6px; }
+    .intro-banner p { font-size: 1.12rem; color: var(--text-sub); margin-top: 6px; }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent1);
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+      padding: 12px 18px;
+      font-size: 1.24rem;
+    }
+    .section-title .num {
+      background: var(--accent3);
+      color: #2c1a0e;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.12rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid #e0c898;
+      border-radius: 14px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(124,77,47,0.09);
+    }
+    .card-body { padding: 18px 20px; }
+
+    /* ===== SUBSECTION ===== */
+    .sub-heading {
+      color: var(--accent1);
+      font-size: 1.18rem;
+      border-right: 4px solid var(--accent3);
+      padding-right: 10px;
+      margin: 18px 0 10px;
+    }
+
+    /* ===== INTRO TEXT ===== */
+    .intro-text {
+      background: var(--highlight);
+      border-right: 4px solid var(--accent3);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      font-size: 1.13rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    /* ===== CAUSES GRID ===== */
+    .causes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 540px) { .causes-grid { grid-template-columns: 1fr; } }
+
+    .cause-item {
+      background: #fffaf3;
+      border: 1.5px solid #e8c98a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .cause-icon { font-size: 1.65rem; flex-shrink: 0; margin-top: 2px; }
+    .cause-text { font-size: 1.09rem; color: var(--text-sub); }
+    .cause-label { color: var(--accent1); font-size: 1.14rem; display: block; margin-bottom: 2px; }
+
+    /* ===== TYPES CARDS ===== */
+    .type-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+
+    .type-card {
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+    }
+    .type-card.intentional {
+      background: #fff5f5;
+      border: 1.5px solid #f4a4a4;
+    }
+    .type-card.unintentional {
+      background: #f0f9ff;
+      border: 1.5px solid #90c8f0;
+    }
+    .type-card .type-label {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-red { background: #c0392b; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 1.0rem; }
+    .badge-blue { background: #3498db; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 1.0rem; }
+
+    /* ===== METHODS LIST ===== */
+    .methods-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+    .method-item {
+      background: var(--method-bg);
+      border: 1.5px solid var(--method-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 1.1rem;
+    }
+    .method-item .m-icon { font-size: 1.53rem; flex-shrink: 0; margin-top: 3px; }
+
+    /* ===== DRUG CARDS ===== */
+    .drug-card {
+      background: var(--card-bg);
+      border: 1.5px solid #e0c898;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(124,77,47,0.07);
+    }
+    .drug-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      color: #fff;
+      font-size: 1.24rem;
+    }
+    .drug-header .d-num {
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.06rem;
+      flex-shrink: 0;
+    }
+    .drug-body { padding: 16px 18px; }
+
+    .dh-1 { background: linear-gradient(90deg, #7c4d2f, #b5722a); }
+    .dh-2 { background: linear-gradient(90deg, #2e7d6b, #48a999); }
+    .dh-3 { background: linear-gradient(90deg, #4a6fa5, #6e9fcf); }
+    .dh-4 { background: linear-gradient(90deg, #7b5ea7, #a07cca); }
+    .dh-5 { background: linear-gradient(90deg, #b5451b, #e07640); }
+
+    /* ===== ADULTERANT TAG ===== */
+    .adulterant-section { margin-bottom: 14px; }
+    .a-label {
+      font-size: 1.09rem;
+      color: var(--accent1);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 1.0rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== DETECTION STEPS ===== */
+    .detect-label {
+      font-size: 1.09rem;
+      color: #2e7d6b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detect-steps { display: flex; flex-direction: column; gap: 8px; }
+
+    .detect-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #f0faf7;
+      border: 1.5px solid #a5d6c9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 1.06rem;
+      color: var(--text-sub);
+    }
+    .detect-step .step-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 3px; }
+    .step-name { color: #1a6b59; font-size: 1.1rem; display: block; margin-bottom: 2px; }
+
+    /* ===== EVALUATION METHODS ===== */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 540px) { .eval-grid { grid-template-columns: 1fr; } }
+
+    .eval-item {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.07rem;
+    }
+    .eval-item .eval-icon { font-size: 1.89rem; margin-bottom: 6px; }
+    .eval-item .eval-title { font-size: 1.14rem; margin-bottom: 4px; }
+
+    .ev-1 { background: #fff8e1; border: 1.5px solid #f9c54a; }
+    .ev-1 .eval-title { color: #b8860b; }
+    .ev-2 { background: #e8f5e9; border: 1.5px solid #66bb6a; }
+    .ev-2 .eval-title { color: #2e7d32; }
+    .ev-3 { background: #e3f2fd; border: 1.5px solid #64b5f6; }
+    .ev-3 .eval-title { color: #1565c0; }
+    .ev-4 { background: #fce4ec; border: 1.5px solid #f48fb1; }
+    .ev-4 .eval-title { color: #880e4f; }
+    .ev-5 { background: #ede7f6; border: 1.5px solid #b39ddb; }
+    .ev-5 .eval-title { color: #4527a0; }
+
+    /* ===== QUICK MEMORY BOX ===== */
+    .memory-box {
+      background: linear-gradient(135deg, #fff8e1, #fdebd0);
+      border: 2px dashed var(--accent3);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 10px;
+    }
+    .memory-box .mem-title {
+      color: var(--accent1);
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mem-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e8c98a;
+      font-size: 1.06rem;
+    }
+    .mem-row:last-child { border-bottom: none; }
+    .mem-emoji { font-size: 1.42rem; }
+    .mem-drug { color: var(--accent1); min-width: 80px; }
+    .mem-key { color: var(--text-sub); }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 2px dashed #e8c98a;
+      margin: 22px 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.06em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* ===== NO SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 0; background: transparent; }
+    * { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-emoji">🌿</div>
+  <h1>کلیات ادویہ</h1>
+  <p>کلیات ادویہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+  <!-- Intro Banner -->
+  <div class="intro-banner">
+    <div class="big-icon">📚</div>
+    <h2>یہ نوٹس آپ کے لیے آسان زبان میں لکھے گئے ہیں</h2>
+    <p>ہر نکتہ سادہ الفاظ میں بیان کیا گیا ہے تاکہ جلدی یاد ہو سکے</p>
+  </div>
+
+
+  <!-- ======================================
+       SECTION 1: ملاوٹ کا تعارف
+       ====================================== -->
+  <div class="card">
+    <div class="section-title">
+      <span class="num">۱</span>
+      <span>یونانی ادویات میں ملاوٹ — تعارف</span>
+    </div>
+    <div class="card-body">
+
+      <div class="intro-text">
+        یونانی طب میں مفرد (اکیلی) اور مرکب (ملی ہوئی) جڑی بوٹیاں، معدنیات، اور حیوانی اجزاء استعمال ہوتے ہیں۔
+        <br><br>
+        ملاوٹ یعنی — اصل دوا میں کوئی گھٹیا، خراب، یا ملتی جلتی سستی چیز ملانا — جس سے دوا کا اثر کم ہو جاتا ہے یا وہ نقصاندہ بن جاتی ہے۔
+      </div>
+
+      <!-- Causes -->
+      <div class="sub-heading">ملاوٹ کیوں ہوتی ہے؟ — وجوہات</div>
+      <div class="causes-grid">
+
+        <div class="cause-item">
+          <span class="cause-icon">🌿</span>
+          <div class="cause-text">
+            <span class="cause-label">قلت (Scarcity)</span>
+            کچھ نادر جڑی بوٹیاں وقت پر ملتی ہی نہیں، اس لیے دوسری چیز ملا دی جاتی ہے۔
+          </div>
+        </div>
+
+        <div class="cause-item">
+          <span class="cause-icon">💰</span>
+          <div class="cause-text">
+            <span class="cause-label">مہنگائی (High Cost)</span>
+            قیمتی دوائیں جیسے زعفران اور کستوری میں سستی اشیاء ملا کر زیادہ منافع کمایا جاتا ہے۔
+          </div>
+        </div>
+
+        <div class="cause-item">
+          <span class="cause-icon">🔤</span>
+          <div class="cause-text">
+            <span class="cause-label">ناموں میں الجھن</span>
+            ایک ہی نام مختلف علاقوں میں مختلف بوٹیوں کے لیے استعمال ہوتا ہے۔
+          </div>
+        </div>
+
+        <div class="cause-item">
+          <span class="cause-icon">📖</span>
+          <div class="cause-text">
+            <span class="cause-label">معلومات کی کمی</span>
+            بوٹیاں جمع کرنے والے اکثر غیر تربیت یافتہ ہوتے ہیں۔
+          </div>
+        </div>
+
+        <div class="cause-item">
+          <span class="cause-icon">📦</span>
+          <div class="cause-text">
+            <span class="cause-label">غلط ذخیرہ اندوزی</span>
+            صحیح طریقے سے محفوظ نہ رکھنے پر دوا خراب ہو جاتی ہے۔
+          </div>
+        </div>
+
+      </div><!-- /causes-grid -->
+
+      <hr class="divider">
+
+      <!-- Types -->
+      <div class="sub-heading">ملاوٹ کی اقسام</div>
+      <div class="type-cards">
+
+        <div class="type-card intentional">
+          <div class="type-label">
+            <span class="badge-red">جان بوجھ کر ❌</span>
+            قصداً ملاوٹ (Intentional)
+          </div>
+          زیادہ پیسہ کمانے کے لیے اصل دوا میں جان بوجھ کر — نچوڑ نکلی ہوئی دوا، مصنوعی رنگ، یا سستی ملتی جلتی دوا — ملا دی جاتی ہے۔
+        </div>
+
+        <div class="type-card unintentional">
+          <div class="type-label">
+            <span class="badge-blue">انجانے میں 🔵</span>
+            غیر دانستہ ملاوٹ (Unintentional)
+          </div>
+          پہچان نہ ہونے، غلط نام، یا بوٹی توڑتے وقت دوسری بوٹی ساتھ آ جانے کی وجہ سے ہونے والی ملاوٹ۔
+        </div>
+
+      </div><!-- /type-cards -->
+
+      <hr class="divider">
+
+      <!-- Methods of Adulteration -->
+      <div class="sub-heading">ملاوٹ کے عام طریقے</div>
+      <div class="methods-list">
+
+        <div class="method-item">
+          <span class="m-icon">🧪</span>
+          <div>
+            <span class="cause-label">نچوڑ نکال کر ملانا (Exhausted Drugs)</span>
+            دوا سے فاعل اجزاء نکال کر بچا ہوا فضلہ ملانا — مثلاً لونگ یا دارچینی کا تیل نکالنے کے بعد باقی بچی دوا۔
+          </div>
+        </div>
+
+        <div class="method-item">
+          <span class="m-icon">🪞</span>
+          <div>
+            <span class="cause-label">ملتی جلتی شے ملانا (Substitutes)</span>
+            اصل دوا جیسی شکل کی لیکن کم معیار کی چیز ملانا۔
+          </div>
+        </div>
+
+        <div class="method-item">
+          <span class="m-icon">⚗️</span>
+          <div>
+            <span class="cause-label">مصنوعی اشیاء (Synthetic Adulterants)</span>
+            کیمیائی طریقے سے بنی اشیاء جیسے موم یا پلاسٹک۔
+          </div>
+        </div>
+
+        <div class="method-item">
+          <span class="m-icon">🪨</span>
+          <div>
+            <span class="cause-label">کچرا / غیر متعلق اشیاء (Foreign Matter)</span>
+            مٹی، ریت، ڈنڈیاں، یا دیگر پودوں کے حصے ملانا۔
+          </div>
+        </div>
+
+      </div><!-- /methods-list -->
+
+    </div><!-- /card-body -->
+  </div><!-- /card -->
+
+
+  <!-- ======================================
+       SECTION 2: دوائیں اور ان کی ملاوٹ
+       ====================================== -->
+  <div class="card">
+    <div class="section-title">
+      <span class="num">۲</span>
+      <span>مشہور دوائیں — ملاوٹ اور جانچ</span>
+    </div>
+    <div class="card-body">
+
+      <!-- Drug 1: Saffron -->
+      <div class="drug-card">
+        <div class="drug-header dh-1">
+          <span class="d-num">۱</span>
+          <span>🌸 زعفران — Saffron (Crocus sativus)</span>
+        </div>
+        <div class="drug-body">
+          <div class="adulterant-section">
+            <div class="a-label">⚠️ اس میں کیا ملایا جاتا ہے؟</div>
+            <div class="tag-list">
+              <span class="tag">🌻 سورج مکھی کے خشک پتے</span>
+              <span class="tag">🌽 بھٹے کے بال (Corn silk)</span>
+              <span class="tag">🎨 مصنوعی سرخ رنگ</span>
+              <span class="tag">🍬 چینی کا شربت</span>
+            </div>
+          </div>
+          <div class="detect-label">🔍 پہچان کیسے کریں؟</div>
+          <div class="detect-steps">
+            <div class="detect-step">
+              <span class="step-icon">💧</span>
+              <div>
+                <span class="step-name">پانی کا ٹیسٹ</span>
+                اصل زعفران پانی میں آہستہ آہستہ پیلا رنگ چھوڑتا ہے اور ریشہ برقرار رہتا ہے۔ نقلی فوراً گہرا سرخ رنگ چھوڑتا ہے اور گل جاتا ہے۔
+              </div>
+            </div>
+            <div class="detect-step">
+              <span class="step-icon">✋</span>
+              <div>
+                <span class="step-name">رگڑنے کا ٹیسٹ</span>
+                انگلیوں میں رگڑنے پر اصل زعفران خاص خوشبو دیتا ہے اور جلد پر پیلا رنگ لگتا ہے۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug 2: Clove -->
+      <div class="drug-card">
+        <div class="drug-header dh-2">
+          <span class="d-num">۲</span>
+          <span>🌰 لونگ — Clove (Syzygium aromaticum)</span>
+        </div>
+        <div class="drug-body">
+          <div class="adulterant-section">
+            <div class="a-label">⚠️ اس میں کیا ملایا جاتا ہے؟</div>
+            <div class="tag-list">
+              <span class="tag">🫙 تیل نکلی ہوئی لونگ</span>
+              <span class="tag">🌿 لونگ کی ڈنڈیاں</span>
+            </div>
+          </div>
+          <div class="detect-label">🔍 پہچان کیسے کریں؟</div>
+          <div class="detect-steps">
+            <div class="detect-step">
+              <span class="step-icon">🌊</span>
+              <div>
+                <span class="step-name">تیرنے کا ٹیسٹ (Floating Test)</span>
+                اصل اور بااثر لونگ پانی میں سیدھی (عمودی) تیرتی ہے یا بیٹھ جاتی ہے۔ تیل نکلی ہوئی لونگ پانی کی سطح پر لیٹی (افقی) تیرتی ہے۔
+              </div>
+            </div>
+            <div class="detect-step">
+              <span class="step-icon">💅</span>
+              <div>
+                <span class="step-name">دبانے کا ٹیسٹ</span>
+                ناخن سے دبانے پر اصل لونگ سے تھوڑا تیل نکلتا ہے۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug 3: Honey -->
+      <div class="drug-card">
+        <div class="drug-header dh-3">
+          <span class="d-num">۳</span>
+          <span>🍯 شہد — Honey (Mel)</span>
+        </div>
+        <div class="drug-body">
+          <div class="adulterant-section">
+            <div class="a-label">⚠️ اس میں کیا ملایا جاتا ہے؟</div>
+            <div class="tag-list">
+              <span class="tag">🍬 چینی یا گڑ کا شربت</span>
+              <span class="tag">🔵 گلوکوز</span>
+              <span class="tag">🌾 جیوڑا</span>
+            </div>
+          </div>
+          <div class="detect-label">🔍 پہچان کیسے کریں؟</div>
+          <div class="detect-steps">
+            <div class="detect-step">
+              <span class="step-icon">🕯️</span>
+              <div>
+                <span class="step-name">روئی کا ٹیسٹ</span>
+                روئی کی بتی شہد میں ڈبو کر آگ لگائیں — خالص شہد ہو تو روئی جلے گی، ملاوٹ ہو تو پٹاخوں کی آواز آئے گی یا نہیں جلے گی۔
+              </div>
+            </div>
+            <div class="detect-step">
+              <span class="step-icon">🥛</span>
+              <div>
+                <span class="step-name">پانی کا ٹیسٹ</span>
+                گلاس میں پانی اور ایک چمچ شہد ڈالیں — خالص شہد نیچے بیٹھ جاتا ہے، ملاوٹ شدہ فوراً گھل جاتا ہے۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug 4: Musk -->
+      <div class="drug-card">
+        <div class="drug-header dh-4">
+          <span class="d-num">۴</span>
+          <span>🦌 کستوری — Musk</span>
+        </div>
+        <div class="drug-body">
+          <div class="adulterant-section">
+            <div class="a-label">⚠️ اس میں کیا ملایا جاتا ہے؟</div>
+            <div class="tag-list">
+              <span class="tag">🩸 خشک خون</span>
+              <span class="tag">🫁 خشک جگر کے ٹکڑے</span>
+              <span class="tag">🕯️ موم</span>
+              <span class="tag">🧴 مصنوعی خوشبو</span>
+            </div>
+          </div>
+          <div class="detect-label">🔍 پہچان کیسے کریں؟</div>
+          <div class="detect-steps">
+            <div class="detect-step">
+              <span class="step-icon">🔥</span>
+              <div>
+                <span class="step-name">آگ کا ٹیسٹ</span>
+                چھوٹا ٹکڑا آگ پر رکھیں — اگر صاف جلے اور مخصوص خوشبو آئے تو خالص ہے۔ اگر چمڑے کی بدبو آئے تو خون کی ملاوٹ ہے۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug 5: Cinnamon -->
+      <div class="drug-card">
+        <div class="drug-header dh-5">
+          <span class="d-num">۵</span>
+          <span>🌿 دارچینی — Cinnamon (Cinnamomum zeylanicum)</span>
+        </div>
+        <div class="drug-body">
+          <div class="adulterant-section">
+            <div class="a-label">⚠️ اس میں کیا ملایا جاتا ہے؟</div>
+            <div class="tag-list">
+              <span class="tag">🌳 کسیا کی چھال (Cassia bark)</span>
+            </div>
+          </div>
+          <div class="detect-label">🔍 پہچان کیسے کریں؟</div>
+          <div class="detect-steps">
+            <div class="detect-step">
+              <span class="step-icon">👁️</span>
+              <div>
+                <span class="step-name">دیکھ کر پہچانیں (Physical)</span>
+                اصل دارچینی باریک اور کئی تہوں میں گھومی ہوئی ہوتی ہے۔ کسیا کی چھال موٹی اور سخت ہوتی ہے۔
+              </div>
+            </div>
+            <div class="detect-step">
+              <span class="step-icon">🔵</span>
+              <div>
+                <span class="step-name">آیوڈین ٹیسٹ</span>
+                دارچینی کے جوشاندے میں آیوڈین ڈالیں — کسیا گہرا نیلا رنگ دیتی ہے کیونکہ اس میں نشاستہ (Starch) زیادہ ہوتا ہے۔
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-body -->
+  </div><!-- /card -->
+
+
+  <!-- ======================================
+       SECTION 3: سائنسی جانچ کے طریقے
+       ====================================== -->
+  <div class="card">
+    <div class="section-title">
+      <span class="num">۳</span>
+      <span>ملاوٹ کی جانچ کے سائنسی طریقے</span>
+    </div>
+    <div class="card-body">
+
+      <div class="intro-text">
+        یونانی ادویات کا معیار چیک کرنے کے لیے یہ پانچ طریقے استعمال کیے جاتے ہیں۔ ہر طریقہ مختلف زاویے سے دوا کی جانچ کرتا ہے۔
+      </div>
+
+      <div class="eval-grid">
+
+        <div class="eval-item ev-1">
+          <div class="eval-icon">👃</div>
+          <div class="eval-title">Organoleptic — حسی جانچ</div>
+          رنگ، شکل، خوشبو اور ذائقے سے جانچنا — یہ سب سے پہلا اور آسان طریقہ ہے۔
+        </div>
+
+        <div class="eval-item ev-2">
+          <div class="eval-icon">🔬</div>
+          <div class="eval-title">Microscopic — خردبینی جانچ</div>
+          مائکروسکوپ سے پودے کے خلیات، ٹشوز اور اسٹارچ کی بناوٹ دیکھنا۔
+        </div>
+
+        <div class="eval-item ev-3">
+          <div class="eval-icon">⚖️</div>
+          <div class="eval-title">Physical — طبیعی جانچ</div>
+          نمی (Moisture)، راکھ (Ash value)، اور گھلنے کی صلاحیت ناپنا۔
+        </div>
+
+        <div class="eval-item ev-4">
+          <div class="eval-icon">🧫</div>
+          <div class="eval-title">Chemical — کیمیائی جانچ</div>
+          کیمیائی تجربات سے فعال اجزاء کا پتہ لگانا — معیار اور مقدار دونوں جانچنا۔
+        </div>
+
+        <div class="eval-item ev-5">
+          <div class="eval-icon">📊</div>
+          <div class="eval-title">Chromatography — کرومیٹوگرافی</div>
+          TLC اور HPLC سے دوا کے اجزاء الگ کر کے معیار چیک کرنا — یہ سب سے جدید طریقہ ہے۔
+        </div>
+
+      </div><!-- /eval-grid -->
+
+    </div>
+  </div><!-- /card -->
+
+
+  <!-- ======================================
+       QUICK MEMORY BOX
+       ====================================== -->
+  <div class="memory-box">
+    <div class="mem-title">🧠 یاد داشت کا خلاصہ — ایک نظر میں</div>
+
+    <div class="mem-row">
+      <span class="mem-emoji">🌸</span>
+      <span class="mem-drug">زعفران</span>
+      <span class="mem-key">پانی میں آہستہ پیلا ← اصل | فوری سرخ ← نقلی</span>
+    </div>
+    <div class="mem-row">
+      <span class="mem-emoji">🌰</span>
+      <span class="mem-drug">لونگ</span>
+      <span class="mem-key">پانی میں سیدھی تیرے ← اصل | لیٹ جائے ← نقلی</span>
+    </div>
+    <div class="mem-row">
+      <span class="mem-emoji">🍯</span>
+      <span class="mem-drug">شہد</span>
+      <span class="mem-key">پانی میں بیٹھے ← اصل | گھل جائے ← نقلی</span>
+    </div>
+    <div class="mem-row">
+      <span class="mem-emoji">🦌</span>
+      <span class="mem-drug">کستوری</span>
+      <span class="mem-key">آگ پر صاف جلے، خوشبو ← اصل | بدبو ← نقلی</span>
+    </div>
+    <div class="mem-row">
+      <span class="mem-emoji">🌿</span>
+      <span class="mem-drug">دارچینی</span>
+      <span class="mem-key">باریک و گھومی ← اصل | موٹی، آیوڈین سے نیلی ← کسیا</span>
+    </div>
+  </div><!-- /memory-box -->
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - فارماکوویجیلنس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:       #fdf8f0;
+      --warm-white:  #fff9f2;
+      --amber-light: #fef3c7;
+      --amber:       #f59e0b;
+      --amber-dark:  #d97706;
+      --teal-light:  #e0f2f1;
+      --teal:        #0d9488;
+      --teal-dark:   #0f766e;
+      --rose-light:  #fff1f2;
+      --rose:        #e11d48;
+      --indigo-light:#eef2ff;
+      --indigo:      #4f46e5;
+      --purple-light:#f5f3ff;
+      --purple:      #7c3aed;
+      --green-light: #f0fdf4;
+      --green:       #16a34a;
+      --text-main:   #1e293b;
+      --text-muted:  #475569;
+      --border:      #e2e8f0;
+      --shadow:      0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--cream);
+      color: var(--text-main);
+      font-size: 20.1px;
+      line-height: 2.2;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5986 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 16px 14px;
+      border-bottom: 4px solid var(--amber);
+    }
+    header h1 {
+      font-size: 1.83rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+    header p {
+      font-size: 1.09rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* ─── MAIN CONTAINER ─── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 30px;
+    }
+
+    /* ─── INTRO BANNER ─── */
+    .intro-banner {
+      background: linear-gradient(135deg, #e0f2f1 0%, #f0fdf4 100%);
+      border-right: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      font-size: 1.14rem;
+      color: #134e4a;
+      line-height: 2.3;
+    }
+
+    /* ─── SECTION CARD ─── */
+    .section-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      cursor: default;
+    }
+
+    .section-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.06rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .section-title {
+      font-size: 1.27rem;
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    .section-body {
+      padding: 4px 18px 18px;
+    }
+
+    /* Color themes per section */
+    .s1 .section-header { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .s1 .section-number { background: var(--amber-dark); }
+    .s1 .section-title  { color: #92400e; }
+    .s1 { border-top: 3px solid var(--amber); }
+
+    .s2 .section-header { background: linear-gradient(135deg, #e0f2f1, #ccfbf1); }
+    .s2 .section-number { background: var(--teal-dark); }
+    .s2 .section-title  { color: #134e4a; }
+    .s2 { border-top: 3px solid var(--teal); }
+
+    .s3 .section-header { background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
+    .s3 .section-number { background: var(--indigo); }
+    .s3 .section-title  { color: #312e81; }
+    .s3 { border-top: 3px solid var(--indigo); }
+
+    .summary .section-header { background: linear-gradient(135deg, #f5f3ff, #ede9fe); }
+    .summary .section-number { background: var(--purple); }
+    .summary .section-title  { color: #4c1d95; }
+    .summary { border-top: 3px solid var(--purple); }
+
+    /* ─── DEFINITION BOX ─── */
+    .def-box {
+      background: linear-gradient(135deg, #fff7ed, #fef3c7);
+      border: 1.5px solid #fbbf24;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 1.12rem;
+      color: #78350f;
+      line-height: 2.1;
+    }
+
+    .who-quote {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-right: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 1.04rem;
+      color: #14532d;
+      font-style: italic;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.9;
+    }
+
+    /* ─── KEY TERM BADGES ─── */
+    .terms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      direction: rtl;
+    }
+    .term-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 1.0rem;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+    .badge-amber  { background: #fde68a; color: #78350f; }
+    .badge-teal   { background: #99f6e4; color: #134e4a; }
+    .badge-rose   { background: #fecdd3; color: #881337; }
+    .badge-indigo { background: #c7d2fe; color: #312e81; }
+    .badge-green  { background: #bbf7d0; color: #14532d; }
+    .badge-purple { background: #ddd6fe; color: #4c1d95; }
+
+    /* ─── POINT CARDS (always visible) ─── */
+    .points-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .point-card {
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1.5px solid transparent;
+    }
+
+    .point-icon {
+      font-size: 1.53rem;
+      flex-shrink: 0;
+      margin-top: 4px;
+      line-height: 1;
+    }
+
+    .point-content {}
+    .point-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 2;
+      margin-bottom: 2px;
+    }
+    .point-desc {
+      font-size: 1.04rem;
+      line-height: 2.1;
+      color: var(--text-muted);
+    }
+
+    /* point card colors */
+    .pc-amber  { background: #fffbeb; border-color: #fcd34d; }
+    .pc-amber  .point-title { color: #92400e; }
+
+    .pc-teal   { background: #f0fdfa; border-color: #5eead4; }
+    .pc-teal   .point-title { color: #134e4a; }
+
+    .pc-rose   { background: #fff1f2; border-color: #fda4af; }
+    .pc-rose   .point-title { color: #881337; }
+
+    .pc-indigo { background: #eef2ff; border-color: #a5b4fc; }
+    .pc-indigo .point-title { color: #312e81; }
+
+    .pc-green  { background: #f0fdf4; border-color: #86efac; }
+    .pc-green  .point-title { color: #14532d; }
+
+    .pc-purple { background: #f5f3ff; border-color: #c4b5fd; }
+    .pc-purple .point-title { color: #4c1d95; }
+
+    /* ─── SCOPE SUBSECTIONS ─── */
+    .scope-block {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid transparent;
+    }
+    .scope-letter {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-left: 8px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .scope-heading {
+      display: flex;
+      align-items: center;
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.9;
+    }
+    .scope-body {
+      font-size: 1.04rem;
+      line-height: 2.2;
+      color: var(--text-muted);
+    }
+    .scope-body ul { padding-right: 18px; }
+    .scope-body li { margin-bottom: 4px; list-style: disc; }
+
+    .sb-amber  { background: #fffbeb; border-color: #fcd34d; }
+    .sb-amber  .scope-heading { color: #92400e; }
+    .sb-amber  .scope-letter { background: var(--amber-dark); }
+
+    .sb-teal   { background: #f0fdfa; border-color: #5eead4; }
+    .sb-teal   .scope-heading { color: #134e4a; }
+    .sb-teal   .scope-letter { background: var(--teal-dark); }
+
+    .sb-rose   { background: #fff1f2; border-color: #fda4af; }
+    .sb-rose   .scope-heading { color: #881337; }
+    .sb-rose   .scope-letter { background: var(--rose); }
+
+    .sb-indigo { background: #eef2ff; border-color: #a5b4fc; }
+    .sb-indigo .scope-heading { color: #312e81; }
+    .sb-indigo .scope-letter { background: var(--indigo); }
+
+    .sb-green  { background: #f0fdf4; border-color: #86efac; }
+    .sb-green  .scope-heading { color: #14532d; }
+    .sb-green  .scope-letter { background: var(--green); }
+
+    /* ─── MEMORY TIPS ─── */
+    .memory-tip {
+      background: linear-gradient(135deg, #fef9c3, #fef08a);
+      border: 1.5px dashed #eab308;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 10px 0;
+      font-size: 1.03rem;
+      color: #713f12;
+      line-height: 2.1;
+    }
+    .memory-tip::before {
+      content: "💡 یاد رکھیں: ";
+      font-weight: 700;
+    }
+
+    /* ─── SUMMARY TABLE ─── */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 1.04rem;
+      direction: rtl;
+    }
+    .summary-table th {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      padding: 10px 12px;
+      text-align: right;
+      font-weight: 700;
+      line-height: 2;
+    }
+    .summary-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      line-height: 2;
+      vertical-align: top;
+    }
+    .summary-table tr:nth-child(even) td { background: #f5f3ff; }
+    .summary-table tr:nth-child(odd) td  { background: #fff; }
+    .summary-table tr:last-child td { border-bottom: none; }
+
+    /* ─── PARAGRAPH TEXT ─── */
+    .body-text {
+      font-size: 1.12rem;
+      line-height: 2.3;
+      color: var(--text-main);
+      margin: 10px 0;
+    }
+
+    .highlight-word {
+      background: #fef9c3;
+      border-radius: 3px;
+      padding: 0 3px;
+      color: #713f12;
+    }
+
+    /* ─── DIVIDER ─── */
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(to left, transparent, #cbd5e1, transparent);
+      margin: 6px 0 14px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.06em;
+      margin-top: 10px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 600px) {
+      body { font-size: 21.2px; }
+      .points-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      body { font-size: 17.7px; }
+      header h1 { font-size: 1.47rem; }
+      .section-title { font-size: 1.16rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <h1>🌿 کلیات ادویہ</h1>
+  <p>کلیات ادویہ - آسان فہم و حفظ</p>
+</header>
+
+<div class="container">
+
+  <!-- ─── INTRO ─── -->
+  <div class="intro-banner">
+    یہ نوٹس فارماکوویجیلنس کے موضوع کو آسان اردو میں بیان کرتے ہیں۔ ہر نکتہ واضح رنگ اور مثالوں کے ساتھ پیش کیا گیا ہے تاکہ آسانی سے سمجھ اور یاد ہو۔
+  </div>
+
+  <!-- ════════════════════════════════════════
+       SECTION 1 — تعریف
+  ════════════════════════════════════════ -->
+  <div class="section-card s1">
+    <div class="section-header">
+      <div class="section-number">۱</div>
+      <div class="section-title">فارماکوویجیلنس کی تعریف</div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        یہ لفظ دو حصوں سے مل کر بنا ہے:<br>
+        🔹 یونانی لفظ <span class="highlight-word">Pharmakon</span> = دوا<br>
+        🔹 لاطینی لفظ <span class="highlight-word">Vigilare</span> = بیدار رہنا / نگرانی کرنا<br><br>
+        مطلب: <span class="highlight-word">دوا کی نگرانی کرتے رہنا</span>
+      </div>
+
+      <div class="memory-tip">
+        فارما = دوا، وِجیلنس = نگران — "دوا کا نگران"
+      </div>
+
+      <p class="body-text">عالمی ادارہ صحت (WHO) کی باضابطہ تعریف:</p>
+
+      <div class="who-quote">
+        "Pharmacovigilance is defined as the science and activities relating to the detection, assessment, understanding and prevention of adverse effects or any other medicine-related problem."
+      </div>
+
+      <p class="body-text">
+        سادہ الفاظ میں: یہ ایک <span class="highlight-word">سائنسی نظام</span> ہے جس کے ذریعے دوا استعمال کرنے کے بعد مریض پر ظاہر ہونے والے <span class="highlight-word">نقصان دہ یا غیر متوقع اثرات</span> پر نظر رکھی جاتی ہے، تاکہ دوا کا استعمال ہمیشہ محفوظ رہے۔
+      </p>
+
+      <div class="terms-row">
+        <span class="term-badge badge-amber">🔍 پہچاننا (Detection)</span>
+        <span class="term-badge badge-teal">📊 جائزہ لینا (Assessment)</span>
+        <span class="term-badge badge-indigo">💡 سمجھنا (Understanding)</span>
+        <span class="term-badge badge-green">🛡️ روکنا (Prevention)</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SECTION 2 — اہمیت
+  ════════════════════════════════════════ -->
+  <div class="section-card s2">
+    <div class="section-header">
+      <div class="section-number">۲</div>
+      <div class="section-title">علم الادویہ میں فارماکوویجیلنس کی اہمیت</div>
+    </div>
+    <div class="section-body">
+
+      <p class="body-text">
+        قدیم اطباء جیسے <span class="highlight-word">جالینوس، ابن سینا، اور رازی</span> نے ہمیشہ ادویات کی سمّیت (زہریلے پن) اور مضر اثرات کا خیال رکھا ہے۔ یونانی طب کے یہ پرانے تصورات دراصل فارماکوویجیلنس کی ابتدائی شکلیں ہیں:
+      </p>
+
+      <div class="terms-row">
+        <span class="term-badge badge-rose">🌿 مصلح (Corrective)</span>
+        <span class="term-badge badge-amber">🔄 بدل (Substitute)</span>
+        <span class="term-badge badge-purple">⚠️ مضرت (Harmful effects)</span>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="points-grid">
+
+        <div class="point-card pc-teal">
+          <div class="point-icon">🏥</div>
+          <div class="point-content">
+            <div class="point-title">مریض کی سلامتی</div>
+            <div class="point-desc">علم الادویہ کا بنیادی مقصد مریض کا علاج ہے۔ فارماکوویجیلنس دوا کے استعمال کے دوران مریض کو ہر جانی یا جسمانی نقصان سے بچاتی ہے۔</div>
+          </div>
+        </div>
+
+        <div class="point-card pc-rose">
+          <div class="point-icon">🧪</div>
+          <div class="point-content">
+            <div class="point-title">ملاوٹ اور غیر معیاری ادویات کا پتہ لگانا</div>
+            <div class="point-desc">جڑی بوٹیوں کی غلط شناخت، ملاوٹ، یا آلودگی (پیسٹیسائڈز، ہیوی میٹلز، فنگس) سے ہونے والے نقصانات کو پکڑا اور روکا جاتا ہے۔</div>
+          </div>
+        </div>
+
+        <div class="point-card pc-amber">
+          <div class="point-icon">⚗️</div>
+          <div class="point-content">
+            <div class="point-title">تدابیر اور اصلاح کی سائنسی توثیق</div>
+            <div class="point-desc">سمی ادویات جیسے افیون، کچلہ، یا بلادر کی تدبیر (پروسیسنگ) کا فائدہ جدید فارماکوویجیلنس ڈیٹا سے ثابت کیا جاتا ہے۔</div>
+          </div>
+        </div>
+
+        <div class="point-card pc-indigo">
+          <div class="point-icon">⚖️</div>
+          <div class="point-content">
+            <div class="point-title">ادویات کا معقول استعمال</div>
+            <div class="point-desc">مریض کے مزاج، عمر، اور حالت کے مطابق صحیح خوراک اور مدتِ استعمال طے ہوتی ہے تاکہ جگر یا گردوں کو نقصان نہ ہو۔</div>
+          </div>
+        </div>
+
+        <div class="point-card pc-green">
+          <div class="point-icon">🤝</div>
+          <div class="point-content">
+            <div class="point-title">عوامی اعتماد کی بحالی</div>
+            <div class="point-desc">جب ادویات کی حفاظت کا سائنسی ڈیٹا موجود ہو تو عوام اور طبی برادری کا یونانی ادویات پر اعتماد مزید مضبوط ہوتا ہے۔</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="memory-tip">
+        پانچ اہمیتیں یاد رکھیں: سلامتی — ملاوٹ — تدبیر — خوراک — اعتماد
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SECTION 3 — دائرہ کار
+  ════════════════════════════════════════ -->
+  <div class="section-card s3">
+    <div class="section-header">
+      <div class="section-number">۳</div>
+      <div class="section-title">یونانی طب میں فارماکوویجیلنس کا دائرہ کار</div>
+    </div>
+    <div class="section-body">
+
+      <p class="body-text">
+        یونانی طب میں فارماکوویجیلنس کا دائرہ بہت وسیع ہے، خصوصاً آج کے دور میں جہاں جڑی بوٹیوں اور معدنی ادویات کی عالمی طلب بڑھ رہی ہے۔ اس کے پانچ اہم شعبے ہیں:
+      </p>
+
+      <div class="section-divider"></div>
+
+      <!-- الف -->
+      <div class="scope-block sb-amber">
+        <div class="scope-heading">
+          <span class="scope-letter">الف</span>
+          مفرد اور مرکب ادویات کی نگرانی
+        </div>
+        <div class="scope-body">
+          <ul>
+            <li>مفرد ادویات (اکیلی جڑی بوٹی): کٹائی، ذخیرہ اندوزی، اور استعمال کے دوران زہریلے پن کا جائزہ لینا۔</li>
+            <li>مرکب ادویات (مختلف اجزاء): مختلف دواؤں کا آپس میں ردِعمل (Drug-Drug Interaction) اور طویل مدتی اثرات نوٹ کرنا۔</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ب -->
+      <div class="scope-block sb-teal">
+        <div class="scope-heading">
+          <span class="scope-letter">ب</span>
+          معدنی اور حیوانی ادویات اور کشتہ جات کی حفاظت
+        </div>
+        <div class="scope-body">
+          یونانی طب میں شنگرف، ہرتال، سم الفار، اور کشتہ جات استعمال ہوتے ہیں۔ فارماکوویجیلنس یہ یقینی بناتی ہے کہ ان کی تصفیہ اور تسخیر (صفائی اور پروسیسنگ) میں کوئی کمی نہ رہے تاکہ جگر اور گردوں پر کوئی سمی اثر نہ پڑے۔
+        </div>
+      </div>
+
+      <!-- ج -->
+      <div class="scope-block sb-rose">
+        <div class="scope-heading">
+          <span class="scope-letter">ج</span>
+          غیر متوقع مضر اثرات کی رپورٹنگ (ADRs)
+        </div>
+        <div class="scope-body">
+          <ul>
+            <li>نیشنل فارماکوویجیلنس پروگرام برائے آیوُش (AYUSH) کے تحت علاقائی اور مرکزی رپورٹنگ مراکز قائم ہیں۔</li>
+            <li>یونانی اطباء، طلباء، اور محققین کو پابند بنایا جاتا ہے کہ کسی بھی دوا کے غیر متوقع ردِعمل کو باقاعدہ فارم سے رپورٹ کریں۔</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- د -->
+      <div class="scope-block sb-indigo">
+        <div class="scope-heading">
+          <span class="scope-letter">د</span>
+          معیار کاری اور کوالٹی کنٹرول
+        </div>
+        <div class="scope-body">
+          <ul>
+            <li>خام ادویات میں ہیوی میٹل (سیسہ، آرسینک، پارہ)، کیڑے مار ادویات، اور افلاٹوکسن (Aflatoxins) کی جانچ کرنا۔</li>
+            <li>صنعتی سطح پر تیار ادویات کے لیے GMP (گُڈ مینوفیکچرنگ پریکٹس) گائیڈلائنز کا معیار یقینی بنانا۔</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ہ -->
+      <div class="scope-block sb-green">
+        <div class="scope-heading">
+          <span class="scope-letter">ہ</span>
+          آگاہی اور تعلیمی بیداری
+        </div>
+        <div class="scope-body">
+          <ul>
+            <li>طبی کلیات اور یونیورسٹیوں کے نصاب میں فارماکوویجیلنس شامل کر کے طلباء کو سمی اثرات پہچاننے اور ان کی اصلاح کی تربیت دینا۔</li>
+            <li>جدید تحقیق کے ذریعے یونانی ادویات کے تحفظ کے سائنسی شواہد (Safety Profiles) تیار کرنا۔</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="memory-tip">
+        دائرہ کار یاد رکھیں (الف سے ہ): مفرد/مرکب — معدنی/حیوانی — ADRs رپورٹنگ — کوالٹی — تعلیم
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SUMMARY
+  ════════════════════════════════════════ -->
+  <div class="section-card summary">
+    <div class="section-header">
+      <div class="section-number">📋</div>
+      <div class="section-title">خلاصہ — ایک نظر میں سب کچھ</div>
+    </div>
+    <div class="section-body">
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>موضوع</th>
+            <th>مرکزی نکتہ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تعریف</td>
+            <td>دوا کے مضر اثرات کی پہچان، جائزہ، سمجھ، اور روک تھام کا علم</td>
+          </tr>
+          <tr>
+            <td>لفظ کی اصل</td>
+            <td>Pharmakon (دوا) + Vigilare (نگرانی) = دوا کی نگرانی</td>
+          </tr>
+          <tr>
+            <td>یونانی جڑ</td>
+            <td>مصلح، بدل، مضرت — یہ سب فارماکوویجیلنس کی پرانی شکلیں ہیں</td>
+          </tr>
+          <tr>
+            <td>اہمیت (۵ نکات)</td>
+            <td>سلامتی، ملاوٹ، تدبیر، معقول خوراک، عوامی اعتماد</td>
+          </tr>
+          <tr>
+            <td>دائرہ کار (۵ حصے)</td>
+            <td>مفرد/مرکب نگرانی، معدنی حفاظت، ADR رپورٹنگ، کوالٹی، تعلیم</td>
+          </tr>
+          <tr>
+            <td>مقصد</td>
+            <td>یونانی ادویات کو عالمی سطح پر محفوظ اور قابلِ قبول بنانا</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="def-box">
+        یاد رکھیں: فارماکوویجیلنس کوئی نیا موضوع نہیں — یہ قدیم یونانی طب کے اصولوں (اصلاح، بدل، تدبیر) کو جدید سائنسی اور قانونی ڈھانچے میں ڈھالنے کا نام ہے۔
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
