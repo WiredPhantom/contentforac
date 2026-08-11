@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کلیات ادویہ - سیکنڈری پلانٹ میٹابولائٹس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #fdf6ec;
+      --card-bg: #fff8f0;
+      --header-bg: #3b3028;
+      --accent1: #c0622a;
+      --accent2: #7a5c3a;
+      --accent3: #e8a04a;
+      --accent4: #5c7a3a;
+      --accent5: #3a5c7a;
+      --accent6: #7a3a5c;
+      --text-main: #2c1e0f;
+      --text-sub: #5a3e28;
+      --border: #e0c8a8;
+      --tag-bg: #f5e6cc;
+      --highlight: #fff3cd;
+      --shadow: rgba(100,60,20,0.10);
+      --section-colors: #c0622a, #5c7a3a, #3a5c7a, #7a3a5c, #7a5c3a, #2a6b6b, #5a3e9a, #3a6b2a, #6b3a2a;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 2.1;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--header-bg);
+      color: #f5e6cc;
+      text-align: center;
+      padding: 14px 16px 10px;
+      border-bottom: 3px solid var(--accent3);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent3);
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #d4b896;
+      margin-top: 2px;
+    }
+
+    /* ===== INTRO BOX ===== */
+    .intro-box {
+      background: linear-gradient(135deg, #fff8f0 0%, #fde8c8 100%);
+      border-right: 5px solid var(--accent1);
+      border-radius: 12px;
+      margin: 18px 14px 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .intro-box .label {
+      display: inline-block;
+      background: var(--accent1);
+      color: white;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .intro-box p {
+      font-size: 0.97rem;
+      color: var(--text-sub);
+      line-height: 2.2;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      padding: 0 10px 20px;
+    }
+
+    /* ===== SECTION CARD ===== */
+    .section-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 14px var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      cursor: default;
+    }
+
+    .section-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .section-title-wrap h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .section-title-wrap span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.80);
+    }
+
+    .section-body {
+      padding: 14px 15px 16px;
+    }
+
+    /* ===== DEFINITION BOX ===== */
+    .def-box {
+      background: var(--highlight);
+      border-right: 4px solid var(--accent3);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      line-height: 2.2;
+    }
+
+    /* ===== SUBSECTION ===== */
+    .subsection {
+      margin-bottom: 16px;
+    }
+
+    .sub-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: white;
+      padding: 7px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* ===== TYPE CARD ===== */
+    .type-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-right: 4px solid var(--border);
+    }
+
+    .type-name {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .type-body {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+      line-height: 2.1;
+    }
+
+    /* ===== PILLS ===== */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 7px;
+    }
+
+    .pill {
+      background: var(--tag-bg);
+      color: var(--accent2);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+    }
+
+    .pill.yunani {
+      background: #e8f4e8;
+      color: var(--accent4);
+      border-color: #c0d8b0;
+    }
+
+    .pill.effect {
+      background: #e8f0f8;
+      color: var(--accent5);
+      border-color: #b0c4d8;
+    }
+
+    /* ===== MINI TABLE ===== */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .mini-table th {
+      background: var(--tag-bg);
+      color: var(--accent2);
+      padding: 8px 10px;
+      text-align: right;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f0e0cc;
+      color: var(--text-sub);
+      vertical-align: top;
+      line-height: 2;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table tr:nth-child(even) td {
+      background: #fdf6ec;
+    }
+
+    /* ===== KEY POINT ===== */
+    .key-point {
+      background: #e8f4e8;
+      border-right: 4px solid var(--accent4);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.90rem;
+      color: #2a4a2a;
+      line-height: 2.1;
+    }
+
+    .key-point::before {
+      content: "🔑 ";
+    }
+
+    /* ===== MEMORY TIP ===== */
+    .memory-tip {
+      background: #f0e8ff;
+      border-right: 4px solid #9b59b6;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #4a2a6a;
+      line-height: 2.1;
+    }
+
+    .memory-tip::before {
+      content: "💡 یاد رکھیں: ";
+      font-weight: 700;
+    }
+
+    /* ===== YUNANI BOX ===== */
+    .yunani-box {
+      background: #e8f4e8;
+      border: 1px solid #b0d0a0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-top: 8px;
+      font-size: 0.90rem;
+      color: #2a4a2a;
+      line-height: 2.1;
+    }
+
+    .yunani-box .yunani-label {
+      font-weight: 700;
+      color: var(--accent4);
+      font-size: 0.85rem;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 12px 0;
+    }
+
+    /* ===== ICON BADGE ===== */
+    .icon-badge {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-size: 0.85rem;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ===== COLOR CLASSES FOR SECTIONS ===== */
+    .s1 { background: #c0622a; }
+    .s2 { background: #5c7a3a; }
+    .s3 { background: #3a5c7a; }
+    .s4 { background: #7a3a5c; }
+    .s5 { background: #7a5c3a; }
+    .s6 { background: #2a6b6b; }
+    .s7 { background: #5a3e9a; }
+    .s8 { background: #3a6b2a; }
+    .s9 { background: #6b3a2a; }
+
+    .border-s1 { border-right-color: #c0622a; }
+    .border-s2 { border-right-color: #5c7a3a; }
+    .border-s3 { border-right-color: #3a5c7a; }
+    .border-s4 { border-right-color: #7a3a5c; }
+    .border-s5 { border-right-color: #7a5c3a; }
+    .border-s6 { border-right-color: #2a6b6b; }
+    .border-s7 { border-right-color: #5a3e9a; }
+    .border-s8 { border-right-color: #3a6b2a; }
+    .border-s9 { border-right-color: #6b3a2a; }
+
+    .sub-s1 { background: #c0622a; }
+    .sub-s2 { background: #5c7a3a; }
+    .sub-s3 { background: #3a5c7a; }
+    .sub-s4 { background: #7a3a5c; }
+    .sub-s5 { background: #7a5c3a; }
+    .sub-s6 { background: #2a6b6b; }
+    .sub-s7 { background: #5a3e9a; }
+    .sub-s8 { background: #3a6b2a; }
+    .sub-s9 { background: #6b3a2a; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .compare-wrap {
+      overflow-x: auto;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 640px) {
+      body { font-size: 18px; }
+      main { padding: 0 18px 24px; }
+      .intro-box { margin: 20px 18px 12px; }
+      .section-header { padding: 15px 20px; }
+      .section-body { padding: 16px 20px 20px; }
+    }
+
+    @media (min-width: 900px) {
+      body { font-size: 18px; max-width: 820px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <h1>🌿 کلیات ادویہ</h1>
+  <p>کلیات ادویہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ===== INTRO ===== -->
+<div class="intro-box">
+  <div class="label">تعارف</div>
+  <p>
+    سیکنڈری پلانٹ میٹابولائٹس پودوں کے وہ کیمیائی مرکبات ہیں جو پودے کی بنیادی نشوونما کے لیے براہِ راست ضروری نہیں، بلکہ یہ پودے کو کیڑوں، بیماریوں اور ماحولیاتی خطرات سے بچاتے ہیں۔ طبِ یونانی میں جڑی بوٹیوں کی افادیت انہی مرکبات کی وجہ سے ہوتی ہے۔
+  </p>
+  <div class="memory-tip">یہ پودے کا "دفاعی نظام" ہے — بنیادی زندگی کے لیے نہیں، بلکہ حفاظت اور دوا کے لیے!</div>
+</div>
+
+<main>
+
+  <!-- ========== SECTION 1: ALKALOIDS ========== -->
+  <div class="section-card">
+    <div class="section-header s1">
+      <div class="section-num s1" style="background:rgba(255,255,255,0.25); color:white;">۱</div>
+      <div class="section-title-wrap">
+        <h2>الکلائڈز — Alkaloids</h2>
+        <span>نائٹروجن والے بنیادی مرکبات</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        الکلائڈز نائٹروجن پر مشتمل قدرتی مرکبات ہیں جو فطرت میں بنیادی (Alkaline) ہوتے ہیں۔ یہ پانی میں کم حل پذیر ہوتے ہیں، لیکن تیزاب کے ساتھ ملنے پر نمک (Salt) بناتے ہیں، اور اس حالت میں پانی میں حل ہو جاتے ہیں۔ انسانی جسم پر ان کے بہت شدید اثرات ہوتے ہیں۔
+      </div>
+
+      <div class="memory-tip">الکلائڈ = الکلائن + نائٹروجن + رنگ (Ring) — یہ تین چیزیں یاد رکھیں!</div>
+
+      <hr class="divider" />
+
+      <div class="subsection">
+        <div class="sub-title sub-s1">A — پیدائش کی بنیاد پر تین اقسام</div>
+
+        <div class="type-card border-s1">
+          <div class="type-name">① ٹرو الکلائڈز (True Alkaloids)</div>
+          <div class="type-body">
+            امینو ایسڈز سے بنتے ہیں اور نائٹروجن ایٹم رنگ (Heterocyclic Ring) کے اندر ہوتا ہے۔ یہ تیزاب کے ساتھ نمک بناتے ہیں۔
+          </div>
+          <div class="pill-row">
+            <span class="pill">مورفین</span>
+            <span class="pill">ایٹروپین</span>
+            <span class="pill yunani">یونانی: افیون (Opium)</span>
+            <span class="pill effect">مسکن — درد کش</span>
+          </div>
+        </div>
+
+        <div class="type-card border-s1">
+          <div class="type-name">② پروٹو / امینو الکلائڈز (Proto Alkaloids)</div>
+          <div class="type-body">
+            یہ بھی امینو ایسڈز سے بنتے ہیں، لیکن نائٹروجن ایٹم رنگ کے باہر (Side Chain) میں ہوتا ہے۔
+          </div>
+          <div class="pill-row">
+            <span class="pill">کولچیسن</span>
+            <span class="pill">ایفیڈرین</span>
+            <span class="pill yunani">یونانی: سورنجان شیریں و تلخ</span>
+            <span class="pill effect">درد مفاصل — گٹھیا</span>
+          </div>
+        </div>
+
+        <div class="type-card border-s1">
+          <div class="type-name">③ سیوڈو الکلائڈز (Pseudo Alkaloids)</div>
+          <div class="type-body">
+            یہ امینو ایسڈز سے نہیں بنتے بلکہ دیگر راستوں (Terpenoids یا Purines) سے بنتے ہیں، مگر ان کی خصوصیات الکلائڈز جیسی ہوتی ہیں۔
+          </div>
+          <div class="pill-row">
+            <span class="pill">کیفین</span>
+            <span class="pill">سولاسوڈین</span>
+            <span class="pill yunani">یونانی: عنب الثعلب</span>
+            <span class="pill effect">دافع ورم</span>
+          </div>
+        </div>
+
+        <div class="memory-tip">ٹرو = نائٹروجن اندر | پروٹو = نائٹروجن باہر | سیوڈو = امینو ایسڈ سے نہیں</div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="subsection">
+        <div class="sub-title sub-s1">B — کیمیائی ساخت کی بنیاد پر دو اقسام</div>
+
+        <div class="type-card border-s1">
+          <div class="type-name">① نان ہیٹرو سائکلک (Non-Heterocyclic)</div>
+          <div class="type-body">
+            نائٹروجن کسی رنگ (Ring) کا حصہ نہیں ہوتا۔
+          </div>
+          <div class="pill-row">
+            <span class="pill">کولچیسن</span>
+            <span class="pill">ٹیکسول</span>
+            <span class="pill yunani">سورنجان</span>
+          </div>
+        </div>
+
+        <div class="type-card border-s1">
+          <div class="type-name">② ہیٹرو سائکلک (Heterocyclic)</div>
+          <div class="type-body">
+            نائٹروجن ایٹم رنگ (Ring) کا لازمی حصہ ہوتا ہے۔
+          </div>
+          <div class="pill-row">
+            <span class="pill">مورفین</span>
+            <span class="pill">کونین</span>
+            <span class="pill">نیکوٹین</span>
+            <span class="pill yunani">سنکونا — بخار، ملیریا</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 2: GLYCOSIDES ========== -->
+  <div class="section-card">
+    <div class="section-header s2">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۲</div>
+      <div class="section-title-wrap">
+        <h2>گلائکوسائڈز — Glycosides</h2>
+        <span>شوگر + غیر شوگر مرکبات</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        گلائکوسائڈز میں ایک شوگر مالیکیول (Glycone) کسی غیر شوگر مالیکیول (Aglycone/Genin) کے ساتھ جڑا ہوتا ہے۔ پانی، تیزاب یا اینزائمز سے یہ دونوں الگ ہو جاتے ہیں۔ طبی اثرات Aglycone حصے کی وجہ سے ہوتے ہیں۔
+      </div>
+
+      <div class="memory-tip">گلائکوسائڈ = Glycone (شوگر) + Aglycone (طبی اثر) — اثر ہمیشہ Aglycone سے ہوتا ہے!</div>
+
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>قسم</th>
+            <th>خاص بات</th>
+            <th>یونانی دوا</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>اینتھراکوئنون</td>
+            <td>جلاّب (Laxative)</td>
+            <td>سناء مکی، ریوند چینی</td>
+          </tr>
+          <tr>
+            <td>کارڈیک</td>
+            <td>دل کے پٹھے مضبوط کرے</td>
+            <td>دفلی، دیجیتالس</td>
+          </tr>
+          <tr>
+            <td>سیپونن</td>
+            <td>پانی میں جھاگ بنائے</td>
+            <td>ملیٹھی — دافع سعال</td>
+          </tr>
+          <tr>
+            <td>سائنوجینیٹک</td>
+            <td>HCN گیس خارج کرے</td>
+            <td>بادام تلخ</td>
+          </tr>
+          <tr>
+            <td>آئسوتھیوسائنیٹ</td>
+            <td>سلفر + نائٹروجن، تیکھی بو</td>
+            <td>خردل / رائی</td>
+          </tr>
+          <tr>
+            <td>کیومیرین</td>
+            <td>خون پتلا کرے، جلد</td>
+            <td>بابچی — برص (Vitiligo)</td>
+          </tr>
+          <tr>
+            <td>فلیوون</td>
+            <td>اینٹی آکسیڈینٹ، رگیں مضبوط</td>
+            <td>برگِ آڑو، لیموں کے چھلکے</td>
+          </tr>
+          <tr>
+            <td>بٹر (کڑوے)</td>
+            <td>بہت کڑوے، بھوک بڑھائیں</td>
+            <td>افسنتین، چڑائتہ</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-point">بادام تلخ سے HCN نکلتی ہے — زہریلا لیکن دوا میں استعمال ہوتا ہے۔</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 3: TERPENOIDS ========== -->
+  <div class="section-card">
+    <div class="section-header s3">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۳</div>
+      <div class="section-title-wrap">
+        <h2>ٹرپینوئیڈز — Terpenoids</h2>
+        <span>آئسوپرین اکائیوں کا مجموعہ</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        ٹرپینوئیڈز آئسوپرین (C₅H₈) نامی اکائیوں کی تکرار سے بنتے ہیں۔ زیادہ تر خوشبو دار ہوتے ہیں اور پودوں کے ضروری تیلوں میں پائے جاتے ہیں۔
+      </div>
+
+      <div class="memory-tip">ہر بار 5 کاربن کی اکائی (C₅) — جتنی اکائیاں اتنی قسم!</div>
+
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>قسم</th>
+            <th>اکائیاں</th>
+            <th>فارمولہ</th>
+            <th>یونانی دوا</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مونو ٹرپینوئیڈ</td>
+            <td>2 اکائیاں</td>
+            <td>C₁₀H₁₆</td>
+            <td>پودینہ (مینتھول)، ست اجوائن</td>
+          </tr>
+          <tr>
+            <td>سسکوئی ٹرپینوئیڈ</td>
+            <td>3 اکائیاں</td>
+            <td>C₁₅H₂₄</td>
+            <td>صندل سفید</td>
+          </tr>
+          <tr>
+            <td>ڈائی ٹرپینوئیڈ</td>
+            <td>4 اکائیاں</td>
+            <td>C₂₀H₃₂</td>
+            <td>کالمیگ (Andrographis)</td>
+          </tr>
+          <tr>
+            <td>ٹرائی ٹرپینوئیڈ</td>
+            <td>6 اکائیاں</td>
+            <td>C₃₀H₄₈</td>
+            <td>نیم، ابہل / گُوگل</td>
+          </tr>
+          <tr>
+            <td>ٹیٹرا ٹرپینوئیڈ / کیروٹینوئیڈ</td>
+            <td>8 اکائیاں</td>
+            <td>C₄₀H₆₄</td>
+            <td>زعفران، گاجر (قدرتی رنگ)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-point">ٹرائی ٹرپینوئیڈ میں Steroids، Saponins اور Steroidal Alkaloids بھی شامل ہیں۔</div>
+      <div class="key-point">کیروٹینوئیڈ قدرتی رنگدار مادے (Pigments) ہوتے ہیں — زعفران اور گاجر کا رنگ انہی سے ہے۔</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 4: PHENOLS ========== -->
+  <div class="section-card">
+    <div class="section-header s4">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۴</div>
+      <div class="section-title-wrap">
+        <h2>فینولز — Phenols</h2>
+        <span>اینٹی آکسیڈینٹ مرکبات</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        فینولک مرکبات میں بینزین رنگ پر ہائیڈروکسل گروپ (—OH) جڑا ہوتا ہے۔ یہ مضبوط اینٹی آکسیڈینٹ اور جراثیم کش (Antiseptic) ہوتے ہیں۔
+      </div>
+
+      <div class="subsection">
+        <div class="sub-title sub-s4">① فلیوونائیڈز (Flavonoids)</div>
+        <div class="type-body" style="margin-bottom:8px;">
+          پودوں کے رنگین اینٹی آکسیڈینٹ مرکبات۔ ذیلی اقسام: Anthocyanins (سرخ/نیلا رنگ)، Flavones، Flavonols۔
+        </div>
+        <div class="yunani-box">
+          <div class="yunani-label">یونانی دوا:</div>
+          انار کے پھول / گلنار (Punica granatum)، چائے
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="subsection">
+        <div class="sub-title sub-s4">② ٹیننز (Tannins)</div>
+        <div class="type-body" style="margin-bottom:8px;">
+          پیچیدہ فینولک مرکبات جو پروٹین سے مل کر انہیں منجمد کر دیتے ہیں۔ ذائقہ کساؤدار (Astringent) ہوتا ہے۔
+        </div>
+        <div class="yunani-box">
+          <div class="yunani-label">یونانی دوا:</div>
+          مازو (Quercus infectoria)، ہلیلج / ہڑ (Terminalia chebula) — قابض اور حابس الدم
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="subsection">
+        <div class="sub-title sub-s4">③ کیومیرنز (Coumarins)</div>
+        <div class="type-body" style="margin-bottom:8px;">
+          خوشبو دار مرکبات جو دافع ورم اثرات رکھتے ہیں۔
+        </div>
+        <div class="yunani-box">
+          <div class="yunani-label">یونانی دوا:</div>
+          بابچی (Psoralea corylifolia)
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="subsection">
+        <div class="sub-title sub-s4">④ لگننز (Lignins)</div>
+        <div class="type-body" style="margin-bottom:8px;">
+          پودوں کی سیل وال کو ساخت اور مضبوطی دینے والے پیچیدہ فینولک پولیمر۔
+        </div>
+        <div class="yunani-box">
+          <div class="yunani-label">یونانی دوا:</div>
+          کتان / السی (Linum usitatissimum) کے بیج
+        </div>
+      </div>
+
+      <div class="memory-tip">فلیوونائیڈ = رنگ | ٹینن = کساؤ | کیومیرن = خوشبو | لگنن = مضبوطی</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 5: RESINS ========== -->
+  <div class="section-card">
+    <div class="section-header s5">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۵</div>
+      <div class="section-title-wrap">
+        <h2>پلانٹ ریزنز — Plant Resins</h2>
+        <span>صمغی مادے</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        ریزنز پودوں کے پیچیدہ آکسیڈائزڈ مائع اخراجات ہیں جو پانی میں حل نہیں ہوتے لیکن الکوحل اور ایتھر میں حل ہو جاتے ہیں۔ ٹھنڈے میں سخت اور گرم کرنے پر نرم ہو جاتے ہیں۔
+      </div>
+
+      <div class="type-card border-s5">
+        <div class="type-name">① اولیو ریزن (Oleoresin)</div>
+        <div class="type-body">ریزن + اڑنے والا تیل (Volatile Oil) کا قدرتی آمیزہ۔</div>
+        <div class="pill-row"><span class="pill yunani">ادرک، فلفل سیاہ</span></div>
+      </div>
+
+      <div class="type-card border-s5">
+        <div class="type-name">② گم ریزن (Gum Resin)</div>
+        <div class="type-body">ریزن + گوند (Gum) کا آمیزہ۔</div>
+        <div class="pill-row"><span class="pill yunani">ایلوا / ایلوویرا</span></div>
+      </div>
+
+      <div class="type-card border-s5">
+        <div class="type-name">③ اولیو گم ریزن (Oleogum Resin)</div>
+        <div class="type-body">ریزن + تیل + گوند — تینوں کا مرکب۔</div>
+        <div class="pill-row">
+          <span class="pill yunani">مصطگی رومی</span>
+          <span class="pill yunani">کندر / گندھک (Boswellia)</span>
+          <span class="pill yunani">مر مکی</span>
+        </div>
+      </div>
+
+      <div class="type-card border-s5">
+        <div class="type-name">④ گلائکو ریزن (Glycoresin)</div>
+        <div class="type-body">ریزن + شوگر مالیکیول کا مجموعہ۔</div>
+        <div class="pill-row">
+          <span class="pill yunani">تربد (Ipomoea turpethum)</span>
+          <span class="pill effect">مسہل (Purgative)</span>
+        </div>
+      </div>
+
+      <div class="type-card border-s5">
+        <div class="type-name">⑤ بلسم (Balsam)</div>
+        <div class="type-body">ریزن جس میں بینزوئک ایسڈ یا سنامک ایسڈ ہو۔</div>
+        <div class="pill-row">
+          <span class="pill yunani">بلسمِ تولُو</span>
+          <span class="pill yunani">عودِ ہندی</span>
+        </div>
+      </div>
+
+      <div class="memory-tip">اولیو = تیل والا | گم = گوند والا | اولیو گم = تینوں | گلائکو = شوگر والا | بلسم = خوشبودار ایسڈ والا</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 6: VOLATILE OILS ========== -->
+  <div class="section-card">
+    <div class="section-header s6">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۶</div>
+      <div class="section-title-wrap">
+        <h2>روغنِ فراری — Volatile / Essential Oils</h2>
+        <span>اُڑنے والے خوشبو دار تیل</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        روغنِ فراری وہ تیل ہیں جو عام درجہ حرارت پر ہوا میں اُڑ (Evaporate) جاتے ہیں۔ یہ خوشبو دار ہوتے ہیں اور کاغذ پر چکنائی کا مستقل نشان نہیں چھوڑتے۔ پودوں کے پھول، پتے، چھال یا بیج میں ملتے ہیں۔
+      </div>
+
+      <div class="type-card border-s6">
+        <div class="type-name">خواص</div>
+        <div class="pill-row">
+          <span class="pill effect">مقویِ معدہ (Stomachic)</span>
+          <span class="pill effect">دافعِ ریاح (Carminative)</span>
+          <span class="pill effect">دافعِ تعفن (Antiseptic)</span>
+        </div>
+      </div>
+
+      <div class="yunani-box">
+        <div class="yunani-label">یونانی ادویات:</div>
+        روغنِ لونگ (Clove) — تسکینِ دردِ دندان
+        <br/>روغنِ دارچینی (Cinnamon)
+        <br/>روغنِ سونف / بادیان (Fennel)
+      </div>
+
+      <div class="memory-tip">روغنِ فراری = اُڑنے والا + خوشبو دار + کاغذ پر داغ نہیں</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 7: FIXED OILS ========== -->
+  <div class="section-card">
+    <div class="section-header s7">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۷</div>
+      <div class="section-title-wrap">
+        <h2>روغنِ کثیف — Fixed Oils</h2>
+        <span>نہ اُڑنے والے تیل</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        یہ فیٹی ایسڈز اور گلیسرول کے ایسٹرز ہوتے ہیں۔ عام درجہ حرارت پر نہیں اڑتے، کاغذ پر دائمی چکنائی کا نشان چھوڑتے ہیں، اور گرم کرنے پر جَل جاتے ہیں لیکن اڑتے نہیں۔
+      </div>
+
+      <div class="type-card border-s7">
+        <div class="type-name">خواص</div>
+        <div class="pill-row">
+          <span class="pill effect">ملین (Emollient)</span>
+          <span class="pill effect">مغذی (Nutritive)</span>
+          <span class="pill effect">مسہل (Laxative)</span>
+        </div>
+      </div>
+
+      <div class="yunani-box">
+        <div class="yunani-label">یونانی ادویات:</div>
+        روغنِ زیتون (Olive oil)
+        <br/>روغنِ بادام (Almond oil)
+        <br/>روغنِ ارنڈی / کاسٹر آئل (Ricinus communis) — بہترین مسہل
+      </div>
+
+      <div class="memory-tip">
+        فراری vs کثیف فرق یاد کریں:
+        <br/>فراری = اُڑے، خوشبو، داغ نہیں
+        <br/>کثیف = نہ اُڑے، چکنائی، جلے
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 8: LATEX ========== -->
+  <div class="section-card">
+    <div class="section-header s8">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۸</div>
+      <div class="section-title-wrap">
+        <h2>لیٹیکس — Latex</h2>
+        <span>پودوں کا دودھیا مائع</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        لیٹیکس پودوں کے خصوصی خلیات (Laticifers) سے نکلنے والا دودھیا یا زرد رنگ کا گاڑھا مائع ہے۔ یہ پانی میں ریزنز، ربڑ، الکلائڈز اور اینزائمز کا آمیزہ (Emulsion) ہوتا ہے۔
+      </div>
+
+      <div class="type-card border-s8">
+        <div class="type-name">خواص</div>
+        <div class="pill-row">
+          <span class="pill effect">مسہل</span>
+          <span class="pill effect">دافع ورم</span>
+          <span class="pill effect">بعض اوقات زہریلا</span>
+        </div>
+      </div>
+
+      <div class="yunani-box">
+        <div class="yunani-label">یونانی ادویات:</div>
+        شیرِ مدار / آک کا دودھ (Calotropis procera) — جالی (Escharotic) اور دافع درد
+        <br/>شیرِ انجیر (Ficus carica)
+        <br/>افیون کا خام لیٹیکس (Papaver somniferum)
+      </div>
+
+      <div class="memory-tip">لیٹیکس = پودے کا "دودھ" — اندر سے نکلنے والا سفید یا زرد گاڑھا مائع</div>
+
+    </div>
+  </div>
+
+  <!-- ========== SECTION 9: PLANT GUMS ========== -->
+  <div class="section-card">
+    <div class="section-header s9">
+      <div class="section-num" style="background:rgba(255,255,255,0.25); color:white;">۹</div>
+      <div class="section-title-wrap">
+        <h2>پلانٹ گمز — Plant Gums / گوند</h2>
+        <span>پولی سیکرائیڈز</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        گوند پودوں کی سیل وال کی تحلیل (Gummosis) سے بننے والے پولی سیکرائیڈز ہیں۔ یہ پانی میں حل ہو کر یا پانی جذب کر کے گاڑھا لعاب (Mucilage) یا جیل بناتے ہیں لیکن الکوحل میں حل نہیں ہوتے۔
+      </div>
+
+      <div class="type-card border-s9">
+        <div class="type-name">خواص</div>
+        <div class="pill-row">
+          <span class="pill effect">مغلظ (Demulcent)</span>
+          <span class="pill effect">مسکن (Soothing)</span>
+          <span class="pill effect">ممسک</span>
+        </div>
+      </div>
+
+      <div class="yunani-box">
+        <div class="yunani-label">یونانی ادویات:</div>
+        صمغِ عربی / کیکر کی گوند (Acacia) — لعوق اور شربت میں مغلظ کے طور پر
+        <br/>گوند کتیرا (Astragalus) — گرمی کم کرے، مغلظ
+        <br/>اسپغول (Plantago ovata) — لعاب اور چھلکا، امعاء کے مسائل
+      </div>
+
+      <div class="memory-tip">گوند = پانی میں پھول کر جیل بنائے، الکوحل میں حل نہ ہو — صابن کی طرح جھاگ نہیں بناتی!</div>
+
+    </div>
+  </div>
+
+  <!-- ===== QUICK REVISION TABLE ===== -->
+  <div class="section-card" style="border: 2px solid #c0622a;">
+    <div class="section-header" style="background: linear-gradient(135deg, #3b3028, #5a4030);">
+      <div class="section-num" style="background:rgba(255,255,255,0.2); color:white;">🔁</div>
+      <div class="section-title-wrap">
+        <h2 style="color:#e8c87a;">فوری یاد دہانی — Quick Revision</h2>
+        <span style="color:rgba(255,255,255,0.75);">تمام اقسام ایک نظر میں</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>نمبر</th>
+            <th>نام</th>
+            <th>خاص پہچان</th>
+            <th>مشہور یونانی دوا</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>۱</td>
+            <td>الکلائڈز</td>
+            <td>نائٹروجن، بنیادی</td>
+            <td>افیون، سورنجان</td>
+          </tr>
+          <tr>
+            <td>۲</td>
+            <td>گلائکوسائڈز</td>
+            <td>شوگر + Aglycone</td>
+            <td>سناء مکی، ملیٹھی</td>
+          </tr>
+          <tr>
+            <td>۳</td>
+            <td>ٹرپینوئیڈز</td>
+            <td>C₅ اکائیاں، خوشبو</td>
+            <td>پودینہ، زعفران</td>
+          </tr>
+          <tr>
+            <td>۴</td>
+            <td>فینولز</td>
+            <td>OH گروپ، اینٹی آکسیڈینٹ</td>
+            <td>ہڑ، بابچی</td>
+          </tr>
+          <tr>
+            <td>۵</td>
+            <td>ریزنز</td>
+            <td>پانی میں نہ حل، الکوحل میں حل</td>
+            <td>مر مکی، کندر، تربد</td>
+          </tr>
+          <tr>
+            <td>۶</td>
+            <td>روغنِ فراری</td>
+            <td>اُڑے، خوشبو، داغ نہیں</td>
+            <td>روغنِ لونگ، سونف</td>
+          </tr>
+          <tr>
+            <td>۷</td>
+            <td>روغنِ کثیف</td>
+            <td>نہ اُڑے، دائمی داغ</td>
+            <td>زیتون، ارنڈی</td>
+          </tr>
+          <tr>
+            <td>۸</td>
+            <td>لیٹیکس</td>
+            <td>دودھیا مائع، Laticifers</td>
+            <td>آک کا دودھ، افیون</td>
+          </tr>
+          <tr>
+            <td>۹</td>
+            <td>گمز</td>
+            <td>پانی میں جیل، پولی سیکرائیڈ</td>
+            <td>صمغِ عربی، اسپغول</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
