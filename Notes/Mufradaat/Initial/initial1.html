@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ مفردہ – وصف العقاقير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fdf8f0;
+      --surface:   #fffef9;
+      --border:    #e8dcc8;
+      --accent1:   #7c4f2a;   /* warm brown – anchors */
+      --accent2:   #4a7c59;   /* sage green – history */
+      --accent3:   #5b4a8a;   /* muted violet – modern */
+      --accent4:   #b5541c;   /* terracotta – scope */
+      --accent5:   #2e6b8a;   /* steel blue – definition */
+      --text:      #2c1f0e;
+      --muted:     #7a6652;
+      --tag-bg:    #f5ede0;
+      --card-shadow: 0 2px 12px rgba(100,70,30,0.10);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 2.4;
+      direction: rtl;
+      text-align: right;
+      overflow-x: hidden;
+    }
+
+    /* ───── HEADER ───── */
+    .site-header {
+      background: linear-gradient(135deg, #fdf4e3 0%, #f5e6c8 100%);
+      border-bottom: 3px solid var(--accent1);
+      padding: 14px 20px 10px;
+      text-align: center;
+    }
+    .site-header .emoji-line { font-size: 1.5rem; margin-bottom: 2px; }
+    .site-header h1 {
+      font-size: 1.35rem;
+      color: var(--accent1);
+      font-weight: 700;
+      line-height: 2;
+    }
+    .site-header .sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    /* ───── MAIN WRAPPER ───── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 30px;
+    }
+
+    /* ───── SECTION HEADINGS ───── */
+    .sec-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 0;
+      letter-spacing: 0;
+      line-height: 2.2;
+    }
+
+    /* ───── CARD ───── */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .card-body { padding: 16px 18px 18px; }
+
+    /* ───── COLOR THEMES PER SECTION ───── */
+    .theme-def  .sec-title { background: #e8f0f7; color: var(--accent5); border-bottom: 2px solid #b8d4e8; }
+    .theme-hist .sec-title { background: #eaf4ec; color: var(--accent2); border-bottom: 2px solid #b8dfc2; }
+    .theme-mod  .sec-title { background: #ede9f8; color: var(--accent3); border-bottom: 2px solid #c8bceb; }
+    .theme-scope .sec-title { background: #fce8dc; color: var(--accent4); border-bottom: 2px solid #f0bfa0; }
+
+    /* ───── SUB HEADINGS ───── */
+    .sub-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      padding: 5px 12px;
+      border-right: 4px solid;
+      border-radius: 0 8px 8px 0;
+      line-height: 2.2;
+    }
+    .theme-def  .sub-heading { border-color: var(--accent5); color: var(--accent5); background: #f0f6fb; }
+    .theme-hist .sub-heading { border-color: var(--accent2); color: var(--accent2); background: #f0f9f3; }
+    .theme-mod  .sub-heading { border-color: var(--accent3); color: var(--accent3); background: #f4f1fb; }
+    .theme-scope .sub-heading { border-color: var(--accent4); color: var(--accent4); background: #fef3ec; }
+
+    /* ───── MINI ERA HEADING ───── */
+    .era-heading {
+      font-size: 0.97rem;
+      font-weight: 700;
+      margin: 12px 0 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      line-height: 2.2;
+    }
+    .theme-hist .era-heading { background: #d4f0de; color: #2e6644; }
+
+    /* ───── PARAGRAPH ───── */
+    p {
+      font-size: 0.98rem;
+      line-height: 2.5;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    /* ───── DEFINITION BOX ───── */
+    .def-box {
+      background: linear-gradient(135deg, #e8f4fb, #ddeef9);
+      border: 1.5px solid #a8cfea;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      line-height: 2.6;
+    }
+    .def-box .def-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent5);
+      display: block;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #b8d8ef;
+      padding-bottom: 3px;
+    }
+
+    /* ───── WORD BREAKDOWN (Etymology) ───── */
+    .word-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .word-card {
+      background: #fff8ee;
+      border: 1.5px solid #e8d0a8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      line-height: 2.2;
+    }
+    .word-card .arabic-word {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent1);
+      display: block;
+    }
+    .word-card .english-word {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .word-card .meaning {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* ───── BULLET LIST ───── */
+    .bullet-list { list-style: none; padding: 0; margin: 8px 0; }
+    .bullet-list li {
+      font-size: 0.97rem;
+      line-height: 2.4;
+      padding: 5px 10px 5px 6px;
+      border-bottom: 1px dashed #e4d4bc;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .bullet-list li:last-child { border-bottom: none; }
+    .bullet-list li .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+    .theme-def  .bullet-list li .dot { background: var(--accent5); }
+    .theme-hist .bullet-list li .dot { background: var(--accent2); }
+    .theme-mod  .bullet-list li .dot { background: var(--accent3); }
+    .theme-scope .bullet-list li .dot { background: var(--accent4); }
+
+    /* ───── SOURCE CARDS (crude drug sources) ───── */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .source-card {
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      line-height: 2.2;
+    }
+    .source-card.plant  { background: #e9f7ec; border: 1.5px solid #a8d9b0; }
+    .source-card.animal { background: #fff4e0; border: 1.5px solid #f0c878; }
+    .source-card.mineral{ background: #eee8f8; border: 1.5px solid #c0aadf; }
+    .source-card .src-icon { font-size: 1.5rem; display: block; }
+    .source-card .src-title { font-size: 0.88rem; font-weight: 700; color: var(--text); line-height: 2; }
+    .source-card .src-examples { font-size: 0.82rem; color: var(--muted); line-height: 2.2; }
+
+    /* ───── SCHOLAR CARDS ───── */
+    .scholar-card {
+      background: linear-gradient(135deg, #f7fbf8, #eef7f1);
+      border: 1.5px solid #b4dcbe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .scholar-card .scholar-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent2);
+      line-height: 2.2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scholar-card .scholar-dates {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+    }
+    .scholar-card p { font-size: 0.95rem; line-height: 2.4; margin-top: 4px; }
+
+    /* ───── MUSLIM SCHOLAR CARDS ───── */
+    .muslim-card {
+      background: linear-gradient(135deg, #f9f5ff, #f0ebff);
+      border: 1.5px solid #c8b8e8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .muslim-card .scholar-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent3);
+      line-height: 2.2;
+    }
+    .muslim-card p { font-size: 0.95rem; line-height: 2.4; margin-top: 4px; }
+
+    /* ───── MODERN TECH CARDS ───── */
+    .tech-card {
+      background: #f7f4ff;
+      border: 1.5px solid #c4b4e8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .tech-card .tech-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--accent3);
+      line-height: 2.2;
+    }
+    .tech-card p { font-size: 0.93rem; line-height: 2.4; margin: 3px 0 0; }
+
+    /* ───── SCOPE CARDS ───── */
+    .scope-card {
+      background: #fff8f4;
+      border: 1.5px solid #f0c8a8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .scope-card .scope-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--accent4);
+      line-height: 2.2;
+    }
+    .scope-card p { font-size: 0.93rem; line-height: 2.4; margin: 3px 0 0; }
+
+    /* ───── MILESTONE (timeline) ───── */
+    .timeline { margin: 10px 0; }
+    .tl-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .tl-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #d0e8d5;
+      border: 2px solid var(--accent2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--accent2);
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .tl-content { flex: 1; font-size: 0.95rem; line-height: 2.4; }
+
+    /* ───── HIGHLIGHT BADGE ───── */
+    .badge {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .badge-green  { background: #d4efdb; color: #2e6644; }
+    .badge-blue   { background: #d0e8f5; color: #1e567a; }
+    .badge-purple { background: #e4daff; color: #5030a0; }
+
+    /* ───── SECTION NUMBER CHIP ───── */
+    .sec-num {
+      display: inline-block;
+      background: rgba(255,255,255,0.6);
+      border-radius: 6px;
+      padding: 0 7px;
+      font-size: 0.82rem;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ───── DIVIDER ───── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to left, transparent, var(--border), transparent);
+      margin: 14px 0;
+    }
+
+    /* ───── FOOTER ───── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 500px) {
+      body { font-size: 15.5px; }
+      .word-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .source-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .source-card { padding: 7px 4px; }
+      .site-header h1 { font-size: 1.1rem; }
+      .card-body { padding: 12px 12px 14px; }
+    }
+    @media (max-width: 360px) {
+      .source-grid { grid-template-columns: 1fr; }
+      .word-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header class="site-header">
+  <div class="emoji-line">🌿 ادویہ مفردہ</div>
+  <h1>ادویہ مفردہ – آسان فہم و حفظ</h1>
+</header>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<main class="container">
+
+  <!-- ════ CARD 1 : DEFINITION ════ -->
+  <div class="card theme-def">
+    <div class="sec-title">
+      <span class="sec-num">1</span>
+      وصف العقاقير کیا ہے؟ — بنیادی تعارف
+    </div>
+    <div class="card-body">
+
+      <!-- Etymology -->
+      <div class="sub-heading">لغوی معنی — یہ لفظ کہاں سے آیا؟</div>
+      <p>یہ لفظ یونانی زبان کے دو الفاظ سے مل کر بنا ہے:</p>
+
+      <div class="word-grid">
+        <div class="word-card">
+          <span class="arabic-word">فارماکون</span>
+          <span class="english-word">Pharmakon</span>
+          <span class="meaning">دوا، عقار، یا زہر</span>
+        </div>
+        <div class="word-card">
+          <span class="arabic-word">گنوسس</span>
+          <span class="english-word">Gnosis</span>
+          <span class="meaning">علم، پہچان، یا سمجھ</span>
+        </div>
+      </div>
+
+      <p>دونوں کو ملائیں تو مطلب بنتا ہے: <em>"ادویات کی پہچان کا علم"</em></p>
+
+      <div class="divider"></div>
+
+      <!-- Scientific Definition -->
+      <div class="sub-heading">اصطلاحی تعریف — سائنسی مفہوم کیا ہے؟</div>
+      <div class="def-box">
+        <span class="def-label">سائنسی تعریف</span>
+        سائنس کی وہ شاخ جو قدرتی ذرائع — یعنی نباتی (پودے)، حیوانی (جانور)، معدنی (پتھر/دھاتیں) اور مائیکروبیل (جراثیم) — سے حاصل ہونے والی خام ادویات کے جسمانی، کیمیائی، حیاتیاتی اور دوائی اوصاف، ان کی پہچان، درجہ بندی، کاشت، جمع کرنے اور تیاری کا مکمل مطالعہ کرتی ہے۔
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Crude Drug -->
+      <div class="sub-heading">خام دوا (Crude Drug) کا مطلب کیا ہے؟</div>
+      <p>خام دوا وہ قدرتی مادہ ہے جو قدرت سے لیا جائے اور اس میں کوئی کیمیائی تبدیلی کیے بغیر — صرف خشک کر کے یا پیس کر — استعمال کے قابل بنایا جائے۔</p>
+
+      <div class="source-grid">
+        <div class="source-card plant">
+          <span class="src-icon">🌿</span>
+          <span class="src-title">نباتی ماخذ</span>
+          <span class="src-examples">افیون، سنکونا، دارچینی، تلسی</span>
+        </div>
+        <div class="source-card animal">
+          <span class="src-icon">🐝</span>
+          <span class="src-title">حیوانی ماخذ</span>
+          <span class="src-examples">شہد، موم، مچھلی کا تیل</span>
+        </div>
+        <div class="source-card mineral">
+          <span class="src-icon">💎</span>
+          <span class="src-title">معدنی ماخذ</span>
+          <span class="src-examples">شلابجیت، حجر الیہود، سنگِ جراحت</span>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /card 1 -->
+
+
+  <!-- ════ CARD 2 : HISTORY ════ -->
+  <div class="card theme-hist">
+    <div class="sec-title">
+      <span class="sec-num">2</span>
+      تاریخی پس منظر — یہ علم کب اور کیسے بڑھا؟
+    </div>
+    <div class="card-body">
+
+      <p>علم العقاقير کی تاریخ انسانی تہذیب جتنی پرانی ہے۔ اسے چار بڑے ادوار میں سمجھا جا سکتا ہے:</p>
+
+      <!-- Ancient Era -->
+      <div class="era-heading">🏺 قدیم ترین دور (Ancient Era)</div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          🇪🇬 مصری تہذیب
+          <span class="scholar-dates">1500 BC</span>
+        </div>
+        <p>"ایبرس پاپائرس" (Ebers Papyrus) نامی کتاب 110 صفحات پر مشتمل دنیا کی قدیم ترین طبی دستاویز ہے۔ اس میں 700 سے زیادہ قدرتی ادویات (جیسے ارنڈی کا تیل، الوویرا، پودینہ) کا ذکر ہے۔</p>
+      </div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          🇮🇳 آیور ویدک دور — ہندوستان
+          <span class="scholar-dates">2000 – 1000 BC</span>
+        </div>
+        <p>"چرک سنہتا" اور "سشرت سنہتا" میں نباتی ادویات اور جراحی میں استعمال ہونے والی جڑی بوٹیوں کی تفصیل ملتی ہے۔</p>
+      </div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          🇨🇳 چین کی روایتی طب
+          <span class="scholar-dates">2700 BC</span>
+        </div>
+        <p>شین نونگ (Shen Nung) نے چین کا پہلا طبی رسالہ "Pen Ts'ao" لکھا جس میں Ephedra (ما ہوانگ) جیسی جڑی بوٹیوں کا ذکر ہے۔</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Greco-Roman -->
+      <div class="era-heading">🏛️ یونانی و رومن دور (Greco-Roman Era)</div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          بقراط (Hippocrates)
+          <span class="scholar-dates">460 – 377 BC</span>
+        </div>
+        <p>"بابائے طب" — انہوں نے طب کو خرافات سے الگ کر کے مشاہدے اور عقل کی بنیاد پر قائم کیا۔</p>
+      </div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          تھیوفراسٹس (Theophrastus)
+          <span class="scholar-dates">370 – 287 BC</span>
+        </div>
+        <p>"بابائے نباتات" — پودوں کی ساخت، اقسام اور ادویاتی خصوصیات پر تفصیلی کام کیا۔</p>
+      </div>
+
+      <div class="scholar-card">
+        <div class="scholar-name">
+          دیوسقوریدوس (Dioscorides)
+          <span class="scholar-dates">40 – 90 AD</span>
+        </div>
+        <p>مشہور کتاب "De Materia Medica" لکھی جس میں 600 سے زیادہ نباتی و حیوانی ادویات کے اوصاف ہیں۔ یہ کتاب صدیوں تک مشرق اور مغرب دونوں جگہ پڑھائی جاتی رہی۔</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Islamic Golden Age -->
+      <div class="era-heading">☪️ اسلامی دورِ زریں (Islamic Golden Age)</div>
+      <p>مسلم اطباء نے اس علم کو ایک منظم تجربی سائنس بنا دیا:</p>
+
+      <div class="muslim-card">
+        <div class="scholar-name">ابن سینا — Avicenna <span style="font-size:0.8rem;color:var(--muted);font-family:'Segoe UI',sans-serif;">980 – 1037 AD</span></div>
+        <p>اپنی عالمی کتاب "القانون فی الطب" کے دوسرے حصے میں 800 سے زیادہ مفرد ادویات کا مزاج، افعال اور خواص لکھے۔</p>
+      </div>
+
+      <div class="muslim-card">
+        <div class="scholar-name">ابن البیطار — Ibn al-Baitar <span style="font-size:0.8rem;color:var(--muted);font-family:'Segoe UI',sans-serif;">1197 – 1248 AD</span></div>
+        <p>مسلم دنیا کے سب سے بڑے نباتی عالم۔ کتاب "الجامع لمفردات الادویۃ والغذائیۃ" میں 1400 سے زیادہ مفرد ادویات الف بائی ترتیب سے درج کیں۔</p>
+      </div>
+
+      <div class="muslim-card">
+        <div class="scholar-name">الرازی — Rhazes <span style="font-size:0.8rem;color:var(--muted);font-family:'Segoe UI',sans-serif;">865 – 925 AD</span></div>
+        <p>"الحاوی فی الطب" میں ادویات کے کیمیائی تجربات اور ادویاتی اثرات کا تجرباتی جائزہ پیش کیا۔</p>
+      </div>
+
+      <div class="muslim-card">
+        <div class="scholar-name">ابو القاسم الزہراوی</div>
+        <p>مفرد ادویات کی کشیدکاری (Distillation)، تحفظ اور جدید دوا سازی کے طریقے متعارف کروائے۔</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Modern Era -->
+      <div class="era-heading">🔬 جدید سائنسی دور (Modern Era)</div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">1815</div>
+          <div class="tl-content">جرمن فارماسسٹ C.A. Seydler نے اپنے مقالے "Analecta Pharmacognostica" میں تاریخ میں پہلی بار "Pharmacognosy" کی اصطلاح استعمال کی۔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1806</div>
+          <div class="tl-content">سیٹورنر (Sertürner) نے افیون سے Morphine کو پہلی بار الگ کیا — یعنی پودے سے خالص کیمیکل نکالنے کا آغاز ہوا۔</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">1820</div>
+          <div class="tl-content">Quinine کو سنکونا کی چھال سے الگ کیا گیا — ملیریا علاج میں انقلاب۔</div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /card 2 -->
+
+
+  <!-- ════ CARD 3 : MODERN ADVANCEMENTS ════ -->
+  <div class="card theme-mod">
+    <div class="sec-title">
+      <span class="sec-num">3</span>
+      موجودہ ترقی — آج کا علم العقاقير
+    </div>
+    <div class="card-body">
+
+      <p>آج یہ علم صرف جڑی بوٹیوں کی پہچان تک محدود نہیں، بلکہ جدید بائیو ٹیکنالوجی اور کیمسٹری کے ساتھ مل کر کام کر رہا ہے:</p>
+
+      <div class="tech-card">
+        <div class="tech-title">🧪 جدید کیمیائی تجزیہ کاری (Modern Phytochemical Techniques)</div>
+        <p>خام ادویات میں چھپے فعال کیمیائی مادوں کی پہچان کے لیے جدید تکنیکیں استعمال ہوتی ہیں جیسے TLC، HPLC (رنگ کی بنیاد پر علیحدگی) اور UV، FTIR، NMR، Mass Spectrometry (روشنی/لہر کی بنیاد پر پہچان)۔</p>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-title">🧬 مالیکیولر فارماکونوسی (Molecular Pharmacognosy)</div>
+        <p>DNA Barcoding کے ذریعے پودوں کی جینیاتی ساخت سے ان کی اصلیت جانی جاتی ہے — یعنی نقلی یا ملاوٹ شدہ بوٹیوں کو پکڑنا ممکن ہوتا ہے۔</p>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-title">🌱 پلانٹ ٹشو کلچر (Plant Tissue Culture)</div>
+        <p>نایاب پودوں کے خلیوں کو لیب میں کنٹرولڈ ماحول میں اگا کر ان سے ثانوی میٹابولائٹس حاصل کیے جاتے ہیں — بغیر پودے کو نقصان پہنچائے۔</p>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-title">✅ معیار کی ضمانت (Standardization & Quality Control)</div>
+        <p>WHO کی گائیڈ لائنز کے تحت خام ادویات میں آلودگی، بھاری دھاتیں (Heavy Metals)، پیسٹی سائیڈز اور زہریلے مادے (Aflatoxins) جانچنے کے بین الاقوامی معیارات ہیں۔</p>
+      </div>
+
+    </div>
+  </div><!-- /card 3 -->
+
+
+  <!-- ════ CARD 4 : SCOPE ════ -->
+  <div class="card theme-scope">
+    <div class="sec-title">
+      <span class="sec-num">4</span>
+      دائرہ کار — یہ علم کن کاموں میں آتا ہے؟
+    </div>
+    <div class="card-body">
+
+      <p>علم العقاقير کا دائرہ کار طبی اور دوا ساز سائنسز میں درج ذیل اہم شعبوں پر پھیلا ہوا ہے:</p>
+
+      <div class="scope-card">
+        <div class="scope-title">🔍 ادویات کی پہچان اور ملاوٹ کا خاتمہ</div>
+        <p>خام ادویات کو ظاہری (Organoleptic)، خوردبینی (Microscopic) اور کیمیائی طریقوں سے جانچنا تاکہ غیر معیاری یا نقلی ادویات بازار تک نہ پہنچ سکیں۔</p>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-title">💊 نئی ادویات کی دریافت (Drug Discovery)</div>
+        <p>نباتی کیمیکلز سے نئی ادویات بنانا — مثلاً کینسر کی دوا Taxol (تیکسس کے پودے سے) اور ملیریا کی دوا Artemisinin۔</p>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-title">🔗 روایتی طب کی سائنسی توثیق</div>
+        <p>یونانی، آیور ویدک اور ہومیوپیتھک نظامِ علاج کی مفرد ادویات کو سائنسی اور تجزیاتی بنیادیں فراہم کرنا — یعنی قدیم علم کو جدید زبان میں ثابت کرنا۔</p>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-title">🌿 ہربل اور نیوٹراسیوٹیکل انڈسٹری</div>
+        <p>ہربل سپلیمنٹس، وٹامنز اور جڑی بوٹیوں کی چائے کی صنعتی پیمانے پر تیاری اور کوالٹی کنٹرول۔</p>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-title">🌾 زراعت اور صنعتی کاشتکاری</div>
+        <p>ادویاتی پودوں کی سائنسی کاشت، انہیں محفوظ رکھنے کے طریقے اور تجارتی مارکیٹنگ۔</p>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-title">⚗️ کیمیائی مرکبات کی علیحدگی</div>
+        <p>پودوں سے اہم ثانوی میٹابولائٹس الگ کرنا — جیسے Alkaloids، Glycosides، Tannins، Volatile Oils اور Resins — جو ادویات سازی کا خام مال ہیں۔</p>
+      </div>
+
+    </div>
+  </div><!-- /card 4 -->
+
+</main>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

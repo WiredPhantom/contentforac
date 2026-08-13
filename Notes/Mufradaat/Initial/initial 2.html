@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ مفردہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f0e8;
+      --card-bg: #fffdf7;
+      --header-bg: #3b2f2f;
+      --accent1: #7c4d2f;
+      --accent2: #a0522d;
+      --accent3: #c8783a;
+      --accent4: #e8a96a;
+      --light-tan: #f0e6d0;
+      --mid-tan: #ddd0b8;
+      --text-dark: #2c1a0e;
+      --text-mid: #4a3522;
+      --text-light: #7a5c3a;
+      --border: #d4b896;
+      --tag-bg: #f7ede0;
+      --highlight: #fff3e0;
+      --green-soft: #e8f5e9;
+      --green-border: #81c784;
+      --blue-soft: #e3f2fd;
+      --blue-border: #64b5f6;
+      --purple-soft: #f3e5f5;
+      --purple-border: #ba68c8;
+      --red-soft: #fce4ec;
+      --red-border: #f48fb1;
+      --yellow-soft: #fffde7;
+      --yellow-border: #ffd54f;
+      --teal-soft: #e0f2f1;
+      --teal-border: #4db6ac;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      font-size: 17px;
+      line-height: 2.2;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--header-bg);
+      color: #f5ead8;
+      text-align: center;
+      padding: 14px 16px 10px;
+      border-bottom: 4px solid var(--accent3);
+    }
+
+    header .header-top {
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: var(--accent4);
+      margin-bottom: 2px;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #f5ead8;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 12px 24px;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent1);
+      border-right: 5px solid var(--accent3);
+      padding-right: 12px;
+      margin: 28px 0 14px;
+      background: var(--light-tan);
+      padding: 10px 14px 8px;
+      border-radius: 8px;
+      border-right: 5px solid var(--accent3);
+    }
+
+    .subsection-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent2);
+      margin: 18px 0 10px;
+      padding: 7px 12px 5px;
+      background: var(--mid-tan);
+      border-radius: 6px;
+      border-right: 4px solid var(--accent4);
+    }
+
+    /* INTRO BOX */
+    .intro-box {
+      background: linear-gradient(135deg, #fff8f0, #ffecd8);
+      border: 1.5px solid var(--accent4);
+      border-radius: 12px;
+      padding: 16px 18px 12px;
+      margin-bottom: 10px;
+      color: var(--text-mid);
+      font-size: 0.97rem;
+      line-height: 2.4;
+    }
+
+    /* ATTRIBUTE CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .attr-card {
+      border-radius: 12px;
+      padding: 14px 16px 10px;
+      border-right: 5px solid;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .attr-card .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .attr-card .card-body {
+      font-size: 0.93rem;
+      line-height: 2.2;
+      color: var(--text-mid);
+    }
+
+    .card-c1 { background: var(--green-soft); border-color: var(--green-border); }
+    .card-c1 .card-title { color: #2e7d32; }
+    .card-c2 { background: var(--blue-soft); border-color: var(--blue-border); }
+    .card-c2 .card-title { color: #1565c0; }
+    .card-c3 { background: var(--purple-soft); border-color: var(--purple-border); }
+    .card-c3 .card-title { color: #6a1b9a; }
+    .card-c4 { background: var(--red-soft); border-color: var(--red-border); }
+    .card-c4 .card-title { color: #ad1457; }
+    .card-c5 { background: var(--yellow-soft); border-color: var(--yellow-border); }
+    .card-c5 .card-title { color: #f57f17; }
+    .card-c6 { background: var(--teal-soft); border-color: var(--teal-border); }
+    .card-c6 .card-title { color: #00695c; }
+    .card-c7 { background: #fbe9e7; border-color: #ff8a65; }
+    .card-c7 .card-title { color: #bf360c; }
+
+    /* TAXONOMY TABLE */
+    .tax-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.93rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .tax-table th {
+      background: var(--accent1);
+      color: #f5ead8;
+      padding: 9px 12px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .tax-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .tax-table tr:nth-child(even) td {
+      background: var(--light-tan);
+    }
+
+    .tax-table tr:nth-child(odd) td {
+      background: var(--card-bg);
+    }
+
+    .tax-table .num-badge {
+      display: inline-block;
+      background: var(--accent3);
+      color: white;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+
+    /* KINGDOM CARDS */
+    .kingdom-card {
+      border-radius: 14px;
+      padding: 16px 18px 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      border-right: 6px solid;
+    }
+
+    .kingdom-card .k-header {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kingdom-card .k-emoji {
+      font-size: 1.4rem;
+    }
+
+    .kingdom-card .k-num {
+      background: rgba(0,0,0,0.12);
+      border-radius: 20px;
+      padding: 1px 10px;
+      font-size: 0.85rem;
+    }
+
+    .kinfo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .kinfo-list li {
+      padding: 5px 0 4px;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+      font-size: 0.93rem;
+      line-height: 2.1;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .kinfo-list li:last-child {
+      border-bottom: none;
+    }
+
+    .kinfo-list li .li-label {
+      flex-shrink: 0;
+      font-weight: 600;
+      min-width: 90px;
+    }
+
+    .k1 { background: #e8f5e9; border-color: #43a047; }
+    .k1 .k-header { color: #1b5e20; }
+    .k2 { background: #e3f2fd; border-color: #1e88e5; }
+    .k2 .k-header { color: #0d47a1; }
+    .k3 { background: #fce4ec; border-color: #e91e63; }
+    .k3 .k-header { color: #880e4f; }
+    .k4 { background: #e8f5e9; border-color: #66bb6a; }
+    .k4 .k-header { color: #2e7d32; }
+    .k5 { background: #fff3e0; border-color: #fb8c00; }
+    .k5 .k-header { color: #e65100; }
+
+    /* PLANT CLASSIFICATION */
+    .plant-group {
+      border-radius: 14px;
+      padding: 16px 18px 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      border-right: 6px solid;
+    }
+
+    .plant-group .pg-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pg1 { background: #e0f7fa; border-color: #00acc1; }
+    .pg1 .pg-title { color: #006064; }
+    .pg2 { background: #f1f8e9; border-color: #7cb342; }
+    .pg2 .pg-title { color: #33691e; }
+    .pg3 { background: #fff8e1; border-color: #ffb300; }
+    .pg3 .pg-title { color: #ff6f00; }
+    .pg4 { background: #fce4ec; border-color: #f06292; }
+    .pg4 .pg-title { color: #880e4f; }
+    .pg5 { background: #f3e5f5; border-color: #ab47bc; }
+    .pg5 .pg-title { color: #4a148c; }
+
+    .pg-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pg-list li {
+      padding: 5px 0 4px;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+      font-size: 0.93rem;
+      line-height: 2.1;
+    }
+
+    .pg-list li:last-child {
+      border-bottom: none;
+    }
+
+    .pg-list li .label {
+      font-weight: 600;
+    }
+
+    /* HABIT CARDS */
+    .habit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .habit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .habit-card {
+      border-radius: 12px;
+      padding: 13px 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+    }
+
+    .habit-card .hc-emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .habit-card .hc-title {
+      font-size: 0.97rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .habit-card .hc-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    .habit-card .hc-ex {
+      font-size: 0.8rem;
+      margin-top: 4px;
+      padding: 3px 7px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .hc1 { background: #f1f8e9; border-color: #8bc34a; }
+    .hc1 .hc-title { color: #33691e; }
+    .hc1 .hc-ex { background: #dcedc8; color: #33691e; }
+    .hc2 { background: #fce4ec; border-color: #f48fb1; }
+    .hc2 .hc-title { color: #880e4f; }
+    .hc2 .hc-ex { background: #fce4ec; color: #880e4f; }
+    .hc3 { background: #e3f2fd; border-color: #90caf9; }
+    .hc3 .hc-title { color: #0d47a1; }
+    .hc3 .hc-ex { background: #bbdefb; color: #0d47a1; }
+    .hc4 { background: #fff3e0; border-color: #ffcc80; }
+    .hc4 .hc-title { color: #e65100; }
+    .hc4 .hc-ex { background: #ffe0b2; color: #e65100; }
+
+    /* HABITAT */
+    .habitat-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .habitat-card {
+      flex: 1;
+      min-width: 140px;
+      border-radius: 12px;
+      padding: 13px 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+    }
+
+    .hbt1 { background: #e3f2fd; border-color: #42a5f5; }
+    .hbt1 .hbt-title { color: #0d47a1; }
+    .hbt2 { background: #f1f8e9; border-color: #66bb6a; }
+    .hbt2 .hbt-title { color: #2e7d32; }
+
+    .habitat-card .hbt-emoji { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+    .habitat-card .hbt-title { font-size: 0.97rem; font-weight: 600; margin-bottom: 3px; }
+    .habitat-card .hbt-ex { font-size: 0.83rem; color: var(--text-light); }
+
+    /* LIFECYCLE */
+    .lifecycle-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 500px) {
+      .lifecycle-row {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .lc-card {
+      border-radius: 12px;
+      padding: 13px 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+    }
+
+    .lc1 { background: #e8f5e9; border-color: #4caf50; }
+    .lc1 .lc-title { color: #1b5e20; }
+    .lc2 { background: #fff3e0; border-color: #ffa726; }
+    .lc2 .lc-title { color: #e65100; }
+    .lc3 { background: #f3e5f5; border-color: #ab47bc; }
+    .lc3 .lc-title { color: #4a148c; }
+
+    .lc-card .lc-emoji { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+    .lc-card .lc-title { font-size: 0.97rem; font-weight: 600; margin-bottom: 3px; }
+    .lc-card .lc-years { font-size: 0.83rem; color: var(--text-light); margin-bottom: 4px; }
+    .lc-card .lc-ex { font-size: 0.82rem; padding: 2px 8px; border-radius: 20px; display: inline-block; }
+
+    .lc1 .lc-ex { background: #c8e6c9; color: #1b5e20; }
+    .lc2 .lc-ex { background: #ffe0b2; color: #e65100; }
+    .lc3 .lc-ex { background: #e1bee7; color: #4a148c; }
+
+    /* DIVIDER */
+    .divider {
+      height: 3px;
+      background: linear-gradient(to left, var(--accent4), var(--accent3), var(--accent2));
+      border-radius: 3px;
+      margin: 28px 0 10px;
+      opacity: 0.5;
+    }
+
+    /* ANGIOSPERMS SPLIT */
+    .angio-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .angio-card {
+      border-radius: 12px;
+      padding: 13px 14px 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+      border-top: 4px solid;
+    }
+
+    .angio1 { background: #e8f5e9; border-color: #43a047; }
+    .angio1 .ac-title { color: #1b5e20; }
+    .angio2 { background: #fff3e0; border-color: #fb8c00; }
+    .angio2 .ac-title { color: #e65100; }
+
+    .angio-card .ac-emoji { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+    .angio-card .ac-title { font-size: 0.97rem; font-weight: 600; margin-bottom: 4px; }
+    .angio-card .ac-body { font-size: 0.85rem; color: var(--text-mid); line-height: 2; }
+
+    /* TAG BADGE */
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1px 9px;
+      font-size: 0.8rem;
+      color: var(--accent2);
+      margin: 2px 2px 0;
+    }
+
+    /* TWO GROUP BANNER */
+    .two-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .tg-box {
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+
+    .tg1 { background: #e8eaf6; border: 1.5px solid #7986cb; color: #283593; }
+    .tg2 { background: #e8f5e9; border: 1.5px solid #66bb6a; color: #1b5e20; }
+
+    .tg-box .tg-title { font-weight: 600; font-size: 0.97rem; margin-bottom: 3px; }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      body { font-size: 15.5px; }
+      .habit-grid { grid-template-columns: 1fr 1fr; }
+      .angio-split { grid-template-columns: 1fr 1fr; }
+      .two-group { grid-template-columns: 1fr 1fr; }
+      .kinfo-list li .li-label { min-width: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">🌿 ادویہ مفردہ</div>
+  <h1>ادویہ مفردہ - آسان فہم و حفظ</h1>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- ====== SECTION 1: ATTRIBUTES ====== -->
+  <div class="section-title">۱. زندہ اجسام کی خصوصیات</div>
+
+  <div class="intro-box">
+    تمام جانداروں میں چند بنیادی خصوصیات ہوتی ہیں جو انہیں بے جان چیزوں سے الگ کرتی ہیں۔ یہ خصوصیات ہر جاندار میں لازمی پائی جاتی ہیں۔
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="attr-card card-c1">
+      <div class="card-title">🔬 ۱. خلیاتی ساخت (Cellular Structure)</div>
+      <div class="card-body">
+        ہر جاندار خلیوں سے بنا ہے۔ خلیہ زندگی کی سب سے چھوٹی اکائی ہے۔
+        بعض ایک خلیے پر (Unicellular) اور بعض اربوں خلیات پر (Multicellular) مشتمل ہوتے ہیں۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c2">
+      <div class="card-title">⚗️ ۲. میٹابولزم (Metabolism)</div>
+      <div class="card-body">
+        جسم کے اندر مسلسل کیمیائی تعاملات ہوتے رہتے ہیں جن سے توانائی ملتی ہے اور جسم کی تعمیر و مرمت ہوتی ہے۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c3">
+      <div class="card-title">📈 ۳. نمو اور بالیدگی (Growth and Development)</div>
+      <div class="card-body">
+        تمام جاندار وقت کے ساتھ جسامت میں بڑھتے ہیں اور جسم میں تبدیلیاں آتی ہیں۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c4">
+      <div class="card-title">🧬 ۴. تولید (Reproduction)</div>
+      <div class="card-body">
+        جاندار اپنے جیسے نئے جاندار پیدا کرتے ہیں تاکہ نسل قائم رہے۔ یہ جنسی (Sexual) یا غیر جنسی (Asexual) ہو سکتا ہے۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c5">
+      <div class="card-title">⚡ ۵. ردِ عمل (Response to Stimuli)</div>
+      <div class="card-body">
+        جاندار روشنی، حرارت، آواز اور چھونے جیسی تبدیلیوں کا احساس کرتے ہیں اور ان کا جواب دیتے ہیں۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c6">
+      <div class="card-title">⚖️ ۶. ہومیوسٹیسس (Homeostasis)</div>
+      <div class="card-body">
+        جاندار بیرونی تبدیلیوں کے باوجود اپنے جسم کے اندرونی ماحول کو متوازن رکھتے ہیں — مثلاً جسم کا درجہ حرارت۔
+      </div>
+    </div>
+
+    <div class="attr-card card-c7">
+      <div class="card-title">💨 ۷. تنفس (Respiration)</div>
+      <div class="card-body">
+        جاندار خوراک سے توانائی حاصل کرتے ہیں — آکسیجن استعمال کر کے یا دیگر کیمیائی طریقوں سے۔
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== SECTION 2: CLASSIFICATION ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۲. جانداروں کی درجہ بندی (Taxonomy)</div>
+
+  <div class="intro-box">
+    کروڑوں قسم کے جانداروں کے مطالعے کو آسان اور منظم بنانے کے لیے سائنسدان انہیں گروہوں میں تقسیم کرتے ہیں۔ اس تقسیم کو درجہ بندی (Classification / Taxonomy) کہتے ہیں۔
+  </div>
+
+  <div class="subsection-title">🎯 درجہ بندی کا مقصد</div>
+  <div class="cards-grid">
+    <div class="attr-card card-c2">
+      <div class="card-body">📚 جانداروں کے مطالعے کو آسان اور منظم بنانا</div>
+    </div>
+    <div class="attr-card card-c3">
+      <div class="card-body">🔗 مختلف جانداروں کے باہمی تعلقات اور ارتقائی رشتے سمجھنا</div>
+    </div>
+    <div class="attr-card card-c5">
+      <div class="card-body">🔍 نئے دریافت ہونے والے جانداروں کو صحیح گروہ میں شامل کرنا</div>
+    </div>
+  </div>
+
+  <div class="subsection-title">📊 درجہ بندی کے درجے (سب سے بڑے سے چھوٹے)</div>
+
+  <table class="tax-table">
+    <tr>
+      <th style="width:42%">اردو نام</th>
+      <th style="width:38%">انگریزی نام</th>
+      <th style="width:20%">نمبر</th>
+    </tr>
+    <tr>
+      <td>مملکت</td>
+      <td>Kingdom</td>
+      <td><span class="num-badge">۱</span></td>
+    </tr>
+    <tr>
+      <td>فائلم / ڈویژن</td>
+      <td>Phylum / Division</td>
+      <td><span class="num-badge">۲</span></td>
+    </tr>
+    <tr>
+      <td>کلاس</td>
+      <td>Class</td>
+      <td><span class="num-badge">۳</span></td>
+    </tr>
+    <tr>
+      <td>آرڈر</td>
+      <td>Order</td>
+      <td><span class="num-badge">۴</span></td>
+    </tr>
+    <tr>
+      <td>فیملی</td>
+      <td>Family</td>
+      <td><span class="num-badge">۵</span></td>
+    </tr>
+    <tr>
+      <td>جنس</td>
+      <td>Genus</td>
+      <td><span class="num-badge">۶</span></td>
+    </tr>
+    <tr>
+      <td>نوع (سب سے چھوٹی اکائی)</td>
+      <td>Species</td>
+      <td><span class="num-badge">۷</span></td>
+    </tr>
+  </table>
+
+  <!-- ====== SECTION 3: FIVE KINGDOMS ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۳. پانچ مملکتی نظام (Five Kingdom System)</div>
+
+  <div class="intro-box">
+    سائنسدان رابرٹ وہٹیکر (Robert Whittaker) نے 1969 میں جانداروں کو پانچ مملکتوں میں تقسیم کیا۔ تقسیم کی بنیاد: خلیاتی ساخت، خوراک حاصل کرنے کا طریقہ اور جسمانی تنظیم۔
+  </div>
+
+  <!-- Kingdom 1 -->
+  <div class="kingdom-card k1">
+    <div class="k-header">
+      <span class="k-emoji">🦠</span>
+      <span>۱. مملکت مونیرا</span>
+      <span class="k-num">Kingdom Monera</span>
+    </div>
+    <ul class="kinfo-list">
+      <li><span class="li-label">خلیاتی ساخت:</span> پروکیریوٹک — واضح مرکزہ (Nucleus) نہیں ہوتا</li>
+      <li><span class="li-label">تعداد:</span> سب یک خلیاتی (Unicellular)</li>
+      <li><span class="li-label">خوراک:</span> کچھ خود بناتے ہیں (Autotrophic)، کچھ دوسروں پر منحصر (Heterotrophic)</li>
+      <li><span class="li-label">مثالیں:</span> <span class="tag">بیکٹیریا</span> <span class="tag">سائنو بیکٹیریا</span> <span class="tag">Blue-green Algae</span></li>
+    </ul>
+  </div>
+
+  <!-- Kingdom 2 -->
+  <div class="kingdom-card k2">
+    <div class="k-header">
+      <span class="k-emoji">🔵</span>
+      <span>۲. مملکت پروٹسٹا</span>
+      <span class="k-num">Kingdom Protista</span>
+    </div>
+    <ul class="kinfo-list">
+      <li><span class="li-label">خلیاتی ساخت:</span> یوکیریوٹک — واضح مرکزہ اور جھلی دار اجسام موجود</li>
+      <li><span class="li-label">تعداد:</span> زیادہ تر یک خلیاتی، کچھ سادہ کثیر خلیاتی بھی</li>
+      <li><span class="li-label">خصوصیت:</span> کچھ پودوں جیسے، کچھ جانوروں جیسے، کچھ فنجائی جیسے</li>
+      <li><span class="li-label">مثالیں:</span> <span class="tag">امیبا</span> <span class="tag">پیرامیشیم</span> <span class="tag">یوجلینا</span> <span class="tag">ایلجی</span></li>
+    </ul>
+  </div>
+
+  <!-- Kingdom 3 -->
+  <div class="kingdom-card k3">
+    <div class="k-header">
+      <span class="k-emoji">🍄</span>
+      <span>۳. مملکت فنجائی</span>
+      <span class="k-num">Kingdom Fungi</span>
+    </div>
+    <ul class="kinfo-list">
+      <li><span class="li-label">خلیاتی ساخت:</span> یوکیریوٹک — خلیاتی دیوار کائٹن (Chitin) کی بنی ہوتی ہے</li>
+      <li><span class="li-label">خوراک:</span> مردہ/گلنے سڑنے والے مادوں سے اینزائمز سے خوراک جذب کرتے ہیں (Saprophytes)</li>
+      <li><span class="li-label">تعداد:</span> زیادہ تر کثیر خلیاتی، سوائے ایسٹ (Yeast) کے جو یک خلیاتی ہے</li>
+      <li><span class="li-label">مثالیں:</span> <span class="tag">مشروم</span> <span class="tag">ایسٹ</span> <span class="tag">مائیکر / Mould</span></li>
+    </ul>
+  </div>
+
+  <!-- Kingdom 4 -->
+  <div class="kingdom-card k4">
+    <div class="k-header">
+      <span class="k-emoji">🌿</span>
+      <span>۴. مملکت پلانٹی (پودے)</span>
+      <span class="k-num">Kingdom Plantae</span>
+    </div>
+    <ul class="kinfo-list">
+      <li><span class="li-label">خلیاتی ساخت:</span> یوکیریوٹک، کثیر خلیاتی — سیلیلوز کی خلیاتی دیوار (Cell Wall)</li>
+      <li><span class="li-label">خوراک:</span> خود خور (Autotrophic) — کلوروفل سے ضیائی تالیف (Photosynthesis)</li>
+      <li><span class="li-label">حرکت:</span> ایک جگہ سے نہیں ہلتے (Stationary)</li>
+      <li><span class="li-label">مثالیں:</span> <span class="tag">کائی / Mosses</span> <span class="tag">فرنز</span> <span class="tag">پھول دار درخت</span></li>
+    </ul>
+  </div>
+
+  <!-- Kingdom 5 -->
+  <div class="kingdom-card k5">
+    <div class="k-header">
+      <span class="k-emoji">🦁</span>
+      <span>۵. مملکت اینی میلیا (جانور)</span>
+      <span class="k-num">Kingdom Animalia</span>
+    </div>
+    <ul class="kinfo-list">
+      <li><span class="li-label">خلیاتی ساخت:</span> یوکیریوٹک، کثیر خلیاتی — خلیاتی دیوار نہیں ہوتی</li>
+      <li><span class="li-label">خوراک:</span> غیر خور (Heterotrophic) — خوراک نگل کر حاصل کرتے ہیں</li>
+      <li><span class="li-label">حرکت:</span> زیادہ تر خود چل پھر سکتے ہیں (Locomotion)</li>
+      <li><span class="li-label">حسی نظام:</span> نروس سسٹم اور حسی اعضاء موجود ہوتے ہیں</li>
+      <li><span class="li-label">مثالیں:</span> <span class="tag">کیڑے مکوڑے</span> <span class="tag">مچھلیاں</span> <span class="tag">پرندے</span> <span class="tag">انسان</span></li>
+    </ul>
+  </div>
+
+  <!-- ====== SECTION 4: PLANT CLASSIFICATION ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۴. نباتات کی درجہ بندی (Classification of Plants)</div>
+
+  <div class="intro-box">
+    پودوں کو ان کی ساخت، نشوونما اور افزائشِ نسل کی بنیاد پر گروہوں میں تقسیم کیا جاتا ہے۔
+  </div>
+
+  <div class="two-group">
+    <div class="tg-box tg1">
+      <div class="tg-title">🌑 غیر پھول دار پودے</div>
+      Non-flowering / Cryptogams
+      <br>بیج اور پھول نہیں بنتے
+      <br><small>الجی، برائیوفائٹس، ٹیرائیڈوفائٹس</small>
+    </div>
+    <div class="tg-box tg2">
+      <div class="tg-title">🌸 پھول دار / بیج دار پودے</div>
+      Seed Plants / Phanerogams
+      <br>بیج بنتے ہیں
+      <br><small>جمنو اسپرم، اینجیو اسپرم</small>
+    </div>
+  </div>
+
+  <!-- Algae -->
+  <div class="plant-group pg1">
+    <div class="pg-title">🌊 ۱. الجی (Algae)</div>
+    <ul class="pg-list">
+      <li><span class="label">سادہ ترین گروہ:</span> پودوں کا سب سے قدیم گروہ — پانی یا نم جگہوں پر ملتے ہیں</li>
+      <li><span class="label">ساخت:</span> جڑ، تنا، پتے الگ نہیں — ایسے جسم کو تھالس (Thallus) کہتے ہیں</li>
+      <li><span class="label">خوراک:</span> کلوروفل سے ضیائی تالیف کرتے ہیں</li>
+      <li><span class="label">افزائش:</span> جنسی اور غیر جنسی دونوں طریقوں سے</li>
+      <li><span class="label">مثالیں:</span> <span class="tag">سپائروگیرہ</span> <span class="tag">کلمائیڈوموناس</span> <span class="tag">سمندری گھاس</span></li>
+    </ul>
+  </div>
+
+  <!-- Bryophytes -->
+  <div class="plant-group pg2">
+    <div class="pg-title">🌱 ۲. برائیو فائٹس (Bryophytes)</div>
+    <ul class="pg-list">
+      <li><span class="label">لقب:</span> "پودوں کی دنیا کا جل تھلیا" — زمین پر رہتے ہیں لیکن پانی کے بغیر افزائش نہیں</li>
+      <li><span class="label">ساخت:</span> حقیقی جڑ، تنا، پتے نہیں — جڑوں کی جگہ رائیزوئڈز (Rhizoids)</li>
+      <li><span class="label">عروقی نظام:</span> زائیلم اور فلوئم نہیں ہوتے</li>
+      <li><span class="label">حجم:</span> چھوٹے سائز — نم اور سایہ دار جگہوں پر قالین کی طرح</li>
+      <li><span class="label">مثالیں:</span> <span class="tag">موسز</span> <span class="tag">لیور ورٹس</span></li>
+    </ul>
+  </div>
+
+  <!-- Pteridophytes -->
+  <div class="plant-group pg3">
+    <div class="pg-title">🌿 ۳. ٹیرائیڈو فائٹس (Pteridophytes)</div>
+    <ul class="pg-list">
+      <li><span class="label">خاصیت:</span> زمین پر اگنے والے پہلے عروقی پودے (Vascular System موجود)</li>
+      <li><span class="label">ساخت:</span> حقیقی جڑ، تنا اور پتے موجود ہوتے ہیں</li>
+      <li><span class="label">نالیاں:</span> زائیلم اور فلوئم — پانی اور غذا تمام حصوں تک پہنچاتے ہیں</li>
+      <li><span class="label">بیج:</span> بیج یا پھول نہیں — افزائش سپورز (Spores) سے ہوتی ہے</li>
+      <li><span class="label">مثالیں:</span> <span class="tag">فرنز</span> <span class="tag">ہارس ٹیل</span></li>
+    </ul>
+  </div>
+
+  <!-- Gymnosperms -->
+  <div class="plant-group pg4">
+    <div class="pg-title">🌲 ۴. جمنو اسپرم (Gymnosperms) — عریاں بیج والے پودے</div>
+    <ul class="pg-list">
+      <li><span class="label">معنی:</span> "Naked Seed" — بیج کھلے ہوتے ہیں، پھل میں بند نہیں</li>
+      <li><span class="label">پھول/پھل:</span> سچے پھول اور پھل نہیں بنتے</li>
+      <li><span class="label">مخروط:</span> افزائش مخروطی ساختوں (Cones) سے — نر اور مادہ کونز الگ</li>
+      <li><span class="label">پتے:</span> سوئی نما (Needle-like) — برف اور سخت موسم کو برداشت کرتے ہیں</li>
+      <li><span class="label">مثالیں:</span> <span class="tag">صنوبر (Pine)</span> <span class="tag">سائیکاس</span> <span class="tag">دیودار (Cedar)</span></li>
+    </ul>
+  </div>
+
+  <!-- Angiosperms -->
+  <div class="plant-group pg5">
+    <div class="pg-title">🌸 ۵. اینجیو اسپرم (Angiosperms) — پھول دار پودے</div>
+    <ul class="pg-list">
+      <li><span class="label">سب سے بڑا گروہ:</span> پودوں کی دنیا کا سب سے وسیع، جدید اور کثیر گروہ</li>
+      <li><span class="label">بیج:</span> پھل کے اندر محفوظ بیج ہوتے ہیں</li>
+      <li><span class="label">پھول:</span> افزائشی اعضاء — پھول سے پھل اور بیج بنتے ہیں</li>
+      <li><span class="label">مثالیں:</span> <span class="tag">گلاب</span> <span class="tag">آم</span> <span class="tag">گندم</span> <span class="tag">سورج مکھی</span></li>
+    </ul>
+
+    <div style="margin-top:12px;">
+      <div class="subsection-title" style="margin:10px 0 8px; font-size:0.95rem;">اینجیو اسپرم کی دو اقسام — دالوں کی تعداد کی بنیاد پر</div>
+      <div class="angio-split">
+        <div class="angio-card angio1">
+          <span class="ac-emoji">🌾</span>
+          <div class="ac-title">مونوکوٹ (Monocots)</div>
+          <div class="ac-body">بیج میں ایک دال ہوتی ہے<br><span class="tag">گندم</span> <span class="tag">چاول</span> <span class="tag">مکئی</span></div>
+        </div>
+        <div class="angio-card angio2">
+          <span class="ac-emoji">🫘</span>
+          <div class="ac-title">ڈائی کوٹ (Dicots)</div>
+          <div class="ac-body">بیج میں دو دالیں ہوتی ہیں<br><span class="tag">آم</span> <span class="tag">مٹر</span> <span class="tag">گلاب</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 5: PLANT HABITS ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۵. نباتات کی عادات / ساخت (Habit of Plants)</div>
+
+  <div class="habit-grid">
+    <div class="habit-card hc1">
+      <span class="hc-emoji">🌿</span>
+      <div class="hc-title">بوٹی (Herb)</div>
+      <div class="hc-sub">چھوٹے، نرم اور ہرے تنے والے پودے</div>
+      <span class="hc-ex">دھنیا، پودینہ، گندم</span>
+    </div>
+
+    <div class="habit-card hc2">
+      <span class="hc-emoji">🌹</span>
+      <div class="hc-title">جھاڑی (Shrub)</div>
+      <div class="hc-sub">درمیانے لکڑی دار پودے — نیچے سے کئی شاخیں</div>
+      <span class="hc-ex">گلاب، چمیلی، لیموں</span>
+    </div>
+
+    <div class="habit-card hc3">
+      <span class="hc-emoji">🍇</span>
+      <div class="hc-title">بیل / چڑھنے والے (Climbers)</div>
+      <div class="hc-sub">کمزور تنا — سہارے پر چڑھتے یا زمین پر پھیلتے ہیں</div>
+      <span class="hc-ex">انگور، مٹر، منی پلانٹ</span>
+    </div>
+
+    <div class="habit-card hc4">
+      <span class="hc-emoji">🌳</span>
+      <div class="hc-title">درخت (Tree)</div>
+      <div class="hc-sub">بڑے، اونچے، مضبوط — ایک مرکزی بڑا تنا</div>
+      <span class="hc-ex">عام، نیم، پیپل</span>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 6: HABITAT ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۶. جائے وقوع / مسکن (Habitat of Plants)</div>
+
+  <div class="habitat-row">
+    <div class="habitat-card hbt1">
+      <span class="hbt-emoji">💧</span>
+      <div class="hbt-title">آبی پودے (Hydrophytes)</div>
+      <div class="hbt-ex">پانی کے اندر یا سطح پر اگتے ہیں<br><span class="tag">کنول</span> <span class="tag">ہائیڈریلا</span></div>
+    </div>
+    <div class="habitat-card hbt2">
+      <span class="hbt-emoji">🌍</span>
+      <div class="hbt-title">زمینی پودے (Terrestrial)</div>
+      <div class="hbt-ex">مٹی پر اگتے ہیں<br><span class="tag">شیشم</span> <span class="tag">کھجور</span> <span class="tag">گلاب</span></div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 7: LIFE CYCLE ====== -->
+  <div class="divider"></div>
+  <div class="section-title">۷. دورِ حیات کی بنیاد پر درجہ بندی (Life Cycle)</div>
+
+  <div class="lifecycle-row">
+    <div class="lc-card lc1">
+      <span class="lc-emoji">🌾</span>
+      <div class="lc-title">ایک سالہ (Annuals)</div>
+      <div class="lc-years">مکمل دور حیات ایک موسم یا ایک سال میں</div>
+      <span class="lc-ex">گندم، چاول، سورج مکھی</span>
+    </div>
+
+    <div class="lc-card lc2">
+      <span class="lc-emoji">🥕</span>
+      <div class="lc-title">دو سالہ (Biennials)</div>
+      <div class="lc-years">پہلے سال بڑھوتری — دوسرے سال پھول/بیج</div>
+      <span class="lc-ex">گاجر، مولی، شلجم</span>
+    </div>
+
+    <div class="lc-card lc3">
+      <span class="lc-emoji">🌳</span>
+      <div class="lc-title">سدا بہار (Perennials)</div>
+      <div class="lc-years">دو سال سے زیادہ — بار بار پھول/پھل دیتے ہیں</div>
+      <span class="lc-ex">عام، پیپل، سیب</span>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
