@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادویہ مفردہ - آسان فہم و حفظ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --bg-card2: #F8F5EF;
+      --text-primary: #1A202C;
+      --text-secondary: #4A5568;
+      --text-light: #718096;
+      --header-bg: #2C3A52;
+      --header-accent: #C9956A;
+      --accent-amber: #C9956A;
+      --accent-teal: #2D7D7A;
+      --accent-teal-light: #E0F2F1;
+      --border-color: #E2D9CC;
+      --tag-warm: #FFF3E0;
+      --tag-warm-text: #7C4D00;
+      --tag-warm-border: #FFCC80;
+      --tag-cool: #E3F2FD;
+      --tag-cool-text: #0D47A1;
+      --tag-cool-border: #90CAF9;
+      --tag-mixed: #F3E5F5;
+      --tag-mixed-text: #4A148C;
+      --tag-mixed-border: #CE93D8;
+      --tag-harm: #FFEBEE;
+      --tag-harm-text: #B71C1C;
+      --tag-harm-border: #EF9A9A;
+      --tag-action: #E8F5E9;
+      --tag-action-text: #1B5E20;
+      --tag-action-border: #A5D6A7;
+      --table-header: #3D4F6B;
+      --table-row-alt: #F5F0E8;
+      --shadow: 0 4px 16px rgba(44,58,82,0.08);
+      --shadow-hover: 0 8px 28px rgba(44,58,82,0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaliq', 'Urdu Typesetting', Tahoma, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 2.1;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, #2C3A52 0%, #3D4F6B 60%, #4A5E7A 100%);
+      color: #fff;
+      padding: 26px 20px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-amber);
+      position: relative;
+    }
+    .header-inner { position: relative; z-index: 1; }
+    .header-emoji { font-size: 2.2rem; display: block; margin-bottom: 4px; }
+    .header-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .header-subtitle {
+      font-size: 1.1rem;
+      color: var(--accent-amber);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(201,149,106,0.22);
+      border: 1px solid rgba(201,149,106,0.45);
+      color: #FFE0B2;
+      font-size: 0.85rem;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      border-right: 5px solid var(--accent-amber);
+      padding-right: 14px;
+      margin: 32px 0 18px;
+      line-height: 1.9;
+    }
+
+    /* ===== STATS ===== */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0 28px;
+      justify-content: center;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      flex: 1;
+      min-width: 130px;
+    }
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      display: block;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.8; }
+
+    /* ===== TABLE STYLING ===== */
+    .table-section { margin-bottom: 36px; }
+    .scroll-hint {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      text-align: left;
+      margin-bottom: 8px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 1200px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--bg-card);
+    }
+    .compare-table thead tr th {
+      background: var(--table-header);
+      color: #fff;
+      padding: 12px 10px;
+      text-align: right;
+      font-weight: 600;
+      border-left: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+      line-height: 2;
+      vertical-align: middle;
+      font-size: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .compare-table thead tr th:first-child {
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      background: #2C3A52;
+      min-width: 120px;
+    }
+    .compare-table tbody tr td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid #EDE8DF;
+      vertical-align: top;
+      line-height: 2;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+    .compare-table tbody tr:nth-child(even) td { background: var(--table-row-alt); }
+    .compare-table tbody tr:hover td { background: #EEF2F8; }
+    .compare-table tbody tr td:first-child {
+      position: sticky;
+      right: 0;
+      background: #F0EDE6;
+      font-weight: 600;
+      color: var(--header-bg);
+      z-index: 1;
+      min-width: 120px;
+      border-right: 3px solid var(--accent-amber);
+    }
+    .compare-table tbody tr:nth-child(even) td:first-child { background: #E8E3D8; }
+
+    /* Mizaj Badges */
+    .mzj-warm { background: var(--tag-warm); color: var(--tag-warm-text); border: 1px solid var(--tag-warm-border); padding: 2px 8px; border-radius: 12px; display: inline-block; font-size: 0.78rem; white-space: nowrap; }
+    .mzj-cool { background: var(--tag-cool); color: var(--tag-cool-text); border: 1px solid var(--tag-cool-border); padding: 2px 8px; border-radius: 12px; display: inline-block; font-size: 0.78rem; white-space: nowrap; }
+    .mzj-mixed { background: var(--tag-mixed); color: var(--tag-mixed-text); border: 1px solid var(--tag-mixed-border); padding: 2px 8px; border-radius: 12px; display: inline-block; font-size: 0.78rem; white-space: nowrap; }
+
+    /* Harm Tag */
+    .harm-tag {
+      display: inline-block;
+      background: var(--tag-harm);
+      color: var(--tag-harm-text);
+      border: 1px solid var(--tag-harm-border);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 2;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-wrap {
+      margin: 20px 0 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .search-input {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 9px 18px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 24px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      outline: none;
+      width: 100%;
+      max-width: 360px;
+      direction: rtl;
+      text-align: right;
+      transition: border-color 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .search-input:focus { border-color: var(--accent-teal); }
+    .search-input::placeholder { color: var(--text-light); }
+
+    /* ===== CARDS GRID ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding-bottom: 32px;
+    }
+    @media (min-width: 820px) {
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .drug-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.22s;
+      display: flex;
+      flex-direction: column;
+    }
+    .drug-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #2C3A52, #3D4F6B);
+      padding: 16px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-num {
+      background: var(--accent-amber);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    .card-title-wrap { flex: 1; text-align: right; }
+    .card-drug-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.6;
+    }
+    .card-eng-name {
+      font-size: 0.83rem;
+      color: var(--accent-amber);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .card-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+
+    .prop-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px dashed #EDE8DF;
+    }
+    .prop-row:last-of-type { border-bottom: none; }
+    .prop-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      background: var(--accent-teal-light);
+      padding: 3px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 2;
+      text-align: center;
+      min-width: 82px;
+    }
+    .prop-value {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      flex: 1;
+      text-align: right;
+      line-height: 2.1;
+    }
+
+    /* Mizaj Badges */
+    .badge-warm {
+      display: inline-block;
+      background: var(--tag-warm);
+      color: var(--tag-warm-text);
+      border: 1px solid var(--tag-warm-border);
+      padding: 2px 12px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      line-height: 2;
+    }
+    .badge-cool {
+      display: inline-block;
+      background: var(--tag-cool);
+      color: var(--tag-cool-text);
+      border: 1px solid var(--tag-cool-border);
+      padding: 2px 12px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      line-height: 2;
+    }
+    .badge-mixed {
+      display: inline-block;
+      background: var(--tag-mixed);
+      color: var(--tag-mixed-text);
+      border: 1px solid var(--tag-mixed-border);
+      padding: 2px 12px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      line-height: 2;
+    }
+
+    /* Mnemonic Box - Narrative Story Style */
+    .mnemonic-box {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FFF8EA 100%);
+      border: 1.5px solid #E6B87D;
+      border-right: 5px solid #C9956A;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(201,149,106,0.1);
+    }
+    .story-header {
+      font-size: 0.88rem;
+      color: #7C4D00;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 2;
+      border-bottom: 1px dashed #E6C898;
+      padding-bottom: 4px;
+    }
+    .story-header::before {
+      content: '📖';
+      font-size: 1.1rem;
+    }
+    .story-text {
+      font-size: 0.86rem;
+      color: #4A3319;
+      line-height: 2.2;
+      text-align: justify;
+    }
+    .story-highlight {
+      background: rgba(201,149,106,0.22);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #5D2E0C;
+    }
+
+    /* Action tags */
+    .action-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+    .a-tag {
+      display: inline-block;
+      background: var(--tag-action);
+      color: var(--tag-action-text);
+      border: 1px solid var(--tag-action-border);
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 2;
+    }
+
+    /* Dosage badge */
+    .dosage-badge {
+      display: inline-block;
+      background: #EDE7F6;
+      color: #4527A0;
+      border: 1px solid #B39DDB;
+      padding: 2px 12px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      line-height: 2;
+    }
+
+    /* Constituents */
+    .chem-tag {
+      display: inline-block;
+      background: #E8EAF6;
+      color: #283593;
+      border: 1px solid #9FA8DA;
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      direction: ltr;
+      line-height: 2;
+      margin: 2px;
+    }
+
+    /* ===== MOBILE TABLE CARDS ===== */
+    .mobile-table-cards { display: none; }
+    @media (max-width: 720px) {
+      .table-scroll-wrap { display: none; }
+      .mobile-table-cards { display: block; }
+    }
+
+    .mob-drug-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .mob-drug-header {
+      background: var(--table-header);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mob-drug-eng { font-size: 0.75rem; color: var(--accent-amber); font-family: 'Segoe UI', sans-serif; direction: ltr; }
+    .mob-drug-body { padding: 12px 16px; }
+    .mob-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px dashed #EDE8DF;
+      gap: 10px;
+    }
+    .mob-row:last-child { border-bottom: none; }
+    .mob-label { font-size: 0.76rem; color: var(--accent-teal); font-weight: 600; flex-shrink: 0; min-width: 72px; text-align: left; line-height: 2; }
+    .mob-val { font-size: 0.84rem; color: var(--text-primary); flex: 1; text-align: right; line-height: 2; }
+
+    .section-divider {
+      border: none;
+      border-top: 2px dashed var(--border-color);
+      margin: 32px 0;
+    }
+
+    .no-result {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+      font-size: 1rem;
+      display: none;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 40px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    @media (max-width: 480px) {
+      .header-title { font-size: 1.4rem; }
+      .card-drug-name { font-size: 1.2rem; }
+      .card-body { padding: 14px 14px; }
+      .prop-label { min-width: 68px; font-size: 0.72rem; }
+      .prop-value { font-size: 0.84rem; }
+      .story-text { font-size: 0.83rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <span class="header-emoji">🌿</span>
+    <div class="header-title">مفردات</div>
+    <div class="header-subtitle">ادویہ مفردہ - آسان فہم و حفظ</div>
+    <div class="header-badge">طبِ یونانی · سریع مراجعت · حفظِ قوی</div>
+  </div>
+</header>
+
+<div class="main-container">
+
+  <!-- ===== QUICK STATS ===== -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num">16</span>
+      <div class="stat-label">مجموعی ادویہ</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">9</span>
+      <div class="stat-label">گرم و خشک</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">4</span>
+      <div class="stat-label">سرد مزاج</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">3</span>
+      <div class="stat-label">متنوع مزاج</div>
+    </div>
+  </div>
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <div class="table-section">
+    <div class="section-title">📊 تقابلی جدول — تمام ادویہ بہ یک نظر</div>
+    <div class="scroll-hint">بائیں جانب سکرول کریں (Swipe Left)</div>
+
+    <!-- Desktop Table -->
+    <div class="table-scroll-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>دوا / نام</th>
+            <th>انگریزی نام</th>
+            <th>مترادف نام</th>
+            <th>مزاج</th>
+            <th>جز مستعمل</th>
+            <th>نفع خاص</th>
+            <th>مضر</th>
+            <th>مصلح</th>
+            <th>بدل</th>
+            <th>افعال (مختصر)</th>
+            <th>استعمال (مختصر)</th>
+            <th>مشہور مرکبات</th>
+            <th>جوہر موجود</th>
+            <th>مقدار خوراک</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ابہل</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Juniper Berry / Savin Berry</td>
+            <td>حب العرعر، تخمِ رہل، بوبیر، ہپوشا، آہوبیر</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>پھل (پوست و تخم)</td>
+            <td>مدرِ بول و حیض</td>
+            <td><span class="harm-tag">مسقطِ جنین</span></td>
+            <td>شہد، روغنِ زرد</td>
+            <td>برگِ سداب</td>
+            <td>محلل، مجفف، مفتح، مدرِ قوی</td>
+            <td>اورام، فالج، امراضِ گردہ و مثانہ</td>
+            <td>معجون مسکن وجع الرحم، شربت مدر طمث</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Juniperine، روغن، Glucose</td>
+            <td>3 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>اتیس</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Indian Atees / Atis Root</td>
+            <td>شرنگی، اتی وشا، اتی وِدیام</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>جڑ</td>
+            <td>دافعِ حمیاتِ نائبہ</td>
+            <td><span class="harm-tag">معدہ کے لیے مضر</span></td>
+            <td>اشیائے سرد و تر</td>
+            <td>افسنتین، اجوائن خراسانی</td>
+            <td>قابض، حابس نزف الدم، دافع حمیٰ</td>
+            <td>اسہال، پیچش، بواسیر، نوبتی بخار</td>
+            <td>معجون جوگراج گوگل، معجون بواسیر</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Atisine، Aconitic acid</td>
+            <td>1 ماشہ تک</td>
+          </tr>
+          <tr>
+            <td>ازاراقی</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Nux-vomica / Poison nut</td>
+            <td>کچلہ، حب الغراب، قاتل الکلب، فلس ماہی</td>
+            <td><span class="mzj-warm">گرم خشک درجہ III</span></td>
+            <td>بیج (تخم)</td>
+            <td>مقوی و محرک اعصاب</td>
+            <td><span class="harm-tag">تشنج، اختلاطِ عقل، آبلے</span></td>
+            <td>شکر، لعابات، روغنیات</td>
+            <td>بھلاواں</td>
+            <td>مقوی اعصاب، مصفی خون</td>
+            <td>فالج، لقوہ، ضعفِ باہ، قبض، سرفہ</td>
+            <td>حب اذاراقی، معجون اذاراقی</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Strychnine، Brucine</td>
+            <td>½ تا 2 رتی</td>
+          </tr>
+          <tr>
+            <td>اڑوسہ</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Adhatoda / Malabar nut</td>
+            <td>بانسہ، حشيشتہ السعال، واسک، بسونٹا</td>
+            <td><span class="mzj-warm">گرم خشک درجہ I</span></td>
+            <td>برگ، جڑ کی چھال، پھول</td>
+            <td>کھانسی و دمہ میں مفید</td>
+            <td><span class="harm-tag">گرم مزاج کو مضر</span></td>
+            <td>فلفل سیاہ، شہد</td>
+            <td>اصل السوس</td>
+            <td>مخرج بلغم، قاتل کرم، مصفی خون</td>
+            <td>دمہ، کھانسی، سل، جذام، رعاف</td>
+            <td>شربت اعجاز، شربت صدر</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Vasicine، Vasicinine، Adhatodine</td>
+            <td>سفوف 2-3 ماشہ؛ جوشاندہ 5م-1تولہ</td>
+          </tr>
+          <tr>
+            <td>اسپند</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Syrian rue</td>
+            <td>حرمل، اسبند، حرمرو</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>بیج (تخم)</td>
+            <td>امراضِ باردہ (فالج، لقوہ، عرق النساء)</td>
+            <td><span class="harm-tag">مصدع، مکرب</span></td>
+            <td>سکنجبین، ترش چیزیں</td>
+            <td>تخم سداب، اجوائن، مولی</td>
+            <td>مقوی باہ، مسہل، مدر بول و حیض</td>
+            <td>فالج، دمہ، نسیان، صرع، گھٹیا</td>
+            <td>معجون اسپند سوختی، حب اسپند</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Harmaline، Harmalol، Harmine</td>
+            <td>3 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>اسپغول</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Ispaghula / Spogel seed</td>
+            <td>بزرقطونہ، اسبغول، اسپنگو</td>
+            <td><span class="mzj-cool">سرد تر درجہ I</span></td>
+            <td>بیج اور چھلکا (سبوس)</td>
+            <td>دافعِ زحیر، مسکن حرارت و عطش</td>
+            <td><span class="harm-tag">ضعف اعصاب، مزیل اشتہاء</span></td>
+            <td>شہد</td>
+            <td>بہی دانہ، تخم کنوچہ</td>
+            <td>ملین، مسکن عطش، محلل اورام</td>
+            <td>پیچش، قبض، خشک کھانسی، سوزاک</td>
+            <td>سفوف طین، قرص طباشیر کافوری</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Mucilage (لعاب)</td>
+            <td>3 تا 9 ماشہ</td>
+          </tr>
+          <tr>
+            <td>اسگندھ</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Winter Cherry Root</td>
+            <td>اشوگندھا، کاکنج ہندی، بہمن بری، آسوندھا</td>
+            <td><span class="mzj-warm">گرم خشک درجہ III</span></td>
+            <td>جڑ اور تازہ پتے</td>
+            <td>مقوی باہ اور دردِ کمر</td>
+            <td><span class="harm-tag">گرم مزاج کو مضر</span></td>
+            <td>کتیرا، گوند</td>
+            <td>بہمن سفید</td>
+            <td>مبہی، مقوی باہ، محلل اورام</td>
+            <td>تقویت باہ، جریان، وجع المفاصل</td>
+            <td>حب اسگندھ، معجون مقوی رحم</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Somniferine، روغن، الکوحل</td>
+            <td>3 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>اسرول</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Rauwolfia</td>
+            <td>سرپ گندھا، پاگل بوٹی، چھوٹی چندن، چھولو چاند</td>
+            <td><span class="mzj-cool">سرد خشک درجہ III</span></td>
+            <td>جڑ</td>
+            <td>بے خوابی، ہائی بلڈ پریشر</td>
+            <td><span class="harm-tag">قے، غذائی نالی خراش</span></td>
+            <td>فلفل سیاہ</td>
+            <td>—</td>
+            <td>مسکن، منوم، تریاق سموم، مصفی خون</td>
+            <td>جنون، صرع، ہائی BP، اختناق الرحم</td>
+            <td>قرص دواء الشفاء، اکسیر شفاء</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Reserpine، Ajmaline، Yohimbine</td>
+            <td>4 رتی تا 1 ماشہ</td>
+          </tr>
+          <tr>
+            <td>افتیمون</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Dodder / Air Creeper</td>
+            <td>امرلتہ، امربیل، آکاش بیل، درخت پیچاں</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>مکمل بیل / پودا</td>
+            <td>مسہلِ سوداء</td>
+            <td><span class="harm-tag">ریہ (پھیپھڑوں) کے لیے مضر</span></td>
+            <td>کاسنی</td>
+            <td>تربد، حاشا</td>
+            <td>مسہل، قاتل کرم، مقوی جگر</td>
+            <td>جنون، مالیخولیا، صرع، یرقان</td>
+            <td>معجون نجاح، شربت دینار</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Cuscutin</td>
+            <td>3 تا 7 ماشہ</td>
+          </tr>
+          <tr>
+            <td>افسنتین</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Wormwood / Absinth</td>
+            <td>خُترق، مردہ موی، ستارہ، ناگ دمنی</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>مکمل بوٹی / پتے و پھول</td>
+            <td>نافع حمیاتِ مرکبہ و بلغمیہ</td>
+            <td><span class="harm-tag">صداع پیدا کرتی ہے</span></td>
+            <td>شربت انار، انیسون</td>
+            <td>اسارون، گل غافت</td>
+            <td>محلل، مقوی معدہ، دافع حمیات</td>
+            <td>ورم جگر، استسقاء، فالج، لقوہ</td>
+            <td>عرق افسنتین، اطریفل دیدان</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Absinthol، Absinthin</td>
+            <td>2 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>آملہ</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Indian Gooseberry</td>
+            <td>آملج، آنولاں، آملک، شری پھل، امرت پھل</td>
+            <td><span class="mzj-cool">سرد I، خشک II</span></td>
+            <td>پھل کا پوست</td>
+            <td>حابس اسہال، مقوی معدہ</td>
+            <td><span class="harm-tag">قبض، قولنج</span></td>
+            <td>روغن بادام، شکر</td>
+            <td>بہلیلہ کابلی</td>
+            <td>مقوی اعضاء، قابض، مقوی چشم</td>
+            <td>ضعف حافظہ، خفقان، اسہال، بال سیاہ</td>
+            <td>مربہ آملہ، جوارش آملہ، اطریفلات</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Vitamin-C، Gallic Acid، Tannin</td>
+            <td>3 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>انجبار</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Bistorta Root</td>
+            <td>بیخ انگبار، انجبار</td>
+            <td><span class="mzj-cool">سرد خشک درجہ اول</span></td>
+            <td>جڑ اور جڑ کا چھلکا</td>
+            <td>خونی دست، زحیر دموی</td>
+            <td><span class="harm-tag">سرد مزاج کو مضر</span></td>
+            <td>زنجبیل، شہد</td>
+            <td>حب الآس</td>
+            <td>قابض، حابس الدم، مقوی معدہ</td>
+            <td>اسہال دموی، بول الدم، مرض سل</td>
+            <td>شربت انجبار، سفوف استحاضہ</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Tannic Acid، Gallic Acid، Albumin</td>
+            <td>3 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>انجیر</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Fig Tree</td>
+            <td>تین، انجیرا، سیمایتی</td>
+            <td><span class="mzj-warm">گرم I، تر II</span></td>
+            <td>پھل</td>
+            <td>ظہورِ دانے جدری و موتی جھرہ</td>
+            <td><span class="harm-tag">معدہ و جگر کے لیے مضر</span></td>
+            <td>سکنجبین، انیسون، اخروٹ</td>
+            <td>مویز منقیٰ، مغز چلغوزہ</td>
+            <td>ملین، منفث بلغم، مدر بول</td>
+            <td>قبض، دمہ، جدری، سدد جگر</td>
+            <td>معجون انجیر، لعوق سپستاں</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Vit. A,B,C,D، Calcium، Phosphorus</td>
+            <td>2 تا 3 عدد</td>
+          </tr>
+          <tr>
+            <td>انیسون</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Anise / Aniseed</td>
+            <td>کمون حلو، بادیان رومی، ولایتی سونف</td>
+            <td><span class="mzj-warm">گرم خشک درجہ II</span></td>
+            <td>بیج (تخم)</td>
+            <td>کاسرِ ریاح</td>
+            <td><span class="harm-tag">دردِ سر</span></td>
+            <td>سکنجبین</td>
+            <td>بادیان، تخم شبث</td>
+            <td>مفتح، کاسر ریاح، مدر بول و شیر</td>
+            <td>درد شکم، دمہ، گردہ و مثانہ سدد</td>
+            <td>جوارش عود شیریں، حب شبیار</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Anethole (80-90%)</td>
+            <td>2 تا 5 ماشہ</td>
+          </tr>
+          <tr>
+            <td>آلوبالو</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Sour Cherry / Tart Cherry</td>
+            <td>قراصیا، کیلاشی، گلاس، لچی</td>
+            <td><span class="mzj-mixed">شیریں: گرم تر؛ ترش: سرد خشک</span></td>
+            <td>پھل</td>
+            <td>مفتت حصاۃ، مدر بول و حیض</td>
+            <td><span class="harm-tag">معدہ کے لیے مضر</span></td>
+            <td>سکنجبین نعناعی، فلفل سیاہ</td>
+            <td>آلوبخارا، شفتالو ترش</td>
+            <td>ملین، مدر، مخرج سنگ گردہ</td>
+            <td>پتھری، قبض، ادرار حیض و بول</td>
+            <td>شربت آلوبالو</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Malic acid، معدنیات</td>
+            <td>2 تا 3 عدد</td>
+          </tr>
+          <tr>
+            <td>آلوبخارا</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Prunus / Common Plum</td>
+            <td>اجاص، آلوئے فرانسیسی، آرک، کومیلیا</td>
+            <td><span class="mzj-cool">سرد تر درجہ دوم</span></td>
+            <td>پھل</td>
+            <td>مسکنِ صفرا و جوشِ خون</td>
+            <td><span class="harm-tag">دماغ، اعصاب، معدہ کے لیے مضر</span></td>
+            <td>عناب، گلقند، مصطگی</td>
+            <td>املی</td>
+            <td>مسکن صفرا، ملین، دافع قے</td>
+            <td>صداع حار، تپ صفراوی، قبض</td>
+            <td>شربت آلوبخارا، زلال آلوبخارا</td>
+            <td style="direction:ltr;font-family:'Segoe UI',sans-serif;font-size:0.78rem;">Pectin، Fruit sugars، Organic acids</td>
+            <td>3-5 عدد (مسہل: 15-20 عدد)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Cards for Table -->
+    <div class="mobile-table-cards"></div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- ===== DETAILED CARDS ===== -->
+  <div class="section-title">📋 تفصیلی دوا کارڈز — مع جامع داستانوی نیما نکس (Memory Stories)</div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <input class="search-input" id="cardSearch" type="text" placeholder="دوا کا نام یا خصوصیت تلاش کریں..." oninput="filterCards(this.value)" />
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <!-- ======== CARD 1: ابہل ======== -->
+    <div class="drug-card" data-name="ابہل juniper berry savin">
+      <div class="card-header">
+        <div class="card-num">1</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">ابہل</div>
+          <div class="card-eng-name">Juniper Berry / Savin Berry</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: حب العرعر، ابہل | فارسی: تخمِ رہل | ہندی: بوبیر، ہوبیر | سنسکرت: ہپوشا | سندھی: آہوبیر</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">پھل (پوست و تخم)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مدرِ بول و حیض</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">مسقطِ جنین (جنین کو گرانے والا)</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">شہد اور روغنِ زرد</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">برگِ سداب</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">محللِ قوی</span>
+              <span class="a-tag">مجفف</span>
+              <span class="a-tag">ملطف</span>
+              <span class="a-tag">جالی</span>
+              <span class="a-tag">مفتح</span>
+              <span class="a-tag">خفیف قابض</span>
+              <span class="a-tag">مقوی معدہ</span>
+              <span class="a-tag">کاسرِ ریاح</span>
+              <span class="a-tag">مدرِ قوی</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">اورام میں ضماداً؛ آکلہ اور قروح میں طلاءً و ذروراً؛ فالج، استرخاء عصب، عسرِ تنفس، امراضِ معدہ، سنگرہنی، اسہال، استسقاء، امراضِ گردہ و مثانہ اور ادرارِ حیض و بول کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">معجونِ مسکنِ وجع الرحم، شربتِ مدرِ طمث، معجونِ مدرِ طمث، سفوفِ مویاء</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Juniperine</span>
+            <span class="chem-tag">روغن</span>
+            <span class="chem-tag">شکرِ انگوری</span>
+            <span class="chem-tag">رال</span>
+            <span class="chem-tag">شحم</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "ابہل کا پہاڑی کسان"</div>
+            <div class="story-text">
+              ایک کسان "ابہل" (Juniper Berry) کا <span class="story-highlight">پھل (پوست و بیج)</span> لے کر پہاڑ پر کھڑا ہے۔ وہ کہتا ہے: <span class="story-highlight">"اَب ہَل چلاؤ!"</span> تاکہ بند پانی (پیشاب) اور بند خون (حیض) کی نہریں کھل جائیں — یعنی <span class="story-highlight">نفع خاص: مدرِ بول و حیض</span>۔ پہاڑ کی گرم دھوپ کی وجہ سے اس کا مزاج <span class="story-highlight">گرم و خشک II</span> ہے۔ لیکن وہ حاملہ عورتوں کو خبردار کرتا ہے کہ *"خبردار! یہ ہل جنین کو گرائے گا!"* یعنی <span class="story-highlight">مضر: مسقطِ جنین</span>۔ اس خوف کو دور کرنے کے لیے وہ <span class="story-highlight">شہد اور زرد مکھن (روغنِ زرد)</span> ملاتا ہے (مصلح)۔ اگر ابہل نہ ملے تو وہ <span class="story-highlight">برگِ سداب</span> کا پتا استعمال کرتا ہے (بدل)۔ جوہر کا نام اس کے انگریزی نام سے ہی ہے: <span class="story-highlight">Juniperine</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 2: اتیس ======== -->
+    <div class="drug-card" data-name="اتیس indian atees atis root">
+      <div class="card-header">
+        <div class="card-num">2</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اتیس</div>
+          <div class="card-eng-name">Indian Atees / Atis Root</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">سنسکرت: شرنگی، اَتی وِشا | ہندی و عربی: اتیس | مراٹھی: اتی وش | کنڑ: اتی باجے | تامل: اتی وِدیام</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">جڑ (Atis Root)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">دافعِ حمیاتِ نائبہ (نوبتی بخاروں کو دور کرنے والی)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">معدہ کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">اشیائے سرد و تر</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">افسنتین اور اجوائن خراسانی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">قابض</span>
+              <span class="a-tag">حابسِ نزف الدم</span>
+              <span class="a-tag">دافعِ حمیاتِ نائبہ</span>
+              <span class="a-tag">نافع بواسیر</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">اسہال، پیچش، بواسیرِ خونی، کثرتِ طمث، نوبتی بخاروں، بچوں کے بخار، کھانسی، دمہ، کرمِ شکم، قے اور متلی کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">معجون جوگراج گوگل، معجون بواسیر، معجون مروح الارواح، سفوف حابس</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Atisine (اتیسین)</span>
+            <span class="chem-tag">Aconitic acid</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">1 ماشہ تک</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "اِتنا تیز (اتیس) بخار"</div>
+            <div class="story-text">
+              مریض چلاتا ہے: <span class="story-highlight">"اِتنا تیز (اتیس) بخار آ گیا!"</span> جو ہر دوسرے دن نوبت بنا کر آتا ہے۔ حکیم صاحب زمین سے <span class="story-highlight">جڑ</span> اکھاڑ کر <span class="story-highlight">1 ماشہ</span> دیتے ہیں کیونکہ یہ <span class="story-highlight">نوبتی بخار (دافعِ حمیاتِ نائبہ)</span> کو بھگا دیتی ہے۔ چونکہ اتیس کا مزاج <span class="story-highlight">گرم و خشک II</span> ہے، یہ معدے میں جلن پیدا کرتا ہے (<span class="story-highlight">معدہ کو مضر</span>)۔ اس لیے حکیم صاحب ساتھ ٹھنڈا پانی اور شربت یعنی <span class="story-highlight">اشیائے سرد و تر</span> بطور مصلح دیتے ہیں۔ بدل یاد رکھیں الف سے: <span class="story-highlight">اَفسنتین + اَجوائن خراسانی</span> (دونوں ا سے)۔ جوہر کا نام: <span class="story-highlight">Atisine</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 3: ازاراقی ======== -->
+    <div class="drug-card" data-name="ازاراقی کچلہ nux vomica poison nut">
+      <div class="card-header">
+        <div class="card-num">3</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">ازاراقی (کچلہ)</div>
+          <div class="card-eng-name">Nux-vomica / Poison nut / Dog poison</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">ہندی: کچلہ/کچلا | سنسکرت: وش شٹی | عربی: اذاراقی، حب الغراب، قاتل الکلب | فارسی: فلس ماہی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ سوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">بیج (تخم)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مقوی و محرک اعصاب</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">تشنج (اکڑن)، اختلاطِ عقل اور جلد پر آبلے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">شکر، لعابات اور تمام روغنیات</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">بھلاواں</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مقوی و محرک اعصاب</span>
+              <span class="a-tag">محلل</span>
+              <span class="a-tag">منفث و مخرجِ بلغم</span>
+              <span class="a-tag">مصفی خون</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">فالج، لقوہ، وجع المفاصل، دردِ کمر، ضعفِ معدہ و باہ، ضعفِ اشتہا، قبض، سرفہ، ضیق النفس، سل، کثرتِ پیشاب، ورمِ طاعون، آتشک اور سوزاک میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">حب اذاراقی، معجون اذاراقی، معجونِ لنا، روغنِ سرخ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Strychnine</span>
+            <span class="chem-tag">Brucine</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">نصف رتی سے 2 رتی تک (انتہائی کم)</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "کچلہ اور اعصابی کرنٹ"</div>
+            <div class="story-text">
+              ایک سنّ شخص فالج کا شکار تھا۔ حکیم صاحب نے اسے <span class="story-highlight">کچلہ (ازاراقی) کا بیج</span> کھلایا جس نے بجلی کے کرنٹ کی طرح اس کے اعصاب کو جگا دیا — یعنی <span class="story-highlight">نفع خاص: مقوی و محرک اعصاب</span>۔ لیکن یہ دوا اتنی شدید گرم خشک (<span class="story-highlight">گرم و خشک III</span>) اور زہریلی (قاتل الکلب) ہے کہ اگر ذرا سی خوراک بڑھ جائے تو مریض کا جسم تشنج (جھٹکوں) سے اکڑ جاتا ہے اور جلد پر آبلے پڑ جاتے ہیں! اسی لیے اس کی خوراک چاول کے دانے سے بھی کم (<span class="story-highlight">نصف تا 2 رتی</span>) رکھی جاتی ہے اور زہر کی گرمی دور کرنے کے لیے <span class="story-highlight">شکر، گوند کا لعاب اور روغن</span> (مصلح) پلایا جاتا ہے۔ جوہر: <span class="story-highlight">Strychnine & Brucine</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 4: اڑوسہ ======== -->
+    <div class="drug-card" data-name="اڑوسہ بانسہ adhatoda malabar nut">
+      <div class="card-header">
+        <div class="card-num">4</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اڑوسہ (بانسہ)</div>
+          <div class="card-eng-name">Adhatoda / Malabar nut</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">ہندی: بانسہ، باست، بسوٹہ، اڑوسہ | عربی: حشيشتہ السعال | فارسی: خواجا، اروسہ | بنگالی: واسک | پنجابی: بسونٹا | گجراتی: آڑوسا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ اول</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">برگ (پتے)، جڑ کی چھال، پھول</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">کھانسی اور ضیق النفس (دمہ) میں مفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">گرم مزاج والوں کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">فلفلِ سیاہ اور شہد</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">اصل السوس (ملٹھی)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مخرجِ بلغم</span>
+              <span class="a-tag">دافعِ تشنج</span>
+              <span class="a-tag">قاتلِ کرمِ شکم</span>
+              <span class="a-tag">قاتلِ جراثیم</span>
+              <span class="a-tag">مصفیِ خون</span>
+              <span class="a-tag">حابسِ خون</span>
+              <span class="a-tag">دافعِ حمیّٰ</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">ضیق النفس، کھانسی، کالی کھانسی، سل و دق، کرمِ شکم، بخار، جذام، جرب و حکہ، رعاف اور نفث الدم میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">شربتِ اعجاز، شربتِ صدر</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Vasicine</span>
+            <span class="chem-tag">Vasicinine</span>
+            <span class="chem-tag">Adhatodine</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">سفوف 2 سے 3 ماشہ؛ جوشاندہ 5 ماشہ سے 1 تولہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "اُڑو سانس کی بیماری!"</div>
+            <div class="story-text">
+              نام سے یاد کریں: <span class="story-highlight">"اُڑوسہ = اُڑ جاؤ سانس کی بیماری (دمہ و کھانسی)!"</span> عربی نام ہی <span class="story-highlight">حشيشتہ السعال (کھانسی کی بوٹی)</span> ہے۔ یہ پودا اپنے پتے، پھول اور جڑ کی چھال کے ذریعہ بلغم کو باہر نکال پھینکتا ہے (<span class="story-highlight">مخرجِ بلغم</span>)۔ جوہر کا نام <span class="story-highlight">Vasicine</span> ہے یعنی سانس کی نالی (Vessel) کو وسیع کرنے والا جوہر۔ بدل <span class="story-highlight">اصل السوس (ملٹھی)</span> ہے کیونکہ وہ بھی گلے اور کھانسی کے لیے مشہور ہے۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 5: اسپند ======== -->
+    <div class="drug-card" data-name="اسپند حرمل syrian rue">
+      <div class="card-header">
+        <div class="card-num">5</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اسپند (حرمل)</div>
+          <div class="card-eng-name">Syrian rue</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: حرمل | فارسی: اسپند | ہندی: اسبند، اسپند | سندھی: حرمرو</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">بیج (تخم)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">امراضِ باردہ (فالج، لقوہ، عرق النساء) کے لیے مفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">مصدع (سردرد لانے والا) اور مکرب</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">سکنجبین اور ترش چیزیں</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">تخمِ سداب، اجوائن اور مولی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مقویِ باہ</span>
+              <span class="a-tag">مسمنِ بدن</span>
+              <span class="a-tag">منفثِ بلغم</span>
+              <span class="a-tag">کاسرِ ریاح</span>
+              <span class="a-tag">مسہلِ اخلاطِ غلیظہ</span>
+              <span class="a-tag">قاتلِ کرمِ شکم</span>
+              <span class="a-tag">مدرِ بول و حیض</span>
+              <span class="a-tag">مدرِ شیر</span>
+              <span class="a-tag">مسخن</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">تقویتِ باہ، دمہ، کھانسی، فالج، لقوہ، عرق النساء، نسیان، صرع، بہرا پن، دردِ دندان، احتباسِ حیض اور گھٹیا میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">معجونِ اسپندِ سوختی، حبِ اسپند، معجونِ ریگِ ماہی، ضمادِ کبریت</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Harmaline</span>
+            <span class="chem-tag">Harmalol</span>
+            <span class="chem-tag">Harmine</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "حرمل کی دھونی اور سرد بیماریاں"</div>
+            <div class="story-text">
+              گھروں میں نظرِ بد اور سردی بھگانے کے لیے <span class="story-highlight">اسپند (حرمل) کے بیج</span> کو دھونی (سوختی) دی جاتی ہے۔ اس کا دھواں گرم خشک (<span class="story-highlight">گرم خشک II</span>) ہوتا ہے جو جسم کی سرد بیماریوں — <span class="story-highlight">فالج، لقوہ اور عرق النساء (امراضِ باردہ)</span> کا خاتمہ کرتا ہے۔ لیکن چونکہ دھواں سر میں چڑھتا ہے اس لیے یہ سردرد لاتا ہے (<span class="story-highlight">مصدع و مکرب</span>)۔ سردرد ٹھنڈا کرنے کے لیے <span class="story-highlight">ترش سکنجبین</span> کا شربت پلایا جاتا ہے۔ جوہر کے نام حرمل سے یاد رہیں: <span class="story-highlight">Harmaline, Harmalol, Harmine</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 6: اسپغول ======== -->
+    <div class="drug-card" data-name="اسپغول بزرقطونہ ispaghula spogel">
+      <div class="card-header">
+        <div class="card-num">6</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اسپغول</div>
+          <div class="card-eng-name">Ispaghula / Spogel seed</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: بزرقطونہ | فارسی: اسپغول | ہندی: اسبغول، اسبگول | سندھی: اسپنگو | (چھلکا: سبوسِ اسپغول)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-cool">سرد و تر — درجہ اول (بعض نزد سرد III، تر II)</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">بیج (تخم) اور بیج کا چھلکا (سبوس/بھوسی)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">دافعِ زحیر (پیچش)، مسکنِ حرارت و عطش</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">ضعفِ اعصاب اور مزیلِ اشتہاء (بھوک کم کرنا)</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">شہد</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">بہی دانہ، تخمِ کنوچہ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">محلل و مسکن اورامِ حارہ</span>
+              <span class="a-tag">مسکنِ عطش</span>
+              <span class="a-tag">ملین</span>
+              <span class="a-tag">قابض (بریاں ہونے پر)</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">پیچش، اسہال، خشک کھانسی، قصبتہ الریہ کی خشونت، تپِ شدید، سوزاک، قبض، گرم ورموں اور گرم دردِ سر کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">سفوفِ طین، قرصِ طباشیر کافوری، دیاقوزہ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Mucilage (لعاب)</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 9 ماشہ (سب سے زیادہ مقدار)</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "اسپ (گھوڑے) کا کان اور لعابی جادو"</div>
+            <div class="story-text">
+              فارسی میں <span class="story-highlight">اسپ (گھوڑا) + غول (کان)</span> = گھوڑے کے کان جیسے شکل کا بیج! جب اس کا چھلکا (سبوس) پانی میں ملتا ہے تو اندر کا <span class="story-highlight">Mucilage (لعاب)</span> پھول کر اسپنج کی طرح جلن اور پیاس بجھاتا ہے (<span class="story-highlight">سرد تر، مسکنِ عطش</span>)۔ جادوئی حکمت: <span class="story-highlight">"اگر کچا پیو گے تو پیٹ صاف کرے گا (ملین)، اور اگر بھون (بریاں) کر کھاؤ گے تو پیچش روکے گا (قابض و دافع زحیر)!"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 7: اسگندھ ======== -->
+    <div class="drug-card" data-name="اسگندھ اشوگندھا winter cherry root">
+      <div class="card-header">
+        <div class="card-num">7</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اسگندھ (اشوگندھا)</div>
+          <div class="card-eng-name">Winter Cherry Root</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">سنسکرت: اشوگندھا | ہندی: اسگندھ | عربی: کاکنج ہندی | فارسی: بہمن بری، اسگندھ ناگوری | گجراتی: آسوندھا | پنجابی: بوگنی بوٹی، اکشن</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ سوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">جڑ اور تازہ پتے</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مقوی باہ اور دردِ کمر کے لیے مفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">گرم مزاج والوں کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">کتیرا اور گوند</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">بہمن سفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مبہی</span>
+              <span class="a-tag">مقوی باہ</span>
+              <span class="a-tag">مولد و مغلظِ منی</span>
+              <span class="a-tag">مقوی و منقی رحم</span>
+              <span class="a-tag">نافع وجع المفاصل</span>
+              <span class="a-tag">محللِ اورام</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">تقویتِ باہ، جریان، رقتِ منی، وضعِ حمل کے بعد، اورام کی تحلیل، وجع المفاصل، صلابتِ قضیب اور ڈھلکے ہوئے پستانوں کے طلاء کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">حب اسگندھ، معجون مقویٔ رحم، حلوائے گھیکوار</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Somniferine</span>
+            <span class="chem-tag">روغن</span>
+            <span class="chem-tag">الکوحل</span>
+            <span class="chem-tag">شحم</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "اشو (گھوڑے) کی طاقت اور کمر کی مضبوطی"</div>
+            <div class="story-text">
+              سنسکرت میں <span class="story-highlight">اَشو (گھوڑا) + گندھ (بو)</span> — یعنی جس کی جڑ سے گھوڑے جیسی بو آئے اور جو انسان کو <span class="story-highlight">گھوڑے جیسی طاقت (مقوی باہ)</span> دے کر کمر کا درد دور کر دے! مزاج شدید تیز گرم خشک (<span class="story-highlight">گرم خشک III</span>) ہے، اسی لیے اس کی گرمی کو ٹھنڈا کرنے کے لیے چیڑ کا نچوڑ یعنی <span class="story-highlight">کتیرا اور گوند</span> (مصلح) ساتھ دیتے ہیں۔ جوہر کا نام <span class="story-highlight">Somniferine</span> (نیل و سکون کے ساتھ طاقت لانے والا)۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 8: اسرول ======== -->
+    <div class="drug-card" data-name="اسرول پاگل بوٹی rauwolfia reserpine">
+      <div class="card-header">
+        <div class="card-num">8</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">اسرول (پاگل بوٹی)</div>
+          <div class="card-eng-name">Rauwolfia</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">سنسکرت: سرپ گندھا | ہندی: دھان بروآ، اسرول، پاگل بوٹی | فارسی: چھوٹی چندن | بنگالی: چھولو چاند، چندرکا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-cool">سرد و خشک — درجہ سوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">جڑ (Rauwolfia Root)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">بے خوابی اور ضغط الدم قوی (ہائی بلڈ پریشر) میں مفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">غذا کی نالی میں خراش، قے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">فلفل سیاہ (کالی مرچ)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">غیر مذکور</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مسکن</span>
+              <span class="a-tag">منوم</span>
+              <span class="a-tag">مخدر</span>
+              <span class="a-tag">مسکن اعصاب</span>
+              <span class="a-tag">تریاق سموم</span>
+              <span class="a-tag">مصفی خون</span>
+              <span class="a-tag">مسکن فشار الدم قوی</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">بے خوابی، اختناقی درد، جنون، اختناق الرحم، ہائی بلڈ پریشر، صرع، مالیخولیا، اسقاطِ جنین اور بچھو کاٹنے پر مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">قرص دواء الشفاء، اکسیر شفاء</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Reserpine</span>
+            <span class="chem-tag">Ajmaline</span>
+            <span class="chem-tag">Serpentine</span>
+            <span class="chem-tag">Yohimbine</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">4 رتی سے 1 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "پاگل بوٹی اور سُن اعصاب"</div>
+            <div class="story-text">
+              نام سے یاد کریں: <span class="story-highlight">"اسرول = اس کا رولا (شور) ختم کرو!"</span> اسے <span class="story-highlight">پاگل بوٹی اور سرپ گندھا (سانپ جیسی لپٹی جڑ)</span> کہتے ہیں۔ جب ہائی بلڈ پریشر یا جنون سے مریض غصے میں پاگل ہو رہا ہو، تو یہ شدید ٹھنڈی اور سُن کرنے والی جڑ (<span class="story-highlight">سرد و خشک III</span>) اعصاب کو برف کی طرح ٹھنڈا کر کے گہری نیند (<span class="story-highlight">منوم و مسکن</span>) سلا دیتی ہے۔ اہم جوہر: <span class="story-highlight">Reserpine</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 9: افتیمون ======== -->
+    <div class="drug-card" data-name="افتیمون امربیل dodder air creeper cuscuta">
+      <div class="card-header">
+        <div class="card-num">9</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">افتیمون (امربیل)</div>
+          <div class="card-eng-name">Dodder / Air Creeper</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: افتیمون | ہندی: امرلتہ، امربیل، آکاش بیل | سنسکرت: آکاش ولی | فارسی: درخت پیچاں | سندھی: بے پاڑی دیسی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">مکمل بیل/پودا (اور تخمِ کثوث)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مسہلِ سوداء (سوداوی خلط کو خارج کرنے والی)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">ریہ (پھیپھڑوں) کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">کاسنی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">تربد، حاشا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مسہل اخلاطِ ثلاثہ</span>
+              <span class="a-tag">قاتلِ کرمِ شکم</span>
+              <span class="a-tag">مقوی جگر و معدہ</span>
+              <span class="a-tag">محللِ اورام</span>
+              <span class="a-tag">منضج</span>
+              <span class="a-tag">مصفی خون</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">جنون، مالیخولیا، کابوس (ڈراؤنے خواب)، صرع، ضعفِ معدہ و جگر و طحال، سوء ہضم، دیدانِ امعاء، یرقان، فسادِ خون، زخم اور بالوں کا گرنا۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">معجون نجاح، معجون عشبہ، معجون دبیدالورد، شربت دینار</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Cuscutin</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 7 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "آکاش بیل اور کالے سوداء کا اخراج"</div>
+            <div class="story-text">
+              <span class="story-highlight">آکاش بیل (افتیمون)</span> بغیر جڑ کے ہوا میں درختوں سے لپٹ کر اڑتی ہے۔ حکماء فرماتے ہیں: <span class="story-highlight">"جیسے یہ بیل درخت کا رس چوستی ہے، ویسے ہی انسانی جسم سے گندا کالا مادہ (سوداء) چوس کر نکال دیتی ہے!"</span> اسی لیے یہ <span class="story-highlight">مسہلِ سوداء</span> ہے اور جنون، مالیخولیا و ڈراؤنے خوابوں (کابوس) کی نمبر 1 دوا ہے۔ چونکہ یہ ہوا میں لٹکتی ہے، پھیپھڑوں (<span class="story-highlight">ریہ کو مضر</span>) پر بوجھ ڈالتی ہے، اس لیے <span class="story-highlight">ٹھنڈی کاسنی</span> اس کی مصلح ہے۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 10: افسنتین ======== -->
+    <div class="drug-card" data-name="افسنتین ستارہ wormwood absinth">
+      <div class="card-header">
+        <div class="card-num">10</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">افسنتین (ستارہ)</div>
+          <div class="card-eng-name">Wormwood / Absinth</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: خُترق، افسنتین | فارسی: مُردہ موی | ہندی: ستارہ، کرمالہ | سنسکرت: ناگ دمنی | بلوچی: ترخ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">مکمل بوٹی / پتے اور پھول</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">نافع حمیاتِ مرکبہ و بلغمیہ (مخلوط و بلغمی بخار)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">صداع (سردرد) پیدا کرتی ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">شربتِ انار اور انیسون</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">اسارون اور گلِ غافت</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">محلل</span>
+              <span class="a-tag">مفتح</span>
+              <span class="a-tag">مدرِ بول و حیض</span>
+              <span class="a-tag">قاتلِ کرمِ شکم</span>
+              <span class="a-tag">مقوی معدہ، جگر و دماغ</span>
+              <span class="a-tag">دافعِ حمیات</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">ورمِ جگر و طحال، استسقاء، پرانے و نوبتی بخار، ضعفِ معدہ، احتباسِ حیض، مرگی، رعشہ، فالج، لقوہ اور دردِ گوش میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">عرقِ افسنتین، قرصِ افسنتین، اطریفل دیدان، سفوفِ افسنتین، ضمادِ کبد</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Absinthol (تیل)</span>
+            <span class="chem-tag">Absinthin (کڑوا جوہر)</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">2 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "کڑوا ستارہ اور بخار کی چھٹی"</div>
+            <div class="story-text">
+              ہندی میں افسنتین کو <span class="story-highlight">ستارہ</span> کہتے ہیں۔ جیسے ستارہ اندھیرا مٹاتا ہے، یہ کڑوی بوٹی (<span class="story-highlight">Absinthin</span>) جگر و معدہ کی خرابی اور پرانے بلغم والے بخاروں (<span class="story-highlight">حمیاتِ مرکبہ و بلغمیہ</span>) کی چھٹی کر دیتی ہے۔ کڑواہٹ کی وجہ سے سر میں درد (<span class="story-highlight">صداع</span>) ہوتا ہے، اس لیے ساتھ میٹھا ترش <span class="story-highlight">شربتِ انار</span> پلایا جاتا ہے۔ یاد رہے یہ اتیس دوا کا بہترین بدل بھی ہے!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 11: آملہ ======== -->
+    <div class="drug-card" data-name="آملہ آنولہ gooseberry emblic">
+      <div class="card-header">
+        <div class="card-num">11</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">آملہ (آنولہ)</div>
+          <div class="card-eng-name">Indian Gooseberry / Emblic Myrobalan</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: آملج | فارسی: آملہ | ہندی: آنولاں، آنولہ | سنسکرت: آملک، شری پھل، امرت پھل</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-cool">سرد درجہ اول، خشک درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">پھل کا پوست (پوست آملہ)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">حابسِ اسہال و مقوی معدہ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">قبض اور قولنج پیدا کرتا ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">روغنِ بادام اور شکر</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">بہلیلہ کابلی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مقوی اعضائے رئیسہ</span>
+              <span class="a-tag">مقوی معدہ</span>
+              <span class="a-tag">قابض</span>
+              <span class="a-tag">حابس</span>
+              <span class="a-tag">مسکنِ صفرا و خون</span>
+              <span class="a-tag">مقوی چشم</span>
+              <span class="a-tag">مقوی و مسودِ شعر</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">تقویتِ حافظہ و بصر، ضعفِ قلب، خفقان، ضعفِ معدہ، تسکینِ صفرا و خون، اسہال روکنے، بالوں کو سیاہ کرنے اور لثہ دامیہ (پائریا) میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">سفوفِ ہاضم، مربہ آملہ، جوارش آملہ، جوارش شاہی، انوشدارو، اطریفلات</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Vitamin-C</span>
+            <span class="chem-tag">Gallic Acid</span>
+            <span class="chem-tag">Tannin</span>
+            <span class="chem-tag">فولاد</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "امرت پھل اور تین اعضاء"</div>
+            <div class="story-text">
+              سنسکرت میں آملہ کو <span class="story-highlight">امرت پھل (آبِ حیات کا پھل)</span> کہتے ہیں۔ یہ ایک ساتھ تین بڑے کام کرتا ہے: <span class="story-highlight">دماغ تیز (حافظہ)، آنکھیں روشن (مقوی چشم)، اور بال کالے (مسودِ شعر)</span>! اس کے اندر موجود <span class="story-highlight">Vitamin-C اور Tannin</span> کسائلا پن پیدا کر کے اسہال روکتے ہیں (<span class="story-highlight">حابسِ اسہال</span>)۔ لیکن اگر زیادہ کھایا جائے تو آملہ خشکی سے قبض و قولنج کرتا ہے، اس لیے بادام کا تیل (<span class="story-highlight">روغنِ بادام</span>) اور شکر مصلح ہیں۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 12: انجبار ======== -->
+    <div class="drug-card" data-name="انجبار bistorta root">
+      <div class="card-header">
+        <div class="card-num">12</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">انجبار</div>
+          <div class="card-eng-name">Bistorta Root</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">فارسی: بیخ انگبار، انگبار | عربی و ہندی: انجبار</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-cool">سرد و خشک — درجہ اول</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">جڑ اور جڑ کا چھلکا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">خونی دستوں اور زحیر دموی کے لیے مفید</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">سرد مزاج والوں کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">زنجبیل (ادرک) اور شہد</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">حب الآس</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">قابض</span>
+              <span class="a-tag">حابس الدم</span>
+              <span class="a-tag">مقوی معدہ و امعاء</span>
+              <span class="a-tag">مسکن صفرا و جوش خون</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">پرانے خونی و غیر خونی دست، جریانِ خون (اسہال دموی، بول الدم)، مرضِ سل، عضلات کی ٹوٹ پھوٹ (ضماداً) اور متلی و قے کو روکنے کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">شربت انجبار، معجون تیواج، سفوف استحاضہ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Tannic Acid</span>
+            <span class="chem-tag">Gallic Acid</span>
+            <span class="chem-tag">Calcium Oxalate</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "انجبار کا سرخ بندھن"</div>
+            <div class="story-text">
+              نام سے یاد رکھیں: <span class="story-highlight">"انجبار = انجام دو خون کا بار!"</span> انجبار کی سرخ جڑ میں <span class="story-highlight">Tannic Acid</span> کا مضبوط کسائلا جال ہوتا ہے جو خونی پیچش، بول الدم (پیشاب میں خون) اور نکسیر کے خون کو چٹکی میں بااندھ کر روک دیتا ہے (<span class="story-highlight">حابس الدم و قابض</span>)۔ چونکہ یہ ٹھنڈی جڑ (<span class="story-highlight">سرد خشک I</span>) ہے، گرم مزاج ادرک (<span class="story-highlight">زنجبیل</span>) اور شہد ملا کر اس کی سردی کا مصلح کیا جاتا ہے۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 13: انجیر ======== -->
+    <div class="drug-card" data-name="انجیر تین fig tree">
+      <div class="card-header">
+        <div class="card-num">13</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">انجیر (تین)</div>
+          <div class="card-eng-name">Fig Tree</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: تین | فارسی، ہندی و بنگالی: انجیر | سنسکرت: انجیرا | تامل: سیمایتی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم درجہ اول، تر درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">پھل</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">موتی جھرہ اور جدری (چیچک) کے دانے ظاہر کرنے کے لیے</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">معدہ اور جگر کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">(تر کے لیے) سکنجبین؛ (خشک کے لیے) انیسون، اخروٹ و صعتر فارسی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">مویز منقیٰ اور مغز چلغوزہ</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">ملین مواد</span>
+              <span class="a-tag">ملین شکم</span>
+              <span class="a-tag">منضج</span>
+              <span class="a-tag">منفث بلغم</span>
+              <span class="a-tag">مدر بول</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">فربہیِ بدن، رنگت نکھارنے، قبض، دمہ، اخراجِ بلغم، مرضِ جدری، سدد جگر و طحال کھولنے اور تقویتِ باہ کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">معجون انجیر، معجون قرطم، لعوق سپستاں، شربت انجیر</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Vit. A, B, C, D</span>
+            <span class="chem-tag">Calcium</span>
+            <span class="chem-tag">Phosphorus</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">2 تا 3 عدد</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "مبارک انجیر اور دانوں کا ابھار"</div>
+            <div class="story-text">
+              قرآن میں قسم والا پھل <span class="story-highlight">انجیر (تین)</span> جو جسم کو نرم و تر (<span class="story-highlight">گرم I، تر II</span>) کرتا ہے۔ جادوئی نفع: جب بچوں کو چیچک (جدری) یا موتی جھرہ کا زہر اندر دبا ہو، تو انجیر کھلانے سے زہریلے دانے جلد کی سطح پر ابھر آتے ہیں (<span class="story-highlight">ظہورِ دانے جدری</span>)! اس پھل میں قدرت نے وٹامنز <span class="story-highlight">A, B, C, D</span> اور کیلشیم بھرا ہے جو جسم کو فربہ اور قبض دور (<span class="story-highlight">ملین</span>) کرتا ہے۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 14: انیسون ======== -->
+    <div class="drug-card" data-name="انیسون ولایتی سونف anise aniseed">
+      <div class="card-header">
+        <div class="card-num">14</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">انیسون (ولایتی سونف)</div>
+          <div class="card-eng-name">Anise / Aniseed / Sweet Fennel</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: کمون حلو، انیسون | فارسی: بادیان رومی | ہندی: ولایتی سونف، میٹھا زیرہ | سنسکرت: مدھوری مسی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-warm">گرم و خشک — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">بیج (تخم)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">کاسرِ ریاح (پیٹ کی گیس خارج کرنے والا)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">دردِ سر پیدا کرتا ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">سکنجبین</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">بادیان (سونف) اور تخمِ شبث</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مفتح</span>
+              <span class="a-tag">کاسر ریاح</span>
+              <span class="a-tag">مسکن اوجاع</span>
+              <span class="a-tag">منفث بلغم</span>
+              <span class="a-tag">مدر بول و حیض و شیر</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">دردِ شکم، دردِ گردہ ریحی، دمہ، اخراجِ بلغم، گردہ، مثانہ، جگر و طحال کے سدد کھولنے اور کان کے درد میں مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">جوارش عود شیریں، دواء الکرکم کبیر، حب شبیار</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Anethole (80-90%)</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">2 تا 5 ماشہ</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "انیسون اور ہوا (گیس) کا اخراج"</div>
+            <div class="story-text">
+              یاد رکھیں: <span class="story-highlight">"انیسون = انیس (19) مرض بھگانے والی میٹھی سونف (کمون حلو)!"</span> اس کے بیج میں 90% <span class="story-highlight">Anethole</span> کی تیز خوشبو ہوتی ہے جو معدہ و آنتوں میں جمی ہر قسم کی گیس کو توڑ کر باہر پھینکتی ہے (<span class="story-highlight">کاسرِ ریاح</span>)۔ یہ گردے، جگر کے بلاکج (سدد) کھولتی ہے اور دودھ پلانے والی ماؤں کا دودھ (<span class="story-highlight">مدرِ شیر</span>) بڑھاتی ہے۔ تیز گرم خوشبو سے سردرد ہو تو سکنجبین پیئیں۔
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 15: آلوبالو ======== -->
+    <div class="drug-card" data-name="آلوبالو قراصیا sour cherry tart">
+      <div class="card-header">
+        <div class="card-num">15</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">آلوبالو</div>
+          <div class="card-eng-name">Sour Cherry / Tart Cherry</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: قراصیا | فارسی: کیلاشی | ہندی: آلوبالو | پنجابی: گلاس، لچی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-mixed">شیریں: گرم و تر؛ ترش و کسیلا: سرد و خشک</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">پھل</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مفتت حصاۃ (پتھری توڑنے والا) و مدر بول و حیض</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">معدہ کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">سکنجبین نعناعی، فلفل سیاہ، نمک طعام</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">آلوبخارا، شفتالو ترش</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">ملین صدر و طبع</span>
+              <span class="a-tag">مدر</span>
+              <span class="a-tag">مخرج سنگ گردہ و مثانہ</span>
+              <span class="a-tag">مسکنِ صفرا</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">سینہ و حلق کی خشونت، قبض، متلی و قے روکنے، ادرارِ حیض و بول، گردہ و مثانہ کی پتھری توڑنے اور چہرے کی رنگت نکھارنے کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">شربت آلوبالو</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Malic acid</span>
+            <span class="chem-tag">معدنیات</span>
+          </div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "آلو (پتھری) کو بالو (باہر نکالو)"</div>
+            <div class="story-text">
+              نام سے یاد کریں: <span class="story-highlight">"آلوبالو = آلو (گردے کی پتھری) کو بہا دو!"</span> یہ کھٹا میٹھا لال پھل اپنے <span class="story-highlight">Malic Acid</span> سے گردے اور مثانے کی پتھری کو ریزہ ریزہ کر کے پیشاب کے راستے بہا دیتا ہے (<span class="story-highlight">مفتت حصاۃ و مدر</span>)۔ ذائقے کا مزاجی قانون: <span class="story-highlight">میٹھا آلوبالو = گرم تر، اور کھٹا آلوبالو = سرد خشک</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== CARD 16: آلوبخارا ======== -->
+    <div class="drug-card" data-name="آلوبخارا اجاص plum prunus">
+      <div class="card-header">
+        <div class="card-num">16</div>
+        <div class="card-title-wrap">
+          <div class="card-drug-name">آلوبخارا (اجاص)</div>
+          <div class="card-eng-name">Prunus / Common Plum</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prop-row">
+          <div class="prop-label">مترادف</div>
+          <div class="prop-value">عربی: اجاص | فارسی: آلوبخارا، آلوئے فرانسیسی | ہندی: آلوبخارا | سنسکرت: آرک | یونانی: کومیلیا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مزاج</div>
+          <div class="prop-value"><span class="badge-cool">سرد و تر — درجہ دوم</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جز مستعمل</div>
+          <div class="prop-value">پھل</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">نفع خاص</div>
+          <div class="prop-value">مسکنِ صفرا و جوشِ خون (صفراء اور خون کی گرمی بجھانے والا)</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مضر</div>
+          <div class="prop-value"><span class="harm-tag">دماغ، اعصاب اور معدہ کے لیے مضر ہے</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مصلح</div>
+          <div class="prop-value">عناب، گلقند اور مصطگی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">بدل</div>
+          <div class="prop-value">املی</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">افعال</div>
+          <div class="prop-value">
+            <div class="action-tags">
+              <span class="a-tag">مسکن صفرا و جوش خون</span>
+              <span class="a-tag">ملین امعاء</span>
+              <span class="a-tag">دافع قے و متلی</span>
+              <span class="a-tag">مسکنِ عطش</span>
+            </div>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">استعمال</div>
+          <div class="prop-value">صداع حار (گرم سردرد)، تپِ صفراوی، متلی، قے، شدتِ پیاس، سوزشِ قلب اور قبض دور کرنے کے لیے مستعمل ہے۔</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">مرکبات</div>
+          <div class="prop-value">شربت آلوبخارا، عرق زرشک، زلال آلوبخارا</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">جوہر</div>
+          <div class="prop-value">
+            <span class="chem-tag">Pectin</span>
+            <span class="chem-tag">Fruit sugars</span>
+            <span class="chem-tag">Organic acids</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">خوراک</div>
+          <div class="prop-value"><span class="dosage-badge">3 تا 5 عدد (بطورِ مسہل: 15 سے 20 عدد)</span></div>
+        </div>
+        <div class="mnemonic-box">
+          <div class="story-card">
+            <div class="story-header">تصوراتی نیما نک کہانی — "آلوبخارا اور جوشِ خون کی ٹھنڈک"</div>
+            <div class="story-text">
+              نام سے یاد رکھیں: <span class="story-highlight">"آلوبخارا = بخار اور صفراوی جوش کا الو (دشمن)!"</span> شدید گرمی میں جب منہ کا ذائقہ کڑوا ہو، پیاس اور صفراوی بخار چڑھا ہو، تو یہ سرد تر پھل (<span class="story-highlight">سرد تر II</span>) شربت کی طرح خون کی گرمی کو ٹھنڈا کرتا ہے (<span class="story-highlight">مسکنِ صفرا و جوشِ خون</span>)۔ خوراک کی زبردست حکمت: <span class="story-highlight">"اگر 3 سے 5 عدد کھاؤ گے تو صفرا ٹھنڈا ہوگا، اور اگر 15 سے 20 دانے کھاؤ گے تو پیٹ کا مسہل (جھاڑو) بن جائے گا!"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end cardsgrid -->
+
+  <div class="no-result" id="noResult">کوئی دوا نہیں ملی — دوبارہ تلاش کریں</div>
+
+</div><!-- end main-container -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function filterCards(query) {
+    const cards = document.querySelectorAll('.drug-card');
+    const noResult = document.getElementById('noResult');
+    const q = query.trim().toLowerCase();
+    let found = 0;
+    cards.forEach(card => {
+      const name = card.getAttribute('data-name').toLowerCase();
+      const text = card.innerText.toLowerCase();
+      if (!q || name.includes(q) || text.includes(q)) {
+        card.style.display = 'flex';
+        found++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    noResult.style.display = found === 0 ? 'block' : 'none';
+  }
+
+  // Mobile Table Cards Generator
+  const drugs = [
+    { name: "1. ابہل", eng: "Juniper Berry", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "مدرِ بول و حیض", muzir: "مسقطِ جنین", muslih: "شہد، روغنِ زرد", badal: "برگِ سداب", khurak: "3 تا 5 ماشہ" },
+    { name: "2. اتیس", eng: "Indian Atees", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "دافعِ حمیاتِ نائبہ", muzir: "معدہ کو مضر", muslih: "اشیائے سرد و تر", badal: "افسنتین، اجوائن خراسانی", khurak: "1 ماشہ تک" },
+    { name: "3. ازاراقی", eng: "Nux-vomica", mizaj: "گرم و خشک III", mizajType: "warm", nafaKhas: "مقوی و محرک اعصاب", muzir: "تشنج، آبلے", muslih: "شکر، روغنیات", badal: "بھلاواں", khurak: "½ تا 2 رتی" },
+    { name: "4. اڑوسہ", eng: "Adhatoda", mizaj: "گرم و خشک I", mizajType: "warm", nafaKhas: "کھانسی و دمہ", muzir: "گرم مزاج کو مضر", muslih: "فلفل سیاہ، شہد", badal: "اصل السوس", khurak: "2-3 ماشہ" },
+    { name: "5. اسپند", eng: "Syrian rue", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "امراضِ باردہ (فالج، لقوہ)", muzir: "مصدع، مکرب", muslih: "سکنجبین", badal: "تخم سداب، اجوائن", khurak: "3 تا 5 ماشہ" },
+    { name: "6. اسپغول", eng: "Ispaghula", mizaj: "سرد و تر I", mizajType: "cool", nafaKhas: "دافعِ زحیر (پیچش)", muzir: "ضعف اعصاب", muslih: "شہد", badal: "بہی دانہ", khurak: "3 تا 9 ماشہ" },
+    { name: "7. اسگندھ", eng: "Winter Cherry", mizaj: "گرم و خشک III", mizajType: "warm", nafaKhas: "مقوی باہ، دردِ کمر", muzir: "گرم مزاج کو مضر", muslih: "کتیرا، گوند", badal: "بہمن سفید", khurak: "3 تا 5 ماشہ" },
+    { name: "8. اسرول", eng: "Rauwolfia", mizaj: "سرد و خشک III", mizajType: "cool", nafaKhas: "بے خوابی، ہائی BP", muzir: "قے، نالی خراش", muslih: "فلفل سیاہ", badal: "—", khurak: "4 رتی تا 1 ماشہ" },
+    { name: "9. افتیمون", eng: "Dodder", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "مسہلِ سوداء", muzir: "ریہ (پھیپھڑوں) کو مضر", muslih: "کاسنی", badal: "تربد، حاشا", khurak: "3 تا 7 ماشہ" },
+    { name: "10. افسنتین", eng: "Wormwood", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "حمیاتِ مرکبہ و بلغمیہ", muzir: "صداع (سردرد)", muslih: "شربت انار، انیسون", badal: "اسارون، گل غافت", khurak: "2 تا 5 ماشہ" },
+    { name: "11. آملہ", eng: "Gooseberry", mizaj: "سرد I، خشک II", mizajType: "cool", nafaKhas: "حابس اسہال، مقوی معدہ", muzir: "قبض، قولنج", muslih: "روغن بادام، شکر", badal: "بہلیلہ کابلی", khurak: "3 تا 5 ماشہ" },
+    { name: "12. انجبار", eng: "Bistorta Root", mizaj: "سرد و خشک I", mizajType: "cool", nafaKhas: "خونی دست، زحیر دموی", muzir: "سرد مزاج کو مضر", muslih: "زنجبیل، شہد", badal: "حب الآس", khurak: "3 تا 5 ماشہ" },
+    { name: "13. انجیر", eng: "Fig Tree", mizaj: "گرم I، تر II", mizajType: "warm", nafaKhas: "ظہورِ دانے جدری", muzir: "معدہ و جگر کو مضر", muslih: "سکنجبین، انیسون", badal: "مویز منقیٰ", khurak: "2 تا 3 عدد" },
+    { name: "14. انیسون", eng: "Aniseed", mizaj: "گرم و خشک II", mizajType: "warm", nafaKhas: "کاسرِ ریاح (گیس خارج)", muzir: "دردِ سر", muslih: "سکنجبین", badal: "بادیان، تخم شبث", khurak: "2 تا 5 ماشہ" },
+    { name: "15. آلوبالو", eng: "Sour Cherry", mizaj: "شیریں:گرم تر / ترش:سرد خشک", mizajType: "mixed", nafaKhas: "مفتت حصاۃ (پتھری)", muzir: "معدہ کو مضر", muslih: "سکنجبین نعناعی", badal: "آلوبخارا", khurak: "2 تا 3 عدد" },
+    { name: "16. آلوبخارا", eng: "Prunus Plum", mizaj: "سرد و تر II", mizajType: "cool", nafaKhas: "مسکنِ صفرا و جوشِ خون", muzir: "دماغ، اعصاب کو مضر", muslih: "عناب، گلقند", badal: "املی", khurak: "3-5 عدد (مسہل:15-20)" }
+  ];
+
+  const mobContainer = document.querySelector('.mobile-table-cards');
+  drugs.forEach(d => {
+    let cls = d.mizajType === 'warm' ? 'mzj-warm' : d.mizajType === 'cool' ? 'mzj-cool' : 'mzj-mixed';
+    mobContainer.innerHTML += `
+      <div class="mob-drug-card">
+        <div class="mob-drug-header">
+          <div>${d.name}</div>
+          <div class="mob-drug-eng">${d.eng}</div>
+        </div>
+        <div class="mob-drug-body">
+          <div class="mob-row"><div class="mob-label">مزاج</div><div class="mob-val"><span class="${cls}">${d.mizaj}</span></div></div>
+          <div class="mob-row"><div class="mob-label">نفع خاص</div><div class="mob-val">${d.nafaKhas}</div></div>
+          <div class="mob-row"><div class="mob-label">مضر</div><div class="mob-val"><span class="harm-tag">${d.muzir}</span></div></div>
+          <div class="mob-row"><div class="mob-label">مصلح</div><div class="mob-val">${d.muslih}</div></div>
+          <div class="mob-row"><div class="mob-label">بدل</div><div class="mob-val">${d.badal}</div></div>
+          <div class="mob-row"><div class="mob-label">خوراک</div><div class="mob-val">${d.khurak}</div></div>
+        </div>
+      </div>`;
+  });
+</script>
+
+</body>
+</html>
