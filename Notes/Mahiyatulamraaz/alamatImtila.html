@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماہیت الامراض - علامات امتلاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #5b4fcf;
+      --primary-light: #ede9ff;
+      --primary-mid: #c4b8ff;
+      --accent1: #e06c3a;
+      --accent1-light: #fff0e8;
+      --accent2: #2e9e6b;
+      --accent2-light: #e6f9f1;
+      --accent3: #d4a017;
+      --accent3-light: #fff8e1;
+      --accent4: #c0392b;
+      --accent4-light: #fdecea;
+      --accent5: #1a7bbf;
+      --accent5-light: #e8f4fd;
+      --dark: #1e1e2e;
+      --text: #2c2c3e;
+      --text-light: #555577;
+      --bg: #f7f6ff;
+      --card-bg: #ffffff;
+      --border: #ddd8ff;
+      --shadow: 0 4px 18px rgba(91,79,207,0.09);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 2.2;
+      direction: rtl;
+      overflow-x: hidden;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #3b2e8a 0%, #5b4fcf 60%, #7c6fe8 100%);
+      color: white;
+      text-align: center;
+      padding: 18px 16px 14px;
+      box-shadow: 0 3px 16px rgba(91,79,207,0.25);
+    }
+
+    .header-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* ===== SECTION BLOCKS ===== */
+    .section-block {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-bottom: 2px solid transparent;
+      line-height: 1.8;
+    }
+
+    .section-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .section-body {
+      padding: 16px 18px 18px;
+    }
+
+    /* ===== COLOR THEMES PER SECTION ===== */
+    .theme-purple .section-title  { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+    .theme-orange .section-title  { background: var(--accent1-light); border-color: var(--accent1); color: var(--accent1); }
+    .theme-green  .section-title  { background: var(--accent2-light); border-color: var(--accent2); color: var(--accent2); }
+    .theme-gold   .section-title  { background: var(--accent3-light); border-color: var(--accent3); color: #a07800; }
+    .theme-red    .section-title  { background: var(--accent4-light); border-color: var(--accent4); color: var(--accent4); }
+    .theme-blue   .section-title  { background: var(--accent5-light); border-color: var(--accent5); color: var(--accent5); }
+
+    /* ===== DEFINITION BOX ===== */
+    .def-box {
+      border-right: 5px solid;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      line-height: 2.1;
+    }
+
+    .theme-purple .def-box { border-color: var(--primary);  background: #f3f0ff; }
+    .theme-orange .def-box { border-color: var(--accent1);  background: #fff5ef; }
+    .theme-green  .def-box { border-color: var(--accent2);  background: #f0fbf6; }
+    .theme-gold   .def-box { border-color: var(--accent3);  background: #fffbf0; }
+    .theme-red    .def-box { border-color: var(--accent4);  background: #fef5f4; }
+    .theme-blue   .def-box { border-color: var(--accent5);  background: #f0f8ff; }
+
+    /* ===== WARNING / DANGER BOX ===== */
+    .warn-box {
+      background: #fff3cd;
+      border-right: 5px solid #f0a500;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.97rem;
+      line-height: 2;
+    }
+
+    .danger-box {
+      background: #fdecea;
+      border-right: 5px solid #c0392b;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.97rem;
+      line-height: 2;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border-right: 5px solid #1a7bbf;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.97rem;
+      line-height: 2;
+    }
+
+    /* ===== SYMPTOM GRID ===== */
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .sym-card {
+      position: relative;
+      border-radius: var(--radius-sm);
+      padding: 11px 30px 11px 13px;
+      font-size: 1.02rem;
+      line-height: 1.95;
+    }
+
+    .sym-card .dot {
+      position: absolute;
+      right: 13px;
+      top: 19px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    /* Purple */
+    .theme-purple .sym-card { background: #f3f0ff; }
+    .theme-purple .sym-card .dot { background: var(--primary); }
+    /* Orange */
+    .theme-orange .sym-card { background: #fff5ef; }
+    .theme-orange .sym-card .dot { background: var(--accent1); }
+    /* Green */
+    .theme-green .sym-card { background: #f0fbf6; }
+    .theme-green .sym-card .dot { background: var(--accent2); }
+    /* Gold */
+    .theme-gold .sym-card { background: #fffbf0; }
+    .theme-gold .sym-card .dot { background: var(--accent3); }
+    /* Red */
+    .theme-red .sym-card { background: #fef5f4; }
+    .theme-red .sym-card .dot { background: var(--accent4); }
+    /* Blue */
+    .theme-blue .sym-card { background: #f0f8ff; }
+    .theme-blue .sym-card .dot { background: var(--accent5); }
+
+    /* ===== TERM BADGE ===== */
+    .term {
+      display: inline-block;
+      max-width: 100%;
+      font-size: 0.88rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-right: 4px;
+      vertical-align: middle;
+      font-family: 'Segoe UI', sans-serif;
+      direction: ltr;
+      line-height: 1.6;
+    }
+
+    .theme-purple .term { background: var(--primary-mid); color: #2a1a8a; }
+    .theme-orange .term { background: #ffd6bf; color: #7a2e00; }
+    .theme-green  .term { background: #b6eed9; color: #0e5535; }
+    .theme-gold   .term { background: #ffe89a; color: #7a5500; }
+    .theme-red    .term { background: #f8c4bf; color: #7a0e0e; }
+    .theme-blue   .term { background: #b8dcf5; color: #0a4a7a; }
+
+    /* ===== SUB TITLE ===== */
+    .sub-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 16px 0 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+    }
+
+    .theme-purple .sub-title { background: var(--primary-light); color: var(--primary); }
+    .theme-orange .sub-title { background: var(--accent1-light); color: var(--accent1); }
+    .theme-green  .sub-title { background: var(--accent2-light); color: var(--accent2); }
+    .theme-gold   .sub-title { background: var(--accent3-light); color: #a07800; }
+    .theme-red    .sub-title { background: var(--accent4-light); color: var(--accent4); }
+    .theme-blue   .sub-title { background: var(--accent5-light); color: var(--accent5); }
+
+    /* ===== COMPARISON TABLE ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 2px 10px rgba(91,79,207,0.08);
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 1.05rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .compare-table th {
+      padding: 11px 14px;
+      text-align: right;
+      background: var(--primary);
+      color: white;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+
+    .compare-table td {
+      padding: 10px 14px;
+      text-align: right;
+      border-bottom: 1px solid #e8e4ff;
+      line-height: 1.95;
+      vertical-align: top;
+    }
+
+    .compare-table tr:nth-child(even) td { background: #f7f4ff; }
+    .compare-table tr:nth-child(odd)  td { background: #fff; }
+
+    /* ===== HIGHLIGHT ===== */
+    .hl-purple { color: var(--primary); font-weight: 600; }
+    .hl-orange { color: var(--accent1); font-weight: 600; }
+    .hl-green  { color: var(--accent2); font-weight: 600; }
+    .hl-gold   { color: #a07800;        font-weight: 600; }
+    .hl-red    { color: var(--accent4); font-weight: 600; }
+    .hl-blue   { color: var(--accent5); font-weight: 600; }
+
+    /* ===== MEMORY AID ===== */
+    .memory-box {
+      background: linear-gradient(135deg, #f8f4ff 0%, #fef9ff 100%);
+      border: 2px dashed #b09ee8;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+
+    .memory-box .mem-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.97rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ===== STORY BOX ===== */
+    .story-box {
+      background: linear-gradient(135deg, #fff8e8 0%, #fffdf0 100%);
+      border: 2px dashed #d4a017;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      line-height: 2.1;
+    }
+
+    .story-box .story-title {
+      color: #a07800;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ===== NUMBERED STEPS ===== */
+    .steps-list {
+      counter-reset: step;
+      list-style: none;
+      margin: 10px 0;
+    }
+
+    .steps-list li {
+      counter-increment: step;
+      padding: 8px 44px 8px 10px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      position: relative;
+      font-size: 0.97rem;
+      line-height: 2;
+    }
+
+    .steps-list li::before {
+      content: counter(step);
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .theme-purple .steps-list li { background: #f3f0ff; }
+    .theme-purple .steps-list li::before { background: var(--primary); color: white; }
+    .theme-orange .steps-list li { background: #fff5ef; }
+    .theme-orange .steps-list li::before { background: var(--accent1); color: white; }
+    .theme-green .steps-list li { background: #f0fbf6; }
+    .theme-green .steps-list li::before { background: var(--accent2); color: white; }
+    .theme-gold .steps-list li { background: #fffbf0; }
+    .theme-gold .steps-list li::before { background: var(--accent3); color: white; }
+    .theme-red .steps-list li { background: #fef5f4; }
+    .theme-red .steps-list li::before { background: var(--accent4); color: white; }
+    .theme-blue .steps-list li { background: #f0f8ff; }
+    .theme-blue .steps-list li::before { background: var(--accent5); color: white; }
+
+    /* ===== PAIR BADGES ===== */
+    .pair-row {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .pair-badge {
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .pair-good { background: #e6f9f1; color: #0e5535; border: 1.5px solid #2e9e6b; }
+    .pair-bad  { background: #fdecea; color: #7a0e0e; border: 1.5px solid #c0392b; }
+    .pair-neutral { background: #f3f0ff; color: #2a1a8a; border: 1.5px solid #5b4fcf; }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      height: 2px;
+      border-radius: 2px;
+      margin: 16px 0;
+    }
+
+    .theme-purple .divider { background: linear-gradient(90deg, transparent, var(--primary), transparent); }
+    .theme-orange .divider { background: linear-gradient(90deg, transparent, var(--accent1), transparent); }
+    .theme-green  .divider { background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
+    .theme-gold   .divider { background: linear-gradient(90deg, transparent, var(--accent3), transparent); }
+    .theme-red    .divider { background: linear-gradient(90deg, transparent, var(--accent4), transparent); }
+    .theme-blue   .divider { background: linear-gradient(90deg, transparent, var(--accent5), transparent); }
+
+    /* ===== PARAGRAPH TEXT ===== */
+    .para {
+      font-size: 0.98rem;
+      line-height: 2.2;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      body { font-size: 18px; line-height: 2.2; }
+      .header h1 { font-size: 1.4rem; }
+      .container { padding: 14px 10px 24px; }
+      .section-body { padding: 12px 13px 14px; }
+      .sym-grid { grid-template-columns: 1fr; }
+      .compare-table { font-size: 0.98rem; min-width: 460px; }
+      .section-title { font-size: 1.15rem; padding: 12px 14px; }
+      .pair-row { flex-direction: column; }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      body { font-size: 18px; }
+      .sym-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <span class="header-emoji">🌿</span>
+  <h1>ماہیت الامراض</h1>
+  <p>ماہیت الامراض - آسان فہم و حفظ</p>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <!-- ===== SECTION 1: IMTILA INTRO ===== -->
+  <div class="section-block theme-purple" id="imtila">
+    <div class="section-title">
+      <span class="section-icon">🩸</span>
+      علامات امتلاء <span class="term">Signs of Plethora / Fullness</span>
+    </div>
+    <div class="section-body">
+      <div class="def-box">
+        امتلاء کی <span class="hl-purple">دو صورتیں</span> ہیں اور ان دونوں کے لحاظ سے امتلاء کی علامات الگ الگ ہیں۔
+      </div>
+
+      <div class="pair-row">
+        <div class="pair-badge pair-neutral">
+          ① امتلاء بحسب الاوعیہ<br/>
+          <span class="term">Vascular Plethora</span>
+        </div>
+        <div class="pair-badge pair-neutral">
+          ② امتلاء بحسب القوہ<br/>
+          <span class="term">Qualitative / Functional Plethora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: VASCULAR PLETHORA ===== -->
+  <div class="section-block theme-orange" id="auiya">
+    <div class="section-title">
+      <span class="section-icon">🔴</span>
+      ① امتلاء بحسب الاوعیہ <span class="term">Vascular Plethora</span>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        اس سے مراد یہ ہے کہ اگرچہ <span class="hl-orange">اخلاط</span> <span class="term">Humors</span> اور <span class="hl-orange">ارواح</span> <span class="term">Vital Spirits</span> کی کیفیت درست ہو مگر ان کی <span class="hl-orange">کمیت یعنی مقدار میں اضافہ</span> ہو جائے اور اس مقدار کی زیادی کی وجہ سے <span class="hl-orange">عروق</span> <span class="term">Blood Vessels</span> پُر ہوجائیں اور ان میں <span class="hl-orange">تمدد یا تناؤ</span> <span class="term">Tension / Distension</span> پیدا ہو جائے۔
+      </div>
+
+      <div class="danger-box">
+        ⚠️ اس قسم کا امتلاء جس شخص کو لاحق ہو اس کے لئے <span class="hl-red">حرکت کرنا خطرناک</span> ہے کیوں کہ امتلاء کی حالت میں حرکات سے <span class="hl-red">رگوں کے پھٹنے</span> <span class="term">Vascular Rupture</span> کا اندیشہ رہتا ہے اور اس سے <span class="hl-red">خفقان</span> <span class="term">Palpitation</span>، <span class="hl-red">صرع</span> <span class="term">Epilepsy</span> اور <span class="hl-red">فالج</span> <span class="term">Paralysis / Hemiplegia</span> جیسے مہلک امراض پیدا ہو جاتے ہیں۔
+      </div>
+
+      <div class="sub-title">علامات امتلاء بحسب الاوعیہ</div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>اعضاء کا بوجھل ہو جانا <span class="term">Heaviness of Limbs</span></div>
+        <div class="sym-card"><span class="dot"></span>حرکات میں سستی، کسلمندی یا تھکان <span class="term">Lethargy / Fatigue</span></div>
+        <div class="sym-card"><span class="dot"></span>بدن کے رنگ کا سرخ ہو جانا <span class="term">Flushed / Erythematous Skin</span></div>
+        <div class="sym-card"><span class="dot"></span>رگوں کا پھولا ہوا ہونا <span class="term">Engorged Veins</span> اور ان میں تناؤ</div>
+        <div class="sym-card"><span class="dot"></span>جلد کا تنا ہوا ہونا <span class="term">Tense Skin</span></div>
+        <div class="sym-card"><span class="dot"></span>نبض کا ممتلی ہونا <span class="term">Full Pulse / Pulsus Plenus</span></div>
+        <div class="sym-card"><span class="dot"></span>قارورہ کا رنگین اور گاڑھا ہونا <span class="term">Hyperchromic and Concentrated Urine</span></div>
+        <div class="sym-card"><span class="dot"></span>بھوک کم ہو جانا <span class="term">Anorexia</span></div>
+        <div class="sym-card"><span class="dot"></span>بصارت میں کدورت پیدا ہو جانا <span class="term">Blurred Vision</span></div>
+        <div class="sym-card"><span class="dot"></span>آنکھوں کے نیچے اندھیرا اور چکر <span class="term">Dizziness / Vertigo</span></div>
+      </div>
+
+      <div class="sub-title">🌙 خوابوں میں علامات</div>
+      <div class="memory-box">
+        <span class="mem-title">💡 یاد رکھیں: ثقل کو ظاہر کرنے والے خواب</span>
+        ۔ اپنے آپ کو بے حرکت پانا<br/>
+        ۔ بوجھ اٹھاتے ہوئے دیکھنا<br/>
+        ۔ کھڑے ہونے کی ہمّت نہ پانا<br/>
+        ۔ بات چیت پر قدرت نہ رکھنا
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: QUALITATIVE PLETHORA ===== -->
+  <div class="section-block theme-green" id="quwwa">
+    <div class="section-title">
+      <span class="section-icon">🟢</span>
+      ② امتلاء بحسب القوہ <span class="term">Qualitative / Functional Plethora</span>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        اس سے مراد یہ ہے کہ صرف اخلاط کی مقدار کی زیادتی کی وجہ سے امتلاء نہ ہو بلکہ مقدار کے ساتھ ساتھ <span class="hl-green">اخلاط کی کیفیت بھی ردّی اور خراب</span> ہو جائے اور اس سے <span class="hl-green">جسمانی قوتیں مغلوب</span> ہو جاتی ہیں اور فعل ہضم <span class="term">Digestion</span> و نضج <span class="term">Concoction / Maturation</span> بگڑ جاتا ہے۔
+      </div>
+
+      <div class="danger-box">
+        ⚠️ اس قسم کے امتلاء سے <span class="hl-red">امراض عفونیہ</span> <span class="term">Infectious / Septic Diseases</span> لاحق ہونے کا خطرہ رہتا ہے۔ اس کے علاوہ <span class="hl-red">تقیح الدم</span> <span class="term">Pyemia</span>، <span class="hl-red">تسمم الدم</span> <span class="term">Septicemia / Toxemia</span> اور <span class="hl-red">عفونت دم</span> <span class="term">Sepsis of Blood</span> وغیرہ بھی ہو سکتا ہے۔
+      </div>
+
+      <div class="sub-title">علامات امتلاء بحسب القوہ</div>
+      <div class="def-box">
+        اگر امتلاء خالص ہو یعنی صرف کیفیت ردّی ہو تو علامتیں معمولی طور پر ہوتی ہیں:
+      </div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>بدن میں بوجھ، سستی، کاہلی</div>
+        <div class="sym-card"><span class="dot"></span>دوڑ دھوپ میں کمی</div>
+        <div class="sym-card"><span class="dot"></span>عروق زیادہ پھولی یا تنی نہیں ہوتیں</div>
+        <div class="sym-card"><span class="dot"></span>جلد تنی ہوئی نہیں ہوتی</div>
+        <div class="sym-card"><span class="dot"></span>نبض: کم ممتلی اور عظیم <span class="term">Large Pulse</span></div>
+        <div class="sym-card"><span class="dot"></span>قارورہ زیادہ گاڑھا نہیں ہوتا</div>
+        <div class="sym-card"><span class="dot"></span>بدن کا رنگ زیادہ سرخ نہیں ہوتا</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- COMPARISON TABLE -->
+      <div class="sub-title">📊 دونوں امتلاء کا موازنہ</div>
+      <div class="table-wrap"><table class="compare-table">
+        <tr>
+          <th>علامت</th>
+          <th>بحسب الاوعیہ</th>
+          <th>بحسب القوہ</th>
+        </tr>
+        <tr>
+          <td>رگوں کا پھولنا</td>
+          <td>زیادہ</td>
+          <td>کم</td>
+        </tr>
+        <tr>
+          <td>جلد کا تنا ہونا</td>
+          <td>ہاں</td>
+          <td>نہیں</td>
+        </tr>
+        <tr>
+          <td>نبض</td>
+          <td>بہت ممتلی</td>
+          <td>کم ممتلی / عظیم</td>
+        </tr>
+        <tr>
+          <td>قارورہ کی گاڑھائی</td>
+          <td>زیادہ</td>
+          <td>کم</td>
+        </tr>
+        <tr>
+          <td>بدن کا رنگ</td>
+          <td>سرخ</td>
+          <td>زیادہ سرخ نہیں</td>
+        </tr>
+        <tr>
+          <td>مرض کا ظہور</td>
+          <td>امتلاء کے بعد</td>
+          <td>امتلاء سے پہلے</td>
+        </tr>
+        <tr>
+          <td>خطرہ</td>
+          <td>رگوں کا پھٹنا، فالج، صرع</td>
+          <td>عفونت، سیپسس، پائیمیا</td>
+        </tr>
+      </table></div>
+
+      <div class="info-box">
+        💡 <span class="hl-blue">اہم فرق:</span> امتلاء بحسب القوہ میں مرض پہلے ظاہر ہوتا ہے، امتلاء کی علامات بعد میں۔ جبکہ امتلاء بحسب الاوعیہ میں پہلے امتلاء کی علامات آتی ہیں، پھر مرض ظاہر ہوتا ہے۔
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: AKHLAT ARBA ===== -->
+  <div class="section-block theme-gold" id="akhlat">
+    <div class="section-title">
+      <span class="section-icon">🌡️</span>
+      اخلاط اربعہ کے امتلاء کی علامتیں <span class="term">Signs of Fullness of Four Humors</span>
+    </div>
+    <div class="section-body">
+
+      <!-- DAM -->
+      <div class="sub-title">① علامات غلبہ دم 🩸 <span class="term">Sanguineous Dominance</span></div>
+      <div class="def-box">
+        غلبہ خون کی علامات امتلاء بحسب الاوعیہ کی علامتوں کی طرح ہوتی ہیں۔
+      </div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>تمام بدن خاص کر آنکھوں کی جڑوں، سر اور کنپٹیوں <span class="term">Temples</span> میں بوجھ</div>
+        <div class="sym-card"><span class="dot"></span>انگرائی <span class="term">Stretching</span> اور جمائی <span class="term">Yawning</span> کی زیادتی</div>
+        <div class="sym-card"><span class="dot"></span>اونگھ کا غلبہ <span class="term">Drowsiness / Somnolence</span></div>
+        <div class="sym-card"><span class="dot"></span>حواس مکدر <span class="term">Impaired Senses</span></div>
+        <div class="sym-card"><span class="dot"></span>گرم ہوا میں رہنے کے باوجود بدن گرم محسوس ہونا</div>
+        <div class="sym-card"><span class="dot"></span>ذہن پریشان، غور و فکر کمزور</div>
+        <div class="sym-card"><span class="dot"></span>محنت کے بغیر تھکان</div>
+        <div class="sym-card"><span class="dot"></span>منہ کا مزہ میٹھا، زبان سرخ</div>
+        <div class="sym-card"><span class="dot"></span>نیند کی زیادتی <span class="term">Hypersomnia</span></div>
+        <div class="sym-card"><span class="dot"></span>پھوڑے پھنسیاں <span class="term">Furuncles / Pustules</span>، زبان پر دانے</div>
+        <div class="sym-card"><span class="dot"></span>پیشاب گاڑھا</div>
+        <div class="sym-card"><span class="dot"></span>ناک سے خون <span class="term">Epistaxis</span>، مسوڑھوں سے خون <span class="term">Bleeding Gums</span></div>
+        <div class="sym-card"><span class="dot"></span>مقعد سے خون <span class="term">Rectal Bleeding</span></div>
+        <div class="sym-card"><span class="dot"></span>فصد کے مقام پر خارش (عادی فصد والوں میں)</div>
+      </div>
+      <div class="story-box">
+        <span class="story-title">📖 جالینوس کا واقعہ یاد رکھیں:</span>
+        ایک شخص نے خواب دیکھا کہ خون کے تالاب میں کھڑا ہے۔ جالینوس نے اس میں غلبہ دم کی علامتیں دیکھ کر فصد (Venesection) کا مشورہ دیا۔
+        <br/>
+        🩸 خواب: سرخ چیزیں، بہتا خون، خون میں ڈوبنا
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- BALGHAM -->
+      <div class="sub-title">② علامات غلبہ بلغم 💧 <span class="term">Phlegmatic Dominance</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>بدن کا رنگ سفیدی مائل یا زردی مائل</div>
+        <div class="sym-card"><span class="dot"></span>جلد نرم اور سرد</div>
+        <div class="sym-card"><span class="dot"></span>گوشت کم، چربی <span class="term">Fat</span> زیادہ</div>
+        <div class="sym-card"><span class="dot"></span>بدن ڈھیلا کسل، نیند کا غلبہ</div>
+        <div class="sym-card"><span class="dot"></span>غذا دیر سے ہضم ہونا <span class="term">Bradypepsia</span></div>
+        <div class="sym-card"><span class="dot"></span>کھٹی ڈکاریں <span class="term">Acid Belching</span></div>
+        <div class="sym-card"><span class="dot"></span>لعاب کثرت سے نکلنا، لیسدار ہونا</div>
+        <div class="sym-card"><span class="dot"></span>پیاس کم <span class="term">Hypodipsia</span> (بلغم شور میں پیاس لگ سکتی ہے)</div>
+        <div class="sym-card"><span class="dot"></span>پیشاب سفید</div>
+        <div class="sym-card"><span class="dot"></span>کند ذہن، چلنا بولنا کھانا آہستہ</div>
+        <div class="sym-card"><span class="dot"></span>نبض: لین <span class="term">Soft</span>، صغیر <span class="term">Small</span>، متفاوت <span class="term">Irregular</span></div>
+      </div>
+      <div class="memory-box">
+        <span class="mem-title">💡 خواب اور مزاج یاد رکھیں:</span>
+        🌊 خواب: پانی، نہریں، دریا، ٹھنڈی ہوا یا ٹھنڈا پانی<br/>
+        ❄️ موافق حالات: بڑھاپے کا مزاج، سردی کا موسم، آرام طلبی، سرد و تر غذائیں
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SAFRA -->
+      <div class="sub-title">③ علامات غلبہ صفراء 🔥 <span class="term">Bilious / Choleric Dominance</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>آنکھوں اور بدن کا رنگ زرد <span class="term">Jaundice</span></div>
+        <div class="sym-card"><span class="dot"></span>منہ کا ذائقہ کڑوا <span class="term">Bitter Taste</span></div>
+        <div class="sym-card"><span class="dot"></span>زبان خشک اور کھردری</div>
+        <div class="sym-card"><span class="dot"></span>پیاس کی زیادی <span class="term">Polydipsia</span></div>
+        <div class="sym-card"><span class="dot"></span>نتھنوں میں خشکی</div>
+        <div class="sym-card"><span class="dot"></span>ٹھنڈی ہوا اور ٹھنڈے پانی سے تسکین</div>
+        <div class="sym-card"><span class="dot"></span>بھوک کم <span class="term">Anorexia</span></div>
+        <div class="sym-card"><span class="dot"></span>پیشاب رقیق و ناری <span class="term">Thin and Reddish Urine</span></div>
+        <div class="sym-card"><span class="dot"></span>صفراوی قے <span class="term">Bilious Vomiting</span> زرد یا سبز، جلن اور چھبن</div>
+        <div class="sym-card"><span class="dot"></span>صفراوی اسہال <span class="term">Bilious Diarrhea</span>، چھبن</div>
+        <div class="sym-card"><span class="dot"></span>بدن میں سوئیوں کے چھبنے کا احساس</div>
+        <div class="sym-card"><span class="dot"></span>نبض: سریع <span class="term">Rapid</span>، متواتر <span class="term">Frequent</span>، ممتلی <span class="term">Full</span></div>
+        <div class="sym-card"><span class="dot"></span>جلد ذکی الحس <span class="term">Hypersensitive Skin</span></div>
+        <div class="sym-card"><span class="dot"></span>زرد نہ ہونے والی چیز بھی زرد نظر آنا <span class="term">Xanthopsia</span></div>
+      </div>
+      <div class="memory-box">
+        <span class="mem-title">💡 خواب اور موافق حالات:</span>
+        🔥 خواب: آگ، تنور، زرد رنگ کی چیزیں<br/>
+        ☀️ موافق: موسم گرما، سن شباب، گرم و خشک غذائیں، زیادہ ورزش
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SAUDA -->
+      <div class="sub-title">④ علامات غلبہ سودا 🖤 <span class="term">Melancholic / Black Bile Dominance</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>جسم کا رنگ سیاہ</div>
+        <div class="sym-card"><span class="dot"></span>بدن میں خشکی <span class="term">Dryness of Body</span></div>
+        <div class="sym-card"><span class="dot"></span>پریشان کرنے والے خیالات، فکر کی زیادتی <span class="term">Obsessive Thoughts / Anxiety</span></div>
+        <div class="sym-card"><span class="dot"></span>رنج و غم کی زیادتی <span class="term">Melancholy / Depression</span></div>
+        <div class="sym-card"><span class="dot"></span>فم معدہ میں جلن <span class="term">Epigastric Burning</span></div>
+        <div class="sym-card"><span class="dot"></span>جھوٹی بھوک <span class="term">False Hunger / Bulimia</span></div>
+        <div class="sym-card"><span class="dot"></span>پیشاب سیاہ، نیلا یا سبز</div>
+        <div class="sym-card"><span class="dot"></span>بالوں کی کثرت</div>
+        <div class="sym-card"><span class="dot"></span>سیاہ بہق <span class="term">Black Vitiligo</span>، خراب پھوڑے پھنسی</div>
+        <div class="sym-card"><span class="dot"></span>طحال <span class="term">Spleen</span> کی بیماریوں کی کثرت</div>
+        <div class="sym-card"><span class="dot"></span>فصد پر سیاہی مائل خون نکلنا</div>
+      </div>
+      <div class="info-box">
+        💡 <span class="hl-blue">یاد رکھیں:</span> موٹے، گورے اور کم بالوں والے میں سودا کم ہوتا ہے۔ لاغروں میں زیادہ ہوتا ہے۔<br/>
+        یہ عموماً <span class="hl-blue">بارد-یابس</span> اور <span class="hl-blue">حار-یابس</span> مزاج والوں کو ہوتا ہے۔
+      </div>
+      <div class="memory-box">
+        <span class="mem-title">💡 خواب:</span>
+        🌑 ڈراونے خواب: اندھیرا، خندق، کالی اور خوف ناک چیزیں
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: SADDA ===== -->
+  <div class="section-block theme-blue" id="sadda">
+    <div class="section-title">
+      <span class="section-icon">🚧</span>
+      علامات سدہ <span class="term">Signs of Obstruction / Embolism / Impaction</span>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        جب بدن میں مواد رک جائیں اور مواد کے رکنے کی علامات نمایاں ہوں، ساتھ میں تناؤ کا احساس ہو اور بدن میں عام امتلاء کو بتانے والی علامتیں موجود نہ ہوں تو یقیناً <span class="hl-blue">سدہ</span> <span class="term">Obstruction</span> موجود ہے۔
+      </div>
+
+      <div class="info-box">
+        💡 اگر بدن میں عام امتلاء موجود ہو تو تناؤ کا سبب امتلاء ہوتا ہے، سدہ نہیں۔
+      </div>
+
+      <div class="sub-title">مثال: جگر میں سدہ</div>
+      <div class="para">
+        جگر <span class="term">Liver</span> میں سدہ پیدا ہو جائے تو بوجھ اور تناؤ زیادہ محسوس ہوتا ہے کیوں کہ معدہ و آنتوں سے جذب شدہ غذا آگے نہیں بڑھ پاتی اور جگر میں اکٹھا ہو کر بوجھ پیدا کرتی ہے۔
+      </div>
+
+      <div class="sub-title">سدہ اور ورم میں فرق</div>
+      <div class="table-wrap"><table class="compare-table">
+        <tr>
+          <th>پہلو</th>
+          <th>سدہ <span class="term">Obstruction</span></th>
+          <th>ورم <span class="term">Swelling</span></th>
+        </tr>
+        <tr>
+          <td>بوجھ</td>
+          <td>زیادہ محسوس ہوتا ہے</td>
+          <td>کم یا نہیں</td>
+        </tr>
+        <tr>
+          <td>بخار</td>
+          <td>نہیں ہوتا</td>
+          <td>ہوتا ہے</td>
+        </tr>
+        <tr>
+          <td>تناؤ</td>
+          <td>ہوتا ہے</td>
+          <td>نہیں ہوتا</td>
+        </tr>
+      </table></div>
+
+      <div class="sub-title">باریک مجاری میں سدہ <span class="term">Capillary Obstruction</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>بوجھ کا احساس زیادہ نہیں ہوتا</div>
+        <div class="sym-card"><span class="dot"></span>خون کا بہاؤ رکنے سے تناؤ و تمدد کا احساس</div>
+        <div class="sym-card"><span class="dot"></span>افعال میں خلل پیدا ہو جاتا ہے</div>
+        <div class="sym-card"><span class="dot"></span>بدن کا رنگ زرد <span class="term">Jaundice</span></div>
+        <div class="sym-card"><span class="dot"></span>فقر الدم <span class="term">Anemia</span> کی علامت (خون جلد تک نہیں پہنچ پاتا)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: RIYAH ===== -->
+  <div class="section-block theme-purple" id="riyah">
+    <div class="section-title">
+      <span class="section-icon">💨</span>
+      علامات ریاح <span class="term">Signs of Excessive Gas / Flatus</span>
+    </div>
+    <div class="section-body">
+
+      <!-- WAY 1: PAIN -->
+      <div class="sub-title">① درد سے ریاح کا علم <span class="term">Pain</span></div>
+      <div class="def-box">
+        ریاح اعضاء میں رک کر وہاں <span class="hl-purple">تفرق اتصال</span> <span class="term">Discontinuity of Tissue</span> پیدا کرتی ہے جس سے درد محسوس ہوتا ہے۔ یہ درد صرف <span class="hl-purple">حساس اعضاء</span> میں ہوتا ہے، بے حس اعضاء مثلاً ہڈی اور لمفی غدد <span class="term">Lymph Nodes</span> میں درد محسوس نہیں ہوتا۔
+      </div>
+
+      <div class="warn-box">
+        ⚠️ ہڈیوں میں ریح جمع ہونے سے ہڈی ٹوٹ <span class="term">Fracture</span> سکتی ہے لیکن اس کا درد ہڈی کے اوپر کی جھلی <span class="hl-gold">غلاف عظمی</span> <span class="term">Periosteum</span> سے ہوتا ہے، خود ہڈی سے نہیں۔
+      </div>
+
+      <div class="sub-title">ریاح کی وجہ سے درد کی اقسام</div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">وجع ممدد</span> <span class="term">Tensive Pain</span> — عضلہ و عصب میں رک کر تناؤ پیدا</div>
+        <div class="sym-card"><span class="dot"></span>عضو کو چاروں طرف سے گھیر کر دباؤ ڈالنا</div>
+        <div class="sym-card"><span class="dot"></span>ہڈی اور جھلی کے درمیان حائل ہو کر درد</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">وجع ثاقب</span> <span class="term">Boring Pain</span></div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">وجع مسلی</span> <span class="term">Colicky / Piercing Pain</span></div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">درد کی منتقلی</span> <span class="term">Shifting Pain</span> — درد چلتا ہوا محسوس ہوتا ہے</div>
+      </div>
+
+      <div class="info-box">
+        💡 ریاح تحلیل ہو جائے تو درد کم یا ختم ہو جاتا ہے۔
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- WAY 2: MOVEMENT -->
+      <div class="sub-title">② حرکات سے ریاح کا علم</div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>اعضاء کا پھڑکنا <span class="term">Fasciculation / Muscle Twitching</span></div>
+        <div class="sym-card"><span class="dot"></span>اختلاج <span class="term">Palpitation / Tremor / Fibrillation</span> کی کیفیت</div>
+      </div>
+
+      <div class="info-box">
+        💡 <span class="hl-blue">اختلاج کے بارے میں اطباء کا اختلاف:</span><br/>
+        ۔ ایک گروہ: اختلاج کا سبب ریاح ہے جو عضو میں رک کر نکلتی ہے<br/>
+        ۔ دوسرا گروہ: اختلاج اعصاب کے خاص تاثرات کی وجہ سے عضلی حرکت <span class="term">Muscular Motion</span> ہے — عضلات، قلب، معدہ وغیرہ میں ہوتا ہے
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- WAY 3: SOUND -->
+      <div class="sub-title">③ آوازوں سے ریاح کا علم</div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>الف) ریاح کی براہ راست آواز جیسے <span class="hl-purple">قراقر شکم</span> <span class="term">Borborygmi / Intestinal Rumbling</span></div>
+        <div class="sym-card"><span class="dot"></span>ب) امتحان بالقرع <span class="term">Percussion</span> — ہاتھ سے ٹھوکنے پر خاص آواز جیسے استسقاء زقی <span class="term">Ascites</span> اور طبلی <span class="term">Tympanites</span> میں فرق کرنا</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- WAY 4: TOUCH -->
+      <div class="sub-title">④ امتحان باللمس <span class="term">Palpation</span> سے ریاح کا علم</div>
+      <div class="table-wrap"><table class="compare-table">
+        <tr>
+          <th>پہلو</th>
+          <th>نفخ <span class="term">Flatulence</span></th>
+          <th>رسولی <span class="term">Tumor / Cyst</span></th>
+          <th>ورم <span class="term">Swelling</span></th>
+        </tr>
+        <tr>
+          <td>دبانے پر</td>
+          <td>نہیں دبتا، مزاحمت کرتا ہے</td>
+          <td>دب جاتی ہے، پھر پھیل کر واپس آتی ہے</td>
+          <td>الگ طرح کا احساس</td>
+        </tr>
+        <tr>
+          <td>لہریں</td>
+          <td>نہیں</td>
+          <td>ہو سکتی ہیں</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>لیسدار خلط</td>
+          <td>نہیں</td>
+          <td>—</td>
+          <td>ہو سکتی ہے</td>
+        </tr>
+      </table></div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 7: AURAM ===== -->
+  <div class="section-block theme-red" id="auram">
+    <div class="section-title">
+      <span class="section-icon">🔥</span>
+      علامات اورام <span class="term">Signs of Swellings / Inflammation</span>
+    </div>
+    <div class="section-body">
+
+      <!-- ZAHIRA -->
+      <div class="sub-title">اورام ظاہرہ <span class="term">External Swellings</span></div>
+      <div class="def-box">
+        اورام ظاہرہ کو پہچاننا مشکل نہیں کیوں کہ وہ باہر سے دیکھنے سے ہی معلوم ہو جاتے ہیں۔ <span class="hl-red">عضو پھولا ہوا</span>، <span class="hl-red">سرخ</span>، ساتھ میں <span class="hl-red">درد اور بوجھ</span>۔ چھو کر اور دیکھ کر آسانی سے پہچانا جا سکتا ہے۔
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- BATINA -->
+      <div class="sub-title">اورام باطنہ <span class="term">Internal Swellings</span></div>
+      <div class="def-box">
+        جب تنہا لفظ ورم استعمال ہو تو مراد <span class="hl-red">ورم حار</span> <span class="term">Hot Inflammation</span> ہوتا ہے۔
+      </div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>بخار <span class="term">Fever</span></div>
+        <div class="sym-card"><span class="dot"></span>بوجھ</div>
+        <div class="sym-card"><span class="dot"></span>درد</div>
+        <div class="sym-card"><span class="dot"></span>سوجن</div>
+        <div class="sym-card"><span class="dot"></span>عضو کے فعل میں خرابی <span class="term">Functional Impairment</span></div>
+      </div>
+
+      <div class="info-box">
+        💡 ورم حار = التهاب <span class="term">Inflammation</span><br/>
+        ۔ بے حس عضو میں ورم ہو تو درد کے بجائے <span class="hl-blue">بوجھ</span> زیادہ<br/>
+        ۔ حساس عضو میں ورم ہو تو <span class="hl-blue">درد</span> زیادہ
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- BARD -->
+      <div class="sub-title">ورم بارد <span class="term">Cold / Chronic Inflammation</span></div>
+      <div class="def-box">
+        ورم بارد میں درد کا ہونا ضروری نہیں، البتہ <span class="hl-red">بوجھ ضرور محسوس ہوتا ہے</span>۔
+      </div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>ورم بلغمی <span class="term">Phlegmatic Swelling</span>: بوجھ + غلبہ بلغم کی علامتیں، موسم سرما میں زیادہ</div>
+        <div class="sym-card"><span class="dot"></span>اورام بلغمی گاڑھے، نرم یا سخت ہو سکتے ہیں</div>
+        <div class="sym-card"><span class="dot"></span>ورم مائی <span class="term">Edema</span>: رقیق و لطیف</div>
+        <div class="sym-card"><span class="dot"></span>ورم سوداوی <span class="term">Melancholic Swelling</span>: سختی + غلبہ سودا کی علامتیں</div>
+      </div>
+
+      <div class="sub-title">اورام سوداوی کی اقسام</div>
+      <div class="pair-row">
+        <div class="pair-badge pair-bad">① صلابت <span class="term">Induration / Hardness</span></div>
+        <div class="pair-badge pair-bad">② سرطان <span class="term">Cancer / Malignancy</span></div>
+        <div class="pair-badge pair-bad">③ گلٹیاں رسولیاں <span class="term">Nodules / Tumors</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- NERVE INFLAMMATION -->
+      <div class="sub-title">اعصاب میں ورم حار</div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>شدید درد</div>
+        <div class="sym-card"><span class="dot"></span>بخار میں تیزی</div>
+        <div class="sym-card"><span class="dot"></span>جلدی تمدد <span class="term">Cutaneous Tension</span></div>
+        <div class="sym-card"><span class="dot"></span>عقل میں بگاڑ <span class="term">Delirium</span></div>
+        <div class="sym-card"><span class="dot"></span>متعلق اعضاء کی حرکت میں خلل</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- PUSS STAGES -->
+      <div class="sub-title">پھوڑے بننے کے مراحل</div>
+      <ul class="steps-list">
+        <li>مادہ بڑھتا ہے ← ورم کا بوجھ بڑھتا ہے، کبھی چھبن ہوتی ہے۔ درد اور بخار شدید ہو جاتا ہے، زبان میں خشونت، بیداری زیادہ <span class="term">Insomnia</span>، نبض سریع <span class="term">Rapid</span></li>
+        <li>پیپ پڑ جائے ← بخار، درد، ٹیس میں کمی۔ درد کے بجائے خارش کی کیفیت۔ ورم کی سرخی اور سختی کم، لیکن بوجھ زیادہ</li>
+        <li>پھوڑا پھوٹے ← پہلے پیپ کے لذع <span class="term">Pus Irritation</span> سے لرزہ <span class="term">Rigors / Chills</span> پھر بخار</li>
+        <li>پیپ زیادہ نکلے ← ضعف، نبض عریض <span class="term">Broad Pulse</span> پھر صغیر، ضعیف، بطی، متفاوت</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <!-- INFJAR -->
+      <div class="sub-title">پھوڑے کا پھوٹنا</div>
+      <div class="pair-row">
+        <div class="pair-badge pair-good">
+          انفجار محمود <span class="term">Favorable Rupture</span><br/>
+          ۔ پیپ طبعی راستے سے نکلے<br/>
+          ۔ پھیپھڑوں کی پیپ: نفث <span class="term">Expectoration</span><br/>
+          ۔ معدہ کی پیپ: قے<br/>
+          ۔ گردہ و مثانہ کی پیپ: پیشاب<br/>
+          ۔ بخار اترے، سانس ٹھیک، قوت بڑھے
+        </div>
+        <div class="pair-badge pair-bad">
+          انفجار غیر محمود <span class="term">Unfavorable Rupture</span><br/>
+          ۔ پھوڑا اندر ہی بند ہو جائے<br/>
+          ۔ دوسرے اعضاء متاثر ہوں<br/>
+          ۔ مادہ ایک عضو سے دوسرے کو
+        </div>
+      </div>
+
+      <div class="sub-title">مادہ کی منتقلی</div>
+      <div class="pair-row">
+        <div class="pair-badge pair-good">
+          انتقال جید <span class="term">Favorable Metastasis</span><br/>
+          عضو رئیس سے ادنیٰ عضو کی طرف<br/>
+          مثال: دماغ کا مادہ کان کے پیچھے کی گلٹیوں <span class="term">Post-auricular Lymph Nodes</span> میں
+        </div>
+        <div class="pair-badge pair-bad">
+          انتقال ردی <span class="term">Unfavorable Shift</span><br/>
+          ادنیٰ عضو سے عضو رئیس کی طرف<br/>
+          مثال: ذات الجنب <span class="term">Pleurisy</span> کا مادہ قلب کی طرف
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 8: TAFRUQ ===== -->
+  <div class="section-block theme-green" id="tafruq">
+    <div class="section-title">
+      <span class="section-icon">🔗</span>
+      تفرق اتصال کی علامات <span class="term">Signs of Discontinuity of Tissue</span>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        تفرق اتصال جو <span class="hl-green">بیرونی اعضاء</span> میں ہو وہ حس و مشاہدہ <span class="term">Inspection and Palpation</span> سے آسانی سے معلوم ہو جاتا ہے مثلاً جلد کا تفرق اتصال دیکھ کر ہی پتہ چلتا ہے۔ <span class="hl-green">اندرونی اعضاء</span> میں درج ذیل علامات سے معلوم ہوتا ہے۔
+      </div>
+
+      <div class="sub-title">① وجع (درد) <span class="term">Pain</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>وجع ثاقب <span class="term">Boring Pain</span></div>
+        <div class="sym-card"><span class="dot"></span>وجع ناخس <span class="term">Piercing / Stabbing Pain</span></div>
+        <div class="sym-card"><span class="dot"></span>وجع اکال <span class="term">Erosive Pain</span></div>
+        <div class="sym-card"><span class="dot"></span>بخار نہیں ہوتا — اگر ہو تو ورم کی علامت</div>
+      </div>
+
+      <div class="sub-title">② مادہ کا سیلان <span class="term">Discharge / Exudation</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>پھیپھڑوں سے منہ کے راستے خون <span class="term">Hemoptysis</span></div>
+        <div class="sym-card"><span class="dot"></span>پیپ یا قیح <span class="term">Purulent / Sanguineous Discharge</span></div>
+        <div class="sym-card"><span class="dot"></span>پیشاب، پاخانہ یا قے سے خارج ہونا</div>
+      </div>
+      <div class="warn-box">
+        ⚠️ پیپ ورم کے پکنے کے بعد آئے تو بخار و بوجھ میں کمی آتی ہے۔ اگر مادہ کی کثرت سے آئے (بغیر پکے) تو درد میں اضافہ ہوتا ہے — قبل از وقت پھوڑا پھٹنا ہمیشہ برا ہوتا ہے۔
+      </div>
+
+      <div class="sub-title">③ خلع کی علامات <span class="term">Dislocation / Subluxation</span></div>
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span>جوڑ اپنی جگہ سے ہٹ جانا: درد + افعال میں بگاڑ</div>
+        <div class="sym-card"><span class="dot"></span>فتق الامعاء <span class="term">Inguinal Hernia</span>: آنتیں کیس خصیہ <span class="term">Scrotum</span> میں جانا</div>
+      </div>
+
+      <div class="sub-title">④ مجاری سے فضلات کا بند ہونا</div>
+      <div class="para">
+        مثلاً مجری بول <span class="term">Urethra</span> کے پھٹنے سے پیشاب کا احتباس <span class="term">Urinary Retention</span>۔ حالب <span class="term">Ureter</span> کے پھٹنے سے پیشاب مثانہ میں نہ پہنچ کر جوف صفاق <span class="term">Peritoneal Cavity</span> میں جمع ہو جاتا ہے۔
+      </div>
+
+      <div class="sub-title">⑤ پوشیدہ تفرق اتصال — اسباب</div>
+      <ul class="steps-list">
+        <li>عضو کا بے حس ہونا — درد محسوس نہیں ہوتا</li>
+        <li>عضو میں کوئی رطوبت نہ ہو جو بہے</li>
+        <li>عضو کے آس پاس جگہ نہ ہو کہ ہٹے اور پتہ چلے</li>
+        <li>عضو کا کسی دوسرے عضو پر سہارا نہ ہو — مثلاً صفاق <span class="term">Peritoneum</span> کے پھٹنے سے آنتیں ہٹ کر بد وضعی پیدا کرتی ہیں، جس سے پتہ چلتا ہے</li>
+      </ul>
+
+      <div class="danger-box">
+        ⚠️ <span class="hl-red">زیادہ حساس اعضاء کا تفرق اتصال</span> نہایت تکلیف دہ اور مہلک ہوتا ہے مثلاً عصبی اعضاء <span class="term">Nervous Structures</span> میں تفرق اتصال سے: شدید درد، غشی <span class="term">Syncope</span>، تشنج <span class="term">Convulsions / Spasms</span> اور بعض اوقات موت۔
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SECTION 9: SUMMARY ===== -->
+  <div class="section-block theme-purple" id="khulasa">
+    <div class="section-title">
+      <span class="section-icon">📌</span>
+      خلاصہ <span class="term">Summary</span>
+    </div>
+    <div class="section-body">
+
+      <div class="def-box">
+        اس باب کی تمام علامات کا مختصر اعادہ — جلد دہرانے <span class="term">Quick Revision</span> کے لیے۔
+      </div>
+
+      <div class="sym-grid">
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">امتلاء بحسب الاوعیہ</span>: عروق پُر و متمدد، جلد تنی ہوئی، نبض بہت ممتلی، قارورہ گاڑھا</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">امتلاء بحسب القوہ</span>: علامتیں ہلکی، عروق زیادہ نہیں پھولتیں، نبض کم ممتلی و عظیم</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-orange">اخلاط اربعہ کی علامات</span>: ہر خلط کا اپنا رنگ، مزاج اور اثر بدن پر الگ ہوتا ہے</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-blue">سدہ</span>: بوجھ و تناؤ زیادہ، بخار نہیں، ورم سے فرق تناؤ اور بخار کی موجودگی/عدم موجودگی سے</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-purple">ریاح</span>: درد، حرکات، آوازیں اور امتحان باللمس — چار طریقوں سے پہچان</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-red">اورام</span>: ورم حار میں بخار+درد+سوجن، ورم بارد میں بوجھ غالب، پھوڑے کے مراحل اور انفجار محمود/غیر محمود</div>
+        <div class="sym-card"><span class="dot"></span><span class="hl-green">تفرق اتصال</span>: وجع (ثاقب، ناخس، اکال)، مادہ کا سیلان، خلع اور مجاری کا بند ہونا</div>
+      </div>
+
+      <div class="memory-box">
+        <span class="mem-title">🧠 یاد رکھنے کی ترکیب</span>
+        امتلاء ← مقدار کا مسئلہ (اوعیہ) یا کیفیت کا مسئلہ (قوہ)۔ سدہ ← رکاوٹ بغیر بخار۔ ورم ← رکاوٹ + بخار + سوزش۔ ریاح ← ہوا کا اثر جو درد، حرکت اور آواز سے پہچانا جائے۔ تفرق اتصال ← بافت کا ٹوٹنا، درد اور سیلان سے ظاہر۔
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
