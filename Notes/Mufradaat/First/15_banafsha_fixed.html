@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفردات - ادویہ مفردہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:    #2e7d32;
+      --green-l:  #43a047;
+      --green-xl: #e8f5e9;
+      --violet:   #6a1b9a;
+      --violet-l: #8e24aa;
+      --violet-xl:#f3e5f5;
+      --amber:    #e65100;
+      --amber-l:  #ef6c00;
+      --amber-xl: #fff3e0;
+      --blue:     #1565c0;
+      --blue-l:   #1976d2;
+      --blue-xl:  #e3f2fd;
+      --pine:     #4e342e;
+      --pine-l:   #6d4c41;
+      --pine-xl:  #efebe9;
+      --bg:       #f9fafb;
+      --card:     #ffffff;
+      --text:     #1a1a2e;
+      --muted:    #555;
+      --border:   #ddd;
+      --radius:   16px;
+      --shadow:   0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 2;
+      font-size: 16px;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, #880e4f 0%, #ad1457 50%, #c2185b 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 22px;
+      box-shadow: 0 4px 16px rgba(136,14,79,0.35);
+    }
+    .header h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .header p {
+      font-size: clamp(0.85rem, 3.5vw, 1rem);
+      opacity: 0.88;
+      margin-top: 4px;
+    }
+    .header-icon { font-size: 2rem; display: block; margin-bottom: 4px; }
+
+    /* ─── NAV PILLS ─── */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 12px;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .25s;
+      background: none;
+      white-space: nowrap;
+    }
+    .pill-v { background: var(--violet-xl); color: var(--violet); border-color: var(--violet-l); }
+    .pill-b { background: var(--amber-xl); color: var(--amber);   border-color: var(--amber-l);  }
+    .pill-p { background: var(--pine-xl);  color: var(--pine);    border-color: var(--pine-l);   }
+    .nav-pill:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .nav-pill.active { filter: brightness(0.85); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+    /* ─── MAIN ─── */
+    main { max-width: 860px; margin: 0 auto; padding: 16px 12px 32px; }
+
+    /* ─── COMPARISON TABLE ─── */
+    .compare-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .compare-head {
+      background: linear-gradient(120deg, var(--blue) 0%, var(--blue-l) 100%);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-head h2 { font-size: clamp(1.1rem,4vw,1.4rem); font-weight: 700; }
+    .table-wrap { overflow-x: auto; padding: 0 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 420px;
+    }
+    thead tr { background: var(--blue-xl); }
+    thead th {
+      padding: 10px 12px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--blue);
+      border-bottom: 2px solid var(--blue-l);
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #f5f5f5; }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody td:first-child { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-left:4px; vertical-align:middle; }
+
+    /* ─── SECTION HEADER ─── */
+    .sec-head {
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-head .emoji { font-size: 2.2rem; }
+    .sec-head-text h2 { font-size: clamp(1.3rem,5vw,1.7rem); font-weight: 700; }
+    .sec-head-text p  { font-size: 0.82rem; opacity: 0.85; }
+
+    .sec-violet .sec-head { background: linear-gradient(120deg, var(--violet) 0%, var(--violet-l) 100%); color:#fff; }
+    .sec-amber  .sec-head { background: linear-gradient(120deg, var(--amber)  0%, var(--amber-l)  100%); color:#fff; }
+    .sec-pine   .sec-head { background: linear-gradient(120deg, var(--pine)   0%, var(--pine-l)   100%); color:#fff; }
+
+    /* ─── CARD ─── */
+    .card-wrap {
+      background: var(--card);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    /* ─── NAMES GRID ─── */
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      padding: 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+    }
+    .name-chip {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .name-chip strong { display: block; font-size: 0.72rem; opacity: 0.7; margin-bottom: 2px; }
+    .chip-v { background: var(--violet-xl); color: var(--violet); }
+    .chip-b { background: var(--amber-xl);  color: var(--amber);  }
+    .chip-p { background: var(--pine-xl);   color: var(--pine);   }
+
+    /* ─── BLOCKS ─── */
+    .blocks { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    .block {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border-right: 5px solid transparent;
+    }
+    .block-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bv { border-color: var(--violet-l); background: var(--violet-xl); }
+    .bv .block-title { color: var(--violet); }
+    .bb { border-color: var(--amber-l);  background: var(--amber-xl);  }
+    .bb .block-title { color: var(--amber);  }
+    .bp { border-color: var(--pine-l);   background: var(--pine-xl);   }
+    .bp .block-title { color: var(--pine);   }
+
+    /* ─── TAG PILLS ─── */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tag-v { background: var(--violet); color: #fff; }
+    .tag-b { background: var(--amber);  color: #fff; }
+    .tag-p { background: var(--pine);   color: #fff; }
+    .tag-g { background: var(--green);  color: #fff; }
+    .tag-r { background: #c62828;       color: #fff; }
+    .tag-o { background: #f57f17;       color: #fff; }
+    .tag-c { background: var(--blue);   color: #fff; }
+
+    /* ─── MEMORY BOX ─── */
+    .memory-box {
+      margin: 0 16px 16px;
+      background: linear-gradient(120deg, #fffde7, #fff8e1);
+      border: 2px dashed #f9a825;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .memory-box .mem-title {
+      font-weight: 700;
+      color: #e65100;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .memory-box ul { padding-right: 18px; }
+    .memory-box ul li { margin-bottom: 4px; font-size: 0.85rem; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ─── MISC ─── */
+    .sec-divider { border: none; border-top: 2px dashed var(--border); margin: 8px 16px 8px; }
+    .sci-name { font-size: 0.75rem; font-style: italic; opacity: 0.75; font-family: sans-serif; direction: ltr; display: inline-block; }
+    .mzaj-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .mzaj-cold { background:#e3f2fd; color:#1565c0; }
+    .mzaj-hot  { background:#fce4ec; color:#b71c1c; }
+
+    /* ─── TAB SECTIONS ─── */
+    .herb-section { display: none; }
+    .herb-section.active { display: block; }
+
+    @media (max-width: 480px) {
+      .names-grid { grid-template-columns: repeat(2, 1fr); }
+      .blocks { padding: 10px; }
+    }
+
+    /* FONT-SIZE-FIX */
+    html { font-size: 18px; scroll-behavior: smooth; }
+    body { font-size: 18px; line-height: 2.1; }
+    @media (max-width: 480px) {
+      html { font-size: 16px; }
+      body { font-size: 16px; line-height: 2.05; }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      html { font-size: 17px; }
+      body { font-size: 17px; line-height: 2.08; }
+    }
+    @media (min-width: 769px) {
+      html { font-size: 18px; }
+      body { font-size: 19px; line-height: 2.15; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="header">
+  <span class="header-icon">🌿</span>
+  <h1>مفردات</h1>
+  <p>ادویہ مفردہ - آسان فہم و حفظ</p>
+</header>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="nav-bar">
+  <button class="nav-pill pill-v active" onclick="showTab('banafsha', this)">💜 بنفشہ</button>
+  <button class="nav-pill pill-b" onclick="showTab('bahdana', this)">🟤 بہی دانہ</button>
+  <button class="nav-pill pill-p" onclick="showTab('behroza', this)">🌲 بہروزہ</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     COMPARISON TABLE  (always visible)
+══════════════════════════════════════ -->
+<section class="compare-section">
+  <div class="compare-head">
+    <span style="font-size:1.8rem">📊</span>
+    <h2>تینوں دواؤں کا موازنہ</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>خانہ</th>
+          <th><span class="dot" style="background:var(--violet)"></span> بنفشہ</th>
+          <th><span class="dot" style="background:var(--amber)"></span> بہی دانہ</th>
+          <th><span class="dot" style="background:var(--pine)"></span> بہروزہ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>مزاج</td>
+          <td><span class="mzaj-badge mzaj-cold">سرد و تر — درجہ اول</span></td>
+          <td><span class="mzaj-badge mzaj-cold">سرد و تر — درجہ دوم</span></td>
+          <td><span class="mzaj-badge mzaj-hot">گرم و خشک — درجہ دوم</span></td>
+        </tr>
+        <tr>
+          <td>نفع خاص</td>
+          <td>ملینِ شکم و طبع</td>
+          <td>نزلہ و اسہالِ حار</td>
+          <td>محللِ اورام، مدرِ حیض</td>
+        </tr>
+        <tr>
+          <td>مضر</td>
+          <td>متلی پیدا کرتا ہے</td>
+          <td>معدہ کو ڈھیلا کرتا ہے</td>
+          <td>گرم مزاج والوں کو نقصان</td>
+        </tr>
+        <tr>
+          <td>خوراک</td>
+          <td>5 تا 7 ماشہ</td>
+          <td>3 تا 5 ماشہ</td>
+          <td>1 ماشہ تک</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     1. BANAFSHA  💜
+══════════════════════════════════════ -->
+<div id="banafsha" class="herb-section active">
+<section>
+  <div class="sec-violet">
+    <div class="sec-head">
+      <span class="emoji">💜</span>
+      <div class="sec-head-text">
+        <h2>بنفشہ</h2>
+        <p class="sci-name">Viola odorata Linn — Sweet Violet — Violaceae</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+
+    <div class="names-grid">
+      <div class="name-chip chip-v"><strong>فارسی</strong>کوکاش</div>
+      <div class="name-chip chip-v"><strong>سندھی</strong>بنفشو</div>
+      <div class="name-chip chip-v"><strong>ہندی</strong>بنفشہ</div>
+      <div class="name-chip chip-v"><strong>سنسکرت</strong>نیل پشپا</div>
+      <div class="name-chip chip-v"><strong>عربی</strong>بنفشج ، فرفیر</div>
+      <div class="name-chip chip-v"><strong>گجراتی</strong>بنپھشہ</div>
+    </div>
+
+    <div class="blocks">
+
+      <div class="block bv">
+        <div class="block-title">🌱 ماہیت — یہ کیا ہے؟</div>
+        <p>زمین پر پھیلنے والی ایک چھوٹی بوٹی ہے۔ اس کی شاخیں آسمانی رنگ کی اور پھول بنفشی (جامنی) رنگ کے خوشبودار ہوتے ہیں۔ پتے گول اور انار کے پتوں سے ملتے جلتے ہیں۔ پوری بوٹی — پھول، پتے سب — دوا میں کام آتے ہیں۔ نیپال اور کشمیر میں بکثرت پائی جاتی ہے۔</p>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">🌡️ مزاج</div>
+        <span class="mzaj-badge mzaj-cold">سرد و تر — درجہ اول</span>
+        <p style="margin-top:6px;font-size:0.85rem;">یعنی یہ جسم کو ٹھنڈک اور نمی دیتی ہے — گرمی اور خشکی کو کم کرتی ہے۔</p>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">⚡ افعال و خواص — کیا کام کرتی ہے؟</div>
+        <div class="tag-row">
+          <span class="tag tag-v">صفراء متعدل کرے</span>
+          <span class="tag tag-v">پیٹ نرم کرے</span>
+          <span class="tag tag-v">خون کی حدت کم کرے</span>
+          <span class="tag tag-v">نمی دے</span>
+          <span class="tag tag-v">نیند لائے</span>
+          <span class="tag tag-v">گلا نرم کرے</span>
+          <span class="tag tag-v">لطیف کرے</span>
+          <span class="tag tag-v">پسینہ لائے</span>
+        </div>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">💊 استعمال — کن بیماریوں میں؟</div>
+        <ul style="padding-right:18px;font-size:0.88rem;">
+          <li>🤒 بخار — صفراء متعدل کرنے اور بخار تسکین دینے کے لیے</li>
+          <li>😤 نزلہ، زکام، کھانسی — جوشاندہ یا خیساندہ کے طور پر</li>
+          <li>🫁 ذات الجنب (نمونیہ) اور ذات الریہ (پھیپھڑوں کی سوزش)</li>
+          <li>👁️ آشوبِ چشم (آنکھوں کی سوزش)</li>
+          <li>🌡️ معدہ و جگر کے گرم امراض</li>
+          <li>🤕 گرم دردِ سر — ضماد (لیپ) کیا جاتا ہے، تازہ بوٹی سونگھائی جاتی ہے</li>
+          <li>🚽 قبض — پھولوں کا سفوف یا گلقند کھلایا جاتا ہے</li>
+          <li>💧 پیاس — خون کی گرمی اور پیاس کم کرتا ہے</li>
+          <li>🧠 دماغ کو تر کرنے اور نیند لانے کے لیے تازہ پھولوں میں بادام یا تل پروردہ کر کے روغن نکالا جاتا ہے</li>
+        </ul>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">✅ نفع خاص</div>
+        <p>پیٹ نرم کرنا — ملینِ شکم اور ملینِ طبع</p>
+      </div>
+      <div class="block bv">
+        <div class="block-title">⚠️ مضر — نقصان</div>
+        <p>متلی (قے کا جی چاہنا) پیدا کرتا ہے۔</p>
+      </div>
+      <div class="block bv">
+        <div class="block-title">🛡️ مصلح — نقصان کم کرنے والا</div>
+        <div class="tag-row"><span class="tag tag-g">گلِ نیلوفر</span><span class="tag tag-g">مرزنجوش</span></div>
+      </div>
+      <div class="block bv">
+        <div class="block-title">🔄 بدل — متبادل</div>
+        <div class="tag-row"><span class="tag tag-c">گاؤزباں</span><span class="tag tag-c">خبازی</span><span class="tag tag-c">اصل السوس</span></div>
+      </div>
+      <div class="block bv">
+        <div class="block-title">⚖️ مقدار خوراک</div>
+        <p>5 سے 7 ماشہ</p>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">🔬 کیمیاوی تحقیق</div>
+        <ul style="padding-right:18px;font-size:0.87rem;">
+          <li>پھولوں اور جڑ میں فعال جوہر Violine (بنفشین) پایا جاتا ہے۔</li>
+          <li>یہ Emetine جیسی خاصیت رکھتا ہے۔ اس لیے پیچش اور اسہال میں بھی مفید۔</li>
+          <li>اس کے علاوہ: پیلا روغنِ فراری، رنگین مادے، شکر، Sodium، Potassium، Magnesium، Iron</li>
+        </ul>
+      </div>
+
+      <div class="block bv">
+        <div class="block-title">💉 مشہور مرکبات</div>
+        <div class="tag-row">
+          <span class="tag tag-v">خمیرہٴ بنفشہ</span>
+          <span class="tag tag-v">شربتِ بنفشہ</span>
+          <span class="tag tag-v">حبِ بنفشہ</span>
+          <span class="tag tag-v">روغنِ بنفشہ</span>
+          <span class="tag tag-v">اطریفلِ زمانی</span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+</div>
+
+<!-- ══════════════════════════════════════
+     2. BAHDANA  🟤
+══════════════════════════════════════ -->
+<div id="bahdana" class="herb-section">
+<section>
+  <div class="sec-amber">
+    <div class="sec-head">
+      <span class="emoji">🍐</span>
+      <div class="sec-head-text">
+        <h2>بہی دانہ / بہدانہ</h2>
+        <p class="sci-name">Cydonia vulgaris — Quince Seed — Rosaceae</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+
+    <div class="names-grid">
+      <div class="name-chip chip-b"><strong>عربی</strong>حب سفرجل</div>
+      <div class="name-chip chip-b"><strong>فارسی</strong>تخم بہی / تخم سفرجل</div>
+      <div class="name-chip chip-b"><strong>ہندی</strong>بہیدانہ</div>
+    </div>
+
+    <div class="blocks">
+
+      <div class="block bb">
+        <div class="block-title">🌱 ماہیت — یہ کیا ہے؟</div>
+        <p>یہ بہی (Quince) کے پھل کے بیج ہیں۔ لمبے، گول، چپٹے اور سرخی مائل بھورے رنگ کے ہوتے ہیں۔ ذائقہ پھیکا اور لعاب دار ہوتا ہے۔ درخت ایران، افغانستان، پنجاب اور کشمیر میں پایا جاتا ہے۔</p>
+      </div>
+
+      <div class="block bb">
+        <div class="block-title">🌡️ مزاج</div>
+        <span class="mzaj-badge mzaj-cold">سرد و تر — درجہ دوم</span>
+        <p style="margin-top:6px;font-size:0.85rem;">بنفشہ سے زیادہ ٹھنڈا (درجہ دوم)۔ گرمی اور سوزش کو اچھی طرح دور کرتا ہے۔</p>
+      </div>
+
+      <div class="block bb">
+        <div class="block-title">⚡ افعال — کیا کام کرتا ہے؟</div>
+        <div class="tag-row">
+          <span class="tag tag-b">مزلق — پھسلن دیتا ہے</span>
+          <span class="tag tag-b">مغری — لیپ کرتا ہے</span>
+          <span class="tag tag-b">حرارت کم کرے</span>
+          <span class="tag tag-b">بلغم نکالے</span>
+        </div>
+      </div>
+
+      <div class="block bb">
+        <div class="block-title">💊 استعمال — کن بیماریوں میں؟</div>
+        <ul style="padding-right:18px;font-size:0.88rem;">
+          <li>🤧 گرم نزلہ و زکام — لعاب پلایا جاتا ہے</li>
+          <li>😮‍💨 کھانسی میں مفید</li>
+          <li>🗣️ حلق کی خشونت و خشکی — گلے کو نرم کرتا ہے</li>
+          <li>👅 سوزشِ زبان</li>
+          <li>🫁 سل و دق (TB) — مغز مفید ہے</li>
+          <li>🦠 پیچش (پیٹ کا درد و اسہال)</li>
+          <li>🌡️ گرم بخار</li>
+        </ul>
+      </div>
+
+      <div class="block bb">
+        <div class="block-title">✅ نفع خاص</div>
+        <p>نزلہ اور اسہالِ حار کے لیے خاص طور پر مفید۔</p>
+      </div>
+      <div class="block bb">
+        <div class="block-title">⚠️ مضر — نقصان</div>
+        <p>معدہ کو ڈھیلا (مرخی) کر دیتا ہے۔</p>
+      </div>
+      <div class="block bb">
+        <div class="block-title">🛡️ مصلح</div>
+        <div class="tag-row"><span class="tag tag-g">بادیان</span><span class="tag tag-g">شکر</span></div>
+      </div>
+      <div class="block bb">
+        <div class="block-title">🔄 بدل — متبادل</div>
+        <div class="tag-row"><span class="tag tag-c">اسپغول</span></div>
+      </div>
+      <div class="block bb">
+        <div class="block-title">⚖️ مقدار خوراک</div>
+        <p>3 سے 5 ماشہ</p>
+      </div>
+
+      <div class="block bb">
+        <div class="block-title">💉 مشہور مرکبات</div>
+        <div class="tag-row">
+          <span class="tag tag-b">لعوق بہی دانہ</span>
+          <span class="tag tag-b">لعوق سپستاں</span>
+          <span class="tag tag-b">شربت اعجاز</span>
+          <span class="tag tag-b">جوارش سفرجلی</span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+</div>
+
+<!-- ══════════════════════════════════════
+     3. BEHROZA  🌲
+══════════════════════════════════════ -->
+<div id="behroza" class="herb-section">
+<section>
+  <div class="sec-pine">
+    <div class="sec-head">
+      <span class="emoji">🌲</span>
+      <div class="sec-head-text">
+        <h2>بہروزہ</h2>
+        <p class="sci-name">Pinus longifolia Roxb — Chir Pine Gum — Coniferae</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+
+    <div class="names-grid">
+      <div class="name-chip chip-p"><strong>فارسی</strong>بیرژد / بارزد</div>
+      <div class="name-chip chip-p"><strong>سندھی</strong>بیرجو</div>
+      <div class="name-chip chip-p"><strong>عربی</strong>قنہ / بارزو</div>
+      <div class="name-chip chip-p"><strong>ہندی</strong>بروجا / بہروزہ</div>
+      <div class="name-chip chip-p"><strong>بنگالی</strong>گندھ برجا</div>
+      <div class="name-chip chip-p"><strong>سنسکرت</strong>گندہ بہروزہ</div>
+    </div>
+
+    <div class="blocks">
+
+      <div class="block bp">
+        <div class="block-title">🌱 ماہیت — یہ کیا ہے؟</div>
+        <p>یہ چیڑ کے درخت (Pine) کا منجمد دودھ (گوند) ہے۔ پہلے سفید اور قدرے پتلا ہوتا ہے، پھر زرد ہو کر جمتا ہے، اور پھر سرخ اور خشک ہو جاتا ہے۔ بازار میں خشک اور تر دو قسمیں ملتی ہیں — دونوں دوا میں کام آتی ہیں۔ کوہِ ہمالیہ پر بکثرت پایا جاتا ہے۔</p>
+      </div>
+
+      <div class="block bp">
+        <div class="block-title">🌡️ مزاج</div>
+        <span class="mzaj-badge mzaj-hot">گرم و خشک — درجہ دوم</span>
+        <p style="margin-top:6px;font-size:0.85rem;">تینوں میں صرف یہی گرم ہے — باقی دونوں سرد تھیں!</p>
+      </div>
+
+      <div class="block bp">
+        <div class="block-title">⚡ افعال — کیا کام کرتا ہے؟</div>
+        <div class="tag-row">
+          <span class="tag tag-p">ورم توڑے</span>
+          <span class="tag tag-p">زخم خشک کرے</span>
+          <span class="tag tag-p">پیٹ نرم کرے</span>
+          <span class="tag tag-p">گیس توڑے</span>
+          <span class="tag tag-p">بلغمی امراض میں مفید</span>
+          <span class="tag tag-p">بلغم نکالے</span>
+          <span class="tag tag-p">پیشاب جاری کرے</span>
+          <span class="tag tag-p">حیض جاری کرے</span>
+          <span class="tag tag-p">جنین و مشیمہ نکالے</span>
+          <span class="tag tag-p">کیڑے مارے</span>
+        </div>
+      </div>
+
+      <div class="block bp">
+        <div class="block-title">💊 استعمال — کن بیماریوں میں؟</div>
+        <ul style="padding-right:18px;font-size:0.88rem;">
+          <li>🦠 سوزاک (Gonorrhea) — گولیوں اور سفوف کی شکل میں، روغن بھی</li>
+          <li>🩹 زخموں کو خشک کرنا — مرہم میں ملاتے ہیں</li>
+          <li>🐛 زخم میں کیڑے ہوں تو ہلاک کرتا ہے اور تازہ گوشت اگاتا ہے</li>
+          <li>🔵 خنازیر کی گلٹیاں (Scrofula) — ضماد کے طور پر</li>
+          <li>🫀 اورامِ رحم (بچہ دانی کا ورم)</li>
+          <li>🩸 ادرارِ حیض — حیض جاری کرانے کے لیے</li>
+          <li>👶 اخراجِ جنین و مشیمہ — کھا کر اور حمول (رحم میں) دونوں طرح</li>
+        </ul>
+      </div>
+
+      <div class="block bp">
+        <div class="block-title">✅ نفع خاص</div>
+        <p>ورم توڑنا (محللِ اورام) اور حیض جاری کرنا (مدرِ حیض)</p>
+      </div>
+      <div class="block bp">
+        <div class="block-title">⚠️ مضر — نقصان</div>
+        <p>گرم مزاج والوں کے لیے نقصان دہ ہے — کیونکہ یہ خود گرم ہے۔</p>
+      </div>
+      <div class="block bp">
+        <div class="block-title">🛡️ مصلح</div>
+        <div class="tag-row"><span class="tag tag-g">روغنِ بنفشہ</span><span class="tag tag-g">کافور</span></div>
+        <p style="margin-top:6px;font-size:0.82rem;">💡 نوٹ: روغنِ بنفشہ — جو سرد ہے — اس گرم دوا کی گرمی کو ٹھنڈا کرتا ہے!</p>
+      </div>
+      <div class="block bp">
+        <div class="block-title">🔄 بدل — متبادل</div>
+        <div class="tag-row"><span class="tag tag-c">جاؤشیر</span><span class="tag tag-c">سکنجبین</span></div>
+      </div>
+      <div class="block bp">
+        <div class="block-title">⚖️ مقدار خوراک</div>
+        <p>1 ماشہ تک (سب سے کم — کیونکہ گرم اور طاقتور ہے)</p>
+      </div>
+
+      <div class="block bp">
+        <div class="block-title">💉 مشہور مرکبات</div>
+        <div class="tag-row">
+          <span class="tag tag-p">روغنِ بہروزہ</span>
+          <span class="tag tag-p">مرہمِ سفید</span>
+          <span class="tag tag-p">مرہمِ جدوار</span>
+          <span class="tag tag-p">مرہمِ رسل</span>
+          <span class="tag tag-p">ضمادِ جالینوس</span>
+          <span class="tag tag-p">ضمادِ خنازیر</span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+</div>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function showTab(id, btn) {
+    // Hide all herb sections
+    document.querySelectorAll('.herb-section').forEach(s => s.classList.remove('active'));
+    // Remove active from all pills
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    // Show selected
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    // Scroll to top of main
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<div class="memory-box"><div class="mem-title">🧠 کہانی سے یاد رکھیں</div><p>سردی کے باغ میں بنفشہ کا جامنی پھول بخار اور کھانسی کو ٹھنڈا کرتا ہے؛ بہی دانہ لعاب چھوڑ کر گلے اور نزلے کو نرم کرتا ہے؛ بہروزہ درخت کا گرم گوند ہے، اس لیے سوزاک و زخم میں کام آتا ہے مگر کم مقدار چاہیے۔ یاد رکھیں: <b>بنفشہ سانس، بہی دانہ گلا، بہروزہ زخم</b>۔</p></div>
+</body>
+</html>
