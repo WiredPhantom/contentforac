@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Render review documents from the mapping and inventory (standard library only)."""
+"""Render review documents using mapping, inventory and actual HTML coverage."""
 import html
 import json
 from collections import Counter
 from pathlib import Path
+from mufradat_coverage import build_coverage
+from mufradat_coverage_view import coverage_html, coverage_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/mufradat'
@@ -13,6 +15,9 @@ def main():
     images = json.loads((OUT / 'image-mapping.json').read_text())
     inventory = json.loads((OUT / 'medicine-inventory.json').read_text())
     medicines = inventory['medicines']
+    coverage = build_coverage(images, inventory)
+    (OUT / 'coverage-plan.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n')
+    (OUT / 'COVERAGE.md').write_text(coverage_markdown(coverage))
     counts = Counter(i['review_decision'] for i in images)
     summary = (f"{counts['approved_illustration']} inserted images · "
                f"{counts['usable_unassigned']} usable asset without a matching note · "
@@ -30,9 +35,8 @@ def main():
                 fn = im['filename']
                 lines.append(f'| [{fn}](../../attached_assets/advia_images/{fn}) | {im.get("medicine", "Unassigned")} | {im["reason"]} |')
         lines.append('')
-    lines += ['## Medicine headings with no image identified', '']
-    lines += [f'- **{m["heading"]}** — `{m["id"]}`' for m in medicines if not m['image']]
-    (OUT / 'NEEDS_CONFIRMATION.md').write_text('\n'.join(lines) + '\n')
+    lines += ['## Complete coverage and solutions', '', '[All missing medicines and unconnected images, with proposed solutions](COVERAGE.md).', '']
+    (OUT / 'NEEDS_CONFIRMATION.md').write_text('\n'.join(lines).rstrip() + '\n')
 
     lines = ['# Extracted medicine inventory', '',
              f'{len(medicines)} detailed medicine headings across {len(inventory["files"])} HTML files '
@@ -51,13 +55,15 @@ def main():
             '<p>Usage decisions are final; species and chemical identities are not authenticated. '
             'Source-plant captions distinguish the plant from seeds, gum, or prepared medicinal material. '
             '014, 057, 070, 099, 109, 133, 159 and 164 were regenerated in this pass. Earlier replacements: 071, 143 and 149. Provenance is retained in the audit; note pages have no AI labels.</p>',
-            '<label>Show <select onchange="document.querySelectorAll(\'article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
+            coverage_html(coverage),
+            '<section id="asset-review"><h2>All 190 image cards</h2>',
+            '<label>Show <select id="asset-filter" onchange="document.querySelectorAll(\'#asset-review article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
     for decision, label in {'approved_illustration': 'Inserted illustrations', **labels}.items():
         page.append(f'<option value="{decision}">{esc(label)}</option>')
     page.append('</select></label><main>')
     for im in images:
         fn = im['filename']; name = im.get('medicine', 'Unassigned')
-        page.append(f'<article data-decision="{im["review_decision"]}"><h2>{fn} — {esc(name)}</h2>'
+        page.append(f'<article id="image-{fn}" data-decision="{im["review_decision"]}"><h2>{fn} — {esc(name)}</h2>'
                     f'<a href="../../attached_assets/advia_images/{fn}"><img loading="lazy" src="../../attached_assets/advia_images/{fn}" alt="{esc(name)}"></a>'
                     f'<p><b>{esc(im["review_decision"].replace("_", " "))}</b></p><p>{esc(im["reason"])}</p>'
                     f'<p><small>{esc(im["provenance"])}</small></p>')
@@ -68,7 +74,18 @@ def main():
         if im.get('first_pass_reason') != im['reason']:
             page.append('<details><summary>First-pass reasoning</summary><p>' + esc(im['first_pass_reason']) + '</p></details>')
         page.append('<small>' + esc(', '.join(im['candidates'])) + '</small></article>')
-    page.append('</main></html>')
+    page.append('''</main></section><script>
+function revealLinkedAsset(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target && target.matches('#asset-review article')){
+  document.getElementById('asset-filter').value='all';
+  document.querySelectorAll('#asset-review article').forEach(e=>e.hidden=false);
+  target.scrollIntoView();
+ }
+}
+window.addEventListener('hashchange',revealLinkedAsset);
+revealLinkedAsset();
+</script></html>''')
     (OUT / 'review.html').write_text('\n'.join(page) + '\n')
     print(summary)
 

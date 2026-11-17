@@ -8,7 +8,22 @@
 - **1 usable asset without a matching detailed note**: `143.jpg` (Helicteres), retained but not inserted.
 - **0 pending review decisions.** Final means the keep/exclude decision is complete, NOT that uncertain taxonomy or mineral chemistry has been authenticated.
 
-## This pass
+## Coverage and resolution dashboard
+
+`review.html` now audits **actual HTML tags**, not just mapping approval status, and includes:
+
+- **Every one of the 114 medicine headings without an inserted image**: 67 have an excluded candidate; 47 have no candidate asset.
+- **All 70 unconnected image files**: 69 exclusions plus `143.jpg`, which has no matching detailed medicine note. Two of the excluded images also have no detailed-note target, which is why 69 exclusions correspond to only 67 missing headings.
+- A per-row proposed solution, target identity as written, proposed filename slot, and completion steps.
+- Searchable gap tables, links to original note files and image cards, and a concise remediation workflow. Unicode/spaced note filenames are URL-encoded so links work from an extracted checkout.
+
+The new **[COVERAGE.md](COVERAGE.md)** and **[coverage-plan.json](coverage-plan.json)** contain the same complete gap lists and proposed resolutions. Proposed new slots `191.jpg`–`237.jpg` are reserved only in the plan: they are not generated files, and adding them requires extending the apply validator’s current 001–190 constraint and tests.
+
+**This dashboard update does not change any medicine note, image asset, mapping or approval.** Proposals are not completed replacements or verified identifications. Minerals need documented material references, medicinal parts/varieties need appropriately distinguished depictions, possible image reuse needs source/part review, and assets without notes need a syllabus/alias check before creating any note. The HTML audit also reports mapping/actual-tag inconsistencies rather than disguising them as ordinary exclusions.
+
+Run `scripts/render_mufradat_review.py` after editing notes/mappings to refresh actual coverage and all generated reports; its coverage check requires Beautiful Soup from the existing requirements file. The regression suite checks all 234 headings, all 190 assets, complete gap lists, nonempty solution plans, unique reserved slots, and local/fragment link integrity.
+
+## Previous pass: final usage decisions
 
 The user requested regeneration of the eight flagged images, final decisions for the remaining 72, and no visible AI-illustration labels on the notes.
 

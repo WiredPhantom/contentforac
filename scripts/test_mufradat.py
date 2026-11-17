@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 from bs4 import BeautifulSoup
 from mufradat_images import main as validate
+from mufradat_coverage import build_coverage
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs/mufradat'
@@ -45,6 +47,61 @@ class MufradatTests(unittest.TestCase):
                          Counter(i['review_decision'] for i in self.images))
         for a in articles:
             self.assertTrue((DOCS / a.img['src']).is_file())
+
+    def test_coverage_matches_actual_notes_and_complete_gap_lists(self):
+        report = build_coverage(self.images, self.inventory)
+        saved = json.loads((DOCS / 'coverage-plan.json').read_text())
+        self.assertEqual(report, saved)
+        self.assertEqual(report['validation_issues'], [])
+        self.assertEqual(report['summary'], {
+            'medicine_headings': 234, 'with_inserted_image': 120,
+            'without_inserted_image': 114, 'missing_with_excluded_candidate': 67,
+            'missing_without_candidate': 47, 'approved_but_missing': 0,
+            'image_assets': 190, 'connected_assets': 120, 'unconnected_assets': 70,
+        })
+        all_ids = {m['id'] for m in self.inventory['medicines']}
+        missing = {m['medicine_id'] for m in report['missing_medicines']}
+        connected = {m['medicine_id'] for m in report['connected']}
+        self.assertEqual(missing | connected, all_ids)
+        self.assertFalse(missing & connected)
+        for gap in report['missing_medicines']:
+            self.assertTrue(gap['solution']['action'])
+            self.assertTrue(gap['solution']['target_as_written'])
+            self.assertTrue(gap['solution']['proposed_filename'].endswith('.jpg'))
+        reserved = [g['solution']['proposed_filename'] for g in report['missing_medicines'] if not g['candidate']]
+        self.assertEqual(len(set(reserved)), 47)
+        self.assertFalse(set(reserved) & {i['filename'] for i in self.images})
+        for row in report['unconnected_images']:
+            self.assertTrue(row['solutions'])
+        self.assertIn('143.jpg', {i['filename'] for i in report['unconnected_images']})
+
+    def test_coverage_html_tables_links_and_solution_rows(self):
+        soup = BeautifulSoup((DOCS / 'review.html').read_text(), 'html.parser')
+        missing = soup.select('#missing-medicines tr[data-gap="medicine"]')
+        unused = soup.select('#unconnected-images tr[data-gap="image"]')
+        self.assertEqual(len(missing), 114)
+        self.assertEqual(len(unused), 70)
+        self.assertTrue(soup.select_one('#resolution-plan'))
+        ids = [element['id'] for element in soup.select('[id]')]
+        self.assertEqual(len(ids), len(set(ids)))
+        for a in soup.select('a[href]'):
+            href = a['href']
+            if href.startswith('#'):
+                self.assertIn(href[1:], ids)
+            elif not urlsplit(href).scheme:
+                self.assertTrue((DOCS / unquote(href)).is_file(), href)
+        for row in missing + unused:
+            self.assertTrue(row.select_one('td:last-child strong'))
+
+    def test_coverage_detects_unapproved_actual_image_not_just_manifest(self):
+        # Keep the HTML as-is but mark a currently inserted image excluded.
+        # A manifest-only report would miss the inconsistent actual insertion.
+        images = [dict(i) for i in self.images]
+        image = next(i for i in images if i['filename'] == '001.jpg')
+        image['status'] = 'excluded'
+        report = build_coverage(images, self.inventory)
+        self.assertTrue(any('Unapproved or mismatched' in issue for issue in report['validation_issues']))
+        self.assertNotIn('001.jpg', {i['filename'] for i in report['unconnected_images']})
 
     def test_note_captions_follow_manifest_without_ai_labels(self):
         total = 0
