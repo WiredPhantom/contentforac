@@ -25,8 +25,8 @@
 | `First/11.badiyan.html#3` | باوبڑنگ | False Black Pepper / Embelia Fruit; B.N.: Embelia ribes Burm. f. | 029.jpg — matched |
 | `First/12.baekhamaba.html#1` | بائے کھنبہ / کھمبہی | Wild Guava / Slow Match Tree; B.N.: Careya arborea Roxb. | 030.jpg — matched |
 | `First/12.baekhamaba.html#2` | ببول / کیکر | Babul Tree / Indian Gum / Arabic Tree; B.N.: Acacia arabica Willd. | 031.jpg — matched |
-| `First/12.baekhamaba.html#3` | صمغِ عربی | Acacia Gum / Gum Arabic; B.N.: Acacia arabica Willd. | — — no_image_identified |
-| `First/12.baekhamaba.html#4` | برنجاسف | Artemisia / Fleabane / Indian Wormwood; B.N.: Artemisia vulgaris Linn. | — — no_image_identified |
+| `First/12.baekhamaba.html#3` | صمغِ عربی | Acacia Gum / Gum Arabic; B.N.: Acacia arabica Willd. | 191.jpg — matched |
+| `First/12.baekhamaba.html#4` | برنجاسف | Artemisia / Fleabane / Indian Wormwood; B.N.: Artemisia vulgaris Linn. | 192.jpg — matched |
 | `First/13.barahm-dandi.html#1` | برہم ڈنڈی | Thistle Herb; B.N.: Echinops echinatus DC | 032.jpg — matched |
 | `First/13.barahm-dandi.html#2` | برہمی | Indian Pennywort; B.N.: Hydrocotyle asiatica Linn. / Bacopa monnieri | 033.jpg — matched |
 | `First/13.barahm-dandi.html#3` | بزر البنج | Henbane; B.N.: Hyoscyamus niger Linn. | 034.jpg — matched |
@@ -36,7 +36,7 @@
 | `First/15_banafsha_fixed.html#1` | بنفشہ | Viola odorata Linn — Sweet Violet — Violaceae | 038.jpg — matched |
 | `First/15_banafsha_fixed.html#2` | بہی دانہ / بہدانہ | Cydonia vulgaris — Quince Seed — Rosaceae | 039.jpg — matched |
 | `First/15_banafsha_fixed.html#3` | بہروزہ | Pinus longifolia Roxb — Chir Pine Gum — Coniferae | 040.jpg — matched |
-| `First/16.bahman surkh.html#1` | بہمنین | White Behen / Bloodveined Sage; B.N.: Centaurea behen Linn. / Salvia haematodes | — — no_image_identified |
+| `First/16.bahman surkh.html#1` | بہمنین | White Behen / Bloodveined Sage; B.N.: Centaurea behen Linn. / Salvia haematodes | 193.jpg — matched |
 | `First/16.bahman surkh.html#2` | بھوئیں آملہ | Gale of the Wind / Stonebreaker; B.N.: Phyllanthus niruri Linn. | 041.jpg — matched |
 | `First/16.bahman surkh.html#3` | بید انجیر | Castor Oil Plant; B.N.: Ricinus communis Linn. | 042.jpg — matched |
 | `First/16.bahman surkh.html#4` | بیلگری | Bael Fruit / Bengal Quince; B.N.: Aegle marmelos Corr. | 043.jpg — matched |
@@ -75,18 +75,18 @@
 | `First/6.astookhodus-1.html#1` | اسطوخودوس | Spanish Lavender  /  French Lavender  /  Butterfly Lavender; B.N.: Lavandula Stoechas L. | 015.jpg — matched |
 | `First/6.astookhodus-1.html#2` | اسگندھ | Winter Cherry Root; B.N.: Withania somnifera Dunal | 016.jpg — matched |
 | `First/6.astookhodus-1.html#3` | افتیمون | Dodder  /  Air Creeper; B.N.: Cuscuta reflexa Roxb. | 017.jpg — matched |
-| `First/6.astookhodus-1.html#4` | کثوث | Dodder  /  Air Creeper; B.N.: Cuscuta reflexa Roxb. | — — no_image_identified |
+| `First/6.astookhodus-1.html#4` | کثوث | Dodder  /  Air Creeper; B.N.: Cuscuta reflexa Roxb. | 194.jpg — matched |
 | `First/7.afsanteen.html#1` | افسنتین 🌿 | No explicitly styled identity field found; see full-file extraction. | 018.jpg — matched |
 | `First/7.afsanteen.html#2` | انجبار 🌱 | No explicitly styled identity field found; see full-file extraction. | 019.jpg — matched |
 | `First/7.afsanteen.html#3` | انجیر 🍈 | No explicitly styled identity field found; see full-file extraction. | 020.jpg — matched |
 | `First/7.afsanteen.html#4` | انیسون 🌼 | No explicitly styled identity field found; see full-file extraction. | 021.jpg — matched |
-| `First/8.anar.html#1` | 🍬 انار شیریں | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#2` | 🍊 انار میخوش | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#3` | 🍋 انار ترش | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#4` | 🌰 اناردانہ | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#5` | 🍂 پوست انار | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#6` | 🌿 پوست بیخ انار | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `First/8.anar.html#7` | 🌸 گلنار | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
+| `First/8.anar.html#1` | 🍬 انار شیریں | No explicitly styled identity field found; see full-file extraction. | 195.jpg — matched |
+| `First/8.anar.html#2` | 🍊 انار میخوش | No explicitly styled identity field found; see full-file extraction. | 196.jpg — matched |
+| `First/8.anar.html#3` | 🍋 انار ترش | No explicitly styled identity field found; see full-file extraction. | 197.jpg — matched |
+| `First/8.anar.html#4` | 🌰 اناردانہ | No explicitly styled identity field found; see full-file extraction. | 198.jpg — matched |
+| `First/8.anar.html#5` | 🍂 پوست انار | No explicitly styled identity field found; see full-file extraction. | 199.jpg — matched |
+| `First/8.anar.html#6` | 🌿 پوست بیخ انار | No explicitly styled identity field found; see full-file extraction. | 200.jpg — matched |
+| `First/8.anar.html#7` | 🌸 گلنار | No explicitly styled identity field found; see full-file extraction. | 201.jpg — matched |
 | `First/9.babchi.html#1` | بابچی | Babchi Seed / Psoralea Seed; B.N.: Psoralea corylifolia Linn. | 022.jpg — matched |
 | `First/9.babchi.html#2` | بابونہ | Chamomile; B.N.: Matricaria chamomilla Linn. | 023.jpg — matched |
 | `First/9.babchi.html#3` | بادرنجبویہ | Mountain Balm / Catmint; B.N.: Melissa parviflora Benth. | 024.jpg — matched |
@@ -94,8 +94,8 @@
 | `Fourth/1.gazar.html#2` | گڑمار بوٹی | No explicitly styled identity field found; see full-file extraction. | 130.jpg — matched |
 | `Fourth/10.wajtarki.html#1` | وج ترکی | Acorus calamus Linn  /  A. odoratus Linn | 154.jpg — matched |
 | `Fourth/11.halilajaat.html#1` | ہلیلہ سیاہ | No explicitly styled identity field found; see full-file extraction. | 155.jpg — matched |
-| `Fourth/11.halilajaat.html#2` | ہلیلہ زرد | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `Fourth/11.halilajaat.html#3` | ہلیلہ کابلی | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
+| `Fourth/11.halilajaat.html#2` | ہلیلہ زرد | No explicitly styled identity field found; see full-file extraction. | 202.jpg — matched |
+| `Fourth/11.halilajaat.html#3` | ہلیلہ کابلی | No explicitly styled identity field found; see full-file extraction. | 203.jpg — matched |
 | `Fourth/12.hel.html#1` | ہیل خورد 🌱 | No explicitly styled identity field found; see full-file extraction. | 156.jpg — matched |
 | `Fourth/12.hel.html#2` | ہیل کلاں 🌺 | No explicitly styled identity field found; see full-file extraction. | 157.jpg — matched |
 | `Fourth/2.gul.html#1` | گل سرخ | Rose / Persian Rose / Damask Rose | 131.jpg — matched |
@@ -109,7 +109,7 @@
 | `Fourth/4.loban.html#3` | 🧄 لہسن | Allium sativum Linn  /  Family: Liliaceae | 139.jpg — matched |
 | `Fourth/5.maju.html#1` | مازو | Oak Galls / Magic Nuts | 140.jpg — matched |
 | `Fourth/5.maju.html#2` | مالکنگنی | Staff Tree | 141.jpg — matched |
-| `Fourth/5.maju.html#3` | مائیں | Small & Large Galls | — — no_image_identified |
+| `Fourth/5.maju.html#3` | مائیں | Small & Large Galls | 204.jpg — matched |
 | `Fourth/7.maqal.html#1` | 🟤 مقل | No explicitly styled identity field found; see full-file extraction. | 145.jpg — matched |
 | `Fourth/7.maqal.html#2` | 🟢 مکو | No explicitly styled identity field found; see full-file extraction. | 146.jpg — matched |
 | `Fourth/7.maqal.html#3` | 🔵 منڈی | No explicitly styled identity field found; see full-file extraction. | 147.jpg — matched |
@@ -120,18 +120,18 @@
 | `Fourth/9.nankhawah.html#2` | نیلوفر (Water Lily) | خاندان: Nymphaeaceae عربی: کرنب الماء ہندی: نیلو پھول تیلگو: تمہارا مراٹھی: کرش کمل سنسکرت: نیل کمل; خاندان: Nymphaeaceae; عربی: کرنب الماء; ہندی: نیلو پھول; تیلگو: تمہارا; مراٹھی: کرش کمل; سنسکرت: نیل کمل | 152.jpg — matched |
 | `Fourth/9.nankhawah.html#3` | نیم (Margosa Tree) | خاندان: Meliaceae عربی: شجرۃ الہیض فارسی: آزاد درخت ہندی: نیم / نیب گجراتی: ملبا سنسکرت: نمب; خاندان: Meliaceae; عربی: شجرۃ الہیض; فارسی: آزاد درخت; ہندی: نیم / نیب; گجراتی: ملبا; سنسکرت: نمب | 153.jpg — matched |
 | `Minerals/1.abrak.html#1` | ابرک ✨ | Talc · Talcmica · Talcum Purification | 172.jpg — matched |
-| `Minerals/1.abrak.html#2` | تنکار 🧂 | Borax · Sodium Biborate | — — no_image_identified |
-| `Minerals/1.abrak.html#3` | حجرالیہود 🫒 | Lapis Judaicus · Jew's Stone | — — no_image_identified |
-| `Minerals/1.abrak.html#4` | خبث الحدید 🔩 | Iron Rust / Slag | — — no_image_identified |
+| `Minerals/1.abrak.html#2` | تنکار 🧂 | Borax · Sodium Biborate | 205.jpg — matched |
+| `Minerals/1.abrak.html#3` | حجرالیہود 🫒 | Lapis Judaicus · Jew's Stone | 206.jpg — matched |
+| `Minerals/1.abrak.html#4` | خبث الحدید 🔩 | Iron Rust / Slag | 207.jpg — matched |
 | `Minerals/2.zuhremuhra.html#1` | زہر مہرہ 🐍 | Serpentine Stone · Mineral Bezoar | 173.jpg — matched |
 | `Minerals/2.zuhremuhra.html#2` | سفیدہ کاشغری 🕊️ | White Lead · Carbonate of Lead | 174.jpg — matched |
 | `Minerals/2.zuhremuhra.html#3` | سنگ جراحت 🧼 | Soap Stone · Magnesium Silicate | 175.jpg — matched |
 | `Minerals/3.shabeyamani.html#1` | شب یمانی 💎 | Alum | 176.jpg — matched |
 | `Minerals/3.shabeyamani.html#2` | شنگرف 🔴 | Cinnabar · Red Sulphide of Mercury | 177.jpg — matched |
 | `Minerals/3.shabeyamani.html#3` | شورہ قلمی ❄️ | Potassium Nitrate · Saltpeter | 178.jpg — matched |
-| `Minerals/4.faulad.html#1` | فولاد ⚒️ | Iron / Steel · Ferrum | — — no_image_identified |
-| `Minerals/4.faulad.html#2` | قلعی (قصدیر) 🪙 | Tin · Stannum | — — no_image_identified |
-| `Minerals/4.faulad.html#3` | کبریت 🟡 | Sulphur | — — no_image_identified |
+| `Minerals/4.faulad.html#1` | فولاد ⚒️ | Iron / Steel · Ferrum | 208.jpg — matched |
+| `Minerals/4.faulad.html#2` | قلعی (قصدیر) 🪙 | Tin · Stannum | 209.jpg — matched |
+| `Minerals/4.faulad.html#3` | کبریت 🟡 | Sulphur | 210.jpg — matched |
 | `Minerals/5.gilearmani.html#1` | گل ارمنی ❤️ | Red Armenian Bole | 179.jpg — matched |
 | `Minerals/5.gilearmani.html#2` | گل سرخ 🟤 | Red Ochre · Bole Rubra | 180.jpg — matched |
 | `Minerals/5.gilearmani.html#3` | گل ملتانی 🫧 | Fuller's Earth · Multani Clay | 181.jpg — matched |
@@ -152,8 +152,8 @@
 | `Second/10.ritha.html#3` | ریوند چینی 🌰 | No explicitly styled identity field found; see full-file extraction. | 089.jpg — matched |
 | `Second/10.ritha.html#4` | رال سفید 🌲 | No explicitly styled identity field found; see full-file extraction. | 090.jpg — matched |
 | `Second/11.jarishk.html#1` | زرشک | Berberis aristata  /  Barberry; عربی: انبر باریس  /  ہندی: زرشک | 091.jpg — matched |
-| `Second/11.jarishk.html#2` | رسوت | Extract of Berberry; عربی: حفض  /  ہندی: رسوت  /  سندھی: رسول | — — no_image_identified |
-| `Second/11.jarishk.html#3` | دار ہلد | Berberry Wood; ہندی: چترا، کشمل  /  پنجابی: سملو  /  فارسی: دارچوبہ | — — no_image_identified |
+| `Second/11.jarishk.html#2` | رسوت | Extract of Berberry; عربی: حفض  /  ہندی: رسوت  /  سندھی: رسول | 211.jpg — matched |
+| `Second/11.jarishk.html#3` | دار ہلد | Berberry Wood; ہندی: چترا، کشمل  /  پنجابی: سملو  /  فارسی: دارچوبہ | 212.jpg — matched |
 | `Second/12.jarnabad.html#1` | 🌱 زرنباد | Curcuma zedoaria Rosc  /  C. Zerumbet Koenig; Family: Scitaminaceae   /   EN: Zedoary | 092.jpg — matched |
 | `Second/12.jarnabad.html#2` | 🌿 زراوند مدحرج | Aristolochia rotunda Linn; Family: Aristolochiaceae   /   EN: Round Aristolochia | 093.jpg — matched |
 | `Second/12.jarnabad.html#3` | 🌸 زعفران | Crocus sativus Linn; Family: Iridaceae   /   EN: Saffron | 094.jpg — matched |
@@ -180,39 +180,39 @@
 | `Second/7_khatmi.html#1` | 🌸 خطمی | Althaea officinalis Linn | 081.jpg — matched |
 | `Second/7_khatmi.html#2` | 🫚 خولنجان | Alpinia galanga Willd | 082.jpg — matched |
 | `Second/7_khatmi.html#3` | 🌿 خیار شنبر | Cassia fistula Linn | 083.jpg — matched |
-| `Second/7_khatmi.html#4` | 🥒 خیارین | Cucumis sativus / Cucumis utilissimus | — — no_image_identified |
+| `Second/7_khatmi.html#4` | 🥒 خیارین | Cucumis sativus / Cucumis utilissimus | 213.jpg — matched |
 | `Second/8.darchini-1.html#1` | 🍂 دارچینی | No explicitly styled identity field found; see full-file extraction. | 084.jpg — matched |
 | `Second/8.darchini-1.html#2` | 🌶️ دارِفلفل | No explicitly styled identity field found; see full-file extraction. | 085.jpg — matched |
-| `Second/8.darchini-1.html#3` | 🌱 فلفلمویہ | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
+| `Second/8.darchini-1.html#3` | 🌱 فلفلمویہ | No explicitly styled identity field found; see full-file extraction. | 214.jpg — matched |
 | `Second/9.dirmina (1).html#1` | درمنہ ترکی | Artemisia maritima Linn  /  Worm Seed | 086.jpg — matched |
-| `Second/9.dirmina (1).html#2` | دودھی خورد و کلاں | Euphorbia prostrata / Euphorbia hirta  /  Small & Garden Spurge | — — no_image_identified |
+| `Second/9.dirmina (1).html#2` | دودھی خورد و کلاں | Euphorbia prostrata / Euphorbia hirta  /  Small & Garden Spurge | 215.jpg — matched |
 | `Third/1.sajizhindi.html#1` | 🍂 ساذج ہندی | Cinnamomum tamala Nees | 099.jpg — matched |
 | `Third/1.sajizhindi.html#2` | 🫐 سپستاں | Cordia latifolia / C. myxa Roxb. | 100.jpg — matched |
 | `Third/1.sajizhindi.html#3` | 🌿 ستاور | Asparagus racemosus Willd. | 101.jpg — matched |
-| `Third/10.farfyon.html#1` | فرفیون | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `Third/10.farfyon.html#2` | فرنجمشک | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
-| `Third/10.farfyon.html#3` | فلفل سیاہ و سفید | No explicitly styled identity field found; see full-file extraction. | — — no_image_identified |
+| `Third/10.farfyon.html#1` | فرفیون | No explicitly styled identity field found; see full-file extraction. | 216.jpg — matched |
+| `Third/10.farfyon.html#2` | فرنجمشک | No explicitly styled identity field found; see full-file extraction. | 217.jpg — matched |
+| `Third/10.farfyon.html#3` | فلفل سیاہ و سفید | No explicitly styled identity field found; see full-file extraction. | 218.jpg — matched |
 | `Third/11.karanfal.html#1` | قِنّب (بھنگ) | Cannabis sativa Linn · Family: Urticaceae | 128.jpg — matched |
 | `Third/11.karanfal.html#2` | قرنفل (لونگ) | Eugenia caryophyllata Thunb · Family: Myrtaceae | 127.jpg — matched |
-| `Third/12.kaat-kasni-kafoor.html#1` | 🌾 کات سفید | Acacia catechu Willd | — — no_image_identified |
-| `Third/12.kaat-kasni-kafoor.html#2` | 🌼 کاسنی | Cichorium intybus Linn | — — no_image_identified |
-| `Third/12.kaat-kasni-kafoor.html#3` | ❄️ کافور | Camphora officinarum / Cinnamomum camphora | — — no_image_identified |
-| `Third/13.kakarasingi-kalizeeri-kahu.html#1` | 🌰 کاکڑاسینگی | Pistacia integerrima / Rhus succedanea | — — no_image_identified |
-| `Third/13.kakarasingi-kalizeeri-kahu.html#2` | 🌱 کالی زیری | Centratherum anthelminticum / Vernonia anthelmintica | — — no_image_identified |
-| `Third/13.kakarasingi-kalizeeri-kahu.html#3` | 🥬 کاہو | Lactuca sativa / Lactuca scariola | — — no_image_identified |
-| `Third/14.kaiphal-kababcheeni-kababkhandan.html#1` | 🌳 کائپھل | Myrica nagi / Myrica sapida | — — no_image_identified |
-| `Third/14.kaiphal-kababcheeni-kababkhandan.html#2` | 🫘 کباب چینی | Piper cubeba / Cubeba officinalis | — — no_image_identified |
-| `Third/14.kaiphal-kababcheeni-kababkhandan.html#3` | 🔴 کباب خنداں | Zanthoxylum alatum | — — no_image_identified |
-| `Third/15.katan-karafs-kaknaj.html#1` | 🌾 کتاں | Linum usitatissimum | — — no_image_identified |
-| `Third/15.katan-karafs-kaknaj.html#2` | 🌿 کرفس | Apium graveolens | — — no_image_identified |
-| `Third/15.katan-karafs-kaknaj.html#3` | 🏮 کاکنج | Physalis alkekengi | — — no_image_identified |
-| `Third/16.karanjwa-kishneez-kamila.html#1` | 🌶️ کرنجوا | Caesalpinia bonducella | — — no_image_identified |
-| `Third/16.karanjwa-kishneez-kamila.html#2` | 🌿 کشنیز | Coriandrum sativum | — — no_image_identified |
-| `Third/16.karanjwa-kishneez-kamila.html#3` | 🔴 کمیلہ | Mallotus phillippinensis | — — no_image_identified |
-| `Third/17.kundur-kanghibooti-konch-keora.html#1` | 🪵 کندر | Boswellia glabra | — — no_image_identified |
-| `Third/17.kundur-kanghibooti-konch-keora.html#2` | 🌼 کنگھی بوٹی | Abutilon indicum | — — no_image_identified |
-| `Third/17.kundur-kanghibooti-konch-keora.html#3` | 🫛 کونچ | Mucuna pruriens | — — no_image_identified |
-| `Third/17.kundur-kanghibooti-konch-keora.html#4` | 🌸 کیوڑہ | Pandanus odoratissimus willd / Pandanus sativa Linn | — — no_image_identified |
+| `Third/12.kaat-kasni-kafoor.html#1` | 🌾 کات سفید | Acacia catechu Willd | 219.jpg — matched |
+| `Third/12.kaat-kasni-kafoor.html#2` | 🌼 کاسنی | Cichorium intybus Linn | 220.jpg — matched |
+| `Third/12.kaat-kasni-kafoor.html#3` | ❄️ کافور | Camphora officinarum / Cinnamomum camphora | 221.jpg — matched |
+| `Third/13.kakarasingi-kalizeeri-kahu.html#1` | 🌰 کاکڑاسینگی | Pistacia integerrima / Rhus succedanea | 222.jpg — matched |
+| `Third/13.kakarasingi-kalizeeri-kahu.html#2` | 🌱 کالی زیری | Centratherum anthelminticum / Vernonia anthelmintica | 223.jpg — matched |
+| `Third/13.kakarasingi-kalizeeri-kahu.html#3` | 🥬 کاہو | Lactuca sativa / Lactuca scariola | 224.jpg — matched |
+| `Third/14.kaiphal-kababcheeni-kababkhandan.html#1` | 🌳 کائپھل | Myrica nagi / Myrica sapida | 225.jpg — matched |
+| `Third/14.kaiphal-kababcheeni-kababkhandan.html#2` | 🫘 کباب چینی | Piper cubeba / Cubeba officinalis | 226.jpg — matched |
+| `Third/14.kaiphal-kababcheeni-kababkhandan.html#3` | 🔴 کباب خنداں | Zanthoxylum alatum | 227.jpg — matched |
+| `Third/15.katan-karafs-kaknaj.html#1` | 🌾 کتاں | Linum usitatissimum | 228.jpg — matched |
+| `Third/15.katan-karafs-kaknaj.html#2` | 🌿 کرفس | Apium graveolens | 229.jpg — matched |
+| `Third/15.katan-karafs-kaknaj.html#3` | 🏮 کاکنج | Physalis alkekengi | 230.jpg — matched |
+| `Third/16.karanjwa-kishneez-kamila.html#1` | 🌶️ کرنجوا | Caesalpinia bonducella | 231.jpg — matched |
+| `Third/16.karanjwa-kishneez-kamila.html#2` | 🌿 کشنیز | Coriandrum sativum | 232.jpg — matched |
+| `Third/16.karanjwa-kishneez-kamila.html#3` | 🔴 کمیلہ | Mallotus phillippinensis | 233.jpg — matched |
+| `Third/17.kundur-kanghibooti-konch-keora.html#1` | 🪵 کندر | Boswellia glabra | 234.jpg — matched |
+| `Third/17.kundur-kanghibooti-konch-keora.html#2` | 🌼 کنگھی بوٹی | Abutilon indicum | 235.jpg — matched |
+| `Third/17.kundur-kanghibooti-konch-keora.html#3` | 🫛 کونچ | Mucuna pruriens | 236.jpg — matched |
+| `Third/17.kundur-kanghibooti-konch-keora.html#4` | 🌸 کیوڑہ | Pandanus odoratissimus willd / Pandanus sativa Linn | 237.jpg — matched |
 | `Third/2.sadab.html#1` | 🌿 سداب | Ruta graveolens Linn. | 102.jpg — matched |
 | `Third/2.sadab.html#2` | 🌸 سدا بہار | Catharanthus roseus / Vinca rosea Linn. | 103.jpg — matched |
 | `Third/2.sadab.html#3` | 🌺 سرپھوکہ | Tephrosia purpurea Pers. | 104.jpg — matched |
