@@ -1,100 +1,68 @@
-# Mufradat medicine/image audit — final usage decisions
+# Mufradat medicine/image audit — user-accepted assignments
 
 ## Current result
 
-- **78 HTML files** scanned: 234 detailed medicine headings in 75 files, plus three introductory theory files.
-- **120 image assignments inserted in 53 note files**, using `/images/mufradat/XXX.jpg` and the requested image styling.
-- **69 assets finally excluded**, not awaiting confirmation. Their proposed precise identity is not supported well enough by the available picture, including all 19 mineral images. Exclusion is a final publishing decision, not a claim that the proposed identity has been disproved.
-- **1 usable asset without a matching detailed note**: `143.jpg` (Helicteres), retained but not inserted.
-- **0 pending review decisions.** Final means the keep/exclude decision is complete, NOT that uncertain taxonomy or mineral chemistry has been authenticated.
+- All **78 HTML files** scanned: **234 detailed medicine headings** in 75 files, plus three introductory files.
+- **187 image assignments inserted in 66 HTML note files**, using `/images/mufradat/XXX.jpg` and the requested image styling.
+- **47 medicine headings still have no image**. All 47 have no candidate asset; none is missing because its candidate is excluded.
+- **3 assets remain unconnected** because there is no matching detailed medicine heading: `142.jpg` (Myrrh / مُرمکی), `143.jpg` (Helicteres / مروڑ پھلی), and `144.jpg` (Mastic / مصطگی).
+- **0 current exclusions; 0 pending acceptance decisions.**
 
-## Coverage and resolution dashboard
+## Correction to the earlier interpretation
 
-`review.html` now audits **actual HTML tags**, not just mapping approval status, and includes:
+The user clarified that “make them final” meant accept the intended educational assignments, not exclude uncertain images. The user explicitly authorized insertion despite documented identification uncertainty.
 
-- **Every one of the 114 medicine headings without an inserted image**: 67 have an excluded candidate; 47 have no candidate asset.
-- **All 70 unconnected image files**: 69 exclusions plus `143.jpg`, which has no matching detailed medicine note. Two of the excluded images also have no detailed-note target, which is why 69 exclusions correspond to only 67 missing headings.
-- A per-row proposed solution, target identity as written, proposed filename slot, and completion steps.
-- Searchable gap tables, links to original note files and image cards, and a concise remediation workflow. Unicode/spaced note filenames are URL-encoded so links work from an extracted checkout.
+Of the original 72 uncertain assignments, three had already been inserted as generic source-plant images. This pass accepts the remaining 69 assets: **67 have matching note headings and are now inserted**; two (`142.jpg`, `144.jpg`) have no matching note and stay unconnected alongside `143.jpg`.
 
-The new **[COVERAGE.md](COVERAGE.md)** and **[coverage-plan.json](coverage-plan.json)** contain the same complete gap lists and proposed resolutions. Proposed new slots `191.jpg`–`237.jpg` are reserved only in the plan: they are not generated files, and adding them requires extending the apply validator’s current 001–190 constraint and tests.
+This is **user acceptance for educational publishing, not independent scientific identification**. In `image-mapping.json`, each of the 69 records has an `acceptance_basis`, `identity_verified: false`, and `pre_acceptance_reason` preserving the previous concern. This includes all 19 mineral images: their intended assignments are accepted, but their chemical identities are not verified from appearance. Provenance and earlier reasoning remain available in the audit and expandable on the review page.
 
-**This dashboard update does not change any medicine note, image asset, mapping or approval.** Proposals are not completed replacements or verified identifications. Minerals need documented material references, medicinal parts/varieties need appropriately distinguished depictions, possible image reuse needs source/part review, and assets without notes need a syllabus/alias check before creating any note. The HTML audit also reports mapping/actual-tag inconsistencies rather than disguising them as ordinary exclusions.
+No image pixels were changed or regenerated in this pass. The 67 added tags have no visible AI labels or new captions. Existing source-plant/medicinal-part limitation captions on earlier images remain unchanged.
 
-Run `scripts/render_mufradat_review.py` after editing notes/mappings to refresh actual coverage and all generated reports; its coverage check requires Beautiful Soup from the existing requirements file. The regression suite checks all 234 headings, all 190 assets, complete gap lists, nonempty solution plans, unique reserved slots, and local/fragment link integrity.
+## What remains to complete coverage
 
-## Previous pass: final usage decisions
+1. **Create/source images for the 47 no-candidate headings.** Every missing heading, its note path, intended identity/part and proposed solution is listed in the review dashboard. Proposed new slots `191.jpg`–`237.jpg` are reserved in the plan only, not existing assets. Extend the apply tool’s current 001–190 constraint and regression tests before adding these assets.
+2. **Resolve the three assets without notes.** Check aliases and curriculum coverage; only add a reviewed medicine note if needed. Do not attach them to an unrelated heading merely to use every image.
+3. **Deploy the HTML and assets** with the app serving JPGs at `/images/mufradat/`.
 
-The user requested regeneration of the eight flagged images, final decisions for the remaining 72, and no visible AI-illustration labels on the notes.
+The 47-gap remediation plan is still a proposal, not completed image generation. User acceptance of existing intended assignments does not fill these separate missing-asset gaps.
 
-### Eight regenerated replacements
+## Review and generated reports
 
-| File | Intended depiction | Features checked in the generated result |
-|---|---|---|
-| `014.jpg` | Rauvolfia / snakeroot | Whorled leaves, small pale tubular flowers and paired red/black fruits |
-| `057.jpg` | Citron | Elongated rough yellow fruit instead of a round lime-like fruit |
-| `070.jpg` | Horse gram | Trifoliate leaves, small pale flowers and slender seed-bearing pods |
-| `099.jpg` | Indian bay leaf | Three conspicuous longitudinal leaf veins and small flowers/fruits |
-| `109.jpg` | Spikenard | Basal narrow leaves, small terminal flowers, shaggy fibrous rhizome |
-| `133.jpg` | Dhawai | Small red tubular flowers along narrow-leaved woody stems |
-| `159.jpg` | Red velvet mite | Red velvety arachnid body and eight legs, not an insect |
-| `164.jpg` | Fish otolith | Chalky grooved ear stone rather than a seashell |
+- **[review.html](review.html)** — all 190 assets, updated acceptance decisions, actual HTML coverage, searchable missing-medicine and unused-image tables, and per-gap proposals. Open after extracting the full repository; keep `attached_assets/advia_images/` in place.
+- **[COVERAGE.md](COVERAGE.md)** — complete readable list of all 47 missing headings and all 3 unconnected images, with solutions.
+- **[coverage-plan.json](coverage-plan.json)** — machine-readable coverage and proposed remediation.
+- **[NEEDS_CONFIRMATION.md](NEEDS_CONFIRMATION.md)** — final assignment summary and unconnected assets; the old filename is retained for compatibility, not as a new confirmation request.
+- **[MEDICINES.md](MEDICINES.md)** — every extracted medicine heading, identity fields and assignment status.
+- **[medicine-inventory.json](medicine-inventory.json)** — full per-file headings and identity fields, plus stable detailed medicine IDs.
+- **[image-mapping.json](image-mapping.json)** — explicit image decisions, targets, provenance, captions, acceptance basis and historical reasons.
 
-All eight were visually checked and inserted as educational depictions of the intended subject. They were generated using morphological constraints, **not authenticated external reference specimens**. No external botanical authentication was obtained or claimed. Original assets remain in Git history.
+Coverage checks actual image tags immediately under the detailed medicine headings, not merely approval status. File links are encoded for Unicode and spaced paths. The image-card filter and gap-table search are independent.
 
-### Final decisions on the 72 previously pending assets
+`review_decision` is `approved_illustration` (187) or `usable_unassigned` (3). `status: matched` authorizes the intended educational placement only; it is not a taxonomy/chemical-authentication flag. Empty target IDs mean the asset is not to be inserted. Existing Latin regex candidates in the inventory may include English phrases and are not authoritative taxonomy.
 
-- Accepted **three** as generic source-plant depictions: `025.jpg`, `026.jpg` (almond), and `078.jpg` (mustard). Explicit captions state that the pictured plant does not distinguish the sweet/bitter varieties or black/white mustard species.
-- Finally excluded the other **69**, rather than converting unresolved identity into a false confirmation. Full reasons and previous reasoning are retained per image.
-- The eight replacements plus these three assignments bring the earlier 109 insertions to **120**.
+## Existing mapping search and earlier replacements
 
-### Visible captions
+The original audit found no explicit numbered-JPG mapping in the repository. Supporting sources were `mufradat-scientific-names.html` (178 numbered identity rows, not an image manifest), two archived copies, `Jsons/Mufradaat/` question/answer notes and the note headings themselves. Image ordering resembles that table but includes extras and shifts; filename order alone must not replace this explicit mapping.
 
-Removed the visible “AI-generated educational illustration” labels from all note pages. Most images now have no caption. Only meaningful source-plant/medicinal-part or variety limitations remain (for example, flowers are not the gum drug). The image pixels contain no added text labels. Provenance remains truthful in the audit JSON and review documents; the assets are not represented as authenticated photographs.
-
-## Existing mapping search
-
-The original audit found no explicit mapping of `001.jpg`–`190.jpg` to medicine names in the tracked repository's HTML, JSON, Markdown or filenames. Supporting identity sources were:
-
-- `mufradat-scientific-names.html`: 178 numbered medicine/scientific-name rows, not an image manifest.
-- Two archived scientific-name HTML copies in `attached_assets/`.
-- `Jsons/Mufradaat/` medicine questions/answers and scientific names.
-- The note headings and identity fields.
-
-The images broadly resembled the scientific-name table order, but extras and shifts meant sequence alone could not establish a match. This manifest is the explicit image mapping; it must not be replaced by a positional assumption.
-
-## Review and inventory files
-
-- **[review.html](review.html)** — all 190 current assets, final outcomes, reasons and expandable earlier reasoning. Filter by inserted, excluded or unassigned. Extract the full repository ZIP before opening it; relative paths require `attached_assets/advia_images/` to remain in place.
-- **[NEEDS_CONFIRMATION.md](NEEDS_CONFIRMATION.md)** — now the final exclusion/unassigned report; the old filename is retained for link compatibility. Nothing in it is a pending confirmation request.
-- **[MEDICINES.md](MEDICINES.md)** — headings, identity fields and final image status.
-- **[medicine-inventory.json](medicine-inventory.json)** — all h1–h6 headings and identity fields, detailed medicine targets, and assignments. Latin regex candidates can include English phrases and are not authoritative taxonomy.
-- **[image-mapping.json](image-mapping.json)** — one decision per numbered JPG, with provenance, targets, captions, current and historical reasons.
-
-`review_decision` is the publishing decision: `approved_illustration`, `excluded_final`, or `usable_unassigned`. `status` is `matched` or `excluded`. A usable unassigned asset is `matched` with no target IDs and is never inserted. Excluded candidate links retain the original proposed association for auditability but do not authorize insertion.
-
-Forty-seven medicine headings have no candidate asset at all. Others have a candidate that was excluded. The report distinguishes these cases rather than silently reusing an unrelated plant image.
+Earlier passes regenerated `014`, `057`, `070`, `071`, `099`, `109`, `133`, `143`, `149`, `159` and `164` using morphological constraints. They are educational depictions, not externally authenticated specimens. Original versions remain in Git history.
 
 ## Deployment
-
-Upload the HTML and serve the JPGs at `/images/mufradat/`. Asset paths in this repository have not moved. Example:
 
 ```html
 <img src="/images/mufradat/001.jpg" alt="آکھ (Aak)" style="max-width:100%; border-radius:8px;">
 ```
 
-The absolute URLs need the deployment image route and will not work from a `file://` note without it. The review page uses relative original-asset paths and works from an extracted checkout. No changes were made to accelatest itself.
+Asset paths in this repository have not moved. Absolute note-image URLs require the deployment route; they will not render from a `file://` note without that route. The review page instead uses relative source-asset paths. No changes were made to accelatest itself.
 
-## Repeatable checks
+## Rebuild and validate
 
 ```sh
 python -m venv .venv
 .venv/bin/pip install -r scripts/requirements-mufradat.txt
-.venv/bin/python scripts/mufradat_images.py
 .venv/bin/python scripts/mufradat_images.py --apply
 .venv/bin/python scripts/scan_mufradat.py
 .venv/bin/python scripts/render_mufradat_review.py
 .venv/bin/python scripts/test_mufradat.py
 ```
 
-The apply tool verifies source files, target headings, image attributes, adjacency, duplicates, permitted captions and absence of excluded image URLs. It handles adding, replacing or removing only its own managed caption paragraphs, without reserializing unrelated HTML. Reapplying must produce no changes. Removing a previously inserted image requires an explicit edit; the validator reports unexpected tags instead of silently deleting them.
+Apply validates source assets, target headings, image attributes, adjacency, caption rules, duplicates and unexpected image URLs. It patches source offsets instead of reserializing the HTML. Reapplying must add nothing. Withdrawing an already inserted image requires an explicit edit; the tool reports unexpected tags rather than silently removing them.
