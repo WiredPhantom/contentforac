@@ -1,6 +1,6 @@
 # Extracted medicine inventory
 
-234 detailed medicine headings from 75 medicine-note files. Three `Initial/` files are introductory theory and have no detailed medicine headings. Full HTML h1–h6 headings and scientific/identity fields are preserved in `medicine-inventory.json`. Names below preserve the notes’ spelling; candidate Latin-name regex results in JSON are not authoritative taxonomy.
+234 detailed medicine headings across 78 HTML files (three are introductory theory). Scientific spellings are preserved, not authenticated taxonomy.
 
 | File / section | Medicine heading | Identity fields as written | Image status |
 |---|---|---|---|
@@ -40,9 +40,9 @@
 | `First/16.bahman surkh.html#2` | بھوئیں آملہ | Gale of the Wind / Stonebreaker; B.N.: Phyllanthus niruri Linn. | 041.jpg — matched |
 | `First/16.bahman surkh.html#3` | بید انجیر | Castor Oil Plant; B.N.: Ricinus communis Linn. | 042.jpg — matched |
 | `First/16.bahman surkh.html#4` | بیلگری | Bael Fruit / Bengal Quince; B.N.: Aegle marmelos Corr. | 043.jpg — matched |
-| `First/17.palas-mufradat-2.html#1` | پلاس پاپڑہ | Butea Seed; B.N.: Butea frondosa Roxb | 044.jpg — needs_confirmation |
-| `First/17.palas-mufradat-2.html#2` | گل ٹیسو | Butea Flower  /  Flame of the Forest; B.N.: Butea frondosa Roxb / B. monosperma Kuntze | 045.jpg — needs_confirmation |
-| `First/17.palas-mufradat-2.html#3` | کمرکس (پلاش گوند) | Bengal Kino  /  Flame of the Forest Gum; B.N.: Butea frondosa Roxb / Butea monosperma (Lam.) Taub. | 046.jpg — needs_confirmation |
+| `First/17.palas-mufradat-2.html#1` | پلاس پاپڑہ | Butea Seed; B.N.: Butea frondosa Roxb | 044.jpg — matched |
+| `First/17.palas-mufradat-2.html#2` | گل ٹیسو | Butea Flower  /  Flame of the Forest; B.N.: Butea frondosa Roxb / B. monosperma Kuntze | 045.jpg — matched |
+| `First/17.palas-mufradat-2.html#3` | کمرکس (پلاش گوند) | Bengal Kino  /  Flame of the Forest Gum; B.N.: Butea frondosa Roxb / Butea monosperma (Lam.) Taub. | 046.jpg — matched |
 | `First/18.parsiyaosha (1).html#1` | پرسیاوشاں | Adiantum capillus-veneris | 047.jpg — matched |
 | `First/18.parsiyaosha (1).html#2` | پنبہ دانہ | Gossypium indicum / G. herbaceum | 048.jpg — matched |
 | `First/18.parsiyaosha (1).html#3` | پنواڑ | Cassia tora | 049.jpg — matched |
@@ -114,7 +114,7 @@
 | `Fourth/7.maqal.html#2` | 🟢 مکو | No explicitly styled identity field found; see full-file extraction. | 146.jpg — matched |
 | `Fourth/7.maqal.html#3` | 🔵 منڈی | No explicitly styled identity field found; see full-file extraction. | 147.jpg — needs_confirmation |
 | `Fourth/8.mosli.html#1` | موصلی سفید (Safed Musli) | No explicitly styled identity field found; see full-file extraction. | 148.jpg — needs_confirmation |
-| `Fourth/8.mosli.html#2` | موصلی سیاہ (Siah Musli) | No explicitly styled identity field found; see full-file extraction. | 149.jpg — needs_confirmation |
+| `Fourth/8.mosli.html#2` | موصلی سیاہ (Siah Musli) | No explicitly styled identity field found; see full-file extraction. | 149.jpg — matched |
 | `Fourth/8.mosli.html#3` | مویز (Muviz / Raisin) | No explicitly styled identity field found; see full-file extraction. | 150.jpg — matched |
 | `Fourth/9.nankhawah.html#1` | نانخواہ (اجوائن) | خاندان: Umbelliferae عربی: کمون ملوکی ہندی: اجوائن تامل: اومم بنگالی: یویان اجوڈن سندھی: جان; خاندان: Umbelliferae; عربی: کمون ملوکی; ہندی: اجوائن; تامل: اومم; بنگالی: یویان اجوڈن; سندھی: جان | 151.jpg — needs_confirmation |
 | `Fourth/9.nankhawah.html#2` | نیلوفر (Water Lily) | خاندان: Nymphaeaceae عربی: کرنب الماء ہندی: نیلو پھول تیلگو: تمہارا مراٹھی: کرش کمل سنسکرت: نیل کمل; خاندان: Nymphaeaceae; عربی: کرنب الماء; ہندی: نیلو پھول; تیلگو: تمہارا; مراٹھی: کرش کمل; سنسکرت: نیل کمل | 152.jpg — matched |
@@ -145,8 +145,8 @@
 | `Minerals/8.naushadar.html#2` | ہڑتال ورقی 🟡 | Yellow Arsenic Sulphide · Arsenic Trisulphide | 189.jpg — needs_confirmation |
 | `Minerals/8.naushadar.html#3` | ہیراکسیس 🟢 | Ferrous Sulphate · Iron Sulphate | 190.jpg — needs_confirmation |
 | `Second/1.jamun.html#1` | جامن | Black Berry  /  Black Plum  /  Jambul; B.N.: Eugenia jambolana Linn. | 062.jpg — matched |
-| `Second/1.jamun.html#2` | جاؤتری | Mace; B.N.: Myristica fragrans Houtt / M. officinalis Linn. | 063.jpg — needs_confirmation |
-| `Second/1.jamun.html#3` | جوزبُوا | Nutmeg; B.N.: Myristica fragrans Houtt / M. officinalis Linn. | 064.jpg — needs_confirmation |
+| `Second/1.jamun.html#2` | جاؤتری | Mace; B.N.: Myristica fragrans Houtt / M. officinalis Linn. | 063.jpg — matched |
+| `Second/1.jamun.html#3` | جوزبُوا | Nutmeg; B.N.: Myristica fragrans Houtt / M. officinalis Linn. | 064.jpg — matched |
 | `Second/10.ritha.html#1` | ریٹھا 🔵 | No explicitly styled identity field found; see full-file extraction. | 087.jpg — matched |
 | `Second/10.ritha.html#2` | ریحان 🌿 | No explicitly styled identity field found; see full-file extraction. | 088.jpg — matched |
 | `Second/10.ritha.html#3` | ریوند چینی 🌰 | No explicitly styled identity field found; see full-file extraction. | 089.jpg — matched |
@@ -167,7 +167,7 @@
 | `Second/3.hubbul-alaas (1).html#1` | حب الآس | No explicitly styled identity field found; see full-file extraction. | 068.jpg — matched |
 | `Second/3.hubbul-alaas (1).html#2` | حب القرطم | No explicitly styled identity field found; see full-file extraction. | 069.jpg — matched |
 | `Second/3.hubbul-alaas (1).html#3` | حب القلت (کُلتھی) | No explicitly styled identity field found; see full-file extraction. | 070.jpg — needs_confirmation |
-| `Second/3.hubbul-alaas (1).html#4` | حلبہ (میتھی) | No explicitly styled identity field found; see full-file extraction. | 071.jpg — needs_confirmation |
+| `Second/3.hubbul-alaas (1).html#4` | حلبہ (میتھی) | No explicitly styled identity field found; see full-file extraction. | 071.jpg — matched |
 | `Second/4.haltiyat.html#1` | حلتیت | Assafoetida; B.N.: Ferula assafoetida Linn / Ferula foetida Regel | 072.jpg — needs_confirmation |
 | `Second/4.haltiyat.html#2` | حنا | Henna; B.N.: Lawsonia alba Lam / Lawsonia inermis Linn. | 073.jpg — needs_confirmation |
 | `Second/4.haltiyat.html#3` | حنظل | Colocynth  /  Bitter Apple  /  Bitter Cucumber; B.N.: Citrullus colocynthis Schrad. | 074.jpg — matched |

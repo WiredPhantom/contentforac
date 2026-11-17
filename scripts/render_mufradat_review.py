@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Render review documents from the mapping and inventory (standard library only)."""
+import html
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'docs/mufradat'
+
+
+def main():
+    images = json.loads((OUT / 'image-mapping.json').read_text())
+    inventory = json.loads((OUT / 'medicine-inventory.json').read_text())
+    medicines = inventory['medicines']
+    counts = Counter(i['review_decision'] for i in images)
+    summary = (f"{counts['approved_illustration']} inserted illustrations · "
+               f"{counts['usable_unassigned']} usable asset without a matching note · "
+               f"{counts['replacement_requires_reference']} reference-guided replacements needed · "
+               f"{counts['needs_reliable_reference']} need a reliable identity reference")
+    lines = ['# Images still needing a reference or replacement', '', summary, '',
+             'All images are AI-generated. Approval means usable as a labeled educational illustration, '
+             'not verified species identity or chemical composition. Unresolved images are NOT inserted.', '']
+    labels = {'replacement_requires_reference': 'Reference-guided replacement needed',
+              'needs_reliable_reference': 'Reliable identity reference needed',
+              'usable_unassigned': 'Usable replacement, but no matching detailed note'}
+    for decision, title in labels.items():
+        lines += ['## ' + title, '', '| Image | Proposed medicine | Decision / reason |', '|---|---|---|']
+        for im in images:
+            if im['review_decision'] == decision:
+                fn = im['filename']
+                lines.append(f'| [{fn}](../../attached_assets/advia_images/{fn}) | {im.get("medicine", "Unassigned")} | {im["reason"]} |')
+        lines.append('')
+    lines += ['## Medicine headings with no image identified', '']
+    lines += [f'- **{m["heading"]}** — `{m["id"]}`' for m in medicines if not m['image']]
+    (OUT / 'NEEDS_CONFIRMATION.md').write_text('\n'.join(lines) + '\n')
+
+    lines = ['# Extracted medicine inventory', '',
+             f'{len(medicines)} detailed medicine headings across {len(inventory["files"])} HTML files '
+             '(three are introductory theory). Scientific spellings are preserved, not authenticated taxonomy.', '',
+             '| File / section | Medicine heading | Identity fields as written | Image status |', '|---|---|---|---|']
+    for m in medicines:
+        identity = '; '.join(m['identity_fields_as_written']) or 'No explicitly styled identity field found; see full-file extraction.'
+        lines.append(f'| `{m["id"]}` | {m["heading"]} | {identity.replace("|", " / ")} | {m["image"] or "—"} — {m["status"]} |')
+    (OUT / 'MEDICINES.md').write_text('\n'.join(lines) + '\n')
+
+    esc = html.escape
+    page = ['''<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Mufradat image review</title>
+<style>body{font:16px system-ui;background:#f6f4ee;margin:24px;color:#222}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}article{background:white;padding:16px;border-radius:12px;border-top:5px solid #ae7030}article[data-decision="approved_illustration"]{border-color:#348359}img{width:100%;height:270px;object-fit:contain}small{overflow-wrap:anywhere}select{padding:12px;margin:0 8px 20px 0}h2{font-size:18px}article[hidden]{display:none}</style>
+<h1>Mufradat — second-pass image review</h1>''', '<p>' + esc(summary) + '</p>',
+            '<p>All images are AI-generated educational illustrations, not authenticated specimens. '
+            'Source-plant captions distinguish the plant from seeds, gum, or prepared medicinal material. '
+            '071.jpg, 143.jpg and 149.jpg have been regenerated; original versions remain in Git history.</p>',
+            '<label>Show <select onchange="document.querySelectorAll(\'article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
+    for decision, label in {'approved_illustration': 'Inserted illustrations', **labels}.items():
+        page.append(f'<option value="{decision}">{esc(label)}</option>')
+    page.append('</select></label><main>')
+    for im in images:
+        fn = im['filename']; name = im.get('medicine', 'Unassigned')
+        page.append(f'<article data-decision="{im["review_decision"]}"><h2>{fn} — {esc(name)}</h2>'
+                    f'<a href="../../attached_assets/advia_images/{fn}"><img loading="lazy" src="../../attached_assets/advia_images/{fn}" alt="{esc(name)}"></a>'
+                    f'<p><b>{esc(im["review_decision"].replace("_", " "))}</b></p><p>{esc(im["reason"])}</p>'
+                    f'<p><small>{esc(im["provenance"])}</small></p>')
+        if im.get('caption'):
+            page.append('<p><b>Note caption:</b> ' + esc(im['caption']) + '</p>')
+        if im.get('first_pass_reason') != im['reason']:
+            page.append('<details><summary>First-pass reasoning</summary><p>' + esc(im['first_pass_reason']) + '</p></details>')
+        page.append('<small>' + esc(', '.join(im['candidates'])) + '</small></article>')
+    page.append('</main></html>')
+    (OUT / 'review.html').write_text('\n'.join(page) + '\n')
+    print(summary)
+
+
+if __name__ == '__main__':
+    main()

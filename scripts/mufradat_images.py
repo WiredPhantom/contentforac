@@ -34,7 +34,7 @@ def main():
             assert medicine['image'] == image['filename']
             if image['status'] == 'matched':
                 expected.setdefault(medicine['file'], []).append((medicine, image))
-    inserted = checked = 0
+    inserted = checked = captioned = 0
     for file in inventory['files']:
         path = ROOT / file['file']
         source = path.read_text()
@@ -45,12 +45,26 @@ def main():
             head = heads[medicine['heading_index'] - 1]
             assert head.get_text(' ', strip=True) == medicine['heading']
             src = '/images/mufradat/' + image['filename']
+            caption = image.get('caption')
+            caption_tag = (f'\n<p data-mufradat-image-caption="{image["filename"]}" '
+                           f'style="font:0.8rem/1.5 sans-serif; color:#666;" dir="ltr">'
+                           f'{html.escape(caption)}</p>') if caption else ''
             existing = soup.find_all('img', src=src)
             if existing:
                 assert len(existing) == 1
                 img = existing[0]
                 assert head.find_next_sibling() is img, (path, medicine['heading'])
                 assert img.get('alt') == medicine['alt'] and img.get('style') == STYLE
+                if caption:
+                    following = img.find_next_sibling()
+                    if following and following.get('data-mufradat-image-caption') == image['filename']:
+                        assert following.get_text() == caption
+                    else:
+                        assert args.apply, f'Missing illustration caption for {src}'
+                        start = sum(map(len, source.splitlines(keepends=True)[:img.sourceline-1])) + img.sourcepos
+                        end = source.index('>', start) + 1
+                        additions.append((end, caption_tag))
+                        captioned += 1
                 checked += 1
                 continue
             assert args.apply, f'Missing {src} in {path}'
@@ -60,17 +74,17 @@ def main():
             assert close
             end = start + close.end()
             tag = f'\n<img src="{src}" alt="{html.escape(medicine["alt"], quote=True)}" style="{STYLE}">'
-            additions.append((end, tag))
+            additions.append((end, tag + caption_tag))
+            inserted += 1
         for pos, tag in sorted(additions, reverse=True):
             source = source[:pos] + tag + source[pos:]
-            inserted += 1
         if additions:
             path.write_text(source)
         # No unreviewed image may appear, including in otherwise unchanged files.
         allowed = {i['filename'] for _, i in expected.get(file['file'], [])}
         for img in BeautifulSoup(source, 'html.parser').select('img[src^="/images/mufradat/"]'):
             assert img['src'].rsplit('/', 1)[1] in allowed, (path, img)
-    print(f'{len(inventory["files"])} files checked; {checked} existing images verified; {inserted} inserted.')
+    print(f'{len(inventory["files"])} files checked; {checked} existing images verified; {inserted} inserted; {captioned} existing images captioned.')
 
 if __name__ == '__main__':
     main()
