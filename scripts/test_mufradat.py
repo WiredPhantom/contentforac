@@ -23,23 +23,46 @@ class MufradatTests(unittest.TestCase):
         validate()
 
     def test_decision_counts_and_consistency(self):
-        self.assertEqual(len(self.images), 190)
+        self.assertEqual(len(self.images), 237)
         self.assertEqual(len(self.inventory['files']), 78)
         self.assertEqual(len(self.inventory['medicines']), 234)
         self.assertEqual(Counter(i['review_decision'] for i in self.images), {
-            'approved_illustration': 187, 'usable_unassigned': 3,
+            'approved_illustration': 234, 'usable_unassigned': 3,
         })
         medicines = {m['id']: m for m in self.inventory['medicines']}
         for image in self.images:
             for target in image['candidates']:
                 self.assertEqual(medicines[target]['status'], image['status'])
                 self.assertEqual(medicines[target]['image'], image['filename'])
-            if int(image['filename'][:3]) >= 172:
+            if 172 <= int(image['filename'][:3]) <= 190:
                 self.assertEqual(image['status'], 'matched')
                 self.assertFalse(image['identity_verified'])
                 self.assertTrue(image['acceptance_basis'])
             if image['review_decision'] == 'usable_unassigned':
                 self.assertEqual(image['candidates'], [])
+
+    def test_new_generated_batch_is_registered_and_assigned_once(self):
+        new = [i for i in self.images if 191 <= int(i['filename'][:3]) <= 237]
+        self.assertEqual({i['filename'] for i in new}, {f'{n}.jpg' for n in range(191, 238)})
+        self.assertEqual(len({i['candidates'][0] for i in new}), 47)
+        self.assertTrue(all(len(i['candidates']) == 1 and i['status'] == 'matched' for i in new))
+        self.assertTrue(all(i['identity_verified'] is False and i['generation_subject'] for i in new))
+        actual = {p.name for p in (ROOT / 'attached_assets/advia_images').glob('*.jpg')}
+        self.assertEqual(actual, {i['filename'] for i in self.images})
+        report = build_coverage(self.images, self.inventory)
+        reserved = {g['solution']['proposed_filename'] for g in report['missing_medicines']}
+        self.assertEqual(reserved, set())
+
+    def test_all_medicine_files_have_images_and_report_shows_completion(self):
+        medicine_files = [f for f in self.inventory['files'] if f['kind'] == 'medicine_notes']
+        self.assertEqual(len(medicine_files), 75)
+        for file in medicine_files:
+            soup = BeautifulSoup((ROOT / file['file']).read_text(), 'html.parser')
+            self.assertTrue(soup.select('img[src^="/images/mufradat/"]'), file['file'])
+        self.assertTrue(all(m['image'] and m['status'] == 'matched' for m in self.inventory['medicines']))
+        review = BeautifulSoup((DOCS / 'review.html').read_text(), 'html.parser')
+        self.assertIn('All 234', review.select_one('#coverage-complete').get_text())
+        self.assertIn('None', review.select_one('#missing-medicines').get_text())
 
     def test_user_acceptance_preserves_uncertainty_and_unassigned_assets(self):
         accepted = [i for i in self.images if i.get('acceptance_basis')]
@@ -53,7 +76,7 @@ class MufradatTests(unittest.TestCase):
     def test_report_covers_every_asset(self):
         review = BeautifulSoup((DOCS / 'review.html').read_text(), 'html.parser')
         articles = review.select('article[data-decision]')
-        self.assertEqual(len(articles), 190)
+        self.assertEqual(len(articles), 237)
         self.assertEqual(Counter(a['data-decision'] for a in articles),
                          Counter(i['review_decision'] for i in self.images))
         for a in articles:
@@ -65,10 +88,10 @@ class MufradatTests(unittest.TestCase):
         self.assertEqual(report, saved)
         self.assertEqual(report['validation_issues'], [])
         self.assertEqual(report['summary'], {
-            'medicine_headings': 234, 'with_inserted_image': 187,
-            'without_inserted_image': 47, 'missing_with_excluded_candidate': 0,
-            'missing_without_candidate': 47, 'approved_but_missing': 0,
-            'image_assets': 190, 'connected_assets': 187, 'unconnected_assets': 3,
+            'medicine_headings': 234, 'with_inserted_image': 234,
+            'without_inserted_image': 0, 'missing_with_excluded_candidate': 0,
+            'missing_without_candidate': 0, 'approved_but_missing': 0,
+            'image_assets': 237, 'connected_assets': 234, 'unconnected_assets': 3,
         })
         all_ids = {m['id'] for m in self.inventory['medicines']}
         missing = {m['medicine_id'] for m in report['missing_medicines']}
@@ -80,7 +103,7 @@ class MufradatTests(unittest.TestCase):
             self.assertTrue(gap['solution']['target_as_written'])
             self.assertTrue(gap['solution']['proposed_filename'].endswith('.jpg'))
         reserved = [g['solution']['proposed_filename'] for g in report['missing_medicines'] if not g['candidate']]
-        self.assertEqual(len(set(reserved)), 47)
+        self.assertEqual(len(set(reserved)), 0)
         self.assertFalse(set(reserved) & {i['filename'] for i in self.images})
         for row in report['unconnected_images']:
             self.assertTrue(row['solutions'])
@@ -90,7 +113,7 @@ class MufradatTests(unittest.TestCase):
         soup = BeautifulSoup((DOCS / 'review.html').read_text(), 'html.parser')
         missing = soup.select('#missing-medicines tr[data-gap="medicine"]')
         unused = soup.select('#unconnected-images tr[data-gap="image"]')
-        self.assertEqual(len(missing), 47)
+        self.assertEqual(len(missing), 0)
         self.assertEqual(len(unused), 3)
         self.assertTrue(soup.select_one('#resolution-plan'))
         ids = [element['id'] for element in soup.select('[id]')]
@@ -135,7 +158,7 @@ class MufradatTests(unittest.TestCase):
                 else:
                     self.assertFalse(managed)
             self.assertEqual(len(soup.select('[data-mufradat-image-caption]')), expected_captions)
-        self.assertEqual(total, 187)
+        self.assertEqual(total, 234)
 
 
 if __name__ == '__main__':

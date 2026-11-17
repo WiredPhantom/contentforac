@@ -22,7 +22,11 @@ def main():
     args = parser.parse_args()
     inventory = json.loads((ROOT / 'docs/mufradat/medicine-inventory.json').read_text())
     mapping = json.loads((ROOT / 'docs/mufradat/image-mapping.json').read_text())
-    assert {x['filename'] for x in mapping} == {f'{n:03}.jpg' for n in range(1, 191)}
+    filenames = [x['filename'] for x in mapping]
+    assert len(filenames) == len(set(filenames)), 'Duplicate image filenames in mapping'
+    assert all(re.fullmatch(r'\d{3}\.jpg', name) for name in filenames)
+    assets = {p.name for p in (ROOT / 'attached_assets/advia_images').glob('*.jpg')}
+    assert set(filenames) == assets, 'Mapping and source JPG assets differ'
     by_id = {m['id']: m for m in inventory['medicines']}
     expected = {}
     for image in mapping:

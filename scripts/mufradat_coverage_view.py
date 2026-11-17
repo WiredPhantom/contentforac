@@ -36,17 +36,25 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;bo
             'Deployment image URLs still need the /images/mufradat/ route.</p>',
             '<p><a href="coverage-plan.json">Download machine-readable coverage and proposals</a> · '
             '<a href="COVERAGE.md">Readable coverage report</a></p></section>',
+            ('<section id="resolution-plan"><h2>Coverage complete</h2>'
+             '<p id="coverage-complete">All ' + str(s['medicine_headings']) + ' detailed medicine headings '
+             'have inserted images. There are no missing-medicine images or reserved generation slots.</p>'
+             '<p>The three unused assets have no matching detailed note. Their alias/syllabus checks '
+             'below are optional follow-up; do not attach them to unrelated medicine headings.</p>'
+             '<p>Image coverage is complete, not independent verification of species, medicinal '
+             'variety or chemical identity. Provenance and limitations remain in the audit.</p></section>')
+            if not report['missing_medicines'] else (
             '<section id="resolution-plan"><h2>Solution plan — proposed, not applied</h2>'
             '<ol><li>Resolve note identity, synonyms and medicinal part first; do not guess from file order.</li>'
             '<li>Replace excluded assets only after reference review. Use verified material references for minerals, '
             'and show the specific medicinal part or variety where required.</li>'
-            '<li>For no-candidate medicines, proposed numbers 191 onward are reserved in this plan only. '
+            '<li>For no-candidate medicines, proposed numbers after the highest registered asset are reserved in this plan only. '
             'No files have been created. Possible source-plant reuse requires identity review and an accurate caption.</li>'
             '<li>After approval: update mapping and inventory, apply tags, rebuild reports and test actual coverage. '
-            'The current apply validator intentionally supports only 001–190; extend that constraint and its tests '
-            'when adding new numbered assets. Do not rename unrelated images to fill a gap.</li></ol>'
+            'The apply validator checks the manifest against all source JPGs; register each new file before applying. '
+            'Do not rename unrelated images to fill a gap.</li></ol>'
             '<p>Proposals concern remaining coverage gaps only. User acceptance of an existing image '
-            'does not authenticate its identity; the original concerns remain in the image audit.</p></section>',
+            'does not authenticate its identity; the original concerns remain in the image audit.</p></section>'),
             '<label for="coverage-search">Search both gap tables by medicine, filename, note path or solution</label><br>'
             '<input id="coverage-search" type="search" placeholder="e.g. Minerals, انار, 172.jpg" '
             'oninput="filterCoverage(this.value)"><p id="coverage-search-count" aria-live="polite"></p>',
@@ -54,6 +62,8 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;bo
             '<div class="scroll-table"><table><caption>Missing medicine headings, with individual solutions</caption>'
             '<thead><tr><th scope="col">Medicine / note</th><th scope="col">Why missing / candidate</th>'
             '<th scope="col">Proposed solution</th></tr></thead><tbody>']
+    if not report['missing_medicines']:
+        rows.append('<tr><td colspan="3">None — every detailed medicine heading has an inserted image.</td></tr>')
     for index, row in enumerate(report['missing_medicines'], 1):
         name = row['candidate']
         candidate = f'<a href="#image-{name}">{name}</a>' if name else 'No candidate asset'
@@ -94,9 +104,11 @@ def coverage_markdown(report):
              f'{s["without_inserted_image"]} are missing: {s["missing_with_excluded_candidate"]} excluded candidates, '
              f'{s["missing_without_candidate"]} without candidates. {s["unconnected_assets"]} image files are not used.', '',
              '**Proposals only:** this report does not create images, change approvals or insert tags. '
-             'New proposed numbers are reserved, not existing files. Adding 191+ requires extending the '
-             'apply tool’s current 001–190 constraint and tests. Identity and medicinal-part review come first.', '',
+             'New proposed numbers are reserved, not existing files. Register each new asset in the mapping '
+             'and inventory before applying. Identity and medicinal-part review come first.', '',
              '## All medicines without inserted images', '']
+    if not report['missing_medicines']:
+        lines += ['None — all detailed medicine headings have inserted images. No generation slots remain reserved.', '']
     for row in report['missing_medicines']:
         p = row['solution']
         lines += [f'### {row["heading"]}', '', f'- Note: [{row["medicine_id"]}](../../{quote(row["file"], safe="/")})',

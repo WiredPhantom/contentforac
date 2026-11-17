@@ -56,8 +56,8 @@ def main():
             'Source-plant captions distinguish the plant from seeds, gum, or prepared medicinal material. '
             'The user has now accepted the previously excluded intended assignments. This is publishing acceptance, not independent identification. Earlier replacements: 014, 057, 070, 071, 099, 109, 133, 143, 149, 159 and 164. Provenance is retained in the audit; note pages have no AI labels.</p>',
             coverage_html(coverage),
-            '<section id="asset-review"><h2>All 190 image cards</h2>',
-            '<label>Show <select id="asset-filter" onchange="document.querySelectorAll(\'#asset-review article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
+            f'<section id="asset-review"><h2>All {len(images)} image cards</h2>',
+            f'<label>Show <select id="asset-filter" onchange="document.querySelectorAll(\'#asset-review article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All {len(images)} images</option>']
     for decision, label in {'approved_illustration': 'Inserted illustrations', **labels}.items():
         page.append(f'<option value="{decision}">{esc(label)}</option>')
     page.append('</select></label><main>')

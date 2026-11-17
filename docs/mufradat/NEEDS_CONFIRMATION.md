@@ -1,6 +1,6 @@
 # Final image decisions
 
-187 inserted images · 3 accepted assets without matching notes · 0 final exclusions · 0 pending decisions
+234 inserted images · 3 accepted assets without matching notes · 0 final exclusions · 0 pending decisions
 
 All assets have a final usage decision. An accepted educational depiction is not an authenticated specimen or verified chemical identity. Excluded images are NOT inserted. This filename is retained for compatibility with earlier review links.
 
