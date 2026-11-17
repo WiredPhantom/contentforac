@@ -20,14 +20,14 @@ def main():
     (OUT / 'COVERAGE.md').write_text(coverage_markdown(coverage))
     counts = Counter(i['review_decision'] for i in images)
     summary = (f"{counts['approved_illustration']} inserted images · "
-               f"{counts['usable_unassigned']} usable asset without a matching note · "
+               f"{counts['usable_unassigned']} accepted assets without matching notes · "
                f"{counts['excluded_final']} final exclusions · 0 pending decisions")
     lines = ['# Final image decisions', '', summary, '',
              'All assets have a final usage decision. An accepted educational depiction is not '
              'an authenticated specimen or verified chemical identity. Excluded images are NOT inserted. '
              'This filename is retained for compatibility with earlier review links.', '']
     labels = {'excluded_final': 'Final exclusions — not inserted',
-              'usable_unassigned': 'Usable asset, but no matching detailed note'}
+              'usable_unassigned': 'Accepted asset, but no matching detailed note'}
     for decision, title in labels.items():
         lines += ['## ' + title, '', '| Image | Proposed medicine | Decision / reason |', '|---|---|---|']
         for im in images:
@@ -54,7 +54,7 @@ def main():
 <h1>Mufradat — final image review</h1>''', '<p>' + esc(summary) + '</p>',
             '<p>Usage decisions are final; species and chemical identities are not authenticated. '
             'Source-plant captions distinguish the plant from seeds, gum, or prepared medicinal material. '
-            '014, 057, 070, 099, 109, 133, 159 and 164 were regenerated in this pass. Earlier replacements: 071, 143 and 149. Provenance is retained in the audit; note pages have no AI labels.</p>',
+            'The user has now accepted the previously excluded intended assignments. This is publishing acceptance, not independent identification. Earlier replacements: 014, 057, 070, 071, 099, 109, 133, 143, 149, 159 and 164. Provenance is retained in the audit; note pages have no AI labels.</p>',
             coverage_html(coverage),
             '<section id="asset-review"><h2>All 190 image cards</h2>',
             '<label>Show <select id="asset-filter" onchange="document.querySelectorAll(\'#asset-review article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
@@ -67,6 +67,10 @@ def main():
                     f'<a href="../../attached_assets/advia_images/{fn}"><img loading="lazy" src="../../attached_assets/advia_images/{fn}" alt="{esc(name)}"></a>'
                     f'<p><b>{esc(im["review_decision"].replace("_", " "))}</b></p><p>{esc(im["reason"])}</p>'
                     f'<p><small>{esc(im["provenance"])}</small></p>')
+        if im.get('acceptance_basis'):
+            page.append('<p><b>Acceptance basis:</b> ' + esc(im['acceptance_basis']) + '</p>')
+        if im.get('pre_acceptance_reason'):
+            page.append('<details><summary>Identification concern before user acceptance</summary><p>' + esc(im['pre_acceptance_reason']) + '</p></details>')
         if im.get('caption'):
             page.append('<p><b>Note caption:</b> ' + esc(im['caption']) + '</p>')
         if im.get('previous_pass_reason') != im['reason']:

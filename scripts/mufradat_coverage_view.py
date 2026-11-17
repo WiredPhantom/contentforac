@@ -45,8 +45,8 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;bo
             '<li>After approval: update mapping and inventory, apply tags, rebuild reports and test actual coverage. '
             'The current apply validator intentionally supports only 001–190; extend that constraint and its tests '
             'when adding new numbered assets. Do not rename unrelated images to fill a gap.</li></ol>'
-            '<p>Excluded remains a final decision about the <em>current</em> asset. Replacement proposals do not '
-            'silently approve it or authenticate an illustration.</p></section>',
+            '<p>Proposals concern remaining coverage gaps only. User acceptance of an existing image '
+            'does not authenticate its identity; the original concerns remain in the image audit.</p></section>',
             '<label for="coverage-search">Search both gap tables by medicine, filename, note path or solution</label><br>'
             '<input id="coverage-search" type="search" placeholder="e.g. Minerals, انار, 172.jpg" '
             'oninput="filterCoverage(this.value)"><p id="coverage-search-count" aria-live="polite"></p>',
@@ -61,7 +61,7 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:12px;bo
                     + note_link(row) + f'</td><td>{candidate}<p>{esc(row["reason"])}</p></td><td>'
                     + plan_html(row['solution']) + '</td></tr>')
     rows.append('</tbody></table></div></section><section id="unconnected-images"><h2>Every image not connected to a note</h2>'
-                '<div class="scroll-table"><table><caption>Unused assets, including exclusions and the unmatched Helicteres asset</caption>'
+                '<div class="scroll-table"><table><caption>Unused assets and their matching-note checks</caption>'
                 '<thead><tr><th scope="col">Image / proposed medicine</th><th scope="col">Decision / reason</th>'
                 '<th scope="col">Proposed solution</th></tr></thead><tbody>')
     for row in report['unconnected_images']:
