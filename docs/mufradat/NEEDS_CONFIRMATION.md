@@ -84,52 +84,6 @@ All assets have a final usage decision. An accepted educational depiction is not
 |---|---|---|
 | [143.jpg](../../attached_assets/advia_images/143.jpg) | مروڑ پھلی / Helicteres | Regenerated with screw-shaped fruits and orange-red flowers to replace the misleading Abutilon-like image. Usable as a labeled Helicteres educational illustration, but no matching detailed medicine heading exists; not inserted. |
 
-## Medicine headings with no image identified
+## Complete coverage and solutions
 
-- **صمغِ عربی** — `First/12.baekhamaba.html#3`
-- **برنجاسف** — `First/12.baekhamaba.html#4`
-- **بہمنین** — `First/16.bahman surkh.html#1`
-- **کثوث** — `First/6.astookhodus-1.html#4`
-- **🍬 انار شیریں** — `First/8.anar.html#1`
-- **🍊 انار میخوش** — `First/8.anar.html#2`
-- **🍋 انار ترش** — `First/8.anar.html#3`
-- **🌰 اناردانہ** — `First/8.anar.html#4`
-- **🍂 پوست انار** — `First/8.anar.html#5`
-- **🌿 پوست بیخ انار** — `First/8.anar.html#6`
-- **🌸 گلنار** — `First/8.anar.html#7`
-- **ہلیلہ زرد** — `Fourth/11.halilajaat.html#2`
-- **ہلیلہ کابلی** — `Fourth/11.halilajaat.html#3`
-- **مائیں** — `Fourth/5.maju.html#3`
-- **تنکار 🧂** — `Minerals/1.abrak.html#2`
-- **حجرالیہود 🫒** — `Minerals/1.abrak.html#3`
-- **خبث الحدید 🔩** — `Minerals/1.abrak.html#4`
-- **فولاد ⚒️** — `Minerals/4.faulad.html#1`
-- **قلعی (قصدیر) 🪙** — `Minerals/4.faulad.html#2`
-- **کبریت 🟡** — `Minerals/4.faulad.html#3`
-- **رسوت** — `Second/11.jarishk.html#2`
-- **دار ہلد** — `Second/11.jarishk.html#3`
-- **🥒 خیارین** — `Second/7_khatmi.html#4`
-- **🌱 فلفلمویہ** — `Second/8.darchini-1.html#3`
-- **دودھی خورد و کلاں** — `Second/9.dirmina (1).html#2`
-- **فرفیون** — `Third/10.farfyon.html#1`
-- **فرنجمشک** — `Third/10.farfyon.html#2`
-- **فلفل سیاہ و سفید** — `Third/10.farfyon.html#3`
-- **🌾 کات سفید** — `Third/12.kaat-kasni-kafoor.html#1`
-- **🌼 کاسنی** — `Third/12.kaat-kasni-kafoor.html#2`
-- **❄️ کافور** — `Third/12.kaat-kasni-kafoor.html#3`
-- **🌰 کاکڑاسینگی** — `Third/13.kakarasingi-kalizeeri-kahu.html#1`
-- **🌱 کالی زیری** — `Third/13.kakarasingi-kalizeeri-kahu.html#2`
-- **🥬 کاہو** — `Third/13.kakarasingi-kalizeeri-kahu.html#3`
-- **🌳 کائپھل** — `Third/14.kaiphal-kababcheeni-kababkhandan.html#1`
-- **🫘 کباب چینی** — `Third/14.kaiphal-kababcheeni-kababkhandan.html#2`
-- **🔴 کباب خنداں** — `Third/14.kaiphal-kababcheeni-kababkhandan.html#3`
-- **🌾 کتاں** — `Third/15.katan-karafs-kaknaj.html#1`
-- **🌿 کرفس** — `Third/15.katan-karafs-kaknaj.html#2`
-- **🏮 کاکنج** — `Third/15.katan-karafs-kaknaj.html#3`
-- **🌶️ کرنجوا** — `Third/16.karanjwa-kishneez-kamila.html#1`
-- **🌿 کشنیز** — `Third/16.karanjwa-kishneez-kamila.html#2`
-- **🔴 کمیلہ** — `Third/16.karanjwa-kishneez-kamila.html#3`
-- **🪵 کندر** — `Third/17.kundur-kanghibooti-konch-keora.html#1`
-- **🌼 کنگھی بوٹی** — `Third/17.kundur-kanghibooti-konch-keora.html#2`
-- **🫛 کونچ** — `Third/17.kundur-kanghibooti-konch-keora.html#3`
-- **🌸 کیوڑہ** — `Third/17.kundur-kanghibooti-konch-keora.html#4`
+[All missing medicines and unconnected images, with proposed solutions](COVERAGE.md).
