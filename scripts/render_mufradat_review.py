@@ -14,16 +14,15 @@ def main():
     inventory = json.loads((OUT / 'medicine-inventory.json').read_text())
     medicines = inventory['medicines']
     counts = Counter(i['review_decision'] for i in images)
-    summary = (f"{counts['approved_illustration']} inserted illustrations · "
+    summary = (f"{counts['approved_illustration']} inserted images · "
                f"{counts['usable_unassigned']} usable asset without a matching note · "
-               f"{counts['replacement_requires_reference']} reference-guided replacements needed · "
-               f"{counts['needs_reliable_reference']} need a reliable identity reference")
-    lines = ['# Images still needing a reference or replacement', '', summary, '',
-             'All images are AI-generated. Approval means usable as a labeled educational illustration, '
-             'not verified species identity or chemical composition. Unresolved images are NOT inserted.', '']
-    labels = {'replacement_requires_reference': 'Reference-guided replacement needed',
-              'needs_reliable_reference': 'Reliable identity reference needed',
-              'usable_unassigned': 'Usable replacement, but no matching detailed note'}
+               f"{counts['excluded_final']} final exclusions · 0 pending decisions")
+    lines = ['# Final image decisions', '', summary, '',
+             'All assets have a final usage decision. An accepted educational depiction is not '
+             'an authenticated specimen or verified chemical identity. Excluded images are NOT inserted. '
+             'This filename is retained for compatibility with earlier review links.', '']
+    labels = {'excluded_final': 'Final exclusions — not inserted',
+              'usable_unassigned': 'Usable asset, but no matching detailed note'}
     for decision, title in labels.items():
         lines += ['## ' + title, '', '| Image | Proposed medicine | Decision / reason |', '|---|---|---|']
         for im in images:
@@ -48,10 +47,10 @@ def main():
     page = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Mufradat image review</title>
 <style>body{font:16px system-ui;background:#f6f4ee;margin:24px;color:#222}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}article{background:white;padding:16px;border-radius:12px;border-top:5px solid #ae7030}article[data-decision="approved_illustration"]{border-color:#348359}img{width:100%;height:270px;object-fit:contain}small{overflow-wrap:anywhere}select{padding:12px;margin:0 8px 20px 0}h2{font-size:18px}article[hidden]{display:none}</style>
-<h1>Mufradat — second-pass image review</h1>''', '<p>' + esc(summary) + '</p>',
-            '<p>All images are AI-generated educational illustrations, not authenticated specimens. '
+<h1>Mufradat — final image review</h1>''', '<p>' + esc(summary) + '</p>',
+            '<p>Usage decisions are final; species and chemical identities are not authenticated. '
             'Source-plant captions distinguish the plant from seeds, gum, or prepared medicinal material. '
-            '071.jpg, 143.jpg and 149.jpg have been regenerated; original versions remain in Git history.</p>',
+            '014, 057, 070, 099, 109, 133, 159 and 164 were regenerated in this pass. Earlier replacements: 071, 143 and 149. Provenance is retained in the audit; note pages have no AI labels.</p>',
             '<label>Show <select onchange="document.querySelectorAll(\'article\').forEach(e=>e.hidden=this.value!==\'all\' &amp;&amp; e.dataset.decision!==this.value)"><option value="all">All 190 images</option>']
     for decision, label in {'approved_illustration': 'Inserted illustrations', **labels}.items():
         page.append(f'<option value="{decision}">{esc(label)}</option>')
@@ -64,6 +63,8 @@ def main():
                     f'<p><small>{esc(im["provenance"])}</small></p>')
         if im.get('caption'):
             page.append('<p><b>Note caption:</b> ' + esc(im['caption']) + '</p>')
+        if im.get('previous_pass_reason') != im['reason']:
+            page.append('<details><summary>Previous-pass reasoning</summary><p>' + esc(im.get('previous_pass_reason', '')) + '</p></details>')
         if im.get('first_pass_reason') != im['reason']:
             page.append('<details><summary>First-pass reasoning</summary><p>' + esc(im['first_pass_reason']) + '</p></details>')
         page.append('<small>' + esc(', '.join(im['candidates'])) + '</small></article>')

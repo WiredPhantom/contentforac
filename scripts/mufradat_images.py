@@ -28,7 +28,7 @@ def main():
     for image in mapping:
         assert (ROOT / 'attached_assets/advia_images' / image['filename']).is_file()
         assert image['reason'], image
-        assert image['status'] in ('matched', 'needs_confirmation')
+        assert image['status'] in ('matched', 'needs_confirmation', 'excluded')
         for medicine_id in image['candidates']:
             medicine = by_id[medicine_id]
             assert medicine['image'] == image['filename']
@@ -55,16 +55,22 @@ def main():
                 img = existing[0]
                 assert head.find_next_sibling() is img, (path, medicine['heading'])
                 assert img.get('alt') == medicine['alt'] and img.get('style') == STYLE
-                if caption:
-                    following = img.find_next_sibling()
-                    if following and following.get('data-mufradat-image-caption') == image['filename']:
-                        assert following.get_text() == caption
-                    else:
-                        assert args.apply, f'Missing illustration caption for {src}'
-                        start = sum(map(len, source.splitlines(keepends=True)[:img.sourceline-1])) + img.sourcepos
-                        end = source.index('>', start) + 1
-                        additions.append((end, caption_tag))
-                        captioned += 1
+                following = img.find_next_sibling()
+                managed = following is not None and following.get('data-mufradat-image-caption') == image['filename']
+                if managed and (not caption or following.get_text() != caption):
+                    assert args.apply, f'Stale caption for {src}'
+                    start = sum(map(len, source.splitlines(keepends=True)[:following.sourceline-1])) + following.sourcepos
+                    end = source.index('</p>', start) + 4
+                    if start and source[start-1] == '\n':
+                        start -= 1
+                    additions.append((start, end, caption_tag))
+                    captioned += 1
+                elif caption and not managed:
+                    assert args.apply, f'Missing caption for {src}'
+                    start = sum(map(len, source.splitlines(keepends=True)[:img.sourceline-1])) + img.sourcepos
+                    end = source.index('>', start) + 1
+                    additions.append((end, end, caption_tag))
+                    captioned += 1
                 checked += 1
                 continue
             assert args.apply, f'Missing {src} in {path}'
@@ -74,10 +80,10 @@ def main():
             assert close
             end = start + close.end()
             tag = f'\n<img src="{src}" alt="{html.escape(medicine["alt"], quote=True)}" style="{STYLE}">'
-            additions.append((end, tag + caption_tag))
+            additions.append((end, end, tag + caption_tag))
             inserted += 1
-        for pos, tag in sorted(additions, reverse=True):
-            source = source[:pos] + tag + source[pos:]
+        for start, end, tag in sorted(additions, reverse=True):
+            source = source[:start] + tag + source[end:]
         if additions:
             path.write_text(source)
         # No unreviewed image may appear, including in otherwise unchanged files.
