@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for the second-pass mapping, captions and generated reports."""
+"""Regression checks for the final-pass mapping, captions and generated reports."""
 import json
 import unittest
 from collections import Counter
@@ -25,8 +25,7 @@ class MufradatTests(unittest.TestCase):
         self.assertEqual(len(self.inventory['files']), 78)
         self.assertEqual(len(self.inventory['medicines']), 234)
         self.assertEqual(Counter(i['review_decision'] for i in self.images), {
-            'approved_illustration': 109, 'usable_unassigned': 1,
-            'replacement_requires_reference': 8, 'needs_reliable_reference': 72,
+            'approved_illustration': 120, 'usable_unassigned': 1, 'excluded_final': 69,
         })
         medicines = {m['id']: m for m in self.inventory['medicines']}
         for image in self.images:
@@ -34,7 +33,7 @@ class MufradatTests(unittest.TestCase):
                 self.assertEqual(medicines[target]['status'], image['status'])
                 self.assertEqual(medicines[target]['image'], image['filename'])
             if int(image['filename'][:3]) >= 172:
-                self.assertEqual(image['status'], 'needs_confirmation')
+                self.assertEqual(image['status'], 'excluded')
             if image['review_decision'] == 'usable_unassigned':
                 self.assertEqual(image['candidates'], [])
 
@@ -47,19 +46,28 @@ class MufradatTests(unittest.TestCase):
         for a in articles:
             self.assertTrue((DOCS / a.img['src']).is_file())
 
-    def test_every_inserted_image_has_visible_disclaimer(self):
+    def test_note_captions_follow_manifest_without_ai_labels(self):
         total = 0
+        images = {i['filename']: i for i in self.images}
         for file in self.inventory['files']:
             soup = BeautifulSoup((ROOT / file['file']).read_text(), 'html.parser')
+            expected_captions = 0
             for img in soup.select('img[src^="/images/mufradat/"]'):
                 total += 1
-                caption = img.find_next_sibling()
-                self.assertEqual(caption.name, 'p')
-                self.assertIn('AI', caption.get_text())
-                self.assertIn('not', caption.get_text())
-            self.assertEqual(len(soup.select('[data-mufradat-image-caption]')),
-                             len(soup.select('img[src^="/images/mufradat/"]')))
-        self.assertEqual(total, 109)
+                image = images[img['src'].rsplit('/', 1)[1]]
+                self.assertEqual(image['status'], 'matched')
+                caption = image.get('caption')
+                following = img.find_next_sibling()
+                managed = following is not None and following.get('data-mufradat-image-caption') == image['filename']
+                if caption:
+                    expected_captions += 1
+                    self.assertTrue(managed)
+                    self.assertEqual(following.get_text(), caption)
+                    self.assertNotIn('AI', caption)
+                else:
+                    self.assertFalse(managed)
+            self.assertEqual(len(soup.select('[data-mufradat-image-caption]')), expected_captions)
+        self.assertEqual(total, 120)
 
 
 if __name__ == '__main__':
