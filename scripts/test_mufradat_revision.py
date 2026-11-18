@@ -71,4 +71,34 @@ class RevisionTests(unittest.TestCase):
             self.assertIsNotNone(article.select_one('.field.harm'))
         self.assertIsNotNone(self.page.select_one('details.notice > summary'))
 
+    def test_local_nastaliq_font(self):
+        font = ROOT/'assets/fonts/NotoNastaliqUrdu-Variable.ttf'
+        self.assertEqual(font.read_bytes()[:4], b'\x00\x01\x00\x00')
+        self.assertGreater(font.stat().st_size, 600000)
+        self.assertTrue((ROOT/'assets/fonts/OFL-NotoNastaliqUrdu.txt').is_file())
+        self.assertIn("@font-face", self.page.style.string)
+        self.assertIn("assets/fonts/NotoNastaliqUrdu-Variable.ttf", self.page.style.string)
+        self.assertIsNotNone(self.page.select_one('link[rel=preload][as=font]'))
+
+    def test_medicine_images(self):
+        cards = self.page.select('article')
+        self.assertEqual(len(self.page.select('article img')), 234)
+        mapping = {m['filename']: m for m in json.loads((ROOT/'docs/mufradat/image-mapping.json').read_text())}
+        for card, medicine in zip(cards, self.data['medicines']):
+            image = card.select_one('figure.medicine-visual img')
+            self.assertEqual(image['src'], '/images/mufradat/' + medicine['image'])
+            self.assertEqual(image['loading'], 'lazy')
+            self.assertEqual(image['alt'], medicine['name'])
+            self.assertTrue((ROOT/image['data-fallback']).is_file())
+            self.assertIn('object-fit:contain', self.page.style.string)
+            caption = mapping[medicine['image']].get('caption', '')
+            if caption:
+                self.assertEqual(card.figcaption.get_text(), caption)
+
+    def test_read_only_cards_without_answer_or_detail_buttons(self):
+        self.assertFalse(self.page.select('#recall,.reveal,article a,article footer'))
+        self.assertNotIn("function reveal", self.page.script.string)
+        self.assertNotIn("toggle('recall'", self.page.script.string)
+        self.assertEqual(len(self.page.select('article .notes-body')), 234)
+
 if __name__ == '__main__': unittest.main()
