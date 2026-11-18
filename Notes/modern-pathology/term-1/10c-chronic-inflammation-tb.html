@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Chronic inflammation and tuberculosis: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 10c.">
-  <title>10c · Chronic inflammation and tuberculosis — Modern pathology</title>
+  <title>10c · Chronic inflammation and tuberculosis · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">In chronic inflammation, injury and repair occur side by side. Tuberculosis shows how an immune response can both contain infection and damage tissue.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 5 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 10: 5 marks</strong><span>Shared across 10a–10d · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">2 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -230,11 +290,23 @@
         </tbody></table>
         <p>In <strong>granulomatous inflammation</strong>, activated macrophages cluster into aggregates. Some become pale, elongated <strong>epithelioid cells</strong>; others fuse into multinucleated giant cells. A rim of lymphocytes and later fibrosis may surround them. Immune granulomas may occur in TB or sarcoidosis; a foreign-body granuloma forms around material such as a retained suture. Caseation suggests certain infections, but neither caseation nor a giant cell alone identifies the cause.</p>
         <p class="takeaway"><strong>Granuloma ≠ granulation tissue.</strong> A granuloma is a cluster of macrophages in chronic inflammation. Granulation tissue is vascular, fibroblast-rich repair tissue in a healing wound.</p>
+        <h3>Why destruction and repair can occupy the same field</h3>
+        <p>Monocytes recruited from blood can become macrophages in tissue. Some macrophages remove dead cells and produce signals that recruit or activate other leukocytes. Others favour tissue repair by stimulating fibroblasts, collagen production and new vessels. These are functions, not two permanently separate populations. T lymphocytes help maintain macrophage activity; macrophages in turn present antigen and influence T cells. As long as the stimulus persists, this exchange can sustain damage at the centre while tissue at the edge is already scarring.</p>
+        <p>A plasma cell is a differentiated B cell that produces antibody. It has an eccentric nucleus and is one clue to a longer-standing response. Do not equate a single plasma cell with a granuloma. In diffuse chronic inflammation the cells can be scattered; in a granuloma, <strong>macrophages form a recognisable aggregate</strong>. “Epithelioid” describes the plump appearance of these macrophages; it does not change their identity to epithelial cells.</p>
       </section>
       <section class="unit" id="tuberculosis" aria-labelledby="h-tuberculosis" data-row="10.7" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-tuberculosis">Tuberculosis: mechanism, types and diagnosis</h2>
         <p>Tuberculosis (TB) is caused by organisms of the <em>Mycobacterium tuberculosis</em> complex. In pulmonary infection, macrophages take up the bacilli. A cell-mediated immune response develops: T cells activate macrophages, and a granuloma may contain infection. The same host response can damage tissue. The characteristic focus has central, granular <strong>caseous necrosis</strong> surrounded by epithelioid histiocytes, lymphocytes and sometimes Langhans-type giant cells with peripheral nuclei.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Illustrated guide</span><strong>Read a caseating granuloma from centre to edge</strong></figcaption>
+          <div class="sketches">
+            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M61 39q9-14 24-6t4 20q-15 10-28-1t0-13Z" stroke-dasharray="3 3"/><path d="m65 44 3 1m5-7 2 2m5 6 3-2m-9 6 2 1"/></svg><b>Centre</b><small>Caseation: granular debris, no intact cell outlines.</small></div>
+            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M61 39q9-14 24-6t4 20q-15 10-28-1t0-13Z" stroke-dasharray="3 3"/><path d="m65 44 3 1m5-7 2 2m5 6 3-2m-9 6 2 1"/><ellipse cx="106.0" cy="45.0" rx="7" ry="4" transform="rotate(90.0 106.0 45.0)" fill="var(--tint)"/><ellipse cx="101.1" cy="57.4" rx="7" ry="4" transform="rotate(122.7 101.1 57.4)" fill="var(--tint)"/><ellipse cx="87.9" cy="65.9" rx="7" ry="4" transform="rotate(155.5 87.9 65.9)" fill="var(--tint)"/><ellipse cx="70.6" cy="67.8" rx="7" ry="4" transform="rotate(188.2 70.6 67.8)" fill="var(--tint)"/><ellipse cx="54.7" cy="62.4" rx="7" ry="4" transform="rotate(220.9 54.7 62.4)" fill="var(--tint)"/><ellipse cx="45.3" cy="51.5" rx="7" ry="4" transform="rotate(253.6 45.3 51.5)" fill="var(--tint)"/><ellipse cx="45.3" cy="38.5" rx="7" ry="4" transform="rotate(286.4 45.3 38.5)" fill="var(--tint)"/><ellipse cx="54.7" cy="27.6" rx="7" ry="4" transform="rotate(319.1 54.7 27.6)" fill="var(--tint)"/><ellipse cx="70.6" cy="22.2" rx="7" ry="4" transform="rotate(351.8 70.6 22.2)" fill="var(--tint)"/><ellipse cx="87.9" cy="24.1" rx="7" ry="4" transform="rotate(384.5 87.9 24.1)" fill="var(--tint)"/><ellipse cx="101.1" cy="32.6" rx="7" ry="4" transform="rotate(417.3 101.1 32.6)" fill="var(--tint)"/></svg><b>Inner rim</b><small>Epithelioid macrophages form a cellular boundary.</small></div>
+            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M61 39q9-14 24-6t4 20q-15 10-28-1t0-13Z" stroke-dasharray="3 3"/><path d="m65 44 3 1m5-7 2 2m5 6 3-2m-9 6 2 1"/><ellipse cx="106.0" cy="45.0" rx="7" ry="4" transform="rotate(90.0 106.0 45.0)" fill="var(--tint)"/><ellipse cx="101.1" cy="57.4" rx="7" ry="4" transform="rotate(122.7 101.1 57.4)" fill="var(--tint)"/><ellipse cx="87.9" cy="65.9" rx="7" ry="4" transform="rotate(155.5 87.9 65.9)" fill="var(--tint)"/><ellipse cx="70.6" cy="67.8" rx="7" ry="4" transform="rotate(188.2 70.6 67.8)" fill="var(--tint)"/><ellipse cx="54.7" cy="62.4" rx="7" ry="4" transform="rotate(220.9 54.7 62.4)" fill="var(--tint)"/><ellipse cx="45.3" cy="51.5" rx="7" ry="4" transform="rotate(253.6 45.3 51.5)" fill="var(--tint)"/><ellipse cx="45.3" cy="38.5" rx="7" ry="4" transform="rotate(286.4 45.3 38.5)" fill="var(--tint)"/><ellipse cx="54.7" cy="27.6" rx="7" ry="4" transform="rotate(319.1 54.7 27.6)" fill="var(--tint)"/><ellipse cx="70.6" cy="22.2" rx="7" ry="4" transform="rotate(351.8 70.6 22.2)" fill="var(--tint)"/><ellipse cx="87.9" cy="24.1" rx="7" ry="4" transform="rotate(384.5 87.9 24.1)" fill="var(--tint)"/><ellipse cx="101.1" cy="32.6" rx="7" ry="4" transform="rotate(417.3 101.1 32.6)" fill="var(--tint)"/><circle cx="125.0" cy="45.0" r="3" fill="currentColor"/><circle cx="122.6" cy="56.1" r="3" fill="currentColor"/><circle cx="115.5" cy="66.2" r="3" fill="currentColor"/><circle cx="104.4" cy="74.1" r="3" fill="currentColor"/><circle cx="90.5" cy="79.2" r="3" fill="currentColor"/><circle cx="75.0" cy="81.0" r="3" fill="currentColor"/><circle cx="59.5" cy="79.2" r="3" fill="currentColor"/><circle cx="45.6" cy="74.1" r="3" fill="currentColor"/><circle cx="34.5" cy="66.2" r="3" fill="currentColor"/><circle cx="27.4" cy="56.1" r="3" fill="currentColor"/><circle cx="25.0" cy="45.0" r="3" fill="currentColor"/><circle cx="27.4" cy="33.9" r="3" fill="currentColor"/><circle cx="34.5" cy="23.8" r="3" fill="currentColor"/><circle cx="45.6" cy="15.9" r="3" fill="currentColor"/><circle cx="59.5" cy="10.8" r="3" fill="currentColor"/><circle cx="75.0" cy="9.0" r="3" fill="currentColor"/><circle cx="90.5" cy="10.8" r="3" fill="currentColor"/><circle cx="104.4" cy="15.9" r="3" fill="currentColor"/><circle cx="115.5" cy="23.8" r="3" fill="currentColor"/><circle cx="122.6" cy="33.9" r="3" fill="currentColor"/></svg><b>Outer rim</b><small>Lymphocytes surround the aggregate. Fibrosis may develop outside it.</small></div>
+          </div>
+          <p class="atlas-note">The panels build up one idealised lesion. Not every granuloma has necrosis or giant cells, and this pattern alone does not identify an organism.</p>
+        </figure>
         <table><thead><tr><th scope="col">Form</th><th scope="col">Pattern in the body</th><th scope="col">Clinical or morphological clue</th></tr></thead>
         <tbody>
           <tr><th scope="row">Primary TB</th><td data-label="Pattern in the body">Initial infection may produce a subpleural Ghon focus with draining hilar lymph node involvement (primary or Ghon complex).</td><td data-label="Clinical or morphological clue">Many lesions heal by fibrosis and may calcify. Failure of containment can give progressive primary disease.</td></tr>
@@ -249,6 +321,19 @@
           <li><strong>Tissue evidence</strong> includes necrotising granulomas; interpret these with organism-specific evidence and the clinical findings. The histological pattern alone is not definitive.</li>
           <li><strong>Tuberculin skin testing and IGRA</strong> (interferon-gamma release assay) detect immune sensitisation. Alone they cannot distinguish latent infection from active disease, nor does a negative result reliably exclude disease in an immunocompromised person.</li>
         </ul>
+        <h3>Read anatomy separately from activity</h3>
+        <p>The lung focus and its draining lymph-node involvement together form a primary complex. Later fibrosis and calcification can leave evidence of the body's earlier response; a calcified primary complex is often called a <strong>Ranke complex</strong>. A calcified focus on an image does not by itself establish the cause of today's symptoms. By contrast, destruction of lung tissue that communicates with an airway can leave a cavity. “Cavity” describes an anatomical space and has causes other than TB.</p>
+        <p>A useful way of interpreting a report is to separate <strong>lesion</strong>, <strong>agent</strong> and <strong>patient response</strong>. A biopsy can show what the tissue reaction is. Organism-specific evidence helps identify the cause in the affected site. Immune sensitisation shows that the host has recognised antigens. These results need not all be positive in an individual patient. In particular, a weak cell-mediated response may produce a less well-formed granuloma; absence of the classic picture is not proof of absence of disease.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">Two nodules that are not the same lesion</h2>
+        <p class="case-stem">A healed suture site contains giant cells around a fragment of material. A second patient has an enlarged lymph node with a pale granular centre and a rim of epithelioid cells. Both reports use the word “granulomatous”. What follows from that shared description?</p>
+        <ol class="case-reasoning">
+          <li><strong>Identify what is shared.</strong> The tissue has organised macrophages into clusters; some have fused into giant cells. That describes a chronic inflammatory pattern, not the cause and not a tumour.</li>
+          <li><strong>Use the distinguishing evidence.</strong> Visible material at the suture favours a foreign-body reaction. The necrotic centre in the node raises the possibility of infection, including TB. Peripheral nuclei in a giant cell do not identify a species.</li>
+          <li><strong>State what remains unknown.</strong> A compatible history and organism-specific evidence are needed to attribute the nodal lesion to TB. A positive immune sensitisation test alone would not establish active disease in that node. Neither lesion is the capillary-rich granulation tissue of an ordinary healing wound.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -256,18 +341,19 @@
         <details class="quiz"><summary><span class="qtype">Short answer · MK</span><span>A lymph-node biopsy shows a granuloma with caseous necrosis. What can you say, and what can you not say?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>Describe the central necrosis and surrounding epithelioid macrophages, with possible giant cells and lymphocytes. TB is an important possibility, but the pattern is not proof of a species. Correlate with clinical and imaging findings and organism-specific testing of the affected site.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A lung focus and its draining hilar node have both healed with calcification. Does this finding alone explain a new cough?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>No. A calcified primary complex can record an old response. Current symptoms require evidence of a current process; neither calcification nor a positive sensitisation test establishes that active TB is causing the cough.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 10c under <strong>Inflammation and repair</strong>. Table 3, printed p. 26: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 10</strong>, not to each subtopic. No separate marks are specified for 10c. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="10b-inflammatory-mediators.html"><small>← Previous · 10b</small>Mediators &amp; regulation</a> <a rel="next" href="10d-regeneration-repair.html"><small>Next · 10d →</small>Regeneration &amp; repair</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

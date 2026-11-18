@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cell injury and cell death: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 9a.">
-  <title>9a · Cell injury and cell death — Modern pathology</title>
+  <title>9a · Cell injury and cell death · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,7 +132,7 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
     }
@@ -143,6 +142,66 @@
     .cells svg { display:block; margin:0 auto .3rem; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
     .cells b,.cells small { display:block; line-height:1.4; } .cells b { font-size:.86rem; } .cells small,.cell-fig figcaption { font-size:.76rem; color:var(--muted); } .cell-fig figcaption { padding:.45rem .7rem; }
 
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
+    }
   </style>
 </head>
 <body>
@@ -156,10 +215,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -206,7 +265,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -217,6 +276,7 @@
         <p class="lead">A cell may recover after a brief loss of blood supply, yet die if the same insult persists. Follow the change from cause to mechanism to the appearance of the injured tissue.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 1 of 18</p>
         <p class="weight" data-topic-marks="10"><strong>Topic 9: 10 marks</strong><span>Shared across 9a–9b · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">11 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -229,7 +289,7 @@
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#necrosis">Define necrosis; describe the cause and morphology of each pattern with examples.</a></li>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#gangrene">Define gangrene and distinguish its types.</a></li>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#apoptosis">Define apoptosis and contrast it with necrosis.</a></li>
-          <li><span class="rank">T2</span><a href="#infarction">Infarction: tissue death from interrupted blood supply (Table 2; no separate priority)</a></li>
+          <li><span class="rank" aria-label="No separate priority">—</span><a href="#infarction">Infarction: tissue death from interrupted blood supply (no separate priority)</a></li>
           <li><abbr class="rank dk" title="Desirable to know">DK</abbr><a href="#free-radicals">Discuss the role of free radicals in cell injury.</a></li>
         </ul>
       </details>
@@ -257,6 +317,17 @@
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-responses">Adaptation, reversible injury and cell death</h2>
         <p><strong>Cell injury</strong> is a disturbance of cell structure or function when a harmful stimulus overwhelms the cell’s ability to maintain balance. A stressed cell may first <strong>adapt</strong>, reaching a new workable state. Adaptation is not itself cell death: a heart muscle cell under extra load can enlarge and remain viable.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>What happens to a stressed cell?</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">Stress exceeds the usual workload</strong>
+            <ul class="branches">
+            <li><strong>A new steady state</strong><span>If the cell can match the demand by changing size, number or function, it adapts. Remove the stimulus and the change may regress.</span></li>
+            <li><strong>Temporary loss of function</strong><span>If energy falls but membranes remain intact, the cell may stop working and swell. Restoring the supply can still rescue it.</span></li>
+            <li><strong>Loss of viability</strong><span>If mitochondrial function cannot recover and membranes break down, the cell cannot survive simply because blood flow returns.</span></li>
+            </ul>
+          </div>
+        </figure>
         <p>If the stress exceeds that reserve, injury may still be <strong>reversible</strong>. Remove the cause while the cell can restore energy and membranes, and it can recover. With severe or persistent damage the injury becomes <strong>irreversible</strong>. The cell dies by necrosis or by a regulated death pathway such as apoptosis. Apoptosis can also occur normally in healthy tissues. The outcome depends on the cell type, its energy reserves and the severity and duration of the insult.</p>
       </section>
       <section class="unit" id="causes" aria-labelledby="h-causes" data-row="9.3" data-priority="MK">
@@ -276,6 +347,9 @@
         <h2 id="h-mechanisms">Where reversibility is lost</h2>
         <p>An early effect of ischaemia is reduced mitochondrial ATP production. Energy-dependent ion pumps slow; sodium and water enter and the cell swells. Anaerobic glycolysis consumes glycogen and generates lactate: pH falls and chromatin clumps. Swollen endoplasmic reticulum loses attached ribosomes, so protein synthesis falls. At this point the plasma membrane can still contain the cell’s contents.</p>
         <p>Persistent injury causes calcium imbalance, mitochondrial dysfunction and damage to membrane lipids and proteins. Calcium-dependent enzymes can damage membranes, the cytoskeleton and DNA. Two hallmarks of irreversibility are <strong>inability to restore mitochondrial function</strong> and <strong>severe membrane damage</strong>. Leaky lysosomes release digestive enzymes; breaks in the plasma membrane let cell contents escape and provoke inflammation. There is no single time limit that applies to every tissue.</p>
+        <h3>Why function can disappear before dead cells are visible</h3>
+        <p>A cardiac muscle cell needs ATP both to contract and to maintain ion gradients. When oxygen delivery falls abruptly, force generation falls early. On a routine tissue section the myocyte may still look almost normal: visible structural change takes time. A normal-looking early section does not prove that the tissue was functioning normally. Conversely, pain or failure to contract does not itself prove that all the affected cells have died.</p>
+        <p>Different membranes fail with different consequences. A damaged <strong>mitochondrial membrane</strong> means less energy; a damaged <strong>lysosomal membrane</strong> releases digestive enzymes inside the cell; a damaged <strong>plasma membrane</strong> allows proteins to escape into tissue fluid and then blood. This last event helps explain why a rise and fall in circulating cardiac troponin is evidence of acute myocardial injury. The result identifies injured heart muscle, not the cause by itself.</p>
       </section>
       <section class="unit" id="morphology" aria-labelledby="h-morphology" data-row="9.5" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
@@ -306,6 +380,8 @@
           <tr><th scope="row">Microscopy</th><td data-label="Cloudy swelling (early cell swelling)">Enlarged cells have pale, finely granular or vacuolated cytoplasm; swollen organelles contribute to the cloudy appearance.</td><td data-label="Steatosis (fatty change)">Clear round vacuoles remain where lipid was dissolved during routine processing. One large droplet may push the nucleus to the edge; small droplets need not.</td></tr>
         </tbody></table>
         <p>Both can be reversible. Steatosis is not fat necrosis: the first is lipid accumulation in a living cell; the second is destruction of adipose tissue.</p>
+        <h3>Trace a clear space back to its contents</h3>
+        <p>In a swollen kidney tubule, many cells are enlarged and pale because they contain extra water. In a fatty liver, a single sharply outlined space can occupy almost the entire hepatocyte and flatten its nucleus against the edge. In a routine section the lipid has been removed during processing; the clear space is its footprint, not an empty hole the living cell contained. Different distributions and the organ involved matter more than the single word “vacuole”.</p>
       </section>
       <section class="unit" id="necrosis" aria-labelledby="h-necrosis" data-row="9.7" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
@@ -343,9 +419,12 @@
           <tr><th scope="row">Tissue response</th><td data-label="Apoptosis">Fragments are engulfed, with little surrounding inflammation.</td><td data-label="Necrosis">Released contents usually trigger inflammation.</td></tr>
           <tr><th scope="row">Example</th><td data-label="Apoptosis">Removal of cells after hormone withdrawal.</td><td data-label="Necrosis">Death of a group of cardiac myocytes after prolonged ischaemia.</td></tr>
         </tbody></table>
+        <h3>Two starting signals, one orderly dismantling process</h3>
+        <p>In the <strong>intrinsic pathway</strong>, loss of survival signals or severe DNA damage alters the balance between protective and pro-death proteins at the mitochondrion. Release of cytochrome c helps activate initiator caspases. In the <strong>extrinsic pathway</strong>, a signal received at a death receptor on the cell surface activates a different initiator. Both converge on executioner caspases, which cut structural proteins and help fragment nuclear material. The shrunken fragments remain membrane-bound long enough for neighbouring cells or macrophages to engulf them.</p>
+        <p>This explains an apparent paradox on a slide: individual apoptotic cells can disappear with little surrounding reaction even when the loss is biologically important. In necrosis a group of cells often loses membrane integrity together; spilled contents attract inflammatory cells. Apoptosis is not always healthy, nor is it restricted to normal development: the mechanism, rather than whether the cause is normal or abnormal, defines it.</p>
       </section>
       <section class="unit" id="infarction" aria-labelledby="h-infarction" data-contents="table-2">
-        <p class="flag">Table 2 · No separate MK/DK/NK rating</p>
+        <p class="flag">No separate MK/DK/NK rating</p>
         <h2 id="h-infarction">Infarction: tissue death from interrupted blood supply</h2>
         <p>An <strong>infarct</strong> is an area of ischaemic necrosis caused by obstruction of arterial supply or, less often, venous drainage. Thrombosis and embolism are common causes. Occlusion does not inevitably produce an infarct: collateral vessels, the speed of occlusion, blood oxygen content and the tissue’s vulnerability all matter.</p>
         <ul>
@@ -354,12 +433,27 @@
           <li><strong>Evolution:</strong> most solid-organ infarcts show coagulative necrosis, followed by inflammation, removal of debris and fibrosis. In the brain the dominant pattern is liquefactive necrosis. An infected (septic) embolus can produce a septic infarct with suppuration.</li>
         </ul>
         <p class="takeaway"><strong>Terms to separate:</strong> a thrombus is the obstructing mass; ischaemia is insufficient flow; infarction is the resulting tissue death. They are not interchangeable diagnoses.</p>
+        <h3>Why shape, colour and organ do not always give the same answer</h3>
+        <p>An occluded arterial branch supplies a territory. In an end-arterial organ such as the kidney, its territory often forms a wedge, with the point toward the blocked branch and the broad base at the capsule. When red cells cannot readily enter the dead tissue, it becomes pale. In loose tissue with more than one blood supply, or after flow returns through damaged vessels, red cells can enter the infarct and make it haemorrhagic. Venous occlusion can also cause a red infarct by trapping blood behind the obstruction.</p>
+        <p>Colour describes how much blood is in the lesion, not how the cells died. An ischaemic kidney infarct usually preserves ghost outlines early (coagulative necrosis). Brain infarction instead undergoes liquefaction. A small arterial obstruction need not cause an infarct if collateral vessels supply enough blood. Reserve, speed of occlusion and oxygen demand help explain different outcomes after apparently similar blockages.</p>
       </section>
       <section class="unit" id="free-radicals" aria-labelledby="h-free-radicals" data-row="9.11" data-priority="DK">
         <p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p>
         <h2 id="h-free-radicals">How free radicals amplify cell injury</h2>
         <p>A free radical has an unpaired electron and is highly reactive. Reactive oxygen species (ROS) include radicals such as superoxide and the hydroxyl radical, as well as non-radicals such as hydrogen peroxide. Oxidants arise during normal metabolism and inflammation. They can increase when oxygen returns to previously ischaemic tissue (<strong>reperfusion injury</strong>).</p>
         <p>Excess ROS start <strong>lipid peroxidation</strong> in membranes, alter proteins so enzymes or structural elements fail, and damage DNA. The cell normally limits injury using scavenging enzymes (superoxide dismutase, catalase and glutathione peroxidase), antioxidants and iron-binding proteins. <strong>Oxidative stress</strong> means production exceeds these defences; it does not mean that every oxygen reaction is harmful.</p>
+        <h3>The return of blood can expose a second injury</h3>
+        <p>Reperfusion restores oxygen needed by cells that are still viable. It can also increase reactive oxygen species in damaged tissue and recruit inflammatory cells. Reactive species attack membrane lipids, modify proteins and damage DNA. Superoxide dismutase converts superoxide to hydrogen peroxide; catalase and glutathione peroxidase help remove peroxide. Trouble arises when production exceeds these defences. Reperfusion injury describes this added component of damage; it does <strong>not</strong> mean that continued ischaemia is protective.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">An arterial wedge in the kidney</h2>
+        <p class="case-stem">A renal arterial branch closes abruptly. At first the affected tubules stop transporting solutes. Later a pale wedge appears beneath the capsule; microscopy shows pink tubular outlines with no nuclei. Which observation places the tissue beyond recovery?</p>
+        <ol class="case-reasoning">
+          <li><strong>Separate function from viability.</strong> Transport falls when ATP-dependent pumps fail. Water can enter the cells at this stage without membrane rupture. Early loss of transport could therefore be reversible.</li>
+          <li><strong>Read the tissue.</strong> Intact-looking outlines are deceptive. The nuclei have disappeared across an entire vascular territory. The tissue pattern is retained because proteins have denatured faster than enzymes have digested the structure: coagulative necrosis.</li>
+          <li><strong>Name cause and outcome separately.</strong> The obstruction caused ischaemia; the resulting area of ischaemic necrosis is an infarct. Inflammation clears the dead tissue, and a mature renal infarct generally contracts into a scar rather than regenerating its original nephrons.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -370,11 +464,14 @@
         <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>Why does a cerebral infarct not look like a renal infarct under the microscope?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>Both are ischaemic, but dead brain tissue undergoes liquefactive digestion and loses architecture. Renal infarction generally produces coagulative necrosis, temporarily preserving the outlines of dead cells.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A slide shows a shrunken cell broken into membrane-bound fragments, beside healthy neighbours. Why is this not typical coagulative necrosis?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>The cell has been dismantled into apoptotic bodies and its contents remain contained. Coagulative necrosis usually affects a tissue territory, leaves anucleate outlines for a time and provokes inflammation as membrane contents escape.</p></div>
+        </details>
       </section>
       <details class="term-map" id="term-map">
-        <summary>Term I syllabus map <span class="count">18 chapters</span><span class="arr" aria-hidden="true"></span></summary>
-        <p>This map covers modern pathology theory (Paper II, Term I), not the Paper I Unani units or separately assessed practicals. Table 2 lists five topics with 18 lettered subtopics. Table 3 gives 43 theory objectives: <strong>30 MK</strong> (Must know), <strong>8 DK</strong> (Desirable to know) and <strong>5 NK</strong> (Nice to know). Each link goes to the relevant study section. Infarction is also included because it appears in Table 2.</p>
-        <p><strong>Marks in the full Paper II:</strong> 10 + 5 + 5 + 5 + 5 = <strong>30 of 100</strong>. Table 6F assigns marks to whole topics, not individual files or objectives. MCQ = one-mark multiple-choice question; SAQ = five-mark short-answer question. None of Topics 9–13 is listed for a ten-mark long answer. These weights are not a separate internal term-test marking scheme.</p>
+        <summary>Term I study map <span class="count">18 chapters</span><span class="arr" aria-hidden="true"></span></summary>
+        <p>Use this map to go straight to any of the 43 rated objectives in Modern Pathology, Paper II, Term I: <strong>30 MK</strong> (Must know), <strong>8 DK</strong> (Desirable to know) and <strong>5 NK</strong> (Nice to know). Infarction is also included in 9a, without a separate priority.</p>
+        <p><strong>Marks in the full Paper II:</strong> 10 + 5 + 5 + 5 + 5 = <strong>30 of 100</strong>. Marks are shared within each topic, not allotted to individual chapters or objectives. MCQ = one-mark multiple-choice question; SAQ = five-mark short-answer question. None of Topics 9–13 is listed for a ten-mark long answer. These weights are not a separate internal term-test marking scheme.</p>
         <div class="map-group"><h3>Topic 9 · Cellular responses to stress and injury · 10 marks</h3><p>MCQ and SAQ · Chapters 9a–9b</p><ul>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#foundations">9a · Define pathology and its branches; explain the basic terms used to describe disease.</a></li>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#responses">9a · Define cell injury and list cellular responses to injury.</a></li>
@@ -387,7 +484,7 @@
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#apoptosis">9a · Define apoptosis and contrast it with necrosis.</a></li>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="9b-cellular-adaptation.html#adaptations">9b · Define atrophy, hypertrophy, hyperplasia, metaplasia and dysplasia; give causes and morphology of each.</a></li>
           <li><abbr class="rank dk" title="Desirable to know">DK</abbr><a href="#free-radicals">9a · Discuss the role of free radicals in cell injury.</a></li>
-          <li><span class="rank">T2</span><a href="#infarction">9a · Infarction (listed in Table 2; no separate priority in Table 3).</a></li>
+          <li><span class="rank" aria-label="No separate priority">—</span><a href="#infarction">9a · Infarction (no separate priority).</a></li>
         </ul></div>
         <div class="map-group"><h3>Topic 10 · Inflammation and repair · 5 marks</h3><p>MCQ and SAQ · Chapters 10a–10d</p><ul>
           <li><abbr class="rank mk" title="Must know">MK</abbr><a href="10a-acute-inflammation.html#signs">10a · Define inflammation and explain its cardinal signs.</a></li>
@@ -430,17 +527,15 @@
           <li><abbr class="rank nk" title="Nice to know">NK</abbr><a href="13e-cancer-aetiology.html#cancer-causes">13e · Briefly describe the aetiology of cancer.</a></li>
         </ul></div>
       </details>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 9a under <strong>Cellular responses to stress and injury</strong>. Table 3, printed pp. 25–26: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>10 marks to all of Topic 9</strong>, not to each subtopic. No separate marks are specified for 9a. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="next" href="9b-cellular-adaptation.html"><small>Next · 9b →</small>Cellular adaptation</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hyperaemia and congestion: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 11a.">
-  <title>11a · Hyperaemia and congestion — Modern pathology</title>
+  <title>11a · Hyperaemia and congestion · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">Both mean more blood in a tissue. Ask whether more arterial blood is arriving or less venous blood is leaving.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 7 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 11: 5 marks</strong><span>Shared across 11a–11d · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">1 section</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -221,6 +281,8 @@
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-blood-flow">Increased inflow or impaired outflow?</h2>
         <p><strong>Hyperaemia</strong> is an active increase in blood flow caused by arteriolar dilatation. Exercising muscle and inflamed skin look red and feel warm because more oxygenated blood is arriving. <strong>Congestion</strong> is a passive increase in blood volume because venous blood cannot drain normally. A congested tissue may look blue-red as deoxygenated blood accumulates.</p>
+        <h3>Follow the vessel rather than the colour</h3>
+        <p>Imagine one capillary bed between an arteriole and a vein. During exercise, the arteriole opens and the vein can drain the extra inflow. The working tissue is red but well perfused: <strong>hyperaemia</strong>. Now keep the arteriole unchanged and obstruct the vein. Blood accumulates, venous pressure rises and the pressure difference driving fresh blood through the bed falls. The tissue can contain <strong>more blood but receive less usable oxygen</strong>. This is congestion. Both tissues look fuller; only the second requires an outflow problem.</p>
         <p>Congestion may be local, as downstream of a blocked vein, or widespread in heart failure. Raised venous pressure is transmitted back to capillaries and can cause oedema or small haemorrhages. With prolonged stasis, chronic hypoxia injures parenchymal cells. Macrophages ingest escaped red cells and store their iron as <strong>haemosiderin</strong>; repeated injury may produce fibrosis.</p>
         <h3>Chronic venous congestion: cause, gross appearance and microscopy</h3>
         <table><thead><tr><th scope="col">Organ and usual cause</th><th scope="col">Gross appearance</th><th scope="col">Microscopic explanation</th></tr></thead>
@@ -231,6 +293,27 @@
         </tbody></table>
         <h3>Connect the organ to the side of the circulation</h3>
         <p>Left-sided pump failure backs blood up into pulmonary veins and lungs. Right-sided pump failure raises systemic venous pressure and affects the liver. The splenic vein drains into the portal circulation, so resistance through a cirrhotic liver can produce splenic congestion even without primary heart disease. <strong>Congestion and oedema often coexist but are not the same:</strong> the former is blood in vessels; the latter is excess fluid outside them.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Illustrated guide</span><strong>Why congested liver has a mottled cut surface</strong></figcaption>
+          <div class="sketches">
+            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m75 5 48 18v44L75 85 27 67V23Z"/><circle cx="75" cy="5" r="3.5" fill="currentColor"/><circle cx="123" cy="23" r="3.5" fill="currentColor"/><circle cx="123" cy="67" r="3.5" fill="currentColor"/><circle cx="75" cy="85" r="3.5" fill="currentColor"/><circle cx="27" cy="67" r="3.5" fill="currentColor"/><circle cx="27" cy="23" r="3.5" fill="currentColor"/><circle cx="75" cy="45" r="6" fill="var(--paper)"/><path d="m39 30 22 10-3-7m3 7-8 1m58 20-21-10 4 8m-4-8 8 1"/></svg><b>Normal drainage</b><small>From portal tracts at the edges through sinusoids to the central vein (open circle).</small></div>
+            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m75 5 48 18v44L75 85 27 67V23Z"/><circle cx="75" cy="5" r="3.5" fill="currentColor"/><circle cx="123" cy="23" r="3.5" fill="currentColor"/><circle cx="123" cy="67" r="3.5" fill="currentColor"/><circle cx="75" cy="85" r="3.5" fill="currentColor"/><circle cx="27" cy="67" r="3.5" fill="currentColor"/><circle cx="27" cy="23" r="3.5" fill="currentColor"/><ellipse cx="75" cy="45" rx="28" ry="20" fill="var(--tint)" stroke-dasharray="3 2"/><path d="m53 33 15 8m32 15-15-7m-12-22 1 10m1 26v-10"/><circle cx="75" cy="45" r="6" fill="var(--paper)"/></svg><b>Venous back pressure</b><small>Blood pools around the central vein. The shaded central zone is most vulnerable to hypoxia.</small></div>
+          </div>
+          <p class="atlas-note">The six-sided outline represents a liver lobule. Congestion is greatest around the central vein, not at the portal tracts where oxygenated blood enters.</p>
+        </figure>
+        <h3>Explain the gross specimen from the microscopic lesion</h3>
+        <p>In the lung, acute venous congestion produces full septal capillaries and may force fluid into air spaces. Red cells may escape as well. Free red cells indicate haemorrhage, whereas iron-laden alveolar macrophages indicate that cells have had time to ingest and degrade blood. Septal fibrosis increases the distance across which oxygen must diffuse. Thus breathlessness can reflect both fluid in air spaces and a thickened exchange surface. Iron-containing macrophages support prior bleeding; they do not uniquely identify heart failure.</p>
+        <p>In the liver, the centrilobular zone normally receives blood last. At raised venous pressure the dark congested centres contrast with relatively pale periportal regions. This alternation, not diffuse fat alone, gives the <strong>nutmeg</strong> pattern. In the spleen, prolonged expansion of the red pulp and repeated small haemorrhages favour fibrosis. An enlarged congested spleen can sequester more blood cells than usual; falling peripheral counts can be a consequence, not proof of a primary marrow disease.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">Heavy lungs and a mottled liver</h2>
+        <p class="case-stem">A patient with long-standing pump failure has brown, firm lungs and a liver with dark centres alternating with pale rims. Another patient has an enlarged spleen and cirrhosis but no primary heart disease. Trace the back pressure in each organ.</p>
+        <ol class="case-reasoning">
+          <li><strong>Lung.</strong> Impaired left-sided emptying raises pulmonary venous pressure behind the left heart. Septal capillary distension, small haemorrhages and macrophage uptake of iron account for the brown colour; interstitial fibrosis adds firmness.</li>
+          <li><strong>Liver.</strong> Raised right-sided filling pressure is transmitted through hepatic veins to central veins and sinusoids. The least oxygenated centrilobular cells are injured first. One patient can have both pulmonary and systemic congestion, but the two organs have different drainage routes.</li>
+          <li><strong>Spleen.</strong> Splenic venous blood must pass through the portal circulation. Resistance in a cirrhotic liver can therefore produce congestive splenomegaly without left-sided heart failure. The unifying process is impaired drainage, not one disease of all three organs.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -238,18 +321,19 @@
         <details class="quiz"><summary><span class="qtype">Short answer · MK</span><span>Brown pigment is seen in alveolar macrophages in a patient with chronic left heart failure. Where did it come from?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>High pulmonary venous pressure distends septal capillaries. Red cells escape into alveoli; macrophages ingest them and store iron as haemosiderin. Repeated leakage and septal fibrosis together explain “brown induration”.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A congested organ contains more blood than usual. How can hypoxic injury still occur?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Volume is not flow. Venous back pressure slows replacement of deoxygenated blood with freshly oxygenated blood. Prolonged stagnation can injure the parenchyma even while vessels appear packed with red cells.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 11a under <strong>Haemodynamic disorders</strong>. Table 3, printed p. 27: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 11</strong>, not to each subtopic. No separate marks are specified for 11a. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="10d-regeneration-repair.html"><small>← Previous · 10d</small>Regeneration &amp; repair</a> <a rel="next" href="11b-oedema.html"><small>Next · 11b →</small>Oedema</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

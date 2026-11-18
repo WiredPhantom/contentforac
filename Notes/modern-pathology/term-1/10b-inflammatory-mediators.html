@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Inflammatory mediators and regulation: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 10b.">
-  <title>10b · Inflammatory mediators and regulation — Modern pathology</title>
+  <title>10b · Inflammatory mediators and regulation · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">Different signals open vessels, attract cells and cause pain. Just as important are the signals that bring the response to an end.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 4 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 10: 5 marks</strong><span>Shared across 10a–10d · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">2 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -222,6 +282,17 @@
         <p class="flag"><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</p>
         <h2 id="h-mediators">Which signal does what?</h2>
         <p>A <strong>mediator</strong> is a chemical signal that initiates, amplifies or limits part of the inflammatory response. Some are stored in cells for rapid release; others are made after activation. Plasma proteins such as complement circulate as precursors. A single mediator has several actions, and more than one mediator can produce the same sign.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Which part of the reaction needs explaining?</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">An injured focus releases signals</strong>
+            <ul class="branches">
+            <li><strong>An immediate leaky venule</strong><span>Preformed histamine from mast cells changes the vessel barrier quickly. This helps explain an early wheal.</span></li>
+            <li><strong>A cell travelling toward the focus</strong><span>Chemokines and C5a help direct leukocytes. C3b instead coats a target for recognition once a phagocyte arrives.</span></li>
+            <li><strong>A tender lesion and a fever</strong><span>Prostaglandins sensitise pain endings; PGE₂ in the brain contributes to a higher temperature set point. These are different sites of action.</span></li>
+            </ul>
+          </div>
+        </figure>
         <table><thead><tr><th scope="col">Mediator and typical source</th><th scope="col">Main action to remember</th><th scope="col">Link to a finding</th></tr></thead>
         <tbody>
           <tr><th scope="row">Histamine; particularly mast cells</th><td data-label="Main action to remember">Early vasodilatation and increased venular permeability.</td><td data-label="Link to a finding">Rapid swelling of tissue.</td></tr>
@@ -233,6 +304,11 @@
           <tr><th scope="row">Bradykinin; plasma kinin system</th><td data-label="Main action to remember">Increases permeability and causes pain.</td><td data-label="Link to a finding">A painful oedematous area.</td></tr>
           <tr><th scope="row">Nitric oxide; endothelium and macrophages</th><td data-label="Main action to remember">Relaxes vascular smooth muscle; in activated phagocytes it also contributes to defence.</td><td data-label="Link to a finding">Vasodilatation increases local blood flow.</td></tr>
         </tbody></table>
+        <h3>Where the signal comes from determines when it can act</h3>
+        <p>A <strong>cell-derived mediator</strong> may be stored ready to release, made from membrane lipids when the cell is stimulated, or newly synthesised as a protein. Histamine can act promptly because mast cells already contain it. Prostaglandins and leukotrienes are both made from arachidonic acid, a membrane-fatty-acid precursor, but they do not have interchangeable actions. For instance, some prostaglandins dilate vessels and sensitise pain fibres; leukotriene B₄ attracts neutrophils, while cysteinyl leukotrienes promote leak and bronchial smooth-muscle contraction.</p>
+        <p>A <strong>plasma-derived mediator</strong> may circulate as an inactive precursor. Cleavage of one component activates others in a cascade. In complement, C3a and C5a can promote mast-cell mediator release; C5a also attracts leukocytes. C3b binds to surfaces and facilitates phagocytosis. The terminal complement components can assemble a membrane attack complex. These are different tasks within one system: a molecule that labels a target need not be the one that recruits a cell to it.</p>
+        <h3>Distinguish a cytokine from the effect it produces</h3>
+        <p>Cytokines are small signalling proteins released by cells. TNF and IL-1 help activate local endothelium, making it better able to recruit leukocytes. IL-6 stimulates production of acute-phase proteins by the liver. Thus a high blood C-reactive protein level is a <strong>downstream liver response</strong>, not a measure of how much histamine is in the swollen skin. Similar clinical effects can have several mediators, and one mediator can act at more than one site.</p>
       </section>
       <section class="unit" id="regulation" aria-labelledby="h-regulation" data-row="10.3" data-priority="DK">
         <p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p>
@@ -244,6 +320,18 @@
           <li><strong>Shift to repair.</strong> IL-10 dampens inflammatory activation. TGF-β can restrain inflammation while promoting repair and collagen deposition. Where the scaffold and cells permit, tissue regenerates; extensive destruction instead leaves a scar.</li>
         </ol>
         <p class="takeaway"><strong>Resolution is an active process.</strong> It is more than the absence of redness. If the stimulus remains, macrophages and lymphocytes can sustain inflammation while fibrosis proceeds at the same site.</p>
+        <h3>The clean-up is part of the mechanism</h3>
+        <p>A macrophage that engulfs an intact apoptotic neutrophil clears potentially damaging contents without releasing them into tissue. As recruitment falls, drainage removes fluid and debris. Signals favouring repair can also stimulate collagen deposition. Where the original structure is destroyed, successful control of inflammation can therefore leave a firm scar. A scar does not mean that neutrophils are still arriving, and disappearance of redness does not guarantee regeneration of the lost tissue.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">The fever falls, but the ankle is still swollen</h2>
+        <p class="case-stem">After an inflammatory injury, prostaglandin production decreases. Pain and fever diminish, yet fluid is still present around the joint. Is that a contradiction?</p>
+        <ol class="case-reasoning">
+          <li><strong>Account for the improvement.</strong> Reduced sensitisation of local pain endings makes the area less tender. Less PGE₂ signalling at the hypothalamus permits the temperature set point to move back toward normal.</li>
+          <li><strong>Account for the swelling.</strong> Other mediators can still increase permeability. Protein and water already outside the vessels must also be cleared; they do not disappear the instant a signalling pathway slows.</li>
+          <li><strong>Test the inference.</strong> The change shows that two signs have improved. It does not show that the cause has disappeared, that all mediator pathways are inactive, or that the original tissue has regenerated.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -254,18 +342,19 @@
         <details class="quiz"><summary><span class="qtype">Short answer · DK</span><span>Why does inflammation often subside once the original injury has been cleared?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>New activation decreases, existing mediators decay, recruitment stops and macrophages clear apoptotic cells. Anti-inflammatory and pro-resolving signals favour restoration or repair; these are active changes in the tissue, not simply exhaustion of the white cells.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · DK</span><span>Why is engulfment of an intact apoptotic neutrophil more favourable for resolution than its rupture in the tissue?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Engulfment contains the granule contents and removes the spent cell without spilling damaging material. Rupture can extend injury and release signals that recruit further inflammatory cells.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 10b under <strong>Inflammation and repair</strong>. Table 3, printed p. 26: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 10</strong>, not to each subtopic. No separate marks are specified for 10b. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="10a-acute-inflammation.html"><small>← Previous · 10a</small>Acute inflammation</a> <a rel="next" href="10c-chronic-inflammation-tb.html"><small>Next · 10c →</small>Chronic inflammation &amp; TB</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

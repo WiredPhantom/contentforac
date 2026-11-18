@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="English study notes on bacterial toxins for NCISM II BUMS, Mahiyatul Amraz (UNIUG-MA), Paper I, Topic 5b.">
-  <title>5b · Bacterial toxins — Microbiology study notes</title>
+  <title>5b · Bacterial toxins · Microbiology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -89,7 +89,7 @@
     .meta span + span::before { content: "·"; margin-right: .7rem; }
     .meta .code { font: 600 .72rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: .035em; padding: .14rem .47rem; border-radius: .3rem; background: var(--tint); color: var(--accent); }
     .chapter { padding-top: 2.1rem; }
-    .chapter + .chapter, .source { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+    .chapter + .chapter, .reader-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; }
     .sec-label { margin: 0 0 .42rem; }
     h2 { font-size: clamp(1.52rem, 2.3vw, 1.91rem); font-weight: 650; letter-spacing: -.035em; margin: 0 0 .9rem; }
     h3 { margin: 1.55rem 0 .48rem; font-size: 1.2rem; font-weight: 650; letter-spacing: -.018em; }
@@ -127,12 +127,14 @@
     .coverage summary { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: 1.05rem; font-weight: 650; }
     .coverage summary small { color: var(--muted); font-size: .8rem; font-weight: 450; margin-left: auto; }
     .coverage summary .chevron { margin-left: 0; }
+    .micro-weight { color:var(--muted); font-size:.84rem; margin:.45rem 0; }
+    .micro-weight strong { color:var(--accent); }
+    .profile h4 { font-size:1.04rem; margin:1rem 0 .45rem; }
     .legend { display: flex; flex-wrap: wrap; gap: .35rem .95rem; font-size: .84rem; }
     .legend > span { white-space: nowrap; }
     .objective-list { padding: 0; margin: .8rem 0 0; list-style: none; }
     .objective-list > li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .7rem; border-top: 1px solid var(--line); margin: 0; padding: .42rem 0; font-size: .94rem; }
     .objective-list .organism-links { display: flex; flex-wrap: wrap; gap: .15rem .85rem; margin: .2rem 0; font-size: .85rem; }
-    .map-source { margin-bottom: 0; color: var(--muted); font-size: .83rem; }
     .profile-facts { margin: .75rem 0 0; }
     .profile-facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem; border-top: 1px solid var(--line); padding: .55rem 0; }
     .profile-facts dt { font-weight: 650; font-size: .94rem; }
@@ -149,8 +151,7 @@
     .recall > summary:hover { color: var(--accent); }
     .q-type { flex: none; font-size: .67rem; }
     .answer { margin: 0 .2rem 1rem; }
-    .source { padding-top: 1.4rem; font-size: .89rem; color: var(--muted); }
-    .source h2 { font-size: 1.13rem; color: var(--ink); }
+    .reader-footer { padding-top: 1.4rem; font-size: .89rem; color: var(--muted); }
     .back { display: inline-block; margin-top: .5rem; }
     @media (max-width: 52rem) {
       :root { --bar: 3.25rem; --anchor: calc(var(--bar) + 3.5rem); }
@@ -207,6 +208,66 @@
       details::details-content { display: block; content-visibility: visible; }
       p { orphans: 3; widows: 3; }
     }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
+    }
   </style>
 </head>
 <body>
@@ -220,10 +281,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Microbiology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -257,13 +318,25 @@
         <h1>Bacterial toxins</h1>
         <p class="lead">Compare a protein made by a bacterium with a component of its outer membrane. The difference explains why the two kinds of toxin have different effects.</p>
         <p class="meta"><span class="code">UNIUG-MA</span><span>II BUMS · Paper I</span><span>Term II</span><span>Chapter 2 of 5</span></p>
+        <p class="micro-weight"><strong>Topic 5: 15 marks</strong> shared across 5a–5e · MCQ and SAQ</p>
         <p class="legend"><span><abbr class="rank mk" title="Must know">MK</abbr> Must know</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
 
       <section class="chapter" id="toxins" aria-labelledby="h-toxins">
         <p class="sec-label"><abbr class="rank mk" title="Must know">MK</abbr> Topic 5b</p>
         <h2 id="h-toxins">Exotoxin and endotoxin</h2>
         <p>A bacterial toxin is a substance that can injure the host. The distinction is not simply “outside” versus “inside”. An <strong>exotoxin is a protein</strong>; <strong>endotoxin is part of the outer membrane</strong> of Gram-negative bacteria. It occurs in lipopolysaccharide (<strong>LPS</strong>) or the shorter lipooligosaccharide (<strong>LOS</strong>).</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Explain the illness from the host response</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">What does the term identify?</strong>
+            <ul class="branches">
+            <li><strong>Exotoxin</strong><span>A bacterial protein with a biological effect. Symptoms can reflect an affected function even without bacteria invading the symptomatic tissue.</span></li>
+            <li><strong>Endotoxin</strong><span>A component of a Gram-negative outer membrane. Recognition by innate immunity can trigger a widespread inflammatory and circulatory response.</span></li>
+            </ul>
+          </div>
+        </figure>
         <table class="comparison" aria-label="Differences between exotoxins and endotoxin">
           <thead><tr><th scope="col">Compare</th><th scope="col">Exotoxin</th><th scope="col">Endotoxin</th></tr></thead>
           <tbody>
@@ -277,32 +350,49 @@
         </table>
         <h3 id="lipid-a">O antigen and lipid A are not the same</h3>
         <p>An <strong>antigen</strong> is something the immune system recognises; an <strong>antibody</strong> is a protein the immune system makes that binds a particular antigen. In LPS, the <strong>O antigen</strong> helps distinguish bacterial groups; <strong>lipid A</strong> accounts for endotoxin activity. These are different parts of the same molecule.</p>
+        <h3>A molecule, an organism in blood and sepsis are not synonyms</h3>
+        <p><strong>Bacteraemia</strong> means bacteria are present in the bloodstream. <strong>Toxaemia</strong> refers to circulating toxin. Neither word alone tells you whether the patient's organs are failing. <strong>Sepsis</strong> is life-threatening organ dysfunction from a dysregulated host response to infection. It can occur in infections other than Gram-negative ones. Fever or hypotension is not a bedside test for endotoxin, and a negative blood culture does not settle every question about sepsis. The terms tell you what is present, or what the host is experiencing, at different levels.</p>
+        <p>With systemic inflammation, immune signals can raise the temperature set point, dilate vessels and make the microvascular barrier leak. These host effects link one stimulus to fever, falling effective circulating volume and eventually inadequate delivery of oxygen to tissues. Activation of coagulation can further impair microvascular flow. This route to damage is different from a protein producing a relatively specific disturbance of function. For example, painful muscle spasms in tetanus reflect abnormal control of contraction; the muscle findings do not mean that organisms must be growing in every affected muscle.</p>
+        <h3>Recognition, neutralisation and memory</h3>
+        <p>An antibody may bind an antigen without necessarily preventing every biological effect. <strong>Neutralisation</strong> means the binding prevents a harmful action. A toxoid vaccine presents an antigen in a non-toxic form so the patient develops their own response and memory. <strong>Passive antibody</strong> is antibody provided to the recipient: protection can begin without waiting for the recipient to make it, but the transferred antibody itself does not create lasting immune memory. These distinctions explain why “recognised”, “neutralised” and “immunised” describe different events.</p>
+        <p>The outer O-antigen part of LPS and its lipid A portion also answer different questions. The first can help distinguish immune recognition of different surface patterns; the second is responsible for endotoxin activity. An antibody response to one antigen is not equivalent to immunity to every Gram-negative infection. Similarly, protection directed against a toxin is not automatically proof that an organism can never be carried at a body site.</p>
       </section>
 
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">A systemic reaction does not name a toxin</h2>
+        <p class="case-stem">One question describes a Gram-negative infection accompanied by fever, low blood pressure and organ dysfunction. Another describes protection against tetanus symptoms after toxoid immunisation. Both mention an immune response. Why are the responses not equivalent?</p>
+        <ol class="case-reasoning">
+          <li><strong>Explain the first pattern.</strong> Innate recognition of bacterial material, including endotoxin, can help trigger inflammatory signals. Dilated and leaky vessels and impaired microcirculation help explain the organ dysfunction. This pattern is not specific enough to infer an organism or a molecule from a fever alone.</li>
+          <li><strong>Explain the vaccination example.</strong> The vaccine elicits adaptive memory to a protein antigen. On later exposure, specific antibodies can neutralise toxin. That is distinct from the broad inflammatory response triggered by recognition of a membrane component.</li>
+          <li><strong>Reject the shortcut.</strong> “Gram-negative” does not mean that endotoxin explains every symptom, and “protein” does not mean every bacterial protein is a toxin. Name the substance, the relevant host response and the clinical consequence separately.</li>
+        </ol>
+      </section>
       <section class="chapter" id="recall" aria-labelledby="h-recall">
         <p class="sec-label">Revision</p>
         <h2 id="h-recall">Check your recall</h2>
-        <p>Try answering before opening the explanation. The label is the syllabus priority of the learning objective, not a predicted exam question.</p>
+        <p>Try answering before opening the explanation. MK, DK and NK indicate study priority, not a predicted exam question.</p>
         <details class="recall">
           <summary><span class="q-type">MCQ<br><abbr class="rank mk" title="Must know">MK</abbr></span><span>Which has endotoxin activity: the O antigen, lipid A or a capsular antigen?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
           <p class="answer"><strong>Lipid A.</strong> It is the inflammatory part of LPS or LOS. O antigen is the variable sugar portion of LPS; a capsule is a separate outer covering.</p>
         </details>
+        <details class="recall"><summary><span class="q-type">Recall<br><abbr class="rank mk" title="Must know">MK</abbr></span><span>Does sepsis in a patient with a Gram-positive infection contradict the distinction between exotoxin and endotoxin?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="answer">No. Endotoxin is a particular component of Gram-negative outer membranes; sepsis describes organ dysfunction due to an abnormal host response to infection. Sepsis does not require that one component or a particular Gram-stain group.</p>
+        </details>
       </section>
 
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper I. This chapter covers Topic 5b. Table 2 lists the content (printed p. 9); Table 3 assigns MK/DK/NK to the theory objectives (printed p. 20).</p>
-        <p>The 15-mark allocation in Table 6F is for Topic 5 as a whole, not for each chapter. See the <a href="5a-classification.html#coverage">full syllabus map and exam scope in 5a</a>.</p>
-        <p><strong>Further reading listed in the syllabus:</strong> C. P. Baveja, <cite>Textbook of Microbiology</cite> (Arya Publications).</p>
-        <a class="back" href="#notes">Back to the beginning ↑</a>
+      <footer class="reader-footer">
+        <p class="back"><a href="5a-classification.html#coverage">Topic 5 study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="chapter-links" aria-label="Previous and next chapters">
           <a rel="prev" href="5a-classification.html"><small>← Previous · 5a</small>Classification</a>
           <a rel="next" href="5c-gram-positive-acid-fast.html"><small>Next · 5c →</small>Gram-positive &amp; acid-fast</a>
         </nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -331,7 +421,7 @@
     outline.addEventListener('click', event => {
       if (compact.matches && event.target.closest('a')) outline.open = false;
     });
-    // Include the syllabus map and every answer in print, then restore the reading view.
+    // Include the study map and every answer in print, then restore the reading view.
     let openedForPrint = [];
     addEventListener('beforeprint', () => {
       document.querySelectorAll('.recall:not([open]), .coverage:not([open])').forEach(item => { openedForPrint.push(item); item.open = true; });
