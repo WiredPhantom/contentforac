@@ -51,4 +51,24 @@ class RevisionTests(unittest.TestCase):
         self.assertFalse(self.page.select('script[src],link[rel=stylesheet]'))
         self.assertEqual(len({a['id'] for a in self.page.select('article')}), 234)
 
+    def test_responsive_study_layout(self):
+        self.assertEqual(len(self.page.select('.study-main article')), 234)
+        self.assertEqual(len(self.page.select('.workspace > .sidebar')), 1)
+        toggle = self.page.select_one('#index-toggle')
+        self.assertEqual(toggle['aria-controls'], 'medicine-nav')
+        self.assertEqual(toggle['aria-expanded'], 'false')
+        self.assertEqual(self.page.select_one('#medicine-nav')['tabindex'], '0')
+        self.assertIsNotNone(self.page.select_one('.reading-progress #reading-fill'))
+        self.assertIsNotNone(self.page.select_one('#to-top[aria-label]'))
+        css = self.page.style.string
+        for rule in ['max-width:1150px', 'max-width:850px', 'max-width:600px',
+                     'prefers-reduced-motion', 'overflow-y:scroll', 'scrollbar-color']:
+            self.assertIn(rule, css)
+
+    def test_field_visual_semantics(self):
+        for article in self.page.select('article'):
+            self.assertIsNotNone(article.select_one('.field.dose'))
+            self.assertIsNotNone(article.select_one('.field.harm'))
+        self.assertIsNotNone(self.page.select_one('details.notice > summary'))
+
 if __name__ == '__main__': unittest.main()

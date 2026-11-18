@@ -30,7 +30,7 @@ def main():
                     value += ' — تین نام دستیاب نہیں'
                 if key == 'compounds' and len(values) < 2:
                     value += ' — دو نام دستیاب نہیں'
-                content += f'<div class="field {cls} {"missing" if not values else ""}"><dt>{esc(label)}</dt><dd dir="auto">{esc(value)}</dd></div>'
+                content += f'<div class="field {cls} {key} {"missing" if not values else ""}"><dt>{esc(label)}</dt><dd dir="auto">{esc(value)}</dd></div>'
             content += '</dl></div>'
             content += f'<footer><a href="{esc(quote(m["source"]))}">اصل تفصیلی نوٹ ↗</a><button class="reveal" aria-expanded="true">جواب چھپائیں</button></footer></article>'
         content += '</div></section>'

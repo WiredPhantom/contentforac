@@ -36,3 +36,11 @@ git diff --check
 ```
 
 `revision-data.json` is the reproducible source-derived data artifact; the HTML is generated from it and `scripts/mufradat_revision_template.html`. Make extraction fixes in the builder, not just in generated HTML. A future hand-curation layer should preserve source evidence and flag disagreements rather than silently replace the source.
+
+## Responsive study-layout refresh
+
+The companion now uses a colour-coded section palette, a lighter study-dashboard header, stronger card hierarchy and separate dose/hazard emphasis. A sticky, independently scrollable medicine index lets students jump directly to any of the 234 cards without changing source order. The index follows the current search/section/bookmark filter; it collapses behind a toggle on tablet/phone widths. A top scroll-progress indicator and back-to-top button supplement the styled native page scrollbar (native scrollbar visibility can still depend on device/OS settings).
+
+Layout breakpoints: wide-screen two-column cards with sidebar; narrower laptop single-column cards with sidebar (1150px); tablet collapsible index and two-column cards (850px); phone one-column cards (600px). Controls wrap and section tabs scroll horizontally. Reduced-motion preferences, keyboard focus, a skip link, touch-sized controls and print styling are preserved. The study notice is now expandable, without removing its content.
+
+Validation for the refresh: seven Python revision tests and the ten existing image tests pass; JavaScript syntax and DOM-level checks cover generated index links, mobile index toggling, search, bookmarks, hide/reveal, section filters and quick mode. A full Chromium viewport/screenshot check was attempted but could not run because the sandbox lacks `libnspr4.so`; real-device visual verification is still recommended. No medicine data or detailed source notes were changed by this visual refresh.
