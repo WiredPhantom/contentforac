@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Oedema: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 11b.">
-  <title>11b · Oedema — Modern pathology</title>
+  <title>11b · Oedema · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">Why does heart failure often cause ankle swelling, while severe protein loss in urine may cause widespread puffiness? Trace where fluid moves and what normally keeps it there.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 8 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 11: 5 marks</strong><span>Shared across 11a–11d · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">6 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -231,11 +291,25 @@
           <li><strong>Non-inflammatory:</strong> commonly due to altered hydrostatic or plasma oncotic pressure. <strong>Inflammatory:</strong> endothelial permeability increases and protein escapes. Lymphatic obstruction is another mechanism and may also produce protein-rich fluid.</li>
           <li><strong>Distribution gives a clue, not a diagnosis.</strong> Dependent swelling collects at ankles when upright or at the sacrum when recumbent. Many forms pit under pressure; longstanding lymphoedema can become firm and non-pitting. Lung oedema interferes with gas exchange; brain oedema is dangerous inside a rigid skull.</li>
         </ul>
+        <h3>Interpret a pit, not just a swollen limb</h3>
+        <p>Pressure from a finger displaces mobile interstitial fluid. After it is released, a temporary depression remains until fluid refills that space. This explains why <strong>pitting is a physical sign, not a cause</strong>: it can occur in heart failure and protein-losing states alike. Chronically obstructed lymphatics permit protein and connective tissue to accumulate; the limb can become firm and less easily pitted. Early lymphoedema may still pit. A unilateral swollen limb suggests a local disturbance but does not identify which vessel or tissue is affected.</p>
       </section>
       <section class="unit" id="fluid-shifts" aria-labelledby="h-fluid-shifts" data-row="11.3" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-fluid-shifts">Five ways to accumulate fluid</h2>
         <p>Normally, capillary hydrostatic pressure favours outward filtration, plasma proteins (especially albumin) oppose excessive filtration, and lymphatics return excess water and protein to the circulation. Oedema occurs when filtration persistently exceeds lymphatic return.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Fluid leaves faster than it returns</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">Where is the imbalance?</strong>
+            <ul class="branches">
+            <li><strong>Pressure inside the capillary rises</strong><span>Fluid is pushed across a relatively intact barrier. Think of raised venous pressure in a dependent ankle.</span></li>
+            <li><strong>Plasma holds less water</strong><span>Loss of albumin lowers the protein-related pull opposing filtration. Think of heavy urinary protein loss.</span></li>
+            <li><strong>The barrier leaks protein</strong><span>The interstitium gains protein as well as water. Think of an inflamed or injured microvessel.</span></li>
+            <li><strong>The return route is blocked</strong><span>Lymph normally carries excess water and protein back. After node removal an otherwise normal capillary can still drain into a swollen limb.</span></li>
+            </ul>
+          </div>
+        </figure>
         <table><thead><tr><th scope="col">Mechanism</th><th scope="col">Direction of change</th><th scope="col">Example</th></tr></thead>
         <tbody>
           <tr><th scope="row">Increased hydrostatic pressure</th><td data-label="Direction of change">More fluid is pushed out of capillaries.</td><td data-label="Example">Heart failure or local venous obstruction.</td></tr>
@@ -256,23 +330,39 @@
           <tr><th scope="row">Common example</th><td data-label="Transudate">Pleural fluid in uncomplicated heart failure.</td><td data-label="Exudate">Pleural fluid associated with pneumonia.</td></tr>
         </tbody></table>
         <p>These are mechanistic patterns, not diagnoses made by colour alone. Interpretation of a pleural fluid report may use paired fluid and blood protein and LDH results. Do not apply a single numerical threshold to every type of body fluid.</p>
+        <h3>A worked pleural-fluid calculation</h3>
+        <p>Light’s criteria compare <strong>pleural fluid</strong> with serum. A pleural effusion meets exudate criteria if <strong>any one</strong> is present: fluid-to-serum protein ratio greater than 0.5; fluid-to-serum LDH ratio greater than 0.6; or fluid LDH greater than two-thirds the laboratory’s upper limit of normal serum LDH. For a ratio, compare like units. The third criterion uses the laboratory limit, not the patient’s measured serum value. These criteria were designed for pleural effusions, not abdominal or cerebral oedema.</p>
+        <p>Suppose pleural protein is 3.6 g/dL and serum protein 6.0 g/dL. The ratio is 3.6 ÷ 6.0 = <strong>0.60</strong>, which meets the protein criterion even without the two LDH results. This classifies the fluid as an exudate; it does not distinguish pneumonia from malignancy or another local cause. Treatment such as diuresis can concentrate a cardiac effusion, making it meet an exudate criterion. A laboratory classification and the mechanism most likely in the individual are related questions, not identical ones.</p>
       </section>
       <section class="unit" id="cardiac" aria-labelledby="h-cardiac" data-row="11.6" data-priority="DK">
         <p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p>
         <h2 id="h-cardiac">Cardiac oedema: back pressure plus retention</h2>
         <p>In right-sided or biventricular failure, raised systemic venous pressure increases capillary hydrostatic pressure. Fluid accumulates in dependent tissues. Left-sided failure predominantly raises pulmonary venous pressure, driving fluid into lung interstitium and sometimes alveoli.</p>
         <p>Reduced effective forward flow can lower renal perfusion. Activation of the <strong>renin–angiotensin–aldosterone system (RAAS)</strong> promotes sodium retention; water follows, and antidiuretic hormone may add water retention. This attempted compensation increases venous filling and worsens congestion. Total body fluid can be excessive even when the kidneys sense inadequate effective circulation.</p>
+        <h3>Why gravity and kidney responses matter</h3>
+        <p>Raised systemic venous pressure is transmitted most strongly to dependent capillary beds, so posture changes where fluid accumulates. A person confined to bed may have sacral rather than ankle oedema. The kidney responds to the circulation effectively reaching it, not to how tight the patient’s shoes feel. Conserving sodium expands extracellular volume but does not repair the pump; much of the added water can again filter into tissue.</p>
       </section>
       <section class="unit" id="renal" aria-labelledby="h-renal" data-row="11.7" data-priority="DK">
         <p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p>
         <h2 id="h-renal">Renal oedema: two routes to swelling</h2>
         <p><strong>Nephrotic pattern:</strong> substantial urinary protein loss lowers plasma albumin and plasma oncotic pressure. Fluid shifts into tissues; reduced effective arterial filling can stimulate retention. In some patients, primary renal sodium retention also contributes. Loose tissue around the eyes may swell prominently, and oedema can become generalised.</p>
         <p><strong>Nephritic disease or impaired renal filtration:</strong> reduced excretion of sodium and water expands blood volume and raises hydrostatic pressure. Oedema may occur with hypertension even without enough albumin loss to explain it. The distinction is protein loss versus impaired salt and water handling; both mechanisms can coexist.</p>
+        <p>Oedema around the eyes is especially visible because the connective tissue is loose. It does not by itself prove a nephrotic cause. Look for heavy protein loss and low plasma albumin to support reduced oncotic pressure; reduced filtration with retained salt, hypertension and a less marked fall in albumin points to volume expansion instead. The findings may overlap in one renal disorder.</p>
       </section>
       <section class="unit" id="cirrhosis" aria-labelledby="h-cirrhosis" data-row="11.5" data-priority="NK">
         <p class="flag"><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</p>
         <h2 id="h-cirrhosis">Cirrhosis: why fluid collects in the abdomen</h2>
         <p>Fibrosis and nodules increase resistance to portal flow. Raised sinusoidal and portal pressure and increased hepatic lymph formation favour fluid accumulation in the peritoneal cavity. Reduced albumin synthesis lowers plasma oncotic pressure. Splanchnic vasodilatation reduces effective arterial filling despite abundant total body fluid; RAAS and other retention signals conserve more sodium and water. Together these changes produce <strong>ascites</strong>, often with peripheral oedema. Portal hypertension alone is not the whole explanation.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">Three patients, one pair of swollen ankles in each</h2>
+        <p class="case-stem">Patient A has distended neck veins and dependent swelling. Patient B has heavy proteinuria and low plasma albumin. Patient C has cirrhosis, a distended abdomen and relatively little effective arterial filling. Why would the word “retention” alone be an incomplete answer?</p>
+        <ol class="case-reasoning">
+          <li><strong>Start with the pressure in A.</strong> High systemic venous pressure pushes fluid into dependent tissues. Renal retention can amplify the oedema but does not identify its initiating cause: back pressure from the failing circulation.</li>
+          <li><strong>Locate the lost protein in B.</strong> Albumin is lost into urine. Reduced plasma oncotic pressure makes it easier for fluid to leave capillaries; renal sodium retention can contribute as well. Protein is not leaking through every swollen ankle capillary because of inflammation.</li>
+          <li><strong>Combine the mechanisms in C.</strong> Portal hypertension and excess hepatic lymph favour ascites; reduced albumin synthesis and renal sodium retention add to the fluid gain. Splanchnic vasodilatation can leave the arterial circulation effectively underfilled despite an expanded total body fluid volume.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -283,18 +373,19 @@
         <details class="quiz"><summary><span class="qtype">Recall · DK</span><span>Why can a patient with nephrotic oedema be swollen even when the effective circulating volume is low?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>Loss of albumin in urine lowers plasma oncotic pressure, favouring movement of fluid into tissues. The kidney can retain more sodium and water in response to underfilling, adding to the swelling. Some nephrotic patients also retain sodium primarily in the kidney.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>After axillary node removal, only the arm on that side becomes swollen. Why need neither heart failure nor low albumin be present?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>The local return route for interstitial water and protein is reduced. Normal filtration can exceed the limited drainage of that arm while systemic pressure and plasma proteins remain normal.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 11b under <strong>Haemodynamic disorders</strong>. Table 3, printed p. 27: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 11</strong>, not to each subtopic. No separate marks are specified for 11b. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="11a-hyperaemia-congestion.html"><small>← Previous · 11a</small>Hyperaemia &amp; congestion</a> <a rel="next" href="11c-thrombosis-embolism.html"><small>Next · 11c →</small>Thrombosis &amp; embolism</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

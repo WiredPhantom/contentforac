@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Acute inflammation: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 10a.">
-  <title>10a · Acute inflammation — Modern pathology</title>
+  <title>10a · Acute inflammation · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">A red, warm, swollen wound can be explained by changes in small vessels and by the arrival of white blood cells. The same response also has effects beyond the wound.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 3 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 10: 5 marks</strong><span>Shared across 10a–10d · MCQ and SAQ</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">3 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -231,6 +291,8 @@
           <tr><th scope="row">Pain (dolor)</th><td data-label="Main explanation">Bradykinin and prostaglandins stimulate or sensitise pain fibres; swelling can add pressure.</td></tr>
           <tr><th scope="row">Loss of function (functio laesa)</th><td data-label="Main explanation">Pain limits movement; swelling and tissue injury may impair the organ itself.</td></tr>
         </tbody></table>
+        <h3>Local warmth is not the same process as fever</h3>
+        <p>Touch an inflamed patch of skin and compare it with nearby skin. It is warm because dilated vessels are carrying more blood through that patch; the rest of the body need not be warmer. During fever the brain raises the regulated temperature of the whole body. A person can therefore have a hot, red joint without fever, or feel cold and shiver while the core temperature is rising. Both findings can result from the same injury without sharing a mechanism.</p>
       </section>
       <section class="unit" id="events" aria-labelledby="h-events" data-row="10.2" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
@@ -243,6 +305,9 @@
           <li><strong>Phagocytosis:</strong> recognition is aided by opsonins such as IgG or C3b. The particle is engulfed, then degraded inside the cell. Released leukocyte products can also injure nearby host tissue.</li>
         </ul>
         <p>Neutrophils usually predominate early; monocytes/macrophages become more prominent later. This is a typical sequence, not a clock that identifies the cause. Some viral and immune reactions are rich in lymphocytes instead.</p>
+        <h3>Follow fluid and cells separately</h3>
+        <p>An arteriole controls the <strong>amount of blood arriving</strong>. A postcapillary venule is an important site where the <strong>barrier to protein and cells changes</strong>. The endothelium is the thin cell lining of a vessel; opening gaps allows proteins normally retained in the plasma to enter tissue. Water follows, so tissue fluid can accumulate even though more blood is flowing through the area. The protein-rich exudate differs from the relatively protein-poor fluid forced across an intact barrier by high venous pressure.</p>
+        <p>After adhesion, a neutrophil must still find the focus. Chemical cues guide it through tissue. A coating of antibody or complement on debris then makes the debris easier to recognise; this coating is an <strong>opsonin</strong>, not a direction signal. Engulfed material is enclosed in a vesicle that fuses with an enzyme-containing lysosome. Containing the reaction inside the cell limits damage. When these products reach the surrounding tissue instead, an otherwise protective response can deepen the injury.</p>
       </section>
       <section class="unit" id="patterns" aria-labelledby="h-patterns" data-row="10.4" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
@@ -258,6 +323,30 @@
         <h3>Beyond the local lesion</h3>
         <p>Fever results when cytokines promote prostaglandin E₂ signalling in the hypothalamus and the temperature set point rises. The liver produces acute-phase proteins such as C-reactive protein and fibrinogen; increased fibrinogen can raise the erythrocyte sedimentation rate (ESR). Leukocytosis, malaise and loss of appetite can accompany the reaction. Neutrophilia is common in bacterial illness, but a white cell count alone does not diagnose infection.</p>
         <p>Possible outcomes are <strong>resolution</strong> with restoration of normal tissue, an abscess, <strong>organisation and repair by fibrosis</strong>, or progression to chronic inflammation if the stimulus persists. A widespread, poorly regulated response can impair circulation and organ function rather than protect the patient.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>After the first influx of neutrophils</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">Acute tissue injury</strong>
+            <ul class="branches">
+            <li><strong>Both the cause and the exudate are removed</strong><span>Surviving cells can restore an intact scaffold. Resolution means a return toward normal structure and function.</span></li>
+            <li><strong>A space fills with pus</strong><span>Neutrophils and liquid dead tissue collect in a cavity: an abscess. Destruction of the scaffold often leaves a scar after clearance.</span></li>
+            <li><strong>Fibrin or dead tissue persists</strong><span>Capillaries and fibroblasts grow into the material. Organisation replaces it with connective tissue; on a serosal surface this may leave an adhesion.</span></li>
+            <li><strong>The stimulus is not cleared</strong><span>Macrophages, lymphocytes, tissue destruction and repair can continue together. This is chronic inflammation, not simply a larger acute exudate.</span></li>
+            </ul>
+          </div>
+        </figure>
+        <h3>Reading “acute” on a biopsy report</h3>
+        <p>Look for dilated vessels, extravascular fluid and neutrophils. The word describes a <strong>pattern</strong>, not a precise date of onset or a particular organism. In an old ulcer, surface neutrophils can lie over deeper macrophages and scar. The correct description is acute inflammation on a chronic lesion; the two are not mutually exclusive. Similarly, fibrin on the heart surface means plasma fibrinogen escaped and polymerised there, not that a thrombus formed inside a vessel.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">A rough coat on a normally slippery heart</h2>
+        <p class="case-stem">Two pericardial surfaces are covered by a shaggy layer of fibrin. There is no cavity of pus. Explain how this layer forms and why the same early finding can have two different endings.</p>
+        <ol class="case-reasoning">
+          <li><strong>Locate the exudate.</strong> Pericardium is a serosal surface outside the vessels. Increased vascular permeability has allowed fibrinogen, a large plasma protein, to escape. Its conversion to fibrin explains the rough surface and friction between the layers.</li>
+          <li><strong>Name the pattern.</strong> This is fibrinous inflammation. It is neither serous fluid alone nor suppurative inflammation: those labels depend on the composition and architecture, not simply on the amount of swelling.</li>
+          <li><strong>Predict the alternatives.</strong> If fibrin is broken down and cleared and the surface repairs, the layers can slide freely again. If capillaries and fibroblasts grow into persistent fibrin, collagen may bind the layers together. An adhesion represents organised repair, not continuing free exudation.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -265,18 +354,19 @@
         <details class="quiz"><summary><span class="qtype">Short answer · MK</span><span>Explain redness and swelling in an inflamed joint. Why might the same person also have a raised CRP?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p>Redness reflects increased arterial inflow. Swelling reflects leakage of protein-rich fluid from permeable microvessels. CRP is an acute-phase protein produced by the liver in response to signals such as IL-6: it is a systemic effect rather than fluid leaking from the joint.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A venule leaks protein before many leukocytes reach the injury. Is the swelling evidence that neutrophils have already phagocytosed debris?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>No. Plasma leakage is a vascular event. Rolling, adhesion, transmigration and movement through tissue are still required before an arriving neutrophil can recognise and engulf debris at that focus.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 10a under <strong>Inflammation and repair</strong>. Table 3, printed p. 26: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 10</strong>, not to each subtopic. No separate marks are specified for 10a. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="9b-cellular-adaptation.html"><small>← Previous · 9b</small>Cellular adaptation</a> <a rel="next" href="10b-inflammatory-mediators.html"><small>Next · 10b →</small>Mediators &amp; regulation</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

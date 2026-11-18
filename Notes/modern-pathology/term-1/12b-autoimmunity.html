@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Autoimmune diseases: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 12b.">
-  <title>12b · Autoimmune diseases — Modern pathology</title>
+  <title>12b · Autoimmune diseases · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">Self-reactive cells do not always cause disease. Start with the safeguards that normally restrain them, then compare the tissue changes in lupus and rheumatoid arthritis.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 12 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 12: 5 marks</strong><span>Shared across 12a–12c · MCQ only</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">3 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -223,6 +283,14 @@
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-tolerance">When self-tolerance fails</h2>
         <p><strong>Autoimmunity</strong> is an immune response directed against self. It becomes an autoimmune disease when it causes clinically significant dysfunction or tissue injury. A low-level autoantibody in isolation does not establish disease.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Process map</span><strong>How self-recognition can become disease</strong></figcaption>
+          <ol class="flow-list">
+            <li><strong>Self-reactive cells arise</strong><span>Diversity creates some lymphocytes that recognise normal tissues. Their mere existence does not establish disease.</span></li>
+            <li><strong>Checkpoints fail</strong><span>Central selection and peripheral restraint normally limit these cells. Failure at several points can permit an active response.</span></li>
+            <li><strong>The target determines the lesion</strong><span>Antibody, immune complexes or T cells injure particular tissues. A receptor disorder and an erosive arthritis need not look alike.</span></li>
+          </ol>
+        </figure>
         <ul>
           <li><strong>Central tolerance:</strong> developing lymphocytes that strongly recognise self are normally removed or modified in the thymus (T cells) or bone marrow (B cells). Some self-reactive B cells can change their receptor.</li>
           <li><strong>Peripheral tolerance:</strong> escaped self-reactive cells may be inactivated when antigen recognition lacks the necessary co-stimulation, restrained by regulatory T cells, or eliminated. These mechanisms keep self-recognition from becoming tissue damage.</li>
@@ -233,6 +301,8 @@
           <tr><th scope="row">Organ-specific</th><td data-label="Examples">Type 1 diabetes, Hashimoto thyroiditis, Graves disease, myasthenia gravis.</td><td data-label="Clinical principle">The dominant response is directed at particular cells or receptors. It may destroy tissue, stimulate function or block it.</td></tr>
           <tr><th scope="row">Systemic</th><td data-label="Examples">Systemic lupus erythematosus (SLE), rheumatoid arthritis (RA), systemic sclerosis and Sjögren disease.</td><td data-label="Clinical principle">Multiple organs can be involved even when one presentation, such as arthritis, dominates.</td></tr>
         </tbody></table>
+        <h3>A brake on activation is not the same as absence of recognition</h3>
+        <p>A T cell may recognise a self peptide without receiving the additional signal needed to become fully active. The resulting unresponsive state is called <strong>anergy</strong>. Regulatory T cells can actively suppress inappropriate responses. Deletion, anergy and suppression therefore describe three different outcomes: the cell is removed, remains present but unresponsive, or is actively restrained. Inflammation can change which antigens are exposed and the signals that accompany their recognition. Inherited susceptibility increases risk but generally does not determine which individual will become ill.</p>
       </section>
       <section class="unit" id="lupus" aria-labelledby="h-lupus" data-row="12.3" data-priority="NK">
         <p class="flag"><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</p>
@@ -240,6 +310,9 @@
         <p><strong>Aetiopathogenesis.</strong> In a genetically susceptible person, factors including ultraviolet exposure may increase the supply of nuclear antigens from injured cells. Defective clearance and loss of immune tolerance allow antinuclear antibodies to develop. Immune complexes and complement activation injure vessels, skin, joints and renal glomeruli. Antibodies against blood cells can also cause cytopenias; lupus is not exclusively a type III process.</p>
         <p><strong>Morphology.</strong> Glomerular injury ranges from mild mesangial involvement to proliferative or membranous patterns. Prominent subendothelial deposits may give capillary loops a thick “wire-loop” appearance. Immunofluorescence can show granular deposits of several immunoglobulins and complement (“full house”). Skin may show inflammation at the dermoepidermal junction; serosal inflammation can cause pleuritis or pericarditis. Not all these lesions occur in one patient.</p>
         <p><strong>Diagnosis.</strong> Consider the combination of clinical findings (e.g. photosensitive rash, inflammatory joint symptoms, serositis, renal or blood abnormalities) and immunological evidence. ANA is sensitive but not specific. Anti-double-stranded DNA and anti-Sm antibodies are more specific; falling C3/C4 can support active immune-complex disease. Urinalysis can reveal protein, blood or cellular casts. Renal biopsy characterises suspected nephritis; no single positive antibody proves the whole diagnosis.</p>
+        <h3>Why the urine report matters even when the complaint is joint pain</h3>
+        <p>A glomerulus is a tuft of capillaries that filters plasma while retaining most proteins and blood cells. Immune-complex inflammation can injure that barrier. Protein enters the urine; red cells may also cross and become incorporated into <strong>red-cell casts</strong>, cylindrical structures formed lower down in the nephron. Casts support a renal origin of the bleeding, but are not specific to lupus. Skin and joint symptoms do not reveal the pattern or severity of renal involvement.</p>
+        <p>Complement levels may fall when components are consumed in active immune-complex disease. This gives information different from an antinuclear antibody (ANA) test, which indicates recognition of nuclear antigens. Neither result is a stand-alone measure of kidney injury. The clinical picture, urine findings, renal function and, when indicated, biopsy together connect immune activity to damage in a particular organ.</p>
       </section>
       <section class="unit" id="rheumatoid" aria-labelledby="h-rheumatoid" data-row="12.4" data-priority="DK">
         <p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p>
@@ -253,6 +326,19 @@
           <tr><th scope="row">Joint pattern</th><td data-label="SLE">Often inflammatory but usually non-erosive.</td><td data-label="RA">Persistent synovitis can erode bone and deform joints.</td></tr>
           <tr><th scope="row">Helpful antibody context</th><td data-label="SLE">Anti-dsDNA or anti-Sm with compatible systemic features.</td><td data-label="RA">Anti-CCP with compatible inflammatory joint disease.</td></tr>
         </tbody></table>
+        <h3>How synovitis becomes a deforming arthritis</h3>
+        <p>Normal synovium is a thin lining that helps maintain a low-friction joint space. In RA it expands into vascular inflammatory tissue. Enzymes degrade cartilage while activated osteoclasts resorb bone near the joint margin. This explains why a marginal erosion and loss of joint space are related but different findings: the former reflects bone damage, the latter loss of cartilage. Tendons and ligaments can also be affected, changing alignment even when muscle strength is preserved.</p>
+        <p>Rheumatoid factor commonly recognises part of an IgG antibody and can occur in other conditions. Anti-CCP detects antibodies to citrullinated material and is more specific in a compatible illness. Neither antibody tells you whether a particular joint already has an erosion. Pain that improves as prolonged morning stiffness eases suggests an inflammatory pattern; the pattern raises a question for assessment rather than making the diagnosis by itself.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">Morning stiffness is not the end of the comparison</h2>
+        <p class="case-stem">Two patients have painful small joints. One has persistent synovial swelling and marginal erosions. The other has a photosensitive rash, proteinuria and red-cell casts. Both have an abnormal antibody test. Which findings best explain the difference?</p>
+        <ol class="case-reasoning">
+          <li><strong>Follow the first lesion.</strong> Proliferative synovium with pannus can erode cartilage and bone. The persistent erosive joint pattern supports RA. Anti-CCP would add support, but the antibody is not itself an erosion.</li>
+          <li><strong>Follow the second lesion.</strong> Skin and glomerular injury together suggest a multisystem process. Immune-complex nephritis is compatible with SLE; protein and casts locate a problem at the kidney rather than simply recording an immune response in blood.</li>
+          <li><strong>Avoid an antibody-only answer.</strong> A positive ANA alone does not establish lupus, and a negative rheumatoid factor does not exclude RA. A useful answer names the target tissue, the process injuring it and the evidence of resulting dysfunction.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -263,18 +349,19 @@
         <details class="quiz"><summary><span class="qtype">MCQ · NK</span><span>Which best supports lupus nephritis in context: an isolated positive ANA, or systemic lupus features with proteinuria and immune-complex deposits in glomeruli?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p><strong>The second combination.</strong> ANA alone is not specific. Clinical and urine findings establish the context; biopsy can identify the pattern and extent of renal injury.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · DK</span><span>Why can a patient with early rheumatoid arthritis have clear inflammatory swelling but no erosions on an initial plain radiograph?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Synovial inflammation can be present before enough bone has been lost to produce visible erosions. A normal early radiograph does not exclude synovitis or make the arthritis non-inflammatory.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 12b under <strong>Diseases of the immune system</strong>. Table 3, printed p. 28: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 12</strong>, not to each subtopic. No separate marks are specified for 12b. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="12a-hypersensitivity.html"><small>← Previous · 12a</small>Hypersensitivity</a> <a rel="next" href="12c-immunodeficiency.html"><small>Next · 12c →</small>Immunodeficiency</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');

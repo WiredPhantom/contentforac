@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Benign versus malignant tumours: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 13c.">
-  <title>13c · Benign versus malignant tumours — Modern pathology</title>
+  <title>13c · Benign versus malignant tumours · Modern pathology | accela</title>
   <script>
     // Apply a saved reading preference before the first paint, including when opened offline.
     try {
@@ -82,8 +82,8 @@
     .dk { background:var(--side); color:var(--ink); }
     .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
     .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.source { padding-top:1.75rem; }
-    .unit + .unit,.revision,.source { margin-top:1.85rem; border-top:1px solid var(--line); }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
     ul,ol { margin:.65rem 0; padding-left:1.45rem; }
     li { margin:.4rem 0; }
     li::marker { color:var(--muted); }
@@ -102,8 +102,7 @@
     .quiz > summary:hover { color:var(--accent); }
     .qtype { flex:none; font-size:.68rem; }
     .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.source { font-size:.88rem; color:var(--muted); }
-    .source h2 { color:var(--ink); font-size:1.1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
     .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
     .map-group h3 { margin:.5rem 0; font-size:1rem; }
     .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
@@ -119,7 +118,7 @@
       .outline > summary { padding:.65rem 0; }
       main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
     }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.source { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
     @media screen and (max-width:36rem) {
       table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
       thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -133,9 +132,69 @@
       .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
       h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
       h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.source { padding-top:.8rem; } .unit + .unit,.revision,.source { margin-top:1rem; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
       tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
       .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
   </style>
 </head>
@@ -150,10 +209,10 @@
     <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
   </svg>
-  <a class="skip" href="#notes">Skip to study notes</a>
+  <a class="skip" href="#notes">Skip to chapter</a>
   <header class="bar">
     <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Study notes</a>
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
       <span class="course">Modern pathology · Mahiyatul Amraz</span>
     </div>
     <div class="tools" id="tools" hidden>
@@ -200,7 +259,7 @@
             <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
             <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
           </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Full syllabus &amp; marks →</a>
+          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
         </nav>
       </details>
     </aside>
@@ -211,6 +270,7 @@
         <p class="lead">A small tumour may be malignant, and a benign tumour may be dangerous because of its location. Compare behaviour rather than relying on size or symptoms.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 16 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 13: 5 marks</strong><span>Shared across 13a–13e · MCQ only</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">1 section</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -221,6 +281,17 @@
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
         <h2 id="h-behaviour">Compare the boundary first</h2>
         <p>A <strong>benign</strong> neoplasm remains localised and does not metastasise. A <strong>malignant</strong> neoplasm can invade adjacent tissue and may metastasise. “Malignant” does not mean that distant deposits must already be visible. Conversely, “benign” describes behaviour, not whether the lesion is harmless to its host.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Weigh the evidence in a mass</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">What is actually demonstrated?</strong>
+            <ul class="branches">
+            <li><strong>Proven separate deposit from this tumour</strong><span>Metastasis establishes malignant behaviour. Confirm that it is the same lineage rather than an unrelated second lesion.</span></li>
+            <li><strong>Destructive infiltration at the edge</strong><span>Local invasion can establish malignancy even without a distant deposit. For epithelial lesions, the relationship to the basement membrane matters.</span></li>
+            <li><strong>Only size, pain, rapid growth or a smooth margin</strong><span>These change the level of concern but do not decide behaviour alone. Ask what the tissue and its boundary show.</span></li>
+            </ul>
+          </div>
+        </figure>
         <table><thead><tr><th scope="col">Feature</th><th scope="col">Benign tumour: usual pattern</th><th scope="col">Malignant tumour: usual pattern</th></tr></thead>
         <tbody>
           <tr><th scope="row">Differentiation</th><td data-label="Benign tumour: usual pattern">Resembles the tissue of origin, often with preserved architecture.</td><td data-label="Malignant tumour: usual pattern">Ranges from well differentiated to markedly anaplastic.</td></tr>
@@ -234,6 +305,22 @@
         <h3>Put the comparison to work</h3>
         <p>A well-circumscribed uterine <strong>leiomyoma</strong> can cause substantial bleeding or pressure symptoms without metastasising. A small <strong>carcinoma</strong> that has invaded through a basement membrane is malignant even if no lymph node is involved. A benign mass in a confined space such as the skull can cause serious neurological injury simply by compression.</p>
         <p>When given a description, first identify the strongest evidence: a proven distant deposit or destructive invasion carries more weight than size, pain, speed of growth or a single dark nucleus. Cytological atypia can prompt concern, but tissue architecture helps distinguish in situ from invasive disease. A biopsy describes the tissue sampled; it cannot by itself exclude spread throughout the body.</p>
+        <h3>“Circumscribed” is an observation, not a promise</h3>
+        <p>A pushing mass can compress normal tissue into a rim that looks like a capsule. A benign lesion may shell out along this plane, whereas an invasive tumour may leave irregular islands beyond the visible edge. But some benign lesions have no well-defined capsule and some malignant tumours look deceptively circumscribed. A grossly smooth edge is a reason to inspect the junction carefully, not a substitute for examining it microscopically.</p>
+        <p>An important example is a follicular-patterned thyroid nodule. In the appropriate subtype, a benign follicular adenoma and a follicular carcinoma can yield similar follicular cells on needle cytology. What distinguishes carcinoma is <strong>capsular and/or vascular invasion</strong>. Finding neither in a few aspirated cells is not the same as examining the capsule and showing that it is intact. “Cannot determine behaviour on this sample” is a meaningful conclusion, not a third kind of tumour.</p>
+        <h3>Judge danger to the patient separately from behaviour of the cells</h3>
+        <p>A small functioning endocrine adenoma can release enough hormone to cause marked illness, while a larger silent lesion might first be found incidentally. A benign intracranial mass can threaten vision or compress the brain because the skull cannot expand. Neither requires metastatic ability. Conversely, an early invasive carcinoma can be painless, small and still confined to one site. Waiting for pain, cachexia or a distant deposit as a definition would miss early malignant disease.</p>
+        <p><strong>Recurrence</strong> means return at a previously treated site after an interval. It can reflect residual tissue and is not synonymous with metastasis. <strong>Carcinoma in situ</strong> is also not a synonym for benign: the epithelium is markedly abnormal but the lesion has not breached its basement membrane. The term captures a boundary that matters for prognosis; it should not be replaced by “benign because it has not spread”.</p>
+      </section>
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">When the slide cannot answer the whole question</h2>
+        <p class="case-stem">A needle sample from a solitary follicular thyroid nodule shows relatively uniform follicular cells. Imaging shows a smooth outline, and no distant lesion is identified. A student writes “definitely benign”. What is missing from the argument?</p>
+        <ol class="case-reasoning">
+          <li><strong>List what the sample shows.</strong> The cells show follicular differentiation without striking atypia. This describes appearance. It does not display the full interface between the nodule, its capsule and surrounding vessels.</li>
+          <li><strong>Ask what would discriminate.</strong> In the follicular adenoma versus follicular carcinoma comparison, capsular or vascular invasion makes the key distinction. A cytology sample is not designed to show that relationship along the capsule.</li>
+          <li><strong>Interpret the negative finding.</strong> No detected distant deposit does not exclude local malignancy. The safe pathology conclusion is a limit on classification from this material, not a guarantee based on uniform cells, modest size or a smooth outline.</li>
+        </ol>
       </section>
       <section class="revision" id="recall" aria-labelledby="h-recall">
         <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
@@ -241,18 +328,19 @@
         <details class="quiz"><summary><span class="qtype">MCQ · MK</span><span>Which is most decisive for malignant behaviour: large size, tenderness, or a proven distant deposit made of the same tumour cells?</span><span class="arr" aria-hidden="true"></span></summary>
           <div class="answer"><p><strong>A proven distant deposit.</strong> It demonstrates metastasis. A benign tumour may be large or painful. The absence of detected metastasis, however, does not prove a tumour is benign if local invasion is present.</p></div>
         </details>
+        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A benign pituitary adenoma threatens vision. Does the severe symptom require reclassification as a malignant tumour?</span><span class="arr" aria-hidden="true"></span></summary>
+          <div class="answer"><p>No. Compression beside the optic pathways can disturb vision even when a tumour remains localised. Clinical harm and malignant invasion or metastasis are not interchangeable criteria.</p></div>
+        </details>
       </section>
-      <footer class="source" id="source">
-        <h2>Syllabus reference</h2>
-        <p>NCISM, <cite>II Professional BUMS — Mahiyatul Amraz (Pathology)</cite>, UNIUG-MA, Paper II theory. Table 2, printed p. 11: Topic 13c under <strong>Neoplasia</strong>. Table 3, printed p. 29: CO5 theory objectives and priorities for this chapter. MK = Must know; DK = Desirable to know; NK = Nice to know.</p>
-        <p>Table 6F, printed p. 49, assigns <strong>5 marks to all of Topic 13</strong>, not to each subtopic. No separate marks are specified for 13c. The printed pages are one lower than the PDF viewer’s page numbers.</p>
-        <p>Further reading listed by NCISM: <cite>Robbins Basic Pathology</cite> and Harsh Mohan’s <cite>Textbook of Pathology</cite>.</p>
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I syllabus map</a> · <a href="#notes">Back to top ↑</a></p>
+      <footer class="reader-footer">
+        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
         <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="13b-tumour-characteristics.html"><small>← Previous · 13b</small>Tumour characteristics</a> <a rel="next" href="13d-grading-staging.html"><small>Next · 13d →</small>Grading &amp; staging</a></nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
       </footer>
     </main>
   </div>
   <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
     const root = document.documentElement;
     const theme = document.getElementById('theme');
     const scheme = matchMedia('(prefers-color-scheme: dark)');
