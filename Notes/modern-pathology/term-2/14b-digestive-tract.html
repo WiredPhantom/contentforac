@@ -202,6 +202,24 @@
     .local .rank { min-width:2.1rem; }
     @media screen and (max-width:36rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -255,7 +273,7 @@
         <p class="lead">From a surface erosion to a full-thickness bowel lesion, the depth and distribution of injury help explain bleeding, pain and perforation. Use those clues to distinguish acid injury, infection and inflammatory bowel disease.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term II · Chapter 1 of 3</p>
         <p class="weight" data-topic-marks="10"><strong>Topic 14: 10 marks</strong><span>Shared across 14a and 14b in the full paper · MCQ and LAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#gastrin-acid">Gastrin and acid map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local"><summary>Learning objectives <span class="count">10 objectives</span><span class="arr" aria-hidden="true"></span></summary>
         <ul>
@@ -355,6 +373,15 @@
           <li><strong>Autoimmune atrophic gastritis</strong> predominantly affects the acid-producing body and fundus (the central region and upper dome), often relatively sparing the antrum. Loss of parietal cells removes both acid and intrinsic factor, the protein needed for normal vitamin B₁₂ absorption.</li>
           <li><strong>Other patterns</strong> include lymphocytic, eosinophilic and granulomatous gastritis. These names describe an infiltrate or tissue reaction, not a single cause. Reactive chemical gastropathy may follow bile reflux or NSAID exposure but can show surprisingly little inflammation; it is not a synonym for autoimmune atrophy.</li>
         </ul>
+    <figure class="atlas study-map" id="gastrin-acid" aria-labelledby="gastrin-acid-heading">
+      <figcaption id="gastrin-acid-heading"><span class="atlas-label">Mind map</span><strong>High gastrin does not tell you whether acid is high</strong></figcaption>
+      <p class="fork-root">What happened to the acid-producing cells?</p>
+      <ul class="fork-arms">
+        <li><strong>Antrum inflamed, corpus largely preserved</strong>Antral-predominant H. pylori gastritis can reduce somatostatin restraint on gastrin. With a functioning parietal-cell mass, greater gastrin drive can increase acid delivery to the duodenum.</li>
+        <li><strong>Corpus atrophic, parietal cells lost</strong>In autoimmune gastritis, little acid is produced even as gastrin rises in response to the loss of acid feedback. Loss of intrinsic factor also threatens vitamin B₁₂ absorption.</li>
+      </ul>
+      <p class="atlas-note"><strong>Test the inference.</strong> A raised gastrin alone cannot separate these patterns. Consider biopsy distribution and acid-suppressing medicines, which can themselves raise gastrin by reducing acid feedback.</p>
+    </figure>
         <h3>Predict complications from the tissue that is lost or acquired</h3>
         <p>Reduced intrinsic factor can lead to B₁₂ deficiency, megaloblastic anaemia and neurological injury; autoimmune intrinsic-factor deficiency is the basis of <strong>pernicious anaemia</strong>. Persistent atrophy and intestinal metaplasia increase the risk of dysplasia and gastric adenocarcinoma, not its inevitability. A biopsy showing metaplasia is not a diagnosis of invasive cancer. Long-standing H. pylori-related lymphoid stimulation can give rise to <strong>MALT lymphoma</strong> (lymphoma of mucosa-associated lymphoid tissue). Antral H. pylori disease can instead manifest as peptic ulceration without widespread atrophy.</p>
       </section>

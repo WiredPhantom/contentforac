@@ -202,6 +202,16 @@
     .local .rank { min-width:2.1rem; }
     @media screen and (max-width:36rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -256,7 +266,7 @@
         <p class="lead">A yellow sclera, a tender gallbladder and a high glucose result point to different functions of neighbouring organs. Follow the route of bile, the architecture of the liver and the two jobs of the pancreas.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term II · Chapter 2 of 3</p>
         <p class="weight" data-topic-marks="15"><strong>Topic 15: 15 marks</strong><span>Shared across 15a and 15b in the full paper · MCQ and LAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#stone-level">Biliary tree</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local"><summary>Learning objectives <span class="count">9 objectives</span><span class="arr" aria-hidden="true"></span></summary>
         <ul>
@@ -389,6 +399,33 @@
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Gallbladder</p>
         <h2 id="h-cholecystitis">Cholecystitis: injury behind an obstructed outlet</h2>
         <p>The gallbladder stores bile; the liver makes it. The <strong>cystic duct</strong> connects the gallbladder to the rest of the biliary tree, whereas the <strong>common bile duct</strong> carries bile to the duodenum. Obstruction of these two locations has different consequences. <strong>Cholelithiasis</strong> means stones in the gallbladder, and may be asymptomatic. <strong>Cholecystitis</strong> is inflammation of the gallbladder wall. A transient obstruction can cause biliary colic without sustained wall inflammation.</p>
+    <figure class="atlas study-plate" id="stone-level" aria-labelledby="stone-level-heading">
+      <figcaption id="stone-level-heading"><span class="atlas-label">Anatomy plate · obstructed ducts</span><strong>Move the same stone to two different outlets</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Biliary tree and pancreatic duct</title><desc id="plate-img-desc">Position 1 is in the cystic duct draining the gallbladder but not the liver. Position 2 is at the shared distal outlet into the duodenum, where a stone may obstruct bile and pancreatic juice.</desc>
+          <text x="64" y="24" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Liver ducts</text>
+          <path d="M48 61 Q72 49 83 29 M55 50L39 42 M83 29 L96 45 L113 50 M113 50L138 30 M128 42L145 44 M113 50Q123 58 125 74 L129 95 L143 150 L159 170" fill="none" stroke="#21685a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M49 85 Q26 83 26 106 Q27 129 42 131 Q59 132 63 107 Q68 94 81 91 L128 92" fill="none" stroke="#21685a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M49 86 Q27 88 28 108 Q30 132 43 129 Q55 124 59 109 Q62 95 72 93 Q59 89 49 86Z" fill="#a8d4c4" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M164 146 Q196 126 236 127 Q274 128 310 120 Q284 145 247 147 Q208 146 168 168Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M291 132 Q263 138 230 137 Q194 136 157 167" fill="none" stroke="#a76121" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M95 165 Q116 175 148 167 Q164 161 177 175 Q193 207 134 209" fill="none" stroke="#bf8c77" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="86" cy="91" rx="10" ry="10" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="86" y="95.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">1</text>
+          <ellipse cx="158" cy="168" rx="10" ry="10" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="158" y="172.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">2</text>
+          <text x="18" y="153" fill="#21685a" text-anchor="start" font-size="14" font-weight="580">Gallbladder</text>
+          <text x="243" y="111" fill="#a76121" text-anchor="middle" font-size="15" font-weight="580">Pancreas</text>
+          <text x="247" y="195" fill="#49635a" text-anchor="middle" font-size="14" font-weight="580">Duodenum</text>
+          <path d="M199 192L179 186" fill="none" stroke="#49635a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg></div>
+        <dl class="plate-key">
+          <dt>1 · Cystic duct</dt><dd>The gallbladder distends behind an obstructed cystic duct. Hepatic bile still has a route to the duodenum, so isolated cholecystitis need not cause marked obstructive jaundice.</dd>
+          <dt>2 · Distal outlet</dt><dd>A stone near the ampulla can obstruct the common bile duct and may also obstruct pancreatic drainage. This helps explain jaundice and pancreatitis in the same episode; duct anatomy varies.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Localise before naming the syndrome.</strong> Right upper quadrant pain alone does not locate a stone. Fever with jaundice and pain raises concern for infection of an obstructed biliary tree and needs urgent assessment.</p>
+    </figure>
         <h3>A stone is common but not required</h3>
         <p>In <strong>acute calculous cholecystitis</strong>, a stone persistently obstructs the cystic duct or gallbladder neck. Distension, chemical injury from concentrated bile and impaired wall perfusion promote inflammation; secondary bacterial infection may occur but is not required to initiate it. The gallbladder is tense and enlarged, with a congested or fibrin-coated surface. Microscopically there is oedema and neutrophilic wall inflammation. Severe ischaemia produces gangrene; pus within the lumen is empyema. Perforation can lead to a local abscess or peritonitis.</p>
         <p><strong>Acute acalculous cholecystitis</strong> occurs without a stone, often during severe systemic illness, trauma or prolonged fasting. Stasis and ischaemia can injure the wall without a physical plug. The lack of a visible gallstone therefore does not exclude an important inflammatory lesion in a critically ill patient.</p>

@@ -205,6 +205,24 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -292,13 +310,23 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 30B</p><h1>Haematinics: iron, folate and vitamin B₁₂</h1>
     <p class="lead">Anaemia is a low haemoglobin concentration, not a diagnosis of iron deficiency. Making red cells requires iron for haem and folate and vitamin B₁₂ for DNA synthesis. Identify the limiting substrate before trying to replace it.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 21 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 30 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#deficiency-fork">Deficiency map</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="30.2" title="Must know">MK</abbr><a href="#substrates">Classify haematinics and explain action, kinetics, uses and specific harms</a></li>
     </ul></details>
     <section class="unit" id="substrates" aria-labelledby="h-substrates"><p class="flag"><abbr class="rank mk" data-row="30.2" title="Must know">MK</abbr> Must know</p>
     <h2 id="h-substrates">Classify the deficiency and trace replacement to the marrow</h2>
     <p><strong>Haematinics</strong> supply substances needed to make normal red cells. Iron deficiency commonly produces small, pale cells (microcytosis and hypochromia). Folate or B₁₂ deficiency impairs DNA synthesis and can produce large cells and hypersegmented neutrophils (megaloblastic change). Mixed deficiencies and other diseases can obscure the cell size. Low ferritin favours depleted iron stores, but inflammation can raise ferritin and trap iron in storage sites: haemoglobin alone identifies neither the deficiency nor the reason for it.</p>
+    <figure class="atlas study-map" id="deficiency-fork" aria-labelledby="deficiency-fork-heading">
+      <figcaption id="deficiency-fork-heading"><span class="atlas-label">Mind map</span><strong>Use the blood count to choose the next question</strong></figcaption>
+      <p class="fork-root">Anaemia is present. Which clue points towards the missing substrate?</p>
+      <ul class="fork-arms">
+        <li><strong>Small cells or depleted iron stores</strong>Review ferritin, transferrin saturation and the context of blood loss. Ferritin can rise with inflammation: a normal or high value then need not exclude iron-restricted erythropoiesis.</li>
+        <li><strong>Large cells with neurological features</strong>Vitamin B₁₂ deficiency can affect peripheral nerves and posterior columns. Neurological disease can occur without marked macrocytosis; correction of the count with folate is not proof of safe treatment.</li>
+        <li><strong>Large cells without neurological clues</strong>Either folate or B₁₂ deficiency remains possible, as do liver disease, drugs and marrow disorders. Absence of tingling does not rule out B₁₂ deficiency.</li>
+      </ul>
+      <p class="atlas-note"><strong>Mixed deficiencies can hide the pattern.</strong> Iron deficiency and a megaloblastic process can pull the mean cell volume in opposite directions. A normal mean is not evidence that every cell is normal.</p>
+    </figure>
     <table>
     <caption>The route from intake to use explains the therapy</caption>
     <thead><tr><th scope="col">Agent</th><th scope="col">Disposition and use</th><th scope="col">Specific harm or pitfall</th></tr></thead>

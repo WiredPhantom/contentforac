@@ -202,6 +202,24 @@
     .local .rank { min-width:2.1rem; }
     @media screen and (max-width:36rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -255,7 +273,7 @@
         <p class="lead">A raised creatinine tells you filtration has fallen. It does not tell you whether a glomerulus is inflamed, the kidney is underperfused or urine cannot drain. Learn to read the pattern before naming the cause.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term II · Chapter 3 of 3</p>
         <p class="weight" data-topic-marks="10"><strong>Topic 16: 10 marks</strong><span>Shared across 16a and 16b in the full paper · MCQ and SAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#urine-sediment">Urine sediment map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local"><summary>Learning objectives <span class="count">3 objectives</span><span class="arr" aria-hidden="true"></span></summary>
         <ul>
@@ -320,6 +338,16 @@
         <p>In the classical postinfectious example, immune deposits and complement activation injure capillary loops after an infection. It is not usually direct bacterial invasion of the glomerular tuft. A child may develop puffiness, cola-coloured urine and hypertension following a symptom-free interval after streptococcal throat or skin infection. Infection-related GN in adults can occur while the infection is still active. Other causes can produce an acute nephritic syndrome: the time course is a clue, not a species test.</p>
         <p>Grossly the kidneys can be enlarged and pale, sometimes with tiny cortical haemorrhages. <strong>Light microscopy:</strong> hypercellular, enlarged tufts with endothelial and mesangial proliferation and infiltrating leukocytes, often neutrophils. Crowded capillary lumina explain falling filtration; capillary-wall injury explains haematuria. <strong>Immunofluorescence:</strong> coarse granular deposits, commonly C3 with or without immunoglobulin, along capillary walls and in mesangium. <strong>Electron microscopy:</strong> large subepithelial “humps” are characteristic of the classic postinfectious pattern. A low serum C3 can reflect complement consumption and often recovers; it supports a mechanism, not a diagnosis in isolation.</p>
         <p>The presentation is usually nephritic, with variable proteinuria and AKI. Children with typical poststreptococcal GN often recover; persistent impairment or a rapidly rising creatinine prompts consideration of a more severe or different process. Haematuria that begins during an upper respiratory illness rather than after a latent interval also raises alternatives such as IgA nephropathy. Timing narrows the differential but cannot replace the urine and tissue findings.</p>
+    <figure class="atlas study-map" id="urine-sediment" aria-labelledby="urine-sediment-heading">
+      <figcaption id="urine-sediment-heading"><span class="atlas-label">Mind map</span><strong>When the dipstick and the microscope answer different questions</strong></figcaption>
+      <p class="fork-root">Dipstick positive for blood: what is on microscopy?</p>
+      <ul class="fork-arms">
+        <li><strong>Red cell casts</strong>Red cells have been incorporated into a protein mould inside renal tubules. In this setting a cast strongly favours glomerular bleeding over bleeding from the bladder.</li>
+        <li><strong>Red cells but no casts</strong>True haematuria can originate at several levels. Dysmorphic red cells and accompanying albuminuria support a glomerular source; absence of a cast in one specimen does not exclude one.</li>
+        <li><strong>Few or no red cells</strong>The strip detects haem, not whole cells. Haemoglobin, myoglobin or lysis of red cells in a dilute or delayed sample can explain the mismatch. Re-examine a fresh specimen in context.</li>
+      </ul>
+      <p class="atlas-note"><strong>If the dipstick is negative.</strong> Consider non-haem pigments such as bilirubin or a food or drug pigment. Colour alone is neither proof of bleeding nor a diagnosis of glomerulonephritis.</p>
+    </figure>
         <h3>Crescentic GN: a pattern in Bowman’s space</h3>
         <p>Severe capillary-wall injury allows fibrin and other plasma components into Bowman’s space. <strong>Parietal epithelial cells</strong> lining the capsule proliferate and macrophages enter. Together they form a cellular crescent outside the tuft, compressing it and obstructing filtration. This is <strong>extracapillary</strong> proliferation, unlike crowding within capillary loops in the acute proliferative pattern. A glomerulus can show features of both. With time, an initially cellular crescent can become fibrocellular and then fibrous, with less capacity for recovery.</p>
         <p><strong>Rapidly progressive GN</strong> is the clinical course: kidney function declines over days to weeks, often with nephritic sediment and oliguria. <strong>Crescentic GN</strong> is the corresponding major histological pattern. It describes the severity and site of injury, not a single cause. Rapid loss of function with suspected GN requires urgent assessment; waiting for chronic scarring would lose potentially viable glomeruli.</p>

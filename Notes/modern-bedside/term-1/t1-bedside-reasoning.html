@@ -208,6 +208,24 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -324,7 +342,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; T1</p><h1>From a bedside finding to a working diagnosis</h1>
     <p class="lead"><i>Sareeriyat</i> means the clinical study of the patient at the bedside. Its starting point is not “Which disease is this?” but “What has changed for this person, how ill are they, and what would help us tell the possibilities apart?”</p><p class="meta">II BUMS · UNIUG-SUI · Paper I theory · Term I</p>
     <p class="weight" data-mark-group="1–2" data-marks="8"><strong>8 marks shared</strong><span>Theory Topics 1–2 · full Paper I · Topic 1 eligible: MCQ and SAQ</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#finding-check">Finding map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#bedside">What the bedside encounter should achieve</a></li>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#evidence">Symptoms, signs and evidence of internal disease</a></li>
@@ -781,6 +799,16 @@
     </tbody></table>
     <p>For most systems look, feel, tap, then listen. On the abdomen, usually listen after looking but <strong>before</strong> tapping or feeling, so you do not alter bowel activity. These verbs describe how evidence is obtained, not how certain it is.</p>
     <p>A <strong>differential diagnosis</strong> is a short, reasoned list of possible explanations. A <strong>provisional diagnosis</strong> is the best-supported one <i>at present</i>, not a promise. A negative sign matters only if it was actually sought with a suitable method. Write “not assessed” rather than “normal” when an examination was deferred.</p>
+    <figure class="atlas study-map" id="finding-check" aria-labelledby="finding-check-heading">
+      <figcaption id="finding-check-heading"><span class="atlas-label">Mind map</span><strong>What should one unexpected finding change?</strong></figcaption>
+      <p class="fork-root">A new sign does not fit the working diagnosis</p>
+      <ul class="fork-arms">
+        <li><strong>Check the observation</strong>Repeat it with the patient in the right position. A cuff that is too small can raise the pressure reading without any change in circulation.</li>
+        <li><strong>Seek an independent clue</strong>For suspected fluid overload, a raised venous column adds different evidence from ankle swelling; a second description of the same ankle does not.</li>
+        <li><strong>Reconsider the explanation</strong>If a reliable sign still conflicts with the story, keep a second explanation open and choose a test that could distinguish the two.</li>
+      </ul>
+      <p class="atlas-note"><strong>Exception: threatened vital function.</strong> Severe respiratory distress or impaired perfusion changes the priority to urgent assessment and support; do not wait to complete this reasoning exercise.</p>
+    </figure>
     </section>
     <section class="case-study" id="worked-case" aria-labelledby="case-heading">
     <p class="case-label">Worked case</p><h2 id="case-heading">Why “anaemia” is too early</h2><p class="case-stem">A student is asked to present a tired patient. The patient says, “My heart races on the stairs.” The student sees pale inner eyelids and wants to write anaemia as the chief complaint.</p><ol class="case-reasoning">

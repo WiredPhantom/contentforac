@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -323,7 +333,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P8G</p><h1>Eliciting and interpreting reflexes</h1>
     <p class="lead">A tendon tap stretches a muscle briefly. A sensory signal enters the spinal cord and an outgoing motor signal contracts that muscle. Both local arc integrity and control from the brain influence the size of the response.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term III</p>
     <p class="weight" data-mark-group="Nervous system examination" data-marks="12"><strong>12 marks shared</strong><span>Nervous system examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#stretch-arc">Reflex arc</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#reflex">Elicit comparable responses in a relaxed limb</a></li>
     </ul></details>
@@ -339,6 +349,36 @@
     <tr><th scope="row">Superficial responses</th><td data-label="How to elicit and recognise it">Stroke a quadrant of abdominal skin lightly towards the umbilicus: muscles normally draw it towards the stimulus. A trained examiner uses a blunt plantar stimulus along lateral sole then across forefoot: adult flexor toes are usual, sustained upgoing great toe suggests corticospinal dysfunction.</td></tr>
     <tr><th scope="row">Visceral/autonomic reflexes</th><td data-label="How to elicit and recognise it">Pupillary light response links II to III. Bladder, bowel and sexual function provide clues about sacral autonomic circuits; intimate reflex testing needs indication, consent, chaperone and supervision.</td></tr>
     </tbody></table>
+    <figure class="atlas study-plate" id="stretch-arc" aria-labelledby="stretch-arc-heading">
+      <figcaption id="stretch-arc-heading"><span class="atlas-label">Circuit plate · knee jerk</span><strong>Follow the stretch signal out and back</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Simplified knee-jerk circuit</title><desc id="plate-img-desc">Stretch of a muscle spindle activates a sensory axon entering the spinal cord through a dorsal root. It excites a motor neuron whose axon returns through a ventral root to the same muscle.</desc>
+          <ellipse cx="248" cy="111" rx="53" ry="74" fill="#e5efe5" stroke="#21685a" stroke-width="2"/>
+          <path d="M254 77 Q245 81 237 68 Q229 87 239 103 Q248 114 230 133 Q223 152 234 156 Q244 137 254 139 Q267 145 274 156 Q282 139 269 123 Q258 111 270 94 Q277 77 269 69 Q262 82 254 77Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M25 99 Q54 55 124 92 Q89 143 25 99Z" fill="#e4a79b" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="77" cy="88" rx="16" ry="4" fill="#f4ebd9" stroke="#a76121" stroke-width="1.5"/>
+          <path d="M77 86 C95 41 133 57 165 62 Q209 65 232 96 L242 110" fill="none" stroke="#35647e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M166 62L187 67" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M181.01 61.70 L187 67 L179.26 69.03" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="172" cy="63" rx="5" ry="5" fill="#c2dbe3" stroke="#35647e" stroke-width="1.5"/>
+          <ellipse cx="242" cy="110" rx="4" ry="4" fill="#35647e" stroke="#263e38" stroke-width="1.8"/>
+          <ellipse cx="246" cy="121" rx="5" ry="5" fill="#21685a" stroke="#263e38" stroke-width="1.8"/>
+          <path d="M246 121 Q230 171 176 162 Q112 156 95 116" fill="none" stroke="#21685a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M184 163L159 160" fill="none" stroke="#21685a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M165.56 164.58 L159 160 L166.46 157.10" fill="none" stroke="#21685a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M95 116l-9 -5m9 5l3 -10" fill="none" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="83" y="28" fill="#35647e" text-anchor="middle" font-size="15" font-weight="580">Sensory limb</text>
+          <text x="85" y="186" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Motor limb</text>
+          <text x="250" y="211" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Spinal cord</text>
+          <text x="51" y="141" fill="#99504a" text-anchor="middle" font-size="14" font-weight="580">Muscle</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>In · muscle spindle to cord</dt><dd>Tapping the patellar tendon briefly stretches the quadriceps. Its spindle, not the skin or the tendon organ, starts the main excitatory limb of the stretch reflex.</dd>
+          <dt>Out · cord to muscle</dt><dd>A spinal motor neuron sends the signal back to the quadriceps, producing knee extension. Both limbs travel in the femoral nerve; L3–L4, especially L4, are important segments.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Interpret in context.</strong> A reduced jerk can reflect an interrupted arc or poor technique. Briskness with increased tone and an extensor plantar response points instead towards altered descending control.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>Interpret a reflex with its neighbours</strong></figcaption>
     <ol class="flow-list">

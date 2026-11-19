@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -324,13 +334,37 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P3A</p><h1>Inspecting the abdomen</h1>
     <p class="lead"><i>Imteḥān bin-Nazar</i> means examination by looking. Inspection from the foot and side of the bed can distinguish an extensive change in contour from a local swelling before palpation causes discomfort.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term I</p>
     <p class="weight" data-mark-group="Digestive examination" data-marks="12"><strong>12 marks shared</strong><span>Digestive examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#abdomen-quadrants">Quadrant landmarks</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#contour">Inspect shape, umbilicus, skin, veins and movement</a></li>
     <li><abbr class="rank dk" title="Desirable to know">DK</abbr><a href="#vessels">Recognise two very different vascular signs</a></li>
     </ul></details>
     <section id="contour" class="unit" data-rows="P3.1 P3.2 P3.3 P3.4 P3.14" aria-labelledby="h-contour"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-contour">Inspect shape, umbilicus, skin, veins and movement</h2>
     <p>Explain, ask where it hurts, offer privacy and drape the supine patient from lower chest to pubic region as needed. Stand back, then lower your gaze to a tangential angle. Describe flat, scaphoid (hollowed), rounded, distended or asymmetric contour. Are the flanks full or is there one local bulge? Is the umbilicus inverted, flattened, everted, displaced or protruding with cough? Localise by quadrant or region. Consider fat, gas, stool, free fluid, pregnancy and masses; do not presume pregnancy.</p>
+    <figure class="atlas study-plate" id="abdomen-quadrants" aria-labelledby="abdomen-quadrants-heading">
+      <figcaption id="abdomen-quadrants-heading"><span class="atlas-label">Surface anatomy · anterior view</span><strong>Put the finding on the patient’s side of the midline</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">The four abdominal quadrants</title><desc id="plate-img-desc">Lines through the umbilicus form four quadrants. The patient’s right upper and right lower quadrants are at the viewer’s left.</desc>
+          <path d="M98 25 Q116 39 110 56 C109 86 81 117 84 146 Q85 170 110 190 L131 208 H199 L220 190 Q245 169 246 146 C249 117 221 86 220 56 Q214 39 232 25 Q202 44 165 41 Q128 44 98 25Z" fill="#eed8b8" stroke="#263e38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M105 64 Q126 54 150 77 Q158 86 164 84 Q173 84 183 74 Q205 55 223 65" fill="none" stroke="#bd9b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M93 154 Q112 165 131 188 M237 154 Q216 165 199 188" fill="none" stroke="#bd9b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M165 48L165 201" fill="none" stroke="#21685a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+          <path d="M94 122L237 122" fill="none" stroke="#21685a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+          <ellipse cx="165" cy="122" rx="4.5" ry="6" fill="#fcf9f2" stroke="#263e38" stroke-width="1.6"/>
+          <text x="128" y="102" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">RUQ</text>
+          <text x="201" y="102" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">LUQ</text>
+          <text x="126" y="149" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">RLQ</text>
+          <text x="204" y="149" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">LLQ</text>
+          <text x="7" y="25" fill="#49635a" text-anchor="start" font-size="14" font-weight="580">Patient’s R</text>
+          <text x="323" y="25" fill="#49635a" text-anchor="end" font-size="14" font-weight="580">Patient’s L</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Choose a fixed reference</dt><dd>The median line and a horizontal line through the umbilicus divide upper from lower and right from left. “Right lower quadrant” refers to the patient, even when you stand facing them.</dd>
+          <dt>A location, not an organ label</dt><dd>A bulge may cross the midline or move with breathing. Record its centre, extent and movement rather than assigning every right upper quadrant swelling to the liver.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Try the report.</strong> “A local bulge above and left of the umbilicus, more visible on coughing” gives the next examiner something to look for.</p>
+    </figure>
     <p>Inspect skin for scars, striae (stretch lines), bruising, stomas, veins and hernias. Periumbilical bruising (Cullen sign) can accompany internal bleeding including severe pancreatitis; it is uncommon, nonspecific and may be late. Do not wait for it before acting on shock. Observe a few respiratory cycles for abdominal movement, visible peristaltic waves and prominent pulsation. Obstructed bowel may generate repeated waves with distension and vomiting; a plain visible aortic pulsation in a thin person is not the same as an expansile mass.</p>
     <table>
     <caption>Scars are clues, not an operation record: locate first, verify by asking</caption>

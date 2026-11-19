@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +303,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 34E</p><h1>Aminoglycosides</h1>
     <p class="lead">These highly polar drugs can achieve powerful antibacterial exposure in extracellular fluid, but enter some tissues poorly and accumulate in the kidney and inner ear. The same disposition that limits their use explains why monitoring matters.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 34 of 40</p>
     <p class="weight" data-mark-group="34" data-shared-marks="6"><strong>6 marks shared</strong><span>Across Topic 34 A–K in the full paper · Topic 34 eligible: MCQ and SAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#clearance-traces">Clearance curves</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="34.3" title="Must know">MK</abbr><a href="#groups">Classify the antimicrobial drug groups</a></li>
     <li><abbr class="rank mk" data-row="34.4" title="Must know">MK</abbr><a href="#properties">Discuss mechanisms, kinetics, uses, adverse effects and common interactions</a></li>
@@ -313,6 +323,30 @@
     </ol>
     <p class="atlas-note">Aminoglycosides act at the bacterial 30S ribosomal subunit. Their uptake requirements help explain why their spectrum does not simply include every bacterium with a ribosome.</p></figure>
     <p>Oral absorption is very poor, so effective systemic therapy generally requires a parenteral route. Distribution is mainly extracellular; Penetration into cerebrospinal fluid (CSF) around the brain and spinal cord is poor. Drug is largely excreted unchanged by glomerular filtration. Reduced renal function prolongs exposure, and drug can concentrate in proximal tubular cells and the inner ear. Therapeutic drug monitoring uses exposure measurements interpreted with exact timing, regimen, renal function and local targets. A concentration obtained at an unknown time is not automatically a “trough”.</p>
+    <figure class="atlas study-plate" id="clearance-traces" aria-labelledby="clearance-traces-heading">
+      <figcaption id="clearance-traces-heading"><span class="atlas-label">Concentration–time plate</span><strong>Read a timed level against its sampling clock</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Two post-distribution aminoglycoside concentration curves</title><desc id="plate-img-desc">Both simplified curves start at the same concentration. With unchanged distribution volume, slower renal clearance gives a shallower decline and a higher residual concentration at the same later sampling time.</desc>
+          <text x="14" y="24" fill="#263e38" text-anchor="start" font-size="15" font-weight="580">Plasma concentration</text>
+          <path d="M35 40L35 167" fill="none" stroke="#263e38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M35 167L307 167" fill="none" stroke="#263e38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M43.0 53.0 L48.8 60.2 L54.6 67.0 L60.4 73.3 L66.2 79.3 L72.0 84.8 L77.8 90.0 L83.6 94.8 L89.4 99.3 L95.2 103.5 L101.0 107.5 L106.8 111.2 L112.6 114.6 L118.4 117.8 L124.2 120.9 L130.0 123.7 L135.8 126.3 L141.6 128.8 L147.4 131.1 L153.2 133.2 L159.0 135.2 L164.8 137.1 L170.6 138.9 L176.4 140.5 L182.2 142.0 L188.0 143.5 L193.8 144.8 L199.6 146.1 L205.4 147.2 L211.2 148.3 L217.0 149.3 L222.8 150.3 L228.6 151.2 L234.4 152.0 L240.2 152.8 L246.0 153.5 L251.8 154.2 L257.6 154.9 L263.4 155.5 L269.2 156.0 L275.0 156.5 L280.8 157.0 L286.6 157.5 L292.4 157.9 L298.2 158.3" fill="none" stroke="#21685a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M43.0 53.0 L48.8 56.1 L54.6 59.2 L60.4 62.1 L66.2 65.0 L72.0 67.7 L77.8 70.4 L83.6 73.1 L89.4 75.6 L95.2 78.1 L101.0 80.5 L106.8 82.9 L112.6 85.2 L118.4 87.4 L124.2 89.5 L130.0 91.6 L135.8 93.6 L141.6 95.6 L147.4 97.5 L153.2 99.4 L159.0 101.2 L164.8 103.0 L170.6 104.7 L176.4 106.4 L182.2 108.0 L188.0 109.6 L193.8 111.1 L199.6 112.6 L205.4 114.0 L211.2 115.4 L217.0 116.8 L222.8 118.1 L228.6 119.4 L234.4 120.7 L240.2 121.9 L246.0 123.1 L251.8 124.2 L257.6 125.3 L263.4 126.4 L269.2 127.5 L275.0 128.5 L280.8 129.5 L286.6 130.5 L292.4 131.4 L298.2 132.3" fill="none" stroke="#715474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+          <path d="M270 51L270 171" fill="none" stroke="#49635a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+          <text x="270" y="189" fill="#263e38" text-anchor="middle" font-size="14" font-weight="580">Same time</text>
+          <text x="63" y="208" fill="#49635a" text-anchor="middle" font-size="15" font-weight="580">Time →</text>
+          <ellipse cx="270" cy="127.61708971135249" rx="4" ry="4" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
+          <ellipse cx="270" cy="156.0932260310474" rx="4" ry="4" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="154" y="58" fill="#715474" text-anchor="middle" font-size="14" font-weight="580">Slower clearance</text>
+          <text x="132" y="152" fill="#21685a" text-anchor="middle" font-size="14" font-weight="580">Usual</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Hold the starting point constant</dt><dd>These idealised curves start after distribution. With the same distribution volume, lower renal clearance lengthens half-life. More drug remains later even if the initial concentrations matched.</dd>
+          <dt>Label the sample</dt><dd>A level immediately after administration and one just before the next dose ask different questions. Record the regimen, infusion and sampling times, renal function and the monitoring protocol before interpreting a value.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Not a dosing chart.</strong> The axes have no clinical targets. In extended-interval regimens a protocol may use a specified timed level rather than a conventional peak–trough pair.</p>
+    </figure>
     <p><strong>Nephrotoxicity</strong> may appear as rising creatinine; <strong>ototoxicity</strong> may impair hearing or balance and can be irreversible. Neuromuscular blockade can worsen weakness, especially with neuromuscular blocking agents or myasthenia gravis. Placental exposure raises fetal ototoxicity concerns. Other nephrotoxic medicines such as vancomycin or amphotericin B and drugs with ototoxic potential such as potent loop diuretics can increase risk. New tinnitus, imbalance or declining kidney function warrants prompt review; absence of fever does not establish drug safety.</p>
     </section>
     <section class="case-study" id="worked-case" aria-labelledby="case-title">

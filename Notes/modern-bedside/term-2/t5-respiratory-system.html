@@ -208,6 +208,24 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -330,7 +348,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; T5</p><h1>History and examination of the respiratory system</h1>
     <p class="lead">A cough tells you the airway has been irritated; it does not say whether the problem lies in an airway, an airspace, the pleura or even the heart. The pleura is the thin covering of the lung and lining of the chest wall; fluid or air can collect in the space between them. The history sets the tempo and the examination locates the disturbance.</p><p class="meta">II BUMS · UNIUG-SUI · Paper I theory · Term II</p>
     <p class="weight" data-mark-group="5–6" data-marks="22"><strong>22 marks shared</strong><span>Theory Topics 5–6 · full Paper I · Topic 5 eligible: MCQ, SAQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#spirometry-fork">Spirometry map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#history">Cough, sputum, breathlessness, bleeding and pain</a></li>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#look">Shape, symmetry and displacement</a></li>
@@ -381,6 +399,16 @@
     <section id="further" class="unit" data-rows="T5.29 T5.31 T5.32" aria-labelledby="h-further"><p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p><h2 id="h-further">CT, MRI, bronchoscopy and lung function</h2>
     <p>CT separates airway, parenchymal and pleural abnormalities in cross-section, including bronchiectasis and masses hidden on radiography. MRI is useful for selected mediastinal, vascular and chest wall questions, less useful for routine air-filled lung detail. Bronchoscopy directly views the airway and can obtain tissue; bronchoalveolar lavage (BAL) samples material from a distal lung region for clinical analysis. These are specialist procedures, not first-line tests for every cough.</p>
     <p>Pulmonary function tests (PFTs) quantify airflow and volume. FEV1 is the volume forced out in the first second; FVC is total forced vital capacity. A reduced FEV1/FVC below the appropriate lower limit supports airflow obstruction. A low FVC with a preserved ratio <i>suggests</i> restriction; total lung capacity is needed to confirm it. Poor effort can imitate disease.</p>
+    <figure class="atlas study-map" id="spirometry-fork" aria-labelledby="spirometry-fork-heading">
+      <figcaption id="spirometry-fork-heading"><span class="atlas-label">Mind map</span><strong>Read a spirometry result in two questions</strong></figcaption>
+      <p class="fork-root">After a technically acceptable forced expiration, inspect FEV₁/FVC</p>
+      <ul class="fork-arms">
+        <li><strong>Ratio below its lower limit</strong>Air leaves too slowly in the first second relative to the total forced vital capacity: an obstructive pattern. A low FVC here can also reflect air trapping.</li>
+        <li><strong>Ratio preserved, FVC low</strong>A small expired volume raises the possibility of restriction. Poor inspiration or early termination can mimic it. A low total lung capacity confirms restriction.</li>
+        <li><strong>Ratio and FVC preserved</strong>This recording does not demonstrate obstruction or a small FVC. Intermittent airway disease or a cause of dyspnoea outside the airways may still be present.</li>
+      </ul>
+      <p class="atlas-note"><strong>Why check the manoeuvre first?</strong> A hesitant start distorts FEV₁; stopping early reduces FVC and may falsely preserve the ratio. Use appropriate reference limits, not the appearance of a single effort.</p>
+    </figure>
     </section>
     <section id="pleura" class="unit" data-rows="T5.33" aria-labelledby="h-pleura"><p class="flag"><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</p><h2 id="h-pleura">When the question is about pleural fluid</h2>
     <p>Pleural aspiration samples fluid for biochemical, cell and other clinical tests to distinguish causes; paired fluid/serum protein and LDH help distinguish an exudate (local disease) from a transudate (systemic pressure/protein imbalance). Pleural biopsy supplies tissue when fluid alone does not answer the question, for example in unexplained recurrent effusion. Both require appropriate specialist assessment, not inference from chest sounds alone.</p>

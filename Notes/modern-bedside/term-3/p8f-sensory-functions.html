@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -323,13 +333,47 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P8F</p><h1>Testing and mapping sensory loss</h1>
     <p class="lead">The aim is a reproducible map of altered sensation, not a succession of “yes” answers. Test one modality at a time, with eyes closed only after the patient understands the task.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term III</p>
     <p class="weight" data-mark-group="Nervous system examination" data-marks="12"><strong>12 marks shared</strong><span>Nervous system examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#sensory-outline">Sensory outlines</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank dk" title="Desirable to know">DK</abbr><a href="#sensation">Compare primary modalities before cortical recognition</a></li>
     </ul></details>
     <section id="sensation" class="unit" data-rows="P8.6" aria-labelledby="h-sensation"><p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p><h2 id="h-sensation">Compare primary modalities before cortical recognition</h2>
     <p>Demonstrate first on a normal area with the eyes open. Then ask the patient to close their eyes; vary timing and side and ask “Where?” or “Same or different?” rather than suggesting an answer. Compare matching points, distal then proximal, and map the boundary of any loss. Protect insensate skin.</p>
     <p><strong>Superficial sensation:</strong> light touch with a wisp; sharp/dull distinction with an approved disposable neurotip without breaking skin; safe warm/cool discrimination when indicated. <strong>Deep sensation:</strong> a vibrating 128 Hz tuning fork on a distal bony prominence and gentle up/down movements of the side-held distal digit for joint position. Move proximally if not felt. <strong>Cortical sensation:</strong> with primary sensation, attention and language first shown to be adequate, test recognition of a familiar object by touch (stereognosis), tracing a number on the palm (graphesthesia) or noticing simultaneous touches on both sides (extinction).</p>
+    <figure class="atlas study-plate" id="sensory-outline" aria-labelledby="sensory-outline-heading">
+      <figcaption id="sensory-outline-heading"><span class="atlas-label">Examination plate · sensory loss</span><strong>Draw the boundary before naming a nerve</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">A bilateral stocking pattern compared with a unilateral patch</title><desc id="plate-img-desc">Both feet and lower shins are shaded to similar heights on the left pair of outlines. Only a small portion of one shin is shaded in the second pair.</desc>
+          <text x="81" y="25" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Distal &amp; symmetric</text>
+          <text x="249" y="25" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">One patch</text>
+          <path d="M165 38L165 192" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(52 51)">
+          <path d="M-17 5 Q-23 41 -15 72 L-12 98 Q-14 108 -25 114 Q-29 121 -18 122 L5 122 Q14 123 12 111 L10 99 Q27 45 16 5Z" fill="#eed8b8" stroke="#263e38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-16 69 Q-2 75 16 69 L10 99 L12 111 Q14 123 5 122 L-18 122 Q-29 121 -25 114 Q-14 108 -12 98Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(114 51)">
+          <path d="M-17 5 Q-23 41 -15 72 L-12 98 Q-14 108 -25 114 Q-29 121 -18 122 L5 122 Q14 123 12 111 L10 99 Q27 45 16 5Z" fill="#eed8b8" stroke="#263e38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-16 69 Q-2 75 16 69 L10 99 L12 111 Q14 123 5 122 L-18 122 Q-29 121 -25 114 Q-14 108 -12 98Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(216 51)">
+          <path d="M-17 5 Q-23 41 -15 72 L-12 98 Q-14 108 -25 114 Q-29 121 -18 122 L5 122 Q14 123 12 111 L10 99 Q27 45 16 5Z" fill="#eed8b8" stroke="#263e38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(279 51)">
+          <path d="M-17 5 Q-23 41 -15 72 L-12 98 Q-14 108 -25 114 Q-29 121 -18 122 L5 122 Q14 123 12 111 L10 99 Q27 45 16 5Z" fill="#eed8b8" stroke="#263e38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(279 51)">
+          <path d="M-17 41Q-10 38 -7 49L-5 83Q-7 90 -14 85Q-18 67 -17 41Z" fill="#d6c5dd" stroke="#715474" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="82" y="205" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Both feet first</text>
+          <text x="245" y="205" fill="#715474" text-anchor="middle" font-size="15" font-weight="580">Compare sides</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Compare distal with proximal</dt><dd>If pin or light touch feels reduced at both toes, work up each limb towards a clearly felt area. A gradual, symmetric change is more typical of a length-dependent neuropathy than a sharp anatomical line.</dd>
+          <dt>Compare the same point side to side</dt><dd>A restricted patch invites testing in and outside a possible nerve or root territory. Check another modality, relevant muscle power and reflexes; adjacent territories overlap.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Do not draw a sharper line than the patient reports.</strong> Mark the modality tested and uncertainty at the border. A sensory outline is a record of findings, not a final localisation.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Clinical reasoning map</span><strong>What shape does the sensory loss make?</strong></figcaption>
     <div class="atlas-body"><strong class="map-root">Follow an abnormal response by testing neighbouring points</strong><ul class="branches">

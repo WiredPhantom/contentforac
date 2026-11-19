@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -323,12 +333,64 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P2D</p><h1>Gait, stance, posture and decubitus</h1>
     <p class="lead">Observe how the patient lies, sits, rises and moves. Each step adds information; not every patient can or should complete every step.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term I</p>
     <p class="weight" data-mark-group="General examination" data-marks="15"><strong>15 marks shared</strong><span>General examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#step-width">Footprints</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#observe">Observe movement safely and describe the phase affected</a></li>
     </ul></details>
     <section id="observe" class="unit" data-rows="P2.2" aria-labelledby="h-observe"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-observe">Observe movement safely and describe the phase affected</h2>
     <p>Ask about pain, dizziness, falls and usual walking aid. Clear the area, provide support and stay close. First describe <strong>decubitus</strong> (lying position) and posture at rest, then how they rise and stand (base, alignment, balance). If safe, watch several steps away, turn and return using their usual aid. Note stride length, time bearing weight, clearance, arm swing and turning. Do not test gait in acute instability, suspected fracture or severe respiratory distress.</p>
+    <figure class="atlas study-plate" id="step-width" aria-labelledby="step-width-heading">
+      <figcaption id="step-width-heading"><span class="atlas-label">Clinical schematic · gait</span><strong>A wider base is not the same as a shorter stance</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Two trails of footprints viewed from above</title><desc id="plate-img-desc">The second trail varies in width and the heels land farther apart across the line of travel. The prints do not record how long the feet were on the floor.</desc>
+          <text x="83" y="28" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Narrower base</text>
+          <text x="249" y="28" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Wider base</text>
+          <path d="M165 40L165 191" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M83 41L83 188" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <path d="M249 41L249 188" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <g transform="translate(70 161) rotate(-8)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(96 134) rotate(8)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(70 108) rotate(-8)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(96 81) rotate(8)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(70 54) rotate(-8)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(221 162) rotate(-15)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(275 132) rotate(10)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(215 112) rotate(-12)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(281 80) rotate(12)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(222 55) rotate(-15)">
+          <path d="M-4 9 C-8 6 -6 1 -6 -3 C-10 -7 -7 -17 -2 -18 C5 -20 8 -12 6 -6 Q3 -1 4 5 Q3 12 -4 9Z" fill="#a8d4c4" stroke="#21685a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <path d="M220 187L276 187" fill="none" stroke="#a76121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M220 182L220 192" fill="none" stroke="#a76121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M276 182L276 192" fill="none" stroke="#a76121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="249" y="212" fill="#a76121" text-anchor="middle" font-size="15" font-weight="580">base width</text>
+          <text x="82" y="212" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">walks up the page</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Across the path</dt><dd>Base width is the side-to-side distance between the feet. A wider base may help balance; watch whether it stays broad throughout the walk or widens only on turning.</dd>
+          <dt>Along the path</dt><dd>Step length is measured forward from one heel to the next opposite heel. Time on a painful limb can be brief even when the two heel positions look quite ordinary.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Report the observation.</strong> “Wide base and irregular placement” describes what you saw. It is not, on its own, a cerebellar diagnosis.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Clinical reasoning map</span><strong>Describe what the patient does to compensate</strong></figcaption>
     <div class="atlas-body"><strong class="map-root">Which part of the stride has changed?</strong><ul class="branches">

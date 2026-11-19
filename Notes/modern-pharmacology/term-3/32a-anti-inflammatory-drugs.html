@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +303,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 32A</p><h1>Steroidal and non-steroidal anti-inflammatory drugs</h1>
     <p class="lead">An inflamed joint can become less painful without its underlying disease being cured. Compare two ways to reduce inflammatory mediators, then ask which normal protective functions those same mediators serve.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 27 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 32 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#aspirin-platelet">Platelet drawing</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li>—<a href="#comparison">Where the two classes act</a></li>
     <li>—<a href="#harms">Link clinical uses to the lost protective function</a></li>
@@ -309,6 +319,31 @@
     <li><strong>Glucocorticoids</strong><span>Prednisolone or locally delivered steroids alter gene expression, reducing cytokines, inflammatory cell activity and mediator synthesis more broadly. The effect often takes longer than directly inhibiting an enzyme.</span></li>
     </ul></div>
     <p class="atlas-note">Aspirin, ibuprofen and a glucocorticoid may all reduce inflammatory symptoms. That shared outcome does not make their onset, targets or harms equivalent.</p></figure>
+    <figure class="atlas study-plate" id="aspirin-platelet" aria-labelledby="aspirin-platelet-heading">
+      <figcaption id="aspirin-platelet-heading"><span class="atlas-label">Drug-target atlas · aspirin</span><strong>Why platelet inhibition outlasts the aspirin in plasma</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Platelet and endothelial cell</title><desc id="plate-img-desc">The small platelet is anucleate. The neighbouring endothelial cell contains a nucleus and can synthesise new cyclo-oxygenase after irreversible enzyme inhibition.</desc>
+          <text x="79" y="27" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Platelet</text>
+          <text x="247" y="27" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Endothelial cell</text>
+          <path d="M17 113 C17 83 48 82 67 84 Q94 68 121 88 Q157 110 133 129 Q112 150 79 142 Q32 146 17 113Z" fill="#e4a79b" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M171 119 Q193 97 209 99 Q235 81 263 92 Q290 103 317 111 L317 133 Q290 140 261 135 Q220 128 171 141Z" fill="#a8d4c4" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="249" cy="113" rx="15" ry="10" fill="#d6c5dd" stroke="#715474" stroke-width="1.6"/>
+          <ellipse cx="38" cy="108" rx="3.1" ry="3.1" fill="#99504a" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="70" cy="124" rx="3.1" ry="3.1" fill="#99504a" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="84" cy="99" rx="3.1" ry="3.1" fill="#99504a" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="102" cy="117" rx="3.1" ry="3.1" fill="#99504a" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="120" cy="104" rx="3.1" ry="3.1" fill="#99504a" stroke="none" stroke-width="1.8"/>
+          <text x="78" y="172" fill="#99504a" text-anchor="middle" font-size="15" font-weight="580">No nucleus</text>
+          <text x="246" y="172" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Nucleus present</text>
+          <text x="165" y="205" fill="#49635a" text-anchor="middle" font-size="15" font-weight="580">Which cell can replace its enzyme?</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Platelet</dt><dd>Aspirin irreversibly acetylates platelet COX-1. Thromboxane A₂ synthesis falls, limiting platelet recruitment. An anucleate platelet cannot meaningfully replace the inhibited enzyme.</dd>
+          <dt>Vessel lining</dt><dd>Nucleated endothelial cells can synthesise fresh enzyme. Platelet function in the circulation recovers mainly as new platelets enter, not simply when aspirin disappears from plasma.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Do not generalise to every NSAID.</strong> A reversible COX inhibitor does not leave the same persistent platelet effect. Aspirin limits platelet aggregation; it does not dissolve an established clot.</p>
+    </figure>
     <p><strong>NSAID</strong> means non-steroidal anti-inflammatory drug. Paracetamol (acetaminophen) is predominantly an analgesic and antipyretic with weak peripheral anti-inflammatory action at usual therapeutic exposure; it is not interchangeable with a conventional anti-inflammatory NSAID. It can cause serious liver injury in overdose. A steroid here means a corticosteroid, not an anabolic androgen. See <a href="../term-2/29f-corticosteroids.html">corticosteroids</a> for their separately rated endocrine objectives.</p>
     </section>
     <section class="unit" id="harms" aria-labelledby="h-harms"><p class="flag">Listed material · no separate priority assigned</p>

@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +303,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 29G</p><h1>Thyroid hormones and antithyroid drugs</h1>
     <p class="lead">A thyroid gland contains a store of hormone already made. Blocking new synthesis, stopping release and slowing the pulse can therefore improve different parts of thyrotoxicosis on different time scales.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term II · Chapter 18 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 29 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#thyroid-store">Thyroid follicle</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="29.9" title="Must know">MK</abbr><a href="#replacement">Describe thyroid hormone action and replacement in deficiency</a></li>
     <li><abbr class="rank mk" data-row="29.10" title="Must know">MK</abbr><a href="#inhibitors">Classify thyroid inhibitors and explain action, kinetics and uses</a></li>
@@ -315,6 +325,47 @@
     <tr><th scope="row">Radioiodine</th><td data-label="Action and kinetics">Taken up by functioning thyroid tissue; local radiation progressively reduces functioning gland mass. Effect takes time.</td><td data-label="Clinical use and hazard">Definitive treatment in selected hyperthyroidism; hypothyroidism can follow. Contraindicated in pregnancy and breastfeeding. Not a way to relieve a rapidly racing heart immediately.</td></tr>
     <tr><th scope="row">Symptom control</th><td data-label="Action and kinetics">A β blocker reduces adrenergic symptoms; some agents at appropriate exposures also reduce peripheral conversion.</td><td data-label="Clinical use and hazard">Useful adjunct for tremor or tachycardia when suitable, not a primary inhibitor of glandular synthesis. Consider airway and conduction contraindications.</td></tr>
     </tbody></table>
+    <figure class="atlas study-plate" id="thyroid-store" aria-labelledby="thyroid-store-heading">
+      <figcaption id="thyroid-store-heading"><span class="atlas-label">Drug-target atlas · thyroid</span><strong>A synthesis inhibitor does not empty the follicle</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Thyroid follicle and nearby blood vessel</title><desc id="plate-img-desc">A ring of follicular cells surrounds colloid containing iodinated thyroglobulin. Release of already formed hormone into blood is distinct from formation of new hormone.</desc>
+          <text x="13" y="24" fill="#49635a" text-anchor="start" font-size="16" font-weight="580">Thyroid follicle</text>
+          <ellipse cx="112" cy="115" rx="78" ry="70" fill="#a8d4c4" stroke="#21685a" stroke-width="2"/>
+          <ellipse cx="112" cy="115" rx="57" ry="48" fill="#efc69e" stroke="#a76121" stroke-width="2"/>
+          <ellipse cx="179.0" cy="115.0" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="173.20754566205426" cy="138.9974619414722" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="156.83175062604352" cy="158.84554470316624" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="132.70413862312148" cy="171.11233446141406" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="104.99659296106722" cy="173.67679182672813" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="78.50000000000001" cy="166.0954988232819" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="57.79586137687853" cy="149.67932988525592" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="46.46411075083502" cy="127.2667897582478" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="46.46411075083502" cy="102.73321024175222" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="57.79586137687851" cy="80.32067011474409" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="78.49999999999997" cy="63.904501176718135" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="104.99659296106717" cy="56.32320817327187" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="132.70413862312148" cy="58.887665538585935" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="156.83175062604352" cy="71.15445529683376" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="173.20754566205426" cy="91.00253805852779" rx="3.9" ry="3.5" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <path d="M84 103q6 -6 12 0" fill="none" stroke="#b27d50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M133 99q6 -6 12 0" fill="none" stroke="#b27d50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M94 134q6 -6 12 0" fill="none" stroke="#b27d50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M123 140q6 -6 12 0" fill="none" stroke="#b27d50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="111" y="120" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">Colloid</text>
+          <path d="M238 43 Q218 86 236 122Q249 165 228 194 L268 194 Q286 155 272 119 Q257 78 279 43Z" fill="#e4a79b" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M165 103L233 103" fill="none" stroke="#715474" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M225.94 99.23 L233 103 L225.94 106.77" fill="none" stroke="#715474" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="205" y="90" fill="#715474" text-anchor="middle" font-size="14" font-weight="580">Release</text>
+          <text x="266" y="214" fill="#99504a" text-anchor="middle" font-size="14" font-weight="580">Blood</text>
+          <text x="94" y="211" fill="#21685a" text-anchor="middle" font-size="14" font-weight="580">Follicular cells</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Make and store</dt><dd>At the colloid-facing surface, thyroid peroxidase helps iodinate and couple tyrosines on thyroglobulin. A thionamide blocks these synthesis steps; preformed hormone remains in the colloid.</dd>
+          <dt>Release and respond</dt><dd>Cells can retrieve stored material and release T₄ and T₃ to blood. A β blocker may relieve tremor or palpitations sooner by limiting adrenergic effects, without emptying the store or curing the cause.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Use the time lag.</strong> Clinical improvement in pulse and a fall in circulating hormone need not occur together. Thyrotoxicosis from leaking stored hormone differs from ongoing excess synthesis.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Mechanism map</span><strong>The store explains the time lag</strong></figcaption>
     <ol class="flow-list">
