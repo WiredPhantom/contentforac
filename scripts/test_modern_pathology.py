@@ -110,7 +110,7 @@ class TermOneNotes(unittest.TestCase):
                     if anchor:
                         self.assertIn(anchor, self.pages[dest].ids, href)
         home = Page(ROOT / 'index.html')
-        entries = [target(home.path, h)[0] for h in home.links if h.startswith('Notes/modern-pathology/')]
+        entries = [target(home.path, h)[0] for h in home.links if h.startswith('Notes/modern-pathology/term-1/')]
         # The extra map link legitimately points at the first chapter a second time.
         self.assertEqual(set(entries), set(self.pages))
 

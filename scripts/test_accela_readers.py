@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 MICRO = ROOT / 'Notes' / 'microbiology'
 PATHOLOGY = ROOT / 'Notes' / 'modern-pathology' / 'term-1'
+TERM_TWO = PATHOLOGY.parent / 'term-2'
 
 
 def read(path):
@@ -18,12 +19,13 @@ class AccelaReaders(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.home = read(ROOT / 'index.html')
-        cls.pages = {p: read(p) for folder in (MICRO, PATHOLOGY) for p in folder.glob('*.html')}
+        cls.pages = {p: read(p) for folder in (MICRO, PATHOLOGY, TERM_TWO) for p in folder.glob('*.html')}
 
     def test_chapter_entries(self):
         self.assertEqual(sum(p.parent == MICRO for p in self.pages), 5)
         self.assertEqual(sum(p.parent == PATHOLOGY for p in self.pages), 18)
-        links = self.home.select('#microbiology a, #modern-pathology a')
+        self.assertEqual(sum(p.parent == TERM_TWO for p in self.pages), 3)
+        links = self.home.select('#microbiology a, #modern-pathology a, #modern-pathology-term-2 a')
         self.assertEqual({ROOT / urlsplit(a['href']).path for a in links}, set(self.pages))
 
     def test_standalone_navigation(self):
