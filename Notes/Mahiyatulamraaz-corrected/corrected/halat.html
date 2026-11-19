@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صحت، مرض اور حالتِ ثالثہ — مصحح نسخہ | ماہیت الامراض</title>
+  
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #5b4fcf;
+      --primary-light: #ede9ff;
+      --secondary: #c0392b;
+      --secondary-light: #fdecea;
+      --accent: #1a7f5a;
+      --accent-light: #e6f7f0;
+      --gold: #b8860b;
+      --gold-light: #fdf6e3;
+      --card-bg: #ffffff;
+      --body-bg: #f4f1fb;
+      --text-main: #22223b;
+      --text-muted: #5c5470;
+      --border: #ddd6fe;
+      --shadow: 0 2px 16px rgba(91,79,207,0.10);
+      --radius: 14px;
+      --font: 'Noto Nastaliq Urdu', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Reader Symbols', serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--body-bg);
+      color: var(--text-main);
+      font-size: 18px;
+      line-height: 2.1;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #3b2fa0 0%, #6c5ce7 100%);
+      color: white;
+      padding: 16px 20px 12px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(91,79,207,0.25);
+    }
+
+    .header-emoji {
+      font-size: 1.6em;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .header h1 {
+      font-size: 1.25em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-top: 4px;
+    }
+
+    .header p {
+      font-size: 0.85em;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 30px;
+    }
+
+    /* INTRO CARD */
+    .intro-card {
+      background: var(--primary-light);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card .section-label {
+      color: var(--primary);
+      font-size: 1.05em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-size: 1.18em;
+      color: var(--primary);
+      margin: 28px 0 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .icon {
+      font-size: 1.1em;
+    }
+
+    /* COMPARISON CARDS */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .compare-card.galen {
+      background: #fff8f0;
+      border-top: 4px solid #e67e22;
+    }
+
+    .compare-card.ibnsina {
+      background: #f0f4ff;
+      border-top: 4px solid var(--primary);
+    }
+
+    .compare-card .name-tag {
+      font-size: 0.95em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .compare-card.galen .name-tag { color: #c0501a; }
+    .compare-card.ibnsina .name-tag { color: var(--primary); }
+
+    .haal-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .haal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.97em;
+    }
+
+    .haal-badge {
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      min-width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78em;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .haal-badge.orange { background: #e67e22; }
+    .haal-badge.green { background: var(--accent); }
+    .haal-badge.red { background: var(--secondary); }
+
+    /* TAQABUL SECTION */
+    .taqabul-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .taqabul-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .taqabul-card {
+      border-radius: var(--radius);
+      padding: 16px 15px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .taqabul-card .t-num {
+      position: absolute;
+      top: -13px;
+      right: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85em;
+      color: white;
+    }
+
+    .taqabul-card .t-title {
+      font-size: 1em;
+      margin-top: 6px;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .taqabul-card .t-body {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    .taqabul-card .t-example {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.83em;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    /* Colors for each type */
+    .tc-1 { background: #fff3e0; border-right: 4px solid #ef6c00; }
+    .tc-1 .t-num { background: #ef6c00; }
+    .tc-1 .t-title { color: #bf360c; }
+    .tc-1 .t-example { background: #ffe0b2; color: #bf360c; }
+
+    .tc-2 { background: #f3e5f5; border-right: 4px solid #8e24aa; }
+    .tc-2 .t-num { background: #8e24aa; }
+    .tc-2 .t-title { color: #6a1b9a; }
+    .tc-2 .t-example { background: #e1bee7; color: #6a1b9a; }
+
+    .tc-3 { background: #e8f5e9; border-right: 4px solid #2e7d32; }
+    .tc-3 .t-num { background: #2e7d32; }
+    .tc-3 .t-title { color: #1b5e20; }
+    .tc-3 .t-example { background: #c8e6c9; color: #1b5e20; }
+
+    .tc-4 { background: #e3f2fd; border-right: 4px solid #1565c0; }
+    .tc-4 .t-num { background: #1565c0; }
+    .tc-4 .t-title { color: #0d47a1; }
+    .tc-4 .t-example { background: #bbdefb; color: #0d47a1; }
+
+    /* DIFFERENCE BOX */
+    .diff-box {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .diff-box .diff-header {
+      padding: 12px 18px;
+      font-size: 1em;
+      color: white;
+    }
+
+    .diff-box .diff-body {
+      padding: 15px 18px;
+      font-size: 0.95em;
+      line-height: 2.1;
+    }
+
+    .diff-box.wajah-1 .diff-header { background: linear-gradient(90deg,#5b4fcf,#8b5cf6); }
+    .diff-box.wajah-2 .diff-header { background: linear-gradient(90deg,#c0392b,#e74c3c); }
+
+    /* TASHBIH */
+    .tashbih-box {
+      background: var(--gold-light);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9em;
+      margin-top: 10px;
+      color: #5a3e00;
+    }
+
+    .tashbih-box .tb-label {
+      color: var(--gold);
+      font-size: 0.85em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* SUMMARY TABLE */
+    .sum-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 10px 0 18px;
+      font-size: 0.9em;
+    }
+
+    .sum-table thead tr {
+      background: var(--primary);
+      color: white;
+    }
+
+    .sum-table th, .sum-table td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid #eee;
+    }
+
+    .sum-table tbody tr:nth-child(even) { background: #f6f3ff; }
+    .sum-table tbody tr:nth-child(odd) { background: #ffffff; }
+    .sum-table tbody tr:last-child td { border-bottom: none; }
+
+    /* LA SEHAT CARDS */
+    .ls-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .ls-card .ls-head {
+      padding: 11px 16px;
+      color: white;
+      font-size: 0.95em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ls-card .ls-body {
+      padding: 14px 16px;
+      font-size: 0.92em;
+      line-height: 2.1;
+      color: var(--text-main);
+    }
+
+    .ls-c1 .ls-head { background: linear-gradient(90deg,#3b82f6,#60a5fa); }
+    .ls-c2 .ls-head { background: linear-gradient(90deg,#8e24aa,#ab47bc); }
+    .ls-c3 .ls-head { background: linear-gradient(90deg,#e67e22,#f39c12); }
+    .ls-c4 .ls-head { background: linear-gradient(90deg,#2e7d32,#4caf50); }
+
+    .sub-card {
+      background: #f8f8f8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      border-right: 3px solid #ccc;
+      font-size: 0.9em;
+    }
+
+    .sub-card.alif { border-right-color: #3b82f6; background: #eff6ff; }
+    .sub-card.be { border-right-color: #8e24aa; background: #fdf4ff; }
+
+    /* MEMORY AID */
+    .memory-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      border: 2px dashed #22c55e;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 18px 0 10px;
+    }
+
+    .memory-box .mem-title {
+      color: #15803d;
+      font-size: 1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .memory-box ul {
+      padding-right: 10px;
+      list-style: none;
+    }
+
+    .memory-box ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+    }
+
+    .memory-box ul li::before {
+      content: "✦";
+      color: #22c55e;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* NOTE BOX */
+    .note-box {
+      background: #fffbeb;
+      border-right: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.88em;
+      color: #78350f;
+      margin-top: 10px;
+      line-height: 2;
+    }
+
+    .note-box .note-label {
+      color: #d97706;
+      font-size: 0.88em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 2px dashed #ddd6fe;
+      margin: 24px 0;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* Responsive font */
+    @media (max-width: 400px) {
+      body { font-size: 16px; }
+      .header h1 { font-size: 1.1em; }
+    }
+
+    @media (min-width: 600px) {
+      body { font-size: 19px; }
+    }
+  </style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body class="ed-legacy">
+<div class="ed-nav"><nav aria-label="کتابی رہنمائی"><span class="mark" lang="en" dir="ltr">accela</span><a href="../index.html">فہرستِ ابواب</a><a href="../syllabus.html">نصابی نقشہ</a></nav></div><aside class="ed-legacy-intro"><strong>مصحح نسخہ · صحت، مرض اور حالتِ ثالثہ</strong> — اختلافِ تعریف کو ایک عضو، ایک فعل اور ایک وقت کی مدد سے سمجھیں۔ کلاسیکی تعبیر اور جدید تشخیص میں فرق ملحوظ رہے۔ <a href="../theory/03-signs.html">ساتھ پڑھیں: علامتِ صحت سے علامتِ مرض تک</a>۔ <a href="../syllabus.html#t1">نصابی اہداف</a></aside>
+
+<!-- HEADER -->
+<header class="header">
+  <span class="header-emoji">🌿 ماہیت الامراض</span>
+  <h1>صحت، مرض اور حالتِ ثالثہ</h1>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <span class="section-label">📖 تعارف</span>
+    بدن انسانی کی حالتوں کے بارے میں جالینوس اور ابن سینا کے درمیان اہم اختلاف پایا جاتا ہے۔ آئیں پہلے دونوں کے نظریات سمجھتے ہیں، پھر ان کے اختلاف کی وجوہات۔
+  </div>
+
+  <!-- COMPARE SECTION -->
+  <div id="read-470" class="section-title"><span class="icon">⚖️</span> دو نظریات کا موازنہ</div>
+
+  <div class="compare-grid">
+    <!-- Galen -->
+    <div class="compare-card galen">
+      <span class="name-tag">🏛️ جالینوس کا نظریہ</span>
+      <ul class="haal-list">
+        <li>
+          <span class="haal-badge orange">۱</span>
+          <span>صحت</span>
+        </li>
+        <li>
+          <span class="haal-badge orange">۲</span>
+          <span>مرض</span>
+        </li>
+        <li>
+          <span class="haal-badge orange">۳</span>
+          <span>لا صحت ولا مرض (حالتِ ثالثہ)</span>
+        </li>
+      </ul>
+    </div>
+    <!-- Ibn Sina -->
+    <div class="compare-card ibnsina">
+      <span class="name-tag">📚 ابن سینا کا نظریہ</span>
+      <ul class="haal-list">
+        <li>
+          <span class="haal-badge">۱</span>
+          <span>صحت</span>
+        </li>
+        <li>
+          <span class="haal-badge">۲</span>
+          <span>مرض</span>
+        </li>
+        <li style="color:#aaa; font-size:0.85em; margin-top:4px; padding-right:4px;">
+          ایک عضو و فعل کے ایک وقت پر حکم میں تیسری قسم ضروری نہیں۔
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- TAQABUL SECTION -->
+  <div class="section-title"><span class="icon">🔗</span> تقابل کیا ہے؟</div>
+
+  <div class="intro-card" style="background:#f0f4ff; border-right-color: var(--primary);">
+    تقابل دو چیزوں کی باہمی مخالفت کو کہتے ہیں — ایسی دو چیزیں جو ایک وقت میں، ایک جگہ، ایک حیثیت سے اکٹھی نہ ہو سکیں۔ اس کی چار قسمیں ہیں:
+  </div>
+
+  <div class="taqabul-grid" style="margin-top: 24px;">
+
+    <div class="taqabul-card tc-1">
+      <div class="t-num">۱</div>
+      <span class="t-title">تقابلِ تضاد</span>
+      <div class="t-body">
+        دونوں چیزیں وجودی ہوں، ایک کو پہچاننے کے لیے دوسرے کی ضرورت نہ ہو، اور دونوں ایک وقت میں جمع نہ ہو سکیں۔ درمیان میں تیسری صورت نکل سکتی ہے۔
+      </div>
+      <span class="t-example">🖤 سیاہی ↔ سفیدی</span>
+    </div>
+
+    <div class="taqabul-card tc-2">
+      <div class="t-num">۲</div>
+      <span class="t-title">تقابلِ تضایف</span>
+      <div class="t-body">
+        دونوں چیزیں وجودی ہوں اور ایک چیز کو پہچاننے کا انحصار دوسرے پر ہو۔
+      </div>
+      <span class="t-example">👨 باپ ↔ بیٹا</span>
+    </div>
+
+    <div class="taqabul-card tc-3">
+      <div class="t-num">۳</div>
+      <span class="t-title">تقابلِ ملکہ و عدمِ ملکہ</span>
+      <div class="t-body">
+        ایک وصف کا ہونا اور اسی وصف کا اس محل میں نہ ہونا جو اس کی صلاحیت رکھتا ہے، جیسے آنکھ میں بینائی اور نابینائی۔
+      </div>
+      <span class="t-example">👁️ بینائی ↔ نابینائی</span>
+    </div>
+
+    <div class="taqabul-card tc-4">
+      <div class="t-num">۴</div>
+      <span class="t-title">تقابلِ ایجاب و سلب</span>
+      <div class="t-body">
+        ایک ہی لحاظ سے کسی بات کا اثبات اور اسی بات کی نفی۔ نہ دونوں جمع ہو سکتے ہیں نہ دونوں اٹھ سکتے ہیں؛ قابلیت کی شرط لگانا ضروری نہیں۔
+      </div>
+      <span class="t-example">مثال: یہ عضو متحرک ہے / یہ عضو متحرک نہیں ہے۔</span>
+    </div>
+
+  </div>
+
+  <div class="memory-box" style="margin-top:20px;">
+    <span class="mem-title">🧠 یاد رکھنے کا آسان طریقہ (چار قسمیں)</span>
+    <ul>
+      <li>تضاد = دونوں وجودی + تیسری صورت ممکن ← مثال: رنگ</li>
+      <li>تضایف = دونوں وجودی + ایک کا انحصار دوسرے پر ← مثال: رشتہ</li>
+      <li>ملکہ و عدم = ایک وجودی + ایک عدمی + قابلیت ہو ← مثال: آنکھ</li>
+      <li>ایجاب و سلب = ایک ہی قضیے کا اثبات و نفی۔</li>
+    </ul>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- IKHTILAAF KI WAJAH -->
+  <div class="section-title"><span class="icon">🔍</span> اختلاف کی دو وجوہات</div>
+
+  <!-- Wajah 1 -->
+  <div class="diff-box wajah-1">
+    <div class="diff-header">📌 پہلی وجہ — تقابل کا فرق</div>
+    <div class="diff-body">
+      جالینوس صحت اور مرض کے درمیان تقابلِ تضاد مانتا ہے — یعنی دونوں وجودی چیزیں ہیں جیسے سیاہی اور سفیدی۔ اس لیے ان کے درمیان ایک تیسری حالت نکل سکتی ہے (نہ پوری سیاہی، نہ پوری سفیدی — بلکہ درمیان کا رنگ)۔
+      <div class="tashbih-box">
+        <span class="tb-label">💡 مثال</span>
+        جیسے کوئی چیز نہ بالکل سفید ہو، نہ بالکل سیاہ — اسی طرح کوئی شخص نہ بالکل تندرست ہو، نہ بالکل بیمار۔
+      </div>
+      درسی تقابل میں ابن سینا کی دوئی کو ملکہ و عدم سے سمجھاتے ہیں۔ القانون کے مقدمے میں بحث دراصل تیسری قسم کی ضرورت پر ہے: زوالِ صحت کے عنوان میں درمیانی صورت بھی زیرِ بحث آ سکتی ہے۔
+    </div>
+  </div>
+
+  <!-- Wajah 2 -->
+  <div class="diff-box wajah-2" style="margin-top:16px;">
+    <div class="diff-header">📌 دوسری وجہ — تعریف کا فرق</div>
+    <div class="diff-body">
+
+      <div style="background:#fff5f5; border-radius:10px; padding:12px 14px; margin-bottom:12px; border-right:3px solid #e74c3c;">
+        <span style="color:#c0392b; font-size:0.88em; display:block; margin-bottom:4px;">🏛️ جالینوس کی تعریف</span>
+        صحت: وہ طبعی حالت جس سے بدن کے تمام افعال صحیح ہوں۔
+        مرض: صحت کے مقابل غیر طبعی حالت جس سے فعل میں خلل ہو۔ ہر مریض کے تمام افعال کا بیک وقت بگڑنا لازم نہیں۔
+        <div class="note-box" style="margin-top:8px;">
+          <span class="note-label">⚠️ نتیجہ</span>
+          جالینوس کی تقسیم میں کامل صحت اور نمایاں مرض کے بیچ ایسی صورتیں بیان ہوتی ہیں جن میں بعض افعال سلامت اور بعض متاثر ہوں۔
+        </div>
+      </div>
+
+      <div style="background:#f0f4ff; border-radius:10px; padding:12px 14px; border-right:3px solid #5b4fcf;">
+        <span style="color:#5b4fcf; font-size:0.88em; display:block; margin-bottom:4px;">📚 ابن سینا کی تعریف</span>
+        صحت: وہ حالت جس سے بدن کے افعال صحیح ہوں۔
+        مرض: وہ حالت جس سے بدن کے افعال بگڑ جائیں۔
+        <div class="note-box" style="margin-top:8px; background:#f0f4ff; border-right-color:#5b4fcf; color:#3730a3;">
+          <span class="note-label" style="color:#5b4fcf;">✅ نتیجہ</span>
+          یہاں ابن سینا کا لحاظ ایک ہی فعل، ایک ہی عضو اور ایک ہی وقت کا ہے۔ مجموعی جسمانی حالت کے بیان میں درمیانی کیفیت کا ذکر پھر بھی مفید ہے۔
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="section-title" style="margin-top:28px;"><span class="icon">📋</span> خلاصہ — ایک نظر میں</div>
+
+  <table class="sum-table">
+    <thead>
+      <tr>
+        <th>موضوع</th>
+        <th>جالینوس</th>
+        <th>ابن سینا</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>حالتوں کی تعداد</td>
+        <td>تین</td>
+        <td>زیرِ بحث فعل کے لحاظ سے دو</td>
+      </tr>
+      <tr>
+        <td>تقابل کی قسم</td>
+        <td>تضاد</td>
+        <td>ملکہ و عدم ملکہ</td>
+      </tr>
+      <tr>
+        <td>صحت کی تعریف</td>
+        <td>تمام افعال صحیح</td>
+        <td>افعال صحیح (تمام کی شرط نہیں)</td>
+      </tr>
+      <tr>
+        <td>تیسری حالت</td>
+        <td>ممکن ہے</td>
+        <td>الگ قسم بنانا لازم نہیں</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider" />
+
+  <!-- LA SEHAT WA LA MARAZ -->
+  <div class="section-title"><span class="icon">🌓</span> لا صحت ولا مرض — حالتِ ثالثہ کی صورتیں</div>
+
+  <div class="intro-card" style="background:#fef3c7; border-right-color:#f59e0b;">
+    <span class="section-label" style="color:#b45309;">📌 تعریف</span>
+    وہ حالت جس میں نہ پوری طرح صحت ہو اور نہ پوری طرح مرض — اسے حالتِ ثالثہ کہتے ہیں۔ اس کی چار بڑی صورتیں ہیں:
+  </div>
+
+  <!-- Soorat 1 -->
+  <div class="ls-card ls-c1" style="margin-top:16px;">
+    <div class="ls-head">
+      <span>۱</span>
+      <span>نہ پوری صحت، نہ پورا مرض</span>
+    </div>
+    <div class="ls-body">
+      قدیم تقسیم میں صحت یاب ہوتے شخص یا کمزور افعال کی مثال ملتی ہے۔ صرف عمر سے بچے یا بزرگ کو مریض نہ کہیں۔
+    </div>
+  </div>
+
+  <!-- Soorat 2 -->
+  <div class="ls-card ls-c2">
+    <div class="ls-head">
+      <span>۲</span>
+      <span>مختلف اوقات میں صحت اور مرض</span>
+    </div>
+    <div class="ls-body">
+      کوئی شخص کسی موسم میں تندرست رہے اور کسی موسم میں بیمار ہو جائے۔
+      <div class="sub-card" style="border-right-color:#8e24aa; background:#fdf4ff;">
+        مثال: ایک شخص میں بعض موسموں میں دمے کی علامات بڑھتی ہیں اور دوسرے موسم میں نہیں؛ ہر مریض کے لیے ایک موسم مقرر نہیں۔
+      </div>
+      <div class="note-box" style="margin-top:10px;">
+        <span class="note-label">💡 اہم وضاحت</span>
+        یہ نہیں سمجھنا کہ ہر کوئی حالتِ ثالثہ میں ہے — یہاں مراد یہ ہے کہ اس شخص کے اندر مرض کی استعداد پہلے سے موجود ہوتی ہے، جو موافق موسم آنے پر ظاہر ہوتی ہے۔
+      </div>
+    </div>
+  </div>
+
+  <!-- Soorat 3 -->
+  <div class="ls-card ls-c3">
+    <div class="ls-head">
+      <span>۳</span>
+      <span>ایک ہی وقت میں صحت اور مرض — الگ اعضاء یا الگ جنسوں میں</span>
+    </div>
+    <div class="ls-body">
+      ایک ہی وقت میں کوئی شخص بعض لحاظ سے صحت مند ہو اور بعض لحاظ سے بیمار ہو۔ اس کی دو صورتیں ہیں:
+
+      <div class="sub-card alif" style="margin-top:12px;">
+        الف: صحت اور مرض الگ الگ اعضاء میں ہوں
+        <br/>
+        مثال: اندھے کا پورا بدن صحت مند ہو مگر آنکھوں میں بیماری ہو۔
+      </div>
+
+      <div class="sub-card be">
+        ب: صحت اور مرض دور کی دو جنسوں میں جمع ہوں
+        <br/>
+        مثال: کوئی شخص مزاج (Temperament) کے اعتبار سے تندرست ہو لیکن ترکیب (Structure) کے اعتبار سے بیمار ہو۔
+      </div>
+    </div>
+  </div>
+
+  <!-- Soorat 4 -->
+  <div class="ls-card ls-c4">
+    <div class="ls-head">
+      <span>۴</span>
+      <span>قریب کی دو جنسوں میں صحت اور مرض</span>
+    </div>
+    <div class="ls-body">
+      کوئی شخص مقدار (Quantity) کے اعتبار سے تندرست ہو لیکن عدد (Number) کے اعتبار سے بیمار ہو۔
+    </div>
+  </div>
+
+  <!-- MEMORY AID FINAL -->
+  <div class="memory-box">
+    <span class="mem-title">🧠 حالتِ ثالثہ کی چار صورتیں — آسان یادداشت</span>
+    <ul>
+      <li>نہ پوری صحت نہ پورا مرض ← بوڑھے، بچے، کمزور</li>
+      <li>مختلف اوقات میں ← دمہ کا مریض</li>
+      <li>ایک وقت میں — الگ اعضاء یا دور کی جنسیں ← اندھا / مزاج و ترکیب</li>
+      <li>ایک وقت میں — قریب کی جنسیں ← مقدار و عدد</li>
+    </ul>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<aside class="ed-guide"><h2>مربوط مطالعہ</h2><p>حالتِ ثالثہ کے بارے میں لفظی بحث اور کسی خاص فعل کی جانچ ایک ہی سوال نہیں۔ مثال میں عضو، فعل اور وقت بدل کر جواب آزمائیں۔</p><p>ساتھ پڑھیں: <a href="../corrected/marz.html">علم الاحوال: سبب، مرض اور عرض</a>؛ <a href="../theory/03-signs.html">علامتِ صحت سے علامتِ مرض تک</a>۔</p><p>القانون فی الطب (عربی): <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.Shamela0010706-ara1.completed#L104-L111">شاملہ <bdi class="code" dir="ltr">104–111</bdi></a>؛ <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.Shamela0010706-ara1.completed#L2994-L3005">شاملہ <bdi class="code" dir="ltr">2994–3005</bdi></a>۔ <a href="../../Mahiyatulamraaz/halat.html">غیر تبدیل شدہ اصل باب</a>۔</p></aside>
+<div class="ed-tail"><nav aria-label="مطالعے کی ترتیب"><a href="../corrected/marz.html">پچھلا باب: علم الاحوال: سبب، مرض اور عرض</a> <a href="../corrected/marztypes.html">اگلا باب: اجناسِ امراض</a> <a href="../index.html">مکمل فہرست</a></nav></div>
+</body>
+</html>
