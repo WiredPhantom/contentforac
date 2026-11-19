@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -294,7 +304,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 27</p><h1>Local anaesthetics</h1>
     <p class="lead">Loss of sensation in one area need not imply loss of consciousness. Local anaesthetics interrupt impulse conduction along nerves; their useful selectivity is largely a matter of where the drug acts.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term I · Chapter 9 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 27 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#ionisation-plate">Membrane drawing</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="27.1" title="Must know">MK</abbr><a href="#classes">Describe and classify local anaesthetics</a></li>
     <li><abbr class="rank dk" data-row="27.2" title="Desirable to know">DK</abbr><a href="#mechanism">Explain the mechanism of local anaesthesia</a></li>
@@ -315,6 +325,131 @@
     <li><strong>Interrupt conduction</strong><span>Less inward sodium current means an action potential cannot propagate. Pain may be lost before deep pressure or motor function, but differential block is not absolute.</span></li>
     </ol>
     <p class="atlas-note">The membrane-crossing species and the channel-binding species need not be the same. This explains why acidic inflamed tissue can be harder to anaesthetise.</p></figure>
+    <figure class="atlas study-plate" id="ionisation-plate" aria-labelledby="ionisation-plate-heading">
+      <figcaption id="ionisation-plate-heading"><span class="atlas-label">Mechanism plate · local anaesthetic</span><strong>The form that enters is not the main form that blocks</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Weak-base local anaesthetic crossing a nerve membrane</title><desc id="plate-img-desc">Neutral base B crosses the lipid bilayer. Inside the axon B can regain a proton to become BH positive, which can bind in a sodium channel from its internal side.</desc>
+          <text x="16" y="25" fill="#49635a" text-anchor="start" font-size="15" font-weight="580">Outside the nerve</text>
+          <rect x="12" y="82" width="306" height="42" rx="1" fill="#f3e3c6" stroke="none" stroke-width="0"/>
+          <ellipse cx="18" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="18" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M18 89L20 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M18 117L16 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="29" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="29" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M29 89L31 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M29 117L27 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="40" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="40" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M40 89L42 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M40 117L38 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="51" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="51" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M51 89L53 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M51 117L49 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="62" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="62" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M62 89L64 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M62 117L60 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="73" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="73" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M73 89L75 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M73 117L71 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="84" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="84" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M84 89L86 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 117L82 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="95" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="95" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M95 89L97 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M95 117L93 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="106" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="106" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M106 89L108 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M106 117L104 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="117" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="117" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M117 89L119 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M117 117L115 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="128" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="128" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M128 89L130 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M128 117L126 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="139" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="139" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M139 89L141 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M139 117L137 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="150" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="150" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M150 89L152 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M150 117L148 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="161" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="161" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M161 89L163 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M161 117L159 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="172" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="172" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M172 89L174 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M172 117L170 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="183" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="183" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M183 89L185 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M183 117L181 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="194" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="194" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M194 89L196 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M194 117L192 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="205" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="205" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M205 89L207 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M205 117L203 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="258" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="258" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M258 89L260 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M258 117L256 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="269" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="269" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M269 89L271 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M269 117L267 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="280" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="280" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M280 89L282 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M280 117L278 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="291" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="291" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M291 89L293 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M291 117L289 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="302" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="302" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M302 89L304 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M302 117L300 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="313" cy="84" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <ellipse cx="313" cy="122" rx="4" ry="4" fill="#a8d4c4" stroke="#21685a" stroke-width="1"/>
+          <path d="M313 89L315 102" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M313 117L311 106" fill="none" stroke="#c6a269" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M206 72q14 -9 20 6l-1 51q-8 13 -18 2z" fill="#d6c5dd" stroke="#715474" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M241 78q9 -15 17 -6l1 59q-10 12 -18 -2z" fill="#d6c5dd" stroke="#715474" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="46" y="60" fill="#715474" text-anchor="middle" font-size="17" font-weight="580">BH⁺</text>
+          <text x="83" y="60" fill="#49635a" text-anchor="middle" font-size="18" font-weight="580">⇌</text>
+          <text x="116" y="60" fill="#21685a" text-anchor="middle" font-size="18" font-weight="580">B</text>
+          <path d="M116 66L116 151" fill="none" stroke="#21685a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M119.77 143.94 L116 151 L112.23 143.94" fill="none" stroke="#21685a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="116" y="174" fill="#21685a" text-anchor="middle" font-size="18" font-weight="580">B</text>
+          <text x="150" y="174" fill="#49635a" text-anchor="middle" font-size="18" font-weight="580">⇌</text>
+          <text x="190" y="174" fill="#715474" text-anchor="middle" font-size="17" font-weight="580">BH⁺</text>
+          <path d="M209 158L232 132" fill="none" stroke="#715474" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M224.50 134.79 L232 132 L230.14 139.78" fill="none" stroke="#715474" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M228 125L238 125" fill="none" stroke="#99504a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="236" y="54" fill="#263e38" text-anchor="middle" font-size="14" font-weight="580">Na⁺ channel</text>
+          <text x="16" y="210" fill="#49635a" text-anchor="start" font-size="15" font-weight="580">Inside the axon</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>B · lipid access</dt><dd>For typical weak-base local anaesthetics the uncharged fraction crosses the nerve membrane readily. Low extracellular pH shifts the balance towards charged BH⁺, so less neutral drug is available for entry.</dd>
+          <dt>BH⁺ · channel block</dt><dd>Inside the axon a fraction is protonated again. Binding from the inner side favours open or inactivated voltage-gated sodium channels; less inward current means propagation becomes less likely.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Connect pH to the observation.</strong> Block may be less reliable in inflamed acidic tissue. That is a limitation of access, not evidence that the tissue has no sodium channels.</p>
+    </figure>
     </section>
     <section class="unit" id="safety" aria-labelledby="h-safety"><p class="flag"><abbr class="rank dk" data-row="27.3" title="Desirable to know">DK</abbr> Desirable to know</p>
     <h2 id="h-safety">Uses, precautions and complications</h2>

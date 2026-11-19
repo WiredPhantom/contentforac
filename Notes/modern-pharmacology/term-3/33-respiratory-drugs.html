@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -294,7 +304,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 33</p><h1>Cough, COPD and bronchial asthma</h1>
     <p class="lead">Cough can clear secretions; wheeze can reflect narrowed airways; breathlessness can persist after chest sounds fade. Identify the function at risk before deciding whether to suppress a symptom, open an airway or control inflammation.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 29 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 33 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#airway-calibre">Airway cross-sections</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="32.1" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.1" title="Must know">MK</abbr><a href="#classes">Classify drugs for cough, COPD and asthma</a></li>
     <li><abbr class="rank mk" data-row="32.2" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.2" title="Must know">MK</abbr><a href="#safety">Explain respiratory drug mechanisms, contraindications and specific adverse effects</a></li>
@@ -303,6 +313,33 @@
     <section class="unit" id="classes" aria-labelledby="h-classes"><p class="flag"><abbr class="rank mk" data-row="32.1" title="Must know">MK</abbr> Topic 32 · <abbr class="rank mk" data-row="33.1" title="Must know">MK</abbr> Topic 33</p>
     <h2 id="h-classes">Classify by purpose, not just by symptom</h2>
     <p>A <strong>bronchodilator</strong> relaxes airway muscle. A <strong>controller</strong> reduces future symptoms or exacerbations, often by reducing inflammation. A <strong>reliever</strong> provides rapid symptom relief; some prescribed inhaler strategies combine rapid bronchodilation with inhaled corticosteroid. In asthma, variable narrowing and inflammation coexist: rapid relief alone does not control the inflammatory risk. In chronic obstructive pulmonary disease (<strong>COPD</strong>), persistent airflow limitation and exacerbations often require sustained bronchodilation. A wheeze or cough by itself proves neither diagnosis.</p>
+    <figure class="atlas study-plate" id="airway-calibre" aria-labelledby="airway-calibre-heading">
+      <figcaption id="airway-calibre-heading"><span class="atlas-label">Drug-target atlas · airway</span><strong>A bronchodilator opens the lumen without clearing the whole wall</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Asthmatic airway before and after relief of muscle tone</title><desc id="plate-img-desc">The first airway has a small lumen. The second is wider after smooth muscle relaxation, yet inflamed mucosa and an adherent plug of mucus are still shown.</desc>
+          <text x="80" y="26" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Tight muscle</text>
+          <text x="249" y="26" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">After relaxation</text>
+          <ellipse cx="80" cy="107" rx="62" ry="52.699999999999996" fill="#a8d4c4" stroke="#21685a" stroke-width="2"/>
+          <ellipse cx="80" cy="107" rx="40" ry="32.8" fill="#e4a79b" stroke="#99504a" stroke-width="1.6"/>
+          <g transform="translate(80 107)">
+          <path d="M-20 1 Q-24 -6 -14 -8 Q-13 -19 -4 -13 Q2 -22 9 -14 Q19 -17 18 -7 Q28 2 17 6 Q15 17 5 13 Q-4 24 -10 14 Q-21 16 -17 8Z" fill="#fcf9f2" stroke="#99504a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <path d="M62 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="250" cy="107" rx="69" ry="58.65" fill="#a8d4c4" stroke="#21685a" stroke-width="2"/>
+          <ellipse cx="250" cy="107" rx="60" ry="49.199999999999996" fill="#e4a79b" stroke="#99504a" stroke-width="1.6"/>
+          <ellipse cx="250" cy="107" rx="41" ry="32.800000000000004" fill="#fcf9f2" stroke="#99504a" stroke-width="1.5"/>
+          <path d="M212 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M48 162L41 179" fill="none" stroke="#21685a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M218 162L211 179" fill="none" stroke="#21685a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="158" y="199" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">Outer band: muscle · inner wall: mucosa</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Change in minutes</dt><dd>A β₂ agonist can relax bronchial smooth muscle, increasing calibre and easing airflow. Symptom relief tells you that a reversible component was present.</dd>
+          <dt>What can remain</dt><dd>Mucosal oedema, inflammatory cells and mucus can continue to narrow the passage. Inhaled corticosteroid-containing treatment addresses airway inflammation over time; steroid alone is not an immediate smooth muscle relaxant.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Quiet is not always better.</strong> Less wheeze with greater air entry can mean improvement. Less wheeze with exhaustion and very poor air entry can signal critically low flow and needs emergency assessment.</p>
+    </figure>
     <table>
     <caption>Drug groups in three clinical settings</caption>
     <thead><tr><th scope="col">Setting</th><th scope="col">Main classes</th><th scope="col">What the classification tells you</th></tr></thead>

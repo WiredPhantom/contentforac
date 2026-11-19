@@ -196,6 +196,24 @@
       .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
       .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
 </head>
 <body>
@@ -270,7 +288,7 @@
         <p class="lead">A larger organ does not always contain more cells. Distinguish changes in cell size, number, type and organisation, and connect each to its cause.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 2 of 18</p>
         <p class="weight" data-topic-marks="10"><strong>Topic 9: 10 marks</strong><span>Shared across 9a–9b · MCQ and SAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#epithelial-change">Biopsy map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">1 section</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -311,6 +329,16 @@
         <p>Now reverse the problem. In a leg immobilised in a cast, fibres receive less mechanical stimulus. Protein synthesis falls and intracellular systems break down contractile proteins. <strong>Autophagy</strong> allows a cell to recycle some of its own organelles; it can be a survival response rather than proof that the cell is dying. The first change is smaller surviving fibres, not replacement of muscle by scar. With prolonged deprivation some cells may also be lost. Atrophy refers to a previously developed tissue shrinking; an organ that never developed to normal size is hypoplastic.</p>
         <h3>Replacement, disorganisation and invasion are three different observations</h3>
         <p>Normal ciliated airway cells move mucus towards the throat. An orderly squamous lining can better withstand persistent irritation but cannot perform that sweeping function. This is a trade-off in <strong>metaplasia</strong>: new cells mature along another lineage. In <strong>dysplasia</strong>, look instead at the relationship between cells. Nuclei that should align near the base lose their orientation; mitotic figures occur above the basal layer, and cells no longer mature normally toward the surface. To establish <strong>invasion</strong>, identify abnormal cells across the basement membrane in supporting tissue. Nuclear darkness alone cannot answer that third question.</p>
+    <figure class="atlas study-map" id="epithelial-change" aria-labelledby="epithelial-change-heading">
+      <figcaption id="epithelial-change-heading"><span class="atlas-label">Mind map</span><strong>Read a reflux biopsy in three passes</strong></figcaption>
+      <p class="fork-root">Columnar cells are present where squamous lining is expected</p>
+      <ul class="fork-arms">
+        <li><strong>Identity · what tissue is present?</strong>In Barrett oesophagus, a metaplastic columnar lining replaces the usual stratified squamous epithelium. Intestinal-type goblet cells support intestinal metaplasia; they are not evidence of invasion.</li>
+        <li><strong>Order · how do the cells mature?</strong>Nuclear crowding, disordered maturation and atypia raise the question of dysplasia. Inflammation can produce reactive atypia, so the whole architectural pattern matters.</li>
+        <li><strong>Boundary · where are the cells?</strong>A malignant epithelial proliferation extending through its basement membrane into stroma represents invasion. A superficial specimen may not include enough of the interface to assess it.</li>
+      </ul>
+      <p class="atlas-note"><strong>Do not turn the branches into a timeline.</strong> Metaplasia can persist without dysplasia. A metaplastic biopsy increases the importance of appropriate follow-up; it is not a diagnosis of cancer.</p>
+    </figure>
       </section>
       <section class="case-study" id="worked-case" aria-labelledby="case-title">
         <p class="case-label">Worked case</p>

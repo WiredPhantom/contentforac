@@ -202,6 +202,24 @@
     .local .rank { min-width:2.1rem; }
     @media screen and (max-width:36rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -255,7 +273,7 @@
         <p class="lead">When someone struggles to breathe, is air failing to reach alveoli, is the exchange surface disappearing, or are air spaces filling with exudate? Use anatomy to distinguish chronic airway disease from acute pneumonia.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term III · Chapter 3 of 3</p>
         <p class="weight" data-topic-marks="15"><strong>Topic 19: 15 marks</strong><span>Shared across 19a and 19b in the full paper · MCQ, SAQ and LAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#obstructed-breath">Airflow map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local"><summary>Learning objectives <span class="count">5 objectives</span><span class="arr" aria-hidden="true"></span></summary>
         <ul>
@@ -332,6 +350,16 @@
         <p>In a severe episode the lungs may be distended and smaller airways obstructed by tenacious mucus. Microscopy can show mucus plugs, epithelial shedding, eosinophils and oedema. <strong>Curschmann spirals</strong> are coiled mucus casts of small airways; <strong>Charcot–Leyden crystals</strong> reflect eosinophil breakdown. They can be clues but are neither necessary nor specific. Over time, subepithelial collagen makes the basement membrane region appear thickened, smooth muscle enlarges, goblet cells and mucous glands increase and vascularity can increase. This combination is <strong>airway remodelling</strong>; destruction of alveolar septa is not its defining lesion.</p>
         <p>Episodes of wheeze, chest tightness, cough and breathlessness often vary across the day or night and with exposures. A fall in expiratory flow during symptoms followed by demonstrable improvement, or significant variation over time, supports variable airflow limitation. Wheezing alone does not distinguish asthma from other narrowing. In a severe attack a quiet or “silent” chest with exhaustion can mean too little air is moving to make a wheeze, not recovery. A sustained severe attack (historically <strong>status asthmaticus</strong>) can cause respiratory failure and is an emergency.</p>
         <p class="takeaway"><strong>Contrast two airway walls:</strong> smooth muscle contraction in asthma can change calibre from hour to hour; remodelling can add fixed narrowing. In <a href="#bronchiectasis">bronchiectasis</a>, muscle and elastic support have been destroyed and the affected lumen is permanently enlarged. Both can contain mucus, but mucus alone cannot tell them apart.</p>
+    <figure class="atlas study-map" id="obstructed-breath" aria-labelledby="obstructed-breath-heading">
+      <figcaption id="obstructed-breath-heading"><span class="atlas-label">Mind map</span><strong>Three lesions that make expiration difficult</strong></figcaption>
+      <p class="fork-root">Air leaves slowly. Which structure is responsible?</p>
+      <ul class="fork-arms">
+        <li><strong>Contracted smooth muscle</strong>In asthma, variable bronchial muscle contraction can rapidly change lumen size. A bronchodilator may relieve this component without removing the underlying inflammation.</li>
+        <li><strong>Mucus and swollen wall</strong>Chronic bronchitis can narrow airways from within and from the wall; productive cough is an important clue. Mucus plugging can coexist with asthma.</li>
+        <li><strong>Loss of supporting walls</strong>In emphysema, loss of elastic recoil and radial traction promotes small-airway collapse on expiration. Opening the airway does not reconstruct destroyed alveolar walls.</li>
+      </ul>
+      <p class="atlas-note"><strong>Connect mechanism to the patient.</strong> These mechanisms can coexist. An obstructive spirometry pattern establishes airflow limitation, not which lesion is present by itself.</p>
+    </figure>
       </section>
       <section class="unit" id="bronchiectasis" aria-labelledby="h-bronchiectasis" data-row="19.14" data-priority="MK">
         <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Damaged bronchi</p>

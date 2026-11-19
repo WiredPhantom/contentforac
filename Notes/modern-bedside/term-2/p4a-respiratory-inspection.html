@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -323,7 +333,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P4A</p><h1>Watching the chest breathe</h1>
     <p class="lead">The most useful first respiratory instrument is time spent watching a patient breathe at rest. A patient who cannot finish a sentence needs assessment before a detailed demonstration of chest shape.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term II</p>
     <p class="weight" data-mark-group="Respiratory examination" data-marks="12"><strong>12 marks shared</strong><span>Respiratory examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#breathing-traces">Breathing traces</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#inspect">Describe breathing, chest movement, veins and central position</a></li>
     </ul></details>
@@ -338,6 +348,28 @@
     </ol>
     <p class="atlas-note">Describe rate, rhythm and character separately. No chest shape or breathing pattern alone identifies the diagnosis.</p></figure>
     <p>Distinguish laboured breathing from breathing fast without obvious extra effort. Deep sustained breathing can reflect acidosis; cycles of increasing and decreasing depth with pauses are a periodic pattern. Report observations, not a classical pulse/breathing category. A trachea displaced away from a quiet side in an acutely distressed, poorly perfused patient is an emergency; absence of visible deviation is not reassuring.</p>
+    <figure class="atlas study-plate" id="breathing-traces" aria-labelledby="breathing-traces-heading">
+      <figcaption id="breathing-traces-heading"><span class="atlas-label">Pattern plate · inspection</span><strong>Separate depth, rhythm and pauses</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Two idealised breathing traces over time</title><desc id="plate-img-desc">The upper trace repeats deep breaths without pauses. The lower trace increases then decreases in depth, pauses, and starts the cycle again. Height represents excursion, not oxygen level.</desc>
+          <text x="13" y="26" fill="#263e38" text-anchor="start" font-size="16" font-weight="580">Deep, regular breaths</text>
+          <path d="M15 73L309 73" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <path d="M18 73 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0 q8.75 -44 17.5 0 q8.75 13.64 17.5 0" fill="none" stroke="#21685a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="13" y="127" fill="#263e38" text-anchor="start" font-size="16" font-weight="580">Waxing and waning</text>
+          <path d="M15 165L309 165" fill="none" stroke="#c7cfc0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <path d="M18 165 q5.5 -8 11.0 0 q5.5 2.48 11.0 0 q5.5 -22 11.0 0 q5.5 6.82 11.0 0 q5.5 -40 11.0 0 q5.5 12.4 11.0 0 q5.5 -50 11.0 0 q5.5 15.5 11.0 0 q5.5 -32 11.0 0 q5.5 9.92 11.0 0 q5.5 -16 11.0 0 q5.5 4.96 11.0 0 q5.5 -6 11.0 0 q5.5 1.8599999999999999 11.0 0h48 M220 165 q5.25 -8 10.5 0 q5.25 2.48 10.5 0 q5.25 -24 10.5 0 q5.25 7.4399999999999995 10.5 0 q5.25 -44 10.5 0 q5.25 13.64 10.5 0 q5.25 -50 10.5 0 q5.25 15.5 10.5 0" fill="none" stroke="#715474" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M174 187L218 187" fill="none" stroke="#a76121" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M174 182L174 189" fill="none" stroke="#a76121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M218 182L218 189" fill="none" stroke="#a76121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="196" y="208" fill="#a76121" text-anchor="middle" font-size="14" font-weight="580">pause</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Read across time</dt><dd>A tall breath indicates greater chest excursion in the sketch. Sustained deep breathing can compensate for metabolic acidosis; the drawing does not establish the cause.</dd>
+          <dt>Look beyond a single breath</dt><dd>Waxing and waning depth alternating with apnoea suggests periodic (Cheyne–Stokes) breathing. Counting only a short active segment overstates the rate and misses the pause.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Watch the patient, not a label.</strong> Record rate, effort and alertness. Gasping or new pauses with impaired consciousness need immediate clinical help, not prolonged observation to complete a pattern.</p>
+    </figure>
     </section>
     <details class="local companions"><summary>Review the written lesson<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><a href="t5-respiratory-system.html">T5 · History and examination of the respiratory system</a></li>

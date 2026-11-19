@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -294,7 +304,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 29A</p><h1>Antihypertensives, including diuretics</h1>
     <p class="lead">Arterial pressure depends on cardiac output (blood pumped per minute) and the resistance of the vessels into which the heart ejects. The kidney can sustain a rise in pressure by retaining salt and water. Each major drug class interrupts a different part of this system.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term II · Chapter 12 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 29 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#diuretic-nephron">Nephron sites</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="29.1" title="Must know">MK</abbr><a href="#classes">Classify drugs used for hypertension</a></li>
     <li><abbr class="rank mk" data-row="29.2" title="Must know">MK</abbr><a href="#properties">Explain mechanisms, kinetics, uses, contraindications, interactions and precautions</a></li>
@@ -325,6 +335,41 @@
     <tr><th scope="row">Diuretics</th><td data-label="Action, disposition and use">Thiazide-like agents often give sustained daily pressure control; loops usually have a shorter effect and require delivery into the tubular lumen. Aldosterone antagonists have a role in selected resistant hypertension.</td><td data-label="Precautions, interactions and adverse effects">Assess volume, sodium, potassium and kidney function. Potassium supplements or renin–angiotensin inhibitors plus potassium-sparing agents increase hyperkalaemia risk. NSAIDs can blunt the effect and impair kidney perfusion.</td></tr>
     <tr><th scope="row">Other mechanisms</th><td data-label="Action, disposition and use">α₁ blockers reduce vascular tone but favour postural hypotension. Central sympatholytics reduce sympathetic outflow. Hydralazine directly relaxes arterioles; reflex tachycardia and salt retention can offset it.</td><td data-label="Precautions, interactions and adverse effects">Clonidine withdrawal can produce rebound hypertension. Hydralazine can cause a lupus-like syndrome with prolonged exposure. These agents have selected uses rather than interchangeable first-line roles.</td></tr>
     </tbody></table>
+    <figure class="atlas study-plate" id="diuretic-nephron" aria-labelledby="diuretic-nephron-heading">
+      <figcaption id="diuretic-nephron-heading"><span class="atlas-label">Drug-target atlas · nephron</span><strong>Follow sodium around the loop and into the collecting duct</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Sites of action for three diuretic groups</title><desc id="plate-img-desc">The tubule descends into medulla, turns and ascends. Site 1 is on the thick ascending limb, site 2 in the early distal tubule, site 3 in the late distal nephron and collecting duct.</desc>
+          <text x="13" y="24" fill="#49635a" text-anchor="start" font-size="14" font-weight="580">Cortex</text>
+          <rect x="10" y="116" width="310" height="90" rx="2" fill="#f3e9da" stroke="none" stroke-width="0"/>
+          <path d="M10 116L320 116" fill="none" stroke="#b8ac97" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+          <text x="15" y="147" fill="#49635a" text-anchor="start" font-size="14" font-weight="580">Medulla</text>
+          <path d="M31 68 C19 31 76 21 80 60 C82 81 70 86 61 83" fill="none" stroke="#99504a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M33 62q-5 -21 18 -22 q28 1 21 21q-5 13 -20 8q-18 -6 -6 -18q15 -14 20 4q1 10 -11 8" fill="none" stroke="#99504a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M62 83 C71 68 85 54 93 63 C107 82 77 80 88 91 C106 98 110 65 119 82 L122 177 C122 202 157 202 157 177 L157 95 C154 71 173 57 183 63 C193 73 181 85 197 86 C211 86 207 58 222 63 C237 65 225 81 242 82 L265 82" fill="none" stroke="#21685a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M62 83 C71 68 85 54 93 63 C107 82 77 80 88 91 C106 98 110 65 119 82 L122 177 C122 202 157 202 157 177 L157 95 C154 71 173 57 183 63 C193 73 181 85 197 86 C211 86 207 58 222 63 C237 65 225 81 242 82 L265 82" fill="none" stroke="#d7eadd" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M272 45Q261 66 265 83 L268 191" fill="none" stroke="#a76121" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M272 45Q261 66 265 83 L268 191" fill="none" stroke="#f8d89c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M122 132L122 153" fill="none" stroke="#21685a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M125.77 145.94 L122 153 L118.23 145.94" fill="none" stroke="#21685a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M157 160L157 141" fill="none" stroke="#21685a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M153.23 148.06 L157 141 L160.77 148.06" fill="none" stroke="#21685a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M268 164L268 183" fill="none" stroke="#a76121" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M271.77 175.94 L268 183 L264.23 175.94" fill="none" stroke="#a76121" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="157" cy="131" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="157" y="135.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">1</text>
+          <ellipse cx="182" cy="64" rx="10" ry="10" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="182" y="68.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">2</text>
+          <ellipse cx="266" cy="100" rx="10" ry="10" fill="#a76121" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="266" y="104.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">3</text>
+          <text x="169" y="215" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">Tubular flow follows the arrows</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>1 → 2 · different transporters</dt><dd>Loop drugs such as furosemide inhibit the Na⁺–K⁺–2Cl⁻ cotransporter in the thick ascending limb. Thiazides act farther along, on the Na⁺–Cl⁻ cotransporter in the early distal tubule.</dd>
+          <dt>3 · the potassium trade-off</dt><dd>More sodium delivered distally can favour potassium loss. ENaC blockers and aldosterone antagonists reduce sodium uptake in the late distal nephron and limit potassium secretion instead.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Predict the laboratory result.</strong> “Diuretic” alone does not predict a low potassium: the nephron site, kidney function and concurrent renin–angiotensin drugs all matter.</p>
+    </figure>
     <p>A non-steroidal anti-inflammatory drug (NSAID) reduces prostaglandin-mediated dilation of the arteriole carrying blood into the kidney’s filtering tuft; an ACE inhibitor or ARB relaxes the efferent arteriole; a diuretic can reduce circulating volume. Together these effects may lower filtration substantially. This three-way interaction is best understood by tracing blood <i>into</i> and <i>out of</i> the glomerulus, not by remembering three drug names in isolation.</p>
     </section>
     <section class="unit" id="selection" aria-labelledby="h-selection"><p class="flag"><abbr class="rank nk" data-row="29.3" title="Nice to know">NK</abbr> Nice to know</p>

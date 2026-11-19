@@ -196,6 +196,16 @@
       .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
       .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
 </head>
 <body>
@@ -270,7 +280,7 @@
         <p class="lead">A thrombus forms in one place. An embolus travels. That distinction connects a deep leg-vein thrombosis to sudden obstruction of a pulmonary artery.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 9 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 11: 5 marks</strong><span>Shared across 11a–11d · MCQ and SAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#thrombus-layers">Thrombus section</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">5 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -292,6 +302,33 @@
           <li><strong>Hypercoagulability:</strong> inherited conditions such as factor V Leiden or acquired states such as malignancy, pregnancy or major surgery increase the tendency to clot. One patient may have several components of the triad.</li>
         </ul>
         <p>Platelets adhere and aggregate; fibrin stabilises the mass and traps other blood cells. The relative proportions depend on where and under what flow conditions it forms.</p>
+    <figure class="atlas study-plate" id="thrombus-layers" aria-labelledby="thrombus-layers-heading">
+      <figcaption id="thrombus-layers-heading"><span class="atlas-label">Gross pathology · sketch</span><strong>Read the layers as a record of moving blood</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Laminated thrombus attached to the vessel wall</title><desc id="plate-img-desc">A wall-attached mass projects into the lumen. Alternating pale and dark bands run through it, while a channel for blood remains above.</desc>
+          <path d="M9 55 Q127 46 320 62 V164 Q147 157 9 168Z" fill="#e4a79b" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 70 Q150 62 320 77 V149 Q145 141 9 154Z" fill="#f8ebe0" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M56 150 Q78 147 93 121 Q119 80 154 82 Q184 83 212 106 Q246 135 281 146Q150 141 56 150Z" fill="#ab6256" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M76 144 Q113 132 117 106 Q122 92 132 88" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M100 144 Q139 128 143 102 Q145 91 153 86" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M130 143 Q162 131 168 110 Q173 97 179 94" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M165 143 Q195 130 202 106" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M199 143 Q222 132 225 122" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 91L73 91" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M65.94 87.23 L73 91 L65.94 94.77" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="26" y="39" fill="#35647e" text-anchor="start" font-size="14" font-weight="580">Blood flow</text>
+          <path d="M158 105L224 43" fill="none" stroke="#263e38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="230" y="43" fill="#263e38" text-anchor="start" font-size="14" font-weight="580">Layers</text>
+          <path d="M145 146L151 182" fill="none" stroke="#263e38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="162" y="204" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Attachment to the vessel wall</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Alternating bands</dt><dd>In flowing blood, platelet- and fibrin-rich pale layers can alternate with darker red-cell-rich layers (lines of Zahn). They support formation during life and may be subtle in venous thrombi.</dd>
+          <dt>Attachment matters</dt><dd>A thrombus forms in relation to an endothelial or endocardial surface. A smooth, gelatinous, unattached postmortem clot can separate by gravity but lacks the same repeated lamination.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Do not confuse thrombus with embolus.</strong> The mural mass is still in place here. A detached fragment becomes a thromboembolus only when it is carried to another site.</p>
+    </figure>
         <h3>Why a normal clot stops but a pathological thrombus can grow</h3>
         <p>At a small vessel injury, exposed subendothelial material supports platelet adhesion. Activated platelets recruit neighbours, and fibrin stabilises the plug. Adjacent intact endothelium ordinarily discourages platelet attachment and restrains coagulation. Flow carries active clotting factors away. As healing proceeds, fibrinolysis (enzymatic breakdown of fibrin) helps clear the plug. A thrombus forms when pro-clotting influences extend beyond what is needed for haemostasis or appear where no protective seal is required.</p>
         <p>Stasis matters particularly in veins: active factors are not carried away efficiently and fresh inhibitors arrive less readily. At an injured arterial plaque, a roughened surface and rapid flow favour platelet attachment. Neither “red venous” nor “pale arterial” means a pure material. Both can contain platelets, fibrin and blood cells, in different proportions. Layers formed during blood flow, <strong>lines of Zahn</strong>, can help distinguish a thrombus formed during life from a soft, usually unattached post-mortem clot.</p>

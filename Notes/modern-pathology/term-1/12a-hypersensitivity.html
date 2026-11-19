@@ -196,6 +196,16 @@
       .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
       .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
     }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
 </head>
 <body>
@@ -270,7 +280,7 @@
         <p class="lead">Classify an immune injury by the cells or molecules doing the damage, not just by the tissue that hurts. The same organ can be injured by different immune mechanisms.</p>
         <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 11 of 18</p>
         <p class="weight" data-topic-marks="5"><strong>Topic 12: 5 marks</strong><span>Shared across 12a–12c · MCQ only</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#antibody-patterns">Antibody patterns</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
       </header>
       <details class="local">
         <summary>In this chapter <span class="count">1 section</span><span class="arr" aria-hidden="true"></span></summary><ul>
@@ -302,6 +312,46 @@
         </tbody></table>
         <h3>Two questions that separate the easily confused types</h3>
         <p><strong>Type II or III?</strong> Ask where the antibody meets its target. Antibody binding to an antigen already fixed in a basement membrane is type II. Deposition of complexes involving a soluble antigen is type III. In both, complement and neutrophils may participate; their presence alone does not settle the distinction.</p>
+    <figure class="atlas study-plate" id="antibody-patterns" aria-labelledby="antibody-patterns-heading">
+      <figcaption id="antibody-patterns-heading"><span class="atlas-label">Immunopathology · schematic</span><strong>Where the antibody binds predicts what lights up</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Linear and granular patterns of glomerular immunofluorescence</title><desc id="plate-img-desc">One loop has continuous staining along its basement membrane. The second has irregular, separated deposits. The sketch encodes distribution, not actual fluorescence colour.</desc>
+          <text x="82" y="26" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">Linear</text>
+          <text x="246" y="26" fill="#263e38" text-anchor="middle" font-size="17" font-weight="580">Granular</text>
+          <g transform="translate(82 100)">
+          <path d="M-48 0 C-47 -43 7 -56 39 -28 C67 -3 43 35 16 41 C-12 49 -48 33 -48 0Z" fill="#f4ebd9" stroke="#bba789" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-48 0 C-47 -43 7 -56 39 -28 C67 -3 43 35 16 41 C-12 49 -48 33 -48 0Z" fill="none" stroke="#21685a" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(245 100)">
+          <path d="M-48 0 C-47 -43 7 -56 39 -28 C67 -3 43 35 16 41 C-12 49 -48 33 -48 0Z" fill="#f4ebd9" stroke="#bba789" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-48 0 C-47 -43 7 -56 39 -28 C67 -3 43 35 16 41 C-12 49 -48 33 -48 0Z" fill="none" stroke="#cbbfa5" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="-47" cy="-4" rx="3" ry="3" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-39" cy="-24" rx="4" ry="4" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-34" cy="-27" rx="2.7" ry="2.7" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-19" cy="-39" rx="3" ry="3" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="0" cy="-41" rx="5" ry="5" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="7" cy="-41" rx="2" ry="2" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="32" cy="-31" rx="4" ry="4" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="39" cy="-28" rx="2" ry="2" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="49" cy="-5" rx="5" ry="5" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="45" cy="14" rx="3" ry="3" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="28" cy="34" rx="4" ry="4" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="22" cy="37" rx="2" ry="2" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-4" cy="42" rx="4" ry="4" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-20" cy="37" rx="3" ry="3" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          <ellipse cx="-41" cy="23" rx="5" ry="5" fill="#715474" stroke="#fcf9f2" stroke-width="0.5"/>
+          </g>
+          <text x="82" y="177" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Fixed target</text>
+          <text x="245" y="177" fill="#715474" text-anchor="middle" font-size="15" font-weight="580">Patchy deposits</text>
+          <text x="165" y="204" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">Capillary loops · pattern, not stain colour</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Type II example · anti-GBM disease</dt><dd>Antibody binds a regularly distributed target in the glomerular basement membrane. On immunofluorescence, immunoglobulin can outline the capillary wall as a smooth line.</dd>
+          <dt>Type III example · immune-complex nephritis</dt><dd>Complexes lodge or form at discrete sites. Immunoglobulin and complement may appear in irregular granular deposits instead of tracing every part of the wall.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Name the pattern first.</strong> Both mechanisms can produce haematuria. A granular pattern is not specific for lupus, and antibody-mediated disease does not always mean linear glomerular staining.</p>
+    </figure>
         <p><strong>Type I or IV?</strong> An itchy wheal appearing soon after exposure fits mast-cell mediators. A delayed, eczematous reaction to a contact allergen fits T-cell recruitment. Timing helps, but the defining distinction is the immune mechanism. A single disease can involve more than one mechanism, so classify the particular lesion in the question.</p>
         <h3>Sensitisation explains what changes between two exposures</h3>
         <p>An <strong>antigen</strong> is recognised by the immune system; an <strong>allergen</strong> is an antigen that elicits an allergic response. During sensitisation to an allergen, helper T-cell signals can lead B cells to produce IgE. IgE attaches to high-affinity receptors on mast cells. On a subsequent encounter, cross-linking of cell-bound IgE triggers mediator release. Preformed histamine helps produce a raised, itchy wheal; newly synthesised lipid mediators can sustain bronchoconstriction and leakage. A later influx of inflammatory cells, including eosinophils, can keep symptoms going after the first wave. Both phases still belong to type I; a later phase is not automatically type IV.</p>

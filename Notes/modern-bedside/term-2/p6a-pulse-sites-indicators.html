@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -325,7 +335,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P6A</p><h1>Finding pulse sites and describing each wave</h1>
     <p class="lead">A pulse point is where an artery can be gently compressed against a firm structure. Use the radial artery to learn timing, then compare other sites when the clinical question requires it.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term II</p>
     <p class="weight" data-mark-group="Pulse" data-marks=""><strong>No separate pulse weight</strong><span>Pulse also contributes to vitals and cardiovascular examination; no independent station marks specified</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#foot-pulses">Foot pulse sites</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#sites">Locate and palpate the seven arterial sites</a></li>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#character">Measure rate separately from size and speed of rise</a></li>
@@ -345,6 +355,33 @@
     <tr><th scope="row">Posterior tibial (qaṣabatul-kubrā muakhkhar)</th><td data-label="Landmark and technique">Curve fingers just behind and below the medial ankle bone. Compare with the other foot.</td></tr>
     <tr><th scope="row">Dorsalis pedis (qadam zāhri)</th><td data-label="Landmark and technique">Feel on the dorsum of the foot, just lateral to the extensor tendon of the big toe. Anatomical position varies; check the other foot pulse too.</td></tr>
     </tbody></table>
+    <figure class="atlas study-plate" id="foot-pulses" aria-labelledby="foot-pulses-heading">
+      <figcaption id="foot-pulses-heading"><span class="atlas-label">Surface anatomy · foot</span><strong>Two pulses, two different surfaces of the foot</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Dorsalis pedis and posterior tibial pulse sites</title><desc id="plate-img-desc">DP is on the dorsum just lateral to the tendon going to the big toe. PT is behind and slightly below the medial malleolus on the inner ankle.</desc>
+          <text x="83" y="24" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Dorsum</text>
+          <text x="248" y="24" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Medial ankle</text>
+          <path d="M61 191 Q68 160 56 134 C49 115 39 93 43 78 Q45 65 54 71 Q56 54 65 61 Q68 47 77 56 Q82 42 89 51 Q98 41 103 54 Q110 72 103 99 Q99 122 115 143 Q124 159 116 191Z" fill="#eed8b8" stroke="#263e38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M89 186 Q98 135 87 105 Q86 76 98 55" fill="none" stroke="#ad8866" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M81 185 Q90 140 78 106 Q74 79 81 58" fill="none" stroke="#c6a786" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="81" cy="121" rx="5" ry="5" fill="#21685a" stroke="#fcf9f2" stroke-width="1.6"/>
+          <path d="M76 119L30 119" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="27" y="110" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">DP</text>
+          <path d="M240 47 L283 48 Q274 101 280 129 Q297 160 277 164 Q256 169 218 166 Q177 166 172 156 Q169 149 186 146 Q204 140 220 126 Q243 106 240 47Z" fill="#eed8b8" stroke="#263e38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="252" cy="118" rx="9" ry="12" fill="#f4ebd9" stroke="#af906d" stroke-width="1.6"/>
+          <path d="M272 108 Q279 130 269 142" fill="none" stroke="#bca086" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="265" cy="128" rx="5" ry="5" fill="#21685a" stroke="#fcf9f2" stroke-width="1.6"/>
+          <path d="M270 129L301 117" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="305" y="112" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">PT</text>
+          <text x="165" y="211" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">Palpation sites · not to scale</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>DP · dorsalis pedis</dt><dd>Ask for brief extension of the great toe to identify its extensor tendon; let the foot relax. Feel just lateral to that tendon on the dorsum, rather than pressing on the tendon itself.</dd>
+          <dt>PT · posterior tibial</dt><dd>Find the medial malleolus, then move behind and slightly below it, in the groove towards the Achilles tendon. Use light pressure and compare the same site on the other foot.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>A difficult pulse is not a diagnosis.</strong> Check the other pedal pulse, warmth and symptoms; confirm uncertain flow appropriately. Sudden pain, pallor or weakness with loss of pulses is urgent.</p>
+    </figure>
     </section>
     <section id="character" class="unit" data-rows="P6.17 P6.18 P6.19 P6.20 P6.21 P6.22 P6.23 P6.24" aria-labelledby="h-character"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-character">Measure rate separately from size and speed of rise</h2>
     <p><i>Miqdār-i-inbisāṭ</i> concerns the amount of expansion (compare a large, <i>aẓīm</i>, with a small, <i>saghīr</i>, wave); <i>kaifiyat-i-qar‘a</i> concerns the felt impact. <i>Sarī‘</i> and <i>baṭī</i> refer to quick and slow movement of a beat, whereas <i>mutawātir</i> and <i>mutafāwit</i> refer to frequent and spaced beats. In a modern report give the amplitude, upstroke, rate and rhythm you actually observed rather than assigning a classical pulse type.</p>

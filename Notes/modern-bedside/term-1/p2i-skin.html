@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -323,12 +333,51 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P2I</p><h1>Describing a skin finding at the bedside</h1>
     <p class="lead"><i>Imteḥān-e-Jild</i> is skin examination. Describe a lesion in words from which another student could recognise it before naming a disease.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term I</p>
     <p class="weight" data-mark-group="General examination" data-marks="15"><strong>15 marks shared</strong><span>General examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#lesion-profiles">Lesion profiles</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#skin">Inspect distribution and examine one representative lesion</a></li>
     </ul></details>
     <section id="skin" class="unit" data-rows="P2.10" aria-labelledby="h-skin"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-skin">Inspect distribution and examine one representative lesion</h2>
     <p>Ask about onset, itch, pain, fever, new drugs, contact exposure and evolution. Obtain consent and expose only the required area in neutral light, including palms, soles and pressure areas when relevant. Compare with surrounding skin, particularly when redness is subtle. Describe site, number, symmetry, size, colour, arrangement, border and surface, then texture, warmth and tenderness if appropriate. Hand hygiene and suitable precautions matter for broken skin.</p>
+    <figure class="atlas study-plate" id="lesion-profiles" aria-labelledby="lesion-profiles-heading">
+      <figcaption id="lesion-profiles-heading"><span class="atlas-label">Morphology plate · skin</span><strong>Look across the surface as well as down on it</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 202" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Macule, papule and vesicle in profile</title><desc id="plate-img-desc">The macule changes colour but stays level with the surface. The papule rises as solid tissue. A thin roof encloses fluid in the vesicle.</desc>
+          <g transform="translate(9 0)">
+          <path d="M0 92H96V151H0Z" fill="#eed8b8" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 92H96" fill="none" stroke="#263e38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 126Q20 119 42 127T96 125" fill="none" stroke="#ccab81" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="48" y="182" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Macule</text>
+          </g>
+          <path d="M36 92L73 92" fill="none" stroke="#715474" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <g transform="translate(115 0)">
+          <path d="M0 92H27 C34 92 32 70 47 68 C63 67 64 92 72 92 H96V151H0Z" fill="#eed8b8" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 92H27 C34 92 32 70 47 68 C63 67 64 92 72 92 H96" fill="none" stroke="#263e38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 126Q20 119 42 127T96 125" fill="none" stroke="#ccab81" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="48" y="182" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Papule</text>
+          </g>
+          <g transform="translate(115 0)">
+          <path d="M33 90 Q36 70 47 70 Q59 68 65 90Z" fill="#e4a79b" stroke="#99504a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(221 0)">
+          <path d="M0 92H25 Q47 38 71 92 H96V151H0Z" fill="#eed8b8" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 92H25 Q47 38 71 92 H96" fill="none" stroke="#263e38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 126Q20 119 42 127T96 125" fill="none" stroke="#ccab81" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="48" y="182" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Vesicle</text>
+          </g>
+          <g transform="translate(221 0)">
+          <path d="M28 91 Q47 47 68 91Z" fill="#c2dbe3" stroke="#35647e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M34 84 Q42 81 48 84 T62 84" fill="none" stroke="#35647e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="165" y="30" fill="#49635a" text-anchor="middle" font-size="16" font-weight="580">Skin surface in profile</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Level or raised?</dt><dd>Side lighting shows a shadow under an elevation. A macule changes colour without changing height. A papule is palpable and solid; its colour need not differ much from adjacent skin.</dd>
+          <dt>Solid or fluid-filled?</dt><dd>Both a papule and a vesicle project above the surface. A translucent roof or a visible fluid level favours a vesicle. Once the roof breaks, an erosion or crust can hide the original shape.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>At the bedside.</strong> Describe an intact lesion if available. Do not puncture a blister to decide what to call it.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Clinical reasoning map</span><strong>Describe what you could draw</strong></figcaption>
     <div class="atlas-body"><strong class="map-root">Examine a representative lesion</strong><ul class="branches">

@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +303,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 31C</p><h1>Drugs for diarrhoea and constipation</h1>
     <p class="lead">Changing stool frequency is not always the first priority. With diarrhoea the immediate danger can be loss of water and electrolytes; with constipation the key distinction can be hard stool versus a blocked intestine.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 26 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 31 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#oral-rehydration">Transport drawing</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="31.1" title="Must know">MK</abbr><a href="#classes">Classify gastrointestinal drugs</a></li>
     <li><abbr class="rank mk" data-row="31.2" title="Must know">MK</abbr><a href="#effects">Explain mechanisms, uses and adverse effects of each class</a></li>
@@ -312,6 +322,49 @@
     <li><strong>Judge the right endpoint</strong><span>Improving hydration and perfusion can occur while stools remain loose. Severe dehydration or inability to drink requires urgent clinical assessment.</span></li>
     </ol>
     <p class="atlas-note">The sodium–glucose cotransporter can remain functional during many secretory diarrhoeas. The goal is restoration of circulation, not instant cessation of stool.</p></figure>
+    <figure class="atlas study-plate" id="oral-rehydration" aria-labelledby="oral-rehydration-heading">
+      <figcaption id="oral-rehydration-heading"><span class="atlas-label">Transport plate · intestinal epithelium</span><strong>Sodium and glucose cross the luminal border together</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 231" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Salt, glucose and water during oral rehydration</title><desc id="plate-img-desc">Sodium and glucose enter the enterocyte together from the lumen. At the blood-facing side the sodium pump extrudes sodium and glucose exits by facilitated diffusion. Net solute absorption favours water uptake.</desc>
+          <text x="34" y="25" fill="#49635a" text-anchor="middle" font-size="14" font-weight="580">Lumen</text>
+          <text x="158" y="25" fill="#263e38" text-anchor="middle" font-size="16" font-weight="580">Enterocyte</text>
+          <text x="288" y="25" fill="#49635a" text-anchor="middle" font-size="14" font-weight="580">Blood side</text>
+          <rect x="92" y="39" width="132" height="137" rx="8" fill="#e5efe5" stroke="#21685a" stroke-width="2"/>
+          <path d="M92 51h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 65h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 79h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 93h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 107h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 121h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 135h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 149h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M92 163h-9q-7 4 0 7h9" fill="none" stroke="#21685a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="86" y="72" width="13" height="27" rx="4" fill="#21685a" stroke="#21685a" stroke-width="1"/>
+          <text x="43" y="64" fill="#35647e" text-anchor="middle" font-size="15" font-weight="580">Na⁺ +</text>
+          <text x="43" y="81" fill="#a76121" text-anchor="middle" font-size="14" font-weight="580">glucose</text>
+          <path d="M28 91L125 91" fill="none" stroke="#263e38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M117.94 87.23 L125 91 L117.94 94.77" fill="none" stroke="#263e38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="216" y="59" width="15" height="24" rx="4" fill="#c2dbe3" stroke="#35647e" stroke-width="1.6"/>
+          <path d="M177 71L264 71" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M256.94 67.23 L264 71 L256.94 74.77" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="281" y="76" fill="#35647e" text-anchor="middle" font-size="15" font-weight="580">Na⁺</text>
+          <rect x="216" y="121" width="15" height="24" rx="4" fill="#ecc17f" stroke="#a76121" stroke-width="1.6"/>
+          <path d="M166 133L239 133" fill="none" stroke="#a76121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M231.94 129.23 L239 133 L231.94 136.77" fill="none" stroke="#a76121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="248" y="139" fill="#a76121" text-anchor="start" font-size="14" font-weight="580">Glucose</text>
+          <text x="157" y="158" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">cell</text>
+          <path d="M33 195Q115 209 178 193T296 194" fill="none" stroke="#35647e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M284 192L299 194" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M292.50 189.34 L299 194 L291.51 196.80" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="163" y="220" fill="#35647e" text-anchor="middle" font-size="14" font-weight="580">Net water absorption</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>At the lumen</dt><dd>SGLT1 couples glucose uptake to sodium moving down its electrochemical gradient. The basolateral Na⁺/K⁺ pump maintains that gradient; the glucose itself is not pumped directly by ATP.</dd>
+          <dt>Towards blood</dt><dd>Glucose leaves through a basolateral transporter. Absorbed solutes draw water across the epithelium, even while another pathway is still secreting fluid into the gut.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Judge the right endpoint.</strong> Improved perfusion and urine output can precede a reduction in stool frequency. A very sugary drink lacks the balance of a correctly prepared oral rehydration solution and may worsen osmotic loss.</p>
+    </figure>
     <p>Loperamide acts at peripheral intestinal μ receptors to reduce propulsion and increase time for absorption. It can help selected uncomplicated diarrhoea but may cause constipation, ileus and harm if inflammatory or invasive disease is suspected. Avoid indiscriminate antimotility treatment with bloody stools, high fever or suspected severe colitis; special restrictions apply to children. Bismuth subsalicylate has antisecretory and other effects; it may darken tongue or stool and salicylate risks limit use in some patients. Antibiotics are not routine for every watery stool; use is directed by cause and severity. A high-sugar drink is not equivalent to balanced rehydration solution and can worsen osmotic losses.</p>
     <table>
     <caption>Laxatives work at different steps</caption>

@@ -205,6 +205,16 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +303,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 26B</p><h1>Parasympathomimetics</h1>
     <p class="lead">A drug can increase cholinergic signalling by acting as the messenger or by preventing the normal messenger from being broken down. These routes do not affect exactly the same organs.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term I · Chapter 6 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 26 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#cholinergic-cleft">Synapse drawing</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" data-row="26.1" title="Must know">MK</abbr><a href="#pathways">Classify autonomic drugs and explain their mechanisms</a></li>
     <li><abbr class="rank mk" data-row="26.2" title="Must know">MK</abbr><a href="#clinical">Connect therapeutic uses with adverse effects and contraindications</a></li>
@@ -301,6 +311,39 @@
     <section class="unit" id="pathways" aria-labelledby="h-pathways"><p class="flag"><abbr class="rank mk" data-row="26.1" title="Must know">MK</abbr> Must know</p>
     <h2 id="h-pathways">Direct receptor agonists versus enzyme inhibition</h2>
     <p><strong>Acetylcholine</strong> is released by postganglionic parasympathetic nerves and acts on muscarinic receptors in organs. M₂ signalling slows the sinus node (the heart’s pacemaker) and conduction from atria to ventricles. M₃ signalling increases glandular secretion, contracts the bladder detrusor and bronchial smooth muscle, and contracts the pupil sphincter. At autonomic ganglia and at the skeletal neuromuscular junction, acetylcholine instead acts on <strong>nicotinic</strong> receptors. Acetylcholinesterase rapidly ends its action in the synapse.</p>
+    <figure class="atlas study-plate" id="cholinergic-cleft" aria-labelledby="cholinergic-cleft-heading">
+      <figcaption id="cholinergic-cleft-heading"><span class="atlas-label">Mechanism plate · cholinergic junction</span><strong>Act as the messenger, or keep the messenger in the cleft</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Muscarinic neuroeffector junction</title><desc id="plate-img-desc">Acetylcholine dots leave a nerve ending and bind a muscarinic receptor on the opposing cell. The cleft enzyme AChE breaks down acetylcholine. A direct agonist can instead reach the receptor itself.</desc>
+          <text x="15" y="22" fill="#49635a" text-anchor="start" font-size="14" font-weight="580">Nerve ending</text>
+          <path d="M44 34H135 Q135 48 154 59 Q174 81 157 94 Q120 107 49 97 Q23 89 34 67 Q44 51 44 34Z" fill="#a8d4c4" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="65" cy="79" rx="13" ry="10" fill="#fcf9f2" stroke="#21685a" stroke-width="1.2"/>
+          <ellipse cx="110" cy="77" rx="13" ry="10" fill="#fcf9f2" stroke="#21685a" stroke-width="1.2"/>
+          <ellipse cx="61" cy="80" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="68" cy="77" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="106" cy="77" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="113" cy="80" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="83" cy="109" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="90" cy="120" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <ellipse cx="103" cy="139" rx="3.3" ry="3.3" fill="#a76121" stroke="none" stroke-width="1.8"/>
+          <path d="M17 166 H92 Q100 180 108 165 H117 Q125 165 129 155 H310 V193 H17Z" fill="#eed8b8" stroke="#99504a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M101 155l6 11h10l7 -12" fill="none" stroke="#715474" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M190 141L131 158" fill="none" stroke="#715474" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M138.83 159.66 L131 158 L136.74 152.43" fill="none" stroke="#715474" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="199" y="143" fill="#715474" text-anchor="start" font-size="14" font-weight="580">Agonist</text>
+          <path d="M166 105 l10 -6 l9 6 l-7 6 l-6 -3 l-7 4Z" fill="#c2dbe3" stroke="#35647e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M180 106L211 85" fill="none" stroke="#35647e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="214" y="84" fill="#35647e" text-anchor="start" font-size="15" font-weight="580">AChE</text>
+          <text x="26" y="130" fill="#a76121" text-anchor="start" font-size="15" font-weight="580">ACh</text>
+          <text x="165" y="214" fill="#263e38" text-anchor="middle" font-size="14" font-weight="580">Muscarinic receptor on an effector cell</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>At the receptor</dt><dd>A direct muscarinic agonist such as bethanechol can act without waiting for that nerve ending to release acetylcholine (ACh). It does not substitute at the skeletal muscle nicotinic endplate.</dd>
+          <dt>At the enzyme</dt><dd>Inhibiting acetylcholinesterase (AChE) prolongs the action of released ACh. The benefit and harm depend on which cholinergic junctions the drug reaches, not only on the muscarinic receptor drawn here.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Predict a difference.</strong> Pyridostigmine can improve neuromuscular transmission yet also cause gut cramps. One enzyme target changes signalling at two different receptor families.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Mechanism map</span><strong>Two ways to increase signalling</strong></figcaption>
     <ol class="flow-list">

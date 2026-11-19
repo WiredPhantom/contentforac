@@ -205,6 +205,24 @@
     .map-group li { align-items:baseline; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
+    /* The stem splits into alternatives, not successive steps. */
+    .study-map { container-type:inline-size; }
+    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
+    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
+    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
+    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
+    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
+    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
+    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
+    @container (max-width:30rem) {
+      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
+      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
+      .fork-arms > li { margin-top:.55rem; }
+      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
+      .fork-arms > li:last-child::before { bottom:50%; }
+      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
+    }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -293,7 +311,7 @@
     <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 29B</p><h1>Anti-anginal drugs</h1>
     <p class="lead">Angina is discomfort from a mismatch between myocardial oxygen supply and demand. Think of a ventricle doing work against pressure, stretching with incoming blood and beating at a certain rate. A drug may reduce that work without removing a coronary plaque.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term II · Chapter 13 of 40</p>
     <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 29 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#oxygen-balance">Oxygen balance map</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li>—<a href="#demand">Decrease oxygen demand or restore supply</a></li>
     <li>—<a href="#choices">Match the drug to the angina pattern</a></li>
@@ -301,6 +319,16 @@
     <section class="unit" id="demand" aria-labelledby="h-demand"><p class="flag">Listed material · no separate priority assigned</p>
     <h2 id="h-demand">Decrease oxygen demand or restore supply</h2>
     <p>In stable effort angina a fixed narrowing limits flow reserve. Exercise raises heart rate, pressure and contraction until demand exceeds supply. Coronary vasospasm instead transiently reduces supply even at rest. New, prolonged or worsening rest pain may indicate an acute coronary syndrome and needs urgent assessment; relief with a nitrate does not prove stable angina or even a cardiac origin. Anti-anginals are a listed subdivision; no separate priority is assigned to this material.</p>
+    <figure class="atlas study-map" id="oxygen-balance" aria-labelledby="oxygen-balance-heading">
+      <figcaption id="oxygen-balance-heading"><span class="atlas-label">Mind map</span><strong>Three ways to change the myocardial oxygen balance</strong></figcaption>
+      <p class="fork-root">Which part of supply or demand is the drug changing?</p>
+      <ul class="fork-arms">
+        <li><strong>Filling and wall tension</strong>Venodilation reduces venous return and ventricular stretch. A nitrate can relieve effort angina without removing the atherosclerotic plaque.</li>
+        <li><strong>Rate and diastolic time</strong>Slowing the heart reduces work and lengthens diastole, when much left ventricular coronary perfusion occurs. Excess bradycardia or low pressure can offset the benefit.</li>
+        <li><strong>Epicardial spasm</strong>Relaxing coronary smooth muscle can restore supply during spasm. Calcium-channel blockers can help here; simply lowering heart rate does not remove the spasm.</li>
+      </ul>
+      <p class="atlas-note"><strong>Do not diagnose from drug response.</strong> Relief after a nitrate is not proof of stable angina. New or persistent pain at rest requires urgent evaluation for an acute coronary syndrome.</p>
+    </figure>
     <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
     <figcaption id="visual-title"><span class="atlas-label">Mechanism map</span><strong>Nitrate to relief of wall stress</strong></figcaption>
     <ol class="flow-list">

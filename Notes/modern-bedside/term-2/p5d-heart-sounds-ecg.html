@@ -208,6 +208,16 @@
     .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
     @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
     @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
   </style>
   <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
 </head>
@@ -325,7 +335,7 @@
     <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P5D</p><h1>Heart sounds, murmurs and the ECG</h1>
     <p class="lead">Listening asks when blood moves turbulently. The electrocardiogram asks when electrical activation occurs. At this station learn to describe both without confusing an electrical wave with a valve sound.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term II</p>
     <p class="weight" data-mark-group="Cardiovascular examination" data-marks="12"><strong>12 marks shared</strong><span>Cardiovascular examination · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#chest-electrodes">Chest electrodes</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
     <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
     <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#sounds">Auscultate systematically and time an abnormal sound</a></li>
     <li>—<a href="#recording">Obtain a diagnostic-quality ECG under supervision</a></li>
@@ -356,6 +366,45 @@
     <tr><th scope="row">V4, then V3</th><td data-label="Where it belongs">V4 at left fifth intercostal space in the midclavicular line. Put V3 halfway between V2 and V4. Place electrodes on the chest wall with consent and draping, not over breast tissue.</td></tr>
     <tr><th scope="row">V5 and V6</th><td data-label="Where it belongs">At the same horizontal level as V4 in the left anterior axillary and midaxillary lines respectively.</td></tr>
     </tbody></table>
+    <figure class="atlas study-plate" id="chest-electrodes" aria-labelledby="chest-electrodes-heading">
+      <figcaption id="chest-electrodes-heading"><span class="atlas-label">Placement plate · ECG</span><strong>Place V4 before V3, then carry V4’s level round the chest</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Unfolded anterior and left lateral chest wall</title><desc id="plate-img-desc">V1 and V2 flank the sternum at the fourth interspace. V3 lies between V2 and V4. V4, V5 and V6 follow a horizontal line from the midclavicular to the midaxillary line. Numbers denote chest electrodes, not ribs.</desc>
+          <text x="91" y="23" fill="#49635a" text-anchor="middle" font-size="15" font-weight="580">Front</text>
+          <text x="265" y="23" fill="#49635a" text-anchor="middle" font-size="15" font-weight="580">Left side</text>
+          <rect x="16" y="35" width="297" height="148" rx="10" fill="#eed8b8" stroke="#c8b394" stroke-width="1"/>
+          <rect x="80" y="42" width="20" height="101" rx="7" fill="#f4ebd9" stroke="#af9476" stroke-width="1.3"/>
+          <path d="M20 40 Q48 47 79 40 M101 40 Q139 52 174 43 T309 40" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 62 Q48 69 79 62 M101 62 Q139 74 174 65 T309 62" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 84 Q48 91 79 84 M101 84 Q139 96 174 87 T309 84" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 112 Q48 119 79 112 M101 112 Q139 124 174 115 T309 112" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 151 Q48 158 79 151 M101 151 Q139 163 174 154 T309 151" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 175 Q48 182 79 175 M101 175 Q139 187 174 178 T309 175" fill="none" stroke="#b3997b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="23" y="82" fill="#49635a" text-anchor="start" font-size="12" font-weight="580">rib 4</text>
+          <text x="23" y="110" fill="#49635a" text-anchor="start" font-size="12" font-weight="580">rib 5</text>
+          <path d="M187 138L300 138" fill="none" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+          <ellipse cx="70" cy="101" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="70" y="105.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">1</text>
+          <ellipse cx="111" cy="101" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="111" y="105.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">2</text>
+          <ellipse cx="149" cy="119.5" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="149" y="124.3" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">3</text>
+          <ellipse cx="187" cy="138" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="187" y="142.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">4</text>
+          <ellipse cx="244" cy="138" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="244" y="142.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">5</text>
+          <ellipse cx="293" cy="138" rx="10" ry="10" fill="#21685a" stroke="#fcf9f2" stroke-width="1"/>
+          <text x="293" y="142.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">6</text>
+          <text x="90" y="206" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">sternum</text>
+          <text x="250" y="206" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">V4–V6: one level</text>
+</svg></div>
+        <dl class="plate-key">
+          <dt>Find the anchors</dt><dd>Count from the sternal angle to the second rib, then find the fourth interspace: V1 on the patient’s right sternal edge and V2 on the left. V4 belongs in the left fifth interspace at the midclavicular line.</dd>
+          <dt>Fill the gap, then go lateral</dt><dd>Place V3 halfway between V2 and V4. From V4, move horizontally to V5 at the anterior axillary line and V6 at the midaxillary line. Do not follow a sloping rib down the side.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Why it matters.</strong> A chest lead is a view from a location. High V1/V2 placement can change the early tracing and imitate pathology; check landmarks before interpreting an unexpected pattern.</p>
+    </figure>
     <p>Confirm patient identity, lead placement, standard settings and minimal artefact; label and hand over the tracing promptly in acute symptoms. Acquisition is a teaching activity; the separately rated practical objective below is interpretation.</p>
     </section>
     <section id="ecg" class="unit" data-rows="P5.9" aria-labelledby="h-ecg"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-ecg">Read a rhythm strip and check a twelve-lead ECG</h2>
