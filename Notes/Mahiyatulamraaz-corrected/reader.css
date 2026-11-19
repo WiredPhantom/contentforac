@@ -1,0 +1,499 @@
+/* Reader icons: prefer the device’s native colour font; use the small local subset offline. */
+@font-face {
+  font-family: "Reader Symbols";
+  src: url("fonts/reader-symbols.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("fonts/nastaliq-urdu.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --paper: #fbf8f1;
+  --ink: #24322c;
+  --pine: #174d41;
+  --rust: #894d36;
+  --line: #d7dfd5;
+  --mint: #edf5ee;
+  --muted: #50635a;
+}
+* {
+  box-sizing: border-box;
+}
+.edition {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/2.25 "Noto Nastaliq Urdu",
+    serif;
+}
+.edition a,
+.ed-nav a,
+.ed-tail a {
+  color: #145946;
+  text-underline-offset: 0.28em;
+}
+.edition :focus-visible,
+.ed-nav a:focus-visible,
+.ed-tail a:focus-visible {
+  outline: 3px solid #aa572a;
+  outline-offset: 3px;
+}
+.edition main,
+.ed-inner {
+  max-width: 66rem;
+  margin: auto;
+  padding-inline: clamp(0.9rem, 4vw, 2.6rem);
+}
+.edition main {
+  padding-block: 1rem 3rem;
+}
+.ed-nav,
+.ed-tail {
+  font:
+    15px/2.25 "Noto Nastaliq Urdu",
+    serif;
+  background: #e8efe8;
+  color: #254538;
+  padding: 0.45rem max(1rem, calc((100% - 63rem) / 2));
+  text-align: start;
+}
+.ed-nav nav,
+.ed-tail nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  align-items: baseline;
+}
+.ed-nav .mark {
+  margin-inline-end: auto;
+  color: #23483c;
+  font:
+    700 1.1rem/1.5 Georgia,
+    serif;
+  letter-spacing: 0.025em;
+}
+.ed-head {
+  background: #193f36;
+  color: #fff9eb;
+  padding-block: 1.6rem 1.9rem;
+  border-block-end: 4px solid #bc885c;
+}
+.ed-head h1 {
+  font-size: clamp(1.65rem, 4vw, 2.65rem);
+  font-weight: 650;
+  line-height: 2;
+  margin: 0.1rem 0 0.65rem;
+}
+.ed-head p {
+  margin: 0.35rem 0;
+  max-width: 78ch;
+  color: #f2f2e6;
+}
+.code,
+[lang="en"],
+.num {
+  font-family: system-ui, sans-serif;
+}
+.code,
+.num {
+  font-size: 0.8em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.ed-head .code {
+  color: #e8caa5;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+}
+.edition h2,
+.edition h3 {
+  line-height: 2.05;
+  color: var(--pine);
+  margin: 0.35em 0;
+}
+.edition h2 {
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+}
+.edition h3 {
+  font-size: 1.08rem;
+}
+.ed-sec,
+.ed-toc,
+.ed-case,
+.ed-qa,
+.ed-sources,
+.ed-note,
+.ed-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+  margin: 0.95rem 0;
+}
+.ed-sec {
+  border-inline-start: 4px solid #55836f;
+}
+.ed-sec p,
+.ed-case p,
+.ed-qa p,
+.ed-sources p {
+  margin: 0.45rem 0;
+}
+.edition ul,
+.edition ol {
+  padding-inline-start: 1.7em;
+  margin: 0.45em 0;
+}
+.ed-toc ol,
+.ed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.75rem;
+}
+.ed-toc ol {
+  list-style: inside decimal;
+}
+.ed-toc h2,
+.ed-sources h2 {
+  font-size: 1.13rem;
+}
+.ed-toc {
+  background: #eef3ec;
+}
+.ed-tags {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin: 0;
+}
+.ed-case {
+  background: #fff8ea;
+  border-color: #dccbad;
+}
+.ed-qa {
+  background: #f0f6f4;
+}
+.ed-case h2 {
+  color: #79412c;
+}
+.ed-answer {
+  padding: 0.4rem 0.8rem;
+  border-inline-start: 3px solid #739d91;
+}
+.edition summary {
+  cursor: pointer;
+  color: #184d41;
+}
+.edition details + details {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 0.6rem;
+  padding-block-start: 0.6rem;
+}
+.edition table {
+  border-collapse: collapse;
+  width: 100%;
+  line-height: 2.1;
+}
+.edition th,
+.edition td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.55em 0.7em;
+  border: 1px solid var(--line);
+}
+.edition th {
+  background: #e7f0e7;
+  color: #174435;
+}
+.ed-table {
+  overflow: auto;
+  max-width: 100%;
+  margin: 0.7rem 0;
+}
+.ed-note {
+  background: #fbf0e3;
+  border-color: #dbbd9b;
+}
+.ed-card {
+  display: block;
+  text-decoration: none;
+  margin: 0;
+}
+.ed-card:hover {
+  border-color: #54866e;
+}
+.ed-card strong,
+.ed-card small {
+  display: block;
+}
+.ed-card small {
+  color: var(--muted);
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.65rem;
+}
+.ed-group {
+  margin-block: 1.6rem;
+}
+.ed-sources {
+  font-size: 0.89rem;
+}
+.edition footer {
+  text-align: center;
+  color: var(--muted);
+  padding-block: 1rem;
+}
+.ed-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -8rem;
+  background: white;
+  padding: 0.5rem;
+  z-index: 8;
+}
+.ed-skip:focus {
+  top: 0;
+}
+.ed-map details {
+  margin: 0.7rem 0;
+}
+.ed-map li {
+  padding-block: 0.3em;
+}
+.ed-map .lo {
+  font:
+    0.91rem/1.5 system-ui,
+    sans-serif;
+  display: inline-block;
+  text-align: left;
+  vertical-align: middle;
+}
+.ed-legacy-intro {
+  max-width: 55rem;
+  margin: 1em auto;
+  padding: 0.8em 1.2em;
+  color: #243b30;
+  background: #eff5ec;
+  border-inline-start: 4px solid #59826e;
+  font:
+    15px/2.2 "Noto Nastaliq Urdu",
+    serif;
+}
+.ed-tail a {
+  display: inline-block;
+}
+.ed-step {
+  font-weight: 650;
+  color: var(--pine);
+}
+@media (max-width: 550px) {
+  .edition {
+    font-size: 15px;
+  }
+  .edition td,
+  .edition th {
+    padding: 0.45em;
+  }
+  .edition main {
+    padding-inline: 0.7rem;
+  }
+  .ed-head {
+    padding-block: 1rem;
+  }
+  .ed-head .ed-inner {
+    padding-inline: 1rem;
+  }
+  .ed-nav,
+  .ed-tail {
+    font-size: 13px;
+  }
+  .ed-toc ol {
+    display: block;
+  }
+  .ed-sec,
+  .ed-case,
+  .ed-qa {
+    padding: 0.75rem;
+  }
+  .ed-legacy-intro {
+    margin: 0.6rem;
+  }
+  .ed-note {
+    padding: 0.8rem;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+  .edition {
+    background: white;
+    color: #171e19;
+    font-size: 10.7pt;
+    line-height: 2;
+  }
+  .edition main,
+  .ed-inner {
+    max-width: none;
+    padding: 0;
+  }
+  .ed-head {
+    background: none;
+    color: #142e24;
+    border-block-end: 1px solid #567;
+    padding: 0;
+  }
+  .ed-head p,
+  .ed-head .code {
+    color: #273f32;
+  }
+  .ed-head h1 {
+    font-size: 20pt;
+  }
+  .ed-nav,
+  .ed-tail,
+  .ed-skip,
+  .ed-toc {
+    display: none;
+  }
+  .ed-sec,
+  .ed-qa,
+  .ed-case,
+  .ed-note,
+  .ed-sources {
+    border: 0;
+    border-block-start: 1px solid #aaa;
+    padding: 0.35em 0;
+    margin: 0.6em 0;
+    background: white;
+  }
+  .edition h2,
+  .edition h3,
+  .edition summary {
+    break-after: avoid;
+  }
+  .edition tr,
+  .ed-card {
+    break-inside: avoid;
+  }
+  .ed-table {
+    overflow: visible;
+  }
+  .edition p,
+  .edition li {
+    orphans: 2;
+    widows: 2;
+  }
+  .edition details::details-content {
+    display: contents;
+    content-visibility: visible;
+  }
+  .ed-answer {
+    display: block;
+  }
+  .ed-grid {
+    display: block;
+  }
+  .ed-card {
+    margin: 0.2em 0;
+    padding: 0.3em 0.8em;
+  }
+  .ed-legacy-intro {
+    margin: 0;
+    max-width: none;
+  }
+  .edition a {
+    color: #183a2e;
+  }
+}
+.ed-gloss {
+  font:
+    600 0.79rem/1.5 system-ui,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: #52645a;
+  margin: 0 0 0.45rem;
+  text-align: left;
+}
+.ed-legacy-intro a {
+  color: #155745;
+  text-underline-offset: 0.26em;
+}
+.ed-legacy-intro strong {
+  color: #204c3d;
+}
+.ed-guide {
+  max-width: 58rem;
+  margin: 1rem auto;
+  background: #eef4ed;
+  border: 1px solid #cddbcc;
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  font:
+    15px/2.2 "Noto Nastaliq Urdu",
+    serif;
+  color: #26392e;
+}
+.ed-guide h2 {
+  font:
+    600 1.1rem/2 "Noto Nastaliq Urdu",
+    serif;
+}
+.ed-guide p {
+  margin: 0.25rem 0;
+}
+.ed-guide a {
+  color: #195541;
+  text-underline-offset: 0.24em;
+}
+.ed-guide a:focus-visible {
+  outline: 3px solid #aa572a;
+}
+.ed-guide .code {
+  font:
+    600 0.8em/1.4 system-ui,
+    sans-serif;
+}
+.ed-nav nav,
+.ed-tail nav {
+  justify-content: flex-start;
+}
+.ed-nav .mark {
+  margin-inline-end: 0;
+}
+.ed-nav nav {
+  column-gap: 1.4rem;
+}
+.ed-legacy h1 {
+  line-height: 1.95;
+}
+.ed-legacy .hdr-title {
+  margin: 0;
+}
+.ed-legacy th,
+.ed-legacy td {
+  overflow-wrap: break-word;
+}
+@media print {
+  .ed-guide {
+    border: 0;
+    background: none;
+    padding: 0.5em 0;
+    margin: 0.8em 0;
+  }
+  .ed-gloss {
+    color: #273c31;
+  }
+  .ed-legacy-intro,
+  .ed-guide,
+  .ed-legacy h1 {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علم الاحوال: سبب، مرض اور عرض — مصحح نسخہ | ماہیت الامراض</title>
+  
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f5f0e8;
+      --card: #fffdf7;
+      --border: #e2d9c8;
+      --text: #2c2416;
+      --text-muted: #6b5d4f;
+      --heading: #3d2b1f;
+      --accent1: #c97d3e;
+      --accent2: #7b3f00;
+      --accent3: #a05c2c;
+      --sabab: #7b1818;
+      --marz: #185a7b;
+      --araz: #1a6b3c;
+      --sabab-bg: #fff0f0;
+      --marz-bg: #f0f7ff;
+      --araz-bg: #f0fff5;
+      --sabab-border: #f5c6c6;
+      --marz-border: #b8d8f0;
+      --araz-border: #b8e8cc;
+      --highlight: #fff3cd;
+      --highlight-border: #ffc107;
+      --section-title: #4a2c0a;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Reader Symbols', serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 2.0;
+      direction: rtl;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #3d2b1f 0%, #6b3a1f 100%);
+      color: #f5e6d0;
+      text-align: center;
+      padding: 18px 16px 14px;
+    }
+
+    header .emoji-title {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #f9d89a;
+    }
+
+    header p.subtitle {
+      font-size: 0.85rem;
+      color: #d4b896;
+      margin-top: 3px;
+    }
+
+    /* ===== COLOR LEGEND ===== */
+    .legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #ede4d4;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-sabab { background: var(--sabab); }
+    .dot-marz { background: var(--marz); }
+    .dot-araz { background: var(--araz); }
+    .dot-misal { background: var(--accent1); }
+
+    /* ===== MAIN ===== */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 30px;
+    }
+
+    /* ===== SECTION CARD ===== */
+    .section-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--section-title);
+      border-bottom: 2.5px solid var(--accent1);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ===== DEFINITION BOX ===== */
+    .def-box {
+      background: var(--highlight);
+      border-right: 5px solid var(--accent1);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* ===== PARAGRAPH ===== */
+    p.body-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* ===== KEYWORD TAGS ===== */
+    .kw-sabab {
+      color: var(--sabab);
+      font-weight: 600;
+    }
+
+    .kw-marz {
+      color: var(--marz);
+      font-weight: 600;
+    }
+
+    .kw-araz {
+      color: var(--araz);
+      font-weight: 600;
+    }
+
+    /* ===== THREE CARDS ROW ===== */
+    .three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .three-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .mini-card.sabab {
+      background: var(--sabab-bg);
+      border: 1.5px solid var(--sabab-border);
+    }
+
+    .mini-card.marz {
+      background: var(--marz-bg);
+      border: 1.5px solid var(--marz-border);
+    }
+
+    .mini-card.araz {
+      background: var(--araz-bg);
+      border: 1.5px solid var(--araz-border);
+    }
+
+    .mini-card .mc-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mini-card .mc-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .mini-card.sabab .mc-title { color: var(--sabab); }
+    .mini-card.marz .mc-title { color: var(--marz); }
+    .mini-card.araz .mc-title { color: var(--araz); }
+
+    .mini-card .mc-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== FLOW DIAGRAM ===== */
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .flow-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-width: 80px;
+    }
+
+    .flow-box.sabab {
+      background: var(--sabab-bg);
+      border: 2px solid var(--sabab);
+      color: var(--sabab);
+    }
+
+    .flow-box.marz {
+      background: var(--marz-bg);
+      border: 2px solid var(--marz);
+      color: var(--marz);
+    }
+
+    .flow-box.araz {
+      background: var(--araz-bg);
+      border: 2px solid var(--araz);
+      color: var(--araz);
+    }
+
+    .flow-arrow {
+      font-size: 1.1rem;
+      color: var(--accent1);
+      margin: 0 6px;
+    }
+
+    /* ===== EXAMPLES ===== */
+    .example-card {
+      background: #fdf6ec;
+      border: 1.5px solid #f0d9b5;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .example-num {
+      font-size: 0.82rem;
+      color: var(--accent3);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .example-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ef-box {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .ef-box.sabab {
+      background: var(--sabab-bg);
+      color: var(--sabab);
+      border: 1.5px solid var(--sabab-border);
+    }
+
+    .ef-box.marz {
+      background: var(--marz-bg);
+      color: var(--marz);
+      border: 1.5px solid var(--marz-border);
+    }
+
+    .ef-box.araz {
+      background: var(--araz-bg);
+      color: var(--araz);
+      border: 1.5px solid var(--araz-border);
+    }
+
+    .ef-arrow {
+      font-size: 0.9rem;
+      color: var(--accent1);
+    }
+
+    .ef-label {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .ef-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== CHANGE TABLE ===== */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    th {
+      background: #3d2b1f;
+      color: #f9d89a;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #faf5ee;
+    }
+
+    tr:nth-child(odd) td {
+      background: #fffdf7;
+    }
+
+    /* ===== NOTES / REMEMBER BOXES ===== */
+    .remember-box {
+      background: #eef8f3;
+      border: 1.5px solid #a8d8b8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .remember-box .r-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--araz);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .remember-box ul {
+      padding-right: 18px;
+    }
+
+    .remember-box li {
+      font-size: 0.87rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* ===== NUMBERED LIST ===== */
+    .num-list {
+      counter-reset: num-counter;
+      list-style: none;
+      padding: 0;
+    }
+
+    .num-list li {
+      counter-increment: num-counter;
+      padding-right: 36px;
+      position: relative;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .num-list li::before {
+      content: counter(num-counter);
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: var(--accent1);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      padding-top: 3px;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1.5px dashed var(--border);
+      margin: 16px 0;
+    }
+
+    /* ===== INTRO SECTION ===== */
+    .intro-highlight {
+      background: linear-gradient(135deg, #fff8ee, #fff0d6);
+      border: 1.5px solid #f0c878;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .intro-highlight p {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    /* ===== ARAZ TYPES ===== */
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 460px) {
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .araz-type {
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .araz-type.takleef {
+      background: #fff5f5;
+      border: 1.5px solid #ffb3b3;
+    }
+
+    .araz-type.na-takleef {
+      background: #f5f5ff;
+      border: 1.5px solid #b3b3ff;
+    }
+
+    .araz-type .at-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .araz-type.takleef .at-title { color: #c0392b; }
+    .araz-type.na-takleef .at-title { color: #2c3e9e; }
+
+    .araz-type p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== PILL BADGE ===== */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .badge.sabab { background: var(--sabab-bg); color: var(--sabab); border: 1px solid var(--sabab-border); }
+    .badge.marz  { background: var(--marz-bg);  color: var(--marz);  border: 1px solid var(--marz-border); }
+    .badge.araz  { background: var(--araz-bg);  color: var(--araz);  border: 1px solid var(--araz-border); }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    /* ===== UTILITY ===== */
+    .mt8 { margin-top: 8px; }
+    .mt12 { margin-top: 12px; }
+    .mb0 { margin-bottom: 0; }
+
+    /* No scrollbar */
+    ::-webkit-scrollbar { display: none; }
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+  </style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body class="ed-legacy">
+<div class="ed-nav"><nav aria-label="کتابی رہنمائی"><span class="mark" lang="en" dir="ltr">accela</span><a href="../index.html">فہرستِ ابواب</a><a href="../syllabus.html">نصابی نقشہ</a></nav></div><aside class="ed-legacy-intro"><strong>مصحح نسخہ · علم الاحوال: سبب، مرض اور عرض</strong> — ایک واقعے میں سبب، بدنی حالت اور نتیجہ الگ کیجیے۔ کلاسیکی تعبیر اور جدید تشخیص میں فرق ملحوظ رہے۔ <a href="../theory/01-naming.html">ساتھ پڑھیں: تعدیہ، وراثت اور نئے مرض کا نام</a>۔ <a href="../syllabus.html#t1">نصابی اہداف</a></aside>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="emoji-title">🌿 ماہیت الامراض</div>
+  <h1>علم الاحوال: سبب، مرض اور عرض</h1>
+  <p class="subtitle">بدنی حالت، سبب، مرض اور عرض</p>
+</header>
+
+<!-- ===== COLOR LEGEND ===== -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot dot-sabab"></span> سبب</div>
+  <div class="legend-item"><span class="legend-dot dot-marz"></span> مرض</div>
+  <div class="legend-item"><span class="legend-dot dot-araz"></span> عرض</div>
+  <div class="legend-item"><span class="legend-dot dot-misal"></span> مثال / اہم نکتہ</div>
+</div>
+
+<main>
+
+  <!-- ===== SECTION 1: INTRO ===== -->
+  <div class="section-card">
+    <div id="read-559" class="section-title">علم الاحوال اور علم الامراض — فرق</div>
+
+    <div class="intro-highlight">
+      <p>
+        علم الاحوال وہ علم ہے جس میں بدنِ انسان کی حالتوں یعنی صحت، مرض اور حالتِ ثالثہ کا مطالعہ کیا جاتا ہے۔ علم الامراض بالخصوص اس غیر طبعی کیفیت اور اس کے نتائج کو دیکھتا ہے جس سے فعل میں خلل ہو۔
+      </p>
+    </div>
+
+    <p class="body-text">
+      تشریح الاعضاء میں ساخت، منافع الاعضاء میں طبعی فعل، اور علم الامراض میں ساخت یا فعل کی مرضی تبدیلی زیرِ بحث آتی ہے۔ مثلاً جوڑ کی معمول کی حرکت، چوٹ سے ورم، اور پھر حرکت کی کمی تین الگ مشاہدات ہیں۔
+    </p>
+
+    <p class="body-text">
+      بیماری کی تشخیص اور ازالہ کے لیے پہلے اس کی <span class="kw-sabab">ماہیت</span> کا علم ہونا ضروری ہے اور ماہیت کا علم اسباب جانے بغیر مکمل نہیں ہوتا۔
+    </p>
+
+    <div class="remember-box">
+      <div class="r-title">🧠 یاد رکھیں</div>
+      <ul>
+        <li>بعض اسباب <span class="kw-sabab">ظاہر</span> ہوتے ہیں — آسانی سے پہچانے جا سکتے ہیں۔</li>
+        <li>بعض اسباب <span class="kw-sabab">مخفی</span> ہوتے ہیں — ان کے لیے علامات کا سہارا لینا پڑتا ہے۔</li>
+        <li>علم طب کا مقصد = <span class="kw-marz">ازالہ مرض</span> → سبب جاننا ضروری → علامات جاننا ضروری</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== THREE CONCEPTS OVERVIEW ===== -->
+  <div class="three-cols">
+    <div class="mini-card sabab">
+      <span class="mc-icon">🔴</span>
+      <div class="mc-title">سبب</div>
+      <div class="mc-desc">وہ جو پہلے ہو اور اس کی وجہ سے مرض یا صحت کی کیفیت پیدا ہو</div>
+    </div>
+    <div class="mini-card marz">
+      <span class="mc-icon">🔵</span>
+      <div class="mc-title">مرض</div>
+      <div class="mc-desc">بدن کی غیر طبعی حالت جو افعال میں بالذات خرابی پیدا کرے</div>
+    </div>
+    <div class="mini-card araz">
+      <span class="mc-icon">🟢</span>
+      <div class="mc-title">عرض</div>
+      <div class="mc-desc">مرض کے بعد اور مرض کے نتیجے میں پیدا ہونے والی غیر طبعی حالت</div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: SABAB ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">🔴</span> سبب — تعریف</div>
+
+    <div class="def-box">
+      سبب وہ ہے جو <span class="kw-sabab">پہلے ہو</span> اور جس کی موجودگی سے یا جس کی وجہ سے بدن کے اندر کوئی نئی حالت یا صحت و مرض کے نقطہ نظر سے کوئی نئی کیفیت پیدا ہو جائے، یا کوئی اپنی سابقہ حالت پر برقرار رہے۔
+    </div>
+
+    <p class="body-text">
+      یعنی جسم کے اندر جب بھی کوئی <span class="kw-marz">مرض پیدا ہو</span> یا <span class="kw-araz">صحت کی حالت آئے</span> — دونوں کا کوئی نہ کوئی سبب ہوتا ہے۔
+    </p>
+
+    <div class="remember-box">
+      <div class="r-title">🧠 اہم بات</div>
+      <ul>
+        <li>صرف مرض کا ہی سبب نہیں ہوتا۔</li>
+        <li><span class="kw-araz">صحت کا بھی سبب</span> ہوتا ہے۔</li>
+        <li>صحت کو قائم رکھنا بھی کسی سبب کی وجہ سے ہوتا ہے۔</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: MARZ ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">🔵</span> مرض — تعریف</div>
+
+    <div class="def-box">
+      مرض بدن کی وہ <span class="kw-marz">غیر طبعی حالت</span> ہے جس کی وجہ سے بدنِ انسانی کے افعال میں <span class="kw-marz">بالذات</span> اور <span class="kw-marz">بلاواسطہ</span> طریقے پر خرابی پیدا ہو جاتی ہے۔
+    </div>
+
+    <p class="body-text">
+      یہاں <span class="kw-marz">بالذات</span> اور <span class="kw-marz">بلاواسطہ</span> کی قید، سبب اور عرض کے فرق کے لیے لگائی گئی ہے۔
+    </p>
+
+    <hr class="divider" />
+
+    <div class="section-title" style="font-size: 0.97rem; border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+      <span class="icon">⚖️</span> سبب، مرض اور عرض میں فرق — افعال کی خرابی کے پہلو سے
+    </div>
+
+    <div class="example-card">
+      <span class="example-num">🔴 سبب کا اثر (واسطے سے):</span>
+      <p class="body-text mb0" style="font-size: 0.88rem;">سبب پہلے مرض پیدا کرتا ہے؛ فعل میں خلل مرض کے واسطے سے آتا ہے۔ چوٹ سبب ہے، ورم مرض ہے، حرکت کی کمی اس کا نتیجہ۔</p>
+    </div>
+
+    <div class="example-card">
+      <span class="example-num">🔵 مرض کا اثر (بالذات):</span>
+      <p class="body-text mb0" style="font-size: 0.88rem;">مرض <span class="kw-marz">بغیر کسی واسطے کے</span> افعال میں خرابی پیدا کرتا ہے — یہ اس کا ذاتی اثر ہے۔</p>
+    </div>
+
+    <div class="example-card">
+      <span class="example-num">🟢 عرض کا اثر (عرضی):</span>
+      <p class="body-text mb0" style="font-size: 0.88rem;">عرض سے بھی افعال بگڑتے ہیں لیکن یہ اس کا ذاتی اثر نہیں بلکہ <span class="kw-araz">عرضی اثر</span> ہے۔</p>
+    </div>
+
+    <div class="remember-box">
+      <div class="r-title">💡 آسان مثال — بالذات و بالعرض</div>
+      <ul>
+        <li>ٹھنڈے پانی کا <span class="kw-marz">ٹھنڈک پیدا کرنا</span> — ذاتی اثر (بالذات)</li>
+        <li>ٹھنڈا پانی → مسامات سکیڑتا ہے → جسم میں گرمی پیدا ہو جاتی ہے — یہ <span class="kw-araz">عرضی اثر</span> ہے (بالعرض)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: ARAZ ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">🟢</span> عرض — تعریف</div>
+
+    <div class="def-box">
+      عرض بھی مرض کی طرح جسم کی <span class="kw-araz">غیر طبعی حالت</span> ہے لیکن یہ حالت <span class="kw-araz">مرض کے بعد</span> اور <span class="kw-araz">مرض کے نتیجے میں</span> پیدا ہوتی ہے۔
+    </div>
+
+    <div class="two-cols mt12">
+      <div class="araz-type takleef">
+        <div class="at-title">😣 تکلیف دہ عرض</div>
+        <p>مثلاً بخار (Fever) کی وجہ سے سردرد (Headache) — اس سے تکلیف محسوس ہوتی ہے۔</p>
+      </div>
+      <div class="araz-type na-takleef">
+        <div class="at-title">😐 غیر تکلیف دہ عرض</div>
+        <p>مثلاً ذات الریہ (Pneumonia) میں رخساروں کی سرخی — کوئی تکلیف نہیں ہوتی۔</p>
+      </div>
+    </div>
+
+    <p class="body-text mt12">
+      دونوں صورتوں میں دونوں کو <span class="kw-araz">عرض</span> ہی کہیں گے — چاہے تکلیف ہو یا نہ ہو۔
+    </p>
+
+    <hr class="divider" />
+
+    <div class="section-title" style="font-size: 0.97rem; border-bottom: none; padding-bottom: 0; margin-bottom: 8px;">
+      <span class="icon">🔍</span> عرض کے دو اور نام
+    </div>
+
+    <div class="two-cols">
+      <div class="example-card" style="margin-bottom: 0;">
+        <span class="example-num">📌 دلیل</span>
+        <p style="font-size: 0.85rem; color: var(--text);">کیونکہ اس کی موجودگی سے مرض کی ماہیت کو سمجھنے میں مدد ملتی ہے اور رہنمائی ملتی ہے۔</p>
+      </div>
+      <div class="example-card" style="margin-bottom: 0;">
+        <span class="example-num">📌 علامت</span>
+        <p style="font-size: 0.85rem; color: var(--text);">جب معالج اس کے ذریعے مرض کی شناخت کرے اور تشخیص میں مدد لے تو اسے علامت کہتے ہیں۔</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: FLOW DIAGRAM ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">➡️</span> بنیادی ترتیب — سبب سے عرض تک</div>
+
+    <div class="flow-row">
+      <div class="flow-box sabab">سبب<br/><span style="font-size:0.72rem; font-weight:400;">(پہلے ہو)</span></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-box marz">مرض<br/><span style="font-size:0.72rem; font-weight:400;">(غیر طبعی حالت)</span></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-box araz">عرض<br/><span style="font-size:0.72rem; font-weight:400;">(نتیجہ)</span></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: EXAMPLES ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">📝</span> سبب، مرض اور عرض کی مثالیں</div>
+
+    <!-- Example 1 -->
+    <div class="example-card">
+      <span class="example-num">🔸 مثال اول — چوٹ لگنا</span>
+      <div class="example-flow">
+        <div class="ef-item">
+          <div class="ef-box sabab">چوٹ لگنا</div>
+          <span class="ef-label">سبب</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box marz">ورم (Swelling)</div>
+          <span class="ef-label">مرض</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box araz">حرکت میں کمی</div>
+          <span class="ef-label">عرض</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example 2 -->
+    <div class="example-card">
+      <span class="example-num">🔸 مثال دوم — کیل کا چبھنا</span>
+      <div class="example-flow">
+        <div class="ef-item">
+          <div class="ef-box sabab">کیل کا چبھنا</div>
+          <span class="ef-label">سبب</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box marz">موضعی ورم (swelling)</div>
+          <span class="ef-label">مرض</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box araz">حرکت میں درد یا کمی؛ بخار لازم نہیں</div>
+          <span class="ef-label">عرض</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example 3 -->
+    <div class="example-card">
+      <span class="example-num">🔸 مثال سوم — غدہ مذی کا بڑھ جانا</span>
+      <div class="example-flow">
+        <div class="ef-item">
+          <div class="ef-box sabab">غدۂ مذی کا غیر سرطانی بڑھنا (BPH)</div>
+          <span class="ef-label">سبب</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box marz">مثانے سے اخراج کی راہ تنگ</div>
+          <span class="ef-label">مرض</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box araz">پیشاب رکنا</div>
+          <span class="ef-label">عرض</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example 4 -->
+    <div class="example-card">
+      <span class="example-num">مثال چہارم — قدیم نسبتِ نزلہ</span>
+      <div class="example-flow">
+        <div class="ef-item">
+          <div class="ef-box sabab">نزلۂ حار (گرم کیفیت؛ لازماً حاد نہیں)</div>
+          <span class="ef-label">سبب</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box marz">تنفسی عضو کی متاثرہ کیفیت (تاریخی مثال)</div>
+          <span class="ef-label">مرض</span>
+        </div>
+        <div class="ef-arrow">←</div>
+        <div class="ef-item">
+          <div class="ef-box araz">کھانسی یا نفث</div>
+          <span class="ef-label">عرض</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 7: INTERCHANGEABILITY ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">🔄</span> سبب، مرض اور عرض کا آپس میں بدلنا</div>
+
+    <p class="body-text">
+      سبب، مرض اور عرض کسی ایک حالت پر ہمیشہ قائم نہیں رہتے — ایک دوسرے کے پہلے اور بعد میں ہونے کے لحاظ سے ان کی حیثیت بدلتی رہتی ہے۔
+    </p>
+
+    <ol class="num-list mt12">
+      <li>
+        <span class="badge marz">مرض</span> خود دوسرے مرض کا <span class="badge sabab">سبب</span> بن جاتا ہے۔
+        <br/>
+        <span style="font-size: 0.83rem; color: var(--text-muted);">مثلاً: قولنج (Colic) مرض ہے لیکن مرضِ غشی (Syncope/Fainting) کا سبب بن جاتا ہے۔</span>
+      </li>
+      <li>
+        <span class="badge araz">عرض</span> بھی دوسرے مرض کا <span class="badge sabab">سبب</span> بن جاتا ہے۔
+        <br/>
+        <span style="font-size: 0.83rem; color: var(--text-muted);">مثلاً: بخار کا عرض دردِ سر (Headache) ← یہی دردِ سر نیند نہ آنے کا سبب بن جاتا ہے۔</span>
+      </li>
+      <li>
+        <span class="badge araz">عرض</span> خود <span class="badge marz">مرض</span> بن جاتا ہے۔
+        <br/>
+        <span style="font-size: 0.83rem; color: var(--text-muted);">مثلاً: بخار کا عرض دردِ سر — بخار ختم ہونے کے بعد بھی دردِ سر برقرار رہے تو وہ مرض بن جاتا ہے۔</span>
+      </li>
+      <li>
+        ایک ہی چیز اپنے پہلے اور بعد کے لحاظ سے <span class="badge sabab">سبب</span>، <span class="badge marz">مرض</span> یا <span class="badge araz">عرض</span> ہو سکتی ہے۔
+        <br/>
+        <span style="font-size: 0.83rem; color: var(--text-muted);">مثال: مزمن التهابِ جگر کے بعد بعض مریضوں میں تلیّف ہو سکتا ہے۔ تلیّف بذاتِ خود مرض، سابق خرابی کا نتیجہ اور بعد کی پیچیدگی کا سبب بن سکتا ہے۔ یہاں «عرض» کا تاریخی مفہوم نتیجہ ہے، جدید مفہوم میں مریض کی شکایت نہیں۔</span>
+      </li>
+    </ol>
+
+    <!-- Change Table -->
+    <div class="table-wrap mt12">
+      <table>
+        <thead>
+          <tr>
+            <th>چیز</th>
+            <th>مرض کے طور پر</th>
+            <th>سبب کے طور پر</th>
+            <th>عرض کے طور پر</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>قولنج (Colic)</td>
+            <td>✅ مرض ہے</td>
+            <td>✅ غشی کا سبب</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>دردِ سر (Headache)</td>
+            <td>✅ بن جاتا ہے</td>
+            <td>✅ نیند نہ آنے کا سبب</td>
+            <td>✅ بخار کا عرض</td>
+          </tr>
+          <tr>
+            <td>جگر کا تلیّف؛ بعض صورتوں میں سروسس</td>
+            <td>✅ مرض ہے</td>
+            <td>یرقان کا ممکنہ سبب</td>
+            <td>مزمن التهاب کا ممکنہ نتیجہ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== QUICK REVISION ===== -->
+  <div class="section-card">
+    <div class="section-title"><span class="icon">📋</span> فوری مذاکرہ — خلاصہ</div>
+
+    <div class="remember-box">
+      <div class="r-title">🧠 حفظ کے لیے اہم نکات</div>
+      <ul>
+        <li>علم الاحوال = صحت، مرض اور حالتِ ثالثہ کا علم؛ علم الامراض کا محور غیر طبعی حالت ہے۔</li>
+        <li><span class="kw-sabab">سبب</span> = پہلے آتا ہے — مرض یا صحت کی کیفیت پیدا کرتا ہے</li>
+        <li><span class="kw-marz">مرض</span> = غیر طبعی حالت — افعال میں <span class="kw-marz">بالذات</span> خرابی پیدا کرتا ہے</li>
+        <li><span class="kw-araz">عرض</span> = مرض کے <span class="kw-araz">بعد</span> اور مرض کے <span class="kw-araz">نتیجے میں</span> آتا ہے</li>
+        <li>سبب کا اثر = <span class="kw-sabab">بالواسطہ</span> | مرض کا اثر = <span class="kw-marz">بلاواسطہ</span> | عرض کا اثر = <span class="kw-araz">عرضی</span></li>
+        <li>عرض = <span class="kw-araz">دلیل</span> (سمجھنے میں مدد دے) = <span class="kw-araz">علامت</span> (تشخیص میں مدد دے)</li>
+        <li>تینوں ایک دوسرے کی جگہ <span class="kw-sabab">بدل سکتے ہیں</span> حسبِ حالات</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<aside class="ed-guide"><h2>مربوط مطالعہ</h2><p>ایک ہی واقعے کی نسبت بدل سکتی ہے: ورم اپنی جگہ مرض اور دوسرے فعل کے لیے سبب ہو سکتا ہے۔ نتیجہ کہنے سے جدید معنوں میں ہر چیز symptom نہیں بن جاتی۔</p><p>ساتھ پڑھیں: <a href="../corrected/halat.html">صحت، مرض اور حالتِ ثالثہ</a>؛ <a href="../corrected/marztypes.html">اجناسِ امراض</a>؛ <a href="../theory/03-signs.html">علامتِ صحت سے علامتِ مرض تک</a>۔</p><p>القانون فی الطب (عربی): <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.Shamela0010706-ara1.completed#L2994-L3025">شاملہ <bdi class="code" dir="ltr">2994–3025</bdi></a>۔ <a href="../../Mahiyatulamraaz/marz.html">غیر تبدیل شدہ اصل باب</a>۔</p></aside>
+<div class="ed-tail"><nav aria-label="مطالعے کی ترتیب"><a href="../corrected/halat.html">اگلا باب: صحت، مرض اور حالتِ ثالثہ</a> <a href="../index.html">مکمل فہرست</a></nav></div>
+</body>
+</html>
