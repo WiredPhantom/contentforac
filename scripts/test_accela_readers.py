@@ -12,6 +12,7 @@ TERM_TWO = PATHOLOGY.parent / 'term-2'
 TERM_THREE = PATHOLOGY.parent / 'term-3'
 PHARMA = ROOT / 'Notes' / 'modern-pharmacology'
 PHARMA_TERMS = tuple(PHARMA / f'term-{n}' for n in (1, 2, 3))
+BEDSIDE_TERMS = tuple(ROOT / 'Notes' / 'modern-bedside' / f'term-{n}' for n in (1, 2, 3))
 
 
 def read(path):
@@ -22,7 +23,7 @@ class AccelaReaders(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.home = read(ROOT / 'index.html')
-        folders = (MICRO, PATHOLOGY, TERM_TWO, TERM_THREE, *PHARMA_TERMS)
+        folders = (MICRO, PATHOLOGY, TERM_TWO, TERM_THREE, *PHARMA_TERMS, *BEDSIDE_TERMS)
         cls.pages = {p: read(p) for folder in folders for p in folder.glob('*.html')}
 
     def test_chapter_entries(self):
@@ -31,8 +32,9 @@ class AccelaReaders(unittest.TestCase):
         self.assertEqual(sum(p.parent == TERM_TWO for p in self.pages), 3)
         self.assertEqual(sum(p.parent == TERM_THREE for p in self.pages), 3)
         self.assertEqual([sum(p.parent == term for p in self.pages) for term in PHARMA_TERMS], [11, 8, 21])
+        self.assertEqual([sum(p.parent == term for p in self.pages) for term in BEDSIDE_TERMS], [27, 19, 16])
         links = self.home.select('#microbiology a, #modern-pathology a, #modern-pathology-term-2 a, '
-                                 '#modern-pathology-term-3 a, #modern-pharmacology a')
+                                 '#modern-pathology-term-3 a, #modern-pharmacology a, #modern-bedside a')
         self.assertEqual({ROOT / urlsplit(a['href']).path for a in links}, set(self.pages))
 
     def test_standalone_navigation(self):
@@ -65,7 +67,7 @@ class AccelaReaders(unittest.TestCase):
                 figure = page.select_one('figure#visual-guide')
                 self.assertTrue(figure.figcaption.get_text(strip=True))
                 # The illustrated panels and the mind maps also describe the lesson in text.
-                self.assertTrue(figure.select('.sketches small, .branches li, .flow-list li'))
+                self.assertTrue(figure.select('.sketches small, .branches li, .flow-list li, svg[role="img"] desc'))
                 case = page.select_one('section#worked-case')
                 self.assertTrue(case.select_one('.case-stem').get_text(strip=True))
                 self.assertGreaterEqual(len(case.select('.case-reasoning li')), 2)
