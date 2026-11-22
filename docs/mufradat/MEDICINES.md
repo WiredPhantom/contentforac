@@ -8,7 +8,7 @@
 | `Animals/1.abresham.html#2` | بیر بہوٹی 🐞 | Red Velvet Mite · Mutilla occidentalis | 159.jpg — matched |
 | `Animals/1.abresham.html#3` | بیضۂ مرغ 🥚 | Egg · Gallus domesticus | 160.jpg — matched |
 | `Animals/2.kharateen.html#1` | خراطین 🪱 | Earthworm · Pheretima posthuma | 161.jpg — matched |
-| `Animals/2.kharateen.html#2` | خرمہرہ 🐚 | Cowry Shell · Cyprea moneta Linn | 162.jpg — matched |
+| `Animals/2.kharateen.html#2` | خرمہرہ 🐚 | Cowry Shell · Cypraea moneta Linn | 162.jpg — matched |
 | `Animals/2.kharateen.html#3` | سرطان 🦀 | Crab · Scylla serrata | 163.jpg — matched |
 | `Animals/3.sangesarmahi.html#1` | سنگ سرماہی 🐟 | Fish Stone · Calcium Silicate | 164.jpg — matched |
 | `Animals/3.sangesarmahi.html#2` | صدف 🪸 | Oyster Shell · Ostrea edulis Linn | 165.jpg — matched |
@@ -47,13 +47,13 @@
 | `First/18.parsiyaosha (1).html#2` | پنبہ دانہ | Gossypium indicum / G. herbaceum | 048.jpg — matched |
 | `First/18.parsiyaosha (1).html#3` | پنواڑ | Cassia tora | 049.jpg — matched |
 | `First/18.parsiyaosha (1).html#4` | پودینہ | Mentha arvensis | 050.jpg — matched |
-| `First/19.talmakhana.html#1` | تالمکھانہ | B.N.: Asteracantha longifolia Ness · Family: Acanthaceae | 051.jpg — matched |
+| `First/19.talmakhana.html#1` | تالمکھانہ | B.N.: Asteracantha longifolia (L.) Nees · Family: Acanthaceae | 051.jpg — matched |
 | `First/19.talmakhana.html#2` | تج | B.N.: Cinnamomum cassia Blume · Family: Lauraceae E.N.: Chinese cassia / Cinnamon | 052.jpg — matched |
 | `First/19.talmakhana.html#3` | تخم بالنگا | B.N.: Lallemantia royleana Benth · Family: Labiatae E.N.: Cooling seed | 053.jpg — matched |
 | `First/19.talmakhana.html#4` | تخم سرس | B.N.: Albizia lebbeck (L.) Benth. · Family: Mimosaceae / Leguminosae E.N.: Lebbeck leaved tree seeds / Flea tree seeds | 054.jpg — matched |
 | `First/1۔aakh.html#1` | 🌱 آکھ (Aak) | Calotropis procera / Calotropis gigantea | 001.jpg — matched |
 | `First/1۔aakh.html#2` | 🍒 آلو بالو | Prunus cerasus Linn | 002.jpg — matched |
-| `First/1۔aakh.html#3` | 🟣 آلو بخارا | Prunus domestica Var. | 003.jpg — matched |
+| `First/1۔aakh.html#3` | 🟣 آلو بخارا | Prunus domestica (قسم کا نام درج نہیں) | 003.jpg — matched |
 | `First/2.aanba-haldi-amla-1.html#1` | آملہ | Indian Gooseberry / Emblic Myrobalan; B.N.: Emblica officinalis Gaertn.  /  Family: Euphorbiaceae | 004.jpg — matched |
 | `First/2.aanba-haldi-amla-1.html#2` | آنبہ ہلدی | Mango Ginger; B.N.: Curcuma amada Roxb.  /  Family: Zingiberaceae | 005.jpg — matched |
 | `First/20.tarab.html#1` | ترب (مولی) | No explicitly styled identity field found; see full-file extraction. | 055.jpg — matched |
@@ -63,16 +63,16 @@
 | `First/21.tamarhindi.html#2` | 🌳 توت — شہتوت | Morus indica Linn | 059.jpg — matched |
 | `First/21.tamarhindi.html#3` | 🌾 تودری | Lepidium iberis Linn | 060.jpg — matched |
 | `First/21.tamarhindi.html#4` | 🌸 ثعلب مصری | Orchis latifolia Linn | 061.jpg — matched |
-| `First/3.abhal.html#1` | ابہل | Juniper Berry  /  Savin Berry; B.N.: Juniperus communis Linn. / J. Sabina Linn. | 006.jpg — matched |
+| `First/3.abhal.html#1` | ابہل | Juniper Berry  /  Savin Berry; B.N.: Juniperus communis Linn. / J. sabina Linn. | 006.jpg — matched |
 | `First/3.abhal.html#2` | اتیس | Indian Atees  /  Atis Root; B.N.: Aconitum heterophyllum Wall. | 007.jpg — matched |
 | `First/3.abhal.html#3` | ازاراقی (کچلہ) | Nux-vomica  /  Poison Nut  /  Dog Poison; B.N.: Strychnos nux-vomica Linn. | 008.jpg — matched |
 | `First/4.arjun.html#1` | ارجن | Arjuna Bark; B.N.: Terminalia arjuna Bedd. | 009.jpg — matched |
-| `First/4.arjun.html#2` | اِذخِر | Lemon Grass / Camel's Hay; B.N.: Cymbopogon Schoenanthus | 010.jpg — matched |
-| `First/4.arjun.html#3` | اڑوسہ | Adhatoda  /  Malabar Nut; B.N.: Adhatoda vasica Ness | 011.jpg — matched |
+| `First/4.arjun.html#2` | اِذخِر | Lemon Grass / Camel's Hay; B.N.: Cymbopogon schoenanthus | 010.jpg — matched |
+| `First/4.arjun.html#3` | اڑوسہ | Adhatoda  /  Malabar Nut; B.N.: Adhatoda vasica Nees | 011.jpg — matched |
 | `First/5.ispagol.html#1` | اسپغول | Ispaghula  /  Spogel Seed; B.N.: Plantago ovata Forsk | 012.jpg — matched |
 | `First/5.ispagol.html#2` | اسپند | Syrian Rue; B.N.: Peganum harmala Linn | 013.jpg — matched |
 | `First/5.ispagol.html#3` | اسرول | Rauwolfia  /  "پاگل بوٹی"; B.N.: Rauwolfia serpentina Benth | 014.jpg — matched |
-| `First/6.astookhodus-1.html#1` | اسطوخودوس | Spanish Lavender  /  French Lavender  /  Butterfly Lavender; B.N.: Lavandula Stoechas L. | 015.jpg — matched |
+| `First/6.astookhodus-1.html#1` | اسطوخودوس | Spanish Lavender  /  French Lavender  /  Butterfly Lavender; B.N.: Lavandula stoechas L. | 015.jpg — matched |
 | `First/6.astookhodus-1.html#2` | اسگندھ | Winter Cherry Root; B.N.: Withania somnifera Dunal | 016.jpg — matched |
 | `First/6.astookhodus-1.html#3` | افتیمون | Dodder  /  Air Creeper; B.N.: Cuscuta reflexa Roxb. | 017.jpg — matched |
 | `First/6.astookhodus-1.html#4` | کثوث | Dodder  /  Air Creeper; B.N.: Cuscuta reflexa Roxb. | 194.jpg — matched |
@@ -104,7 +104,7 @@
 | `Fourth/3.gulu.html#1` | گلوء 🌿 | Tinospora cordifolia Miers | 134.jpg — matched |
 | `Fourth/3.gulu.html#2` | گاؤ زباں 🌼 | Borago officinalis Linn | 135.jpg — matched |
 | `Fourth/3.gulu.html#3` | گندنا 🌾 | Achillea millefolium / Allium porrum Linn | 136.jpg — matched |
-| `Fourth/4.loban.html#1` | 🌳 لوبان | Styrax benzoin Dryand  /  Family: Styraceae | 137.jpg — matched |
+| `Fourth/4.loban.html#1` | 🌳 لوبان | Styrax benzoin Dryand  /  Family: Styracaceae | 137.jpg — matched |
 | `Fourth/4.loban.html#2` | 🌲 لودھ پٹھانی | Symplocos racemosa Roxb  /  Family: Symplocaceae | 138.jpg — matched |
 | `Fourth/4.loban.html#3` | 🧄 لہسن | Allium sativum Linn  /  Family: Liliaceae | 139.jpg — matched |
 | `Fourth/5.maju.html#1` | مازو | Oak Galls / Magic Nuts | 140.jpg — matched |
@@ -154,7 +154,7 @@
 | `Second/11.jarishk.html#1` | زرشک | Berberis aristata  /  Barberry; عربی: انبر باریس  /  ہندی: زرشک | 091.jpg — matched |
 | `Second/11.jarishk.html#2` | رسوت | Extract of Berberry; عربی: حفض  /  ہندی: رسوت  /  سندھی: رسول | 211.jpg — matched |
 | `Second/11.jarishk.html#3` | دار ہلد | Berberry Wood; ہندی: چترا، کشمل  /  پنجابی: سملو  /  فارسی: دارچوبہ | 212.jpg — matched |
-| `Second/12.jarnabad.html#1` | 🌱 زرنباد | Curcuma zedoaria Rosc  /  C. Zerumbet Koenig; Family: Scitaminaceae   /   EN: Zedoary | 092.jpg — matched |
+| `Second/12.jarnabad.html#1` | 🌱 زرنباد | Curcuma zedoaria Rosc  /  C. zerumbet Koenig; Family: Scitaminaceae   /   EN: Zedoary | 092.jpg — matched |
 | `Second/12.jarnabad.html#2` | 🌿 زراوند مدحرج | Aristolochia rotunda Linn; Family: Aristolochiaceae   /   EN: Round Aristolochia | 093.jpg — matched |
 | `Second/12.jarnabad.html#3` | 🌸 زعفران | Crocus sativus Linn; Family: Iridaceae   /   EN: Saffron | 094.jpg — matched |
 | `Second/13.janzabil.html#1` | زوفاء | Hyssopus officinalis — Hyssop (Family: Labiatae) | 096.jpg — matched |
@@ -168,7 +168,7 @@
 | `Second/3.hubbul-alaas (1).html#2` | حب القرطم | No explicitly styled identity field found; see full-file extraction. | 069.jpg — matched |
 | `Second/3.hubbul-alaas (1).html#3` | حب القلت (کُلتھی) | No explicitly styled identity field found; see full-file extraction. | 070.jpg — matched |
 | `Second/3.hubbul-alaas (1).html#4` | حلبہ (میتھی) | No explicitly styled identity field found; see full-file extraction. | 071.jpg — matched |
-| `Second/4.haltiyat.html#1` | حلتیت | Assafoetida; B.N.: Ferula assafoetida Linn / Ferula foetida Regel | 072.jpg — matched |
+| `Second/4.haltiyat.html#1` | حلتیت | Assafoetida; B.N.: Ferula assa-foetida Linn / Ferula foetida Regel | 072.jpg — matched |
 | `Second/4.haltiyat.html#2` | حنا | Henna; B.N.: Lawsonia alba Lam / Lawsonia inermis Linn. | 073.jpg — matched |
 | `Second/4.haltiyat.html#3` | حنظل | Colocynth  /  Bitter Apple  /  Bitter Cucumber; B.N.: Citrullus colocynthis Schrad. | 074.jpg — matched |
 | `Second/5.khaksi.html#1` | خاکسی | No explicitly styled identity field found; see full-file extraction. | 075.jpg — matched |
@@ -208,7 +208,7 @@
 | `Third/15.katan-karafs-kaknaj.html#3` | 🏮 کاکنج | Physalis alkekengi | 230.jpg — matched |
 | `Third/16.karanjwa-kishneez-kamila.html#1` | 🌶️ کرنجوا | Caesalpinia bonducella | 231.jpg — matched |
 | `Third/16.karanjwa-kishneez-kamila.html#2` | 🌿 کشنیز | Coriandrum sativum | 232.jpg — matched |
-| `Third/16.karanjwa-kishneez-kamila.html#3` | 🔴 کمیلہ | Mallotus phillippinensis | 233.jpg — matched |
+| `Third/16.karanjwa-kishneez-kamila.html#3` | 🔴 کمیلہ | Mallotus philippensis | 233.jpg — matched |
 | `Third/17.kundur-kanghibooti-konch-keora.html#1` | 🪵 کندر | Boswellia glabra | 234.jpg — matched |
 | `Third/17.kundur-kanghibooti-konch-keora.html#2` | 🌼 کنگھی بوٹی | Abutilon indicum | 235.jpg — matched |
 | `Third/17.kundur-kanghibooti-konch-keora.html#3` | 🫛 کونچ | Mucuna pruriens | 236.jpg — matched |
@@ -237,4 +237,4 @@
 | `Third/8.sandal.html#3` | طباشیر | Bambusa arundinacea Retz — Bamboo Manna | 123.jpg — matched |
 | `Third/9.aakirkarha.html#1` | عاقر قرحا | Anacyclus pyrethrum Dc — Pellitory Root  /  Family: Compositae | 124.jpg — matched |
 | `Third/9.aakirkarha.html#2` | عشبہ | Smilax ornata Hook — Sarsaparilla  /  Family: Liliaceae | 125.jpg — matched |
-| `Third/9.aakirkarha.html#3` | عناب | Zizyphus vulgaris Lmk — Jujube Berries  /  Family: Rhamnaceae | 126.jpg — matched |
+| `Third/9.aakirkarha.html#3` | عناب | Ziziphus vulgaris Lam. — Jujube Berries  /  Family: Rhamnaceae | 126.jpg — matched |

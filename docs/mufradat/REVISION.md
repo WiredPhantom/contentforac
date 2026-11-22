@@ -7,17 +7,27 @@ Entry point: [`../../mufradat-revision.html`](../../mufradat-revision.html), als
 - Initial contains links to the three introductory/theory notes, not invented medicine cards.
 - Medicine sections follow the existing order: First, Second, Third, Fourth, Animals, Minerals.
 - Within a section, actual note filenames are naturally/numerically sorted; medicines follow their detailed heading order. Old home-page link defects are not copied.
-- All 234 inventory medicines have cards. Detailed original HTML, images and image mappings are unchanged.
+- All 234 inventory medicines have cards. Corrections are made in the lesson HTML; existing card IDs, images and image mappings are preserved.
 
 ## Content status — important
 
-This is an **initial extractive revision draft**, not 234 manually curated or medically authenticated summaries. It summarizes existing local teaching notes, which themselves contain traditional claims, questionable scientific identities and potentially dangerous treatment instructions. Neither scientific identities nor clinical effectiveness have been independently checked. The visible page warns against treatment use.
+This is an **initial extractive revision draft**, not 234 manually curated or medically authenticated summaries. It summarizes existing local teaching notes, which themselves contain traditional claims, questionable scientific identities and potentially dangerous treatment instructions. Selected scientific spellings have been checked, but that is not authentication of the specimens or verification of clinical effectiveness. The visible page warns against treatment use.
 
-The extractor uses explicit field headings and labeled language names, selects short whole source sentences/lines, up to three language-labeled synonyms and the first two available compound names. This is not an independent popularity ranking of compounds. The structured JSON retains extracted source blocks separately from the shortened display fields. Missing extraction is explicitly different from a fact being absent in the source: the UI says to consult the original. Review the `missing_fields` properties for the remaining extraction/curation queue. Do not infer that a missing field proves that the detailed note lacks it.
+The extractor uses explicit field headings and labeled language names, selects short whole source sentences/lines, up to three language-labeled synonyms and the first two available compound names. This is not an independent popularity ranking of compounds. The structured JSON retains extracted source blocks separately from the shortened display fields. Compact numeric ranges in dose fields are isolated left-to-right in the Urdu layout so that the endpoints cannot appear reversed. Missing extraction is explicitly different from a fact being absent in the source: the UI says to consult the original. Review the `missing_fields` properties for the remaining extraction/curation queue. Do not infer that a missing field proves that the detailed note lacks it.
 
 Dosage blocks are not shortened, converted, standardized or filled from other medicines. Aak retains root-bark vs latex and supervisory qualifiers; Biskhapra retains leaf juice, root and seed separately. All dosage and hazard information still requires expert verification; extracting it accurately does not establish clinical safety. The limited unit conversions already in source notes are retained as written, not newly calculated.
 
 Before treating this as a final exam handout: manually review all fields against the prescribed textbook, resolve extraction gaps, confirm synonyms and compound identities, distinguish varieties/parts and audit all medical safety qualifications. The companion deliberately remains marked as a draft until that review is complete.
+
+## Correction pass and open readings
+
+The [correction log](spelling-review.html) records 51 applied spelling/typing findings, ten repaired card transcription patterns, four priority field decisions and the disposition of twelve initially uncertain readings. Pinned source-line links describe the **before** snapshot; card links open the current result. Matching Q&As and the active 178-entry name list were corrected where applicable, not the archived uploads.
+
+- Cards **051–054** use the individual medicine panels, not the repeated comparison table. Keep each part, preparation, range and unit together. Card **100** now retains the range and form from the labelled dose box. Card **195** uses both labelled benefits, not a warning mnemonic.
+- For **137 (white sandalwood)** the substitute box disagrees with the mnemonic. The lesson documents both readings; the revision card and quiz explicitly withhold the answer until a subject reviewer checks the prescribed text. The red sandalwood entry is separate. Card **084 (Mehndi)** has no confirmed quantity error; the Hindi and Bengali labels are preserved as printed.
+- **Eight textbook questions remain open**, including the identity of bitter Suranjan and several specialist spellings. These are not silently corrected. The four editorial resolutions (H06, H07, H10, H12) are documented separately; notably, the missing plum variety is **not** inferred.
+
+**Rebuild policy.** Exclude multi-medicine comparisons, footers and mnemonic-only text before choosing a source block. Read labelled values within their containers where available. In exceptional layouts `data-revision-field` marks the complete value(s) inside the individual lesson. `data-revision-note` adds a visible qualification without changing that value; `data-revision-hold` withholds a disputed field. Both are recorded in `field_notes` (a `source-conflict` is distinct from an ordinary `missing_fields` entry). The page variants `../../n.html` and `../../n2.html` share the generated chapters and retain their respective shells, embedded fonts and image dimensions. They now retain action qualifiers too.
 
 ## Features
 
@@ -28,6 +38,8 @@ Self-contained CSS/JS (no CDN or network needed), Urdu RTL, diacritic-tolerant U
 From repository root, using the existing BeautifulSoup dependency:
 
 ```sh
+.venv/bin/python scripts/scan_mufradat.py
+.venv/bin/python scripts/render_mufradat_review.py
 .venv/bin/python scripts/build_mufradat_revision.py
 .venv/bin/python scripts/render_mufradat_revision.py
 .venv/bin/python scripts/test_mufradat_revision.py
