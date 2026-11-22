@@ -1,5 +1,7 @@
 # Mufradat medicine/image audit — user-accepted assignments
 
+For corrections to the **text and revision cards** (distinct from image coverage), see the [spelling and transcription log](spelling-review.html) and [revision build notes](REVISION.md#correction-pass-and-open-readings).
+
 ## Current result
 
 - All **78 HTML files** scanned: **234 detailed medicine headings** in 75 files, plus three introductory files.
