@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کلیات ادویہ - افعالِ ادویہ بلحاظ کیفیت و نوعیتِ عمل</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -533,6 +531,9 @@
     }
 
   </style>
+<link rel="stylesheet" href="../assets/ilmuladvia.css">
+<noscript><style>[data-ia-tabs]{display:none}[role=tabpanel]{display:block !important}</style></noscript>
+<script defer src="../assets/ilmuladvia-tabs.js"></script>
 </head>
 <body>
 
@@ -559,16 +560,16 @@
 </div>
 
 <!-- TABS NAV -->
-<nav class="tabs-nav" role="tablist">
-  <button class="tab-btn" data-tab="haar" data-activeclass="active-haar" onclick="switchTab('haar', this)" role="tab">🔥 حار کیفیت</button>
-  <button class="tab-btn" data-tab="barid" data-activeclass="active-barid" onclick="switchTab('barid', this)" role="tab">❄️ بارد کیفیت</button>
-  <button class="tab-btn" data-tab="yabis" data-activeclass="active-yabis" onclick="switchTab('yabis', this)" role="tab">🍂 یابس کیفیت</button>
-  <button class="tab-btn" data-tab="ratab" data-activeclass="active-ratab" onclick="switchTab('ratab', this)" role="tab">💧 رطب کیفیت</button>
-  <button class="tab-btn" data-tab="surat" data-activeclass="active-surat" onclick="switchTab('surat', this)" role="tab">✨ صورتِ نوعیہ</button>
+<nav class="tabs-nav" data-ia-tabs role="tablist" aria-label="افعال کی جماعتیں">
+  <button type="button" id="open-tab-haar" class="tab-btn active-haar" role="tab" aria-controls="tab-haar" aria-selected="true" tabindex="0" data-active-class="active-haar">🔥 حار کیفیت</button>
+  <button type="button" id="open-tab-barid" class="tab-btn" role="tab" aria-controls="tab-barid" aria-selected="false" tabindex="-1" data-active-class="active-barid">❄️ بارد کیفیت</button>
+  <button type="button" id="open-tab-yabis" class="tab-btn" role="tab" aria-controls="tab-yabis" aria-selected="false" tabindex="-1" data-active-class="active-yabis">🍂 یابس کیفیت</button>
+  <button type="button" id="open-tab-ratab" class="tab-btn" role="tab" aria-controls="tab-ratab" aria-selected="false" tabindex="-1" data-active-class="active-ratab">💧 رطب کیفیت</button>
+  <button type="button" id="open-tab-surat" class="tab-btn" role="tab" aria-controls="tab-surat" aria-selected="false" tabindex="-1" data-active-class="active-surat">✨ صورتِ نوعیہ</button>
 </nav>
 
 <!-- ========== TAB: HAAR ========== -->
-<div id="tab-haar" class="tab-content cat-haar">
+<div id="tab-haar" class="tab-content cat-haar active" role="tabpanel" tabindex="0" aria-labelledby="open-tab-haar">
   <div class="category-header">
     <h2>🔥 حار کیفیت سے متعلق افعال</h2>
     <p>Actions as per the Haar (Hot) Kayfiyat</p>
@@ -814,7 +815,7 @@
           <div class="en-definition">An agent that induces sneezing.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
-        <div class="urdu-definition">ایسی دوائیں جو ناک کی غشاء مخاطی میں تحریک پیدا کر کے چھینک لا کر دماغی مواد کو نتھنوں کی راہ خارج کریں۔</div>
+        <div class="urdu-definition">ناک کی مخاطی جھلی کی تحریک سے چھینک آتی ہے۔ یہ ناک کی صفائی کا انعکاس ہے، دماغ سے فضلہ اخراج نہیں۔</div>
         <span class="drugs-section-label">مثالیں (Drug Examples)</span>
         <div class="drugs-chips-wrap">
           <span class="drug-chip anchor">کندش</span>
@@ -953,7 +954,7 @@
     </div>
 
     <!-- 13. Mu'attish -->
-    <div class="drug-card">
+    <div id="dipsetic" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -967,7 +968,7 @@
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
-          <div class="en-term-name">Thirst Alleviater</div>
+          <div class="en-term-name">Thirst-inducing agent (dipsetic)</div>
           <div class="en-definition">An agent that increases desire for drinking water.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
@@ -984,14 +985,14 @@
     </div>
 
     <!-- 14. Hajim -->
-    <div class="drug-card">
+    <div id="hadim" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
           <span class="card-num-badge">#14</span>
           <div class="card-title-block">
             <span class="urdu-term">ہاضم</span>
-            <span class="roman-term">Hājim</span>
+            <span class="roman-term">Hāḍim</span>
           </div>
         </div>
         <span class="short-desc-chip">ہضم کو بڑھانے والی</span>
@@ -1074,7 +1075,7 @@
     </div>
 
     <!-- 17. Hikkak -->
-    <div class="drug-card">
+    <div id="pruritus" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -1089,7 +1090,7 @@
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
           <div class="en-term-name">Pruritic / Irritant</div>
-          <div class="en-definition">An agent that causes pruritis or Itching.</div>
+          <div class="en-definition">An agent that causes pruritus (itching).</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
         <div class="urdu-definition">ایسی دوائیں جو اپنی تیزی، گرمی اور حدت کی وجہ سے تیز اخلاط کو جلدی مسامات کی طرف کھینچ کر لاتی ہیں جن سے جلدی اعصاب کے سرے متحرک ہو کر کھجلی و خراش کا سبب بنتے ہیں۔</div>
@@ -1178,8 +1179,8 @@
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
-          <div class="en-term-name">Vesicant</div>
-          <div class="en-definition">An agent that produces vesicle.</div>
+          <div class="en-term-name">Eruptive</div>
+          <div class="en-definition">An agent associated with a skin eruption; distinguish a vesicle (blister) and an ulcer.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
         <div class="urdu-definition">ایسی دوائیں جو اپنی حدت اور تیزی کی وجہ سے جلد پر دانے پیدا کر دیں۔</div>
@@ -1405,15 +1406,15 @@
       </div>
     </div>
 
-    <!-- 28. Munaddij Akhlat Thalatha -->
-    <div class="drug-card">
+    <!-- 28. Munḍij Akhlat Thalatha -->
+    <div id="mundij" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
           <span class="card-num-badge">#28</span>
           <div class="card-title-block">
             <span class="urdu-term">منضج اخلاط ثلاثہ</span>
-            <span class="roman-term">Munaddij-i-Akhlāt Thalātha</span>
+            <span class="roman-term">Munḍij-i-Akhlāt Thalātha</span>
           </div>
         </div>
         <span class="short-desc-chip">مواد کو قابل اخراج بنانے والی</span>
@@ -1480,7 +1481,7 @@
 </div>
 
 <!-- ========== TAB: BARID ========== -->
-<div id="tab-barid" class="tab-content cat-barid">
+<div id="tab-barid" class="tab-content cat-barid" role="tabpanel" tabindex="0" aria-labelledby="open-tab-barid">
   <div class="category-header">
     <h2>❄️ بارد کیفیت سے متعلق افعال</h2>
     <p>Actions as per the Barid (Cold) Kayfiyat</p>
@@ -1502,7 +1503,7 @@
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
-          <div class="en-term-name">Frigorific</div>
+          <div class="en-term-name">Refrigerant (cooling agent)</div>
           <div class="en-definition">An agent that decreases heat production.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
@@ -1807,7 +1808,7 @@
 </div>
 
 <!-- ========== TAB: YABIS ========== -->
-<div id="tab-yabis" class="tab-content cat-yabis">
+<div id="tab-yabis" class="tab-content cat-yabis" role="tabpanel" tabindex="0" aria-labelledby="open-tab-yabis">
   <div class="category-header">
     <h2>🍂 یابس کیفیت سے متعلق افعال</h2>
     <p>Actions as per the Yabis (Dry) Kayfiyat</p>
@@ -2166,7 +2167,7 @@
     </div>
 
     <!-- 13. Mumsik Mani -->
-    <div class="drug-card">
+    <div id="semen-retention" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -2180,18 +2181,12 @@
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
-          <div class="en-term-name">Avoricious</div>
-          <div class="en-definition">An agent that prevents premature ejaculation.</div>
+          <div class="en-term-name">Retentive of semen (traditional term)</div>
+          <div class="en-definition">A traditional action associated with delaying ejaculation; not proof of efficacy.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
-        <div class="urdu-definition">ایسی دوائیں جو اپنی قوت تخدیر کی وجہ سے مادہ منویہ کے اخراج میں تاخیر پیدا کر کے مجامعت میں مزید لذت پیدا کرتی ہیں۔</div>
-        <span class="drugs-section-label">مثالیں (Drug Examples)</span>
-        <div class="drugs-chips-wrap">
-          <span class="drug-chip anchor">دھتورہ</span>
-          <span class="drug-chip anchor">بھنگ</span>
-          <span class="drug-chip">افیون</span>
-          <span class="drug-chip">اجوائن خراسانی</span>
-        </div>
+        <div class="urdu-definition">روایتی اصطلاح میں انزال میں تاخیر سے منسوب فعل؛ اس نام سے طریقۂ عمل یا طبی افادیت ثابت نہیں ہوتی۔</div>
+        <p>مغلّظ اور ممسک میں فرق <a href="bawl-tanasul-1.html#semen-actions">اعضائے تولید کے سبق</a> میں دیکھیں۔</p>
       </div>
     </div>
 
@@ -2238,7 +2233,7 @@
 </div>
 
 <!-- ========== TAB: RATAB ========== -->
-<div id="tab-ratab" class="tab-content cat-ratab">
+<div id="tab-ratab" class="tab-content cat-ratab" role="tabpanel" tabindex="0" aria-labelledby="open-tab-ratab">
   <div class="category-header">
     <h2>💧 رطب کیفیت سے متعلق افعال</h2>
     <p>Actions as per the Ratab (Moist) Kayfiyat</p>
@@ -2511,7 +2506,7 @@
 </div>
 
 <!-- ========== TAB: SURAT-I-NAWI'YYA ========== -->
-<div id="tab-surat" class="tab-content cat-surat">
+<div id="tab-surat" class="tab-content cat-surat" role="tabpanel" tabindex="0" aria-labelledby="open-tab-surat">
   <div class="category-header">
     <h2>✨ صورتِ نوعیہ سے متعلق افعال</h2>
     <p>Actions Related to Surat-i-Naw'iyya (Specific Form/Nature)</p>
@@ -2803,7 +2798,7 @@
     </div>
 
     <!-- 11. Muqawwi Basar -->
-    <div class="drug-card">
+    <div class="drug-card" id="vision-tonic">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -2832,7 +2827,7 @@
     </div>
 
     <!-- 12. Muqawwi Sha'r -->
-    <div class="drug-card">
+    <div class="drug-card" id="hair-tonic">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -2953,7 +2948,7 @@
     </div>
 
     <!-- 16. Qatil Didan Am'a -->
-    <div class="drug-card">
+    <div id="intestinal-worms" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -2973,7 +2968,7 @@
         <span class="urdu-def-label">اردو تعریف</span>
         <div class="urdu-definition">ایسی دوائیں جن کے استعمال سے پیٹ کے کیڑے آنتوں سے باہر آجاتے ہیں۔ یہ دوائیں یا تو انہیں ہلاک کرتی ہیں (قاتل دیدان) یا مضمحل کر کے خارج کرتی ہیں (مخرج دیدان)۔</div>
         <div class="subgroup">
-          <span class="subgroup-title">حیات (کینچوے) کے قاتل</span>
+          <span class="subgroup-title">حیات (آنتوں کے طفیلی گول کیڑے) کے قاتل</span>
           <div class="drugs-chips-wrap">
             <span class="drug-chip anchor">درمنہ ترکی</span><span class="drug-chip">تخم ڈھاک</span><span class="drug-chip">پوست نیم</span>
           </div>
@@ -3150,7 +3145,7 @@
             <span class="roman-term">Mukhrij-i-Janīn wa Mashīma</span>
           </div>
         </div>
-        <span class="short-desc-chip">جنین کو خارج کرنے والی</span>
+        <span class="short-desc-chip">جنین و مشیمہ کا اخراج (تاریخی اصطلاح)</span>
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
@@ -3158,14 +3153,7 @@
           <div class="en-definition">An agent that expels the foetus and placenta out from the uterus.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
-        <div class="urdu-definition">ایسی دوائیں جو رحم کے عضلات میں انقباض کو بڑھا کر جنین یا مشیمہ یا دونوں کو رحم سے باہر کر دیں۔</div>
-        <span class="drugs-section-label">مثالیں (Drug Examples)</span>
-        <div class="drugs-chips-wrap">
-          <span class="drug-chip anchor">ابہل</span>
-          <span class="drug-chip anchor">پوست املتاس</span>
-          <span class="drug-chip">برگ بانس</span>
-          <span class="drug-chip">ڈوڈہ کپاس</span>
-        </div>
+        <div class="urdu-definition">نصابی اصطلاح میں جنین اور مشیمہ کے اخراج سے منسوب فعل۔ اسے معمول کی ماہواری جاری ہونے کے فعل سے الگ رکھیں۔ حمل میں شدید درد یا خون آنے پر فوری طبی مدد لیں۔ <a href="bawl-tanasul-1.html#uterus">رحم کے دیگر افعال</a></div>
       </div>
     </div>
 
@@ -3496,7 +3484,7 @@
     </div>
 
     <!-- 33. Mufattih Thaqba 'Inabiyya -->
-    <div class="drug-card">
+    <div id="unverified-eye" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -3515,13 +3503,8 @@
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
         <div class="urdu-definition">ایسی دوائیں جو آنکھ میں مقامی طور پر استعمال کرنے سے پتلی (Pupil) کو پھیلا دیتی ہیں۔</div>
-        <span class="drugs-section-label">مثالیں (Drug Examples)</span>
-        <div class="drugs-chips-wrap">
-          <span class="drug-chip anchor">دھتورہ</span>
-          <span class="drug-chip anchor">بلادونا</span>
-          <span class="drug-chip">عتیق</span>
-          <span class="drug-chip">اتروپین</span>
-        </div>
+        <p>مثال: جراثیم سے پاک طبی تیاری میں ایٹروپین۔ خام نباتات یا گھریلو محلول آنکھ میں نہ لگائیں۔ <a href="ankh-kan.html#mydriasis">پتلی پھیلنے کا طریقۂ عمل</a>۔</p>
+        <p>پرانے نوٹ میں «عتیق» کی شناخت تصدیق طلب ہے؛ اسے مثالی جواب میں شامل نہیں کیا گیا۔</p>
       </div>
     </div>
 
@@ -3554,7 +3537,7 @@
     </div>
 
     <!-- 35. Mufarrih -->
-    <div class="drug-card">
+    <div class="drug-card" id="exhilarant">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -3568,8 +3551,8 @@
         <div class="card-divider"></div>
         <div class="en-term-box">
           <div class="en-term-label">English Term & Definition</div>
-          <div class="en-term-name">Refrigerant / Exhilarant</div>
-          <div class="en-definition">An agent that relieves cardiac distress and causes feeling of coolness or exhilaration.</div>
+          <div class="en-term-name">Exhilarant</div>
+          <div class="en-definition">In Unani terminology, an agent associated with a sense of cheer or exhilaration; not the same as cooling.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
         <div class="urdu-definition">ایسی دوائیں جو روح قلبی کو صاف کر کے بدن میں پھیلا کر اور قلب کے افعال کو درست کر کے فرحت کا احساس کراتی ہیں۔</div>
@@ -3614,7 +3597,7 @@
     </div>
 
     <!-- 37. Muqi' -->
-    <div class="drug-card">
+    <div id="emetic-action" class="drug-card">
       <div class="card-strip"></div>
       <div class="card-body">
         <div class="card-header-row">
@@ -3632,13 +3615,10 @@
           <div class="en-definition">An agent that causes vomiting.</div>
         </div>
         <span class="urdu-def-label">اردو تعریف</span>
-        <div class="urdu-definition">ایسی دوائیں جو آنتوں کے مشمولات کو براست براہ دہن خارج کر دیں۔</div>
-        <span class="drugs-section-label">مثالیں (Drug Examples)</span>
+        <div class="urdu-definition">قے لانے والی دوا: معدے کے مشمولات منہ کے راستے خارج ہوتے ہیں۔</div>
+        <span class="drugs-section-label">حفاظتی نکتہ</span>
         <div class="drugs-chips-wrap">
-          <span class="drug-chip anchor">آب نمک</span>
-          <span class="drug-chip anchor">تخم شبت</span>
-          <span class="drug-chip">رائی</span>
-          <span class="drug-chip">تخم مولی</span>
+          <span>زہر کے شبہے میں قے نہ کرائیں۔ <a href="تریاقات-سموم-2.html#emergency">زہر کے شبہے میں فوری مدد</a>۔</span>
         </div>
       </div>
     </div>
@@ -3748,45 +3728,13 @@
 </div>
 
 <!-- FOOTER -->
+<nav class="ia-back" aria-label="فہرستِ اسباق"><a href="../index.html#ilmuladvia">فہرستِ کلیات ادویہ کی طرف واپس</a></nav>
 <div class="footer">
   <p>© <span id="year"></span> Accela. All rights reserved</p>
 </div>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  function switchTab(tabId, clickedBtn) {
-    // Hide all tab contents
-    document.querySelectorAll('.tab-content').forEach(function(tc) {
-      tc.classList.remove('active');
-    });
-    // Remove active class from all buttons
-    document.querySelectorAll('.tab-btn').forEach(function(btn) {
-      btn.className = 'tab-btn';
-    });
-    // Show selected tab
-    document.getElementById('tab-' + tabId).classList.add('active');
-    // Add active class to clicked button
-    clickedBtn.classList.add('tab-btn');
-    clickedBtn.classList.add('active-' + tabId);
-    // Scroll to top of tabs nav
-    document.querySelector('.tabs-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  // Activate first tab on load
-  document.addEventListener('DOMContentLoaded', function() {
-    var firstBtn = document.querySelector('.tab-btn');
-    if (firstBtn) switchTab('haar', firstBtn);
-  });
-
-  // Also activate on first load (fallback)
-  (function() {
-    var firstBtn = document.querySelector('.tab-btn');
-    if (firstBtn) {
-      document.getElementById('tab-haar').classList.add('active');
-      firstBtn.classList.add('active-haar');
-    }
-  })();
 </script>
 
 </body>
