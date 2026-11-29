@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کلیات ادویہ - آسان فہم و حفظ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>جلد، بال اور استحالہ — کلیات ادویہ</title>
+
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -550,6 +550,9 @@
     }
 
   </style>
+<link rel="stylesheet" href="../assets/ilmuladvia.css">
+<noscript><style>[data-ia-tabs]{display:none}[role=tabpanel]{display:block !important}</style></noscript>
+<script defer src="../assets/ilmuladvia-tabs.js"></script>
 </head>
 <body>
 
@@ -560,17 +563,17 @@
 </header>
 
 <!-- NAV TABS -->
-<nav class="nav-tabs">
-  <button class="nav-tab active" onclick="showSection('skin')">💊 جلد پر اثرات</button>
-  <button class="nav-tab" onclick="showSection('metabolism')">🔥 استحالات پر اثرات</button>
-  <button class="nav-tab" onclick="showSection('quickref')">📋 فوری حوالہ</button>
+<nav class="nav-tabs" data-ia-tabs role="tablist" aria-label="جلد اور استحالہ کے حصے">
+  <button type="button" id="open-skin" class="nav-tab active" role="tab" aria-controls="skin" aria-selected="true" tabindex="0">💊 جلد پر اثرات</button>
+  <button type="button" id="open-metabolism" class="nav-tab" role="tab" aria-controls="metabolism" aria-selected="false" tabindex="-1">🔥 استحالات پر اثرات</button>
+  <button type="button" id="open-quickref" class="nav-tab" role="tab" aria-controls="quickref" aria-selected="false" tabindex="-1">📋 فوری حوالہ</button>
 </nav>
 
 <!-- MAIN -->
 <main class="main-content">
 
   <!-- ===== SECTION 1: SKIN ===== -->
-  <div id="skin" class="page-section active">
+  <div id="skin" class="page-section active" role="tabpanel" tabindex="0" aria-labelledby="open-skin">
 
     <div class="section-block">
       <div class="section-title">
@@ -751,32 +754,16 @@
         </div>
 
         <!-- 6. مبثرات -->
-        <div class="drug-card color-d">
+        <div id="skin-actions" class="drug-card color-d">
           <span class="card-icon">🔥</span>
           <div class="card-title">
-            مبثرات / مقرحات
-            <span class="en">Ulceratives — سوزش و قرحہ پیدا کرنے والی</span>
+            مبثر اور مقرح: دو مختلف اثر
+            <span class="en">Eruptive ≠ ulcerative</span>
           </div>
           <div class="card-def">
-            ایسی دوائیں جو جلد پر سوزش اور زخم (قرحہ) پیدا کریں — بیرونی استعمال میں۔
+            مبثر: دانے یا بثور۔ مقرح: بافت میں زخم یا قرحہ۔ منفط کا خاص نتیجہ آبلہ اور مدمل کا مطلوبہ نتیجہ التیام ہے۔
           </div>
-          <div class="examples-label">مثالیں:</div>
-          <div class="tags">
-            <span class="tag">بلادر</span>
-            <span class="tag">سنکھیا</span>
-            <span class="tag">کچلہ</span>
-          </div>
-          <div class="mnemonic-box">
-            <div class="mnemonic-label">🧠 یادداشت</div>
-            <div class="mnemonic-text">
-              <span class="mnemonic-word">ب</span>لادر
-              <span class="mnemonic-word">س</span>نکھیا
-              <span class="mnemonic-word">ک</span>چلہ
-            </div>
-            <div class="mnemonic-sentence">
-              "<span class="mnemonic-word">ب</span>ہت <span class="mnemonic-word">س</span>خت <span class="mnemonic-word">ک</span>ام" — (زخم بنانا سخت کام ہے)
-            </div>
-          </div>
+          <p>دانے، آبلے اور قرحے کو تین الگ مشاہدات کی طرح بیان کریں۔ جلد کو نقصان پہنچانے والے مادّے آزمائش کے لیے نہ لگائیں۔</p>
         </div>
 
         <!-- 7. منفطات -->
@@ -840,6 +827,12 @@
           </div>
         </div>
 
+        <section class="ia-unit" id="hair">
+          <p class="ia-label">۹G · شعر</p>
+          <h2>بالوں کے پانچ نصابی افعال</h2>
+          <p><strong>منبتِ شعر</strong> نمو، <strong>مُسَوِّد</strong> سیاہی، <strong>حالق</strong> ازالۂ مو، اور <strong>صابغ</strong> رنگ بدلنے کا عنوان ہے (مثال: بالوں کا خضاب)۔ <strong>مقوی و مطوّلِ شعر</strong> میں بال کی مضبوطی اور لمبائی مطلوب ہے۔ خضاب سے رنگ بدلنا نئے بال اگنے کا ثبوت نہیں۔</p>
+          <p class="ia-source"><a href="afaal-kaifiyat.html#hair-tonic">افعال کے کارڈ: مقوی، مطوّل اور منبتِ شعر</a> · <a href="../attached_assets/ilmuladvia_1785152037229.pdf#page=26">نصاب: ص ۲۵</a></p>
+        </section>
         <!-- 9. منبتات شعر -->
         <div class="drug-card color-f">
           <span class="card-icon">🌱</span>
@@ -955,7 +948,7 @@
         </div>
 
         <!-- 13. ملتزق / مدملِ جلد -->
-        <div class="drug-card color-f">
+        <div id="unverified-skin" class="drug-card color-f">
           <span class="card-icon">🩹</span>
           <div class="card-title">
             ملتزق / مدملِ جلد
@@ -971,23 +964,7 @@
               <span>جلد کے کنارے ملا کر رطوبت کو خشک کرتی ہیں اور لیس دار مادہ فراہم کر کے التیام (Healing) کے عمل کو آسان کرتی ہیں۔</span>
             </li>
           </ul>
-          <div class="examples-label">مثالیں:</div>
-          <div class="tags">
-            <span class="tag">گوند مصلح</span>
-            <span class="tag">راشنہ</span>
-            <span class="tag">موم سفید</span>
-          </div>
-          <div class="mnemonic-box">
-            <div class="mnemonic-label">🧠 یادداشت</div>
-            <div class="mnemonic-text">
-              <span class="mnemonic-word">گوند</span> مصلح
-              <span class="mnemonic-word">را</span>شنہ
-              <span class="mnemonic-word">مو</span>م سفید
-            </div>
-            <div class="mnemonic-sentence">
-              "<span class="mnemonic-word">گوند</span> سے چپکایا، <span class="mnemonic-word">را</span>شنہ لگایا، <span class="mnemonic-word">مو</span>م سے ڈھانپا" — زخم جڑ گیا (ملتزق)!
-            </div>
-          </div>
+          <p>«گوند مصلح» اور «راشنہ» کے نام اصل تدریسی متن سے تصدیق طلب ہیں؛ یہ زخم پر لگانے یا امتحانی مثال یاد کرنے کی ہدایت نہیں۔</p>
           <div class="key-point" style="margin-top: 8px;">
             💡 فرق یاد رکھیں: مرخیات جلد کو نرم کرتی ہیں، جبکہ ملتزق/مدمل جلد زخم کو جوڑتی اور بھرتی ہیں۔
           </div>
@@ -1009,7 +986,7 @@ Effects of Drugs on Skin
 │   ├── محمر (Rubefacients) — سرخی و حدت
 │   ├── مملسات (Lubricants) — چکناہٹ
 │   ├── مرخیات (Emollients) — نرمی
-│   ├── مبثرات (Ulceratives) — زخم
+│   ├── مبثرات (Eruptives) — دانے؛ مقرحات (Ulceratives) — قرحہ
 │   ├── منفطات (Vesicants) — آبلے
 │   ├── اکالات (Corrosives) — گلانا
 │   └── ملتزق / مدملِ جلد (Healing/Adhesive) — زخم جوڑنا
@@ -1026,7 +1003,7 @@ Effects of Drugs on Skin
 
 
   <!-- ===== SECTION 2: METABOLISM ===== -->
-  <div id="metabolism" class="page-section">
+  <div id="metabolism" class="page-section" role="tabpanel" tabindex="0" aria-labelledby="open-metabolism">
 
     <div class="section-block">
       <div class="section-title">
@@ -1220,11 +1197,13 @@ Effects of Drugs on Skin
 
       <hr class="divider" />
 
-      <!-- Category 3: Others -->
-      <div class="meta-cat">
-        ③ دیگر — Others
-        <span class="meta-en">(مخصوص دوائیں جو اعتدال لائیں)</span>
-      </div>
+      <section class="ia-unit" id="moderators">
+        <p class="ia-label">۹M · تیسری جماعت</p>
+        <h2>معدلاتِ استحالہ — Muʿaddilāt-i-Istiḥāla</h2>
+        <p><strong>محرک</strong> کے بیان میں کسی عمل کی رفتار بڑھتی ہے، <strong>مضعف</strong> کے بیان میں گھٹتی ہے، اور <strong>معدّل</strong> کا روایتی مقصد بگڑی ہوئی حالت کو اعتدال کی طرف لانا ہے۔ مثالِ فہم: پہلے سے بڑھی ہوئی سرگرمی کا معمول کے قریب آنا، ہر حالت میں پورا استحالہ سست کرنے کا دعویٰ نہیں۔</p>
+        <p>مصفی اور منضج جیسے نام قدیم تشریح میں ملتے ہیں؛ ان الفاظ سے شوگر، تھائرائڈ یا کسی اور لیبارٹری قدر کا لازماً درست ہونا ثابت نہیں ہوتا۔</p>
+        <p class="ia-source"><a href="../attached_assets/ilmuladvia_1785152037229.pdf#page=29">نصاب: ص ۲۸</a></p>
+      </section>
 
       <div class="drug-grid">
 
@@ -1292,28 +1271,18 @@ Effects of Drugs on Skin
           </div>
         </div>
 
-        <div class="drug-card color-f" style="grid-column: 1/-1;">
+        <div id="elixir" class="drug-card color-f" style="grid-column: 1/-1;">
           <span class="card-icon">💎</span>
           <div class="card-title">
             اکسیر بدن
             <span class="en">Elixir — جسم کی اکسیر</span>
           </div>
           <div class="card-def">
-            اعضاء رئیسہ (قلب، دماغ، جگر) کے افعال بہتر کریں اور ان کی کمزوریاں دور کریں۔ عمومی مقویات سے زیادہ مؤثر ہوتی ہیں۔
+            اکسیرِ بدن: قدیم نام، جس سے اعضائے رئیسہ کے افعال کی تقویت مراد لی جاتی تھی۔ اس نام سے فائدہ یا محفوظ مقدار ثابت نہیں ہوتی۔
           </div>
-          <div class="examples-label">مثالیں:</div>
-          <div class="tags">
-            <span class="tag">سنکھیا</span>
-            <span class="tag">کچلہ</span>
-          </div>
-          <div class="mnemonic-box">
-            <div class="mnemonic-label">🧠 یادداشت</div>
-            <div class="mnemonic-text">
-              <span class="mnemonic-word">سنکھیا</span> اور <span class="mnemonic-word">کچلہ</span> — تھوڑی مقدار، زبردست اثر (اسی لیے اکسیر کہلاتی ہیں)
-            </div>
-          </div>
+          <p>دہرائی: «اکسیر» سے مراد تاریخی نسبت ہے، زہریلے مادّے کی معمولی مقدار کو محفوظ سمجھنا نہیں۔</p>
           <div class="key-point" style="margin-top: 8px;">
-            ⚠️ اکسیر = طاقتور دوا۔ یہ دوائیں بہت زیادہ مؤثر ہیں اس لیے احتیاط ضروری ہے۔
+            سنکھیا یا کچلہ کو مقوی کے طور پر استعمال نہ کریں۔
           </div>
         </div>
 
@@ -1336,7 +1305,7 @@ Effects of Drugs on Body Metabolism
 ├── ② مضعفات استحالہ (Enervatics)
 │   ├── مقامی (Local)
 │   └── عمومی (General)
-└── ③ دیگر (Others)
+└── ③ معدلاتِ استحالہ (Moderators)
     ├── مصفیات دم (Blood Purifiers)
     ├── منضجات (Concoctives)
     └── اکسیر بدن (Elixir)
@@ -1349,7 +1318,7 @@ Effects of Drugs on Body Metabolism
 
 
   <!-- ===== SECTION 3: QUICK REFERENCE ===== -->
-  <div id="quickref" class="page-section">
+  <div id="quickref" class="page-section" role="tabpanel" tabindex="0" aria-labelledby="open-quickref">
 
     <div class="section-block">
       <div class="section-title">
@@ -1405,9 +1374,9 @@ Effects of Drugs on Body Metabolism
           </tr>
           <tr>
             <td>مبثرات</td>
-            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Ulceratives</td>
-            <td>زخم بنائے</td>
-            <td>بلادر، سنکھیا، کچلہ</td>
+            <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Eruptives</td>
+            <td>دانے / بثور</td>
+            <td>مقرح سے مختلف</td>
           </tr>
           <tr>
             <td>منفطات</td>
@@ -1425,7 +1394,7 @@ Effects of Drugs on Body Metabolism
             <td>ملتزق / مدملِ جلد</td>
             <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Healing/Adhesive</td>
             <td>زخم جوڑے</td>
-            <td>گوند مصلح، راشنہ، موم سفید</td>
+            <td>اصل ناموں کی تصدیق درکار؛ فعل کو التیام سے پہچانیں۔</td>
           </tr>
           <tr>
             <td>منبتات شعر</td>
@@ -1504,8 +1473,8 @@ Effects of Drugs on Body Metabolism
           <tr>
             <td>اکسیر بدن</td>
             <td style="font-family:Georgia; font-style:italic; font-size:0.8rem;">Elixir</td>
-            <td>اعضاء رئیسہ کو تقویت</td>
-            <td>سنکھیا، کچلہ</td>
+            <td>تقویت سے منسوب قدیم اصطلاح</td>
+            <td>مؤثر یا محفوظ ہونے کا ثبوت نہیں</td>
           </tr>
         </tbody>
       </table>
@@ -1550,6 +1519,7 @@ Effects of Drugs on Body Metabolism
       <div class="section-title" style="font-size: 1rem;">
         موازنہ: محرکات بمقابلہ مضعفات استحالہ
       </div>
+<p>تیسرا فعل، <a href="#moderators">معدلِ استحالہ</a>، غیر معتدل حالت کو معمول کی طرف لانے کا وصف ہے۔</p>
 
       <table class="compare-table">
         <thead>
@@ -1585,20 +1555,13 @@ Effects of Drugs on Body Metabolism
 </main>
 
 <!-- FOOTER -->
+<nav class="ia-back" aria-label="فہرستِ اسباق"><a href="../index.html#ilmuladvia">فہرستِ کلیات ادویہ کی طرف واپس</a></nav>
 <div class="footer">
   <p>© <span id="year"></span> Accela. All rights reserved</p>
 </div>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  function showSection(id) {
-    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    event.target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 </script>
 
 </body>

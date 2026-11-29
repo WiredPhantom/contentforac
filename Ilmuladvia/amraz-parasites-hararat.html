@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کلیات ادویہ - آسان فہم و حفظ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>موادِ مرض، طفیلیے اور حرارت — کلیات ادویہ</title>
+
   <style>
     /* ===================== BASE ===================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -454,6 +454,9 @@
     }
 
   </style>
+<link rel="stylesheet" href="../assets/ilmuladvia.css">
+<noscript><style>[data-ia-tabs]{display:none}[role=tabpanel]{display:block !important}</style></noscript>
+<script defer src="../assets/ilmuladvia-tabs.js"></script>
 </head>
 <body>
 
@@ -465,10 +468,10 @@
 </header>
 
 <!-- ==================== NAV ==================== -->
-<nav class="nav-tabs">
-  <button class="nav-tab active" onclick="showTab('s1', event)">مواد مرض</button>
-  <button class="nav-tab" onclick="showTab('s2', event)">طفیلی کیڑے</button>
-  <button class="nav-tab" onclick="showTab('s3', event)">جسمانی حرارت</button>
+<nav class="nav-tabs" data-ia-tabs role="tablist" aria-label="افعال کی جماعتیں">
+  <button type="button" id="open-s1" class="nav-tab active" role="tab" aria-controls="s1" aria-selected="true" tabindex="0">مواد مرض</button>
+  <button type="button" id="open-s2" class="nav-tab" role="tab" aria-controls="s2" aria-selected="false" tabindex="-1">طفیلی کیڑے</button>
+  <button type="button" id="open-s3" class="nav-tab" role="tab" aria-controls="s3" aria-selected="false" tabindex="-1">جسمانی حرارت</button>
 </nav>
 
 <!-- ==================== MAIN ==================== -->
@@ -476,7 +479,7 @@
 
 
   <!-- ══════════ SECTION 1: MAWAD E MARZ ══════════ -->
-  <section class="section s1" id="s1">
+  <section id="s1" class="section s1 active" role="tabpanel" tabindex="0" aria-labelledby="open-s1">
     <div class="section-header">
       <div class="section-icon">🧬</div>
       <div>
@@ -547,15 +550,15 @@
     <div class="card">
       <div class="card-title">1️⃣ مانعات نوبت <span class="badge badge-brown">Antiperiodics</span></div>
       <p style="font-size:0.97rem; color:var(--muted); margin-bottom:10px;">وہ دوائیں جو نوبتی بخاروں (باری) کو روک دیتی ہیں۔</p>
-      <div class="highlight hl-brown">
-        مثال: ملیریا کی باری میں ← <span style="color:var(--accent1); ">سنکھیا، کرنجوہ، اتیسن</span>
+      <div id="fever-pattern" class="highlight hl-brown">
+        نوبتی بخار کی مثال ملیریا ہے۔ «مانعِ نوبت» تاریخی اصطلاح ہے؛ مشتبہ ملیریا کی جلد جانچ اور مناسب علاج ضروری ہے۔
       </div>
       <div class="mnemonic-box">
-        <div class="mnemonic-label">🧠 یادداشت کا طریقہ — کہانی سے یاد کریں</div>
+        <div class="mnemonic-label">بخار کا نمونہ اور اس کا سبب</div>
         <div class="mnemonic-breakdown">
-          تصور کریں: ایک <span style="color:#8b6914;">سنکھیا</span> (زہریلا سانپ) نے <span style="color:#8b6914;">کرنجوہ</span> کے درخت کو اتنی <span style="color:#8b6914;">اتیسن</span> (شدت) سے ڈسا کہ ملیریا کی باری وہیں رک گئی۔
+          نوبت سے مراد بخار کا وقفے وقفے سے لوٹنا ہے۔
           <br/>
-          <span style="color:var(--muted); font-size:0.85rem;">اس تصویر کو ذہن میں دہرائیں — تینوں نام خودبخود یاد آ جائیں گے۔</span>
+          <span style="color:var(--muted); font-size:0.85rem;">صرف باری ٹوٹنے سے طفیلیے کا ختم ہونا ثابت نہیں ہوتا۔</span>
         </div>
       </div>
     </div>
@@ -615,7 +618,7 @@
           <br/>
           <b style="color:#8b6914;">منظر ۲:</b> وہاں <span style="color:#8b6914;">عناب</span> کھایا، <span style="color:#8b6914;">شاہترہ</span> کا بستر بچھایا، اور <span style="color:#8b6914;">عشبہ</span> کی خوشبو سونگھی۔
           <br/>
-          <b style="color:#8b6914;">منظر ۳:</b> پھر <span style="color:#8b6914;">دارچکنہ</span> کی چائے میں <span style="color:#8b6914;">کافور</span> ملایا اور <span style="color:#8b6914;">گندھک</span> سے ہاتھ دھوئے۔
+          تیسرے گروہ کے نام تاریخی ہیں، مشروب یا گھریلو نسخہ نہیں۔
           <br/>
           <span style="color:var(--muted); font-size:0.85rem;">ہر منظر کو ذہن میں ایک تصویر کی طرح دیکھیں — ترتیب خودبخود یاد رہ جائے گی۔</span>
         </div>
@@ -644,7 +647,7 @@
         </div>
         <div class="step-item">
           <div class="step-num sn-brown">د</div>
-          <div>ورم جگر مزمن و ملیریا ← <span style="color:var(--accent1);">افسنتین رومی</span></div>
+          <div>ورم اور بخار کے منسوب افعال تاریخی ہیں؛ یہ ملیریا کا علاج نہیں بتاتے۔</div>
         </div>
         <div class="step-item">
           <div class="step-num sn-brown">ہ</div>
@@ -657,7 +660,7 @@
 
 
   <!-- ══════════ SECTION 2: PARASITES ══════════ -->
-  <section class="section s3" id="s2">
+  <section id="s2" class="section s3" role="tabpanel" tabindex="0" aria-labelledby="open-s2">
     <div class="section-header">
       <div class="section-icon">🦠</div>
       <div>
@@ -710,15 +713,15 @@
         <div class="step-item">
           <div class="step-num sn-blue">ب</div>
           <div>
-            <span style="color:var(--accent3); ">سنکونا</span> (Antimalarials)
-            <br/><span style="color:var(--muted); font-size:0.88rem;">ملیریا کے طفیلیات (پلازموڈیم) کیلئے</span>
+            <span style="color:var(--accent3); ">دافعِ ملیریا ادویہ</span> (Antimalarials)
+            <br/><span style="color:var(--muted); font-size:0.88rem;">سنکونا کونین کا تاریخی ماخذ ہے؛ مریض کے لیے تشخیص اور موجودہ رہنما اصول کے مطابق ملیریا کی مخصوص دوا درکار ہے۔</span>
           </div>
         </div>
         <div class="step-item">
           <div class="step-num sn-blue">ج</div>
           <div>
-            <span style="color:var(--accent3); ">پارہ، گندھک، روغن بلسان</span>
-            <br/><span style="color:var(--muted); font-size:0.88rem;">بیرونی کیڑوں (جوئیں وغیرہ) کیلئے</span>
+            <span style="color:var(--accent3); ">بیرونی طفیلیے: جوئیں وغیرہ</span>
+            سطح پر موجود طفیلیے اور آنت کے کیڑے الگ اہداف ہیں۔
           </div>
         </div>
         <div class="step-item">
@@ -731,11 +734,11 @@
       </div>
 
       <div class="mnemonic-box" style="margin-top:14px;">
-        <div class="mnemonic-label">🧠 یادداشت — بیرونی کیڑوں کی دوائیں</div>
+        <div class="mnemonic-label">یاد رکھیں — طفیلیے کا مقام</div>
         <div class="mnemonic-breakdown">
-          تصور کریں: <span style="color:#8b6914;">پارہ</span> زمین پر گرا، <span style="color:#8b6914;">گندھک</span> اس کے ساتھ جل اٹھی، اور <span style="color:#8b6914;">بلسان</span> کے روغن کی خوشبو نے جوئیں بھگا دیں۔
+          جوئیں سطح پر ہوتی ہیں؛ آنتوں کے کیڑوں سے ان کی قسم اور علاج مختلف ہے۔
           <br/>
-          <span style="color:var(--muted); font-size:0.85rem;">گرنا ← جلنا ← خوشبو پھیلنا: یہ ترتیب ذہن میں دہرائیں۔</span>
+          <span style="color:var(--muted); font-size:0.85rem;">پارہ گھریلو علاج نہیں؛ اس کی نمائش خود نقصان دہ ہو سکتی ہے۔</span>
         </div>
       </div>
     </div>
@@ -745,7 +748,7 @@
       <div class="card-title">🌳 درختی خاکہ</div>
       <div class="tree">Effects of Drugs on Parasites
  ├── External (بیرونی)
- │    └── پارہ، گندھک، روغن بلسان
+ │    └── بیرونی طفیلیے (مثال: جوئیں)
  └── Internal (اندرونی)
       ├── Anthelmintics  قاتل و مخرج دیدان
       ├── Antimalarials  سنکونا
@@ -756,7 +759,7 @@
 
 
   <!-- ══════════ SECTION 3: BODY TEMPERATURE ══════════ -->
-  <section class="section s4" id="s3">
+  <section id="s3" class="section s4" role="tabpanel" tabindex="0" aria-labelledby="open-s3">
     <div class="section-header">
       <div class="section-icon">🌡️</div>
       <div>
@@ -816,10 +819,10 @@
           </ul>
         </div>
       </div>
-      <div class="highlight hl-plum" style="margin-top:12px;">
+      <div id="heat-balance" class="highlight hl-plum" style="margin-top:12px;">
         ⚖️ جب تولید = نقصان ← توازن حرارت قائم رہتا ہے<br/>
-        🔥 جب تولید &gt; نقصان ← <span style="color:var(--accent4);">بخار (حرارت غریبہ)</span><br/>
-        ❄️ جب نقصان &gt; تولید ← <span style="color:#306090;">انتقاص حرارت (Hypothermia)</span>
+        تولید یا حصولِ حرارت اخراج سے زیادہ ہو تو درجہ بڑھ سکتا ہے۔ بخار میں ہائپوتھیلمس کا مقررہ ہدف بڑھتا ہے؛ بغیر اس تبدیلی کے بھی جسم گرم ہو سکتا ہے۔<br />
+        اخراج زیادہ ہو تو جسم ٹھنڈا ہوتا ہے؛ بخار اترتے وقت معمول کی طرف واپسی بھی ممکن ہے۔ ہر کمی hypothermia نہیں۔
       </div>
     </div>
 
@@ -931,17 +934,9 @@
         <div class="mini-card" style="border-color:#6090c0;">
           <div class="mc-title" style="color:#205080;">مبردات شدیدہ</div>
           <p style="font-family:'Segoe UI',sans-serif; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Strong Antipyretics</p>
-          <p style="font-size:0.88rem;">شدید بخار میں جلد حرارت کم کرنے کیلئے</p>
+          <p style="font-size:0.88rem;">شدت کی تاریخی جماعت، نسخہ نہیں۔ شدید بخار میں وجہ اور خطرے کی علامات کی جانچ اہم ہے۔</p>
           <div class="tags" style="margin-top:8px;">
-            <span class="tag">سنکھیا</span>
-            <span class="tag">پارہ</span>
-            <span class="tag">گندھک</span>
-            <span class="tag">معرقات</span>
-            <span class="tag">صندل</span>
-            <span class="tag">کافور</span>
-            <span class="tag">گلاب</span>
-            <span class="tag">سرکہ</span>
-            <span class="tag">آب لیموں</span>
+            <span class="tag">سنکھیا اور پارہ زہریلے مادّے ہیں، دافعِ بخار نہیں۔</span>
           </div>
         </div>
       </div>
@@ -993,7 +988,7 @@
             </tr>
             <tr>
               <td>داخلی مثالیں</td>
-              <td>چائے، قہوہ، سمی ادویہ</td>
+              <td>تاریخی مثالیں: چائے اور قہوہ</td>
               <td>افسنتین، گلوۓ نیم، صندل</td>
             </tr>
             <tr>
@@ -1013,39 +1008,25 @@
     <div class="sum-title">📚 مختصر خلاصہ — Quick Revision</div>
     <ul>
       <li><span>🧬</span><span>ہر دوا مخصوص مواد مرض پر اثر کرتی ہے — سب پر نہیں</span></li>
-      <li><span>🔁</span><span>مانعات نوبت: سنکھیا، کرنجوہ، اتیسن ← ملیریا کی باری</span></li>
+      <li>مانعِ نوبت = باری روکنے کا تاریخی وصف؛ مشتبہ ملیریا میں تشخیص ضروری۔</li>
       <li><span>🛡️</span><span>مانعات عفونت: نیم چرائتہ منڈی | عناب شاہترہ عشبہ | دارچکنہ کافور گندھک</span></li>
-      <li><span>🦠</span><span>بیرونی کیڑے: پارہ، گندھک، بلسان</span></li>
+      <li>بیرونی طفیلیے: مثال جوئیں۔</li>
       <li><span>🌡️</span><span>معمول: 37°C = حرارت غریزیہ</span></li>
       <li><span>🔥</span><span>مسخنات: رائی، لہسن، مالکنگنی، جمالگوٹہ (خارجی)</span></li>
-      <li><span>❄️</span><span>مبردات خفیفہ: اسپغول، بہدانہ، خیار | شدیدہ: سنکھیا، پارہ، گندھک</span></li>
+      <li>مبردات کی شدت تاریخی تقسیم ہے؛ سنکھیا اور پارہ بخار کا علاج نہیں۔</li>
     </ul>
   </div>
 
 </main>
 
 <!-- ==================== FOOTER ==================== -->
+<nav class="ia-back" aria-label="فہرستِ اسباق"><a href="../index.html#ilmuladvia">فہرستِ کلیات ادویہ کی طرف واپس</a></nav>
 <div class="footer">
   <p>© <span id="year"></span> Accela. All rights reserved</p>
 </div>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Show only the selected tab's section, hide the rest
-  function showTab(id, evt) {
-    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-    const el = document.getElementById(id);
-    if (el) {
-      el.classList.add('active');
-    }
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    evt.currentTarget.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // Show only the first section by default
-  document.getElementById('s1').classList.add('active');
 </script>
 
 </body>
