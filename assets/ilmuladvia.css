@@ -1,11 +1,11 @@
-/* Shared local typeface; the remaining styles are scoped to Kulliyat study sections. */
+/* Reader styles. After editing this source, run python3 scripts/prepare_ilmuladvia.py. */
 @font-face {
   font-family: 'Noto Nastaliq Urdu';
   src: url('fonts/NotoNastaliqUrdu-Variable.ttf') format('truetype');
   font-weight: 400 700;
   font-display: swap;
 }
-.ia-reader, .ia-unit, .ia-back {
+.ia-reader, .ia-unit, .ia-section-nav {
   font-family: 'Noto Nastaliq Urdu', serif;
   line-height: 2.4;
   text-align: start;
@@ -38,7 +38,7 @@
 .ia-unit .ia-label { color: #5c522d; }
 .ia-unit p, .ia-unit ul, .ia-unit ol { margin: .55rem 0; }
 .ia-unit li + li, .ia-unit dd + dt { margin-top: .35rem; }
-.ia-unit a, .ia-reader main a, .ia-reader footer a, .ia-back a { color: #145749; text-underline-offset: .2em; }
+.ia-unit a, .ia-reader main a, .ia-reader footer a, .ia-section-nav a { color: #145749; text-underline-offset: .2em; }
 .ia-unit a:focus-visible, .ia-reader a:focus-visible, .ia-unit summary:focus-visible { outline: 3px solid #c27d22; outline-offset: 3px; }
 .ia-unit details { padding: .48rem .75rem; border: 1px solid #c6d6cc; border-radius: 6px; margin: .55rem 0; background: #f7faf7; }
 .ia-unit summary { cursor: pointer; color: #204c41; font-weight: bold; }
@@ -50,7 +50,7 @@
 .ia-unit [dir=ltr], .ia-unit [lang=en] { font-family: system-ui, sans-serif; }
 .ia-alert { border-inline-start: 3px solid #a24230; background: #fff2eb; padding: .6rem .8rem; }
 .ia-reader nav a { display: inline-block; }
-.ia-back { margin: .7rem auto; padding: .4rem 1rem; text-align: center; background: #f4f6f2; }
+.ia-section-nav { margin: .7rem auto; padding: .4rem 1rem; text-align: center; background: #f4f6f2; }
 [role=tabpanel], [role=tabpanel] [id] { scroll-margin-top: 6rem; }
 @media (max-width: 560px) {
   .ia-unit th, .ia-unit td { padding: .32rem .36rem; font-size: .88rem; }
@@ -59,7 +59,7 @@
 @media print {
   .ia-reader { background: white; }
   .ia-reader header { color: black; background: none; }
-  .ia-reader header a, .ia-reader footer nav, .ia-back, [data-ia-tabs] { display: none; }
+  .ia-reader header a, .ia-reader footer nav, .ia-section-nav, [data-ia-tabs] { display: none; }
   [role=tabpanel] { display: block !important; }
   .ia-unit { border: 0; border-top: 1px solid #aaa; }
   .ia-unit tr, .ia-unit details { break-inside: avoid; }

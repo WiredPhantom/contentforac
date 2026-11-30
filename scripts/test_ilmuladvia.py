@@ -1,6 +1,8 @@
 """Offline checks for the Urdu Kulliyat readers (not validation of clinical advice)."""
+from base64 import b64decode
 from functools import lru_cache
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 import unittest
 
@@ -41,20 +43,42 @@ class KulliyatReaders(unittest.TestCase):
             with self.subTest(reader=path.name):
                 soup = read(path)
                 self.assertEqual((soup.html.get('lang'), soup.html.get('dir')), ('ur', 'rtl'))
-                self.assertIsNotNone(soup.select_one('a[href="../index.html#ilmuladvia"]'))
-                self.assertIsNotNone(soup.select_one('link[href="../assets/ilmuladvia.css"]'))
-                self.assertNotIn('fonts.googleapis.com', str(soup.head))
+                self.assertIsNone(soup.select_one('a[href="../index.html#ilmuladvia"]'))
+
+    def test_readers_embed_the_licensed_nastaliq_face(self):
+        fonts = ROOT / 'Notes' / 'Mahiyatulamraaz-corrected' / 'fonts'
+        font = (fonts / 'nastaliq-urdu.woff2').read_bytes()
+        license_text = (fonts / 'OFL-Nastaliq.txt').read_text(encoding='utf-8').strip()
+        for path in self.files:
+            with self.subTest(reader=path.name):
+                soup = read(path)
+                self.assertIsNone(soup.select_one('link[rel~=stylesheet], script[src]'))
+                style, = soup.select('head > style#ia-style')
+                self.assertTrue(license_text in style.string, 'missing embedded font license')
+                styles = '\n'.join(s.string or '' for s in soup.select('style'))
+                self.assertIsNone(re.search(r'''@import\b|url\(\s*['"]?(?:https?:|//)''', styles, re.I))
+                faces = re.findall(r'@font-face\s*\{([^}]+)\}', styles, re.I)
+                self.assertEqual(len(faces), 1)
+                face, = faces
+                self.assertTrue("font-family: 'Noto Nastaliq Urdu'" in face and 'font-weight: 400 700;' in face)
+                # The first source must be the actual font, not local() or a relative URL.
+                src = re.search(r"src:\s*url\('data:font/woff2;base64,([^']+)'\)\s*format\('woff2'\)", face)
+                self.assertIsNotNone(src, 'missing embedded primary source')
+                self.assertTrue(b64decode(src[1], validate=True) == font, 'wrong embedded font')
 
     def test_local_destinations_and_ids(self):
         for path in [*self.files, *REPORTS.glob('*.html')]:
             soup = read(path)
             ids = [tag['id'] for tag in soup.select('[id]')]
             self.assertEqual(len(ids), len(set(ids)), path.name)
-            for tag in soup.select('[href], [src]'):
-                href = tag.get('href') or tag.get('src')
-                if urlsplit(href).scheme in {'http', 'https'}:
+            urls = (tag[attr] for attr in ('href', 'src') for tag in soup.select(f'[{attr}]'))
+            for href in urls:
+                parts = urlsplit(href)
+                # Only the separate audit reports link out to archived evidence.
+                if path.parent == REPORTS and parts.scheme in {'http', 'https'}:
                     continue
                 with self.subTest(source=path.name, href=href):
+                    self.assertFalse(parts.scheme or parts.netloc, 'Expected a local reference')
                     target, fragment = destination(path, href)
                     self.assertTrue(target.is_file(), target)
                     if target.suffix == '.html' and fragment:
@@ -65,8 +89,10 @@ class KulliyatReaders(unittest.TestCase):
         counts = {p['id']: len(p.select('.drug-card')) for p in actions.select('[role=tabpanel]')}
         self.assertEqual(counts, {'tab-haar': 29, 'tab-barid': 10, 'tab-ratab': 9,
                                   'tab-yabis': 14, 'tab-surat': 40})
+        controls = (ROOT / 'assets' / 'ilmuladvia-tabs.js').read_text(encoding='utf-8').strip()
         for stem in ('afaal-kaifiyat', 'jild-istihala-1', 'amraz-parasites-hararat'):
             soup = reader(stem)
+            self.assertEqual(soup.body.select_one('script#ia-tabs').string.strip(), controls)
             tabs = soup.select('[role=tablist] button[role=tab]')
             self.assertEqual(sum(b.get('aria-selected') == 'true' for b in tabs), 1)
             self.assertCountEqual([b['aria-controls'] for b in tabs],
@@ -165,9 +191,9 @@ class KulliyatReaders(unittest.TestCase):
         tox = reader('تریاقات-سموم-2')
         self.assertIn('1800 116 117', tox.select_one('#emergency').get_text())
         self.assertIn('قے نہ کرائیں', tox.select_one('#emergency').get_text())
-        sources = [a['href'] for a in tox.select('#antidotes a')]
-        self.assertTrue(any(urlsplit(url).hostname == 'dailymed.nlm.nih.gov' for url in sources))
-        self.assertTrue(any(urlsplit(url).hostname == 'www.fda.gov' for url in sources))
+        sources = tox.select_one('#antidotes .ia-source').get_text(' ', strip=True)
+        self.assertIn('DailyMed: NARCAN Nasal Spray, §2', sources)
+        self.assertIn('FDA: DigiFab, §2.1', sources)
         for stem, obsolete in [('nizam-hazm (1)', 'گرم پانی + نمک طعام'),
                                ('tarkeeb-advia', 'زہریلی دواء کو چکنائی روک لیتی ہے'),
                                ('mizaj-advia-1', 'نتیجہ ہمیشہ موت'),
