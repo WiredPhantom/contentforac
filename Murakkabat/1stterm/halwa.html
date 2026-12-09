@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلوہ - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f5f6fb;--line:#dfe2ef;--ink:#1f2430;--muted:#5a6275;--card:#fff;
+  --hbg:#3f4a8f;--hfg:#ffffff;--hsub:#e3e6fb;--thbg:#e8eafa;--thfg:#3f4a8f;--c0:#a85f00;--b0:#fff4d6;--c1:#9b2c4f;--b1:#fdebf1;--c2:#0f766e;--b2:#def3f0;--c3:#5b3fb0;--b3:#efeafc;--c4:#1d5fa8;--b4:#e4effb;--c5:#b4432a;--b5:#fdeae4;--c6:#7a5c00;--b6:#fbf3d5;--c7:#8a2f8a;--b7:#f8e8f8;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#3f4a8f;--pb:#eef0f6;--tc:#3f4a8f;--tb:#eef0f6;--rc:#3f4a8f;--rb:#eef0f6}
+#baiza,.tab-baiza,.row-baiza{--pc:#a85f00;--pb:#fff4d6;--tc:#a85f00;--tb:#fff4d6;--rc:#a85f00;--rb:#fff4d6}
+#supari,.tab-supari,.row-supari{--pc:#9b2c4f;--pb:#fdebf1;--tc:#9b2c4f;--tb:#fdebf1;--rc:#9b2c4f;--rb:#fdebf1}
+#ghikwar,.tab-ghikwar,.row-ghikwar{--pc:#0f766e;--pb:#def3f0;--tc:#0f766e;--tb:#def3f0;--rc:#0f766e;--rb:#def3f0}
+</style>
+</head>
+<body class="h-solid cs-stripe tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-baiza" data-go="baiza" tabindex="0"><td>حلوائے بیضہ مرغ</td><td>بیضہ مرغ</td><td><ul><li>مقوی دماغ</li><li>مقوی قلب</li><li>مقوی باہ</li><li>مقوی گردہ و مثانہ</li></ul></td><td><bdi class="n" dir="ltr">30 - 60</bdi> گرام، بوقت صبح</td></tr><tr class="row-supari" data-go="supari" tabindex="0"><td>حلوائے سپاری پاک</td><td>سپاری چکنی</td><td><ul><li>مقوی گردہ و مثانہ</li><li>مقوی باہ</li><li>دافع سوزاک</li><li>مانع سیلان الرحم</li><li>مضیق رحم، دافع جریان</li><li>مقوی عام</li></ul></td><td><bdi class="n" dir="ltr">12 - 25</bdi> گرام، بوقت صبح، ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</td></tr><tr class="row-ghikwar" data-go="ghikwar" tabindex="0"><td>حلوائے گھیکوار</td><td>گھیکوار</td><td><ul><li>مقوی عام</li><li>مقوی باہ</li></ul></td><td><bdi class="n" dir="ltr">10 - 20</bdi> گرام</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ تینوں حلوے <span class="key">مقوی باہ</span> ہیں۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">تعارف</button><button class="tab tab-baiza" role="tab" id="t-baiza" aria-controls="baiza" aria-selected="false" tabindex="-1">بیضہ مرغ</button><button class="tab tab-supari" role="tab" id="t-supari" aria-controls="supari" aria-selected="false" tabindex="-1">سپاری پاک</button><button class="tab tab-ghikwar" role="tab" id="t-ghikwar" aria-controls="ghikwar" aria-selected="false" tabindex="-1">گھیکوار</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">حلویٰ / حلوہ</div><div class="small">تعارف</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>لغوی معنی</div><p>حلویٰ کے لغوی معنی ہیں: <span class="key">شیریں</span> یا <span class="key">مٹھائی</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>عام حلوہ</div><p>عام طور پر حلوہ اس خاص <span class="key">لذیذ اور مقوی غذا</span> کو کہتے ہیں جو تین چیزوں سے بنتی ہے:</p><div class="formula"><span>سوجی</span><i>+</i><span>گھی</span><i>+</i><span>شکر</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>قرابادین کے حلوے</div><ul class="dots"><li>قرابادین میں جو حلوے درج ہیں، ان میں اوپر والے اجزاء کے علاوہ <span class="key">کچھ دوائیں</span> بھی شامل کی جاتی ہیں۔</li><li>ان میں جو دوائی جزء <span class="key">جزء اعظم یا جزء خاص</span> کے طور پر شامل ہو، حلوے کا نام <span class="key">اسی کے نام</span> پر رکھا جاتا ہے۔</li></ul><div class="chips"><span class="chip">حلوائے بادام</span><span class="chip">حلوائے بیضہ مرغ</span><span class="chip">حلوائے گزر</span><span class="chip">وغیرہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>فائدے اور موسم</div><ul class="dots"><li>یہ حلوے زیادہ تر <span class="key">موسم سرما</span> (سردیوں) میں بنا کر کھائے جاتے ہیں۔</li><li>جسم کو <span class="key">غذائیت</span> دیتے ہیں۔</li><li>جسم میں <span class="key">قوت اور حرارت</span> بھی پیدا کرتے ہیں۔</li><li>نسخے میں موجود <span class="key">دوائی اجزاء</span> کی بنیاد پر بھی حلوے کے اثرات ظاہر ہوتے ہیں۔</li></ul></div><div class="memo"><div class="memo-title">🧠 نام کا فارمولا</div><div class="formula"><span>حلوائے</span><i>+</i><span>جزء خاص</span><i>=</i><span>حلوے کا نام</span></div><p>بادام ← حلوائے بادام، بیضہ مرغ ← حلوائے بیضہ مرغ، گزر ← حلوائے گزر۔ یعنی <span class="key">نام سنتے ہی جزء خاص</span> معلوم ہو جاتا ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="baiza" aria-labelledby="t-baiza" hidden><div class="banner"><div class="big">🥚 حلوائے بیضہ مرغ</div><div class="small"><bdi class="en" dir="ltr">HALWA BAIZA-E-MURGH</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">بیضہ مرغ</span> (مرغی کا انڈا) ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">بیضہ مرغ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">بیضہ مرغ</span><span class="am"><bdi class="n" dir="ltr">11</bdi> عدد</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">500</bdi> گرام</span><div class="chips"><span class="chip">روغن گاؤ</span><span class="chip">نبات سفید</span></div></li><li><span class="nm">زعفران</span><span class="am"><bdi class="n" dir="ltr">2</bdi> گرام</span></li><li><span class="nm">مشک خالص</span><span class="am"><bdi class="n" dir="ltr">1</bdi> گرام</span></li><li><span class="nm">عرق گلاب</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>انڈے توڑ کر ان کی <span class="key">سفیدی اور زردی</span> کو پھینٹ کر یکذات (ایک جان) کریں۔</li><li>پھر <span class="key">روغن گاؤ</span> ڈال کر خوب ملائیں۔</li><li>پھر <span class="key">نبات سفید سائیدہ</span> (پسی ہوئی) ڈال کر ملائیں۔</li><li>ہلکی آنچ پر رکھ کر چمچے سے چلاتے رہیں۔</li><li>قوام تیار ہونے کے مرحلے میں جب <span class="key">روغن گاؤ (گھی) الگ</span> ہوتا دکھائی دے، تو <span class="key">زعفران اور مشک</span> کو عرق گلاب میں حل کر کے ڈالیں۔</li><li>تھوڑی دیر بعد اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی دماغ (<bdi class="en" dir="ltr">Brain tonic</bdi>)</li><li>مقوی قلب (<bdi class="en" dir="ltr">Cardiac tonic</bdi>)</li><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li><li>مقوی گردہ و مثانہ (<bdi class="en" dir="ltr">Renal and Gall bladder tonic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: انڈا = زندگی کا بیج</div><p>انڈے سے پورا چوزہ بنتا ہے، یعنی اس میں <span class="key">زندگی کی پوری طاقت</span> بند ہے۔ چاروں افعال <span class="key">مقوی</span> ہیں، اور <span class="key">سر سے نیچے</span> کی ترتیب میں ہیں:</p><div class="chain"><span class="node">🧠 دماغ (سر)</span><span class="arr">◄</span><span class="node">❤️ قلب (سینہ)</span><span class="arr">◄</span><span class="node">💧 گردہ و مثانہ (پیٹ)</span><span class="arr">◄</span><span class="node">🌱 باہ</span></div><p class="tip">💡 مواقع استعمال بھی یہی ہیں، بس "مقوی" کی جگہ "ضعف" بول دیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف دماغ، ضعف قلب اور ضعف باہ میں مفید ہے۔</li><li>گردہ و مثانہ کے ضعف میں کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">30 - 60</bdi> گرام</span><br>بوقت صبح</div></div></section>
+<section class="panel" role="tabpanel" id="supari" aria-labelledby="t-supari" hidden><div class="banner"><div class="big">🌰 حلوائے سپاری پاک</div><div class="small"><bdi class="en" dir="ltr">HALWA-E-SUPARI PAK</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">سپاری</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سپاری چکنی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">سپاری پاک</span><span class="am"><bdi class="n" dir="ltr">200</bdi> گرام</span></li><li><span class="nm">گائے کا دودھ</span><span class="am"><bdi class="n" dir="ltr">15</bdi> لیٹر</span></li><li><span class="nm">روغن زرد</span><span class="am"><bdi class="n" dir="ltr">400</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">1</bdi> کلو <bdi class="n" dir="ltr">375</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">1.5</bdi> گرام</span><div class="chips"><span class="chip">اجوائن خراسانی</span><span class="chip">دانہ ہیل خرد</span><span class="chip">فلفل دراز</span><span class="chip">پودینہ خشک</span><span class="chip">قلمی</span><span class="chip">سعد کوفی</span><span class="chip">ناگیسر</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">3.5</bdi> گرام</span><div class="chips"><span class="chip">برادہ صندل سفید</span><span class="chip">طباشیر</span><span class="chip">جاوتری</span><span class="chip">زرنب</span><span class="chip">فلفل سیاہ</span></div></li><li><span class="nm">جائفل</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li><li><span class="nm">زیرہ سفید</span><span class="am"><bdi class="n" dir="ltr">4.5</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">6</bdi> گرام</span><div class="chips"><span class="chip">بیخ بید انجیر</span><span class="chip">پپلا مول</span><span class="chip">تخم نیلوفر</span><span class="chip">قرنفل</span><span class="chip">کشنیز خشک</span><span class="chip">گل نیلوفر</span><span class="chip">پشتہ دانہ</span></div></li><li><span class="nm">تخم کھیرنی</span><span class="am"><bdi class="n" dir="ltr">10</bdi> گرام</span></li><li><span class="nm">سنگھاڑا خشک</span><span class="am"><bdi class="n" dir="ltr">9</bdi> گرام</span></li><li><span class="nm">کافور</span><span class="am"><bdi class="n" dir="ltr">200</bdi> ملی گرام</span></li><li><span class="nm">مغز چرونجی</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li><li><span class="nm">ناگ بالا</span><span class="am"><bdi class="n" dir="ltr">11</bdi> گرام</span></li><li><span class="nm">مویز منقی</span><span class="am"><bdi class="n" dir="ltr">30</bdi> گرام</span></li><li><span class="nm">ستاور</span><span class="am"><bdi class="n" dir="ltr">275</bdi> گرام</span></li><li><span class="nm">ست لیموں</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>سپاری کے <span class="key"><bdi class="n" dir="ltr">4-4</bdi> ٹکڑے</span> کر کے گائے کے دودھ میں جوش دیں۔</li><li>جب <span class="key">سارا دودھ جذب</span> ہو جائے اور سپاری خشک ہو جائے تو اتار کر کوٹ کر چھان لیں۔</li><li><span class="key">بیخ ستاور</span> کو پانی میں پیس کر چھان لیں۔</li><li><span class="key">مویز منقی</span> کو پیس کر شیرہ سا بنا لیں۔</li><li>باقی اجزاء کو حسب دستور کوٹ چھان کر سفوف بنا لیں۔</li><li><span class="key">شکر سفید کا قوام</span> تیار کریں، اور اصول کے مطابق یہ سب اجزاء ڈال کر خوب ملائیں۔</li><li>آخر میں <span class="key">ست لیموں</span> کو تھوڑے سے آب مقطر میں حل کر کے شامل کریں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی گردہ و مثانہ (<bdi class="en" dir="ltr">Renal and Gall bladder tonic</bdi>)</li><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li><li>دافع سوزاک (<bdi class="en" dir="ltr">Anti Syphilitic</bdi>)</li><li>مانع سیلان الرحم (<bdi class="en" dir="ltr">Curative Leucorrhoea</bdi>)</li><li>مضیق رحم، دافع جریان (<bdi class="en" dir="ltr">Anti Spermatorrhoea</bdi>)</li><li>مقوی عام (<bdi class="en" dir="ltr">General tonic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: سپاری سکیڑتی ہے</div><p>سپاری کھا کر منہ <span class="key">سکڑتا</span> ہے، یعنی یہ <span class="key">قابض</span> ہے۔ جو چیز سکیڑے وہ <span class="key">بہنا روکتی</span> اور <span class="key">ڈھیلا پن کستی</span> ہے۔ اسی سے <bdi class="n" dir="ltr">6</bdi> افعال کو <span class="key">دو ٹوکریوں</span> میں بانٹ لیں:</p><div class="mgrid"><div class="mcell"><span class="big">🚫 بہاؤ روکنے والے (<bdi class="n" dir="ltr">3</bdi>)</span><span class="sm">دافع سوزاک، مانع سیلان الرحم، دافع جریان</span></div><div class="mcell"><span class="big">🔒 کسنے والا (<bdi class="n" dir="ltr">1</bdi>)</span><span class="sm">مضیق رحم (رحم کو تنگ کرنے والا)</span></div></div><div class="mgrid"><div class="mcell"><span class="big">💪 طاقت دینے والے (<bdi class="n" dir="ltr">3</bdi>)</span><span class="sm">مقوی گردہ و مثانہ، مقوی باہ، مقوی عام</span></div><div class="mcell"><span class="big">🎯 نتیجہ</span><span class="sm">اولاد کی محرومی میں سود مند</span></div></div><p class="tip">💡 سیلان، جریان، سوزاک = تینوں "رطوبت کا بہنا" ہیں۔ اسی لیے مواقع میں "رحم کی رطوبتیں" اور "فرج کی کشادگی" آتی ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف گردہ و مثانہ، ضعف باہ اور سیلان رحم میں مفید ہے۔</li><li>رحم کی رطوبتوں اور فرج کی کشادگی میں مفید ہے۔</li><li>بعض اوقات غیر معلوم طور پر مرد و زن کی اندرونی خرابیوں کو دور کرنے میں کارآمد ثابت ہوتا ہے۔</li><li>اولاد کی محرومی میں اس کا استعمال سود مند ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">12 - 25</bdi> گرام</span><br>بوقت صبح، ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</div></div></section>
+<section class="panel" role="tabpanel" id="ghikwar" aria-labelledby="t-ghikwar" hidden><div class="banner"><div class="big">🌵 حلوائے گھیکوار</div><div class="small"><bdi class="en" dir="ltr">HALWA-E-GHIKWAR</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">گھیکوار</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">گھیکوار</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">مغز گھیکوار</span><span class="am"><bdi class="n" dir="ltr">250</bdi> گرام</span></li><li><span class="nm">گائے کا دودھ</span><span class="am"><bdi class="n" dir="ltr">150</bdi> ملی لیٹر</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">150</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">مغز بادام شیریں</span><span class="chip">مغز پستہ</span><span class="chip">چھوارہ (خرما)</span></div></li><li><span class="nm">عرق گلاب</span><span class="am">ضرورت کے مطابق</span></li><li><span class="nm">زعفران</span><span class="am"><bdi class="n" dir="ltr">2</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>مغز بادام شیریں، آرد خرما اور مغز پستہ کو باریک کر لیں۔</li><li>زعفران کو عرق گلاب میں حل کر لیں۔</li><li>گھیکوار کو <span class="key">دودھ میں خوب پکائیں</span>۔</li><li>جب دونوں مل جائیں تو <span class="key">شکر</span> ڈالیں۔</li><li>پھر <span class="key">مغزیات اور آرد خرما</span> ڈالیں، اور آنچ سے اتار کر چلائیں۔</li><li>آخر میں <span class="key">زعفران کا محلول</span> ڈالیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی عام (<bdi class="en" dir="ltr">General tonic</bdi>)</li><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>اس حلوے میں <span class="key">دودھ + بادام + پستہ + چھوارہ</span> ہیں، یعنی پوری <span class="key">غذا</span> ہے:</p><div class="chain"><span class="node">غذائیت</span><span class="arr">◄</span><span class="node">پورے جسم کو طاقت = مقوی عام</span><span class="arr">◄</span><span class="node">اسی طاقت سے = مقوی باہ</span></div><p class="tip">💡 صرف دو افعال، اور مواقع بھی دو: عام جسمانی کمزوری + ضعف باہ۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>عام جسمانی کمزوری میں مفید ہے۔</li><li>ضعف باہ میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">10 - 20</bdi> گرام</span></div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
