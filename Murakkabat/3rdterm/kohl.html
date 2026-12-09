@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کحل - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f5f6fb;--line:#dfe2ef;--ink:#1f2430;--muted:#5a6275;--card:#fff;
+  --hbg:#3f4a8f;--hfg:#ffffff;--hsub:#e3e6fb;--thbg:#e8eafa;--thfg:#3f4a8f;--c0:#a85f00;--b0:#fff4d6;--c1:#9b2c4f;--b1:#fdebf1;--c2:#0f766e;--b2:#def3f0;--c3:#5b3fb0;--b3:#efeafc;--c4:#1d5fa8;--b4:#e4effb;--c5:#b4432a;--b5:#fdeae4;--c6:#7a5c00;--b6:#fbf3d5;--c7:#8a2f8a;--b7:#f8e8f8;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#3f4a8f;--pb:#eef0f6;--tc:#3f4a8f;--tb:#eef0f6;--rc:#3f4a8f;--rb:#eef0f6}
+#jawahar,.tab-jawahar,.row-jawahar{--pc:#a85f00;--pb:#fff4d6;--tc:#a85f00;--tb:#fff4d6;--rc:#a85f00;--rb:#fff4d6}
+#bayaz,.tab-bayaz,.row-bayaz{--pc:#9b2c4f;--pb:#fdebf1;--tc:#9b2c4f;--tb:#fdebf1;--rc:#9b2c4f;--rb:#fdebf1}
+</style>
+</head>
+<body class="h-solid cs-stripe tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-jawahar" data-go="jawahar" tabindex="0"><td>کحل الجواہر</td><td>جواہرات</td><td>مقوی بصر</td><td>رات سوتے وقت دو سلائی</td></tr><tr class="row-bayaz" data-go="bayaz" tabindex="0"><td>کحل بیاض</td><td>نحاس محرق</td><td><ul><li>بیاض چشم</li><li>پھولہ</li><li>ناخونہ</li><li>دھند</li></ul></td><td>دن میں دو مرتبہ سلائی سے</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ <span class="key">کحل الجواہر</span> = بینائی کی طاقت (رات کو)؛ <span class="key">کحل بیاض</span> = آنکھ کی سفیدی / دھند (دن میں دو بار)۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">کحل کا بیان</button><button class="tab tab-jawahar" role="tab" id="t-jawahar" aria-controls="jawahar" aria-selected="false" tabindex="-1">کحل الجواہر</button><button class="tab tab-bayaz" role="tab" id="t-bayaz" aria-controls="bayaz" aria-selected="false" tabindex="-1">کحل بیاض</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">👁️ کحل کا بیان</div><div class="small">آنکھ کا دوائی سفوف (سرمہ)</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>تعارف</div><ul class="dots"><li>کحل آنکھوں میں لگایا جانے والا <span class="key">دوائی سفوف</span> ہے، جو <span class="key">انتہائی باریک اجزاء</span> کا مرکب ہوتا ہے۔</li><li>بنیادی طور پر <span class="key">سرمہ سیاہ (اثمد)</span> سے بنتا ہے؛ لیکن اس میں <span class="key">دیگر دوائی اجزاء</span> ملا کر <span class="key">حد درجہ باریک</span> پیسا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><p><span class="key">سنگ سرمہ (اثمد)</span> کے علاوہ ان ماخذ کی ادویہ بھی شامل ہوتی ہیں:</p><table class="mini"><thead><tr><th>ماخذ</th><th>مثالیں</th></tr></thead><tbody><tr><td>معدنی دوائیں</td><td>ورق نقرہ، جست، روپا مکھی وغیرہ</td></tr><tr><td>حجریات</td><td>یاقوت، زمرد، عقیق وغیرہ</td></tr><tr><td>حیوانی ماخذ</td><td>بسد، صدف وغیرہ</td></tr><tr><td>نباتی ادویہ</td><td>نیم، گھیکوار، زعفران، چاکسو، <span class="key">مامیراں (آنکھوں کے لیے خاص)</span> وغیرہ</td></tr></tbody></table><div class="subh">نوٹ: بعض سرمے ایسے بھی ہیں جن میں <span class="key">سرمہ سیاہ یا اثمد شامل نہیں</span> ہوتا۔</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>رنگت اور طریقہ استعمال</div><ul class="dots"><li>جن سرموں میں <span class="key">حجر الکحل (سرمہ سیاہ)</span> ہو، ان کا رنگ عموماً <span class="key">سیاہ یا خاکستری مائل سیاہ</span> ہوتا ہے۔</li><li>اسے <span class="key">سلائی</span> کی مدد سے آنکھوں میں لگاتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>مزاج اور افعال</div><ul class="dots"><li>مزاج: <span class="key">بارد یابس (سرد خشک)</span>؛ اسی وجہ سے آنکھوں کو <span class="key">ٹھنڈک</span> پہنچاتا ہے۔</li><li>استعمال: <span class="key">تزئین چشم</span> (آنکھوں کی خوبصورتی اور آرائش)، اور آنکھوں کے مختلف امراض کا علاج۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>امراض چشم میں استعمال</div><ul class="dots"><li>جرب العین (<bdi class="en" dir="ltr">Trachoma</bdi>)</li><li>التہاب اجفان (<bdi class="en" dir="ltr">Blepharitis</bdi>)</li><li>آشوب چشم (<bdi class="en" dir="ltr">Conjunctivitis</bdi>)</li><li>نزول الماء (<bdi class="en" dir="ltr">Cataract</bdi> / موتیا بند) وغیرہ</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "باہر سے اندر"</div><p>آنکھ کو باہر سے اندر کی طرف دیکھیں:</p><div class="chain"><span class="node">پپوٹے = التہاب اجفان</span><span class="arr">◄</span><span class="node">پپوٹوں کے اندر دانے = جرب العین</span><span class="arr">◄</span><span class="node">آنکھ کی جھلی = آشوب چشم</span><span class="arr">◄</span><span class="node">اندر کا عدسہ = نزول الماء</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>سرمہ میں اکثر <span class="key">تینوں ماخذ (نباتی، حیوانی، معدنی)</span> کی دوائیں ہوتی ہیں؛ اس لیے پہلے سب ادویہ کی <span class="key">درجہ بندی</span> کریں اور ہر قسم کو <span class="key">علیحدہ علیحدہ کھرل</span> کریں۔</li><li><span class="key">نباتی ادویہ</span> کوٹ چھان کر باریک سفوف بنائیں اور <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھانیں۔</li><li><span class="key">معدنی ادویہ اور حجریات (پتھر)</span> کو <span class="key">تر کھرل</span> کر کے نہایت باریک سفوف بنائیں۔</li><li>پھر سب تیار دوائیں ملا کر <span class="key">دوبارہ کھرل</span> کریں، تاکہ سب اجزاء <span class="key">یکجان</span> ہو جائیں۔</li><li>آخر میں مرکب کو <span class="key">ریشمی یا ململ</span> کے کپڑے سے چھان کر محفوظ کر لیں۔</li></ol><p class="tip">💡 <span class="key">نرم چیز خشک کوٹو، سخت پتھر تر کھرل کرو</span>، پھر سب ملا کر کپڑے سے چھانو۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>کحل کے ذیلی و متبادل مرکبات</div><p>سرمہ کے علاوہ چند اور مرکبات بھی امراض چشم میں <span class="key">بطور کحل</span> استعمال ہوتے ہیں:</p><div class="chips"><span class="chip">باسلیقون</span><span class="chip">برود</span><span class="chip">شیاف وغیرہ</span></div><ul class="dots"><li>خاص دوائی افادیت، طریقہ استعمال یا شکل کی وجہ سے ان کے <span class="key">نام مختلف</span> ہیں؛ لیکن ان کے <span class="key">مواقع استعمال اور طریقہ تیاری کحل جیسے</span> ہیں، اس لیے یہ بھی <span class="key">کحل ہی کے ضمن</span> میں شمار ہوتے ہیں۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="jawahar" aria-labelledby="t-jawahar" hidden><div class="banner"><div class="big">💠 کحل الجواہر</div><div class="small"><bdi class="en" dir="ltr">Kuhal-al-Jawahar</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">جواہر</span> شامل ہیں، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">جواہرات</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">6</bdi> گرام</span><div class="chips"><span class="chip">صدف صادق</span><span class="chip">عقیق</span><span class="chip">مرجان</span><span class="chip">مامیراں چینی</span><span class="chip">توبال مس سوختہ</span><span class="chip">صبر</span><span class="chip">پوست ہلیلہ زرد</span><span class="chip">اقلیمیائے فضہ</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">2.5</bdi> گرام</span><div class="chips"><span class="chip">ساذج ہندی</span><span class="chip">کافور بھیم سینی</span><span class="chip">یاقوت سرخ</span></div></li><li><span class="nm">ورق نقرہ</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li><li><span class="nm">زعفران سائیدہ</span><span class="am"><bdi class="n" dir="ltr">1</bdi> گرام</span></li><li><span class="nm">سرمہ سیاہ سائیدہ</span><span class="am"><bdi class="n" dir="ltr">25</bdi> گرام</span></li><li><span class="nm">عرق گلاب</span><span class="am"><bdi class="n" dir="ltr">37.5</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>خشک اجزاء <span class="key">علیحدہ علیحدہ</span> کوٹ کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان کر سفوف بنائیں۔</li><li><span class="key">قیمتی جواہرات</span> خوب باریک کر کے اس سفوف میں <span class="key">تھوڑا تھوڑا</span> کر کے ملائیں۔</li><li><span class="key">ورق نقرہ</span> علیحدہ کوٹ کر شامل کریں۔</li><li><span class="key">کافور</span> باریک کر کے ملائیں۔</li><li>سب ملا کر <span class="key">دوبارہ کھرل</span> کریں؛ خشک ہو جائے تو <span class="key">انتہائی باریک کپڑے</span> سے چھان لیں۔</li><li>آخر میں <span class="key">سرمہ سیاہ سائیدہ</span> اچھی طرح ملا دیں۔</li></ol><p class="tip">💡 <span class="key">سرمہ سیاہ سب سے آخر میں</span> ملتا ہے، اور مقدار میں بھی سب سے زیادہ (<bdi class="n" dir="ltr">25</bdi> گرام) ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی بصر (<bdi class="en" dir="ltr">Tonic for the eye</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p><span class="key">جواہر = قیمتی</span>، اور آنکھ کی سب سے قیمتی چیز <span class="key">بینائی</span> ہے؛ اسی لیے <span class="key">مقوی بصر</span>۔ اور بڑھاپے میں بینائی کمزور ہوتی ہے، اس لیے <span class="key">ضعیف العمری</span> میں بھی مفید۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف بصارت</li><li>سلاق</li><li>سبل</li><li>قرنیہ کی سفیدی</li><li>ضعیف العمری</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">دو سلائی</span><br>رات میں سوتے وقت لگائیں</div></div></section>
+<section class="panel" role="tabpanel" id="bayaz" aria-labelledby="t-bayaz" hidden><div class="banner"><div class="big">⚪ کحل بیاض</div><div class="small"><bdi class="en" dir="ltr">Kuhal-e-Bayaz</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس کا استعمال <span class="key">بیاض چشم</span> میں کیا جاتا ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">نحاس محرق</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">5</bdi> گرام</span><div class="chips"><span class="chip">نحاس محرق</span><span class="chip">شادنج مغسول</span></div></li><li><span class="nm">اقلیمیائے نقرہ</span><span class="am"><bdi class="n" dir="ltr">2</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">1</bdi> گرام</span><div class="chips"><span class="chip">بورہ ارمنی</span><span class="chip">زنگار</span><span class="chip">صبر زرد</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">500</bdi> ملی گرام</span><div class="chips"><span class="chip">فلفل دراز</span><span class="chip">فلفل سیاہ</span><span class="chip">زعفران</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء دستور کے مطابق <span class="key">خوب باریک</span> کر کے <span class="key">باریک کپڑے</span> سے چھان لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و مواقع استعمال</div><ul class="dots"><li>بیاض چشم (<bdi class="en" dir="ltr">Opacity of eye</bdi>)</li><li>پھولہ</li><li>ناخونہ</li><li>دھند</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "سفیدی کاٹو"</div><p>چاروں مرض آنکھ پر <span class="key">سفید پردہ / دھندلا پن</span> ہیں۔ <span class="key">نحاس (تانبا)، زنگار، فلفل</span> تیز اور <span class="key">جالی</span> ہیں: یہ سفیدی کو <span class="key">کھرچ کر</span> صاف کرتے ہیں۔</p><div class="chips"><span class="chip">بیاض = سفیدی</span><span class="chip">پھولہ = سفید داغ</span><span class="chip">ناخونہ = جھلی</span><span class="chip">دھند = دھندلاپن</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">دن میں دو مرتبہ</span><br>سلائی سے لگائیں</div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><p>بعض اطباء صرف <span class="key">شب یمانی بریاں، نوشادر اور زنک آکسائیڈ</span> سے نسخہ ترتیب دیتے ہیں۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

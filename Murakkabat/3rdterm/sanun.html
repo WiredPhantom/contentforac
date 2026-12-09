@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنون - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fdf7f8;--line:#f0dfe3;--ink:#2e2126;--muted:#735e65;--card:#fff;
+  --hbg:#fde8ec;--hfg:#8a1d3b;--hsub:#a2445f;--thbg:#fbe1e7;--thfg:#8a1d3b;--c0:#be123c;--b0:#fdeaee;--c1:#1e40af;--b1:#e8edfb;--c2:#b45309;--b2:#fff1dc;--c3:#6b21a8;--b3:#f3e9fb;--c4:#0e7490;--b4:#e1f3f7;--c5:#9d174d;--b5:#fce8f1;--c6:#854d0e;--b6:#faf0dc;--c7:#3730a3;--b7:#ebeafb;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#mughilan,.tab-mughilan,.row-mughilan{--pc:#be123c;--pb:#fdeaee;--tc:#be123c;--tb:#fdeaee;--rc:#be123c;--rb:#fdeaee}
+#muqawwi,.tab-muqawwi,.row-muqawwi{--pc:#1e40af;--pb:#e8edfb;--tc:#1e40af;--tb:#e8edfb;--rc:#1e40af;--rb:#e8edfb}
+#mujalli,.tab-mujalli,.row-mujalli{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+</style>
+</head>
+<body class="h-line cs-stripe tb-under tb-lined">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-mughilan" data-go="mughilan" tabindex="0"><td>سنون پوست مغیلان</td><td>پوست مغیلان</td><td><ul><li>مجلی اسنان</li><li>مقوی لثہ</li><li>حابس خون</li></ul></td><td><ul><li>منجن کی طرح ملیں، <bdi class="n" dir="ltr">20</bdi> منٹ بعد منہ صاف کریں</li><li>صبح اور بوقت خواب</li></ul></td></tr><tr class="row-muqawwi" data-go="muqawwi" tabindex="0"><td>سنون مقوی دندان</td><td>سپاری</td><td><ul><li>مقوی لثہ و دندان</li><li>قابض</li></ul></td><td>رات سوتے وقت لگائیں، صبح منہ دھوئیں</td></tr><tr class="row-mujalli" data-go="mujalli" tabindex="0"><td>سنون مجلی دندان</td><td>کف دریا</td><td>جالی</td><td>صبح و شام دانتوں پر ملیں</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ تینوں کا مقصد: <span class="key">پوست مغیلان</span> = پیلاپن + مسوڑھے، <span class="key">مقوی دندان</span> = دانت مضبوط، <span class="key">مجلی دندان</span> = میل صاف۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">سنون کا بیان</button><button class="tab tab-mughilan" role="tab" id="t-mughilan" aria-controls="mughilan" aria-selected="false" tabindex="-1">پوست مغیلان</button><button class="tab tab-muqawwi" role="tab" id="t-muqawwi" aria-controls="muqawwi" aria-selected="false" tabindex="-1">مقوی دندان</button><button class="tab tab-mujalli" role="tab" id="t-mujalli" aria-controls="mujalli" aria-selected="false" tabindex="-1">مجلی دندان</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🦷 سنون کا تعارف اور بیان</div><div class="small">دانت پر ملنے والا سفوف</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>لغوی معنی اور اشتقاق</div><ul class="dots"><li>عربی میں <span class="key">"سن" = دانت</span>۔</li><li>دانت پر ملنے والے باریک سفوف کو <span class="key">"سنون"</span> کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>طبی تعریف اور مقصد</div><p>سنون <span class="key">سفوف کی ایک قسم</span> ہے، جو عموماً ان کاموں کے لیے ہے:</p><ul class="dots"><li>دانتوں، مسوڑھوں اور <span class="key">جوف دہن</span> (منہ کا اندرونی حصہ) کی <span class="key">صفائی اور تحفظ</span></li><li>دانتوں اور مسوڑھوں کی <span class="key">بیماریوں کا ازالہ</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>سفوف کی باریکی (<bdi class="en" dir="ltr">Mesh Size</bdi>)</div><table class="mini"><thead><tr><th>باریکی</th><th>کب؟</th></tr></thead><tbody><tr><td>زیادہ باریک (<bdi class="n" dir="ltr">100</bdi> نمبر سیو)</td><td>عام استعمال</td></tr><tr><td>کم باریک (<bdi class="n" dir="ltr">80</bdi> نمبر سیو)</td><td>جب دانتوں پر <span class="key">زیادہ میل</span> جمی ہو؛ موٹے ذرات کی رگڑ سے صفائی اچھی ہو</td></tr></tbody></table><ul class="dots"><li>⚠️ موٹا سفوف <span class="key">زیادہ دنوں تک مناسب نہیں</span>: دانت کی اوپری سطح <span class="key">(<bdi class="en" dir="ltr">Enamel</bdi>) گھسنے</span> لگتی ہے، اور مسوڑھوں میں <span class="key">خراش</span> آ سکتی ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>استعمال کا طریقہ</div><ul class="dots"><li>دانتوں اور مسوڑھوں پر <span class="key">انگلی یا برش</span> سے رگڑتے ہیں، تاکہ دانت صاف ہوں اور مسوڑھوں کو تقویت ملے۔</li><li>دانتوں کے <span class="key">تحفظ اور استحکام</span> کا انحصار <span class="key">مسوڑھوں کی قوت</span> پر ہے؛ جبکہ دانتوں کو <span class="key">اصل قوت</span> سنون کی ادویہ کی <span class="key">تاثیر</span> سے ملتی ہے۔</li><li>کبھی <span class="key">خشک سفوف</span> ہی لگاتے ہیں؛ کبھی <span class="key">پانی میں ملا کر پیسٹ</span> بنا کر دانتوں اور مسوڑھوں پر مل کر <span class="key">کچھ دیر چھوڑ</span> دیتے ہیں۔</li><li>اس عمل کو طب میں <span class="key">"لصوق"</span> کہتے ہیں۔</li></ul><p class="tip">💡 <span class="key">لصوق</span> = چپکانا؛ پیسٹ دانتوں سے <span class="key">چپکا</span> کر چھوڑ دیا جاتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🗂️</span>مقاصد اور استعمال کی اقسام</div><table class="mini"><thead><tr><th>مقصد</th><th>تفصیل</th></tr></thead><tbody><tr><td><bdi class="n" dir="ltr">1</bdi>. روزانہ صفائی اور نگہداشت</td><td>دانتوں کی صحت، میل کچیل، <span class="key">سبالی (تودہ یا میل)</span>، پیلاپن، منہ کی بدبو وغیرہ سے نجات؛ یہ سنون کے <span class="key">روزانہ استعمال</span> کے متقاضی (<bdi class="en" dir="ltr">Demanded</bdi>) ہیں</td></tr><tr><td><bdi class="n" dir="ltr">2</bdi>. امراض کا علاج</td><td>دانت کمزور ہونا، <span class="key">کرم خوردہ</span> (کیڑا لگنا)، جڑیں کمزور ہونا، <span class="key">لثہ دامیہ (<bdi class="en" dir="ltr">Bleeding Gums</bdi>)</span>، <span class="key">ورم لثہ</span> (مسوڑھوں کی سوجن)، مسوڑھے سیاہ یا زرد ہونا وغیرہ؛ یہاں استعمال <span class="key">ضرورت کے مطابق</span></td></tr></tbody></table></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>شامل ادویہ کے افعال</div><p>سنون کی دواؤں میں عموماً یہ افعال ہوتے ہیں:</p><ul class="dots"><li>جالی (صاف کرنے والی)</li><li>منقیٰ (پاک کرنے والی)</li><li>دافع تعفن (جراثیم کش)</li><li>مجفف (سکھانے والی)</li><li>قابض و حابس (سکیڑنے والی)</li><li>مطیب دہن (منہ کو خوشبودار بنانے والی)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "برش کرنے کی ترتیب"</div><p>دانت صاف کرتے وقت جو ترتیب ہوتی ہے، وہی افعال کی ترتیب:</p><div class="chain"><span class="node">رگڑ کر میل اتارو = جالی</span><span class="arr">◄</span><span class="node">دھو کر پاک کرو = منقیٰ</span><span class="arr">◄</span><span class="node">جراثیم مارو = دافع تعفن</span><span class="arr">◄</span><span class="node">رطوبت سکھاؤ = مجفف</span><span class="arr">◄</span><span class="node">مسوڑھے کسو، خون روکو = قابض و حابس</span><span class="arr">◄</span><span class="node">آخر میں خوشبو = مطیب دہن</span></div></div></section>
+<section class="panel" role="tabpanel" id="mughilan" aria-labelledby="t-mughilan" hidden><div class="banner"><div class="big">🌳 سنون پوست مغیلان</div><div class="small"><bdi class="en" dir="ltr">Sanoon Post-e-Mughilan</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">پوست مغیلان (چھال درخت ببول)</span> اہم جزء ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">پوست مغیلان</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">پوست مغیلان</span><span class="am"><bdi class="n" dir="ltr">300</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">50</bdi> گرام</span><div class="chips"><span class="chip">چھالیہ کہنہ سوختہ</span><span class="chip">سنگ جراحت</span><span class="chip">کات سفید</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">5</bdi> گرام</span><div class="chips"><span class="chip">فلفل سیاہ</span><span class="chip">زنجبیل</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء باریک پیس کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان کر سفوف بنائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مجلی اسنان (<bdi class="en" dir="ltr">Detergent for teeth</bdi>)</li><li>مقوی لثہ (<bdi class="en" dir="ltr">Tonic for gingiva</bdi>)</li><li>حابس خون (<bdi class="en" dir="ltr">Haemostatic / Haemostyptic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "ببول کی مسواک"</div><p><span class="key">ببول (کیکر)</span> کی مسواک مشہور ہے: دانت <span class="key">چمکائے</span>، مسوڑھے <span class="key">مضبوط</span> کرے، اور اس کی کسیلی چھال <span class="key">خون روکے</span>۔</p><div class="mgrid"><div class="mcell"><span class="big">دانت</span><span class="sm">مجلی اسنان ← پیلاپن</span></div><div class="mcell"><span class="big">مسوڑھے</span><span class="sm">مقوی لثہ ← کمزوری، استرخاء</span></div><div class="mcell"><span class="big">خون</span><span class="sm">حابس خون</span></div></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>دانتوں کا پیلاپن</li><li>مسوڑھوں کی کمزوری</li><li>مسوڑھوں کا استرخاء</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">بطور منجن</span><br>دانتوں پر ملیں، <bdi class="n" dir="ltr">20</bdi> منٹ بعد پانی سے منہ صاف کریں</div><ul class="dots"><li><span class="key">صبح</span> اور <span class="key">بوقت خواب</span> استعمال کرائیں۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="muqawwi" aria-labelledby="t-muqawwi" hidden><div class="banner"><div class="big">💪 سنون مقوی دندان</div><div class="small"><bdi class="en" dir="ltr">Sanoon Muqawwi-e-Dandan</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس سنون کے استعمال سے دانت <span class="key">قوی (مضبوط)</span> ہوتے ہیں، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سپاری</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">90</bdi> گرام</span><div class="chips"><span class="chip">سپاری سوختہ</span><span class="chip">پوست بادام سوختہ</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">225</bdi> گرام</span><div class="chips"><span class="chip">پوست انار</span><span class="chip">دم الاخوین</span><span class="chip">سعد کوفی</span><span class="chip">مصطگی رومی</span><span class="chip">مازوئے سبز</span><span class="chip">گل سرخ</span><span class="chip">سماق</span><span class="chip">کات سفید</span></div></li><li><span class="nm">ہیل خرد، نیلا تھوتھا</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li></ul><div class="subh">نوٹ میں "ہیل خرد، نیلا تھوتھا <bdi class="n" dir="ltr">5</bdi> گرام" اسی طرح لکھا ہے۔</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء <span class="key">علیحدہ علیحدہ</span> حسب دستور باریک کر کے <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان کر سنون بنائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی لثہ و دندان (<bdi class="en" dir="ltr">Tonic for gingiva and tooth</bdi>)</li><li>قابض (<bdi class="en" dir="ltr">Styptic / Astringent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "کسیلا = کسنے والا"</div><p>پوست انار، مازو، سماق، کات: سب <span class="key">کسیلے</span> ہیں۔ کسیلی چیز <span class="key">کس</span> دیتی ہے (قابض)؛ ہلتے دانت اور ڈھیلے مسوڑھے کس جائیں تو <span class="key">مضبوط</span> (مقوی لثہ و دندان)۔</p><ul class="dots"><li>اسی لیے مواقع: <span class="key">لثہ دامیہ</span> (خون رکے) اور <span class="key">تحرک اسنان</span> (ہلتے دانت جمیں)۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>لثہ دامیہ</li><li>تحرک اسنان</li><li>دوسرے امراض اسنان و لثہ</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">رات کو سوتے وقت</span><br>دانتوں پر لگائیں اور صبح کو منہ دھوئیں</div></div></section>
+<section class="panel" role="tabpanel" id="mujalli" aria-labelledby="t-mujalli" hidden><div class="banner"><div class="big">✨ سنون مجلی دندان</div><div class="small">دانتوں کو چمکانے والا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">مجلی دندان</span> (دانتوں کو چمکانے والا) فعل کی بنا پر اس کا نام رکھا گیا۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">کف دریا</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">برادہ صندل سفید</span><span class="am"><bdi class="n" dir="ltr">25</bdi> گرام</span></li><li><span class="nm">دم الاخوین</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">کف دریا</span><span class="chip">سنگ جراحت</span><span class="chip">صدف سائیدہ</span><span class="chip">گودنتی</span><span class="chip">ہڑتال</span></div></li><li><span class="nm">لک مغسول</span><span class="am"><bdi class="n" dir="ltr">95</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>تمام دوائیں حسب دستور کوٹ چھان کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے گزاریں۔</li><li><span class="key">صدف</span> کو باریک کھرل کر کے باقی دواؤں کے ساتھ اچھی طرح ملا کر محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><ul class="dots"><li>جالی</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p><span class="key">کف دریا، صدف، سنگ جراحت</span> سب سخت اور سفید ذرات ہیں؛ یہ <span class="key">رگڑ</span> کر میل اتارتے ہیں = <span class="key">جالی</span>، اور دانت چمک اٹھتے ہیں = <span class="key">مجلی دندان</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>جالی ہونے کی وجہ سے <span class="key">میل کچیل</span> صاف کرتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">صبح و شام</span><br>دانتوں پر ملیں</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
