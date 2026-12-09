@@ -151,7 +151,7 @@ def parse(text, src_name):
         if not line or line.startswith("//"):
             continue
         where = "%s:%d" % (src_name, ln_no)
-        if panel is None and re.match(r"^(title|theme|cmpnote|ptitle):", line):
+        if panel is None and re.match(r"^(title|theme|cmpnote|cmphead|cmptitle):", line):
             k, v = line.split(":", 1)
             page.meta[k] = v.strip()
             continue
@@ -168,8 +168,9 @@ def parse(text, src_name):
             continue
         if line.startswith("cmp:"):
             f = split_bar(line[4:])
-            if len(f) != 4:
-                raise SystemExit("%s: cmp needs 4 fields" % where)
+            want = len(split_bar(page.meta["cmphead"])) if "cmphead" in page.meta else 4
+            if len(f) != want:
+                raise SystemExit("%s: cmp needs %d fields" % (where, want))
             panel["cmp"] = f
             continue
         if line.startswith("## "):
@@ -503,19 +504,29 @@ def build(src_path):
         panels_html.append('<section class="panel" role="tabpanel" id="%s" aria-labelledby="t-%s"%s>%s</section>' % (
             p["id"], p["id"], "" if sel else " hidden", "".join(body)))
         if p["cmp"]:
-            nm, jz, af, dz = p["cmp"]
-            rows.append('<tr class="row-%s" data-go="%s" tabindex="0"><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-                p["id"], p["id"], fmt(nm), afaal_list(jz), afaal_list(af), afaal_list(dz)))
+            cells = [fmt(p["cmp"][0])] + [afaal_list(x) for x in p["cmp"][1:]]
+            rows.append('<tr class="row-%s" data-go="%s" tabindex="0">%s</tr>' % (
+                p["id"], p["id"], "".join("<td>%s</td>" % c for c in cells)))
 
     title = page.meta.get("title", name)
     cmpnote = page.meta.get("cmpnote", "")
     table = ""
     if rows:
-        table = ('<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2>'
-                 '<table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>'
-                 '<thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody>%s</tbody></table>'
-                 '<p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔%s</p>') % (
-            "".join(rows), (" " + fmt(cmpnote)) if cmpnote else "")
+        if "cmphead" in page.meta:
+            heads = split_bar(page.meta["cmphead"])
+            cols = '<colgroup><col style="width:30%%">%s</colgroup>' % ("<col>" * (len(heads) - 1))
+            hint = "👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔"
+        else:
+            heads = ["نام", "جزء خاص", "افعال", "مقدار خوراک"]
+            cols = '<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>'
+            hint = "👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔"
+        table = ('<h2 class="cmp-title">📋 %s</h2>'
+                 '<table class="cmp" aria-label="موازنہ">%s'
+                 '<thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
+                 '<p class="cmp-note">%s%s</p>') % (
+            fmt(page.meta.get("cmptitle", "ایک نظر میں موازنہ")), cols,
+            "".join("<th>%s</th>" % fmt(h) for h in heads), "".join(rows), hint,
+            (" " + fmt(cmpnote)) if cmpnote else "")
 
     body_cls = "h-%s cs-%s tb-%s tb-%s" % (t["head"], t["card"], t["tabs"], t["table"])
     doc = """<!DOCTYPE html>
