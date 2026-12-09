@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شیاف، حمول، فرزجہ، فتیلہ - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fbf8f2;--line:#ece3d3;--ink:#2d261b;--muted:#6e6250;--card:#fff;
+  --hbg:#fff3dc;--hfg:#6b3e00;--hsub:#8a5a1a;--thbg:#7a4a12;--thfg:#ffffff;--c0:#b45309;--b0:#fff1dc;--c1:#9f1239;--b1:#fde9ee;--c2:#1d4ed8;--b2:#e8eefd;--c3:#7e22ce;--b3:#f4e9fd;--c4:#0e7490;--b4:#e1f3f7;--c5:#a16207;--b5:#fcf4d6;--c6:#be123c;--b6:#fdeaee;--c7:#4338ca;--b7:#ecebfc;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#abyaz,.tab-abyaz,.row-abyaz{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+#aswad,.tab-aswad,.row-aswad{--pc:#9f1239;--pb:#fde9ee;--tc:#9f1239;--tb:#fde9ee;--rc:#9f1239;--rb:#fde9ee}
+#hamool,.tab-hamool,.row-hamool{--pc:#1d4ed8;--pb:#e8eefd;--tc:#1d4ed8;--tb:#e8eefd;--rc:#1d4ed8;--rb:#e8eefd}
+#mudhayyiq,.tab-mudhayyiq,.row-mudhayyiq{--pc:#7e22ce;--pb:#f4e9fd;--tc:#7e22ce;--tb:#f4e9fd;--rc:#7e22ce;--rb:#f4e9fd}
+#musakkin,.tab-musakkin,.row-musakkin{--pc:#0e7490;--pb:#e1f3f7;--tc:#0e7490;--tb:#e1f3f7;--rc:#0e7490;--rb:#e1f3f7}
+#manehaml,.tab-manehaml,.row-manehaml{--pc:#a16207;--pb:#fcf4d6;--tc:#a16207;--tb:#fcf4d6;--rc:#a16207;--rb:#fcf4d6}
+#goosh,.tab-goosh,.row-goosh{--pc:#be123c;--pb:#fdeaee;--tc:#be123c;--tb:#fdeaee;--rc:#be123c;--rb:#fdeaee}
+#habs,.tab-habs,.row-habs{--pc:#4338ca;--pb:#ecebfc;--tc:#4338ca;--tb:#ecebfc;--rc:#4338ca;--rb:#ecebfc}
+#farq,.tab-farq,.row-farq{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+</style>
+</head>
+<body class="h-soft cs-outline tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 چاروں بتیاں ایک نظر میں</h2><table class="cmp" aria-label="موازنہ"><colgroup><col style="width:30%"><col><col><col></colgroup><thead><tr><th>نام</th><th>شکل</th><th>محل استعمال</th><th>طریقہ استعمال</th></tr></thead><tbody><tr class="row-abyaz" data-go="abyaz" tabindex="0"><td>شیاف ابیض</td><td>شیاف</td><td>آشوب چشم، آنکھ کے حار امراض</td><td>پانی یا عرق گلاب میں حل کر کے سلائی سے آنکھ میں</td></tr><tr class="row-aswad" data-go="aswad" tabindex="0"><td>شیاف اسود</td><td>شیاف</td><td><ul><li>آنکھ کا زخم</li><li>ظفرہ، بیاض، آشوب چشم</li><li>سیلان دمعہ</li></ul></td><td>پانی میں گھس کر سلائی سے آنکھ میں</td></tr><tr class="row-hamool" data-go="hamool" tabindex="0"><td>حمول منقی رحم (دوائے جھاڑ)</td><td>حمول</td><td>رحم کو رطوبت سے پاک کرنا</td><td>حسب معمول</td></tr><tr class="row-mudhayyiq" data-go="mudhayyiq" tabindex="0"><td>حمول مضیق رحم (دوائے سمیٹ)</td><td>حمول</td><td>رحم کو رطوبت سے پاک کرنا</td><td>حسب معمول</td></tr><tr class="row-musakkin" data-go="musakkin" tabindex="0"><td>فرزجہ مسکن</td><td>فرزجہ</td><td>قروح کی وجہ سے درد رحم</td><td>حسب دستور فرزجہ بنا کر</td></tr><tr class="row-manehaml" data-go="manehaml" tabindex="0"><td>فرزجہ مانع حمل</td><td>فرزجہ</td><td>حمل سے روکنا</td><td>مجامعت سے پہلے</td></tr><tr class="row-goosh" data-go="goosh" tabindex="0"><td>فتیلہ گرانی گوش</td><td>فتیلہ</td><td>کان کا درد</td><td>حسب دستور فتیلہ بنا کر کان میں</td></tr><tr class="row-habs" data-go="habs" tabindex="0"><td>فتیلہ برائے حبس خون</td><td>فتیلہ</td><td>نکسیر روکنا</td><td>الطریق (مناسب راستے سے)</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔ <span class="key">شیاف</span> = خالص دوا کی خشک بتی؛ <span class="key">حمول، فرزجہ، فتیلہ</span> = دوا میں تر کپڑے / روئی کی بتی۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">شیاف کا بیان</button><button class="tab tab-abyaz" role="tab" id="t-abyaz" aria-controls="abyaz" aria-selected="false" tabindex="-1">شیاف ابیض</button><button class="tab tab-aswad" role="tab" id="t-aswad" aria-controls="aswad" aria-selected="false" tabindex="-1">شیاف اسود</button><button class="tab tab-hamool" role="tab" id="t-hamool" aria-controls="hamool" aria-selected="false" tabindex="-1">حمول منقی رحم</button><button class="tab tab-mudhayyiq" role="tab" id="t-mudhayyiq" aria-controls="mudhayyiq" aria-selected="false" tabindex="-1">حمول مضیق رحم</button><button class="tab tab-musakkin" role="tab" id="t-musakkin" aria-controls="musakkin" aria-selected="false" tabindex="-1">فرزجہ مسکن</button><button class="tab tab-manehaml" role="tab" id="t-manehaml" aria-controls="manehaml" aria-selected="false" tabindex="-1">مانع حمل</button><button class="tab tab-goosh" role="tab" id="t-goosh" aria-controls="goosh" aria-selected="false" tabindex="-1">فتیلہ گرانی گوش</button><button class="tab tab-habs" role="tab" id="t-habs" aria-controls="habs" aria-selected="false" tabindex="-1">فتیلہ حبس خون</button><button class="tab tab-farq" role="tab" id="t-farq" aria-controls="farq" aria-selected="false" tabindex="-1">چاروں میں تمیز</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🕯️ شیاف (<bdi class="en" dir="ltr">Suppository</bdi>) کا بیان</div><div class="small">خالص دواؤں کی بتی</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعارف اور لغوی معنی</div><ul class="dots"><li>شیاف، <span class="key">"شافہ" کی جمع</span> ہے؛ معنی: <span class="key">بتی</span>۔</li><li>ترکیب: دواؤں کو کسی مناسب <span class="key">سیال (مشروب / مائع)</span> میں کھرل کر کے <span class="key">بتی کی شکل</span> بنا کر <span class="key">خشک</span> کر لیتے ہیں۔</li></ul><div class="chain"><span class="node">دوا + سیال</span><span class="arr">◄</span><span class="node">کھرل</span><span class="arr">◄</span><span class="node">بتی</span><span class="arr">◄</span><span class="node">خشک</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال اور اقسام</div><ul class="dots"><li>آج کل شیاف <span class="key">امراض چشم</span> کے لیے مخصوص ہے؛ لیکن دوسری اغراض اور دوسرے <span class="key">منافذ</span> میں بھی استعمال ہوتا ہے۔</li><li>بدن کے بیرونی سوراخوں میں رکھنے کے لیے:</li></ul><div class="chips"><span class="chip">کان</span><span class="chip">ناک</span><span class="chip">احلیل</span><span class="chip">فرج</span><span class="chip">مقعد</span><span class="chip">گہرے زخم وغیرہ</span></div><ul class="dots"><li><span class="key">آنکھ میں مستعمل شیاف:</span></li></ul><div class="chips"><span class="chip">شیاف ابیض</span><span class="chip">شیاف احمر</span><span class="chip">شیاف شب یمانی</span></div><ul class="dots"><li>یہ <span class="key">زخم اور ناسور</span> میں رکھنے کے لیے بھی ہیں۔</li><li>سائز: <span class="key">جو کے دانے کے برابر</span> یا اس سے کچھ بڑے۔</li><li>بنیادی مقصد: جسم یا متعلقہ مقام میں <span class="key">آہستہ آہستہ انجذاب (<bdi class="en" dir="ltr">Absorption</bdi>)</span> ہو کر معالجاتی عمل کرنا۔</li><li><span class="key">مقعد</span> کے راستے <span class="key">اجابت (پاخانہ یا سنڈاس)</span> لانے کے لیے بھی۔</li></ul></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>شیاف اور حمول / فرزجہ میں فرق</div><ul class="dots"><li>اوپر کی سب بتیاں <span class="key">خالص ادویہ</span> سے بنتی ہیں۔</li><li>بعض بتیاں <span class="key">کپڑے یا روئی</span> کی ہوتی ہیں اور ان پر دوسری دوائیں <span class="key">چھڑک</span> کر مختلف مقامات پر رکھتے ہیں؛ انہیں <span class="key">شیاف نہیں</span>، بلکہ <span class="key">حمول اور فرزجہ</span> کہتے ہیں۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="abyaz" aria-labelledby="t-abyaz" hidden><div class="banner"><div class="big">⚪ <bdi class="n" dir="ltr">1</bdi>. شیاف ابیض</div><div class="small">سفید بتی</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">رنگ</span> کی بنا پر نام رکھا گیا ہے (ابیض = سفید)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سفیدہ کاشغری</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">نشاستہ</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">سفیدہ کاشغری</span><span class="chip">صمغ عربی</span><span class="chip">کتیرا</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>تمام دوائیں باریک پیس لیں۔</li><li><span class="key">لعاب اسپغول</span> یا <span class="key">انڈے کی سفیدی</span> میں گوندھیں۔</li><li><span class="key">جو کے دانے</span> جیسی شیاف بنا کر خشک کریں اور شیشی میں محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و مواقع استعمال</div><ul class="dots"><li><span class="key">آشوب چشم</span> کے لیے مخصوص ہے۔</li><li>آنکھ کے دوسرے <span class="key">حار (گرم)</span> امراض میں بھی فائدہ دیتا ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "سفید = ٹھنڈا"</div><p><span class="key">سفیدہ، نشاستہ، صمغ، کتیرا</span>: سب سفید اور <span class="key">ٹھنڈک</span> دینے والے؛ ٹھنڈک <span class="key">گرم</span> آنکھ (آشوب، حار امراض) کو سکون دے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">بوقت ضرورت</span><br>پانی یا عرق گلاب میں حل کر کے سلائی سے آنکھ میں لگائیں</div></div></section>
+<section class="panel" role="tabpanel" id="aswad" aria-labelledby="t-aswad" hidden><div class="banner"><div class="big">⚫ <bdi class="n" dir="ltr">2</bdi>. شیاف اسود</div><div class="small">سیاہ بتی</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">رنگ</span> کی بنا پر نام رکھا گیا ہے (اسود = سیاہ)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سفیدہ کاشغری</span><span class="chip">سرمہ خالص</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">سفیدہ کاشغری</span><span class="am"><bdi class="n" dir="ltr">12</bdi> گرام</span></li><li><span class="nm">نشاستہ</span><span class="am"><bdi class="n" dir="ltr">6</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">9</bdi> گرام</span><div class="chips"><span class="chip">صمغ عربی</span><span class="chip">سرمہ خالص</span></div></li></ul><p class="tip">💡 ابیض + <span class="key">سرمہ</span> = اسود؛ سرمہ ہی اسے <span class="key">سیاہ</span> کرتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>تمام دوائیں باریک پیس کر چھان لیں۔</li><li>حسب دستور شیاف بنا کر محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و مواقع استعمال</div><ul class="dots"><li><span class="key">آنکھ کے زخم</span> میں مفید۔</li><li><span class="key">بطور کحل (اکتحال):</span> ظفرہ، بیاض اور آشوب چشم کو <span class="key">قطع</span> کرتا ہے۔</li><li><span class="key">خارجاً (طلا):</span> سیلان دمعہ اور انصباب مواد کو <span class="key">روکنے</span> میں بہت مجرب ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "اندر لگاؤ یا باہر"</div><div class="mgrid"><div class="mcell"><span class="big">آنکھ کے اندر (کحل)</span><span class="sm">ظفرہ، بیاض، آشوب</span></div><div class="mcell"><span class="big">آنکھ کے باہر (طلا)</span><span class="sm">آنسو بہنا، مواد گرنا</span></div><div class="mcell"><span class="big">زخم</span><span class="sm">آنکھ کا زخم</span></div></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">بوقت ضرورت</span><br>پانی میں گھس کر سلائی سے آنکھ میں لگائیں</div></div></section>
+<section class="panel" role="tabpanel" id="hamool" aria-labelledby="t-hamool" hidden><div class="banner"><div class="big">🧻 حمول</div><div class="small"><bdi class="en" dir="ltr">Tampon / Pessary</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>حمول کا تعارف</div><ul class="dots"><li><span class="key">کپڑے یا روئی</span> کو دوا میں <span class="key">لت (تر)</span> کر کے <span class="key">فرج یا مہبل (<bdi class="en" dir="ltr">Vagina</bdi>)</span> میں رکھنا <span class="key">حمول</span> ہے۔</li><li><span class="key">خصوصیات:</span> رحم کو <span class="key">رطوبت سے پاک</span> کر دیتا ہے؛ نہایت فائدہ مند اور مجرب علاج مانا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>(الف) حمول منقی رحم: وجہ تسمیہ</div><p><span class="key">فعل (کام)</span> کی بنیاد پر نام رکھا گیا ہے؛ یہ رحم کو <span class="key">صاف</span> کرتا ہے، اس لیے اسے <span class="key">"دوائے جھاڑ"</span> بھی کہتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">2</bdi> گرام</span><div class="chips"><span class="chip">صبر زرد</span><span class="chip">برنگ کابلی</span><span class="chip">تخم شبت</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">1</bdi> گرام</span><div class="chips"><span class="chip">سناء مکی</span><span class="chip">کف دریا</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>تمام اجزاء باریک پیس کر <span class="key">شہد خالص</span> میں ملائیں۔</li><li><span class="key">روئی میں لت</span> کر کے رکھیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>رحم کو رطوبت سے پاک کرتا ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "جھاڑو"</div><p><span class="key">منقی = صاف کرنے والا = دوائے جھاڑ</span>: جیسے جھاڑو کچرا نکالے، ویسے یہ رحم سے <span class="key">رطوبت</span> نکالے۔ <span class="key">صبر، سناء، برنگ</span> = نکالنے اور صاف کرنے والی دوائیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">حسب معمول</span><br>استعمال کریں</div></div></section>
+<section class="panel" role="tabpanel" id="mudhayyiq" aria-labelledby="t-mudhayyiq" hidden><div class="banner"><div class="big">🌸 (ب) حمول مضیق رحم</div><div class="small">دوائے سمیٹ</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">فعل</span> کی بنا پر نام رکھا گیا ہے (<span class="key">مضیق</span> = تنگ کرنے والا)؛ اسے <span class="key">"دوائے سمیٹ"</span> بھی کہتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">لونگ</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li><li><span class="nm">سک</span><span class="am"><bdi class="n" dir="ltr">10</bdi> گرام</span></li><li><span class="nm">مشک</span><span class="am"><bdi class="n" dir="ltr">250</bdi> ملی گرام</span></li><li><span class="nm">شراب کہنہ</span><span class="am"><bdi class="n" dir="ltr">20</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li><span class="key">شراب</span> کو گرم کر کے اس میں باریک پسی ہوئی دوائیں ملا لیں، اور حسب دستور استعمال کریں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و محل استعمال</div><ul class="dots"><li>رحم کو رطوبت سے پاک کرتا ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "جھاڑو، پھر سمیٹو"</div><div class="mgrid"><div class="mcell"><span class="big">منقی = دوائے جھاڑ</span><span class="sm">پہلے <span class="key">صاف</span> کرے</span></div><div class="mcell"><span class="big">مضیق = دوائے سمیٹ</span><span class="sm">پھر <span class="key">سمیٹ کر تنگ</span> کرے</span></div></div><ul class="dots"><li>دونوں کا محل ایک ہی لکھا ہے: <span class="key">رحم کو رطوبت سے پاک کرنا</span>۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">حسب معمول</span><br>استعمال کریں</div></div></section>
+<section class="panel" role="tabpanel" id="musakkin" aria-labelledby="t-musakkin" hidden><div class="banner"><div class="big">💊 فرزجہ</div><div class="small"><bdi class="en" dir="ltr">Vaginal Suppository / Pessary</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>فرزجہ کا تعارف</div><p>اصطلاح میں دوا سے <span class="key">لت کی ہوئی مخصوص بتی</span> کو <span class="key">فرزجہ</span> کہتے ہیں، جو عورت اپنی <span class="key">اندام نہانی</span> میں رکھتی ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>(الف) فرزجہ مسکن: وجہ تسمیہ</div><p><span class="key">فعل</span> کی بنیاد پر نام رکھا گیا ہے (<span class="key">مسکن</span> = درد کو سکون دینے والا)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">مردار سنگ</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li><li><span class="nm">آب کاسنی سبز</span><span class="am">حسب ضرورت</span></li><li><span class="nm">روغن گل</span><span class="am">حسب ضرورت</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li><span class="key">مردار سنگ</span> کو <span class="key">آب کاسنی سبز</span> میں پیس لیں۔</li><li><span class="key">روغن گل</span> میں <span class="key">موم اور چربی مرغ</span> پگھلا کر شامل کر دیں۔</li></ol><p class="tip">💡 موم اور چربی مرغ اجزاء کی فہرست میں نہیں، صرف ترکیب میں لکھے ہیں (نوٹ میں ایسا ہی ہے)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و محل استعمال</div><ul class="dots"><li><span class="key">درد رحم</span> جو <span class="key">قروح (زخموں)</span> کی وجہ سے ہو، اس میں نہایت مفید ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "ٹھنڈا کرو، چکنا کرو"</div><p><span class="key">آب کاسنی</span> ٹھنڈک دے، <span class="key">روغن گل، موم، چربی</span> زخم کو چکنا اور نرم کریں؛ زخم کو سکون = درد کو سکون (<span class="key">مسکن</span>)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">حسب دستور</span><br>فرزجہ بنا کر کام میں لائیں</div></div></section>
+<section class="panel" role="tabpanel" id="manehaml" aria-labelledby="t-manehaml" hidden><div class="banner"><div class="big">🚫 (ب) فرزجہ مانع حمل</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">فعل</span> کی بنیاد پر نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><div class="chips"><span class="chip">مازو</span><span class="chip">حب الاس</span></div><div class="subh">نوٹ: دونوں <span class="key">ہم وزن</span> لیے جاتے ہیں۔</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>دونوں اجزاء <span class="key">خالص شہد یا پانی</span> میں ملا کر فرزجہ تیار کریں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و محل استعمال</div><ul class="dots"><li>عورت کو <span class="key">حمل سے روکتا</span> ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "دو کسیلے دروازے"</div><p><span class="key">مازو</span> اور <span class="key">حب الاس</span> دونوں سخت <span class="key">کسیلے (قابض)</span> ہیں؛ راستہ <span class="key">سکیڑ کر بند</span> کر دیں تو حمل رکے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">مجامعت (جماع) سے پہلے</span><br>استعمال کریں</div></div></section>
+<section class="panel" role="tabpanel" id="goosh" aria-labelledby="t-goosh" hidden><div class="banner"><div class="big">🧵 فتیلہ کا بیان</div><div class="small">دوا میں تر روئی / کپڑے کی بتی</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>فتیلہ کا تعارف</div><ul class="dots"><li>فتیلہ <span class="key">عربی</span> لفظ ہے؛ لغوی معنی <span class="key">"بتی"</span>۔</li><li>اصطلاح میں: روئی یا کپڑے کی بتی کو دواؤں میں <span class="key">لت (تر)</span> کر کے بدن کے سوراخوں میں رکھنا:</li></ul><div class="chips"><span class="chip">کان</span><span class="chip">ناک</span><span class="chip">فرج</span><span class="chip">مقعد وغیرہ</span><span class="chip">رحم کا سوراخ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span><bdi class="n" dir="ltr">1</bdi>. فتیلہ گرانی گوش: وجہ تسمیہ</div><p><span class="key">"گوش" یعنی کان</span> کے درد میں مفید ہونے کی بنا پر یہ نام رکھا گیا۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">انزروت</span><span class="am"><bdi class="n" dir="ltr">250</bdi> ملی گرام</span></li><li><span class="nm">شہد خالص</span><span class="am"><bdi class="n" dir="ltr">2</bdi> گرام</span></li><li><span class="nm">مکو خشک</span><span class="am"><bdi class="n" dir="ltr">1</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li><span class="key">تینوں اجزاء</span> باریک پیس کر آپس میں اچھی طرح ملا لیں۔</li><li>حسب معمول فتیلہ تیار کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و محل استعمال</div><ul class="dots"><li><span class="key">کان کے درد</span> میں نہایت مفید ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ</div><p><span class="key">گرانی</span> = بھاری پن؛ کان <span class="key">بھاری</span> ہو اور درد کرے تو <span class="key">مکو</span> (محلل) سوجن کھولے، <span class="key">انزروت</span> اور <span class="key">شہد</span> زخم کو بھرنے اور صاف رکھنے میں مدد دیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">حسب دستور</span><br>فتیلہ بنا کر کان میں رکھیں</div></div></section>
+<section class="panel" role="tabpanel" id="habs" aria-labelledby="t-habs" hidden><div class="banner"><div class="big">🩸 <bdi class="n" dir="ltr">2</bdi>. فتیلہ برائے حبس خون</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p><span class="key">فعل (خون روکنے)</span> کی بنا پر نام رکھا گیا۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><div class="chips"><span class="chip">دقاق کندر</span><span class="chip">دم الاخوین</span><span class="chip">انزروت</span><span class="chip">صبر سقوطری</span><span class="chip">مرمکی</span></div><div class="subh">نوٹ: یہ تمام اجزاء <span class="key">ہم وزن</span> لیے جاتے ہیں۔</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب تیاری</div><ol class="steps"><li>تمام اجزاء باریک پیس کر حسب معمول فتیلہ تیار کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و محل استعمال</div><ul class="dots"><li><span class="key">نکسیر</span> (ناک سے خون بہنا) روکنے میں نہایت <span class="key">سریع الاثر</span> اور مستعمل ہے۔</li></ul></div><div class="memo"><div class="memo-title">🧠 یاد رکھنے کا طریقہ: "خون کا رنگ، خون کا روک"</div><p><span class="key">دم الاخوین</span> = "دو بھائیوں کا خون" (سرخ گوند)؛ نام میں <span class="key">خون</span> ہے اور کام بھی <span class="key">خون روکنا</span>۔ باقی سب <span class="key">گوندیں (کندر، انزروت، صبر، مر)</span> ہیں جو <span class="key">چپک کر</span> زخم بند کریں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">الطریق</span><br>یعنی مناسب راستے سے استعمال کرائیں</div></div></section>
+<section class="panel" role="tabpanel" id="farq" aria-labelledby="t-farq" hidden><div class="banner"><div class="big">⚖️ شیاف، حمول، فرزجہ اور فتیلہ میں تمیز</div><div class="small"><bdi class="en" dir="ltr">Differentiate between Shiy</bdi>ā<bdi class="en" dir="ltr">f, Ham</bdi>ū<bdi class="en" dir="ltr">l, Firzaja and Fat</bdi>ī<bdi class="en" dir="ltr">la</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>چاروں شکلوں کا موازنہ</div><table class="mini"><thead><tr><th>شکل</th><th>بنتی کیسے ہے</th><th>حالت</th><th>مقام اور مثال</th></tr></thead><tbody><tr><td><bdi class="n" dir="ltr">1</bdi>. شیاف (<bdi class="en" dir="ltr">Suppository</bdi>)</td><td><span class="key">خالص ادویہ</span> لعاب اسپغول یا انڈے کی سفیدی میں گوندھ کر چھوٹی بتی (جو کے دانے جیسی)؛ کپڑا یا روئی نہیں</td><td><span class="key">خشک</span> کر کے؛ استعمال کے وقت پانی یا عرق گلاب میں گھس کر</td><td>عموماً آنکھ اور زخموں کے اندر (شیاف ابیض، شیاف اسود)</td></tr><tr><td><bdi class="n" dir="ltr">2</bdi>. حمول (<bdi class="en" dir="ltr">Tampon / Pessary</bdi>)</td><td><span class="key">کپڑا یا روئی</span> دوا میں لت (تر)</td><td><span class="key">تر</span> رہتی ہے، خشک نہیں</td><td>فرج یا مہبل؛ رحم کو رطوبت سے پاک (حمول منقی رحم)</td></tr><tr><td><bdi class="n" dir="ltr">3</bdi>. فرزجہ (<bdi class="en" dir="ltr">Vaginal Suppository / Pessary</bdi>)</td><td>دوا سے لتی ہوئی <span class="key">مخصوص</span> بتی؛ موم / شہد کی بنیاد پر بھی</td><td>حمول جیسی، مگر شکل اور طریقہ <span class="key">مخصوص</span></td><td>عورت <span class="key">خود</span> اندام نہانی (رحم / فرج) میں رکھتی ہے (فرزجہ مسکن، فرزجہ مانع حمل)</td></tr><tr><td><bdi class="n" dir="ltr">4</bdi>. فتیلہ (<bdi class="en" dir="ltr">Medicated Wick</bdi>)</td><td>روئی یا کپڑے کی بتی دوا میں لت</td><td><span class="key">تر</span> رہتی ہے</td><td>بدن کے سوراخ: کان، ناک، فرج، مقعد، یا رحم کا سوراخ (فتیلہ گرانی گوش، فتیلہ برائے حبس خون)</td></tr></tbody></table></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>بنیادی فرق ایک نظر میں</div><div class="mgrid"><div class="mcell"><span class="big">شیاف</span><span class="sm">خالص ادویہ کی <span class="key">خشک</span> بتی (کپڑے کے بغیر)</span></div><div class="mcell"><span class="big">حمول</span><span class="sm">دوا میں تر کپڑے / روئی کی بتی، اندرونی استعمال</span></div><div class="mcell"><span class="big">فرزجہ</span><span class="sm">عورت کے استعمال کی <span class="key">مخصوص</span> اندرونی بتی</span></div><div class="mcell"><span class="big">فتیلہ</span><span class="sm"><span class="key">سوراخوں</span> میں رکھنے کے لیے دوا میں تر روئی / کپڑے کی بتی</span></div></div><p class="tip">💡 <span class="key">"شیاف خشک، باقی تر"</span>۔ تر والوں میں: <span class="key">حمول اور فرزجہ = عورت</span>، <span class="key">فتیلہ = ہر سوراخ</span>۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
