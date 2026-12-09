@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معجون (حصہ سوم) - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#faf7fb;--line:#e9dfee;--ink:#2a2230;--muted:#6b5f72;--card:#fff;
+  --hbg:linear-gradient(135deg,#5b2a6e,#7d3c8f);--hfg:#ffffff;--hsub:#f1e3f7;--thbg:#5b2a6e;--thfg:#ffffff;--c0:#7d3c8f;--b0:#f5ebf8;--c1:#c2410c;--b1:#fff0e6;--c2:#1e6091;--b2:#e6f0f8;--c3:#a1123d;--b3:#fde8ee;--c4:#9a6700;--b4:#fcf3d9;--c5:#0f6f7a;--b5:#e1f3f5;--c6:#4c4fb0;--b6:#ebecfb;--c7:#8f3b1b;--b7:#f8ebe4;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#ushba,.tab-ushba,.row-ushba{--pc:#7d3c8f;--pb:#f5ebf8;--tc:#7d3c8f;--tb:#f5ebf8;--rc:#7d3c8f;--rb:#f5ebf8}
+#filasfa,.tab-filasfa,.row-filasfa{--pc:#c2410c;--pb:#fff0e6;--tc:#c2410c;--tb:#fff0e6;--rc:#c2410c;--rb:#fff0e6}
+#fanjnosh,.tab-fanjnosh,.row-fanjnosh{--pc:#1e6091;--pb:#e6f0f8;--tc:#1e6091;--tb:#e6f0f8;--rc:#1e6091;--rb:#e6f0f8}
+#mocharas,.tab-mocharas,.row-mocharas{--pc:#a1123d;--pb:#fde8ee;--tc:#a1123d;--tb:#fde8ee;--rc:#a1123d;--rb:#fde8ee}
+#najah,.tab-najah,.row-najah{--pc:#9a6700;--pb:#fcf3d9;--tc:#9a6700;--tb:#fcf3d9;--rc:#9a6700;--rb:#fcf3d9}
+</style>
+</head>
+<body class="h-solid cs-top tb-under tb-lined">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-ushba" data-go="ushba" tabindex="0"><td>معجون عشبہ</td><td>عشبہ مغربی</td><td><ul><li>ملین</li><li>مصفی خون قوی</li><li>دافع بواسیر</li><li>دافع درد مفاصل</li></ul></td><td><bdi class="n" dir="ltr">5 - 10</bdi> گرام صبح، ہمراہ آب تازہ</td></tr><tr class="row-filasfa" data-go="filasfa" tabindex="0"><td>معجون فلاسفہ</td><td>مغز چلغوزہ</td><td><ul><li>مقوی دماغ و اعصاب</li><li>مقوی معدہ</li><li>ہاضم</li><li>مشتہی</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> گرام، ہمراہ شیر گاؤ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</td></tr><tr class="row-fanjnosh" data-go="fanjnosh" tabindex="0"><td>معجون فنجنوش</td><td>خبث الحدید (بعض کے نزدیک شہد، ہلیلہ، بلیلہ، آملہ)</td><td><ul><li>مقوی معدہ</li><li>ہاضم</li><li>دافع بواسیر</li><li>مقوی باہ</li><li>مقوی جگر</li></ul></td><td><bdi class="n" dir="ltr">5-7</bdi> گرام صبح، ہمراہ آب تازہ</td></tr><tr class="row-mocharas" data-go="mocharas" tabindex="0"><td>معجون موچرس</td><td>موچرس</td><td><ul><li>دافع سیلان رحم</li><li>مقوی رحم</li><li>حابس</li></ul></td><td><bdi class="n" dir="ltr">10</bdi> گرام صبح، دودھ یا پانی سے</td></tr><tr class="row-najah" data-go="najah" tabindex="0"><td>معجون نجاح</td><td>بسفائج فستقی</td><td><ul><li>مقوی اعصاب</li><li>مصفی خون</li><li>دافع جذام</li><li>دافع صرع</li><li>دافع وجع المفاصل</li></ul></td><td><bdi class="n" dir="ltr">10</bdi> گرام، بوقت خواب ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ سب کا قوام <span class="key">شکر سفید</span> سے، <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span>۔ ہلیلہ، بلیلہ، آملہ تقریباً ہر نسخے میں ہیں۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-ushba" role="tab" id="t-ushba" aria-controls="ushba" aria-selected="true">عشبہ</button><button class="tab tab-filasfa" role="tab" id="t-filasfa" aria-controls="filasfa" aria-selected="false" tabindex="-1">فلاسفہ</button><button class="tab tab-fanjnosh" role="tab" id="t-fanjnosh" aria-controls="fanjnosh" aria-selected="false" tabindex="-1">فنجنوش</button><button class="tab tab-mocharas" role="tab" id="t-mocharas" aria-controls="mocharas" aria-selected="false" tabindex="-1">موچرس</button><button class="tab tab-najah" role="tab" id="t-najah" aria-controls="najah" aria-selected="false" tabindex="-1">نجاح</button></div>
+<section class="panel" role="tabpanel" id="ushba" aria-labelledby="t-ushba"><div class="banner"><div class="big">🩸 معجون عشبہ</div><div class="small"><bdi class="en" dir="ltr">Ma'joon-e-Ushba</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">عشبہ</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">عشبہ مغربی (<bdi class="en" dir="ltr">Smilax officinalis</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">200</bdi> گرام</span><div class="chips"><span class="chip">عشبہ مغربی</span><span class="chip">سناء مکی</span></div></li><li><span class="nm">افتیمون</span><span class="am"><bdi class="n" dir="ltr">300</bdi> گرام</span></li><li><span class="nm">چوب چینی</span><span class="am"><bdi class="n" dir="ltr">150</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">بادیان</span><span class="chip">بسفائج</span><span class="chip">گل سرخ</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">50</bdi> گرام</span><div class="chips"><span class="chip">کباب چینی</span><span class="chip">شاہترہ</span><span class="chip">دار چینی</span><span class="chip">سنبل الطیب</span><span class="chip">برادہ صندل سرخ</span><span class="chip">برادہ صندل سفید</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">25</bdi> گرام</span><div class="chips"><span class="chip">آملہ خشک</span><span class="chip">پوست ہلیلہ زرد</span></div></li><li><span class="nm">بلیلہ</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">4</bdi> کلو <bdi class="n" dir="ltr">600</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>خشک اجزاء کو کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li>شکر سفید کو پانی میں گھول کر چھان لیں، اور <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنا کر آنچ سے اتار لیں۔</li><li>سفوف <span class="key">تھوڑا تھوڑا</span> ڈالتے اور چلاتے جائیں۔</li><li>معجون کو <span class="key">خراب ہونے سے بچانے</span> کے لیے <span class="key">نطرون بنجاوی <bdi class="n" dir="ltr">3</bdi> گرام</span> تھوڑے پانی میں حل کر کے قوام بننے سے تھوڑا پہلے ڈال سکتے ہیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ملین (<bdi class="en" dir="ltr">Aperient</bdi>)</li><li>مصفی خون قوی (<bdi class="en" dir="ltr">High quality blood purifier</bdi>)</li><li>دافع بواسیر (<bdi class="en" dir="ltr">Anti piles</bdi>)</li><li>دافع درد مفاصل (<bdi class="en" dir="ltr">Anti rheumatic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "خون صاف کرنے کی ٹیم"</div><p>عشبہ، چوب چینی، شاہترہ، صندل: سب <span class="key">خون صاف</span> کرنے والی دوائیں ہیں۔ اسی لیے <span class="key">قوی</span> مصفی خون:</p><div class="chain"><span class="node">خون صاف = مصفی خون قوی</span><span class="arr">◄</span><span class="node">گندا خون جوڑوں میں نہ جمے = دافع درد مفاصل</span></div><p>اور سناء مکی + افتیمون دست لاتے ہیں:</p><div class="chain"><span class="node">ملین</span><span class="arr">◄</span><span class="node">قبض نہ ہو</span><span class="arr">◄</span><span class="node">دافع بواسیر</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>فساد خون، خارش، آتشک، وجع مفاصل اور بواسیر میں فائدہ مند ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5 - 10</bdi> گرام</span><br>صبح کے وقت، ہمراہ آب تازہ</div></div></section>
+<section class="panel" role="tabpanel" id="filasfa" aria-labelledby="t-filasfa" hidden><div class="banner"><div class="big">🧠 معجون فلاسفہ</div><div class="small"><bdi class="en" dir="ltr">Ma'joon-e-Filasfa</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ معجون <span class="key">دماغی کام کرنے والوں</span> اور <span class="key">فلسفیوں</span> کے لیے عام طور پر مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">مغز چلغوزہ (<bdi class="en" dir="ltr">Pinus gerardiana seed kernel</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">50</bdi> گرام</span><div class="chips"><span class="chip">مغز چلغوزہ</span><span class="chip">آملہ خشک</span><span class="chip">بلیلہ</span><span class="chip">فلفل دراز</span><span class="chip">ثعلب مصری</span><span class="chip">شیطرج ہندی</span><span class="chip">دار چینی</span><span class="chip">زراوند مدحرج</span><span class="chip">زنجبیل</span><span class="chip">فلفل سیاہ</span></div></li><li><span class="nm">گل بابونہ</span><span class="am"><bdi class="n" dir="ltr">75</bdi> گرام</span></li><li><span class="nm">مغز نارجیل</span><span class="am"><bdi class="n" dir="ltr">150</bdi> گرام</span></li><li><span class="nm">مویز منقی</span><span class="am"><bdi class="n" dir="ltr">160</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">1</bdi> کلو <bdi class="n" dir="ltr">875</bdi> گرام</span></li><li><span class="nm">نطرون بنجاوی</span><span class="am"><bdi class="n" dir="ltr">2</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">مغزیات</span> کو الگ الگ باریک کر کے <span class="key"><bdi class="n" dir="ltr">40</bdi> نمبر</span> کی چھلنی سے چھانیں۔</li><li><span class="key">خشک اجزاء</span> کو باریک کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھان کر مغزیات کے سفوف میں ملائیں۔</li><li><span class="key">مویز منقی</span> کو <span class="key"><bdi class="n" dir="ltr">2</bdi> لیٹر</span> پانی میں بھگو کر جوش دیں؛ جب <span class="key"><bdi class="n" dir="ltr">500</bdi> ملی لیٹر</span> رہ جائے تو مل کر چھان لیں۔</li><li>شکر سفید کو پانی اور <span class="key">جوشاندہ مویز</span> میں گھول کر چھانیں، پھر آنچ پر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں۔</li><li>آخری مرحلے میں <span class="key">نطرون بنجاوی</span> تھوڑے پانی میں گھول کر ڈالیں، اور قوام بن جانے پر اتار لیں۔</li><li>سفوف <span class="key">تھوڑا تھوڑا</span> ڈالتے اور چلاتے جائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی دماغ و اعصاب (<bdi class="en" dir="ltr">Cephalic and nervine tonic</bdi>)</li><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomach tonic</bdi>)</li><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>مشتہی (<bdi class="en" dir="ltr">Appetizer</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "فلسفی کا دماغ اور پیٹ"</div><p>فلسفی سارا دن <span class="key">سوچتا</span> ہے اور <span class="key">بیٹھا</span> رہتا ہے، اس لیے اسے دو چیزیں چاہئیں:</p><div class="mgrid"><div class="mcell"><span class="big">🧠 دماغ (<bdi class="n" dir="ltr">1</bdi>)</span><span class="sm">مقوی دماغ و اعصاب (نسیان، اعصابی کمزوری)</span></div><div class="mcell"><span class="big">🍽️ پیٹ (<bdi class="n" dir="ltr">3</bdi>)</span><span class="sm">مقوی معدہ + ہاضم + مشتہی (ضعف معدہ، عدم اشتہاء)</span></div></div><p class="tip">💡 مواقع میں اضافی: وجع کلیہ، وجع مفاصل، ضعف باہ، قلت منی، سلس البول، عسر البول۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>اعصابی کمزوری، نسیان، ضعف معدہ اور عدم اشتہاء میں مفید ہے۔</li><li>وجع کلیہ اور وجع مفاصل میں کارآمد ہے۔</li><li>ضعف باہ اور قلت منی میں فائدہ مند ہے۔</li><li>سلس البول اور عسر البول میں بھی کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> گرام</span><br>ہمراہ شیر گاؤ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</div></div></section>
+<section class="panel" role="tabpanel" id="fanjnosh" aria-labelledby="t-fanjnosh" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">5</bdi>️⃣ معجون فنجنوش</div><div class="small"><bdi class="en" dir="ltr">Ma'joon-e-Fanjnosh</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><ul class="dots"><li>اس میں <span class="key">پانچ دوائیں</span> شامل ہیں: ہلیلہ، بلیلہ، آملہ، شہد اور خبث الحدید۔</li><li>انہیں فارسی میں <span class="key">پنچوش</span> کہتے ہیں، جس کی عربی شکل (تعریب) <span class="key">فنجنوش</span> ہو گئی۔</li><li>اسی مناسبت سے یہ نام رکھا گیا ہے۔</li></ul><div class="formula"><span>پنج (پانچ)</span><i>←</i><span>پنچوش</span><i>←</i><span>فنجنوش</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">خبث الحدید (<bdi class="en" dir="ltr">Ferric oxide</bdi>)</span></div><p>بعض اطباء کے بقول:</p><div class="chips"><span class="chip">شہد (<bdi class="en" dir="ltr">Honey</bdi>)</span><span class="chip">ہلیلہ (<bdi class="en" dir="ltr">Terminalia chebula</bdi>)</span><span class="chip">بلیلہ (<bdi class="en" dir="ltr">Terminalia belerica</bdi>)</span><span class="chip">آملہ (<bdi class="en" dir="ltr">Emblica officinalis</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">خبث الحدید</span><span class="am"><bdi class="n" dir="ltr">100</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">30</bdi> گرام</span><div class="chips"><span class="chip">آملہ خشک</span><span class="chip">بلیلہ</span><span class="chip">پوست ہلیلہ زرد</span><span class="chip">فلفل دراز</span><span class="chip">سنبل الطیب</span><span class="chip">شیطرج ہندی</span><span class="chip">زنجبیل</span><span class="chip">سعد کوفی</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">40</bdi> گرام</span><div class="chips"><span class="chip">تخم شبت</span><span class="chip">تخم گندنا</span></div></li><li><span class="nm">روغن گاؤ</span><span class="am"><bdi class="n" dir="ltr">100</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">1</bdi> کلو <bdi class="n" dir="ltr">350</bdi> گرام</span></li><li><span class="nm">نطرون بنجاوی</span><span class="am"><bdi class="n" dir="ltr">1</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام خشک اجزاء کو باریک کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li>پھر سفوف کو <span class="key">روغن گاؤ</span> میں <span class="key">بریاں</span> کریں۔</li><li>شکر سفید کو پانی میں گھول کر چھانیں، آنچ پر رکھ کر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں۔</li><li>آخری مرحلے میں <span class="key">نطرون بنجاوی</span> تھوڑے پانی میں گھول کر ڈالیں، اور قوام بن جانے پر اتار لیں۔</li><li>سفوف تھوڑا تھوڑا ڈالتے اور چلاتے جائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomachic</bdi>)</li><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>دافع بواسیر (<bdi class="en" dir="ltr">Anti piles</bdi>)</li><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li><li>مقوی جگر (<bdi class="en" dir="ltr">Liver tonic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "لوہا + تری پھلا"</div><div class="mgrid"><div class="mcell"><span class="big">🔩 خبث الحدید (لوہا)</span><span class="sm">خون بنائے ⇐ مقوی جگر + مقوی باہ (سوء القنیہ، استسقاء، جریان)</span></div><div class="mcell"><span class="big">🌿 تری پھلا (ہلیلہ، بلیلہ، آملہ)</span><span class="sm">مقوی معدہ + ہاضم + دافع بواسیر</span></div></div><p class="tip">💡 جگر <span class="key">خون کا کارخانہ</span> ہے، لوہا اسے مضبوط کرتا ہے؛ اور تری پھلا <span class="key">معدے اور قبض</span> کا علاج ہے، قبض گیا تو بواسیر گئی۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف معدہ، ضعف ہضم اور بواسیر میں مفید ہے۔</li><li>ضعف جگر، سوء القنیہ، استسقاء، ضعف باہ، جریان اور سلس البول وغیرہ میں بھی مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5-7</bdi> گرام</span><br>صبح کے وقت، ہمراہ آب تازہ</div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><p>بعض اطباء <span class="key">معجون فنجنوش</span> اور <span class="key">معجون خبث الحدید</span> کو ایک دوسرے کا <span class="key">مترادف</span> (ایک ہی دوا) مانتے ہیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="mocharas" aria-labelledby="t-mocharas" hidden><div class="banner"><div class="big">🌸 معجون موچرس</div><div class="small"><bdi class="en" dir="ltr">Majoon-e-Mocharas</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">موچرس</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">موچرس (<bdi class="en" dir="ltr">Bombax malabaricum</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">50</bdi> گرام</span><div class="chips"><span class="chip">موچرس</span><span class="chip">آملہ خشک</span><span class="chip">طباشیر</span><span class="chip">بلیلہ</span><span class="chip">پوست ہلیلہ زرد</span><span class="chip">حب الآس</span><span class="chip">کات سفید</span><span class="chip">گل سرخ</span><span class="chip">گل مختوم</span><span class="chip">مازوئے سبز</span><span class="chip">نشاستہ گندم</span></div></li><li><span class="nm">پوست انار</span><span class="am"><bdi class="n" dir="ltr">75</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">موصلی سفید</span><span class="chip">موصلی سیاہ</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">150</bdi> گرام</span><div class="chips"><span class="chip">رب انار شیریں</span><span class="chip">رب بہی</span></div></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">2</bdi> کلو <bdi class="n" dir="ltr">250</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li>شکر کو پانی میں گھول کر چھان لیں، <span class="key">رب انار شیریں</span> اور <span class="key">رب بہی</span> ڈال کر آگ پر رکھیں۔</li><li><span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں، تیار ہونے پر اتار لیں۔</li><li>سفوف ڈال کر خوب چلائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع سیلان رحم</li><li>مقوی رحم (<bdi class="en" dir="ltr">Uterine tonic</bdi>)</li><li>حابس (<bdi class="en" dir="ltr">Astringent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "قابض دواؤں کا جھرمٹ"</div><p>موچرس، مازو، کات، پوست انار، گل مختوم، حب الآس: سب <span class="key">قابض (سکیڑنے والی)</span> دوائیں ہیں:</p><div class="chain"><span class="node">حابس (سکیڑے اور روکے)</span><span class="arr">◄</span><span class="node">رحم کا بہاؤ رکے = دافع سیلان رحم</span><span class="arr">◄</span><span class="node">رحم مضبوط = مقوی رحم</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>سیلان الرحم میں مفید ہے۔</li><li>ضعف رحم میں بھی کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">10</bdi> گرام</span><br>صبح کے وقت، دودھ یا پانی سے</div></div></section>
+<section class="panel" role="tabpanel" id="najah" aria-labelledby="t-najah" hidden><div class="banner"><div class="big">🏆 معجون نجاح</div><div class="small"><bdi class="en" dir="ltr">Ma'joon-e-Najah</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس معجون کے استعمال سے متعلقہ مرض سے <span class="key">نجاح (کامیابی)</span> اور <span class="key">چھٹکارا</span> مل جاتا ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">بسفائج فستقی (<bdi class="en" dir="ltr">Polypodium vulgare</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">50</bdi> گرام</span><div class="chips"><span class="chip">بسفائج فستقی</span><span class="chip">افتیمون</span><span class="chip">تربد سفید</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">آملہ خشک</span><span class="chip">بلیلہ</span><span class="chip">ہلیلہ سیاہ</span></div></li><li><span class="nm">پوست ہلیلہ زرد</span><span class="am"><bdi class="n" dir="ltr">200</bdi> گرام</span></li><li><span class="nm">اسطوخودوس</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li><li><span class="nm">روغن گاؤ</span><span class="am"><bdi class="n" dir="ltr">100</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">2</bdi> کلو <bdi class="n" dir="ltr">100</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">ترپھلہ کے علاوہ</span> تمام اجزاء کو باریک کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li><span class="key">ہلیلہ جات (ترپھلہ)</span> کو بھی کوٹ کر <span class="key"><bdi class="n" dir="ltr">80</bdi> نمبر</span> کی چھلنی سے چھانیں، <span class="key">روغن گاؤ</span> میں چرب کر کے سفوف میں ملائیں۔</li><li>شکر کو پانی میں گھول کر نیم گرم کر کے چھان لیں، پھر آنچ پر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں۔</li><li>آنچ سے اتار کر سفوف ڈالتے اور چلاتے جائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی اعصاب (<bdi class="en" dir="ltr">Nervine tonic</bdi>)</li><li>مصفی خون (<bdi class="en" dir="ltr">Blood purifier</bdi>)</li><li>دافع جذام</li><li>دافع صرع</li><li>دافع وجع المفاصل (<bdi class="en" dir="ltr">Anti rheumatic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "سودا نکالو، سب ٹھیک"</div><p>بسفائج اور افتیمون <span class="key">سودا نکالنے</span> کی مشہور دوائیں ہیں۔ سودا جہاں جائے، وہاں مرض:</p><table class="mini"><thead><tr><th>سودا کہاں گیا؟</th><th>مرض</th><th>فعل</th></tr></thead><tbody><tr><td>🧠 اعصاب و دماغ</td><td>صرع، مالیخولیا، ضعف اعصاب</td><td>مقوی اعصاب + دافع صرع</td></tr><tr><td>🩸 خون</td><td>فساد خون</td><td>مصفی خون</td></tr><tr><td>🖐️ جلد</td><td>جذام</td><td>دافع جذام</td></tr><tr><td>🦴 جوڑ</td><td>درد مفاصل</td><td>دافع وجع المفاصل</td></tr></tbody></table><p class="tip">💡 اسی لیے نوٹ کہتا ہے: <span class="key">بیشتر سوداوی امراض</span> میں کارآمد۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف اعصاب، صرع اور مالیخولیا میں مفید ہے۔</li><li>فساد خون، جذام اور درد مفاصل میں بھی کارآمد ہے۔</li><li>اختناق الرحم میں <span class="key">بالخاصیت</span> مفید بتایا جاتا ہے۔</li><li>بیشتر سوداوی امراض میں کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">10</bdi> گرام</span><br>بوقت خواب، ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
