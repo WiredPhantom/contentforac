@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختلف نظام بدن کے مرکبات - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f6f8fb;--line:#dde3ec;--ink:#232a36;--muted:#5a6577;--card:#fff;
+  --hbg:#e4ebfa;--hfg:#1f2d57;--hsub:#3d4c7a;--thbg:#2d3a54;--thfg:#ffffff;--c0:#b8234d;--b0:#fdecf1;--c1:#b86a06;--b1:#fff3df;--c2:#6a43b8;--b2:#f1ebfc;--c3:#1f6fa3;--b3:#e5f2fb;--c4:#a33b1f;--b4:#fcebe5;--c5:#0e7490;--b5:#e0f4f8;--c6:#8b5a00;--b6:#fbf1dc;--c7:#9d2a7a;--b7:#fbe9f5;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#hazm,.tab-hazm,.row-hazm{--pc:#b8234d;--pb:#fdecf1;--tc:#b8234d;--tb:#fdecf1;--rc:#b8234d;--rb:#fdecf1}
+#baul,.tab-baul,.row-baul{--pc:#b86a06;--pb:#fff3df;--tc:#b86a06;--tb:#fff3df;--rc:#b86a06;--rb:#fff3df}
+#izam,.tab-izam,.row-izam{--pc:#6a43b8;--pb:#f1ebfc;--tc:#6a43b8;--tb:#f1ebfc;--rc:#6a43b8;--rb:#f1ebfc}
+#tanaffus,.tab-tanaffus,.row-tanaffus{--pc:#1f6fa3;--pb:#e5f2fb;--tc:#1f6fa3;--tb:#e5f2fb;--rc:#1f6fa3;--rb:#e5f2fb}
+#qalb,.tab-qalb,.row-qalb{--pc:#a33b1f;--pb:#fcebe5;--tc:#a33b1f;--tb:#fcebe5;--rc:#a33b1f;--rb:#fcebe5}
+#dimagh,.tab-dimagh,.row-dimagh{--pc:#0e7490;--pb:#e0f4f8;--tc:#0e7490;--tb:#e0f4f8;--rc:#0e7490;--rb:#e0f4f8}
+</style>
+</head>
+<body class="h-soft cs-pilllabel tb-box tb-split">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 نظام بدن اور ان کے مرکبات</h2><table class="cmp" aria-label="موازنہ"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>نظام بدن</th><th>مرکبات</th></tr></thead><tbody><tr class="row-hazm" data-go="hazm" tabindex="0"><td><bdi class="n" dir="ltr">1</bdi>. نظام ہضم (<bdi class="n" dir="ltr">12</bdi>)</td><td>عرق زیرہ، حب حلتیت، قرص ملین، جوارش جالینوس، جوارش کمونی، جوارش بسباسہ، عرق بادیان، حب پیچش، جوارش انارین، جوارش تمر ہندی، حب پپیتہ دیسی، اطریفل دیدان</td></tr><tr class="row-baul" data-go="baul" tabindex="0"><td><bdi class="n" dir="ltr">2</bdi>. نظام بول و تناسل (<bdi class="n" dir="ltr">22</bdi>)</td><td>شربت آلو بالو، معجون عقرب، معجون ماسک البول، عرق کاسنی، حلوہ سپاری پاک، لبوب کبیر، معجون ثعلب، معجون آرد خرما، سفوف سیلان الرحم، معجون مقوی رحم، شربت انجبار، شربت بزوری، معجون حجر الیہود، شربت کاسنی، کشتہ سنگ سر ماہی، لبوب بارد، لبوب صغیر، معجون فلاسفہ، طلاء سرخ، معجون سپاری پاک، معجون حمل عنبری علوی خانی، حب مدیر</td></tr><tr class="row-izam" data-go="izam" tabindex="0"><td><bdi class="n" dir="ltr">3</bdi>. نظام عظام (<bdi class="n" dir="ltr">6</bdi>)</td><td>روغن بابونہ، حب اسگندھ، حب اذراقی، روغن فرفیون، معجون سورنجان، حب سورنجان</td></tr><tr class="row-tanaffus" data-go="tanaffus" tabindex="0"><td><bdi class="n" dir="ltr">4</bdi>. نظام تنفس (<bdi class="n" dir="ltr">10</bdi>)</td><td>لعوق سپستان خیار شنبری، شربت صدر، لعوق نزلی، قیروطی آرد کرسنہ، لعوق خشخاش، شربت توت سیاہ، لعوق کتاں، شربت بنفشہ، شربت زوفا مرکب، اطریفل اسطوخودوس</td></tr><tr class="row-qalb" data-go="qalb" tabindex="0"><td><bdi class="n" dir="ltr">5</bdi>. نظام قلب و عروق (<bdi class="n" dir="ltr">12</bdi>)</td><td>خمیرہ ابریشم سادہ، خمیرہ مروارید، جوارش شاہی، عرق گلاب، مفرح بارد، جوارش آملہ سادہ، خمیرہ ابریشم حکیم ارشد والا، خمیرہ نقرہ، جواہر مہرہ، شربت نیلوفر، مفرح یاقوتی معتدل، شربت صندل</td></tr><tr class="row-dimagh" data-go="dimagh" tabindex="0"><td><bdi class="n" dir="ltr">6</bdi>. نظام دماغ و اعصاب (<bdi class="n" dir="ltr">8</bdi>)</td><td>اطریفل اسطوخودوس، شربت اسطوخودوس، معجون جوگراج گوگل، روغن گل، اطریفل کشنیزی، معجون نسیان، خمیرہ گاؤزبان سادہ، معجون اذراقی</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔ ہر نظام کے ٹیب میں مرکبات <span class="key">شکل کے لحاظ سے</span> گروپ کیے گئے ہیں تاکہ یاد رکھنا آسان ہو؛ اصل فہرست بھی ساتھ ہے۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-hazm" role="tab" id="t-hazm" aria-controls="hazm" aria-selected="true"><bdi class="n" dir="ltr">1</bdi>. نظام ہضم</button><button class="tab tab-baul" role="tab" id="t-baul" aria-controls="baul" aria-selected="false" tabindex="-1"><bdi class="n" dir="ltr">2</bdi>. نظام بول و تناسل</button><button class="tab tab-izam" role="tab" id="t-izam" aria-controls="izam" aria-selected="false" tabindex="-1"><bdi class="n" dir="ltr">3</bdi>. نظام عظام</button><button class="tab tab-tanaffus" role="tab" id="t-tanaffus" aria-controls="tanaffus" aria-selected="false" tabindex="-1"><bdi class="n" dir="ltr">4</bdi>. نظام تنفس</button><button class="tab tab-qalb" role="tab" id="t-qalb" aria-controls="qalb" aria-selected="false" tabindex="-1"><bdi class="n" dir="ltr">5</bdi>. نظام قلب و عروق</button><button class="tab tab-dimagh" role="tab" id="t-dimagh" aria-controls="dimagh" aria-selected="false" tabindex="-1"><bdi class="n" dir="ltr">6</bdi>. نظام دماغ و اعصاب</button></div>
+<section class="panel" role="tabpanel" id="hazm" aria-labelledby="t-hazm"><div class="banner"><div class="big">🍽️ نظام ہضم</div><div class="small"><bdi class="en" dir="ltr">List of Compound Formulations Used in Different Systems</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>عرق زیرہ</li><li>حب حلتیت</li><li>قرص ملین</li><li>جوارش جالینوس</li><li>جوارش کمونی</li><li>جوارش بسباسہ</li><li>عرق بادیان</li><li>حب پیچش</li><li>جوارش انارین</li><li>جوارش تمر ہندی</li><li>حب پپیتہ دیسی</li><li>اطریفل دیدان</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>جوارش (<bdi class="n" dir="ltr">5</bdi>)</td><td>جالینوس، کمونی، بسباسہ، انارین، تمر ہندی</td></tr><tr><td>حب (<bdi class="n" dir="ltr">3</bdi>)</td><td>حلتیت، پیچش، پپیتہ دیسی</td></tr><tr><td>عرق (<bdi class="n" dir="ltr">2</bdi>)</td><td>زیرہ، بادیان</td></tr><tr><td>قرص (<bdi class="n" dir="ltr">1</bdi>)</td><td>ملین</td></tr><tr><td>اطریفل (<bdi class="n" dir="ltr">1</bdi>)</td><td>دیدان</td></tr></tbody></table><p class="tip">💡 <span class="key">جوارش = ہاضم</span> (گوارش کا مطلب ہی دوائے ہاضم ہے)، اس لیے نظام ہضم میں سب سے زیادہ جوارشات ہیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="baul" aria-labelledby="t-baul" hidden><div class="banner"><div class="big">🫘 نظام بول و تناسل</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>شربت آلو بالو</li><li>معجون عقرب</li><li>معجون ماسک البول</li><li>عرق کاسنی</li><li>حلوہ سپاری پاک</li><li>لبوب کبیر</li><li>معجون ثعلب</li><li>معجون آرد خرما</li><li>سفوف سیلان الرحم</li><li>معجون مقوی رحم</li><li>شربت انجبار</li><li>شربت بزوری</li><li>معجون حجر الیہود</li><li>شربت کاسنی</li><li>کشتہ سنگ سر ماہی</li><li>لبوب بارد</li><li>لبوب صغیر</li><li>معجون فلاسفہ</li><li>طلاء سرخ</li><li>معجون سپاری پاک</li><li>معجون حمل عنبری علوی خانی</li><li>حب مدیر</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>معجون (<bdi class="n" dir="ltr">9</bdi>)</td><td>عقرب، ماسک البول، ثعلب، آرد خرما، مقوی رحم، حجر الیہود، فلاسفہ، سپاری پاک، حمل عنبری علوی خانی</td></tr><tr><td>شربت (<bdi class="n" dir="ltr">4</bdi>)</td><td>آلو بالو، انجبار، بزوری، کاسنی</td></tr><tr><td>لبوب (<bdi class="n" dir="ltr">3</bdi>)</td><td>کبیر، بارد، صغیر</td></tr><tr><td>عرق (<bdi class="n" dir="ltr">1</bdi>)</td><td>کاسنی</td></tr><tr><td>حلوہ (<bdi class="n" dir="ltr">1</bdi>)</td><td>سپاری پاک</td></tr><tr><td>سفوف (<bdi class="n" dir="ltr">1</bdi>)</td><td>سیلان الرحم</td></tr><tr><td>کشتہ (<bdi class="n" dir="ltr">1</bdi>)</td><td>سنگ سر ماہی</td></tr><tr><td>طلاء (<bdi class="n" dir="ltr">1</bdi>)</td><td>سرخ</td></tr><tr><td>حب (<bdi class="n" dir="ltr">1</bdi>)</td><td>مدیر</td></tr></tbody></table><p class="tip">💡 <span class="key">سپاری پاک</span> دو بار ہے: حلوہ بھی، معجون بھی۔ <span class="key">کاسنی</span> بھی دو بار: عرق بھی، شربت بھی۔</p></div></section>
+<section class="panel" role="tabpanel" id="izam" aria-labelledby="t-izam" hidden><div class="banner"><div class="big">🦴 نظام عظام</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>روغن بابونہ</li><li>حب اسگندھ</li><li>حب اذراقی</li><li>روغن فرفیون</li><li>معجون سورنجان</li><li>حب سورنجان</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>حب (<bdi class="n" dir="ltr">3</bdi>)</td><td>اسگندھ، اذراقی، سورنجان</td></tr><tr><td>روغن (<bdi class="n" dir="ltr">2</bdi>)</td><td>بابونہ، فرفیون</td></tr><tr><td>معجون (<bdi class="n" dir="ltr">1</bdi>)</td><td>سورنجان</td></tr></tbody></table><p class="tip">💡 <span class="key">سورنجان</span> دو بار: حب بھی، معجون بھی (جوڑوں کے درد کی مشہور دوا)۔</p></div></section>
+<section class="panel" role="tabpanel" id="tanaffus" aria-labelledby="t-tanaffus" hidden><div class="banner"><div class="big">🫁 نظام تنفس</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>لعوق سپستان خیار شنبری</li><li>شربت صدر</li><li>لعوق نزلی</li><li>قیروطی آرد کرسنہ</li><li>لعوق خشخاش</li><li>شربت توت سیاہ</li><li>لعوق کتاں</li><li>شربت بنفشہ</li><li>شربت زوفا مرکب</li><li>اطریفل اسطوخودوس</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>لعوق (<bdi class="n" dir="ltr">4</bdi>)</td><td>سپستان خیار شنبری، نزلی، خشخاش، کتاں</td></tr><tr><td>شربت (<bdi class="n" dir="ltr">4</bdi>)</td><td>صدر، توت سیاہ، بنفشہ، زوفا مرکب</td></tr><tr><td>قیروطی (<bdi class="n" dir="ltr">1</bdi>)</td><td>آرد کرسنہ</td></tr><tr><td>اطریفل (<bdi class="n" dir="ltr">1</bdi>)</td><td>اسطوخودوس</td></tr></tbody></table><p class="tip">💡 <span class="key">لعوق</span> = چاٹنے والی دوا جو حلق اور سینے پر دیر تک لگی رہے؛ اسی لیے تنفس میں سب سے زیادہ۔</p></div></section>
+<section class="panel" role="tabpanel" id="qalb" aria-labelledby="t-qalb" hidden><div class="banner"><div class="big">❤️ نظام قلب و عروق</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>خمیرہ ابریشم سادہ</li><li>خمیرہ مروارید</li><li>جوارش شاہی</li><li>عرق گلاب</li><li>مفرح بارد</li><li>جوارش آملہ سادہ</li><li>خمیرہ ابریشم حکیم ارشد والا</li><li>خمیرہ نقرہ</li><li>جواہر مہرہ</li><li>شربت نیلوفر</li><li>مفرح یاقوتی معتدل</li><li>شربت صندل</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>خمیرہ (<bdi class="n" dir="ltr">4</bdi>)</td><td>ابریشم سادہ، مروارید، ابریشم حکیم ارشد والا، نقرہ</td></tr><tr><td>جوارش (<bdi class="n" dir="ltr">2</bdi>)</td><td>شاہی، آملہ سادہ</td></tr><tr><td>مفرح (<bdi class="n" dir="ltr">2</bdi>)</td><td>بارد، یاقوتی معتدل</td></tr><tr><td>شربت (<bdi class="n" dir="ltr">2</bdi>)</td><td>نیلوفر، صندل</td></tr><tr><td>عرق (<bdi class="n" dir="ltr">1</bdi>)</td><td>گلاب</td></tr><tr><td>سفوف (<bdi class="n" dir="ltr">1</bdi>)</td><td>جواہر مہرہ</td></tr></tbody></table><p class="tip">💡 <span class="key">خمیرہ اور مفرح</span> = اعضائے رئیسہ، خاص طور پر <span class="key">قلب</span> کی دوائیں؛ اسی لیے یہاں سب سے زیادہ۔</p></div></section>
+<section class="panel" role="tabpanel" id="dimagh" aria-labelledby="t-dimagh" hidden><div class="banner"><div class="big">🧠 نظام دماغ و اعصاب</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اصل فہرست</div><ol class="steps"><li>اطریفل اسطوخودوس</li><li>شربت اسطوخودوس</li><li>معجون جوگراج گوگل</li><li>روغن گل</li><li>اطریفل کشنیزی</li><li>معجون نسیان</li><li>خمیرہ گاؤزبان سادہ</li><li>معجون اذراقی</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکل کے لحاظ سے</div><table class="mini"><thead><tr><th>شکل</th><th>مرکبات</th></tr></thead><tbody><tr><td>معجون (<bdi class="n" dir="ltr">3</bdi>)</td><td>جوگراج گوگل، نسیان، اذراقی</td></tr><tr><td>اطریفل (<bdi class="n" dir="ltr">2</bdi>)</td><td>اسطوخودوس، کشنیزی</td></tr><tr><td>شربت (<bdi class="n" dir="ltr">1</bdi>)</td><td>اسطوخودوس</td></tr><tr><td>روغن (<bdi class="n" dir="ltr">1</bdi>)</td><td>گل</td></tr><tr><td>خمیرہ (<bdi class="n" dir="ltr">1</bdi>)</td><td>گاؤزبان سادہ</td></tr></tbody></table><p class="tip">💡 <span class="key">اطریفل اسطوخودوس</span> دو نظاموں میں ہے: تنفس بھی اور دماغ و اعصاب بھی۔ اور <span class="key">اطریفل = مقوی دماغ</span> (تین پھلوں کی وجہ سے)۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

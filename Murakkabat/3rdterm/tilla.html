@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلاء - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fffaf3;--line:#f1e4cc;--ink:#2b2216;--muted:#6f604a;--card:#fff;
+  --hbg:#ffffff;--hfg:#9a4d00;--hsub:#7a5a2c;--thbg:#9a4d00;--thfg:#ffffff;--c0:#c05600;--b0:#fff0de;--c1:#a3204a;--b1:#fce8ef;--c2:#2759b8;--b2:#e7eefb;--c3:#7b35b5;--b3:#f3eafb;--c4:#0d7383;--b4:#e0f3f5;--c5:#8f6a00;--b5:#fbf3d4;--c6:#b42318;--b6:#fdebe9;--c7:#4a3fb0;--b7:#ecebfb;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#surkh,.tab-surkh,.row-surkh{--pc:#c05600;--pb:#fff0de;--tc:#c05600;--tb:#fff0de;--rc:#c05600;--rb:#fff0de}
+#mulazziz,.tab-mulazziz,.row-mulazziz{--pc:#a3204a;--pb:#fce8ef;--tc:#a3204a;--tb:#fce8ef;--rc:#a3204a;--rb:#fce8ef}
+#muhasa,.tab-muhasa,.row-muhasa{--pc:#2759b8;--pb:#e7eefb;--tc:#2759b8;--tb:#e7eefb;--rc:#2759b8;--rb:#e7eefb}
+</style>
+</head>
+<body class="h-line cs-top tb-box tb-lined">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-surkh" data-go="surkh" tabindex="0"><td>طلائے سرخ (طلاء احمر)</td><td>شنگرف</td><td><ul><li>محرک اعصاب</li><li>مقوی باہ</li><li>مصلب قضیب</li></ul></td><td>قضیب پر طلاء کریں</td></tr><tr class="row-mulazziz" data-go="mulazziz" tabindex="0"><td>طلائے ملذذ</td><td>کافور</td><td><ul><li>ملذذ</li><li>ممسک</li></ul></td><td><ul><li>قضیب پر لگائیں</li><li><bdi class="n" dir="ltr">1</bdi> گھنٹہ بعد صاف کریں</li></ul></td></tr><tr class="row-muhasa" data-go="muhasa" tabindex="0"><td>طلائے مہاسہ</td><td>برگ نیم</td><td><ul><li>مصفی خون</li><li>جالی</li></ul></td><td>مہاسوں پر طلاء کریں</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ <span class="key">سرخ اور ملذذ</span> = قضیب پر (باہ)؛ <span class="key">مہاسہ</span> = چہرے پر۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">طلا کا بیان</button><button class="tab tab-surkh" role="tab" id="t-surkh" aria-controls="surkh" aria-selected="false" tabindex="-1">طلائے سرخ</button><button class="tab tab-mulazziz" role="tab" id="t-mulazziz" aria-controls="mulazziz" aria-selected="false" tabindex="-1">طلائے ملذذ</button><button class="tab tab-muhasa" role="tab" id="t-muhasa" aria-controls="muhasa" aria-selected="false" tabindex="-1">طلائے مہاسہ</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🖌️ طلا کا بیان</div><div class="small">آہستہ آہستہ لگانے والی سیال دوا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعارف اور لغوی معنی</div><ul class="dots"><li>طلا وہ <span class="key">سیال دوا</span> ہے جو کسی عضو پر <span class="key">آہستہ آہستہ لگائی</span> جائے، <span class="key">ہلکے ہاتھ سے مالش</span> کی جائے، یا <span class="key">چپڑی</span> جائے۔</li><li><span class="key">سیال</span> ہونے کی وجہ سے <span class="key">مقام ماؤف (متاثرہ جگہ)</span> پر آسانی سے لگ جاتی ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>لغوی تحقیق</div><table class="mini"><thead><tr><th>کتاب</th><th>معنی</th></tr></thead><tbody><tr><td>صاحب رشیدی</td><td>طلا غالباً ہندی لفظ <span class="key">تلّا</span> کا معرّب ہے؛ معنی: <span class="key">زر</span>، اور <span class="key">ملمع</span> (سونے کا پانی چڑھانا)</td></tr><tr><td>سراج</td><td>طلا کے معنی <span class="key">زر و سرخ</span></td></tr></tbody></table><p class="tip">💡 دونوں میں <span class="key">سونا (زر)</span> مشترک ہے؛ جیسے ملمع میں پتلی پرت چڑھتی ہے، ویسے ہی طلا کی پتلی پرت لگتی ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>اصولاً طلا دوا کی ایسی شکل ہے جو <span class="key">کسی ایک عضو کے لیے خاص نہیں</span>؛ جسم کے مختلف مقامات پر لگتی ہے۔</li><li>لیکن <span class="key">کثرت استعمال</span> کی وجہ سے عرف عام میں طلا اس دوا کو کہنے لگے جو <span class="key">عضو خاص</span> پر <span class="key">تقویت باہ</span> کے لیے لگائی جائے۔</li><li>اسی لیے قرابادین کی کتابوں میں "طلا" نام کے اکثر مرکبات کا محل استعمال <span class="key">اعضائے مخصوصہ</span> ہی ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء اور تیاری کی صورتیں</div><ul class="dots"><li>عام طور پر وہ ادویہ شامل کی جاتی ہیں جن کا <span class="key">ضماد (لیپ)</span> بنانا مشکل ہو۔</li><li>اکثر طلا <span class="key">آئل بیس (<bdi class="en" dir="ltr">Oil base</bdi>)</span> میں بنتے ہیں؛ ان کی <span class="key">پتلی پرت</span> مقام ماؤف پر لگائی جاتی ہے۔</li><li>بعض امراض میں <span class="key">مکو (مکوہ)</span> کا رس نچوڑ کر بھی بطور طلا لگاتے ہیں۔</li><li>کبھی طلا <span class="key">جامد</span> شکل میں بنتے ہیں؛ استعمال سے پہلے کسی مناسب <span class="key">روغن یا پانی</span> میں <span class="key">گھس کر</span> لگاتے ہیں۔</li></ul><div class="mgrid"><div class="mcell"><span class="big">آئل بیس</span><span class="sm">اکثر</span></div><div class="mcell"><span class="big">رس</span><span class="sm">مکو</span></div><div class="mcell"><span class="big">جامد</span><span class="sm">گھس کر</span></div></div></div></section>
+<section class="panel" role="tabpanel" id="surkh" aria-labelledby="t-surkh" hidden><div class="banner"><div class="big">🔴 طلائے سرخ</div><div class="small"><bdi class="en" dir="ltr">Tila-e-Surkh</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">شنگرف</span> اہم جزء ہے اور اس کی رنگت <span class="key">سرخ</span> ہوتی ہے؛ اسی مناسبت سے یہ نام رکھا گیا۔</p><ul class="dots"><li>اسے <span class="key">طلاء احمر</span> بھی کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">شنگرف (<bdi class="en" dir="ltr">Cinnabar</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">شنگرف</span><span class="chip">حب السلاطین</span></div></li><li><span class="nm">موم سفید</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li><li><span class="nm">سم الفار</span><span class="am"><bdi class="n" dir="ltr">1.5</bdi> گرام</span></li><li><span class="nm">مسکہ گاؤ (مکھن)</span><span class="am"><bdi class="n" dir="ltr">60</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">شنگرف، حب السلاطین اور سم الفار</span> کو باریک کوٹ پیس کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان لیں۔</li><li>پھر <span class="key">موم اور مسکہ (مکھن)</span> ملا کر آنچ پر پگھلائیں اور خوب ملائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>محرک اعصاب (<bdi class="en" dir="ltr">Nerves Stimulant</bdi>)</li><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li><li>مصلب قضیب (<bdi class="en" dir="ltr">Muscular Tonic for the genital organ</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "جگاؤ، طاقت دو، سخت کرو"</div><div class="chain"><span class="node">محرک اعصاب (اعصاب جگائے)</span><span class="arr">◄</span><span class="node">مقوی باہ (طاقت دے)</span><span class="arr">◄</span><span class="node">مصلب قضیب (سختی دے)</span></div><ul class="dots"><li>مواقع بھی اسی ترتیب سے: <span class="key">ضعف اعصاب ← ضعف قضیب ← استرخاء قضیب</span>۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ضعف اعصاب</li><li>ضعف قضیب</li><li>استرخاء قضیب</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">طلاء</span><br>قضیب پر طلاء کریں</div></div></section>
+<section class="panel" role="tabpanel" id="mulazziz" aria-labelledby="t-mulazziz" hidden><div class="banner"><div class="big">🍯 طلائے ملذذ</div><div class="small"><bdi class="en" dir="ltr">Tila-e-Mulazziz</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس کے استعمال سے مجامعت میں <span class="key">خاص لذت</span> حاصل ہوتی ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">کافور</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">کافور</span><span class="chip">عاقرقرحا</span><span class="chip">تنکار خام</span><span class="chip">شہد</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام <span class="key">خشک اجزاء</span> کو <span class="key">علیحدہ علیحدہ</span> کوٹ پیس کر کپڑے سے چھان لیں۔</li><li><span class="key">شہد</span> ڈال کر پیسٹ سا بنا لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ملذذ</li><li>ممسک (<bdi class="en" dir="ltr">Retentive, Avaricious</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "مسئلہ اور حل جوڑے میں"</div><div class="mgrid"><div class="mcell"><span class="big">کم لذتی</span><span class="sm">ملذذ</span></div><div class="mcell"><span class="big">سرعت انزال</span><span class="sm">ممسک</span></div></div><ul class="dots"><li><span class="key">کافور</span> ٹھنڈا اور سن کرنے والا ہے، اس لیے جلدی انزال روکے (ممسک)؛ <span class="key">عاقرقرحا</span> گرمی اور جھنجھناہٹ دے کر لذت بڑھائے (ملذذ)۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>کم لذتی</li><li>سرعت انزال</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">قضیب پر لگائیں</span><br>ایک گھنٹہ بعد کپڑے سے صاف کر کے مجامعت کی ہدایت کریں</div></div></section>
+<section class="panel" role="tabpanel" id="muhasa" aria-labelledby="t-muhasa" hidden><div class="banner"><div class="big">🌿 طلائے مہاسہ</div><div class="small"><bdi class="en" dir="ltr">Tila-e-Muhasa</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ طلاء <span class="key">مہاسہ</span> میں مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">برگ نیم</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">برگ نیم</span><span class="chip">پوست درخت سرس</span><span class="chip">بیخ سوسن</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو <span class="key">پانی میں پیس کر</span> لیپ سا تیار کریں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مصفی خون (<bdi class="en" dir="ltr">Blood Purifier</bdi>)</li><li>جالی (<bdi class="en" dir="ltr">Detergent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "اندر بھی صاف، باہر بھی صاف"</div><div class="mgrid"><div class="mcell"><span class="big">مصفی خون</span><span class="sm">اندر سے: <span class="key">نیم</span> خون صاف کرے</span></div><div class="mcell"><span class="big">جالی</span><span class="sm">باہر سے: جلد دھو کر صاف کرے (<bdi class="en" dir="ltr">Detergent</bdi> = صابن)</span></div></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>مہاسوں میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">طلاء</span><br>مہاسوں پر طلاء کریں</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
