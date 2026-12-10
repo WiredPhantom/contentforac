@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NOTES = ROOT / "Notes" / "Murakkabat"
-OUT = ROOT / "Murakkabat"
+OUT = ROOT / "Pages" / "Murakkabat"
 
 STOP = set("""
 اور کے کی کا کو سے میں ہے ہیں یہ وہ جو کہ پر بھی تو اس ان ایک کر کرکے کرتے کرتا کرتی کریں کرکے کیا کیے گیا گئی

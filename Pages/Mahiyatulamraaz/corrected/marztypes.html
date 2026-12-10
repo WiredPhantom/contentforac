@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اجناسِ امراض — مصحح نسخہ | ماہیت الامراض</title>
+  
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #5c4a8a;
+      --primary-light: #7b6ba8;
+      --primary-pale: #ede8f8;
+      --secondary: #3a6ea5;
+      --secondary-light: #5a8ec5;
+      --secondary-pale: #e6f0fb;
+      --accent: #c0674b;
+      --accent-pale: #fdf0ec;
+      --green: #3a7d5a;
+      --green-pale: #e8f5ee;
+      --yellow: #b8860b;
+      --yellow-pale: #fdf8e6;
+      --bg: #f9f7fe;
+      --card-bg: #ffffff;
+      --text: #2a2140;
+      --text-soft: #4a4060;
+      --text-muted: #7a6e90;
+      --border: #d8d0f0;
+      --border-light: #ece8f8;
+      --shadow: 0 2px 12px rgba(92,74,138,0.10);
+      --shadow-md: 0 4px 20px rgba(92,74,138,0.14);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Reader Symbols', serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 2.1;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #3b2d6b 0%, #5c4a8a 50%, #3a6ea5 100%);
+      color: #fff;
+      text-align: center;
+      padding: 18px 16px 14px;
+    }
+
+    .header-icon {
+      font-size: 1.7rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.7;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      margin-top: 2px;
+      line-height: 1.7;
+    }
+
+    /* MAIN WRAPPER */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 13px 30px;
+    }
+
+    /* SECTION CARDS */
+    .section-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-light);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .section-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.07rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.6;
+    }
+
+    .section-body {
+      padding: 15px 16px 16px;
+    }
+
+    /* PARAGRAPH TEXT */
+    .para {
+      font-size: 0.97rem;
+      color: var(--text-soft);
+      line-height: 2.2;
+      margin-bottom: 10px;
+    }
+
+    .para:last-child {
+      margin-bottom: 0;
+    }
+
+    /* HIGHLIGHT BOXES */
+    .highlight-box {
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      line-height: 2.1;
+      border-right: 4px solid;
+    }
+
+    .highlight-purple {
+      background: var(--primary-pale);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .highlight-blue {
+      background: var(--secondary-pale);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .highlight-red {
+      background: var(--accent-pale);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .highlight-green {
+      background: var(--green-pale);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .highlight-yellow {
+      background: var(--yellow-pale);
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* TREE DIAGRAM */
+    .tree-wrap {
+      background: #f4f1fc;
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    .tree-wrap pre {
+      font-family: 'Noto Nastaliq Urdu', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Reader Symbols', serif;
+      font-size: 0.82rem;
+      line-height: 2.0;
+      color: var(--text);
+      white-space: pre;
+      direction: rtl;
+    }
+
+    /* TYPE CARDS (for types/kinds grid) */
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .type-card {
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.88rem;
+      line-height: 1.9;
+      text-align: center;
+      border: 1.5px solid;
+    }
+
+    .type-card .type-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tc-purple {
+      background: var(--primary-pale);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tc-blue {
+      background: var(--secondary-pale);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .tc-green {
+      background: var(--green-pale);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .tc-red {
+      background: var(--accent-pale);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* NUMBERED LIST ITEMS */
+    .num-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    .num-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      line-height: 2.0;
+    }
+
+    .num-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .nb-purple { background: var(--primary); color: #fff; }
+    .nb-blue   { background: var(--secondary); color: #fff; }
+    .nb-green  { background: var(--green); color: #fff; }
+    .nb-red    { background: var(--accent); color: #fff; }
+    .nb-yellow { background: var(--yellow); color: #fff; }
+
+    .li-purple { background: var(--primary-pale); color: var(--text-soft); }
+    .li-blue   { background: var(--secondary-pale); color: var(--text-soft); }
+    .li-green  { background: var(--green-pale); color: var(--text-soft); }
+    .li-red    { background: var(--accent-pale); color: var(--text-soft); }
+    .li-yellow { background: var(--yellow-pale); color: var(--text-soft); }
+
+    /* SUB-SECTION DIVIDER */
+    .sub-divider {
+      height: 1.5px;
+      background: var(--border-light);
+      margin: 14px 0;
+      border-radius: 2px;
+    }
+
+    /* LABEL TAG */
+    .label-tag {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.9;
+    }
+
+    .lt-purple { background: var(--primary); color: #fff; }
+    .lt-blue   { background: var(--secondary); color: #fff; }
+    .lt-green  { background: var(--green); color: #fff; }
+    .lt-red    { background: var(--accent); color: #fff; }
+    .lt-yellow { background: var(--yellow); color: #fff; }
+
+    /* TERM ROW */
+    .term-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-light);
+      font-size: 0.92rem;
+      line-height: 2.0;
+    }
+
+    .term-row:last-child {
+      border-bottom: none;
+    }
+
+    .term-urdu {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .term-en {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .term-desc {
+      color: var(--text-soft);
+      flex: 1;
+    }
+
+    /* MEMORY TIP BOX */
+    .memory-tip {
+      background: linear-gradient(135deg, #fdf8e6, #fef3e2);
+      border: 1.5px solid #e8c84a;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+      line-height: 2.0;
+      color: #7a5c00;
+    }
+
+    .memory-tip .tip-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* SECTION COLORS */
+    .sh-purple .section-header { background: linear-gradient(135deg, #f3f0fc, #ede8f8); }
+    .sh-blue   .section-header { background: linear-gradient(135deg, #edf4fb, #e6f0fb); }
+    .sh-green  .section-header { background: linear-gradient(135deg, #ecf7f0, #e8f5ee); }
+    .sh-red    .section-header { background: linear-gradient(135deg, #fdf2ee, #fdf0ec); }
+    .sh-yellow .section-header { background: linear-gradient(135deg, #fefae8, #fdf8e6); }
+
+    /* INTRO CARD */
+    .intro-card {
+      background: linear-gradient(135deg, #3b2d6b, #5c4a8a);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      color: #fff;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .intro-card .intro-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.8;
+    }
+
+    .intro-card .intro-text {
+      font-size: 0.93rem;
+      line-height: 2.2;
+      opacity: 0.93;
+    }
+
+    /* TWO COLUMN */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .col-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      font-size: 0.88rem;
+      line-height: 2.0;
+    }
+
+    .col-box .col-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      font-family: 'Noto Nastaliq Urdu', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Reader Symbols', serif;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      body { font-size: 15px; }
+      .header h1 { font-size: 1.08rem; }
+      .types-grid, .two-col { grid-template-columns: 1fr; }
+      .container { padding: 12px 10px 24px; }
+      .section-title { font-size: 0.98rem; }
+      .para { font-size: 0.91rem; }
+      .num-list li { font-size: 0.87rem; }
+      .tree-wrap pre { font-size: 0.75rem; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      body { font-size: 16px; }
+      .types-grid { grid-template-columns: 1fr 1fr; }
+      .container { padding: 14px 14px 26px; }
+    }
+
+    /* ALPHABET LABELS */
+    .alpha-badge {
+      flex-shrink: 0;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .ab-purple { background: var(--primary-pale); color: var(--primary); border: 1.5px solid var(--primary); }
+    .ab-blue   { background: var(--secondary-pale); color: var(--secondary); border: 1.5px solid var(--secondary); }
+    .ab-green  { background: var(--green-pale); color: var(--green); border: 1.5px solid var(--green); }
+    .ab-red    { background: var(--accent-pale); color: var(--accent); border: 1.5px solid var(--accent); }
+
+    /* SUB CARD */
+    .sub-card {
+      border-radius: var(--radius-sm);
+      border: 1.5px solid;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .sub-card-header {
+      padding: 9px 13px 8px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .sub-card-body {
+      padding: 10px 13px 12px;
+      font-size: 0.9rem;
+      line-height: 2.1;
+    }
+
+    .sc-purple { border-color: var(--primary); }
+    .sc-purple .sub-card-header { background: var(--primary-pale); color: var(--primary); }
+    .sc-purple .sub-card-body { background: #faf8fe; color: var(--text-soft); }
+
+    .sc-blue { border-color: var(--secondary); }
+    .sc-blue .sub-card-header { background: var(--secondary-pale); color: var(--secondary); }
+    .sc-blue .sub-card-body { background: #f7fbff; color: var(--text-soft); }
+
+    .sc-green { border-color: var(--green); }
+    .sc-green .sub-card-header { background: var(--green-pale); color: var(--green); }
+    .sc-green .sub-card-body { background: #f7fcf9; color: var(--text-soft); }
+
+    .sc-red { border-color: var(--accent); }
+    .sc-red .sub-card-header { background: var(--accent-pale); color: var(--accent); }
+    .sc-red .sub-card-body { background: #fff9f7; color: var(--text-soft); }
+
+    .sc-yellow { border-color: var(--yellow); }
+    .sc-yellow .sub-card-header { background: var(--yellow-pale); color: var(--yellow); }
+    .sc-yellow .sub-card-body { background: #fffdf5; color: var(--text-soft); }
+
+    /* CONNECTING LINE */
+    .connect-line {
+      width: 2px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 auto 0 auto;
+      border-radius: 2px;
+    }
+
+    /* TERM LIST */
+    .term-list {
+      margin: 6px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .term-list li {
+      padding: 7px 10px;
+      font-size: 0.90rem;
+      line-height: 2.0;
+      border-bottom: 1px dashed var(--border-light);
+      color: var(--text-soft);
+    }
+
+    .term-list li:last-child {
+      border-bottom: none;
+    }
+
+    .tl-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-left: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+  </style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body class="ed-legacy">
+<div class="ed-nav"><nav aria-label="کتابی رہنمائی"><span class="mark" lang="en" dir="ltr">accela</span><a href="../index.html">فہرستِ ابواب</a><a href="../syllabus.html">نصابی نقشہ</a></nav></div><aside class="ed-legacy-intro"><strong>مصحح نسخہ · اجناسِ امراض</strong> — سوءِ مزاج، سوءِ ترکیب اور تفرقِ اتصال کی شاخیں اور مثالیں۔ کلاسیکی تعبیر اور جدید تشخیص میں فرق ملحوظ رہے۔ <a href="../theory/01-awram.html">ساتھ پڑھیں: اورام اور بثور</a>۔ <a href="../syllabus.html#t1">نصابی اہداف</a></aside>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-icon">🌿</span>
+  <h1>اجناسِ امراض</h1>
+  <p>ماہیت الامراض - آسان فہم و حفظ</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-title">🔬 مرض کیا ہے؟</div>
+    <div class="intro-text">
+      مرض صحت کی مخالف کیفیت کا نام ہے جس میں بدن کے افعال بگڑ جاتے ہیں۔
+    </div>
+  </div>
+
+  <!-- ===== SECTION 1: TYPES OF DISEASE ===== -->
+  <div class="section-card sh-purple">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <div>
+        <div id="read-572" class="section-title">مرض کی قسمیں</div>
+        <span class="section-subtitle">دو بنیادی اقسام</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="types-grid">
+        <div class="type-card tc-purple">
+          <span class="type-num">1</span>
+          مرضِ مفرد
+          <span style="display:block;font-size:0.78rem;opacity:0.8;">Simple Disease</span>
+        </div>
+        <div class="type-card tc-blue">
+          <span class="type-num">2</span>
+          مرضِ مرکب
+          <span style="display:block;font-size:0.78rem;opacity:0.8;">Compound Disease</span>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <div class="sub-card sc-purple">
+        <div class="sub-card-header">🔷 مرضِ مفرد (Simple Disease)</div>
+        <div class="sub-card-body">
+          وہ حالت جس میں سوءِ مزاج، سوءِ ترکیب اور تفرقِ اتصال میں سے صرف ایک حالت یا ایک قسم پائی جائے۔ یعنی کوئی ایک ہی خرابی ہو، ایک سے زیادہ نہ ہو۔
+          <div class="memory-tip" style="margin-top:8px;">
+            <div class="tip-title">💡 یاد رکھیں</div>
+            مفرد = سادہ = صرف ایک قسم کی خرابی
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card sc-blue" style="margin-top:10px;">
+        <div class="sub-card-header">🔶 مرضِ مرکب (Compound Disease)</div>
+        <div class="sub-card-body">
+          وہ مرض جس میں سوءِ مزاج، سوءِ ترکیب اور تفرقِ اتصال میں سے یا ان کی قسموں میں سے دو یا دو سے زیادہ قسمیں اس طرح جمع ہوں کہ مل کر ایک مرض بن جائیں اور ان کی تشخیص اور اصولِ علاج بھی ایک ہی ہو۔
+          <div class="highlight-blue" style="margin-top:8px; font-size:0.88rem;">
+            مثال: ورم (swelling) — کلاسیکی شرح میں مادہ، حجم یا شکل اور اجزا کے اتصال میں تبدیلی ایک اکائی بناتے ہیں۔
+          </div>
+          <div class="memory-tip">
+            <div class="tip-title">⚠️ غلط فہمی دور کریں</div>
+            کھانسی اور اسہال ساتھ ہونے سے خود بخود ایک مرضِ مرکب نہیں بنتا؛ یہ دو شکایتیں ہیں، ایک یا زیادہ علتیں ہو سکتی ہیں۔
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: TREE MAP ===== -->
+  <div class="section-card sh-green">
+    <div class="section-header">
+      <span class="section-icon">🗂️</span>
+      <div>
+        <div class="section-title">امراض کا نقشہ</div>
+        <span class="section-subtitle">آسان خاکہ برائے حفظ</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="types-grid" style="grid-template-columns:1fr;">
+        <div class="type-card tc-purple" style="text-align:right; padding:14px;">
+          <span style="font-size:1.05rem;">مرضِ مرکب → مثلاً: ورم، بثور</span>
+        </div>
+        <div class="type-card tc-blue" style="text-align:right; padding:14px;">
+          <span style="font-size:1.05rem;">مرضِ مفرد → 3 اقسام: سوءِ مزاج ، سوءِ ترکیب ، تفرقِ اتصال</span>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <div class="two-col">
+        <div class="col-box" style="background:var(--primary-pale); border:1.5px solid var(--primary);">
+          <span class="col-title" style="color:var(--primary);">سوءِ مزاج</span>
+          <span style="color:var(--text-soft); font-size:0.85rem;">8 سادہ + 8 مادی = 16 قسمیں</span>
+        </div>
+        <div class="col-box" style="background:var(--secondary-pale); border:1.5px solid var(--secondary);">
+          <span class="col-title" style="color:var(--secondary);">سوءِ ترکیب</span>
+          <span style="color:var(--text-soft); font-size:0.85rem;">4 قسمیں: خلقت، مقدار، عدد، وضع</span>
+        </div>
+        <div class="col-box" style="background:var(--green-pale); border:1.5px solid var(--green); grid-column: 1 / -1;">
+          <span class="col-title" style="color:var(--green);">تفرقِ اتصال</span>
+          <span style="color:var(--text-soft); font-size:0.85rem;">جلد، گوشت، ہڈی، اعصاب، عضلہ، شرائین، اغشیہ، عضوِ مرکب</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: مرض مفرد کی اقسام ===== -->
+  <div class="section-card sh-purple">
+    <div class="section-header">
+      <span class="section-icon">🧩</span>
+      <div>
+        <div id="read-662" class="section-title">مرضِ مفرد کی تین اقسام</div>
+        <span class="section-subtitle">Simple Disease – 3 Types</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <ul class="num-list">
+        <li class="li-purple">
+          <span class="num-badge nb-purple">1</span>
+          <div>سوءِ مزاج (Dyscrasia / Abnormal Temperament) — مزاج کا بگڑ جانا</div>
+        </li>
+        <li class="li-blue">
+          <span class="num-badge nb-blue">2</span>
+          <div>سوءِ ترکیب (Structural Disorder) — اعضاء کی ساخت میں بگاڑ</div>
+        </li>
+        <li class="li-green">
+          <span class="num-badge nb-green">3</span>
+          <div>تفرقِ اتصال (Loss of Continuity) — اعضاء کا الگ الگ ہو جانا</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: سوءِ مزاج ===== -->
+  <div class="section-card sh-purple">
+    <div class="section-header">
+      <span class="section-icon">🌡️</span>
+      <div>
+        <div class="section-title">1. سوءِ مزاج (Dyscrasia)</div>
+        <span class="section-subtitle">Abnormal Temperament — مزاج کا بگاڑ</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="para">
+        سوءِ مزاج کا مطلب ہے مزاج کا اعتدال سے ہٹ جانا۔ یہ پہلے اعضاءِ مفردہ (Simple Organs) میں ہوتا ہے، پھر اعضاءِ مرکبہ (Compound Organs) میں پھیل جاتا ہے۔
+      </div>
+
+      <div class="types-grid" style="margin-bottom:12px;">
+        <div class="type-card tc-purple">
+          <span class="type-num">1</span>
+          سوءِ مزاج سادہ
+          <span style="display:block;font-size:0.78rem;opacity:0.8;">Simple Dyscrasia</span>
+        </div>
+        <div class="type-card tc-red">
+          <span class="type-num">2</span>
+          سوءِ مزاج مادی
+          <span style="display:block;font-size:0.78rem;opacity:0.8;">Material Dyscrasia</span>
+        </div>
+      </div>
+
+      <!-- سادہ -->
+      <div class="sub-card sc-purple">
+        <div class="sub-card-header">الف: سوءِ مزاج سادہ (Simple Dyscrasia) — 8 قسمیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">اس میں صرف گرمی، سردی، خشکی یا تری میں سے ایک یا دو کیفیات اعتدال سے بڑھ جاتی ہیں — کوئی مادہ شامل نہیں ہوتا۔</div>
+          <ul class="num-list">
+            <li class="li-red">
+              <span class="num-badge nb-red">1</span>
+              <div>سوءِ مزاج حار سادہ (Simple Hot Dyscrasia) — گرمی کا اعتدال سے بڑھ جانا</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">2</span>
+              <div>سوءِ مزاج بارد سادہ (Simple Cold Dyscrasia) — برودت کا اعتدال سے بڑھ جانا</div>
+            </li>
+            <li class="li-yellow">
+              <span class="num-badge nb-yellow">3</span>
+              <div>سوءِ مزاج رطب سادہ (Simple Moist Dyscrasia) — رطوبت کا اعتدال سے بڑھ جانا</div>
+            </li>
+            <li class="li-purple">
+              <span class="num-badge nb-purple">4</span>
+              <div>سوءِ مزاج یابس سادہ (Simple Dry Dyscrasia) — خشکی کا اعتدال سے بڑھ جانا</div>
+            </li>
+            <li class="li-red">
+              <span class="num-badge nb-red">5</span>
+              <div>سوءِ مزاج حار رطب سادہ (Simple Hot &amp; Moist Dyscrasia) — گرمی اور تری کا بڑھنا</div>
+            </li>
+            <li class="li-red">
+              <span class="num-badge nb-red">6</span>
+              <div>سوءِ مزاج حار یابس سادہ (Simple Hot &amp; Dry Dyscrasia) — گرمی اور خشکی کا بڑھنا</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">7</span>
+              <div>سوءِ مزاج بارد رطب سادہ (Simple Cold &amp; Moist Dyscrasia) — سردی اور تری کا بڑھنا</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">8</span>
+              <div>سوءِ مزاج بارد یابس سادہ (Simple Cold &amp; Dry Dyscrasia) — سردی اور خشکی کا بڑھنا</div>
+            </li>
+          </ul>
+          <div class="memory-tip">
+            <div class="tip-title">💡 یاد رکھنے کا طریقہ</div>
+            پہلے 4 اکیلے (حار، بارد، رطب، یابس) — پھر 4 ملے جلے (حار+رطب، حار+یابس، بارد+رطب، بارد+یابس)
+          </div>
+        </div>
+      </div>
+
+      <!-- مادی -->
+      <div class="sub-card sc-red" style="margin-top:12px;">
+        <div class="sub-card-header">ب: سوءِ مزاج مادی (Material Dyscrasia) — 8 قسمیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">اس میں سوءِ مزاج کے ساتھ کوئی نہ کوئی مادہ (Morbid Matter / Humor) بھی شامل ہو جاتا ہے۔ باقی قسمیں بالکل سادہ جیسی ہیں، فرق صرف اتنا کہ یہاں مادہ موجود ہے۔</div>
+          <ul class="num-list">
+            <li class="li-red">
+              <span class="num-badge nb-red">1</span>
+              <div>سوءِ مزاج حار مادی (Material Hot Dyscrasia)</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">2</span>
+              <div>سوءِ مزاج بارد مادی (Material Cold Dyscrasia)</div>
+            </li>
+            <li class="li-yellow">
+              <span class="num-badge nb-yellow">3</span>
+              <div>سوءِ مزاج یابس مادی (Material Dry Dyscrasia)</div>
+            </li>
+            <li class="li-purple">
+              <span class="num-badge nb-purple">4</span>
+              <div>سوءِ مزاج رطب مادی (Material Moist Dyscrasia)</div>
+            </li>
+            <li class="li-red">
+              <span class="num-badge nb-red">5</span>
+              <div>سوءِ مزاج حار رطب مادی (Material Hot &amp; Moist Dyscrasia)</div>
+            </li>
+            <li class="li-red">
+              <span class="num-badge nb-red">6</span>
+              <div>سوءِ مزاج حار یابس مادی (Material Hot &amp; Dry Dyscrasia)</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">7</span>
+              <div>سوءِ مزاج بارد رطب مادی (Material Cold &amp; Moist Dyscrasia)</div>
+            </li>
+            <li class="li-blue">
+              <span class="num-badge nb-blue">8</span>
+              <div>سوءِ مزاج بارد یابس مادی (Material Cold &amp; Dry Dyscrasia)</div>
+            </li>
+          </ul>
+          <div class="memory-tip">
+            <div class="tip-title">💡 سادہ بمقابلہ مادی</div>
+            سادہ = صرف کیفیت بگڑی | مادی = کیفیت بگڑی + مادہ بھی آ گیا
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: سوءِ ترکیب ===== -->
+  <div class="section-card sh-blue">
+    <div class="section-header">
+      <span class="section-icon">🏗️</span>
+      <div>
+        <div class="section-title">2. سوءِ ترکیب (Structural Disorder)</div>
+        <span class="section-subtitle">Morphological Disorder — ساخت میں بگاڑ — 4 قسمیں</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="para">اعضاء کی ترکیب و ساخت میں بگاڑ کا ہونا سوءِ ترکیب کہلاتا ہے۔ اس کی 4 قسمیں ہیں۔</div>
+
+      <div class="types-grid">
+        <div class="type-card tc-purple">
+          <span class="type-num">1</span>مرضِ خلقت<span style="display:block;font-size:0.75rem;opacity:0.8;">Malformation</span>
+        </div>
+        <div class="type-card tc-blue">
+          <span class="type-num">2</span>مرضِ مقدار<span style="display:block;font-size:0.75rem;opacity:0.8;">Size/Volume</span>
+        </div>
+        <div class="type-card tc-green">
+          <span class="type-num">3</span>مرضِ عدد<span style="display:block;font-size:0.75rem;opacity:0.8;">Number</span>
+        </div>
+        <div class="type-card tc-red">
+          <span class="type-num">4</span>مرضِ وضع<span style="display:block;font-size:0.75rem;opacity:0.8;">Position</span>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <!-- مرض خلقت -->
+      <div class="sub-card sc-purple">
+        <div class="sub-card-header">1. مرضِ خلقت (Morphological Malformation) — 4 قسمیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">اس میں عضو کی شکل، سطح، راستے یا تجاویف میں کوئی نقص آ جاتا ہے۔</div>
+
+          <!-- شکل -->
+          <div class="sub-card sc-purple" style="margin-bottom:10px;">
+            <div class="sub-card-header" style="font-size:0.88rem;">الف: مرضِ شکل (Disorder of Shape)</div>
+            <div class="sub-card-body">
+              عضو کی شکل بگڑ جائے جس سے اس کے افعال میں خلل ہو۔
+              <div class="highlight-purple" style="margin-top:7px; font-size:0.86rem;">مثال: سیدھے عضو کا ٹیڑھا ہونا، گول عضو کا چپٹا ہو جانا</div>
+            </div>
+          </div>
+
+          <!-- مجاری -->
+          <div class="sub-card sc-blue" style="margin-bottom:10px;">
+            <div class="sub-card-header" style="font-size:0.88rem;">ب: مرضِ مجاری (Disorder of Ducts / Passages) — 3 صورتیں</div>
+            <div class="sub-card-body">
+              عضو کی نالیاں (مجاری / Passages) خراب ہو جائیں۔
+              <ul class="num-list" style="margin-top:8px;">
+                <li class="li-red">
+                  <span class="num-badge nb-red">1</span>
+                  <div>مجاری کا زیادہ پھیل جانا — مثلاً دوالی (Varicose Veins) میں پنڈلی کی وریدیں پھیل جاتی ہیں</div>
+                </li>
+                <li class="li-yellow">
+                  <span class="num-badge nb-yellow">2</span>
+                  <div>مجاری کا تنگ ہو جانا — مثلاً دمہ (Asthma) میں سانس کی نالیاں تنگ</div>
+                </li>
+                <li class="li-purple">
+                  <span class="num-badge nb-purple">3</span>
+                  <div>مجریٰ بند ہو جائے: مثلاً مشترک صفراوی نالی کی رکاوٹ سے یرقان ہو سکتا ہے؛ ہر یرقان سدے سے نہیں ہوتا۔ پتھری حالب کی ایک دوسری مثال ہے۔</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- اوعیہ -->
+          <div class="sub-card sc-green" style="margin-bottom:10px;">
+            <div class="sub-card-header" style="font-size:0.88rem;">ج: مرضِ اوعیہ / امراضِ تجاویف (Disorder of Cavities) — 4 شکلیں</div>
+            <div class="sub-card-body">
+              عضو کے کسی جوف (Cavity) میں بگاڑ۔
+              <ul class="num-list" style="margin-top:8px;">
+                <li class="li-blue">
+                  <span class="num-badge nb-blue">1</span>
+                  <div>جوف بڑا اور کشادہ ہو جائے — مثلاً خصیوں کی تھیلی کا کشادہ ہونا</div>
+                </li>
+                <li class="li-purple">
+                  <span class="num-badge nb-purple">2</span>
+                  <div>جوف چھوٹا اور تنگ ہو جائے — مثلاً معدہ کا چھوٹا ہونا</div>
+                </li>
+                <li class="li-red">
+                  <span class="num-badge nb-red">3</span>
+                  <div>جوف کسی مادے سے بھر جائے۔ اسے دہانے کی بندش سے الگ رکھیں: پروسٹیٹ کے بڑھنے سے مثانے کی خارجی راہ تنگ ہو سکتی ہے، خود مثانے کا جوف بند نہیں ہوتا۔</div>
+                </li>
+                <li class="li-yellow">
+                  <span class="num-badge nb-yellow">4</span>
+                  <div>جوف کا غیر معمولی طور پر خالی ہونا۔ قلب کا خوشی سے خون سے خالی ہو جانا قدیم تمثیل ہے، جدید قلبی فعلیات کی وضاحت نہیں۔</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- صفائح -->
+          <div class="sub-card sc-red">
+            <div class="sub-card-header" style="font-size:0.88rem;">د: امراضِ صفائح / امراضِ سطوح (Disorders of Surfaces) — 2 صورتیں</div>
+            <div class="sub-card-body">
+              عضو کی سطح میں خرابی۔
+              <ul class="num-list" style="margin-top:8px;">
+                <li class="li-purple">
+                  <span class="num-badge nb-purple">1</span>
+                  <div>جو سطح کھردری ہونی چاہیے وہ چکنی ہو جائے — مثلاً معدہ و آنتوں کی اندرونی شکنیں غائب ہو کر چکنی ہو جائیں</div>
+                </li>
+                <li class="li-red">
+                  <span class="num-badge nb-red">2</span>
+                  <div>جو سطح چکنی ہونی چاہیے وہ کھردری ہو جائے — مثلاً قصبۃ الریہ (Trachea / Windpipe) کی اندرونی سطح کا کھردرا ہونا</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <!-- مرض مقدار -->
+      <div class="sub-card sc-blue">
+        <div class="sub-card-header">2. مرضِ مقدار (Disorder of Size / Volume) — 2 صورتیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">اعضاء کی مقدار میں خلل واقع ہو جانا۔</div>
+
+          <div class="two-col">
+            <div class="col-box" style="background:var(--primary-pale); border:1.5px solid var(--primary);">
+              <span class="col-title" style="color:var(--primary);">جنسِ زیادت — حجم بڑھنا</span>
+              <div style="color:var(--text-soft); font-size:0.87rem; line-height:1.9;">
+                عضو طبیعی تناسب سے بڑھ جائے۔
+                <div style="margin-top:5px;">▪ پورے بدن میں — فربہی (Obesity)</div>
+                <div>▪ ایک عضو میں — عظمِ کبد۔ یہ بڑی جسامت کی خبر ہے، خلیاتی hypertrophy کا ثبوت نہیں۔</div>
+              </div>
+            </div>
+            <div class="col-box" style="background:var(--accent-pale); border:1.5px solid var(--accent);">
+              <span class="col-title" style="color:var(--accent);">جنسِ نقصان — حجم گھٹنا</span>
+              <div style="color:var(--text-soft); font-size:0.87rem; line-height:1.9;">
+                عضو طبیعی تناسب سے کم ہو جائے۔
+                <div style="margin-top:5px;">▪ پورے بدن میں — جسم کا دبلا ہونا (Emaciation)</div>
+                <div>▪ ایک عضو میں — طویل بے حرکتی سے عضلے کا دبلا ہونا۔ تلیّف اور ضمور مترادف نہیں۔</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <!-- مرض عدد -->
+      <div class="sub-card sc-green">
+        <div class="sub-card-header">3. امراضِ عدد (Disorder of Number) — 2 قسمیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">عضو کی تعداد میں خرابی لاحق ہو جائے۔</div>
+
+          <!-- زیادتی -->
+          <div class="highlight-green" style="margin-bottom:8px;">
+            زیادتیِ عدد (Increased Number) — 2 شکلیں:
+          </div>
+          <ul class="num-list">
+            <li class="li-green">
+              <span class="alpha-badge ab-green">الف</span>
+              <div>طبعی زیادتی: طبعی اعضاء کی تعداد زیادہ ہو — مثلاً انگلیوں کا 5 کی بجائے 6 ہونا (Polydactyly)</div>
+            </li>
+            <li class="li-green">
+              <span class="alpha-badge ab-green">ب</span>
+              <div>غیر طبعی زیادتی: ایسی چیز بڑھ جائے جو پہلے سے موجود نہ تھی — مثلاً پتھری (Calculus)، آنتوں میں کیڑے (Intestinal Worms)</div>
+            </li>
+          </ul>
+
+          <!-- کمی -->
+          <div class="highlight-red" style="margin-bottom:8px; margin-top:10px;">
+            کمیِ عدد (Decreased Number) — 2 شکلیں:
+          </div>
+          <ul class="num-list">
+            <li class="li-red">
+              <span class="alpha-badge ab-red">الف</span>
+              <div>طبعی کمی: پیدائشی طور پر کمی — مثلاً 5 کی جگہ 4 انگلیاں (Oligodactyly)</div>
+            </li>
+            <li class="li-red">
+              <span class="alpha-badge ab-red">ب</span>
+              <div>غیر طبعی کمی: پیدائش کے بعد کمی — مثلاً ہاتھ کا کٹ جانا (Amputation)</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-divider"></div>
+
+      <!-- مرض وضع -->
+      <div class="sub-card sc-red">
+        <div class="sub-card-header">4. مرضِ وضع (Disorder of Position / Relation) — 2 صورتیں</div>
+        <div class="sub-card-body">
+          <div class="para" style="font-size:0.88rem;">عضو کا مقام یا آس پاس کے اعضاء سے تعلق میں فرق آ جائے۔</div>
+
+          <!-- موضع -->
+          <div class="highlight-red" style="margin-bottom:8px;">
+            موضع (Displacement / Location) — 4 شکلیں:
+          </div>
+          <ul class="num-list">
+            <li class="li-purple">
+              <span class="alpha-badge ab-purple">الف</span>
+              <div>عضو مقام سے مکمل ہٹ جائے — مثلاً خلع (Dislocation): بازو کا کندھے سے ہٹنا</div>
+            </li>
+            <li class="li-blue">
+              <span class="alpha-badge ab-blue">ب</span>
+              <div>عضو مکمل نہ ہٹے، کچھ حصہ ہٹے — مثلاً فتق الامعاء (Intestinal Hernia) میں آنت کا کچھ حصہ ہٹنا</div>
+            </li>
+            <li class="li-green">
+              <span class="alpha-badge ab-green">ج</span>
+              <div>عضو اپنی جگہ غیر طبعی حرکت کرے — مثلاً رعشہ (Tremor)</div>
+            </li>
+            <li class="li-red">
+              <span class="alpha-badge ab-red">د</span>
+              <div>عضو اپنی جگہ جم جائے، حرکت نہ کر سکے — مثلاً تحجر مفاصل (Ankylosis)</div>
+            </li>
+          </ul>
+
+          <!-- مشارکت -->
+          <div class="highlight-purple" style="margin-bottom:8px; margin-top:10px;">
+            مشارکت (Relational Position) — 2 شکلیں:
+          </div>
+          <ul class="num-list">
+            <li class="li-purple">
+              <span class="alpha-badge ab-purple">الف</span>
+              <div>عضو قریبی اعضاء سے دور ہو جائے اور قریب نہ آ سکے — مثلاً انگلی کا دوسری انگلی کی طرف حرکت نہ کر سکنا</div>
+            </li>
+            <li class="li-blue">
+              <span class="alpha-badge ab-blue">ب</span>
+              <div>عضو قریبی عضو کے پاس آ جائے اور دور نہ ہو سکے — مثلاً استرخاء الجفن (Ptosis) یعنی پپوٹے کا ڈھیلا ہو جانا</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: تفرقِ اتصال ===== -->
+  <div class="section-card sh-green">
+    <div class="section-header">
+      <span class="section-icon">🩹</span>
+      <div>
+        <div class="section-title">3. تفرقِ اتصال (Loss of Continuity)</div>
+        <span class="section-subtitle">اعضاء کی ساخت الگ الگ ہو جانا</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="para">
+        یہ وہ امراض ہیں جن میں اعضاء کی ساخت الگ الگ ہو جاتی ہے اور اتصال باقی نہیں رہتا۔ ان کے نام مقام، ہیئت، مدت اور کم یا زیادہ ہونے کے لحاظ سے مختلف ہیں۔
+      </div>
+
+      <!-- 1: جلد -->
+      <div class="sub-card sc-green">
+        <div class="sub-card-header">1. جلد کا تفرقِ اتصال — 2 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--green);"></span>
+            <span class="term-urdu">خدش</span>
+            <span class="term-en">(Abrasion)</span>
+            <span class="term-desc">— لکیر کی طرح باریک تفرق، جیسے خراش</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">سحج</span>
+            <span class="term-en">(Excoriation)</span>
+            <span class="term-desc">— زیادہ حصہ چھل جائے، پھیلا ہوا چوڑا تفرق</span>
+          </div>
+          <div class="memory-tip">
+            <div class="tip-title">💡 فرق</div>
+            باریک = خدش | چوڑا = سحج
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: گوشت -->
+      <div class="sub-card sc-blue" style="margin-top:10px;">
+        <div class="sub-card-header">2. گوشت کا تفرقِ اتصال — 2 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">جراحت</span>
+            <span class="term-en">(Wound)</span>
+            <span class="term-desc">— گوشت میں تفرقِ اتصال (زخم)</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">قرحہ</span>
+            <span class="term-en">(Ulcer)</span>
+            <span class="term-desc">— بافت کی سطح پر دیرپا زخم یا نقص؛ قدیم بیان میں جراحت کے بگڑنے کی مثال ہے، پیپ ہر قرحے کی شرط نہیں۔</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3: ہڈی و غضروف -->
+      <div class="sub-card sc-purple" style="margin-top:10px;">
+        <div class="sub-card-header">3. ہڈی و غضروف کا تفرقِ اتصال — 4 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--primary);"></span>
+            <span class="term-urdu">کسر</span>
+            <span class="term-en">(Fracture)</span>
+            <span class="term-desc">— چوڑائی میں ہو، 2 یا چند بڑے حصے</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">مفتت</span>
+            <span class="term-en">(Comminuted Fracture)</span>
+            <span class="term-desc">— کئی چھوٹے ٹکڑے، ریزہ ریزہ</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">صدع</span>
+            <span class="term-en">(Fissure Fracture)</span>
+            <span class="term-desc">— لمبائی میں تفرق (چیرنا)</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--green);"></span>
+            <span class="term-urdu">ریح الشوکہ</span>
+            <span class="term-en">(Caries / Spina Ventosa)</span>
+            <span class="term-desc">— اندرونی سبب سے تفرق، بیرونی چوٹ نہیں</span>
+          </div>
+          <div class="memory-tip">
+            <div class="tip-title">💡 یاد رکھیں</div>
+            بڑے ٹکڑے=کسر | چھوٹے ٹکڑے=مفتت | لمبائی میں=صدع | اندرونی سبب=ریح الشوکہ
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: اعصاب -->
+      <div class="sub-card sc-red" style="margin-top:10px;">
+        <div class="sub-card-header">4. اعصاب کا تفرقِ اتصال — 3 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">بتر</span>
+            <span class="term-en">(Transection)</span>
+            <span class="term-desc">— عرض میں تفرق (کاٹنا)</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--primary);"></span>
+            <span class="term-urdu">شق</span>
+            <span class="term-en">(Laceration)</span>
+            <span class="term-desc">— اعصاب میں طولی مگر کم گہرا شگاف</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">شدخ</span>
+            <span class="term-en">(Severe Tear)</span>
+            <span class="term-desc">— اعصاب میں طولی اور گہرا شگاف</span>
+          </div>
+          <div class="memory-tip">
+            <div class="tip-title">💡 یاد رکھیں</div>
+            عرض میں: بتر؛ طول میں کم گہرا: شق؛ طول میں زیادہ گہرا: شدخ۔ فرق گہرائی کا ہے۔
+          </div>
+        </div>
+      </div>
+
+      <!-- 5: عضلہ -->
+      <div class="sub-card sc-yellow" style="margin-top:10px;">
+        <div class="sub-card-header">5. عضلہ کا تفرقِ اتصال — 5 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--yellow);"></span>
+            <span class="term-urdu">ہتک</span>
+            <span class="term-en">(Tendon Rupture)</span>
+            <span class="term-desc">— عضلہ کے سرے پر تفرق</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--primary);"></span>
+            <span class="term-urdu">حز</span>
+            <span class="term-en">(Cut)</span>
+            <span class="term-desc">— عضلہ کی چوڑائی میں تفرق</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">فدغ</span>
+            <span class="term-en">(Deep Tear)</span>
+            <span class="term-desc">— لمبائی میں، تعداد کم، گہرائی زیادہ</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">رض</span>
+            <span class="term-en">(Bruise/Contusion)</span>
+            <span class="term-desc">— تعداد زیادہ، پھیلا ہوا (کچل جانا)</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--green);"></span>
+            <span class="term-urdu">فسخ</span>
+            <span class="term-en">(Rupture)</span>
+            <span class="term-desc">— وسیع پھٹاؤ (توڑنا)</span>
+          </div>
+          <div class="memory-tip">
+            <div class="tip-title">💡 یاد رکھیں</div>
+            سرے پر=ہتک | چوڑائی=حز | لمبائی گہری=فدغ | پھیلا=رض | وسیع=فسخ
+          </div>
+        </div>
+      </div>
+
+      <!-- 6: شرائین و ورید -->
+      <div class="sub-card sc-purple" style="margin-top:10px;">
+        <div class="sub-card-header">6. شرائین (Arteries) اور ورید (Veins) کا تفرقِ اتصال — 6 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--primary);"></span>
+            <span class="term-urdu">ام الدم</span>
+            <span class="term-en">(Classical vascular swelling)</span>
+            <span class="term-desc">— قدیم بیان میں شریان کی دیوار کی مقامی خرابی سے خون کا تھیلی نما ابھار۔ ہر شریانی شگاف جدید aneurysm نہیں۔</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">انفجار</span>
+            <span class="term-en">(Rupture)</span>
+            <span class="term-desc">— رگ پھٹنے کا عمومی وصف؛ صرف ورید تک محدود سمجھنا درست نہیں۔</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">قطع</span>
+            <span class="term-en">(Cut)</span>
+            <span class="term-desc">— عرض میں کاٹنا</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--green);"></span>
+            <span class="term-urdu">فصل</span>
+            <span class="term-en">(Transection)</span>
+            <span class="term-desc">— عرض میں جدا کرنا</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--yellow);"></span>
+            <span class="term-urdu">صدع</span>
+            <span class="term-en">(Longitudinal Tear)</span>
+            <span class="term-desc">— طول میں پھاڑنا</span>
+          </div>
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--accent);"></span>
+            <span class="term-urdu">بثق</span>
+            <span class="term-en">(Perforation)</span>
+            <span class="term-desc">— رگوں کے منہ کھل جائیں (چھید)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7: اغشیہ -->
+      <div class="sub-card sc-blue" style="margin-top:10px;">
+        <div class="sub-card-header">7. اغشیہ (Membranes) و حجابات (Septa) کا تفرقِ اتصال — 1 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--secondary);"></span>
+            <span class="term-urdu">فتق</span>
+            <span class="term-en">(Breach in a membrane)</span>
+            <span class="term-desc">— جھلیوں یا پردوں کا پھٹ جانا</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8: عضو مرکب -->
+      <div class="sub-card sc-green" style="margin-top:10px;">
+        <div class="sub-card-header">8. عضوِ مرکب کا تفرقِ اتصال — 1 نام</div>
+        <div class="sub-card-body">
+          <div class="term-row">
+            <span class="tl-dot" style="background:var(--green);"></span>
+            <span class="term-urdu">خلع</span>
+            <span class="term-en">(Dislocation)</span>
+            <span class="term-desc">— عضوِ مرکب کے دو اجزاء کے درمیان تفرق، ایک جز دوسرے سے الگ ہو جائے (جوڑ اکھڑنا)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK REFERENCE CARD ===== -->
+  <div class="section-card sh-yellow">
+    <div class="section-header">
+      <span class="section-icon">📝</span>
+      <div>
+        <div class="section-title">حفظ کا جدول (Quick Reference)</div>
+        <span class="section-subtitle">ایک نظر میں سب کچھ</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="highlight-yellow" style="margin-bottom:10px;">
+        مرضِ مفرد: سوءِ مزاج، سوءِ ترکیب یا تفرقِ اتصال میں سے ایک نوع۔ جمع ہو کر ایک نئی مرضی اکائی بنے تو مرکب۔
+      </div>
+
+      <div class="sub-card sc-purple" style="margin-bottom:10px;">
+        <div class="sub-card-header">سوءِ مزاج کی گنتی</div>
+        <div class="sub-card-body" style="font-size:0.88rem; line-height:2.0;">
+          سادہ 8 + مادی 8 = مجموعی 16 قسمیں
+          <div style="margin-top:6px; color:var(--text-muted); font-size:0.83rem;">
+            چار اکیلی + چار جفت کیفیات = آٹھ؛ سادہ آٹھ اور مادی آٹھ، کل سولہ۔
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card sc-blue" style="margin-bottom:10px;">
+        <div class="sub-card-header">سوءِ ترکیب کی گنتی</div>
+        <div class="sub-card-body" style="font-size:0.88rem; line-height:2.0;">
+          سوءِ ترکیب کی چار بڑی جنسیں: خلقت، مقدار، عدد، وضع۔ ذیلی شاخوں کے درجے الگ ہیں؛ ان کا ایک مجموعی عدد نہ بنائیں۔
+          <div style="margin-top:6px; color:var(--text-muted); font-size:0.83rem;">
+            ▪ خلقت: شکل+مجاری(3)+اوعیہ(4)+صفائح(2)
+          </div>
+          <div style="color:var(--text-muted); font-size:0.83rem;">
+            ▪ وضع: موضع(4) + مشارکت(2)
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-card sc-green">
+        <div class="sub-card-header">تفرقِ اتصال کی گنتی بلحاظِ مقام</div>
+        <div class="sub-card-body" style="font-size:0.88rem; line-height:2.0;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <div style="background:var(--green-pale); padding:6px 8px; border-radius:6px; color:var(--green);">جلد — 2 (خدش، سحج)</div>
+            <div style="background:var(--secondary-pale); padding:6px 8px; border-radius:6px; color:var(--secondary);">گوشت — 2 (جراحت، قرحہ)</div>
+            <div style="background:var(--primary-pale); padding:6px 8px; border-radius:6px; color:var(--primary);">ہڈی — 4 (کسر، مفتت، صدع، ریح الشوکہ)</div>
+            <div style="background:var(--accent-pale); padding:6px 8px; border-radius:6px; color:var(--accent);">اعصاب — 3 (بتر، شق، شدخ)</div>
+            <div style="background:var(--yellow-pale); padding:6px 8px; border-radius:6px; color:var(--yellow);">عضلہ — 5 (ہتک، حز، فدغ، رض، فسخ)</div>
+            <div style="background:var(--primary-pale); padding:6px 8px; border-radius:6px; color:var(--primary);">رگیں — 6 (ام الدم، انفجار، قطع، فصل، صدع، بثق)</div>
+            <div style="background:var(--secondary-pale); padding:6px 8px; border-radius:6px; color:var(--secondary);">اغشیہ — 1 (فتق)</div>
+            <div style="background:var(--green-pale); padding:6px 8px; border-radius:6px; color:var(--green);">عضوِ مرکب — 1 (خلع)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© <span id="year"></span> Accela. All rights reserved</p>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<aside class="ed-guide"><h2>مربوط مطالعہ</h2><p>حز عرضی قطع کا ایک مستند نسخۂ متن میں ضبط ہے۔ اعصاب کی طولی چوٹ کو سطحی و عمیق میں فرق کرتے ہوئے پڑھیں۔ ورم و بثور کی مکمل درجہ بندی تکمیلی سبق میں ہے۔</p><p>ساتھ پڑھیں: <a href="../theory/01-awram.html">اورام اور بثور</a>؛ <a href="../theory/02-relations.html">سوءِ مجاورت اور غیر طبعی حرکت</a>۔</p><p>القانون فی الطب (عربی): <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.ALCorpus00024-ara1#L3079-L3086">دہلی <bdi class="code" dir="ltr">3079–3086</bdi></a>؛ <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.Shamela0010706-ara1.completed#L3069-L3076">شاملہ <bdi class="code" dir="ltr">3069–3076</bdi></a>؛ <a href="https://github.com/OpenITI/0450AH/blob/8b80029191e1b7a8809d812ec6186df862e18217/data/0428IbnSina/0428IbnSina.QanunFiTibb/0428IbnSina.QanunFiTibb.ALCorpus00024-ara1#L3097-L3107">دہلی <bdi class="code" dir="ltr">3097–3107</bdi></a>۔ <a href="../../../Archive/Mahiyatulamraaz-old/marztypes.html">غیر تبدیل شدہ اصل باب</a>۔</p></aside>
+<div class="ed-tail"><nav aria-label="مطالعے کی ترتیب"><a href="../corrected/halat.html">پچھلا باب: صحت، مرض اور حالتِ ثالثہ</a> <a href="../corrected/auqatmarz.html">اگلا باب: اوقات، تسمیہ اور دیگر تقسیمات</a> <a href="../index.html">مکمل فہرست</a></nav></div>
+</body>
+</html>
