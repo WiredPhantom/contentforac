@@ -2,8 +2,27 @@
 """Build the Murakkabat study pages.
 
 Each source file in scripts/murakkabat_html/src/<term>/<name>.txt is written in a
-tiny line-based format (see README.md next to this script) and is rendered into
+tiny line-based format (described below) and is rendered into
 one self-contained page: Murakkabat/<term>/<name>.html (HTML + CSS + JS inline).
+
+Files are named after the NCISM II BUMS syllabus (Paper II, topics 24-57), e.g.
+1stterm/26-arq.txt, 2ndterm/34-majoon.txt, 3rdterm/57-nizam-list.txt. The same
+name is used for the raw note (Notes/Murakkabat main /<term>/<name>.txt), the
+flashcards (Jsons/Murakkabat/<term>/<name>.json) and the page.
+
+Source format, one directive per line ("//" starts a comment):
+  title: / theme: N                 page meta (before anything else)
+  cmptitle: / cmphead: / cmpnote:   comparison-table meta
+  @@@ id | label                    optional: start a part (a syllabus topic that has
+                                    several sections, e.g. معجون حصہ اول/دوم/سوم).
+                                    cmp* meta right after it applies to that part only;
+                                    each part gets its own table, tab bar and panels and
+                                    a small switcher picks the part.
+  === id | tab label                start a panel (one دوا / one sub-topic); ids are
+                                    unique per page
+  banner:, cmp:, ## card, ## !note, ?? mnemonic, then item lines
+                                    (-, +, ing:, grp:, chips:, dose:, formula:, chain:,
+                                    grid:, table:/row:, sub:, tip:)
 
 Usage:  python3 scripts/murakkabat_html/build.py [name ...]
 """
@@ -136,16 +155,31 @@ def split_bar(s):
 # --------------------------------------------------------------------------
 # parser
 # --------------------------------------------------------------------------
-class Page:
-    def __init__(self):
+class Part:
+    """One section of a page: its own comparison table, tab bar and panels."""
+
+    def __init__(self, pid=None, label=None):
+        self.id = pid
+        self.label = label
         self.meta = {}
         self.panels = []  # dict(id, tab, banner, cmp, blocks)
 
 
+class Page:
+    def __init__(self):
+        self.meta = {}
+        self.parts = []
+
+    def get(self, part, key, default=None):
+        return part.meta.get(key, self.meta.get(key, default))
+
+
 def parse(text, src_name):
     page = Page()
+    part = None
     panel = None
     block = None
+    seen = set()
     for ln_no, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("//"):
@@ -153,12 +187,24 @@ def parse(text, src_name):
         where = "%s:%d" % (src_name, ln_no)
         if panel is None and re.match(r"^(title|theme|cmpnote|cmphead|cmptitle):", line):
             k, v = line.split(":", 1)
-            page.meta[k] = v.strip()
+            (part.meta if part is not None else page.meta)[k] = v.strip()
+            continue
+        if line.startswith("@@@"):
+            pid, label = split_bar(line[3:])
+            part = Part(pid, label)
+            page.parts.append(part)
+            panel = block = None
             continue
         if line.startswith("==="):
             pid, tab = split_bar(line[3:])
+            if pid in seen:
+                raise SystemExit("%s: duplicate panel id %s" % (where, pid))
+            seen.add(pid)
+            if part is None:
+                part = Part()
+                page.parts.append(part)
             panel = dict(id=pid, tab=tab, banner=None, cmp=None, blocks=[], where=where)
-            page.panels.append(panel)
+            part.panels.append(panel)
             block = None
             continue
         if panel is None:
@@ -168,7 +214,8 @@ def parse(text, src_name):
             continue
         if line.startswith("cmp:"):
             f = split_bar(line[4:])
-            want = len(split_bar(page.meta["cmphead"])) if "cmphead" in page.meta else 4
+            head = page.get(part, "cmphead")
+            want = len(split_bar(head)) if head else 4
             if len(f) != want:
                 raise SystemExit("%s: cmp needs %d fields" % (where, want))
             panel["cmp"] = f
@@ -469,19 +516,82 @@ JS = r"""
 """
 
 
-def build(src_path):
-    term = src_path.parent.name
-    name = src_path.stem
-    page = parse(src_path.read_text(encoding="utf-8"), "%s/%s" % (term, src_path.name))
-    t = THEMES[int(page.meta.get("theme", "0")) % len(THEMES)]
-    pal = t["pal"]
-    palvars = "".join("--c%d:%s;--b%d:%s;" % (i, c, i, b) for i, (c, b) in enumerate(pal))
-    css = CSS % dict(t, palvars=palvars)
+# extra CSS / JS only for pages made of several parts (one syllabus topic, several sections)
+PARTS_CSS = r"""
+/* part switcher: a small segmented control above each part's table */
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px;padding:5px;background:#fff;
+  border:1px solid var(--line);border-radius:14px}
+.pbtn{flex:1 1 0;min-width:calc(33% - 6px);font:inherit;font-size:.8em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid transparent;background:transparent;color:var(--muted);border-radius:10px;cursor:pointer;
+  transition:background .15s,color .15s}
+.pbtn[aria-selected="true"]{background:var(--thbg);color:var(--thfg);border-color:var(--thfg);font-weight:700}
+.pbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.part{animation:fade .2s ease}
+@media (prefers-reduced-motion:reduce){.part{animation:none}}
+"""
 
+JS_PARTS = r"""
+(function(){
+  var pbtns=[].slice.call(document.querySelectorAll('.pbtn'));
+  var parts=[].slice.call(document.querySelectorAll('.part'));
+  var api=[];
+  function setHash(id){if(history.replaceState)history.replaceState(null,'','#'+id);}
+  function showPart(j,focus){
+    pbtns.forEach(function(b,k){var on=k===j;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;parts[k].hidden=!on;});
+    if(focus)pbtns[j].focus();
+  }
+  pbtns.forEach(function(b,j){
+    b.addEventListener('click',function(){showPart(j);api[j].show(api[j].cur);});
+    b.addEventListener('keydown',function(e){var n=pbtns.length,k=-1;
+      if(e.key==='ArrowLeft')k=(j+1)%n;else if(e.key==='ArrowRight')k=(j-1+n)%n;
+      if(k>=0){e.preventDefault();showPart(k,true);api[k].show(api[k].cur);}});
+  });
+  parts.forEach(function(part){
+    var tabs=[].slice.call(part.querySelectorAll('[role="tab"]'));
+    var panels=[].slice.call(part.querySelectorAll('[role="tabpanel"]'));
+    var bar=part.querySelector('.tabs');
+    var o={cur:0,panels:panels};
+    function show(i,focus){
+      o.cur=i;
+      tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+      if(focus)tabs[i].focus();
+      setHash(panels[i].id);
+    }
+    o.show=show;api.push(o);
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){show(i);});
+      t.addEventListener('keydown',function(e){var n=tabs.length;
+        if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+        else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+    });
+    function openRow(r){
+      var id=r.getAttribute('data-go');
+      for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+      var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+    }
+    [].slice.call(part.querySelectorAll('tr[data-go]')).forEach(function(r){
+      r.addEventListener('click',function(){openRow(r);});
+      r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+    });
+  });
+  var h=(location.hash||'').slice(1);
+  for(var j=0;j<parts.length;j++){
+    if(parts[j].id===h){showPart(j);break;}
+    var ps=api[j].panels,hit=false;
+    for(var k=0;k<ps.length;k++){if(ps[k].id===h){showPart(j);api[j].show(k);hit=true;break;}}
+    if(hit)break;
+  }
+})();
+"""
+
+
+def render_part(page, part, t, pal, sel_part, tabbar_id):
+    """Render one part: (comparison table, tab bar, panels, css rules)."""
     # colour per panel: intro / general panels use the header-ish neutral, dawa panels cycle palette
     rows, tabs, panels_html, rules = [], [], [], []
     ci = 0
-    for idx, p in enumerate(page.panels):
+    for idx, p in enumerate(part.panels):
         if p["cmp"] is None and idx == 0:
             col, bg = ("#475569", "#eef1f6") if t["head"] != "solid" or t["hbg"].startswith("linear") else (t["hbg"], "#eef0f6")
             if col.startswith("linear") or col.lower() in ("#ffffff", "#fff"):
@@ -508,12 +618,12 @@ def build(src_path):
             rows.append('<tr class="row-%s" data-go="%s" tabindex="0">%s</tr>' % (
                 p["id"], p["id"], "".join("<td>%s</td>" % c for c in cells)))
 
-    title = page.meta.get("title", name)
-    cmpnote = page.meta.get("cmpnote", "")
+    cmpnote = page.get(part, "cmpnote", "")
     table = ""
     if rows:
-        if "cmphead" in page.meta:
-            heads = split_bar(page.meta["cmphead"])
+        head = page.get(part, "cmphead")
+        if head:
+            heads = split_bar(head)
             cols = '<colgroup><col style="width:30%%">%s</colgroup>' % ("<col>" * (len(heads) - 1))
             hint = "👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔"
         else:
@@ -524,10 +634,45 @@ def build(src_path):
                  '<table class="cmp" aria-label="موازنہ">%s'
                  '<thead><tr>%s</tr></thead><tbody>%s</tbody></table>'
                  '<p class="cmp-note">%s%s</p>') % (
-            fmt(page.meta.get("cmptitle", "ایک نظر میں موازنہ")), cols,
+            fmt(page.get(part, "cmptitle", "ایک نظر میں موازنہ")), cols,
             "".join("<th>%s</th>" % fmt(h) for h in heads), "".join(rows), hint,
             (" " + fmt(cmpnote)) if cmpnote else "")
+    tabbar = '<div class="tabs" role="tablist" id="%s" aria-label="ادویہ">%s</div>' % (tabbar_id, "".join(tabs))
+    return table, tabbar, "\n".join(panels_html), rules
 
+
+def build(src_path):
+    term = src_path.parent.name
+    name = src_path.stem
+    page = parse(src_path.read_text(encoding="utf-8"), "%s/%s" % (term, src_path.name))
+    t = THEMES[int(page.meta.get("theme", "0")) % len(THEMES)]
+    pal = t["pal"]
+    palvars = "".join("--c%d:%s;--b%d:%s;" % (i, c, i, b) for i, (c, b) in enumerate(pal))
+    css = CSS % dict(t, palvars=palvars)
+
+    rules = []
+    if len(page.parts) == 1:
+        # ordinary page: table, one tab bar, panels
+        table, tabbar, panels, rules = render_part(page, page.parts[0], t, pal, True, "tabbar")
+        main_html = "%s\n%s\n%s" % (table, tabbar, panels)
+        js = JS
+    else:
+        # syllabus topic made of several parts (e.g. معجون حصہ اول / دوم / سوم):
+        # a small part switcher, then each part with its own table, tab bar and panels.
+        btns, blocks = [], []
+        for k, part in enumerate(page.parts):
+            sel = k == 0
+            table, tabbar, panels, r = render_part(page, part, t, pal, sel, "tabbar-" + part.id)
+            rules.extend(r)
+            btns.append('<button class="pbtn" role="tab" id="pt-%s" aria-controls="%s" aria-selected="%s"%s>%s</button>' % (
+                part.id, part.id, "true" if sel else "false", "" if sel else ' tabindex="-1"', fmt(part.label)))
+            blocks.append('<div class="part" role="tabpanel" id="%s" aria-labelledby="pt-%s"%s>\n%s\n%s\n%s\n</div>' % (
+                part.id, part.id, "" if sel else " hidden", table, tabbar, panels))
+        main_html = '<div class="parts" role="tablist" aria-label="حصے">%s</div>\n%s' % ("".join(btns), "\n".join(blocks))
+        css += PARTS_CSS
+        js = JS_PARTS
+
+    title = page.meta.get("title", name)
     body_cls = "h-%s cs-%s tb-%s tb-%s" % (t["head"], t["card"], t["tabs"], t["table"])
     doc = """<!DOCTYPE html>
 <html lang="ur" dir="rtl">
@@ -550,9 +695,7 @@ def build(src_path):
 </header>
 
 <main>
-%(table)s
-<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ">%(tabs)s</div>
-%(panels)s
+%(main)s
 </main>
 
 <div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
@@ -560,8 +703,7 @@ def build(src_path):
 <script>%(js)s</script>
 </body>
 </html>
-""" % dict(title=html.escape(title), css=css, rules="\n".join(rules), bcls=body_cls, table=table,
-           tabs="".join(tabs), panels="\n".join(panels_html), js=JS)
+""" % dict(title=html.escape(title), css=css, rules="\n".join(rules), bcls=body_cls, main=main_html, js=js)
     out = OUT / term / (name + ".html")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
