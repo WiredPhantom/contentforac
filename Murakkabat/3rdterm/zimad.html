@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضماد - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f4f6f9;--line:#dbe1e8;--ink:#1e2733;--muted:#586474;--card:#fff;
+  --hbg:#2f3b4e;--hfg:#ffffff;--hsub:#d5dce7;--thbg:#2f3b4e;--thfg:#ffffff;--c0:#c2410c;--b0:#fff0e7;--c1:#1d4ed8;--b1:#e8eefd;--c2:#a21caf;--b2:#fbe9fc;--c3:#b91c1c;--b3:#fdeaea;--c4:#0f766e;--b4:#e0f3f1;--c5:#a16207;--b5:#fcf3d8;--c6:#6d28d9;--b6:#f1eafd;--c7:#be185d;--b7:#fde9f2;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#2f3b4e;--pb:#eef0f6;--tc:#2f3b4e;--tb:#eef0f6;--rc:#2f3b4e;--rb:#eef0f6}
+#bars,.tab-bars,.row-bars{--pc:#c2410c;--pb:#fff0e7;--tc:#c2410c;--tb:#fff0e7;--rc:#c2410c;--rb:#fff0e7}
+#jalinoos,.tab-jalinoos,.row-jalinoos{--pc:#1d4ed8;--pb:#e8eefd;--tc:#1d4ed8;--tb:#e8eefd;--rc:#1d4ed8;--rb:#e8eefd}
+#muhallil,.tab-muhallil,.row-muhallil{--pc:#a21caf;--pb:#fbe9fc;--tc:#a21caf;--tb:#fbe9fc;--rc:#a21caf;--rb:#fbe9fc}
+</style>
+</head>
+<body class="h-solid cs-shadow tb-box tb-split">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-bars" data-go="bars" tabindex="0"><td>ضماد برص</td><td>بابچی</td><td>مجلّی</td><td>ضرورت کے وقت آب لیموں میں ملا کر ضماد کریں</td></tr><tr class="row-jalinoos" data-go="jalinoos" tabindex="0"><td>ضماد جالینوس</td><td>ایلوا اور بہروزہ</td><td><ul><li>ضماد برائے اعضائے باطنہ</li><li>محلل ورم</li><li>جالی برائے ورم رحم</li></ul></td><td>متورم اور سخت (صلب) مقام پر لگائیں</td></tr><tr class="row-muhallil" data-go="muhallil" tabindex="0"><td>ضماد محلل</td><td>مغز املتاس</td><td>محلل</td><td>ضرورت کے وقت نیم گرم کر کے ضماد کریں</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ نام کے چار اصول یہیں نظر آتے ہیں: <span class="key">برص</span> = مرض کے نام پر، <span class="key">جالینوس</span> = موجد کے نام پر، <span class="key">محلل</span> = فعل کے نام پر۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">ضماد کا بیان</button><button class="tab tab-bars" role="tab" id="t-bars" aria-controls="bars" aria-selected="false" tabindex="-1">ضماد برص</button><button class="tab tab-jalinoos" role="tab" id="t-jalinoos" aria-controls="jalinoos" aria-selected="false" tabindex="-1">ضماد جالینوس</button><button class="tab tab-muhallil" role="tab" id="t-muhallil" aria-controls="muhallil" aria-selected="false" tabindex="-1">ضماد محلل</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🩹 ضماد کا بیان</div><div class="small">تعارف، خصوصیات اور فرق</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>تعارف اور ترکیب</div><ul class="dots"><li>ضماد ایک <span class="key">نیم جامد (<bdi class="en" dir="ltr">Semi-solid</bdi>)</span> مرکب ہے جو <span class="key">لیپ</span> کی شکل میں جسم کے <span class="key">خارجی حصے</span> پر لگایا جاتا ہے۔</li><li>اس کی <span class="key">اساس (<bdi class="en" dir="ltr">Base</bdi>)</span> میں <span class="key">روغنی اور آبی</span> دونوں طرح کے مادے ہو سکتے ہیں۔</li><li>اس بیس میں اجزائے دوائیہ کا <span class="key">انتہائی باریک سفوف</span> ملایا جاتا ہے، تاکہ <span class="key">یکساں قوام (<bdi class="en" dir="ltr">Uniform consistency</bdi>)</span> کا نیم جامد مرکب بن جائے۔</li></ul><div class="formula"><span>بیس (روغنی / آبی)</span><i>+</i><span>انتہائی باریک سفوف</span><i>=</i><span>ضماد</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>طلا اور ضماد میں فرق</div><table class="mini"><thead><tr><th>فرق</th><th>طلا</th><th>ضماد</th></tr></thead><tbody><tr><td>قوام (<bdi class="en" dir="ltr">Consistency</bdi>)</td><td><span class="key">رقیق (پتلا)</span>، نیم سیال</td><td><span class="key">غلیظ (گاڑھا)</span></td></tr><tr><td>خشک ہونے پر</td><td>عموماً <span class="key">پپڑی نہیں</span> بنتی</td><td>خشک ہو کر <span class="key">موٹی پپڑی</span> بن جاتی ہے</td></tr><tr><td>طریقہ اثر</td><td><span class="key">لطافت</span> کی وجہ سے جلد میں <span class="key">نفوذ</span> کر کے اثر کرتا ہے</td><td>مقام مرض پر <span class="key">موٹی تحفظی تہہ (<bdi class="en" dir="ltr">Protective layer</bdi>)</span> بناتا ہے</td></tr></tbody></table><p class="tip">💡 <span class="key">طلا = پتلا، اندر جائے</span> ؛ <span class="key">ضماد = گاڑھا، اوپر رہے</span>۔ ایک فرق یاد ہو تو باقی دو خود نکل آتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><ul class="dots"><li>ضماد <span class="key">براہ راست</span> مقام مرض پر لگا سکتے ہیں، یا <span class="key">کپڑے پر پھیلا کر</span> اس کے سہارے بھی۔</li><li>بہتر طریقہ: ضماد لگا کر اوپر <span class="key">پٹی یا کپڑا باندھ</span> دیں، تاکہ دوا اپنی جگہ رہے اور ضائع نہ ہو۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📜</span>تاریخی پس منظر</div><ul class="dots"><li>ضماد کا استعمال سب سے پہلے <span class="key">مصری دور</span> میں ہوا۔</li><li><span class="key">حکیم بقراط</span> نے سب سے پہلے باقاعدہ طور پر ضماد کا نسخہ ترتیب دیا۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>ضماد کی وجہ تسمیہ (نام رکھنے کا اصول)</div><table class="mini"><thead><tr><th>نسبت</th><th>مثال</th></tr></thead><tbody><tr><td><bdi class="n" dir="ltr">1</bdi>. جزو خاص کی بنا پر</td><td>ضماد صندلین، ضماد اشق</td></tr><tr><td><bdi class="n" dir="ltr">2</bdi>. موجد کے نام پر</td><td>ضماد جالینوس</td></tr><tr><td><bdi class="n" dir="ltr">3</bdi>. مرض کے نام پر</td><td>ضماد برص</td></tr><tr><td><bdi class="n" dir="ltr">4</bdi>. فعل (اثر) کی بنا پر</td><td>ضماد محلل</td></tr></tbody></table><p class="tip">💡 یاد رکھیں <span class="key">"جزو، موجد، مرض، فعل"</span>۔</p></div></section>
+<section class="panel" role="tabpanel" id="bars" aria-labelledby="t-bars" hidden><div class="banner"><div class="big">⚪ ضماد برص</div><div class="small"><bdi class="en" dir="ltr">Zimad-e-Bars</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ ضماد <span class="key">برص</span> میں بہت مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">بابچی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">بابچی</span><span class="chip">بیخ انجیر دشتی</span><span class="chip">تخم پنواڑ</span><span class="chip">نرکچور</span></div></li><li><span class="nm">آب لیموں</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء باریک پیس کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مجلّی (<bdi class="en" dir="ltr">Detergent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>برص، داد، چھیپ: سب میں جلد پر <span class="key">داغ</span> ہے؛ <span class="key">مجلّی</span> = جلا دینے والی، یعنی داغ دھو کر جلد <span class="key">چمکا</span> دے (<bdi class="en" dir="ltr">Detergent</bdi>)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><div class="chips"><span class="chip">برص</span><span class="chip">داد</span><span class="chip">چھیپ</span><span class="chip">وغیرہ جلدی امراض</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">ضرورت کے وقت</span><br>آب لیموں میں ملا کر ضماد کریں</div><ul class="dots"><li>ضماد سے پہلے مقام برص کو <span class="key">کھردرے کپڑے</span> سے رگڑ لیں۔</li><li>تمام اجزاء کو <span class="key">عرق / آب لیموں</span> میں پیس کر <span class="key">خشک</span> کر کے رکھ سکتے ہیں؛ ضرورت کے وقت مزید آب لیموں ڈال کر ضماد کریں۔</li></ul></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📌</span>دوسرا مروج نسخہ (بابچی کے بغیر)</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">20</bdi> گرام</span><div class="chips"><span class="chip">بیخ کبر</span><span class="chip">بورہ ارمنی</span><span class="chip">خردل</span><span class="chip">شونیز</span></div></li></ul><ol class="steps"><li>سب باریک کوٹ کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھان کر سفوف بنائیں۔</li><li>مناسب سیال میں ضماد تیار کر کے برص پر لگائیں۔</li></ol></div></section>
+<section class="panel" role="tabpanel" id="jalinoos" aria-labelledby="t-jalinoos" hidden><div class="banner"><div class="big">🏛️ ضماد جالینوس</div><div class="small"><bdi class="en" dir="ltr">Zimad-e-Jalinoos</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس ضماد کا نسخہ <span class="key">جالینوس</span> نے ترتیب دیا تھا، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">ایلوا</span><span class="chip">بہروزہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">175</bdi> گرام</span><div class="chips"><span class="chip">ایلوا</span><span class="chip">بہروزہ خشک</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">117</bdi> گرام</span><div class="chips"><span class="chip">جاؤشیر</span><span class="chip">زنجبیل</span></div></li><li><span class="nm">مصطگی دیسی</span><span class="am"><bdi class="n" dir="ltr">180</bdi> گرام</span></li><li><span class="nm">موم</span><span class="am"><bdi class="n" dir="ltr">350</bdi> گرام</span></li><li><span class="nm">روغن کنجد</span><span class="am"><bdi class="n" dir="ltr">338</bdi> ملی لیٹر</span></li></ul><div class="subh">بعض اطباء روغن کنجد کی جگہ <span class="key">روغن سوسن</span> استعمال کراتے ہیں۔</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">ایلوا اور زنجبیل</span> باریک کوٹ کر <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی</span> سے چھانیں اور <span class="key">روغن کنجد</span> میں ملائیں۔</li><li>آگ پر رکھ کر گرم کریں؛ اس میں <span class="key">جاؤشیر</span> اور <span class="key">جوشاندہ گزر بہروزہ</span> ملائیں۔</li><li>کسی مناسب چیز سے چھان لیں۔</li><li>پھر <span class="key">مصطگی دیسی اور موم</span> ڈال کر خوب چلائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ضماد برائے اعضائے باطنہ مثلاً جگر، معدہ و امعاء (<bdi class="en" dir="ltr">Poultice for internal organs e.g., liver, stomach and bowels</bdi>)</li><li>محلل ورم (<bdi class="en" dir="ltr">Antiphlogistic</bdi>)</li><li>جالی برائے ورم رحم (<bdi class="en" dir="ltr">Detersive for uterine inflammation</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "جالینوس اندر کا ڈاکٹر"</div><p>یہ ضماد <span class="key">باہر لگ کر اندر</span> کے اعضاء پر کام کرے:</p><div class="mgrid"><div class="mcell"><span class="big">جگر، معدہ، امعاء</span><span class="sm">ضماد برائے اعضائے باطنہ</span></div><div class="mcell"><span class="big">ورم</span><span class="sm">محلل ورم</span></div><div class="mcell"><span class="big">رحم کا ورم</span><span class="sm">جالی</span></div></div><ul class="dots"><li><span class="key">ورم</span> دو بار آیا ہے: عام ورم کو <span class="key">کھولے</span>، رحم کے ورم کو <span class="key">صاف</span> کرے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>اعصاب اور عضلات کی <span class="key">صلابت</span></li><li>معدہ کی <span class="key">صلابت</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">لیپ</span><br>متورم اور سخت (صلب) مقام پر لگائیں</div></div></section>
+<section class="panel" role="tabpanel" id="muhallil" aria-labelledby="t-muhallil" hidden><div class="banner"><div class="big">🌼 ضماد محلل</div><div class="small"><bdi class="en" dir="ltr">Zimad-e-Muhallil</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ ضماد <span class="key">تحلیل</span> کرنے میں انتہائی مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">مغز املتاس</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">مغز املتاس</span><span class="am"><bdi class="n" dir="ltr">9</bdi> گرام</span></li><li><span class="nm">مکوہ خشک</span><span class="am"><bdi class="n" dir="ltr">12</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">6</bdi> گرام</span><div class="chips"><span class="chip">آرد جو</span><span class="chip">گل بابونہ</span><span class="chip">اکلیل الملک</span><span class="chip">سنبل الطیب</span><span class="chip">صندل سرخ</span></div></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">25</bdi> ملی لیٹر</span><div class="chips"><span class="chip">سرکہ</span><span class="chip">روغن گل</span></div></li><li><span class="nm">آب مکوہ سبز</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو <span class="key">آب برگ مکوہ سبز</span> میں پیس لیں۔</li><li><span class="key">سرکہ اور روغن گل</span> ملا دیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>محلل (<bdi class="en" dir="ltr">Anti Inflammatory</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>نام ہی فعل ہے: <span class="key">محلل = تحلیل کرنے والا</span>، یعنی ورم اور سختی کو <span class="key">گھلا کر</span> ختم کرے؛ اسی لیے مواقع: <span class="key">ورم اور صلابت</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ورموں اور صلابت میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ استعمال</div><div class="dose"><span class="num">ضرورت کے وقت</span><br>نیم گرم کر کے ضماد کریں</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

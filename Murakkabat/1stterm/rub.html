@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رُب - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f6f8fb;--line:#dde3ec;--ink:#232a36;--muted:#5a6577;--card:#fff;
+  --hbg:#e4ebfa;--hfg:#1f2d57;--hsub:#3d4c7a;--thbg:#2d3a54;--thfg:#ffffff;--c0:#b8234d;--b0:#fdecf1;--c1:#b86a06;--b1:#fff3df;--c2:#6a43b8;--b2:#f1ebfc;--c3:#1f6fa3;--b3:#e5f2fb;--c4:#a33b1f;--b4:#fcebe5;--c5:#0e7490;--b5:#e0f4f8;--c6:#8b5a00;--b6:#fbf1dc;--c7:#9d2a7a;--b7:#fbe9f5;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#anar,.tab-anar,.row-anar{--pc:#b8234d;--pb:#fdecf1;--tc:#b8234d;--tb:#fdecf1;--rc:#b8234d;--rb:#fdecf1}
+#seb,.tab-seb,.row-seb{--pc:#b86a06;--pb:#fff3df;--tc:#b86a06;--tb:#fff3df;--rc:#b86a06;--rb:#fff3df}
+#soos,.tab-soos,.row-soos{--pc:#6a43b8;--pb:#f1ebfc;--tc:#6a43b8;--tb:#f1ebfc;--rc:#6a43b8;--rb:#f1ebfc}
+</style>
+</head>
+<body class="h-soft cs-pilllabel tb-box tb-split">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-anar" data-go="anar" tabindex="0"><td>رب انار</td><td>انار</td><td><ul><li>مفرح</li><li>مقوی قلب و دماغ</li></ul></td><td><bdi class="n" dir="ltr">5 - 10</bdi> گرام، ہمراہ عرق گاؤزبان یا سادہ پانی</td></tr><tr class="row-seb" data-go="seb" tabindex="0"><td>رب سیب</td><td>سیب</td><td><ul><li>مقوی اعضائے رئیسہ</li><li>مقوی معدہ</li><li>مسمم معدہ</li><li>دافع خفقان</li></ul></td><td>صبح <bdi class="n" dir="ltr">6 - 10</bdi> گرام، ہمراہ عرق گاؤزبان <bdi class="n" dir="ltr">125</bdi> ملی لیٹر یا پانی</td></tr><tr class="row-soos" data-go="soos" tabindex="0"><td>رب السوس</td><td>اصل السوس مقشر</td><td><ul><li>ملطف</li><li>منفث بلغم</li></ul></td><td><bdi class="n" dir="ltr">0.5 - 1</bdi> گرام</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">رب کیا ہے؟</button><button class="tab tab-anar" role="tab" id="t-anar" aria-controls="anar" aria-selected="false" tabindex="-1">رب انار</button><button class="tab tab-seb" role="tab" id="t-seb" aria-controls="seb" aria-selected="false" tabindex="-1">رب سیب</button><button class="tab tab-soos" role="tab" id="t-soos" aria-controls="soos" aria-selected="false" tabindex="-1">رب السوس</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">رُب</div><div class="small">عصارہ کا خلاصہ - <bdi class="en" dir="ltr">extract</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>رب کا مطلب</div><ul class="dots"><li>رب کو <span class="key">عصارہ کا خلاصہ</span> بھی کہتے ہیں۔</li><li>یہ انگریزی لفظ <span class="key"><bdi class="en" dir="ltr">extract</bdi></span> کا مترادف (ہم معنی) ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>رب کی اصل تعریف</div><p>رب وہ دوا ہے جو کسی <span class="key">نباتی دوا، پھل یا جڑ</span> وغیرہ سے اس طرح بنتی ہے:</p><ol class="steps"><li>اس کا <span class="key">رس نکالیں</span>، یا اس کا <span class="key">جوشاندہ / خیساندہ</span> بنا لیں۔</li><li>پھر اسے <span class="key">آنچ پر گاڑھا</span> کر لیں، یا بعض اوقات <span class="key">دھوپ میں خشک</span> کر لیں۔</li></ol><p class="tip">💡 دراصل اصل رب یہی ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>آج کل کا طریقہ</div><p>آج کل بنے ہوئے رب چند دواخانوں سے ملتے ہیں، جو اس طرح بنائے جاتے ہیں:</p><ol class="steps"><li>پھلوں کا رس، یا ادویہ کا خیساندہ / جوشاندہ لیں۔</li><li>اسے اتنا پکائیں کہ <span class="key">نصف</span> رہ جائے۔</li><li>پھر اس کے وزن کا <span class="key">نصف شکر</span> ملا کر قوام گاڑھا کر لیں۔</li></ol><p class="tip">💡 بعض اوقات شکر <span class="key">چوتھائی وزن</span> کے برابر ملا کر بھی بناتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🗂️</span>رب کی قسمیں</div><p>طبی اغراض کے لیے مختلف رب بنائے جاتے ہیں، جیسے:</p><div class="chips"><span class="chip">رب انار</span><span class="chip">رب سیب</span><span class="chip">وغیرہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>رب بنانے کی خاص وجہ</div><p>جو دوائیں یا پھل <span class="key">موسمی</span> ہوں، انہیں <span class="key">غیر موسم</span> میں بھی استعمال کیا جا سکے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>رب بنانے کے فائدے</div><ul class="dots"><li><span class="key">مقدار خوراک کم</span> ہو جاتی ہے۔</li><li>ساتھ ہی دوا کی <span class="key">اثر پذیری بڑھ</span> جاتی ہے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="anar" aria-labelledby="t-anar" hidden><div class="banner"><div class="big">🍎 رب انار</div><div class="small">جزء خاص: انار</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اسے <span class="key">انار</span> سے بناتے ہیں، اسی مناسبت سے اس کا نام "رب انار" رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">انار</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">انار کا رس</span><span class="am"><bdi class="n" dir="ltr">1</bdi> لیٹر</span></li><li><span class="nm">قند سفید</span><span class="am"><bdi class="n" dir="ltr">250</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>انار کے دانوں کو کچل کر ان کا رس نکال لیں۔</li><li><bdi class="n" dir="ltr">1</bdi> لیٹر انار کے رس میں <bdi class="n" dir="ltr">250</bdi> گرام قند سفید ملا کر پکائیں۔</li><li>یہاں تک پکائیں کہ قوام گاڑھا ہو جائے، پھر اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><div class="chips"><span class="chip">مفرح</span><span class="chip">مقوی قلب و دماغ</span></div></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>انار کا رنگ <span class="key">دل جیسا سرخ</span> ہے، اور دل کو دو چیزیں چاہییں: <span class="key">فرحت</span> اور <span class="key">قوت</span>۔</p><div class="chain"><span class="node">مفرح = فرحت (خوشی) دینے والا</span><span class="arr">◄</span><span class="node">مقوی = قوت دینے والا</span></div><p>کس کو؟ <span class="key">قلب اور دماغ</span> کو۔ اسی لیے محل استعمال میں بھی پہلا مرض "ضعف قلب و دماغ" ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>ضعف قلب و دماغ میں مفید ہے۔</li><li>صفراوی دستوں اور قے میں مفید ہے۔</li><li>پیاس کو تسکین دیتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5 - 10</bdi> گرام</span><br>ہمراہ عرق گاؤزبان یا سادہ پانی استعمال کرائیں۔</div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><p>رب انار ترش اور رب انار شیریں، دونوں کے فوائد تقریباً یکساں ہیں، اور تیاری کے طریقے میں بھی کوئی فرق نہیں ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="seb" aria-labelledby="t-seb" hidden><div class="banner"><div class="big">🍏 رب سیب</div><div class="small">جزء خاص: سیب</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اسے <span class="key">سیب</span> سے بناتے ہیں، اسی مناسبت سے اس کا نام "رب سیب" رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سیب</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">سیب کا عرق (رس)</span><span class="am">جوش دے کر <bdi class="n" dir="ltr">1/4</bdi> رہ جائے</span></li><li><span class="nm">قند سفید</span><span class="am">جوش دیے ہوئے عرق کا نصف</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>سیب کو چھیل لیں، گٹھلی اور چھلکا الگ کر دیں۔</li><li>اسے <span class="key">لکڑی کے ہونڈے</span> میں یا <span class="key">دستی کپڑے</span> میں نچوڑ کر خوب اچھی طرح عرق محفوظ کر لیں۔</li><li>پھر اتنا جوش دیں کہ <span class="key">چوتھائی (<bdi class="n" dir="ltr">1/4</bdi>)</span> حصہ رہ جائے۔</li><li>جوش دیے ہوئے عرق کا <span class="key">نصف قند سفید</span> شامل کر کے قوام بنا لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><div class="chips"><span class="chip">مقوی اعضائے رئیسہ</span><span class="chip">مقوی معدہ</span><span class="chip">مسمم معدہ</span><span class="chip">خفقان کو دور کرتا ہے</span></div></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>ترتیب <span class="key">بڑے سے چھوٹے</span> کی طرف ہے، اور آخر میں نتیجہ:</p><div class="chain"><span class="node">اعضائے رئیسہ (دل، دماغ، جگر) کو قوت</span><span class="arr">◄</span><span class="node">معدہ کو قوت (مقوی + مسمم)</span><span class="arr">◄</span><span class="node">خفقان دور</span></div><p>خفقان یعنی دل کی گھبراہٹ اور تیز دھڑکن۔ جب <span class="key">دل مضبوط</span> ہوگا تو دھڑکن خود ٹھہر جائے گی، اسی لیے محل استعمال میں بھی "قلب کو قوت" اور "خفقان" آتا ہے۔</p><p>معدہ کی <span class="key">دونوں صفات</span> جوڑی میں یاد رکھیں: مقوی معدہ + مسمم معدہ۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>قلب کو قوت اور فرحت دیتا ہے۔</li><li>خفقان میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">6 - 10</bdi> گرام</span><br>صبح کو، ہمراہ عرق گاؤزبان <bdi class="n" dir="ltr">125</bdi> ملی لیٹر یا پانی استعمال کرائیں۔</div></div></section>
+<section class="panel" role="tabpanel" id="soos" aria-labelledby="t-soos" hidden><div class="banner"><div class="big">🌱 رب السوس</div><div class="small">جزء خاص: اصل السوس مقشر</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اسے <span class="key">اصل السوس</span> سے بناتے ہیں، اسی مناسبت سے اس کا نام "رب السوس" رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>دوسرے نام</div><div class="chips"><span class="chip">خلاصہ اصل السوس</span><span class="chip">عصارہ مہلک (ملٹھی کا ست)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">اصل السوس مقشر</span></div><p>مقشر یعنی چھلکا اتارا ہوا (چھلا ہوا) اصل السوس۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء و طریقہ تیاری</div><ol class="steps"><li>اصل السوس کا چھلکا اتار لیں (یعنی اصل السوس مقشر لیں)۔</li><li>اسے <span class="key">نیم کوب</span> (آدھا کوٹا ہوا) کر کے <span class="key"><bdi class="n" dir="ltr">24</bdi> گھنٹے</span> پانی میں بھگو کر رکھیں۔</li><li>پھر پکائیں، یہاں تک کہ <span class="key">نصف (<bdi class="n" dir="ltr">1/2</bdi>)</span> پانی رہ جائے۔</li><li>اسے چھان لیں، اور دوبارہ اتنا پکائیں کہ قوام گاڑھا ہو جائے۔</li><li>اس نیم سیال کو <span class="key">سانچے</span> میں ڈال کر ٹکیوں کی شکل میں تیار کر لیں اور سکھا لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><div class="chips"><span class="chip">ملطف</span><span class="chip">منفث بلغم</span></div></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>بلغم گاڑھا اور چپکا ہوا ہوتا ہے، اس لیے کام <span class="key">دو مرحلوں</span> میں ہوتا ہے:</p><div class="chain"><span class="node"><bdi class="n" dir="ltr">1</bdi>) ملطف = لطیف یعنی پتلا کرنے والا</span><span class="arr">◄</span><span class="node"><bdi class="n" dir="ltr">2</bdi>) منفث = نفث یعنی تھوک کر باہر نکالنے والا</span></div><p>پہلے <span class="key">پتلا کرو</span>، پھر <span class="key">باہر نکالو</span>۔ اسی لیے یہ کھانسی، حلق اور پھیپھڑوں کے مرکبات میں سب سے زیادہ ڈالا جاتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محل استعمال</div><ul class="dots"><li>امراض ریہ (پھیپھڑوں کے امراض) میں استعمال کرتے ہیں۔</li><li>امراض حلق میں استعمال کرتے ہیں۔</li><li>زیادہ تر کھانسی کے مرکبات میں استعمال کیا جاتا ہے۔</li><li>کھانسنے کے بعد گلے یا منہ میں جو <span class="key">خراش</span> یا <span class="key">تلخی</span> ہو، اسے دور کرنے کے لیے بھی <span class="key">حبوبِ سُعال</span> کے ساتھ شامل کیا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">0.5 - 1</bdi> گرام</span><br>تک استعمال کرائیں۔</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

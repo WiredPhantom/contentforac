@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرکبات کا عمومی تعارف - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fdf7f8;--line:#f0dfe3;--ink:#2e2126;--muted:#735e65;--card:#fff;
+  --hbg:#fde8ec;--hfg:#8a1d3b;--hsub:#a2445f;--thbg:#fbe1e7;--thfg:#8a1d3b;--c0:#be123c;--b0:#fdeaee;--c1:#1e40af;--b1:#e8edfb;--c2:#b45309;--b2:#fff1dc;--c3:#6b21a8;--b3:#f3e9fb;--c4:#0e7490;--b4:#e1f3f7;--c5:#9d174d;--b5:#fce8f1;--c6:#854d0e;--b6:#faf0dc;--c7:#3730a3;--b7:#ebeafb;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#mani,.tab-mani,.row-mani{--pc:#be123c;--pb:#fdeaee;--tc:#be123c;--tb:#fdeaee;--rc:#be123c;--rb:#fdeaee}
+#farq,.tab-farq,.row-farq{--pc:#1e40af;--pb:#e8edfb;--tc:#1e40af;--tb:#e8edfb;--rc:#1e40af;--rb:#e8edfb}
+#tarkeeb,.tab-tarkeeb,.row-tarkeeb{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+#ahmiyat,.tab-ahmiyat,.row-ahmiyat{--pc:#6b21a8;--pb:#f3e9fb;--tc:#6b21a8;--tb:#f3e9fb;--rc:#6b21a8;--rb:#f3e9fb}
+#aghraz,.tab-aghraz,.row-aghraz{--pc:#0e7490;--pb:#e1f3f7;--tc:#0e7490;--tb:#e1f3f7;--rc:#0e7490;--rb:#e1f3f7}
+#usool,.tab-usool,.row-usool{--pc:#9d174d;--pb:#fce8f1;--tc:#9d174d;--tb:#fce8f1;--rc:#9d174d;--rb:#fce8f1}
+#unwan,.tab-unwan,.row-unwan{--pc:#854d0e;--pb:#faf0dc;--tc:#854d0e;--tb:#faf0dc;--rc:#854d0e;--rb:#faf0dc}
+#hifazat,.tab-hifazat,.row-hifazat{--pc:#3730a3;--pb:#ebeafb;--tc:#3730a3;--tb:#ebeafb;--rc:#3730a3;--rb:#ebeafb}
+</style>
+</head>
+<body class="h-line cs-stripe tb-under tb-lined">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں خلاصہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>عنوان</th><th>ایک جملے میں</th></tr></thead><tbody><tr class="row-mani" data-go="mani" tabindex="0"><td><bdi class="n" dir="ltr">1</bdi>۔ مرکب کے معنی</td><td>دو یا زیادہ دوائی اجزاء، مقررہ نسخے کے مطابق ملا کر بنی دوا</td></tr><tr class="row-farq" data-go="farq" tabindex="0"><td><bdi class="n" dir="ltr">2</bdi>۔ مفرد اور مرکب</td><td><ul><li>مفرد = ایک دوا، مرکب = دو یا زیادہ اجزاء</li><li>سفوف، روغن، شربت صرف شکل کے نام ہیں</li></ul></td></tr><tr class="row-tarkeeb" data-go="tarkeeb" tabindex="0"><td><bdi class="n" dir="ltr">3</bdi>۔ ترکیبِ ادویہ</td><td>نسخے کے مطابق اجزاء کو منتخب، تیار، ناپ اور ملا کر مناسب دوائی شکل بنانا</td></tr><tr class="row-ahmiyat" data-go="ahmiyat" tabindex="0"><td><bdi class="n" dir="ltr">4</bdi>۔ اہمیت (<bdi class="n" dir="ltr">8</bdi> نکات)</td><td>افعال جمع، معاونت، اصلاح، ذائقہ، شکل، مقام، استحکام، یکسانیت</td></tr><tr class="row-aghraz" data-go="aghraz" tabindex="0"><td><bdi class="n" dir="ltr">5</bdi>۔ اغراض و مقاصد (<bdi class="n" dir="ltr">10</bdi>)</td><td>تناسب، افعال، اصلاح، ذائقہ، شکل، یکسانیت، استحکام، مقام، معیار، قانونی پابندی</td></tr><tr class="row-usool" data-go="usool" tabindex="0"><td><bdi class="n" dir="ltr">6</bdi>۔ تیاری کے اصول (<bdi class="n" dir="ltr">8</bdi>)</td><td>شناخت، خام مال، تدبیر، وزن، ترتیب، جانچ، پیکنگ، دستاویزات</td></tr><tr class="row-unwan" data-go="unwan" tabindex="0"><td><bdi class="n" dir="ltr">7</bdi>۔ پڑھنے کے عنوانات (<bdi class="n" dir="ltr">6</bdi>)</td><td>اجزاءِ مخصوصہ، اجزاءِ ترکیبی، ترکیبِ تیاری، افعال و خواص، محلِ استعمال، مقدارِ خوراک</td></tr><tr class="row-hifazat" data-go="hifazat" tabindex="0"><td><bdi class="n" dir="ltr">8</bdi>۔ حفاظتی وضاحت</td><td><ul><li>نسخے کتابوں میں مختلف</li><li>زیادہ اجزاء ≠ زیادہ اثر</li><li>مصلح ≠ حفاظت کی ضمانت</li></ul></td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-mani" role="tab" id="t-mani" aria-controls="mani" aria-selected="true">معنی و تعریف</button><button class="tab tab-farq" role="tab" id="t-farq" aria-controls="farq" aria-selected="false" tabindex="-1">مفرد و مرکب</button><button class="tab tab-tarkeeb" role="tab" id="t-tarkeeb" aria-controls="tarkeeb" aria-selected="false" tabindex="-1">ترکیب کا مطلب</button><button class="tab tab-ahmiyat" role="tab" id="t-ahmiyat" aria-controls="ahmiyat" aria-selected="false" tabindex="-1">اہمیت</button><button class="tab tab-aghraz" role="tab" id="t-aghraz" aria-controls="aghraz" aria-selected="false" tabindex="-1">اغراض و مقاصد</button><button class="tab tab-usool" role="tab" id="t-usool" aria-controls="usool" aria-selected="false" tabindex="-1">تیاری کے اصول</button><button class="tab tab-unwan" role="tab" id="t-unwan" aria-controls="unwan" aria-selected="false" tabindex="-1">اہم عنوانات</button><button class="tab tab-hifazat" role="tab" id="t-hifazat" aria-controls="hifazat" aria-selected="false" tabindex="-1">حفاظتی وضاحت</button></div>
+<section class="panel" role="tabpanel" id="mani" aria-labelledby="t-mani"><div class="banner"><div class="big"><bdi class="n" dir="ltr">1</bdi>۔ مرکب کے معنی اور تعریف</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>لفظی معنی</div><ul class="dots"><li>لفظ <span class="key">مرکب</span> کے معنی ہیں: <span class="key">ملائی ہوئی</span> یا <span class="key">مشترک</span> چیز۔</li><li>اس کی جمع <span class="key">مرکبات</span> ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>یونانی دوا سازی میں تعریف</div><p>مرکب دوا وہ دوائی تیاری ہے جس میں <span class="key">دو یا دو سے زیادہ</span> دوائی اجزاء کو ایک <span class="key">مقررہ نسخے</span> اور <span class="key">طریقۂ تیاری</span> کے مطابق ملایا گیا ہو۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء کہاں سے آتے ہیں؟</div><div class="chips"><span class="chip">نباتاتی</span><span class="chip">حیوانی</span><span class="chip">معدنی</span><span class="chip">نسخے میں مقررہ دوسرے ذرائع</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>شکلِ دوا</div><p>مرکب کو کسی <span class="key">مناسب شکلِ دوا</span> میں تیار کیا جاتا ہے، مثلاً:</p><div class="chips"><span class="chip">معجون</span><span class="chip">جوارش</span><span class="chip">شربت</span><span class="chip">حب</span><span class="chip">قرص</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مثالیں</div><div class="chips"><span class="chip">معجون فلاسفہ</span><span class="chip">جوارش جالینوس</span><span class="chip">شربت زوفا مرکب</span></div><p class="tip">💡 ہر دوا کے اصل اجزاء اور مقدار متعلقہ <span class="key">مستند نسخے</span> سے دیکھے جائیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="farq" aria-labelledby="t-farq" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">2</bdi>۔ مفرد اور مرکب میں فرق</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>فرق</div><table class="mini"><thead><tr><th>مفرد</th><th>مرکب</th></tr></thead><tbody><tr><td>ایک واحد دوائی جز یا واحد دوا</td><td>دو یا زیادہ دوائی اجزاء سے نسخے کے مطابق تیار کردہ دوا</td></tr></tbody></table></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مثال</div><ul class="dots"><li>اگر ایک دوائی مادہ <span class="key">اکیلا</span> استعمال کیا جائے تو وہ <span class="key">مفرد</span> ہے۔</li><li>جب اسے دوسری دواؤں کے ساتھ <span class="key">مقررہ تناسب</span> میں ملا کر تیاری بنائی جائے تو نتیجہ <span class="key">مرکب</span> ہو سکتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہم نکتہ</div><ul class="dots"><li>مرکب کا تعلق <span class="key">اجزاء کی تعداد اور ترکیب</span> سے ہے۔</li><li>جبکہ <span class="key">سفوف، روغن یا شربت</span> جیسی اصطلاحات صرف <span class="key">دوا کی شکل</span> بتاتی ہیں۔</li><li>کوئی شکلِ دوا <span class="key">ایک جز</span> پر بھی مشتمل ہو سکتی ہے اور <span class="key">کئی اجزاء</span> پر بھی۔</li><li>اس لیے <span class="key">ہر سفوف یا روغن کو لازماً مرکب نہ سمجھیں</span>۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="tarkeeb" aria-labelledby="t-tarkeeb" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">3</bdi>۔ ترکیبِ ادویہ کا مطلب</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><p>ترکیبِ ادویہ سے مراد ہے: دوائی اجزاء کو کسی <span class="key">طے شدہ نسخے</span> کے مطابق <span class="key">منتخب کرنا، تیار کرنا، ناپنا اور ملانا</span>، اور مناسب دوائی شکل بنانا۔</p><p>نسخے میں یہ چیزیں بیان ہو سکتی ہیں:</p><div class="chips"><span class="chip">اجزاء کے نام</span><span class="chip">مقدار</span><span class="chip">ضروری تدبیر</span><span class="chip">تیاری کی ترتیب</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیب کا عمومی سلسلہ</div><ol class="steps"><li>صحیح نسخہ منتخب کرنا</li><li>اجزاء کی شناخت اور معیار کی جانچ</li><li>ضروری صفائی یا تدبیر</li><li>درست وزن و پیمائش</li><li>مقررہ ترتیب سے تیاری اور آمیزش</li><li>تیار شدہ دوا کی جانچ</li><li>مناسب پیکنگ، لیبل اور ذخیرہ</li></ol><p class="tip">💡 ہر دوا کی تیاری کے مراحل <span class="key">اس کے اپنے نسخے</span> پر منحصر ہوتے ہیں؛ ایک طریقہ تمام مرکبات پر لاگو نہیں ہوتا۔</p></div></section>
+<section class="panel" role="tabpanel" id="ahmiyat" aria-labelledby="t-ahmiyat" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">4</bdi>۔ ترکیبِ ادویہ کی اہمیت</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>الف۔ مختلف روایتی افعال کو ایک تیاری میں جمع کرنا</div><ul class="dots"><li>مختلف اجزاء اس غرض سے ملائے جا سکتے ہیں کہ ایک ہی تیاری میں <span class="key">ایک سے زیادہ</span> مطلوبہ روایتی افعال جمع ہوں۔</li><li>مثلاً ہضم کے مرکب میں ایسے اجزاء ہو سکتے ہیں جنہیں روایتی طور پر <span class="key">ہاضم، کاسرِ ریاح یا مقویِ معدہ</span> کہا جاتا ہے۔</li><li>یہ <span class="key">روایتی اصطلاحات</span> ہیں، ثابت شدہ طبی نتائج نہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ب۔ اصل جز کی معاونت</div><ul class="dots"><li>بعض اجزاء <span class="key">بنیادی دوا</span> کے ساتھ اس کی روایتی تاثیر کی <span class="key">معاونت</span> کے لیے شامل کیے جاتے ہیں۔</li><li>یا تیاری میں دوسری ضروری خصوصیات پیدا کرنے کے لیے۔</li><li>ہر نسخے میں اجزاء کے کردار مختلف ہو سکتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ج۔ ناگوار خصوصیات کی اصلاح</div><ul class="dots"><li>بعض نسخوں میں ایک جز کے ساتھ دوسرا جز <span class="key">بطور مصلح</span> شامل کیا جاتا ہے۔</li><li><span class="key">مصلح</span> = وہ جز جو روایتی طور پر کسی دوسرے جز کی <span class="key">ناموافق خصوصیت</span> کو درست یا کم کرنے کے لیے استعمال ہو۔</li><li>محض مصلح شامل کرنے سے کسی <span class="key">زہریلے مادے کی حفاظت ثابت نہیں</span> ہوتی۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>د۔ ذائقہ اور قبولیت بہتر کرنا</div><ul class="dots"><li><span class="key">شکر، شہد</span> یا نسخے کے مطابق دوسرے مادے <span class="key">تلخ یا ناگوار</span> دواؤں کو لینے میں آسان بنا سکتے ہیں۔</li></ul><div class="chips"><span class="chip">شربت</span><span class="chip">لعوق</span><span class="chip">معجون</span><span class="chip">خمیرہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ہ۔ مناسب شکلِ دوا فراہم کرنا</div><p>صحیح شکل سے دوا کو مقررہ راستے سے دینا آسان ہو سکتا ہے، مثلاً:</p><ul class="dots"><li><span class="key">حب اور قرص</span>: الگ الگ اکائیوں میں</li><li><span class="key">شربت</span>: مائع شکل میں</li><li><span class="key">مرہم</span>: بیرونی استعمال کے لیے</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>و۔ مخصوص مقام یا ضرورت کے لیے تیاری</div><ul class="dots"><li>شکل اور اجزاء کا انتخاب <span class="key">مطلوبہ راستۂ استعمال</span> کے مطابق ہوتا ہے، مثلاً:</li><li><span class="key">سنون</span>: دانتوں اور مسوڑھوں کے لیے۔</li><li><span class="key">مرہم</span>: جلد پر مقامی استعمال کے لیے۔</li><li>ہر انفرادی دوا کا مقامِ استعمال اس کے نسخے سے معلوم کیا جائے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ز۔ استحکام اور ذخیرہ</div><ul class="dots"><li>مناسب <span class="key">تیاری، قوام اور پیکنگ</span> دوا کے معیار کو برقرار رکھنے میں مدد دیتے ہیں۔</li><li>مثلاً اچھی طرح تیار شدہ <span class="key">زیادہ مرتکز شیریں اساس</span> بعض حالات میں <span class="key">جراثیمی افزائش کم</span> کرنے میں مدد کر سکتی ہے۔</li><li>مگر <span class="key">شکر اکیلی حفاظت کی ضمانت نہیں</span>؛ صفائی، نمی، پیکنگ اور ذخیرہ بھی اہم ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ح۔ یکسانیت اور معیار بندی</div><p>جب اجزاء، مقدار، طریقہ اور جانچ کا <span class="key">ریکارڈ واضح</span> ہو تو مختلف <span class="key">بیچوں میں یکسانیت</span> اور معیار کی جانچ بہتر ہو سکتی ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="aghraz" aria-labelledby="t-aghraz" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">5</bdi>۔ اغراض و مقاصد</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>دس مقاصد</div><ol class="steps"><li>مقررہ اجزاء کو <span class="key">مناسب تناسب اور ترتیب</span> میں جمع کرنا۔</li><li>مطلوبہ روایتی <span class="key">افعال</span> کے لیے مناسب ترکیب بنانا۔</li><li>بعض اجزاء کی <span class="key">معاونت</span> یا روایتی <span class="key">اصلاح</span> کرنا۔</li><li><span class="key">ذائقہ، بو</span> اور مریض کی <span class="key">قبولیت</span> بہتر کرنا۔</li><li>دوا کو مناسب <span class="key">شکل اور راستۂ استعمال</span> میں فراہم کرنا۔</li><li><span class="key">وزن، پیمائش</span> اور اکائیوں کی یکسانیت بہتر بنانا۔</li><li>مطلوبہ <span class="key">استحکام، پیکنگ اور ذخیرے</span> میں مدد دینا۔</li><li>نسخے کے مطابق <span class="key">مخصوص مقام یا نظام</span> کے لیے دوا تیار کرنا۔</li><li><span class="key">معیار، جانچ اور ریکارڈ</span> کے ذریعے قابلِ اعادہ (بار بار ایک جیسی) تیاری کی کوشش کرنا۔</li><li>مستند یا منظور شدہ نسخے اور متعلقہ <span class="key">قانونی تقاضوں</span> کی پابندی کرنا۔</li></ol></div></section>
+<section class="panel" role="tabpanel" id="usool" aria-labelledby="t-usool" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">6</bdi>۔ مرکبات کی تیاری کے عمومی اصول</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">1</bdi>. صحیح شناخت</div><p>تمام اجزاء کی <span class="key">درست شناخت</span> ضروری ہے؛ غلط جز تیاری کے معیار اور حفاظت کو متاثر کر سکتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">2</bdi>. اچھا خام مال</div><p>اجزاء میں یہ چیزیں نہ ہوں:</p><div class="chips"><span class="chip">غیر ضروری مٹی</span><span class="chip">کیڑے</span><span class="chip">پھپھوندی</span><span class="chip">اضافی نمی</span><span class="chip">ملاوٹ</span><span class="chip">مقررہ حد سے زیادہ آلودگی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">3</bdi>. صفائی اور تدبیر</div><ul class="dots"><li>نسخے میں جہاں ضروری ہو، دوائی مادے کی <span class="key">صفائی، خشک کرنا، پیسنا</span> یا مخصوص <span class="key">تدبیر</span> کی جاتی ہے۔</li><li>تدبیر <span class="key">جز اور نسخے</span> کے مطابق ہوتی ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">4</bdi>. درست وزن</div><ul class="dots"><li>تمام اجزاء <span class="key">مقررہ مقدار</span> میں ناپے جائیں۔</li><li><span class="key">قدیم اوزان</span> کی تبدیلی متعلقہ ماخذ کے استعمال کردہ معیار کے مطابق کی جائے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">5</bdi>. ترتیبِ آمیزش</div><ul class="dots"><li>اجزاء <span class="key">نسخے میں درج ترتیب</span> سے ملائے جائیں۔</li><li>اس سے <span class="key">یکسانیت، قوام</span> اور <span class="key">حساس یا خوشبودار اجزاء</span> کے تحفظ پر اثر پڑ سکتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">6</bdi>. معیار کی جانچ</div><p>ضرورت کے مطابق یہ چیزیں جانچی جاتی ہیں:</p><div class="chips"><span class="chip">شناخت</span><span class="chip">ظاہری شکل</span><span class="chip">یکسانیت</span><span class="chip">نمی</span><span class="chip">جراثیمی آلودگی</span><span class="chip">بھاری دھاتیں</span><span class="chip">متعلقہ شکل کے دوسرے معیارات</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">7</bdi>. پیکنگ، لیبل اور ذخیرہ</div><p>یہ اہم ہیں:</p><div class="chips"><span class="chip">مناسب برتن</span><span class="chip">دوا کا صحیح نام</span><span class="chip">بیچ کی تفصیل</span><span class="chip">راستۂ استعمال</span><span class="chip">متعلقہ احتیاط</span><span class="chip">مقررہ ذخیرہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">8</bdi>. دستاویزات</div><p><span class="key">خام مال سے تیار شدہ بیچ تک</span> مناسب ریکارڈ رکھنے سے تیاری کا سراغ اور معیار کی نگرانی ممکن ہوتی ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="unwan" aria-labelledby="t-unwan" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">7</bdi>۔ انفرادی مرکب پڑھتے وقت اہم عنوانات</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ہر مرکب میں یہ <bdi class="n" dir="ltr">6</bdi> عنوان دیکھیں</div><table class="mini"><thead><tr><th>عنوان</th><th>مطلب</th></tr></thead><tbody><tr><td>اجزاءِ مخصوصہ</td><td>اہم یا نمایاں جز یا اجزاء</td></tr><tr><td>اجزاءِ ترکیبی</td><td>نسخے میں شامل تمام اجزاء اور ان کی مقررہ مقدار</td></tr><tr><td>ترکیبِ تیاری</td><td>دوا بنانے کا مخصوص طریقہ اور ترتیب</td></tr><tr><td>افعال و خواص</td><td>دوا سے منسوب روایتی افعال اور خصوصیات</td></tr><tr><td>محلِ استعمال</td><td>مرض، عضو یا مقام جہاں اس دوا کا استعمال بیان ہو</td></tr><tr><td>مقدارِ خوراک یا طریقۂ استعمال</td><td>منہ سے لی جانے والی دوا کے لیے مقدار؛ بیرونی یا مقامی دوا کے لیے مناسب مقام اور طریقۂ اطلاق</td></tr></tbody></table></div></section>
+<section class="panel" role="tabpanel" id="hifazat" aria-labelledby="t-hifazat" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">8</bdi>۔ اہم حفاظتی اور امتحانی وضاحت</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>حفاظتی نکات</div><ul class="dots"><li>مختلف کتابوں میں <span class="key">ایک ہی نام کی دوا</span> کے نسخے مختلف ہو سکتے ہیں۔</li><li>ہمیشہ متعلقہ <span class="key">قرابادین، نیشنل فارمولری</span> یا مقررہ <span class="key">مونوگراف</span> دیکھیں۔</li><li>مرکب میں <span class="key">زیادہ اجزاء</span> ہونا خود بخود <span class="key">زیادہ اثر یا زیادہ حفاظت</span> کا ثبوت نہیں۔</li><li>بعض اجزاء میں <span class="key">زہریلے</span> نباتاتی، معدنی یا دھاتی مادے ہو سکتے ہیں۔</li><li><span class="key">تدبیر یا مصلح</span> کی موجودگی سے حفاظت خود بخود ثابت نہیں ہوتی۔</li><li><span class="key">منظور شدہ طریقۂ تیاری</span> اور موزوں <span class="key">معیار کی جانچ</span> ضروری ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مختصر امتحانی جواب</div><p>مرکب ایسی دوا ہے جو <span class="key">دو یا زیادہ دوائی اجزاء</span> سے <span class="key">مقررہ نسخے</span> کے مطابق تیار کی جائے۔ اس کی ترکیب کے اہم مقاصد یہ ہیں:</p><ol class="steps"><li>مطلوبہ روایتی افعال کو جمع کرنا</li><li>اجزاء کی معاونت یا اصلاح</li><li>ذائقے اور قبولیت کو بہتر بنانا</li><li>مناسب شکلِ دوا فراہم کرنا</li><li>معیاری تیاری و ذخیرہ میں مدد دینا</li></ol></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

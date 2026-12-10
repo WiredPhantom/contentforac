@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معجون کا تعارف - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fbf8f2;--line:#ece3d3;--ink:#2d261b;--muted:#6e6250;--card:#fff;
+  --hbg:#fff3dc;--hfg:#6b3e00;--hsub:#8a5a1a;--thbg:#7a4a12;--thfg:#ffffff;--c0:#b45309;--b0:#fff1dc;--c1:#9f1239;--b1:#fde9ee;--c2:#1d4ed8;--b2:#e8eefd;--c3:#7e22ce;--b3:#f4e9fd;--c4:#0e7490;--b4:#e1f3f7;--c5:#a16207;--b5:#fcf4d6;--c6:#be123c;--b6:#fdeaee;--c7:#4338ca;--b7:#ecebfc;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#tarif,.tab-tarif,.row-tarif{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+#naam,.tab-naam,.row-naam{--pc:#9f1239;--pb:#fde9ee;--tc:#9f1239;--tb:#fde9ee;--rc:#9f1239;--rb:#fde9ee}
+#tarkeeb1,.tab-tarkeeb1,.row-tarkeeb1{--pc:#1d4ed8;--pb:#e8eefd;--tc:#1d4ed8;--tb:#e8eefd;--rc:#1d4ed8;--rb:#e8eefd}
+#tarkeeb2,.tab-tarkeeb2,.row-tarkeeb2{--pc:#7e22ce;--pb:#f4e9fd;--tc:#7e22ce;--tb:#f4e9fd;--rc:#7e22ce;--rb:#f4e9fd}
+</style>
+</head>
+<body class="h-soft cs-outline tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں خلاصہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>عنوان</th><th>خلاصہ</th></tr></thead><tbody><tr class="row-tarif" data-go="tarif" tabindex="0"><td>تعریف و قوام</td><td><ul><li>شہد / شکر / مصری کے قوام میں ادویہ کا باریک سفوف</li><li>قوام نرم حلوے جیسا</li><li>قوامی مادہ دوا کا تین گنا</li></ul></td></tr><tr class="row-naam" data-go="naam" tabindex="0"><td>مختلف نام</td><td><ul><li>مفرحات، جوارش، اطریفل، دواء المسک، دواء الکرکم</li><li>نام الگ کیونکہ ترکیب، اجزاء، مرض یا طریقۂ استعمال خاص ہے</li></ul></td></tr><tr class="row-tarkeeb1" data-go="tarkeeb1" tabindex="0"><td>ترکیب <bdi class="n" dir="ltr">1</bdi> تا <bdi class="n" dir="ltr">5</bdi></td><td><ul><li>عرق یا پانی</li><li>شہد میں پانی نہیں</li><li>ترنجبین، شیرخشت اور گڑ پہلے گھول کر صاف</li><li>مربے قوام میں پہلے</li><li>مغزیات کا شیرہ قوام پختہ ہونے سے پہلے</li></ul></td></tr><tr class="row-tarkeeb2" data-go="tarkeeb2" tabindex="0"><td>ترکیب <bdi class="n" dir="ltr">6</bdi> تا <bdi class="n" dir="ltr">9</bdi></td><td><ul><li>مصطگی آخر میں یا گھی میں حل</li><li>سفوف تھوڑا تھوڑا</li><li>مشک، عنبر، زعفران عرق میں کھرل</li><li>حجریات نہایت باریک</li></ul></td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-tarif" role="tab" id="t-tarif" aria-controls="tarif" aria-selected="true">تعریف و قوام</button><button class="tab tab-naam" role="tab" id="t-naam" aria-controls="naam" aria-selected="false" tabindex="-1">مختلف نام</button><button class="tab tab-tarkeeb1" role="tab" id="t-tarkeeb1" aria-controls="tarkeeb1" aria-selected="false" tabindex="-1">ترکیب (<bdi class="n" dir="ltr">1</bdi> تا <bdi class="n" dir="ltr">5</bdi>)</button><button class="tab tab-tarkeeb2" role="tab" id="t-tarkeeb2" aria-controls="tarkeeb2" aria-selected="false" tabindex="-1">ترکیب (<bdi class="n" dir="ltr">6</bdi> تا <bdi class="n" dir="ltr">9</bdi>)</button></div>
+<section class="panel" role="tabpanel" id="tarif" aria-labelledby="t-tarif"><div class="banner"><div class="big">🍯 معجون</div><div class="small">عَجَنَ = گوندنا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>لغوی تعریف اور اشتقاق</div><ul class="dots"><li>معجون عربی لفظ <span class="key">"عَجَنَ"</span> سے بنا ہے۔</li><li>لغوی معنی: <span class="key">"گوندنا"</span> یا <span class="key">"گوندا ہوا"</span>۔</li><li>اسے <span class="key">"سرشتہ"</span> بھی کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>طبی اصطلاح</div><ul class="dots"><li>معجون وہ <span class="key">نیم جامد</span> مرکب ہے جو <span class="key">شہد، شکر یا مصری</span> کے قوام میں ادویہ کا <span class="key">باریک سفوف</span> ملا کر بنایا جاتا ہے۔</li><li>اس کا قوام <span class="key">نرم حلوے</span> کی طرح ہو جاتا ہے۔</li><li>دوا کا سفوف قوام میں ڈال کر <span class="key">آہستہ آہستہ ہلایا</span> جاتا ہے، یہاں تک کہ وہ <span class="key">گوندے ہوئے آٹے</span> کی طرح ہو جائے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>قوام اور تناسب</div><ul class="dots"><li>قوامی مادہ (شکر، شہد یا مصری وغیرہ) عام طور پر دوا کے <span class="key">کل وزن کا تین گنا</span> ہوتا ہے۔</li></ul><div class="formula"><span>دوا <bdi class="n" dir="ltr">1</bdi> حصہ</span><i>+</i><span>قوامی مادہ <bdi class="n" dir="ltr">3</bdi> حصے</span></div><ul class="dots"><li>بعض اوقات یہ تناسب <span class="key">کم</span> بھی کیا جا سکتا ہے، خاص طور پر جب نسخے میں خود <span class="key">شیریں اجزاء</span> موجود ہوں۔</li><li>قوام <span class="key">بالکل خشک نہ ہو</span>، بلکہ حلوے کی طرح <span class="key">نرم اور نیم جامد (<bdi class="en" dir="ltr">Semi-solid</bdi>)</span> رہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📜</span>تاریخ اور موجد</div><ul class="dots"><li>معجون کا استعمال <span class="key">قدیم مصری دور</span> سے شروع ہوا۔</li><li>طبی تاریخ کے مطابق <span class="key">حکیم ہرمس</span> کو معجون کا موجد مانا جاتا ہے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="naam" aria-labelledby="t-naam" hidden><div class="banner"><div class="big">🗂️ معجون جیسے مرکبات کے الگ نام</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>ایک ہی ترکیب، الگ نام</div><p>بعض قوامی مرکبات <span class="key">اسی ترکیب</span> سے بنتے ہیں، لیکن مختلف وجوہات کی بنا پر ان کے <span class="key">الگ نام</span> رکھے جاتے ہیں، مثلاً:</p><ol class="steps"><li>مفرحات</li><li>جوارش</li><li>اطریفل</li><li>دواء المسک</li><li>دواء الکرکم، وغیرہ</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>الگ نام کی وجوہات</div><ul class="dots"><li>دواؤں کی <span class="key">خاص ترکیب و تیاری</span></li><li>ان میں کچھ <span class="key">مخصوص اجزاء</span> کی خصوصی شمولیت</li><li>کسی <span class="key">خاص مرض</span> میں ان کا استعمال</li><li>یا ان کے استعمال کا <span class="key">خاص طریقہ</span></li></ul></div></section>
+<section class="panel" role="tabpanel" id="tarkeeb1" aria-labelledby="t-tarkeeb1" hidden><div class="banner"><div class="big">⚗️ عمومی ترکیبِ تیاری: <bdi class="n" dir="ltr">1</bdi> تا <bdi class="n" dir="ltr">5</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">1</bdi>. عرق یا سادہ پانی</div><ul class="dots"><li>اگر نسخے میں کوئی <span class="key">عرق</span> شامل ہو تو قوام <span class="key">اسی عرق</span> میں بنایا جاتا ہے۔</li><li>عرق نہ ہو تو <span class="key">سادہ پانی</span> بھی استعمال کر سکتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span><bdi class="n" dir="ltr">2</bdi>. شہد کا استعمال</div><ul class="dots"><li>اگر معجون میں <span class="key">شہد</span> ہو تو <span class="key">پانی ڈالنے کی ضرورت نہیں</span>۔</li><li>شہد کو صرف چھان کر اور <span class="key">مصفّیٰ (صاف)</span> کر کے دواؤں کا سفوف ملا دینا کافی ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">3</bdi>. ترنجبین اور شیرخشت کی صفائی</div><ul class="dots"><li>اگر نسخے میں شکر و شہد کے علاوہ <span class="key">ترنجبین اور شیرخشت</span> ہوں تو پہلے انہیں <span class="key">پانی میں گھول</span> کر <span class="key">تنکوں اور کانٹوں</span> سے صاف کریں، اور ان کے <span class="key">کنکر و مٹی</span> الگ کر لیں۔</li><li>پھر اس میں شکر یا شہد ملا کر قوام تیار کریں۔</li><li>اسی طرح <span class="key">گڑ</span> کا قوام بنانا ہو تو پہلے گڑ کو پانی میں گھول کر چھان لیں، پھر قوام بنائیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">4</bdi>. مربہ جات اور مغزیات</div><ol class="steps"><li><span class="key">مربہ جات</span> کو پیس کر سفوف (گودا) بنا لیں۔</li><li><span class="key">مغزیات</span> کو الگ سے باریک کوٹ کر سفوف بنا لیں۔</li><li>مربہ جات کو قوام میں ملا کر <span class="key">قوام پختہ</span> کریں۔</li><li>پھر دوسری ادویہ کا سفوف ملائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">5</bdi>. مغزیات کا شیرہ</div><p>اگر مغزیات کا <span class="key">شیرہ</span> بنایا گیا ہو تو اسے <span class="key">قوام پختہ ہونے سے پہلے</span> ملا دیں، پھر قوام کو پختہ کریں۔</p></div></section>
+<section class="panel" role="tabpanel" id="tarkeeb2" aria-labelledby="t-tarkeeb2" hidden><div class="banner"><div class="big">⚗️ عمومی ترکیبِ تیاری: <bdi class="n" dir="ltr">6</bdi> تا <bdi class="n" dir="ltr">9</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">6</bdi>. مصطگی جیسی ادویہ</div><ul class="dots"><li>اگر نسخے میں <span class="key">مصطگی</span> جیسی <span class="key">رال دار</span> دوا ہو تو اسے الگ <span class="key">ہلکے ہاتھوں</span> سے کھرل کر کے <span class="key">بالکل آخر میں</span> ملائیں۔</li><li>یا بعض اوقات اسے <span class="key">روغنِ زرد (دیسی گھی)</span> یا <span class="key">روغنِ بادام</span> میں حل کر کے قوام میں ملایا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span><bdi class="n" dir="ltr">7</bdi>. سفوف ملانے کا طریقہ</div><ul class="dots"><li>باریک سفوف کو <span class="key">تھوڑا تھوڑا</span> کر کے ڈالیں اور اچھی طرح ملاتے جائیں۔</li><li>کیونکہ <span class="key">ایک ساتھ</span> سفوف ڈالنے سے قوام میں <span class="key">گٹھلیاں (گلٹیاں)</span> بن جاتی ہیں، اور سفوف پورے قوام میں <span class="key">یکساں</span> نہیں پھیلتا۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">8</bdi>. مشک، عنبر اور زعفران</div><p>ایسی <span class="key">قیمتی اور خوشبودار</span> دوائیں ہوں تو انہیں <span class="key">مناسب عرق</span> میں ڈال کر اچھی طرح <span class="key">کھرل</span> کریں، پھر قوام میں ملائیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="n" dir="ltr">9</bdi>. حَجریات (معدنی ادویہ)</div><p>اگر نسخے میں <span class="key">حجریات</span> (پتھر یا معدنی اجزاء) ہوں تو انہیں الگ سے <span class="key">نہایت باریک سفوف</span> کر کے قوام میں ملائیں۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

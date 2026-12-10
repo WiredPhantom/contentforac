@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذرور - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fbf8f2;--line:#ece3d3;--ink:#2d261b;--muted:#6e6250;--card:#fff;
+  --hbg:#fff3dc;--hfg:#6b3e00;--hsub:#8a5a1a;--thbg:#7a4a12;--thfg:#ffffff;--c0:#b45309;--b0:#fff1dc;--c1:#9f1239;--b1:#fde9ee;--c2:#1d4ed8;--b2:#e8eefd;--c3:#7e22ce;--b3:#f4e9fd;--c4:#0e7490;--b4:#e1f3f7;--c5:#a16207;--b5:#fcf4d6;--c6:#be123c;--b6:#fdeaee;--c7:#4338ca;--b7:#ecebfc;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#qula,.tab-qula,.row-qula{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+#katth,.tab-katth,.row-katth{--pc:#9f1239;--pb:#fde9ee;--tc:#9f1239;--tb:#fde9ee;--rc:#9f1239;--rb:#fde9ee}
+</style>
+</head>
+<body class="h-soft cs-outline tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-qula" data-go="qula" tabindex="0"><td>ذرور قلاع</td><td>گلنار فارسی</td><td><ul><li>محلل ورم</li><li>دافع عفونت</li></ul></td><td>ضرورت کے مطابق منہ میں چھڑکیں</td></tr><tr class="row-katth" data-go="katth" tabindex="0"><td>ذرور کتھ</td><td>کات سفید</td><td>دافع قلاع</td><td>چٹکی بھر، منہ میں چھڑکیں</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ دونوں ذرور <span class="key">قلاع (منہ کے چھالے)</span> کے لیے ہیں، اور دونوں میں <span class="key">کات سفید، دانہ ہیل خرد، طباشیر</span> مشترک ہیں۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">ذرور کا بیان</button><button class="tab tab-qula" role="tab" id="t-qula" aria-controls="qula" aria-selected="false" tabindex="-1">ذرور قلاع</button><button class="tab tab-katth" role="tab" id="t-katth" aria-controls="katth" aria-selected="false" tabindex="-1">ذرور کتھ</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🧂 ذرور کا بیان</div><div class="small">زخم پر چھڑکنے والی دوا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعارف اور لغوی معنی</div><ul class="dots"><li>ذرور <span class="key">عربی</span> لفظ ہے؛ لغوی معنی: <span class="key">"زخم یا چھالے پر چھڑکنے والی دوا"</span>۔</li><li><span class="key">اصطلاحاً:</span> دوا کا وہ <span class="key">باریک سفوف</span> جو <span class="key">خارجاً</span> چھڑک کر استعمال ہو، ان پر:</li></ul><div class="chips"><span class="chip">زخم</span><span class="chip">قروح</span><span class="chip">پھوڑے، پھنسی</span><span class="chip">آبلے</span><span class="chip">قلاع دہن (منہ کے چھالے)</span><span class="chip">جریان وغیرہ</span></div><ul class="dots"><li>ذرور کو ہندی میں <span class="key">"برکی"</span> کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>معالجاتی خصوصیات اور افعال</div><p>مختلف ادویہ کے تناسب سے اس میں یہ خصوصیات ہوتی ہیں، اور اسی لحاظ سے استعمال کیا جاتا ہے:</p><ul class="dots"><li>حابس الدم (خون روکنے والی)</li><li>مجفف (سکھانے والی)</li><li>مدمل (زخم بھرنے والی)</li><li>مبرد (ٹھنڈک پہنچانے والی)</li><li>دافع لذع اور دافع حکہ (جلن اور خارش دور کرنے والی)</li><li>جاذب (نمی جذب کرنے والی)</li><li>جراثیم کش (<bdi class="en" dir="ltr">Antiseptic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "زخم کی کہانی"</div><p>زخم پر کیا ہوتا ہے؟ اسی ترتیب سے ذرور کے افعال:</p><div class="chain"><span class="node">🩸 خون بہے = حابس الدم</span><span class="arr">◄</span><span class="node">💧 رطوبت رسے = جاذب + مجفف</span><span class="arr">◄</span><span class="node">🦠 جراثیم آئیں = جراثیم کش</span><span class="arr">◄</span><span class="node">🔥 جلن، خارش = مبرد + دافع لذع و حکہ</span><span class="arr">◄</span><span class="node">🩹 آخر میں بھرے = مدمل</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال اور اقسام</div><ul class="dots"><li>استعمال میں اتنا <span class="key">تنوع (<bdi class="en" dir="ltr">Diversion / Variation</bdi>)</span> ہے کہ بعض اطباء نے اسے <span class="key">امراض چشم</span>، اور <span class="key">گنج و سفعہ</span> (بالوں کے امراض) میں بھی لکھا ہے۔</li><li>قرابادین کی کتابوں میں کئی ذرور ہیں، جیسے:</li></ul><div class="chips"><span class="chip">ذرور زرد</span><span class="chip">ذرور چاکسو</span><span class="chip">ذرور قلاع</span><span class="chip">ذرور مجفف</span><span class="chip">ذرور کتھ</span></div><ul class="dots"><li>زخموں کی <span class="key">اصلاح و اندمال (بھرنے)</span> کے لیے، یا <span class="key">سیلان الدم (خون بہنے)</span> کو روکنے کے لیے۔</li><li>جلد کے <span class="key">تقشری امراض (<bdi class="en" dir="ltr">like psoriasis</bdi>)</span> اور <span class="key">قلاع دہن</span> وغیرہ میں بھی۔</li></ul></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">⚠️</span>اہم احتیاطیں (تیاری کے اصول)</div><ul class="dots"><li>سفوف <span class="key">انتہائی باریک</span>، یعنی <span class="key"><bdi class="n" dir="ltr">100</bdi> نمبر کی چھلنی سے بھی باریک</span> ہو؛ کیونکہ موٹے ذرات زخم میں <span class="key">لذع (جلن)</span> کا سبب بن سکتے ہیں۔</li><li>تیاری میں <span class="key">صفائی</span> کا خاص خیال رکھا جائے، تاکہ یہ <span class="key">متعدی جسم</span> سے پاک رہے؛ ورنہ زخم میں <span class="key">تعدیہ (انفیکشن)</span> ہو سکتا ہے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="qula" aria-labelledby="t-qula" hidden><div class="banner"><div class="big">👄 ذرور قلاع</div><div class="small"><bdi class="en" dir="ltr">Zaroor-e-Qula</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ ذرور <span class="key">قلاع</span> میں کارآمد ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">گلنار فارسی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">20</bdi> گرام</span><div class="chips"><span class="chip">گلنار فارسی</span><span class="chip">گل سرخ</span><span class="chip">کات سفید</span><span class="chip">دانہ ہیل خرد</span><span class="chip">طباشیر</span><span class="chip">کبابہ خنداں</span></div></li><li><span class="nm">کافور</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>حسب دستور کوٹ چھان کر <span class="key">باریک سفوف</span> بنا لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>محلل ورم (<bdi class="en" dir="ltr">Anti inflammatory</bdi>)</li><li>دافع عفونت (<bdi class="en" dir="ltr">Antiseptic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "سوجن اور سڑن"</div><p>منہ کے چھالے میں دو مسئلے: <span class="key">سوجن</span> اور <span class="key">عفونت (سڑن، بدبو)</span>:</p><div class="mgrid"><div class="mcell"><span class="big">محلل ورم</span><span class="sm">سوجن کھولے</span></div><div class="mcell"><span class="big">دافع عفونت</span><span class="sm">کافور اور کبابہ: جراثیم اور بدبو دور</span></div></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>قلاع (منہ کے چھالے) میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">ضرورت کے مطابق</span><br>منہ میں چھڑکیں</div></div></section>
+<section class="panel" role="tabpanel" id="katth" aria-labelledby="t-katth" hidden><div class="banner"><div class="big">🤎 ذرور کتھ</div><div class="small"><bdi class="en" dir="ltr">Zaroor-e-Katth</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">کات سفید</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">کات سفید</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">6</bdi> گرام</span><div class="chips"><span class="chip">کات سفید</span><span class="chip">کباب چینی</span><span class="chip">دانہ ہیل خرد</span><span class="chip">طباشیر</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو باریک کوٹ چھان کر ذرور بنائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع قلاع (<bdi class="en" dir="ltr">Anti thrush</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p><span class="key">کتھا</span> پان میں منہ کے لیے ڈالا جاتا ہے؛ یہی کتھا (کات) منہ کے چھالوں کا علاج ہے: <span class="key">دافع قلاع</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>قلاع (منہ آنے) میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>ترکیب استعمال</div><div class="dose"><span class="num">چٹکی بھر</span><br>منہ میں چھڑکیں</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

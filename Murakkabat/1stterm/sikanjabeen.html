@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سکنجبین - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f4f6f9;--line:#dbe1e8;--ink:#1e2733;--muted:#586474;--card:#fff;
+  --hbg:#2f3b4e;--hfg:#ffffff;--hsub:#d5dce7;--thbg:#2f3b4e;--thfg:#ffffff;--c0:#c2410c;--b0:#fff0e7;--c1:#1d4ed8;--b1:#e8eefd;--c2:#a21caf;--b2:#fbe9fc;--c3:#b91c1c;--b3:#fdeaea;--c4:#0f766e;--b4:#e0f3f1;--c5:#a16207;--b5:#fcf3d8;--c6:#6d28d9;--b6:#f1eafd;--c7:#be185d;--b7:#fde9f2;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#2f3b4e;--pb:#eef0f6;--tc:#2f3b4e;--tb:#eef0f6;--rc:#2f3b4e;--rb:#eef0f6}
+#bazoori,.tab-bazoori,.row-bazoori{--pc:#c2410c;--pb:#fff0e7;--tc:#c2410c;--tb:#fff0e7;--rc:#c2410c;--rb:#fff0e7}
+#sada,.tab-sada,.row-sada{--pc:#1d4ed8;--pb:#e8eefd;--tc:#1d4ed8;--tb:#e8eefd;--rc:#1d4ed8;--rb:#e8eefd}
+#ansali,.tab-ansali,.row-ansali{--pc:#a21caf;--pb:#fbe9fc;--tc:#a21caf;--tb:#fbe9fc;--rc:#a21caf;--rb:#fbe9fc}
+#lemuni,.tab-lemuni,.row-lemuni{--pc:#b91c1c;--pb:#fdeaea;--tc:#b91c1c;--tb:#fdeaea;--rc:#b91c1c;--rb:#fdeaea}
+#nanai,.tab-nanai,.row-nanai{--pc:#0f766e;--pb:#e0f3f1;--tc:#0f766e;--tb:#e0f3f1;--rc:#0f766e;--rb:#e0f3f1}
+</style>
+</head>
+<body class="h-solid cs-shadow tb-box tb-split">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-bazoori" data-go="bazoori" tabindex="0"><td>سکنجبین بزوری</td><td>تخم کاسنی</td><td>مدر</td><td><bdi class="n" dir="ltr">25</bdi> ملی لیٹر، ہمراہ عرق گاؤ زبان <bdi class="n" dir="ltr">30</bdi> ملی لیٹر / عرق بادیان <bdi class="n" dir="ltr">30</bdi> ملی لیٹر</td></tr><tr class="row-sada" data-go="sada" tabindex="0"><td>سکنجبین سادہ</td><td>سرکہ</td><td><ul><li>حمی معویہ میں مسکن</li><li>مانع قے</li></ul></td><td><bdi class="n" dir="ltr">25</bdi> ملی لیٹر، ہمراہ عرق گاؤ زبان <bdi class="n" dir="ltr">125</bdi> ملی لیٹر</td></tr><tr class="row-ansali" data-go="ansali" tabindex="0"><td>سکنجبین عنصلی</td><td>عنصل</td><td>محلل صلابت</td><td><bdi class="n" dir="ltr">25</bdi> ملی لیٹر</td></tr><tr class="row-lemuni" data-go="lemuni" tabindex="0"><td>سکنجبین لیمونی</td><td>لیموں</td><td><ul><li>مفید برائے حمی معویہ</li><li>مانع قے</li><li>مقوی معدہ</li><li>مقوی جگر</li></ul></td><td><bdi class="n" dir="ltr">25 - 50</bdi> ملی لیٹر، ہمراہ عرق گاؤ زبان، آب تازہ</td></tr><tr class="row-nanai" data-go="nanai" tabindex="0"><td>سکنجبین نعناعی</td><td>پودینہ</td><td><ul><li>ہاضم</li><li>مانع قے</li></ul></td><td><bdi class="n" dir="ltr">12 - 25</bdi> ملی لیٹر، ہمراہ عرق گاؤ زبان</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ <span class="key">مانع قے</span> تین میں ہے: سادہ، لیمونی، نعناعی۔ سب میں قوام <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span>۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">تعارف</button><button class="tab tab-bazoori" role="tab" id="t-bazoori" aria-controls="bazoori" aria-selected="false" tabindex="-1">بزوری</button><button class="tab tab-sada" role="tab" id="t-sada" aria-controls="sada" aria-selected="false" tabindex="-1">سادہ</button><button class="tab tab-ansali" role="tab" id="t-ansali" aria-controls="ansali" aria-selected="false" tabindex="-1">عنصلی</button><button class="tab tab-lemuni" role="tab" id="t-lemuni" aria-controls="lemuni" aria-selected="false" tabindex="-1">لیمونی</button><button class="tab tab-nanai" role="tab" id="t-nanai" aria-controls="nanai" aria-selected="false" tabindex="-1">نعناعی</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🍯 سکنجبین</div><div class="small">تعارف اور بیان</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>معنی اور ترکیبی اجزاء</div><p>سکنجبین، فارسی لفظ <span class="key">"سرکہ"</span> اور عربی لفظ <span class="key">"انگبین" (شہد)</span> کا معرب ہے:</p><div class="formula"><span>سرکہ</span><i>+</i><span>انگبین (شہد)</span><i>=</i><span>سکنجبین</span></div><p>اس کے <span class="key">دو بنیادی اجزاء</span> لازم و ملزوم ہیں:</p><ol class="steps"><li>سرکہ</li><li>شہد یا شکر</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📜</span>تاریخی پس منظر اور ارتقاء</div><ul class="dots"><li>طب کے ابتدائی دور میں <span class="key">شہد کثرت</span> سے ملتا تھا، اس لیے سکنجبین <span class="key">شہد ہی</span> سے بنائی جاتی تھی۔</li><li>بعد میں جب شہد کی <span class="key">پیداوار کم</span> ہو گئی اور <span class="key">قیمت بڑھنے</span> لگی، تو شہد کی جگہ <span class="key">شکر</span> کا استعمال بڑھتا چلا گیا۔</li><li>طب کی جن کتابوں میں صرف "سکنجبین" لکھا ہے، اس سے مراد <span class="key">"سکنجبین عسلی"</span> ہی ہے، کیونکہ پرانے وقتوں میں سکنجبین خالص شہد سے بنتی تھی۔</li><li>طبی تاریخ کے مطابق سکنجبین کے <span class="key">موجد فیثاغورث</span> ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🗂️</span>سکنجبین کی اقسام</div><table class="mini"><thead><tr><th>قسم</th><th>کس چیز سے بنتی ہے</th></tr></thead><tbody><tr><td><bdi class="n" dir="ltr">1</bdi>. سکنجبین سادہ</td><td>سرکہ + شکر</td></tr><tr><td><bdi class="n" dir="ltr">2</bdi>. سکنجبین عسلی</td><td>سرکہ + خالص شہد</td></tr><tr><td><bdi class="n" dir="ltr">3</bdi>. سکنجبین لیمونی</td><td>لیموں کا رس + شکر</td></tr><tr><td><bdi class="n" dir="ltr">4</bdi>. سکنجبین نعناعی</td><td>عرق نعناع (پودینے کا عرق)</td></tr><tr><td><bdi class="n" dir="ltr">5</bdi>. سکنجبین مرکب</td><td>کسی خاص دوا کے جوشاندے میں سرکہ اور شکر ملا کر قوام</td></tr></tbody></table><ul class="dots"><li>سکنجبین مرکب کا نام اس کے <span class="key">خاص اجزاء</span> پر رکھا جاتا ہے، جیسے <span class="key">سکنجبین عنصلی</span> یا <span class="key">سکنجبین بزوری</span>۔</li><li>یعنی جس جزء کی شمولیت اہم ہو، اسی کی مناسبت سے سکنجبین کا نام رکھا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>قوام اور تیاری کا تناسب</div><ul class="dots"><li>سکنجبین ایک <span class="key">سیال قوامی مرکب</span> ہے، اس کا قوام شربت کی طرح <span class="key">ایک تار</span> کا ہوتا ہے۔</li><li>سرکہ اور شہد کا تناسب عام طور پر <span class="key"><bdi class="n" dir="ltr">1:4</bdi></span> ہوتا ہے:</li></ul><div class="formula"><span>سرکہ <bdi class="n" dir="ltr">1</bdi> حصہ</span><i>+</i><span>شہد <bdi class="n" dir="ltr">4</bdi> حصے</span></div></div></section>
+<section class="panel" role="tabpanel" id="bazoori" aria-labelledby="t-bazoori" hidden><div class="banner"><div class="big">🌾 سکنجبین بزوری</div><div class="small"><bdi class="en" dir="ltr">SIKANJABEEN-E-BOZOORI</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">بزور (بیج، تخم)</span> اہم جزء کے طور پر شامل ہیں، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">تخم کاسنی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">25</bdi> گرام</span><div class="chips"><span class="chip">تخم کاسنی</span><span class="chip">تخم کرفس</span><span class="chip">بادیان</span></div></li><li><span class="nm">سرکہ خالص</span><span class="am"><bdi class="n" dir="ltr">60</bdi> ملی لیٹر</span></li><li><span class="nm">شکر</span><span class="am"><bdi class="n" dir="ltr">1.5</bdi> کلو گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">2</bdi> گرام</span><div class="chips"><span class="chip">ست لیموں</span><span class="chip">نطرون بنجاوی</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>پہلے <span class="key"><bdi class="n" dir="ltr">3</bdi> اجزاء</span> (تخم کاسنی، تخم کرفس، بادیان) کو رات کے وقت <span class="key"><bdi class="n" dir="ltr">1.5</bdi> لیٹر پانی</span> اور سرکہ میں بھگو دیں۔</li><li>صبح کو چھان کر سفید شکر اور ست لیموں ملا کر دوبارہ چھانیں۔</li><li>آنچ پر رکھ کر اتنا پکائیں کہ <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام تیار ہو جائے۔</li><li>آخری مرحلے میں <span class="key">نطرون بنجاوی</span> کو تھوڑے آب مقطر میں حل کر کے ڈالیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مُدر (<bdi class="en" dir="ltr">Diuretic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 فعل یاد رکھنے کا طریقہ</div><p><span class="key">بزوری ⇐ بول</span>: تینوں بیج (کاسنی، کرفس، بادیان) <span class="key">پیشاب آور</span> ہیں۔ مدر یعنی <span class="key">رکی ہوئی چیز کو بہا دینے والا</span>:</p><div class="chain"><span class="node">مدر</span><span class="arr">◄</span><span class="node">حیض و بول کا احتباس کھلے</span><span class="arr">◄</span><span class="node">جگر و طحال کے فضلات باہر</span></div><p class="tip">💡 اسی لیے مقدار کے ساتھ بھی <span class="key">عرق بادیان</span> ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>احتباس حیض و بول میں مفید ہے۔</li><li>جگر اور طحال کے فضلات کے اخراج میں کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">25</bdi> ملی لیٹر</span><br>ہمراہ عرق گاؤ زبان <bdi class="n" dir="ltr">30</bdi> ملی لیٹر / عرق بادیان <bdi class="n" dir="ltr">30</bdi> ملی لیٹر</div></div></section>
+<section class="panel" role="tabpanel" id="sada" aria-labelledby="t-sada" hidden><div class="banner"><div class="big">🫙 سکنجبین سادہ</div><div class="small"><bdi class="en" dir="ltr">SIKANJABEEN-E-SADA</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں صرف <span class="key">سرکہ، شہد اور قند سفید</span> شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">سرکہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">سرکہ</span><span class="am"><bdi class="n" dir="ltr">1250</bdi> ملی لیٹر</span></li><li><span class="nm">شکر</span><span class="am"><bdi class="n" dir="ltr">1</bdi> کلو گرام</span></li><li><span class="nm">ست لیموں</span></li><li><span class="nm">نطرون بنجاوی</span></li></ul><p class="tip">💡 ست لیموں اور نطرون بنجاوی کی مقدار درج نہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>شکر اور سرکہ کو اتنا پکائیں کہ <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام تیار ہو جائے۔</li><li>آخری مرحلے میں <span class="key">نطرون بنجاوی</span> کو تھوڑے آب مقطر میں حل کر کے ڈالیں، اور آنچ سے اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>حمی معویہ میں مسکن (<bdi class="en" dir="ltr">Sedative for typhoid fever</bdi>)</li><li>مانع قے (<bdi class="en" dir="ltr">Anti emetic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: ترشی ٹھنڈک دیتی ہے</div><p>سرکہ <span class="key">ترش اور ٹھنڈا</span> ہے۔ متلی میں لوگ کھٹی چیز چوستے ہیں، اور ٹھنڈک بخار کی تیزی کم کرتی ہے:</p><div class="mgrid"><div class="mcell"><span class="big">🤢 ترشی</span><span class="sm">مانع قے (متلی، قے)</span></div><div class="mcell"><span class="big">🌡️ ٹھنڈک</span><span class="sm">حمی معویہ میں مسکن (صفراوی بخار)</span></div></div><p class="tip">💡 مواقع تین: متلی قے، صفراوی بخار، پیاس۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>متلی، قے میں مفید ہے۔</li><li>صفراوی بخاروں میں کارآمد ہے۔</li><li>پیاس میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">25</bdi> ملی لیٹر</span><br>ہمراہ عرق گاؤ زبان <bdi class="n" dir="ltr">125</bdi> ملی لیٹر</div></div></section>
+<section class="panel" role="tabpanel" id="ansali" aria-labelledby="t-ansali" hidden><div class="banner"><div class="big">🧅 سکنجبین عنصلی</div><div class="small"><bdi class="en" dir="ltr">SIKANJABEEN-E-ANSALI</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">عنصل</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">عنصل</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">عنصل</span><span class="am"><bdi class="n" dir="ltr">250</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">2.5</bdi> کلو گرام</span></li><li><span class="nm">نطرون بنجاوی</span><span class="am"><bdi class="n" dir="ltr">5</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>عنصل (پیاز) کو باریک کاٹ کر <span class="key">سرکہ</span> میں جوش دیں۔</li><li>پھر چھان کر شکر سفید ملا کر <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام تیار کریں۔</li><li>آخر میں تھوڑے آب مقطر میں <span class="key">نطرون بنجاوی</span> حل کر کے ملائیں۔</li><li>آنچ سے اتار کر محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>محلل صلابت (<bdi class="en" dir="ltr">Discutient / Resolvent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 فعل یاد رکھنے کا طریقہ</div><p>عنصل <span class="key">جنگلی پیاز</span> ہے، اور پیاز <span class="key">تیز</span> ہوتی ہے۔ تیز چیز <span class="key">سختی کو پگھلاتی</span> ہے:</p><div class="chain"><span class="node">عنصل (تیز)</span><span class="arr">◄</span><span class="node">صلابت (سختی) کو تحلیل = محلل صلابت</span><span class="arr">◄</span><span class="node">جگر و طحال کی صلابت</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>جگر اور طحال کی صلابت میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">25</bdi> ملی لیٹر</span></div></div></section>
+<section class="panel" role="tabpanel" id="lemuni" aria-labelledby="t-lemuni" hidden><div class="banner"><div class="big">🍋 سکنجبین لیمونی</div><div class="small"><bdi class="en" dir="ltr">SIKANJABEEN-E-LEMUNI</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">لیموں</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">لیموں</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">300</bdi> ملی لیٹر</span><div class="chips"><span class="chip">آب لیموں کاغذی</span><span class="chip">سرکہ گنے کا (سرکہ نیشکر)</span><span class="chip">عرق گلاب</span></div></li><li><span class="nm">قند سفید</span><span class="am"><bdi class="n" dir="ltr">2</bdi> کلو گرام</span></li><li><span class="nm">نطرون بنجاوی</span><span class="am"><bdi class="n" dir="ltr">4</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>عرق گلاب اور آب لیموں میں قند سفید (شکر سفید) ڈال کر گرم کریں۔</li><li>قند گھل جائے تو اتار کر چھان لیں۔</li><li>جب <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام تیار ہو جائے تو <span class="key">سرکہ انگوری</span> ملا کر دوبارہ گرم کریں۔</li><li>جب دوبارہ <bdi class="n" dir="ltr">70</bdi> فیصد کا قوام تیار ہونے کو آئے تو <span class="key">نطرون بنجاوی</span> آب مقطر میں حل کر کے ڈالیں۔</li><li><span class="key">ایک جوش</span> آنے پر اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مفید برائے حمی معویہ (<bdi class="en" dir="ltr">Antiemetic Effective in typhoid fever</bdi>)</li><li>مانع قے (<bdi class="en" dir="ltr">Anti emetic</bdi>)</li><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomachic</bdi>)</li><li>مقوی جگر (<bdi class="en" dir="ltr">Liver tonic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "سادہ + <bdi class="n" dir="ltr">2</bdi>"</div><p>لیموں بھی سرکے کی طرح <span class="key">ترش</span> ہے، اس لیے پہلے دو افعال سکنجبین سادہ والے ہیں، پھر لیموں کے اپنے دو:</p><div class="formula"><span>(حمی معویہ</span><i>+</i><span>مانع قے)</span><i>+</i><span>(مقوی معدہ</span><i>+</i><span>مقوی جگر)</span></div><p>مواقع اسی ترتیب میں: <span class="key">پیاس اور قے</span> (عطش مفرط، ہیضہ، غثیان، قے) ← پھر <span class="key">ہاضمہ</span> (ضعف ہضم، سوء ہضم، ضعف معدہ) ← آخر میں <span class="key">جگر</span> (ضعف کبد)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><div class="chips"><span class="chip">عطش مفرط</span><span class="chip">ضعف ہضم</span><span class="chip">ہیضہ</span><span class="chip">غثیان</span><span class="chip">قے</span><span class="chip">سوء ہضم</span><span class="chip">ضعف معدہ</span><span class="chip">ضعف کبد</span></div><p>ان سب میں مفید ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">25 - 50</bdi> ملی لیٹر</span><br>ہمراہ عرق گاؤ زبان، آب تازہ</div></div></section>
+<section class="panel" role="tabpanel" id="nanai" aria-labelledby="t-nanai" hidden><div class="banner"><div class="big">🌿 سکنجبین نعناعی</div><div class="small"><bdi class="en" dir="ltr">SIKANJABEEN-E-NA'NAI</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">نعناع (پودینہ)</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">پودینہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">پودینہ خشک</span><span class="am"><bdi class="n" dir="ltr">50</bdi> گرام</span></li><li><span class="nm">آب لیموں</span><span class="am"><bdi class="n" dir="ltr">130</bdi> ملی لیٹر</span></li><li><span class="nm">نطرون بنجاوی</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>پودینہ خشک کو <span class="key"><bdi class="n" dir="ltr">250</bdi> ملی لیٹر پانی</span> میں جوش دے کر چھان لیں۔</li><li>پھر آب لیموں، قند سفید اور سرکہ کو باہم ملا کر چھان لیں۔</li><li>آنچ پر <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام تیار کریں۔</li><li>آخری مرحلے میں <span class="key">نطرون بنجاوی <bdi class="n" dir="ltr">3</bdi> گرام</span> حل کر کے ڈالیں اور اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>مانع قے (<bdi class="en" dir="ltr">Antiemetic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>پودینہ = <span class="key">ہاضمے کی چٹنی</span>۔ کھانے کے ساتھ پودینہ اسی لیے کھاتے ہیں:</p><div class="chain"><span class="node">ہاضم (سوء ہضم)</span><span class="arr">◄</span><span class="node">مانع قے (قے)</span><span class="arr">◄</span><span class="node">صفرا کی تیزی کم</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>سوء ہضم اور قے میں مفید ہے۔</li><li>صفرا کی تیزی کو کم کرنے میں کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">12 - 25</bdi> ملی لیٹر</span><br>ہمراہ عرق گاؤ زبان</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

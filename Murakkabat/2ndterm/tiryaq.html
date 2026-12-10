@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تریاق - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f3f8fb;--line:#d6e5ee;--ink:#16262f;--muted:#52666f;--card:#fff;
+  --hbg:linear-gradient(135deg,#124e78,#1b6a9c);--hfg:#ffffff;--hsub:#d8ebf7;--thbg:#dcecf6;--thfg:#124e78;--c0:#1b6a9c;--b0:#e4f1fa;--c1:#b4532a;--b1:#fcede5;--c2:#8b3fa8;--b2:#f5ebfa;--c3:#a8174a;--b3:#fce7ee;--c4:#8a6200;--b4:#fbf2d6;--c5:#0b7a75;--b5:#dff4f2;--c6:#4b52c4;--b6:#ebecfc;--c7:#a03a14;--b7:#fbeae2;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#arba,.tab-arba,.row-arba{--pc:#1b6a9c;--pb:#e4f1fa;--tc:#1b6a9c;--tb:#e4f1fa;--rc:#1b6a9c;--rb:#e4f1fa}
+#pechish,.tab-pechish,.row-pechish{--pc:#b4532a;--pb:#fcede5;--tc:#b4532a;--tb:#fcede5;--rc:#b4532a;--rb:#fcede5}
+#meda,.tab-meda,.row-meda{--pc:#8b3fa8;--pb:#f5ebfa;--tc:#8b3fa8;--tb:#f5ebfa;--rc:#8b3fa8;--rb:#f5ebfa}
+#nazla,.tab-nazla,.row-nazla{--pc:#a8174a;--pb:#fce7ee;--tc:#a8174a;--tb:#fce7ee;--rc:#a8174a;--rb:#fce7ee}
+#wabai,.tab-wabai,.row-wabai{--pc:#8a6200;--pb:#fbf2d6;--tc:#8a6200;--tb:#fbf2d6;--rc:#8a6200;--rb:#fbf2d6}
+</style>
+</head>
+<body class="h-solid cs-pilllabel tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-arba" data-go="arba" tabindex="0"><td>تریاق اربعہ</td><td>حب الغار</td><td><ul><li>دافع سموم</li><li>دافع تشنج</li><li>مفتح سدد</li><li>مدر بول</li><li>دافع خفقان</li><li>مقوی دماغ</li></ul></td><td><bdi class="n" dir="ltr">2-5</bdi> گرام، ہمراہ گرم شیر تخم خرفہ سیاہ</td></tr><tr class="row-pechish" data-go="pechish" tabindex="0"><td>تریاق پیچش</td><td>ہلیلہ زرد</td><td><ul><li>دافع زحیر و اسہال</li><li>ہاضم</li><li>کاسر ریاح</li><li>مقوی معدہ</li><li>مشتہی</li></ul></td><td><bdi class="n" dir="ltr">3</bdi> گرام صبح و شام، ہمراہ آب سادہ</td></tr><tr class="row-meda" data-go="meda" tabindex="0"><td>تریاق معدہ</td><td>نوشادر</td><td><ul><li>ہاضم</li><li>مقوی معدہ</li></ul></td><td><bdi class="n" dir="ltr">375</bdi> ملی گرام، ہمراہ آب تازہ</td></tr><tr class="row-nazla" data-go="nazla" tabindex="0"><td>تریاق نزلہ</td><td>خشخاش</td><td><ul><li>دافع نزلہ</li><li>دافع سعال</li><li>منقی رطوبات دماغ</li></ul></td><td><bdi class="n" dir="ltr">10</bdi> گرام، صبح اور بوقت خواب</td></tr><tr class="row-wabai" data-go="wabai" tabindex="0"><td>تریاق وبائی</td><td>مرمکی</td><td><ul><li>دافع طاعون</li><li>دافع ہیضہ</li></ul></td><td><bdi class="n" dir="ltr">1-2</bdi> گولیاں صبح شام، ہمراہ عرق گلاب</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ تریاق کی کوئی ایک شکل نہیں: اربعہ، پیچش، نزلہ <span class="key">معجون</span> جیسے؛ معدہ <span class="key">سفوف</span>؛ وبائی <span class="key">گولیاں</span>۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">تعارف</button><button class="tab tab-arba" role="tab" id="t-arba" aria-controls="arba" aria-selected="false" tabindex="-1">اربعہ</button><button class="tab tab-pechish" role="tab" id="t-pechish" aria-controls="pechish" aria-selected="false" tabindex="-1">پیچش</button><button class="tab tab-meda" role="tab" id="t-meda" aria-controls="meda" aria-selected="false" tabindex="-1">معدہ</button><button class="tab tab-nazla" role="tab" id="t-nazla" aria-controls="nazla" aria-selected="false" tabindex="-1">نزلہ</button><button class="tab tab-wabai" role="tab" id="t-wabai" aria-controls="wabai" aria-selected="false" tabindex="-1">وبائی</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🐍 تریاق کا بیان</div><div class="small">تریوق / تریاک</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>لفظ تریاق کے معانی</div><p>لفظ تریاق کئی معنوں میں بولا جاتا ہے:</p><ol class="steps"><li>یونانی لفظ <span class="key">«تریوق» (<bdi class="en" dir="ltr">Th</bdi>ē<bdi class="en" dir="ltr">riak</bdi>ē)</span> سے ماخوذ ہے، جس کے معنی ہیں <span class="key">سمی اور گزندہ حیوانات</span> (جیسے سانپ اور بچھو وغیرہ)۔ مشہور طبی کتاب <span class="key">«بحر الجواہر»</span> میں بھی وجہ تسمیہ یہی بیان کی گئی ہے۔</li><li>بعض اطباء کے مطابق اس مرکب کا نام تریاق اس وقت پڑا جب نسخے میں <span class="key">سانپ کا گوشت</span> شامل کیا گیا۔</li><li>قدیم اطباء کے مطابق تریاق کا لفظ <span class="key">زہریلی اور قاتل ادویہ</span> کے لیے بھی بولا جاتا ہے۔</li><li>فارسی لفظ <span class="key">تریاک</span> کے معنی <span class="key">دافع زہر</span> ہیں؛ اسی لیے جو مرکبات خاص طور پر <span class="key">دافع زہر</span> اثر رکھتے ہوں، ان کا نام تریاق رکھا گیا۔</li><li><span class="key">وبائی امراض</span> (جیسے ہیضہ اور طاعون) کی <span class="key">سمیت</span> دور کرنا اور <span class="key">بطور حفظ ماتقدم</span> استعمال کرنا بھی تریاق کا خاص فعل ہے؛ اس لیے وبائی امراض میں تریاق خاص اہمیت رکھتا ہے۔</li></ol><p class="tip">💡 پانچوں معانی کا مرکز ایک ہے: <span class="key">زہر</span>۔ زہریلا جانور ← اس کا گوشت ← زہریلی دوا ← زہر کا توڑ ← وبا کا زہر۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>تریاق کے نام کیسے رکھے جاتے ہیں؟</div><table class="mini"><thead><tr><th>بنیاد</th><th>مثال</th></tr></thead><tbody><tr><td>مرض کے نام پر</td><td>تریاق نزلہ، تریاق پیچش</td></tr><tr><td>دواؤں کی تعداد پر</td><td>تریاق اربعہ (<bdi class="n" dir="ltr">4</bdi>)، تریاق ثمانیہ (<bdi class="n" dir="ltr">8</bdi>)</td></tr><tr><td>کسی خاص عضو پر</td><td>تریاق معدہ</td></tr></tbody></table></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>تریاق کی شکل اور ترکیب</div><ul class="dots"><li>تریاق ادویہ کی <span class="key">کسی ایک خاص شکل</span> میں شمار نہیں ہوتا۔</li><li>کچھ نسخے <span class="key">نیم جامد، معجون کی طرح</span> ہوتے ہیں؛ کچھ <span class="key">سفوف</span> اور <span class="key">حبوب</span> کی شکل میں ہیں۔</li><li>اس لیے جو نسخہ جس شکل میں ہو، اس کی ترکیب <span class="key">اسی شکل کے اصولوں</span> کے مطابق کی جائے گی۔</li><li>مثلاً معجون کی شکل والے تریاق، <span class="key">معجون کی عمومی ترکیب</span> کے اصولوں سے بنیں گے۔</li><li>اسی طرح سفوف یا حبوب والے تریاق، <span class="key">سفوف و حبوب کی عمومی ترکیب</span> کے مطابق بنیں گے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="arba" aria-labelledby="t-arba" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">4</bdi>️⃣ تریاق اربعہ</div><div class="small"><bdi class="en" dir="ltr">Tiryaq-e-Arba</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">چار (اربعہ)</span> اجزاء اہمیت کے ساتھ شامل ہیں، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">حب الغار</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">20</bdi> گرام</span><div class="chips"><span class="chip">حب الغار</span><span class="chip">جنطیانا</span><span class="chip">مرمکی</span><span class="chip">زراوند طویل</span></div></li><li><span class="nm">شکر سفید / شہد</span><span class="am"><bdi class="n" dir="ltr">320</bdi> گرام</span></li></ul><p class="tip">💡 <bdi class="n" dir="ltr">4</bdi> دوائیں × <bdi class="n" dir="ltr">20</bdi> = <bdi class="n" dir="ltr">80</bdi> گرام؛ شکر <bdi class="n" dir="ltr">320</bdi> گرام = دوا کا <span class="key">چار گنا</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو کوٹ کر <span class="key"><bdi class="n" dir="ltr">60</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li>شکر سفید / شہد میں ضرورت کے مطابق <span class="key">آب مقطر</span> ڈال کر آگ پر گرم کریں۔</li><li>اتار کر چھانیں، پھر دوبارہ آنچ پر رکھ کر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں۔</li><li>سفوف ڈال کر خوب ملائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع سموم (<bdi class="en" dir="ltr">Antidote</bdi>)</li><li>دافع تشنج (<bdi class="en" dir="ltr">Anti spasmodic</bdi>)</li><li>مفتح سدد (<bdi class="en" dir="ltr">Deobstruent</bdi>)</li><li>مدر بول (<bdi class="en" dir="ltr">Diuretic</bdi>)</li><li>دافع خفقان (<bdi class="en" dir="ltr">Anti palpitation</bdi>)</li><li>مقوی دماغ (<bdi class="en" dir="ltr">Cephalic tonic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "سرد زہر کا توڑ، گرم دوا"</div><p>اربعہ کی چاروں دوائیں <span class="key">گرم</span> ہیں، اس لیے یہ <span class="key">سرد زہروں اور سرد امراض</span> میں کام آتا ہے:</p><table class="mini"><thead><tr><th>فعل</th><th>جوڑی والا موقع</th></tr></thead><tbody><tr><td>دافع سموم</td><td>تسمم (زہر)</td></tr><tr><td>دافع تشنج + مقوی دماغ</td><td>تشنج، صرع، ضعف دماغ</td></tr><tr><td>مفتح سدد + مدر بول</td><td>تسدد عروق، استسقاء</td></tr><tr><td>دافع خفقان</td><td>دل کی گھبراہٹ</td></tr></tbody></table><p class="tip">💡 <span class="key">گرمی کھولتی ہے:</span> رکاوٹ (سدد) کھولے، پیشاب کھولے، اکڑن (تشنج) کھولے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>تسمم، تشنج، قولنج، تسدد عروق، استسقاء، عسر ولادت، صرع اور ضعف دماغ میں مفید ہے۔</li><li>سرد زہروں اور سرد امراض میں کارآمد ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">2-5</bdi> گرام</span><br>ہمراہ گرم شیر تخم خرفہ سیاہ</div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><ul class="dots"><li>بعض اطباء سفوف کیے ہوئے اجزاء کو <span class="key">روغن گاؤ</span> سے <span class="key">چرب</span> بھی کرتے ہیں۔</li><li>یہ تریاق تیار ہونے کے <span class="key"><bdi class="n" dir="ltr">40</bdi> دن بعد</span> استعمال کرانا زیادہ فائدہ مند ہے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="pechish" aria-labelledby="t-pechish" hidden><div class="banner"><div class="big">🌀 تریاق پیچش</div><div class="small"><bdi class="en" dir="ltr">Tiryaq-e-Pechish</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>مرض <span class="key">پیچش</span> میں مفید ہے، اسی مناسبت سے اسے تریاق پیچش کہتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">ہلیلہ زرد</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">25</bdi> گرام</span><div class="chips"><span class="chip">پوست ہلیلہ زرد</span><span class="chip">نانخواہ (اجوائن دیسی)</span><span class="chip">زیرہ سفید</span></div></li><li><span class="nm">شہد</span><span class="am"><bdi class="n" dir="ltr">225</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">اجوائن دیسی</span> اور <span class="key">زیرہ سفید</span> کو <span class="key">بریاں</span> کر لیں (بھون لیں)۔</li><li><span class="key">پوست ہلیلہ زرد</span> کا حسب دستور سفوف کر کے <span class="key">چرب</span> کر لیں (روغن وغیرہ سے چرب کرنا یا بھوننا)۔</li><li>شہد کا قوام بنا کر سفوف ملائیں، <span class="key">معجون کی طرح</span> تیار کر کے محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع زحیر و اسہال</li><li>ہاضم</li><li>کاسر ریاح</li><li>مقوی معدہ</li><li>مشتہی</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "تین دوائیں، تین کام"</div><div class="mgrid"><div class="mcell"><span class="big">ہلیلہ زرد</span><span class="sm">قابض ⇐ دافع زحیر و اسہال</span></div><div class="mcell"><span class="big">اجوائن</span><span class="sm">گرم ⇐ کاسر ریاح</span></div><div class="mcell"><span class="big">زیرہ</span><span class="sm">ہاضم + مشتہی + مقوی معدہ</span></div></div><p class="tip">💡 مواقع بھی یہی: پیچش، اسہال (ہلیلہ)؛ نفخ شکم (اجوائن)؛ ضعف معدہ، اشتہا، ہضم (زیرہ)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>پیچش، اسہال اور نفخ شکم میں مفید ہے۔</li><li>ضعف معدہ، ضعف اشتہا اور ضعف ہضم میں استعمال کیا جاتا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">3</bdi> گرام</span><br>صبح و شام، ہمراہ آب سادہ</div></div></section>
+<section class="panel" role="tabpanel" id="meda" aria-labelledby="t-meda" hidden><div class="banner"><div class="big">🍽️ تریاق معدہ</div><div class="small"><bdi class="en" dir="ltr">Tiryaq-e-Meda</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ تریاق <span class="key">امراض معدہ</span> میں بہت مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">نوشادر</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">نوشادر</span><span class="am"><bdi class="n" dir="ltr">12</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">6</bdi> گرام</span><div class="chips"><span class="chip">فلفل سیاہ</span><span class="chip">نمک سیاہ</span></div></li><li><span class="nm">الائچی سفید مع پوست</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو حسب دستور کوٹ کر <span class="key">سفوف</span> بنا لیں۔</li></ol><p class="tip">💡 یہ تریاق <span class="key">سفوف</span> کی شکل میں ہے، قوام نہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomachic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "چٹپٹا چورن"</div><p>نوشادر، کالی مرچ، کالا نمک، الائچی: یہ <span class="key">ہاضمے کا چورن</span> ہے۔ چورن کے دو ہی کام:</p><div class="chips"><span class="chip">کھانا ہضم کرے = ہاضم</span><span class="chip">معدہ مضبوط کرے = مقوی معدہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>قوت ہاضمہ کو درست کرتا ہے۔</li><li>ضعف معدہ میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">375</bdi> ملی گرام</span><br>ہمراہ آب تازہ</div></div></section>
+<section class="panel" role="tabpanel" id="nazla" aria-labelledby="t-nazla" hidden><div class="banner"><div class="big">🤧 تریاق نزلہ</div><div class="small"><bdi class="en" dir="ltr">Tiryaq-e-Nazla</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ تریاق <span class="key">نزلہ</span> میں خاص طور پر مفید ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">خشخاش</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">تخم خشخاش</span><span class="am"><bdi class="n" dir="ltr">400</bdi> گرام</span></li><li><span class="nm">پوست خشخاش</span><span class="am"><bdi class="n" dir="ltr">40</bdi> گرام</span></li><li><span class="nm">اسطوخودوس، رب السوس، کتیرا، گل سرخ، صمغ عربی، مرمکی، نشاستہ</span><span class="am"><bdi class="n" dir="ltr">50</bdi> گرام</span></li><li><span class="nm">تخم کاہو</span><span class="am"><bdi class="n" dir="ltr">200</bdi> گرام</span></li><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">100</bdi> گرام</span><div class="chips"><span class="chip">گل گاؤزباں</span><span class="chip">کشنیز</span></div></li><li><span class="nm">اجوائن خراسانی</span><span class="am"><bdi class="n" dir="ltr">30</bdi> گرام</span></li><li><span class="nm">لیموں (ست لیموں)</span><span class="am"><bdi class="n" dir="ltr">3</bdi> گرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">3</bdi> کلوگرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>اجوائن خراسانی، اسطوخودوس، پوست خشخاش، تخم خشخاش، تخم کاہو، کشنیز خشک اور گل گاؤزباں کو <span class="key">رات کو <bdi class="n" dir="ltr">6</bdi> لیٹر</span> پانی میں بھگو دیں۔</li><li>صبح جوش دیں؛ جب <span class="key"><bdi class="n" dir="ltr">3</bdi> لیٹر</span> پانی رہ جائے تو مل چھان کر جوشاندہ لیں۔</li><li>باقی خشک اجزاء کو حسب دستور کوٹ کر <span class="key"><bdi class="n" dir="ltr">60</bdi> نمبر</span> کی چھلنی سے چھان کر سفوف بنائیں۔</li><li>شکر کو جوشاندے میں گھول کر چھان لیں، ضرورت ہو تو پانی ملا کر آنچ پر رکھیں۔</li><li><span class="key">ست لیموں</span> ملا کر قوام بنائیں، اور سفوف ڈال کر خوب ملائیں۔</li></ol><div class="formula"><span><bdi class="n" dir="ltr">6</bdi> لیٹر پانی</span><i>←</i><span>جوش</span><i>←</i><span><bdi class="n" dir="ltr">3</bdi> لیٹر جوشاندہ (آدھا)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع نزلہ (<bdi class="en" dir="ltr">Anti catarrhal</bdi>)</li><li>دافع سعال (<bdi class="en" dir="ltr">Anti cough</bdi>)</li><li>منقی رطوبات دماغ (<bdi class="en" dir="ltr">Cleaning impurities of brain</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "نزلہ اوپر سے نیچے"</div><p>نزلہ کا مطلب ہے <span class="key">اترنا</span>: رطوبت دماغ سے حلق کی طرف اترتی ہے:</p><div class="chain"><span class="node">🧠 دماغ کی رطوبت صاف = منقی رطوبات دماغ</span><span class="arr">◄</span><span class="node">👃 اترنا بند = دافع نزلہ</span><span class="arr">◄</span><span class="node">🫁 حلق میں نہ گرے = دافع سعال</span></div><p class="tip">💡 <span class="key">خشخاش</span> سکون دے کر نزلہ اور کھانسی کو روکتی ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>نزلہ، نزلہ مزمن، کھانسی اور دماغی رطوبات کے تنقیہ میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">10</bdi> گرام</span><br>صبح اور بوقت خواب</div></div></section>
+<section class="panel" role="tabpanel" id="wabai" aria-labelledby="t-wabai" hidden><div class="banner"><div class="big">🛡️ تریاق وبائی</div><div class="small"><bdi class="en" dir="ltr">Tiryaq-e-Wabai</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>یہ تریاق <span class="key">وباء</span> کے خلاف بہت مؤثر ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">مرمکی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">10</bdi> گرام</span><div class="chips"><span class="chip">مرمکی</span><span class="chip">زعفران</span></div></li><li><span class="nm">صبر زرد</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li><li><span class="nm">عرق گلاب</span><span class="am"><bdi class="n" dir="ltr">120</bdi> ملی لیٹر</span></li><li><span class="nm">ورق نقرہ</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو <span class="key">عرق گلاب</span> میں اتنا <span class="key">کھرل</span> کریں کہ <span class="key">پیسٹ (<bdi class="en" dir="ltr">Paste</bdi>)</span> بن کر خشک ہونے لگیں۔</li><li>پھر <span class="key">چنے کے برابر</span> گولیاں بنا لیں۔</li></ol><p class="tip">💡 یہ تریاق <span class="key">گولیوں (حبوب)</span> کی شکل میں ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع طاعون (<bdi class="en" dir="ltr">Anti plague</bdi>)</li><li>دافع ہیضہ (<bdi class="en" dir="ltr">Anti cholera</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: "دو بڑی وبائیں"</div><p>نام <span class="key">وبائی</span>، تو افعال بھی <span class="key">دو مشہور وبائیں</span>:</p><div class="chips"><span class="chip">🐀 طاعون</span><span class="chip">💧 ہیضہ</span></div><p class="tip">💡 کام دو طرح: وبا کے دنوں میں <span class="key">پہلے سے بچاؤ</span> (حفظ ماتقدم)، اور بیماری ہو جائے تو <span class="key">علاج</span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>وبائی امراض کے دنوں میں <span class="key">حفظ ماتقدم</span> کے طور پر مفید ہے۔</li><li>ہیضہ اور طاعون میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">1-2</bdi> گولیاں</span><br>صبح شام، ہمراہ عرق گلاب</div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><p>بچوں کو دینا ہو تو گولیوں پر <span class="key">ورق نقرہ</span> چڑھائیں، کیونکہ <span class="key">صبر کی کڑواہٹ</span> بچوں کو ناگوار ہوتی ہے۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

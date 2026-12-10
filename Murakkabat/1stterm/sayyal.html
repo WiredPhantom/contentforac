@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سیال - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fbf8f2;--line:#ece3d3;--ink:#2d261b;--muted:#6e6250;--card:#fff;
+  --hbg:#fff3dc;--hfg:#6b3e00;--hsub:#8a5a1a;--thbg:#7a4a12;--thfg:#ffffff;--c0:#b45309;--b0:#fff1dc;--c1:#9f1239;--b1:#fde9ee;--c2:#1d4ed8;--b2:#e8eefd;--c3:#7e22ce;--b3:#f4e9fd;--c4:#0e7490;--b4:#e1f3f7;--c5:#a16207;--b5:#fcf4d6;--c6:#be123c;--b6:#fdeaee;--c7:#4338ca;--b7:#ecebfc;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#faulad,.tab-faulad,.row-faulad{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+#kafoor,.tab-kafoor,.row-kafoor{--pc:#9f1239;--pb:#fde9ee;--tc:#9f1239;--tb:#fde9ee;--rc:#9f1239;--rb:#fde9ee}
+#kibreet,.tab-kibreet,.row-kibreet{--pc:#1d4ed8;--pb:#e8eefd;--tc:#1d4ed8;--tb:#e8eefd;--rc:#1d4ed8;--rb:#e8eefd}
+#naushadar,.tab-naushadar,.row-naushadar{--pc:#7e22ce;--pb:#f4e9fd;--tc:#7e22ce;--tb:#f4e9fd;--rc:#7e22ce;--rb:#f4e9fd}
+#fizza,.tab-fizza,.row-fizza{--pc:#0e7490;--pb:#e1f3f7;--tc:#0e7490;--tb:#e1f3f7;--rc:#0e7490;--rb:#e1f3f7}
+#zahab,.tab-zahab,.row-zahab{--pc:#a16207;--pb:#fcf4d6;--tc:#a16207;--tb:#fcf4d6;--rc:#a16207;--rb:#fcf4d6}
+</style>
+</head>
+<body class="h-soft cs-outline tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-faulad" data-go="faulad" tabindex="0"><td>سیال فولاد</td><td>فولاد</td><td><ul><li>مقوی معدہ و جگر</li><li>مولد خون</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> قطرے، پانی میں</td></tr><tr class="row-kafoor" data-go="kafoor" tabindex="0"><td>سیال کافور</td><td>کافور</td><td><ul><li>دافع ہیضہ</li><li>مقوی معدہ</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> قطرے، پانی میں</td></tr><tr class="row-kibreet" data-go="kibreet" tabindex="0"><td>سیال کبریت</td><td>کبریت</td><td><ul><li>ہاضم</li><li>مصفی خون</li></ul></td><td><bdi class="n" dir="ltr">3 - 5</bdi> قطرے، پانی میں</td></tr><tr class="row-naushadar" data-go="naushadar" tabindex="0"><td>سیال نوشادر</td><td>نوشادر</td><td><ul><li>مقوی طحال و جگر</li><li>مشتہی</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> قطرے، ہمراہ آب تازہ، بعد از غذا</td></tr><tr class="row-fizza" data-go="fizza" tabindex="0"><td>سیالِ فضہ (سیالِ نقرہ)</td><td>فضہ (چاندی)</td><td><ul><li>مقویِ اعضائے رئیسہ</li><li>مقویِ باہ</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> قطرے، پانی میں</td></tr><tr class="row-zahab" data-go="zahab" tabindex="0"><td>سیالِ ذہب</td><td>ورقِ طلا (سونے کا ورق)</td><td><ul><li>مقویِ اعضائے رئیسہ</li><li>مقویِ باہ</li><li>مقویِ عام</li></ul></td><td><bdi class="n" dir="ltr">5</bdi> قطرے، پانی میں</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ سب سیال <span class="key">قطروں</span> میں دیے جاتے ہیں، زیادہ تر <span class="key"><bdi class="n" dir="ltr">5</bdi> قطرے پانی میں</span>۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">تعارف</button><button class="tab tab-faulad" role="tab" id="t-faulad" aria-controls="faulad" aria-selected="false" tabindex="-1">فولاد</button><button class="tab tab-kafoor" role="tab" id="t-kafoor" aria-controls="kafoor" aria-selected="false" tabindex="-1">کافور</button><button class="tab tab-kibreet" role="tab" id="t-kibreet" aria-controls="kibreet" aria-selected="false" tabindex="-1">کبریت</button><button class="tab tab-naushadar" role="tab" id="t-naushadar" aria-controls="naushadar" aria-selected="false" tabindex="-1">نوشادر</button><button class="tab tab-fizza" role="tab" id="t-fizza" aria-controls="fizza" aria-selected="false" tabindex="-1">فضہ</button><button class="tab tab-zahab" role="tab" id="t-zahab" aria-controls="zahab" aria-selected="false" tabindex="-1">ذہب</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">💧 سیال کا بیان</div><div class="small">سیال کا تعارف</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>سیال کس نے بنایا؟</div><ul class="dots"><li>دہلی کے مشہور طبی خانوادہ <span class="key">خاندانِ شریفی</span> نے وقت کی ضرورتوں اور تقاضوں کو سامنے رکھ کر یونانی دوا سازی کو منظم کیا۔</li><li>ساتھ ہی <span class="key">اشکالِ ادویہ میں اضافے</span> کی طرف رہنمائی کی۔</li><li>انہی کوششوں میں سے ایک ایجاد <span class="key">سیال</span> کی صورت میں سامنے آئی۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>سیال کی خوبیاں</div><p>یہ دوائی شکل دورِ جدید کی اہم ضرورتوں کو پورا کرتی تھی، جیسے:</p><ol class="steps"><li>کم مقدارِ خوراک</li><li>استعمال میں آسانی</li><li>سریع الاثر (جلدی اثر کرنے والی)، وغیرہ</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>سیال کیا ہے؟</div><ul class="dots"><li>اس شکل میں مختلف دوائی مادوں کو <span class="key">رقیق (پتلے) سیال</span> کی شکل دے کر قابلِ استعمال بنایا جاتا ہے۔</li><li>مثلاً ان کا سیال بنا کر ان کا استعمال <span class="key">نہایت مفید اور آسان</span> بنا دیا جاتا ہے:</li></ul><div class="chips"><span class="chip">فولاد</span><span class="chip">سونا</span><span class="chip">چاندی</span><span class="chip">گندھک</span><span class="chip">کافور</span><span class="chip">وغیرہ</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>آج کل کی حالت</div><ul class="dots"><li>بہت سی خوبیوں کے باوجود یہ دوائی شکل <span class="key">دھیرے دھیرے متروک</span> ہو گئی، اور مطبوں سے اس کا چلن ختم ہو گیا۔</li><li>حالانکہ اپنی <span class="key">خاص خوبیوں (کوالٹی خصوصیات)</span> کی وجہ سے سیالات جیسے مرکبات کی یونانی طب میں <span class="key">بڑی ضرورت</span> ہے۔</li><li>لہٰذا اسے <span class="key">دوبارہ رواج</span> اور چلن میں لانے کی کوشش کرنی چاہیے۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="faulad" aria-labelledby="t-faulad" hidden><div class="banner"><div class="big">⚙️ سیال فولاد</div><div class="small"><bdi class="en" dir="ltr">SAIYAL-E-FAULAD</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">فولاد</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">فولاد</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">برادہ فولاد</span><span class="am"><bdi class="n" dir="ltr">20</bdi> گرام</span></li><li><span class="nm">تیزاب شورہ</span><span class="am"><bdi class="n" dir="ltr">60</bdi> ملی لیٹر</span></li><li><span class="nm">پانی</span><span class="am"><bdi class="n" dir="ltr">20</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>تمام اجزاء کو باہم ملا کر آگ پر گرم کریں۔</li><li>جب برادہ فولاد <span class="key">حل</span> ہو جائے تو <span class="key"><bdi class="n" dir="ltr">200</bdi> ملی لیٹر پانی</span> ملا کر رکھ دیں۔</li><li>تھوڑی دیر بعد سیال <span class="key">نتھار</span> لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی معدہ و جگر (<bdi class="en" dir="ltr">Tonic for stomach and liver</bdi>)</li><li>مولد خون (<bdi class="en" dir="ltr">Haematogenic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: خون بننے کا راستہ</div><p>فولاد (لوہا) = <span class="key">خون</span>۔ اور یونانی طب میں خون <span class="key">جگر</span> میں بنتا ہے، جبکہ غذا پہلے <span class="key">معدہ</span> میں ہضم ہوتی ہے:</p><div class="chain"><span class="node">معدہ (ہضم)</span><span class="arr">◄</span><span class="node">جگر (خون بنتا ہے)</span><span class="arr">◄</span><span class="node">خون = مولد خون</span></div><p class="tip">💡 تینوں ایک ہی لکیر پر ہیں۔ اسی لیے مواقع بھی: ضعف معدہ و جگر + سوء القنیہ۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>معدہ و جگر کے ضعف میں مفید ہے۔</li><li>سوء القنیہ میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> قطرے</span><br>پانی میں ڈال کر نوش کرائیں۔</div></div></section>
+<section class="panel" role="tabpanel" id="kafoor" aria-labelledby="t-kafoor" hidden><div class="banner"><div class="big">❄️ سیال کافور</div><div class="small"><bdi class="en" dir="ltr">SAIYAL-E-KAFOOR</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">کافور</span> اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">کافور</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">کافور خالص</span><span class="am"><bdi class="n" dir="ltr">10</bdi> گرام</span></li><li><span class="nm">الکوحل / شراب سادہ</span><span class="am"><bdi class="n" dir="ltr">50</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><p>کافور اور الکوحل کو ملا کر محفوظ کر لیں۔ (سب سے آسان طریقہ: نہ آگ، نہ نتھارنا)</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>دافع ہیضہ (<bdi class="en" dir="ltr">Anticholera</bdi>)</li><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomachic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p><span class="key">کافور ⇐ کالرا</span>: دونوں "ک" سے۔ کالرا یعنی <span class="key">ہیضہ</span>، اور ہیضہ <span class="key">معدہ و امعاء</span> کی بیماری ہے:</p><div class="chain"><span class="node">دافع ہیضہ</span><span class="arr">◄</span><span class="node">مقوی معدہ</span></div><p class="tip">💡 مواقع تینوں <span class="key">ہاضمے</span> کے ہیں: ہیضہ، تخمہ، فساد ہضم۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>ہیضہ میں مفید ہے۔</li><li>تخمہ میں مفید ہے۔</li><li>فساد ہضم میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> قطرے</span><br>پانی میں ڈال کر نوش کرائیں۔</div></div></section>
+<section class="panel" role="tabpanel" id="kibreet" aria-labelledby="t-kibreet" hidden><div class="banner"><div class="big">🟡 سیال کبریت</div><div class="small"><bdi class="en" dir="ltr">SAIYAL-E-KIBREET</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">کبریت (گندھک)</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">کبریت</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">کبریت (گندھک املہ سار)</span><span class="am"><bdi class="n" dir="ltr">50</bdi> گرام</span></li><li><span class="nm">کشتہ صدف</span><span class="am"><bdi class="n" dir="ltr">100</bdi> گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>دونوں دواؤں کو باہم ملا کر <span class="key">کھرل</span> کریں۔</li><li>پھر <span class="key"><bdi class="n" dir="ltr">2</bdi> لیٹر پانی</span> میں حل کریں۔</li><li><span class="key">آتشین شیشی</span> میں ڈال کر نرم آنچ پر رکھیں۔</li><li>جب <span class="key"><bdi class="n" dir="ltr">250</bdi> ملی لیٹر</span> پانی رہ جائے تو آنچ سے اتار کر نتھار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>مصفی خون (<bdi class="en" dir="ltr">Blood purifier</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>گندھک = <span class="key">صفائی</span>: پہلے پیٹ کی، پھر خون کی:</p><div class="chain"><span class="node">ہاضم (غذا ٹھیک ہضم)</span><span class="arr">◄</span><span class="node">صاف خون بنے = مصفی خون</span></div><p class="tip">💡 مواقع: سوء ہضم + ضعف معدہ (ہاضم کی وجہ سے)، فساد خون (مصفی خون کی وجہ سے)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>سوء ہضم میں مفید ہے۔</li><li>ضعف معدہ میں مفید ہے۔</li><li>فساد خون میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">3 - 5</bdi> قطرے</span><br>پانی میں ڈال کر نوش کرائیں۔</div></div></section>
+<section class="panel" role="tabpanel" id="naushadar" aria-labelledby="t-naushadar" hidden><div class="banner"><div class="big">🧂 سیال نوشادر</div><div class="small"><bdi class="en" dir="ltr">SAIYAL-E-NAUSHADAR</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">نوشادر</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">نوشادر</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">نوشادر</span><span class="am"><bdi class="n" dir="ltr">250</bdi> گرام</span></li><li><span class="nm">بغیر بجھا ہوا چونا</span><span class="am"><bdi class="n" dir="ltr">4</bdi> کلو گرام</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>بغیر بجھے چونے کا <span class="key">نصف حصہ (<bdi class="n" dir="ltr">2</bdi> کلوگرام)</span> مٹی کی ہانڈی میں رکھیں۔</li><li>اس پر نوشادر رکھ کر ڈھک دیں، اور <span class="key">باقی بچا ہوا چونا</span> اوپر پھیلا دیں۔</li><li>ہانڈی کا منہ بند کر کے حسب دستور <span class="key">گل حکمت</span> کریں۔</li><li><span class="key"><bdi class="n" dir="ltr">12</bdi> گھنٹے</span> تک آگ پر رکھیں۔</li><li>ٹھنڈا ہونے پر نوشادر نکال لیں۔</li><li>چونے کو <span class="key"><bdi class="n" dir="ltr">1</bdi> لیٹر پانی</span> میں ڈال کر حل کریں، اور <span class="key"><bdi class="n" dir="ltr">24</bdi> گھنٹے</span> بعد پانی نتھار لیں۔</li><li>دوبارہ آنچ پر رکھ کر اتنا جوش دیں کہ <span class="key">سارا پانی اڑ</span> جائے اور صرف نوشادر باقی رہ جائے۔</li><li>اس نوشادر کو شیشی میں رکھیں، کچھ عرصے بعد یہ <span class="key">خود سیال</span> ہو جائے گا۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی طحال و جگر (<bdi class="en" dir="ltr">Tonic for spleen and liver</bdi>)</li><li>مشتہی (<bdi class="en" dir="ltr">Appetizer</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: پیٹ کا نقشہ</div><div class="mgrid"><div class="mcell"><span class="big">⬅️ بائیں طرف طحال</span><span class="sm">مقوی طحال</span></div><div class="mcell"><span class="big">➡️ دائیں طرف جگر</span><span class="sm">مقوی جگر</span></div></div><div class="mgrid"><div class="mcell"><span class="big">⬆️ بیچ میں معدہ</span><span class="sm">مشتہی (بھوک بڑھائے)</span></div><div class="mcell"><span class="big">🎯 مواقع</span><span class="sm">طحال و جگر بڑھے ہوئے + قلت اشتہاء</span></div></div><p class="tip">💡 جب جگر و طحال کا بوجھ (بڑھاؤ) ہٹتا ہے تو بھوک خود کھلتی ہے، اسی لیے خوراک <span class="key">بعد از غذا</span> ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>طحال اور جگر کے بڑھ جانے میں مفید ہے۔</li><li>قلت اشتہاء (بھوک کی کمی) میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> قطرے</span><br>ہمراہ آب تازہ، بعد از غذا۔</div></div></section>
+<section class="panel" role="tabpanel" id="fizza" aria-labelledby="t-fizza" hidden><div class="banner"><div class="big">🥈 سیالِ فِضّہ (یا سیالِ نقرہ)</div><div class="small">جزوِ خاص: فضہ (چاندی)</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس نسخے میں <span class="key">فضہ یعنی چاندی</span> بطورِ جزوِ خاص شامل ہے، اسی وجہ سے یہ نام رکھا گیا۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>جزوِ خاص</div><div class="chips"><span class="chip">فضہ (چاندی)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">برادہ چاندی</span><span class="am"><bdi class="n" dir="ltr">10</bdi> گرام</span></li><li><span class="nm">آبِ مقطر</span><span class="am"><bdi class="n" dir="ltr">40</bdi> ملی لیٹر</span></li><li><span class="nm">تیزابِ شورہ</span><span class="am"><bdi class="n" dir="ltr">60</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیبِ تیاری</div><ol class="steps"><li>تمام دواؤں کو <span class="key">ہلکی آنچ</span> پر پکائیں۔</li><li>محلول تیار ہونے پر اس میں <span class="key"><bdi class="n" dir="ltr">10</bdi> حصہ پانی</span> شامل کر کے محفوظ کر لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><ul class="dots"><li>مقویِ اعضائے رئیسہ</li><li>مقویِ باہ</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: قیمتی دھات = قیمتی اعضاء</div><p>چاندی اور سونا <span class="key">قیمتی دھاتیں</span> ہیں، اس لیے یہ جسم کے <span class="key">قیمتی (رئیس) اعضاء</span> کو طاقت دیتی ہیں:</p><div class="chain"><span class="node">دماغ + قلب + جگر = اعضائے رئیسہ</span><span class="arr">◄</span><span class="node">باہ</span></div><p class="tip">💡 چاندی کے <span class="key"><bdi class="n" dir="ltr">2</bdi> افعال</span>، اور سونا ایک قدم آگے: <span class="key"><bdi class="n" dir="ltr">3</bdi> افعال</span> (+ مقوی عام)۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محلِ استعمال</div><ul class="dots"><li>ضعفِ دماغ و اعصاب میں مفید ہے۔</li><li>ضعفِ قلب و جگر میں مفید ہے۔</li><li>ضعفِ باہ میں مستعمل ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدارِ خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> قطرے</span><br>پانی میں ڈال کر استعمال کرائیں۔</div></div></section>
+<section class="panel" role="tabpanel" id="zahab" aria-labelledby="t-zahab" hidden><div class="banner"><div class="big">🥇 سیالِ ذَہَب</div><div class="small">جزوِ خاص: ورقِ طلا (سونے کا ورق)</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس نسخے میں <span class="key">ذہب (سونا)</span> بطورِ جزوِ خاص شامل ہے، اسی وجہ سے یہ نام رکھا گیا۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>جزوِ خاص</div><div class="chips"><span class="chip">ورقِ طلا (سونے کا ورق)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اجزائے ترکیبی</div><ul class="ing"><li><span class="nm">ورقِ طلا</span><span class="am"><bdi class="n" dir="ltr">1</bdi> گرام</span></li><li><span class="nm">تیزابِ نمک</span><span class="am"><bdi class="n" dir="ltr">3</bdi> ملی لیٹر</span></li><li><span class="nm">تیزابِ شورہ</span><span class="am"><bdi class="n" dir="ltr">5</bdi> ملی لیٹر</span></li><li><span class="nm">آبِ مقطر</span><span class="am"><bdi class="n" dir="ltr">30</bdi> ملی لیٹر</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ترکیبِ تیاری</div><ol class="steps"><li>تیزابِ شورہ اور تیزابِ نمک دونوں ایک <span class="key">صاف شیشی</span> میں رکھیں۔</li><li>اسی میں <span class="key">سونے کے ورق</span> بھی ڈال دیں۔</li><li>جب سونے کے ورق حل ہو جائیں تو <span class="key">آبِ مقطر</span> شامل کریں۔</li><li>نتھار کر محفوظ کر لیں۔ یہی <span class="key">ماءُ الذَّہَب</span> ہے۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال و خواص</div><ul class="dots"><li>مقویِ اعضائے رئیسہ</li><li>مقویِ باہ</li><li>مقویِ عام</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p>سیالِ فضہ والے دونوں افعال <span class="key">+ مقوی عام</span>:</p><div class="formula"><span>اعضائے رئیسہ</span><i>+</i><span>باہ</span><i>+</i><span>عام</span><i>=</i><span>سیالِ ذہب</span></div><p>سونا سب سے قیمتی ہے، اس لیے یہ <span class="key">پورے جسم</span> (مقوی عام) کو طاقت دیتا ہے، حرارتِ غریزیہ کو جگاتا ہے، اسی لیے <span class="key">سل، دق اور ضعفِ عام</span> میں بھی دیا جاتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>محلِ استعمال</div><ul class="dots"><li>ضعفِ دماغ، ضعفِ جگر اور ضعفِ باہ میں مفید ہے۔</li><li>حرارتِ غریزیہ کو برانگیختہ کرتا (ابھارتا) ہے۔</li><li>سِل، دِق اور ضعفِ عام میں مستعمل ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدارِ خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">5</bdi> قطرے</span><br>پانی میں ڈال کر استعمال کرائیں۔</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

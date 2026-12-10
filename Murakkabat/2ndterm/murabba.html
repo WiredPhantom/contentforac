@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مربہ - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#fdf7f8;--line:#f0dfe3;--ink:#2e2126;--muted:#735e65;--card:#fff;
+  --hbg:#fde8ec;--hfg:#8a1d3b;--hsub:#a2445f;--thbg:#fbe1e7;--thfg:#8a1d3b;--c0:#be123c;--b0:#fdeaee;--c1:#1e40af;--b1:#e8edfb;--c2:#b45309;--b2:#fff1dc;--c3:#6b21a8;--b3:#f3e9fb;--c4:#0e7490;--b4:#e1f3f7;--c5:#9d174d;--b5:#fce8f1;--c6:#854d0e;--b6:#faf0dc;--c7:#3730a3;--b7:#ebeafb;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#intro,.tab-intro,.row-intro{--pc:#475569;--pb:#eef1f6;--tc:#475569;--tb:#eef1f6;--rc:#475569;--rb:#eef1f6}
+#amla,.tab-amla,.row-amla{--pc:#be123c;--pb:#fdeaee;--tc:#be123c;--tb:#fdeaee;--rc:#be123c;--rb:#fdeaee}
+#bailgiri,.tab-bailgiri,.row-bailgiri{--pc:#1e40af;--pb:#e8edfb;--tc:#1e40af;--tb:#e8edfb;--rc:#1e40af;--rb:#e8edfb}
+#zanjabeel,.tab-zanjabeel,.row-zanjabeel{--pc:#b45309;--pb:#fff1dc;--tc:#b45309;--tb:#fff1dc;--rc:#b45309;--rb:#fff1dc}
+</style>
+</head>
+<body class="h-line cs-stripe tb-under tb-lined">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>نام</th><th>جزء خاص</th><th>افعال</th><th>مقدار خوراک</th></tr></thead><tbody><tr class="row-amla" data-go="amla" tabindex="0"><td>مربیٰ آملہ</td><td>آملہ (تازہ)</td><td><ul><li>محرک قلب</li><li>مقوی دماغ</li><li>مقوی معدہ و جگر</li><li>مانع زحیر</li><li>مؤثر برائے بواسیر دموی</li><li>حابس خون</li></ul></td><td>آملہ <bdi class="n" dir="ltr">1</bdi> عدد، ہمراہ ورق نقرہ، صبح شام</td></tr><tr class="row-bailgiri" data-go="bailgiri" tabindex="0"><td>مربیٰ بیلگری</td><td>بیلگری</td><td><ul><li>مانع زحیر</li><li>حابس</li></ul></td><td><bdi class="n" dir="ltr">25</bdi> گرام (بعض اطباء <bdi class="n" dir="ltr">25 - 50</bdi> گرام)</td></tr><tr class="row-zanjabeel" data-go="zanjabeel" tabindex="0"><td>مربیٰ زنجبیل (ادرک)</td><td>زنجبیل</td><td><ul><li>مقوی باہ</li><li>مقوی معدہ</li><li>ہاضم</li><li>مشتہی</li><li>کاسر ریاح</li></ul></td><td><bdi class="n" dir="ltr">10 - 20</bdi> گرام، ناشتے سے قبل ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر / صبح، شام قبل از طعام</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، اس دوا کا پورا سبق کھل جائے گا۔ تینوں میں پھل اور شکر <span class="key">برابر وزن</span> (<bdi class="n" dir="ltr">3</bdi> کلو + <bdi class="n" dir="ltr">3</bdi> کلو)، اور قوام پہلے <span class="key"><bdi class="n" dir="ltr">70</bdi></span>، پھر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span>۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-intro" role="tab" id="t-intro" aria-controls="intro" aria-selected="true">تعارف</button><button class="tab tab-amla" role="tab" id="t-amla" aria-controls="amla" aria-selected="false" tabindex="-1">آملہ</button><button class="tab tab-bailgiri" role="tab" id="t-bailgiri" aria-controls="bailgiri" aria-selected="false" tabindex="-1">بیلگری</button><button class="tab tab-zanjabeel" role="tab" id="t-zanjabeel" aria-controls="zanjabeel" aria-selected="false" tabindex="-1">زنجبیل</button></div>
+<section class="panel" role="tabpanel" id="intro" aria-labelledby="t-intro"><div class="banner"><div class="big">🫙 مُربّہ کا بیان</div><div class="small">پروردہ / پالا ہوا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مربہ کیا ہے؟</div><ul class="dots"><li>مربہ <span class="key">عربی</span> زبان کا لفظ ہے، جس کے لغوی معنی ہیں <span class="key">"پروردہ"</span> یا <span class="key">"پالا ہوا"</span>۔</li><li>بعض <span class="key">تازہ پھلوں یا جڑوں</span> کو خاص ترکیب سے <span class="key">شکر یا شہد کے قوام</span> میں محفوظ کیا جاتا ہے، اسی مناسبت سے اسے مربہ کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مقصد اور افادیت</div><ul class="dots"><li>تازہ پھل <span class="key">ہر وقت دستیاب نہیں</span> ہوتے، اس لیے دوسرے موسموں کے لیے ان کے مربے بنا کر رکھ لیے جاتے ہیں، تاکہ <span class="key">بے موسم</span> بھی ان سے فائدہ اٹھایا جا سکے۔</li><li>اگرچہ مربوں سے <span class="key">وہ تمام فوائد</span> نہیں ملتے جو پھل کو اس کی فصل پر <span class="key">تازہ</span> کھانے سے ملتے ہیں۔</li><li>پھر بھی تازہ پھل نہ ہونے کی صورت میں ان سے <span class="key">کچھ فوائد ضرور</span> حاصل ہوتے ہیں۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="amla" aria-labelledby="t-amla" hidden><div class="banner"><div class="big">🟢 مربیٰ آملہ</div><div class="small"><bdi class="en" dir="ltr">Murabba-e-Amla</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">آملہ</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">آملہ (<bdi class="en" dir="ltr">Fresh - Emblica officinalis fruit</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">تازہ آملہ</span><span class="am"><bdi class="n" dir="ltr">3</bdi> کلوگرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">3</bdi> کلوگرام</span></li><li><span class="nm">پھٹکری</span><span class="am"><bdi class="n" dir="ltr">15</bdi> گرام</span></li><li><span class="nm">چونے کا پانی</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>آملوں کو <span class="key">قلعی دار برتن</span> میں رکھ کر <span class="key">پھٹکری</span> ڈال دیں، اور اتنا جوش دیں کہ وہ <span class="key">نیم پختہ</span> ہو جائیں۔</li><li>نکال کر <span class="key">گودنے</span> سے گوندیں (سوراخ کریں)، اور <span class="key"><bdi class="n" dir="ltr">2-3</bdi> گھنٹے</span> کے لیے <span class="key">چونے کے پانی</span> میں ڈال دیں۔</li><li>پھر جوش دے کر نکال لیں اور خشک برتن میں پھیلا دیں۔</li><li>برتن میں سفید شکر بچھا کر اوپر آملے رکھیں؛ اسی طرح شکر اور آملے <span class="key">تہہ بہ تہہ</span> رکھتے جائیں، برتن کا منہ بند کر کے <span class="key"><bdi class="n" dir="ltr">24</bdi> گھنٹے</span> رکھ دیں۔</li><li>دوسرے دن آملے نکال کر شکر میں تھوڑا پانی ملا کر شربت جیسا قوام <span class="key">(<bdi class="n" dir="ltr">70</bdi> فیصد)</span> بنائیں، اس میں آملے ڈال کر تھوڑا جوش دے کر اتار لیں۔</li><li><span class="key"><bdi class="n" dir="ltr">24</bdi> گھنٹے</span> بعد آملے نکال کر شیرے کو آنچ پر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں، اور آملے ڈال کر جوش دے کر اتار لیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>محرک قلب (<bdi class="en" dir="ltr">Cardiac stimulant</bdi>)</li><li>مقوی دماغ (<bdi class="en" dir="ltr">Cephalic tonic</bdi>)</li><li>مقوی معدہ و جگر (<bdi class="en" dir="ltr">Stomach and liver tonic</bdi>)</li><li>مانع زحیر (<bdi class="en" dir="ltr">Antidysenteric</bdi>)</li><li>مؤثر برائے بواسیر دموی (<bdi class="en" dir="ltr">Curative for bleeding piles</bdi>)</li><li>حابس خون (<bdi class="en" dir="ltr">Hemostatic</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: اوپر سے نیچے</div><p>آملہ <span class="key">ترش اور قابض</span> ہے۔ افعال <span class="key">جسم میں اوپر سے نیچے</span> ترتیب میں ہیں:</p><div class="chain"><span class="node">❤️ قلب</span><span class="arr">◄</span><span class="node">🧠 دماغ</span><span class="arr">◄</span><span class="node">🍽️ معدہ و جگر</span><span class="arr">◄</span><span class="node">🌀 آنتیں = مانع زحیر</span><span class="arr">◄</span><span class="node">⬇️ مقعد = بواسیر دموی</span></div><p>آخری فعل <span class="key">حابس خون</span> پورے نظام کی چابی ہے: <span class="key">قابض</span> ہونے کی وجہ سے بہتا خون روکتا ہے، اسی لیے <span class="key">نکسیر اور خونی بواسیر</span>۔</p><p class="tip">💡 مواقع میں ایک اضافی: <span class="key">بلڈ پریشر</span> میں مفید۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>قلب، دماغ، معدہ اور جگر کے ضعف میں مفید ہے۔</li><li>اختلاج قلب اور خفقان میں بھی مفید ہے۔</li><li>اسہال اور زحیر میں کارآمد ہے۔</li><li>نکسیر اور خونی بواسیر میں فائدہ مند ہے۔</li><li>بلڈ پریشر میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num">آملہ <bdi class="n" dir="ltr">1</bdi> عدد</span><br>ہمراہ ورق نقرہ، صبح شام</div></div></section>
+<section class="panel" role="tabpanel" id="bailgiri" aria-labelledby="t-bailgiri" hidden><div class="banner"><div class="big">🟡 مربیٰ بیلگری</div><div class="small"><bdi class="en" dir="ltr">Murabba-e-Bailgiri</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><p>اس میں <span class="key">بیلگری</span> شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">بیلگری (<bdi class="en" dir="ltr">Aegle marmelos - fruit</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li class="grp"><span class="am">ہر ایک <bdi class="n" dir="ltr">3</bdi> کلوگرام</span><div class="chips"><span class="chip">بیلگری</span><span class="chip">شکر سفید</span></div></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li><span class="key">بیل پختہ کاغذی</span> کا سخت چھلکا اتار کر اس کا گودا لیں۔</li><li>اس کی <span class="key">قاشیں</span> تراش کر <span class="key">بیج</span> نکال دیں۔</li><li>شکر کو پانی میں گھول چھان کر آنچ پر <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام بنائیں۔</li><li>آخری مرحلے میں بیلگری ڈالیں، اور تھوڑی دیر بعد اتار لیں۔</li><li>دوسرے، تیسرے دن ضرورت ہو تو قوام <span class="key">گاڑھا</span> کرنے کے لیے آنچ پر رکھ سکتے ہیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مانع زحیر (<bdi class="en" dir="ltr">Antidysenteric</bdi>)</li><li>حابس (<bdi class="en" dir="ltr">Astringent</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ</div><p><span class="key">بیل ⇐ بند</span>: بیل کا پھل <span class="key">دستوں کو بند</span> کرنے کے لیے مشہور ہے:</p><div class="chain"><span class="node">حابس (سکیڑ کر روکے)</span><span class="arr">◄</span><span class="node">مانع زحیر (پیچش رکے)</span></div><p class="tip">💡 مواقع بھی وہی دو: زحیر اور اسہال۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>زحیر اور اسہال میں مفید ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">25</bdi> گرام</span></div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📝</span>نوٹ</div><p>بعض اطباء <span class="key"><bdi class="n" dir="ltr">25 - 50</bdi> گرام</span> استعمال کراتے ہیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="zanjabeel" aria-labelledby="t-zanjabeel" hidden><div class="banner"><div class="big">🫚 مربیٰ زنجبیل</div><div class="small"><bdi class="en" dir="ltr">Murabba-e-Zanjabeel</bdi></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>وجہ تسمیہ</div><ul class="dots"><li>اس میں <span class="key">زنجبیل (ادرک)</span> ایک اہم جزء کے طور پر شامل ہے، اسی مناسبت سے یہ نام رکھا گیا ہے۔</li><li>اسے <span class="key">مربیٰ ادرک (<bdi class="en" dir="ltr">Murabba-e-Adrak</bdi>)</span> بھی کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⭐</span>جزء خاص</div><div class="chips"><span class="chip">زنجبیل (<bdi class="en" dir="ltr">Zingiber officinale</bdi>)</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🧺</span>اجزاء</div><ul class="ing"><li><span class="nm">زنجبیل بے ریشہ</span><span class="am"><bdi class="n" dir="ltr">3</bdi> کلوگرام</span></li><li><span class="nm">شکر سفید</span><span class="am"><bdi class="n" dir="ltr">3</bdi> کلوگرام</span></li><li><span class="nm">نمک</span><span class="am">ضرورت کے مطابق</span></li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚗️</span>طریقہ تیاری</div><ol class="steps"><li>زنجبیل بے ریشہ کا <span class="key">چھلکا اتار</span> لیں۔</li><li>پانی میں <span class="key">نمک</span> ملا کر اس میں زنجبیل ڈال کر جوش دیں۔</li><li>نرم ہونے پر نکال کر <span class="key">چھلنی دار برتن</span> پر بچھا دیں تاکہ پانی نچڑ جائے۔</li><li>شکر سفید کو پانی میں گھول چھان کر <span class="key"><bdi class="n" dir="ltr">70</bdi> فیصد</span> کا قوام بنائیں، اور اس میں زنجبیل ڈال کر جوش دیں۔</li><li>دوسرے دن قوام <span class="key">پتلا</span> ہو جائے تو آنچ پر رکھ کر <span class="key"><bdi class="n" dir="ltr">75</bdi> فیصد</span> کا قوام بنائیں۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚡</span>افعال</div><ul class="dots"><li>مقوی باہ (<bdi class="en" dir="ltr">Aphrodisiac</bdi>)</li><li>مقوی معدہ (<bdi class="en" dir="ltr">Stomachic</bdi>)</li><li>ہاضم (<bdi class="en" dir="ltr">Digestive</bdi>)</li><li>مشتہی (<bdi class="en" dir="ltr">Appetizing</bdi>)</li><li>کاسر ریاح (<bdi class="en" dir="ltr">Carminative</bdi>)</li></ul></div><div class="memo"><div class="memo-title">🧠 افعال یاد رکھنے کا طریقہ: ادرک کی گرمی</div><p>ادرک <span class="key">گرم</span> ہے۔ گرمی پہلے <span class="key">ہاضمے</span> کو تیز کرتی ہے، پھر <span class="key">کمر اور باہ</span> کو طاقت دیتی ہے:</p><div class="mgrid"><div class="mcell"><span class="big">🍽️ ہاضمے کے <bdi class="n" dir="ltr">4</bdi></span><span class="sm">مشتہی ← ہاضم ← مقوی معدہ ← کاسر ریاح</span></div><div class="mcell"><span class="big">🔥 طاقت کا <bdi class="n" dir="ltr">1</bdi></span><span class="sm">مقوی باہ (ضعف گردہ، درد کمر)</span></div></div><p class="tip">💡 گرم چیز <span class="key">بلغم</span> (سرد) کو بھی کاٹتی ہے، اسی لیے بلغم کی زیادتی اور سعال میں بھی مفید۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🩺</span>مواقع استعمال</div><ul class="dots"><li>نفخ شکم، درد شکم، ضعف گردہ، درد کمر اور ضعف باہ میں مفید ہے۔</li><li>بلغم کی زیادتی میں کارآمد ہے۔</li><li>سعال میں بھی فائدہ مند ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🥄</span>مقدار خوراک</div><div class="dose"><span class="num"><bdi class="n" dir="ltr">10 - 20</bdi> گرام</span><br>ناشتے سے قبل ہمراہ دودھ <bdi class="n" dir="ltr">250</bdi> ملی لیٹر / صبح، شام قبل از طعام</div></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>

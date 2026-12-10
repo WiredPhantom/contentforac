@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرکبات کے علمی مآخذ - مرکبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f3f8fb;--line:#d6e5ee;--ink:#16262f;--muted:#52666f;--card:#fff;
+  --hbg:linear-gradient(135deg,#124e78,#1b6a9c);--hfg:#ffffff;--hsub:#d8ebf7;--thbg:#dcecf6;--thfg:#124e78;--c0:#1b6a9c;--b0:#e4f1fa;--c1:#b4532a;--b1:#fcede5;--c2:#8b3fa8;--b2:#f5ebfa;--c3:#a8174a;--b3:#fce7ee;--c4:#8a6200;--b4:#fbf2d6;--c5:#0b7a75;--b5:#dff4f2;--c6:#4b52c4;--b6:#ebecfc;--c7:#a03a14;--b7:#fbeae2;}
+*{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq",serif;
+  font-size:clamp(17px,4.5vw,20px);line-height:2.25;overflow-x:hidden;min-height:100vh;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+p{margin:0 0 2px}
+.en{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.78em;color:var(--muted);
+  unicode-bidi:isolate;letter-spacing:.1px}
+.n{unicode-bidi:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92em}
+.key{color:var(--c,var(--ink));font-weight:700}
+
+/* header: small, not sticky, never green */
+.top{background:var(--hbg);color:var(--hfg);text-align:center;padding:6px 14px 8px}
+.top h1{margin:0;font-size:1.3em;line-height:2}
+.top p{margin:0;font-size:.82em;line-height:1.9;color:var(--hsub)}
+.h-soft .top{border-bottom:3px solid var(--line)}
+.h-line .top{border-bottom:4px solid var(--hfg)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:12px 12px 26px}
+
+/* comparison table */
+.cmp-title{margin:2px 2px 4px;font-size:1em;line-height:2;color:var(--ink)}
+.cmp{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.8em;line-height:2;
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.cmp th{background:var(--thbg);color:var(--thfg);font-weight:700;font-size:.95em;text-align:center}
+.cmp col.c1{width:22%}.cmp col.c2{width:19%}.cmp col.c3{width:34%}.cmp col.c4{width:25%}
+.cmp tbody tr{cursor:pointer;background:var(--rb)}
+.cmp tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp td:first-child{border-inline-start:5px solid var(--rc);color:var(--rc);font-weight:700}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding-inline-start:10px}
+.cmp li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:5px;height:5px;border-radius:50%;background:var(--rc)}
+.cmp tbody tr:focus-visible{outline:3px solid var(--rc);outline-offset:-3px}
+.cmp tbody tr:active{filter:brightness(.97)}
+.tb-split .cmp{border:0;background:transparent;border-spacing:0 6px;border-radius:0}
+.tb-split .cmp td{border-top:0!important}
+.tb-split .cmp th:first-child,.tb-split .cmp td:first-child{border-radius:0 10px 10px 0}
+.tb-split .cmp th:last-child,.tb-split .cmp td:last-child{border-radius:10px 0 0 10px}
+.tb-lined .cmp tbody tr{background:#fff}
+.tb-lined .cmp tbody tr:nth-child(even){background:var(--page)}
+.cmp-note{margin:6px 2px 10px;font-size:.82em;color:var(--muted);line-height:2}
+
+/* tabs: wrap onto rows, never scroll */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tab{flex:1 1 auto;min-width:calc(25% - 6px);font:inherit;font-size:.82em;line-height:1.9;padding:5px 8px 4px;
+  border:1.5px solid var(--tc);background:#fff;color:var(--tc);border-radius:12px;cursor:pointer;
+  transition:background .15s,color .15s}
+.tab[aria-selected="true"]{background:var(--tc);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tb-box .tab{border-radius:8px;border-width:1px;border-bottom-width:4px}
+.tb-under .tab{border:0;border-bottom:3px solid var(--tc);border-radius:10px 10px 4px 4px;background:var(--tb)}
+.tb-under .tab[aria-selected="true"]{background:var(--tc)}
+.tb-pill .tab{border-radius:999px}
+
+/* panels */
+.panel{--c:var(--pc);--bg:var(--pb);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.banner{background:var(--c);color:#fff;border-radius:16px;padding:6px 16px 6px;text-align:center;margin:0 0 12px}
+.banner .big{font-size:1.35em;line-height:2.1}
+.banner .small{font-size:.86em;line-height:2;opacity:.95}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 15px 10px;margin:0 0 12px}
+.card .label{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:.98em;line-height:2.1;margin-bottom:2px}
+.cs-stripe .card{border-inline-start:6px solid var(--c)}
+.cs-pilllabel .card .label{background:var(--bg);border-radius:999px;padding:0 12px}
+.cs-top .card{border-top:5px solid var(--c)}
+.cs-outline .card{border:1.5px solid var(--c)}
+.cs-outline .card .label{border-bottom:2px dotted var(--c);border-radius:0}
+.cs-shadow .card{border:0;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.cs-shadow .card .label{background:var(--bg);padding:0 12px;border-radius:10px}
+.card.note{background:#f3f8ff;border-color:#c9dcf3}
+.card.note .label{color:#1f4f82;background:transparent}
+
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-inline-start:20px;margin:1px 0}
+ul.dots li::before{content:"";position:absolute;inset-inline-start:3px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin:3px 0;min-height:32px}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.5em;width:27px;height:27px;border-radius:50%;
+  background:var(--c);color:#fff;font:700 13px/27px system-ui,sans-serif;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px 7px;margin:3px 0}
+.chip{background:var(--bg);color:var(--ink);border-radius:9px;padding:0 10px;line-height:2.05}
+.card>.chips .chip{color:var(--c);font-weight:700;border:1.5px solid var(--c)}
+
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 0;border-bottom:1px dashed var(--line)}
+ul.ing li:last-child{border-bottom:0}
+ul.ing li.grp{display:block;padding:5px 0}
+.am{white-space:nowrap;background:var(--bg);color:var(--c);border-radius:8px;padding:0 10px;font-size:.92em;font-weight:700}
+ul.ing li.grp .am{display:inline-block;margin-bottom:2px}
+
+.dose{background:var(--bg);border:2px dashed var(--c);border-radius:12px;padding:4px 12px;text-align:center}
+.dose .num{color:var(--c);font-size:1.12em;font-weight:700}
+
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.formula span{background:var(--bg);color:var(--c);border-radius:10px;padding:0 12px;font-weight:700}
+.formula i{font-style:normal;color:var(--muted);font-family:system-ui,sans-serif}
+
+.subh{color:var(--c);font-size:.9em;margin:6px 0 0;font-weight:700}
+.tip{font-size:.88em;color:var(--muted);margin-top:4px}
+
+table.mini{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82em;line-height:2;margin:4px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:3px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+table.mini th{background:var(--bg);color:var(--c)}
+
+/* memory aid */
+.memo{background:#fffbea;border:2px solid #f0d46a;border-radius:14px;padding:8px 14px 10px;margin:0 0 12px}
+.memo-title{font-weight:700;color:#7a5b00;font-size:.98em;line-height:2.1}
+.memo .key{background:#ffe78f;color:#4a3700;border-radius:6px;padding:0 5px}
+.memo ul.dots li::before{background:#d4a50a}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0}
+.chain .node{background:#fff;border:1.5px solid #e2c34f;border-radius:10px;padding:0 10px;line-height:2.1}
+.chain .arr{color:#b08900;font-family:system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.mcell{background:#fff;border:1px solid #f0e2a8;border-radius:12px;padding:3px 10px;line-height:2}
+.mcell .big{display:block;color:#6b4f00;font-weight:700;font-size:.92em}
+.mcell .sm{display:block;font-size:.84em;color:var(--muted)}
+
+.footer { background: #2d3748; color: white; text-align: center; padding: 20px; font-size: 0.9em; }
+.footer p{margin:0;line-height:1.6}
+
+@media (max-width:360px){.mgrid{grid-template-columns:1fr}.tab{min-width:calc(33% - 6px)}}
+@media (min-width:700px){
+  main{padding:18px 20px 30px}
+  .cmp{font-size:.9em}
+  .tab{font-size:.9em;min-width:calc(20% - 6px)}
+  .top h1{font-size:1.45em}
+}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+#taaruf,.tab-taaruf,.row-taaruf{--pc:#1b6a9c;--pb:#e4f1fa;--tc:#1b6a9c;--tb:#e4f1fa;--rc:#1b6a9c;--rb:#e4f1fa}
+#qarabadeen,.tab-qarabadeen,.row-qarabadeen{--pc:#b4532a;--pb:#fcede5;--tc:#b4532a;--tb:#fcede5;--rc:#b4532a;--rb:#fcede5}
+#pharmacopoeia,.tab-pharmacopoeia,.row-pharmacopoeia{--pc:#8b3fa8;--pb:#f5ebfa;--tc:#8b3fa8;--tb:#f5ebfa;--rc:#8b3fa8;--rb:#f5ebfa}
+#formulary,.tab-formulary,.row-formulary{--pc:#a8174a;--pb:#fce7ee;--tc:#a8174a;--tb:#fce7ee;--rc:#a8174a;--rb:#fce7ee}
+#kunnash,.tab-kunnash,.row-kunnash{--pc:#8a6200;--pb:#fbf2d6;--tc:#8a6200;--tb:#fbf2d6;--rc:#8a6200;--rb:#fbf2d6}
+#bayaz,.tab-bayaz,.row-bayaz{--pc:#0b7a75;--pb:#dff4f2;--tc:#0b7a75;--tb:#dff4f2;--rc:#0b7a75;--rb:#dff4f2}
+#act,.tab-act,.row-act{--pc:#4b52c4;--pb:#ebecfc;--tc:#4b52c4;--tb:#ebecfc;--rc:#4b52c4;--rb:#ebecfc}
+#pcimh,.tab-pcimh,.row-pcimh{--pc:#a03a14;--pb:#fbeae2;--tc:#a03a14;--tb:#fbeae2;--rc:#a03a14;--rb:#fbeae2}
+#tkdl,.tab-tkdl,.row-tkdl{--pc:#1b6a9c;--pb:#e4f1fa;--tc:#1b6a9c;--tb:#e4f1fa;--rc:#1b6a9c;--rb:#e4f1fa}
+</style>
+</head>
+<body class="h-solid cs-pilllabel tb-pill tb-tint">
+
+<header class="top">
+  <h1>🌿 مرکبات</h1>
+  <p>ادویہ مرکبہ - آسان فہم و حفظ</p>
+</header>
+
+<main>
+<h2 class="cmp-title">📋 ایک نظر میں موازنہ: مآخذ</h2><table class="cmp" aria-label="موازنہ"><colgroup><col style="width:30%"><col><col></colgroup><thead><tr><th>ماخذ</th><th>کیا ہے؟</th><th>خاص کام / توجہ</th></tr></thead><tbody><tr class="row-taaruf" data-go="taaruf" tabindex="0"><td><bdi class="n" dir="ltr">1</bdi>۔ علمی مآخذ</td><td>یونانی مرکبات کی معلومات والی قدیم و جدید کتابیں</td><td>نسخے، اجزاء، تیاری، افعال، استعمال، خوراک</td></tr><tr class="row-qarabadeen" data-go="qarabadeen" tabindex="0"><td><bdi class="n" dir="ltr">2</bdi>۔ قرابادین</td><td>مرکب ادویہ کے نسخوں، اجزاء اور طریقۂ تیاری کی کتاب</td><td>قدیم نسخے محفوظ کرنا، تیاری میں رہنمائی</td></tr><tr class="row-pharmacopoeia" data-go="pharmacopoeia" tabindex="0"><td><bdi class="n" dir="ltr">3</bdi>۔ فارماکوپیا</td><td>ادویہ کے سرکاری معیارات کا مجموعہ (مونوگراف)</td><td>معیار کیسے جانچا جائے: شناخت، خالص پن</td></tr><tr class="row-formulary" data-go="formulary" tabindex="0"><td><bdi class="n" dir="ltr">4</bdi>۔ فارمولری</td><td>منتخب دوائی نسخوں کا مجموعہ (<bdi class="en" dir="ltr">NFUM</bdi>)</td><td>دوا میں کیا ہے اور کیسے بنے</td></tr><tr class="row-kunnash" data-go="kunnash" tabindex="0"><td><bdi class="n" dir="ltr">5</bdi>۔ کناش</td><td>امراض، علاج، طبی اصول اور نسخوں کی تالیف</td><td>دائرہ وسیع: امراض + علاج + نسخے</td></tr><tr class="row-bayaz" data-go="bayaz" tabindex="0"><td><bdi class="n" dir="ltr">6</bdi>۔ بیاض</td><td>کسی طبیب کی جمع کردہ نسخوں اور مشاہدات کی نوٹ بک</td><td>عملی معلومات اور تجربات</td></tr><tr class="row-act" data-go="act" tabindex="0"><td><bdi class="n" dir="ltr">7</bdi>۔ مستند کتابیں (ایکٹ)</td><td>ایکٹ <bdi class="n" dir="ltr">1940</bdi> اور رولز <bdi class="n" dir="ltr">1945</bdi> کے فرسٹ شیڈول کی کتابیں</td><td>کلاسیکی نسخوں کا قانونی حوالہ</td></tr><tr class="row-pcimh" data-go="pcimh" tabindex="0"><td><bdi class="n" dir="ltr">8</bdi>۔ فارماکوپیا کمیشن (<bdi class="en" dir="ltr">PCIM&amp;H</bdi>)</td><td>وزارتِ آیوش کا ادارہ</td><td>فارماکوپیائی معیارات، <bdi class="en" dir="ltr">UPI</bdi> اور <bdi class="en" dir="ltr">NFUM</bdi> کا کام</td></tr><tr class="row-tkdl" data-go="tkdl" tabindex="0"><td><bdi class="n" dir="ltr">9</bdi>۔ <bdi class="en" dir="ltr">TKDL</bdi></td><td>روایتی علم کی ڈیجیٹل لائبریری</td><td>غلط پیٹنٹ روکنا</td></tr></tbody></table><p class="cmp-note">👆 کسی بھی قطار پر دبائیں، وہ سبق کھل جائے گا۔</p>
+<div class="tabs" role="tablist" id="tabbar" aria-label="ادویہ"><button class="tab tab-taaruf" role="tab" id="t-taaruf" aria-controls="taaruf" aria-selected="true">تعارف</button><button class="tab tab-qarabadeen" role="tab" id="t-qarabadeen" aria-controls="qarabadeen" aria-selected="false" tabindex="-1">قرابادین</button><button class="tab tab-pharmacopoeia" role="tab" id="t-pharmacopoeia" aria-controls="pharmacopoeia" aria-selected="false" tabindex="-1">فارماکوپیا</button><button class="tab tab-formulary" role="tab" id="t-formulary" aria-controls="formulary" aria-selected="false" tabindex="-1">فارمولری</button><button class="tab tab-kunnash" role="tab" id="t-kunnash" aria-controls="kunnash" aria-selected="false" tabindex="-1">کناش</button><button class="tab tab-bayaz" role="tab" id="t-bayaz" aria-controls="bayaz" aria-selected="false" tabindex="-1">بیاض</button><button class="tab tab-act" role="tab" id="t-act" aria-controls="act" aria-selected="false" tabindex="-1">مستند کتابیں</button><button class="tab tab-pcimh" role="tab" id="t-pcimh" aria-controls="pcimh" aria-selected="false" tabindex="-1">فارماکوپیا کمیشن</button><button class="tab tab-tkdl" role="tab" id="t-tkdl" aria-controls="tkdl" aria-selected="false" tabindex="-1"><bdi class="en" dir="ltr">TKDL</bdi></button></div>
+<section class="panel" role="tabpanel" id="taaruf" aria-labelledby="t-taaruf"><div class="banner"><div class="big"><bdi class="n" dir="ltr">1</bdi>۔ علمی مآخذ کا تعارف</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مآخذ کیا ہیں؟</div><ul class="dots"><li>یونانی مرکبات کی معلومات مختلف <span class="key">قدیم اور جدید کتابوں</span> میں ملتی ہیں۔</li><li>ان میں یہ چیزیں بیان ہو سکتی ہیں:</li></ul><div class="chips"><span class="chip">نسخے</span><span class="chip">اجزاء</span><span class="chip">طریقۂ تیاری</span><span class="chip">افعال</span><span class="chip">استعمالات</span><span class="chip">مقدارِ خوراک</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>نصاب میں شامل مآخذ</div><div class="chips"><span class="chip">قرابادین</span><span class="chip">فارماکوپیا</span><span class="chip">فارمولری</span><span class="chip">کناش</span><span class="chip">بیاض</span><span class="chip">قانونی طور پر مستند کتابیں</span><span class="chip">فارماکوپیا کمیشن</span><span class="chip">روایتی علم کی ڈیجیٹل لائبریری</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>دو طرح کے مآخذ</div><ul class="dots"><li>بعض مآخذ <span class="key">قدیم نسخوں کو محفوظ</span> کرتے ہیں۔</li><li>بعض <span class="key">دوا کی شناخت، معیار اور تیاری کے اصول</span> بیان کرتے ہیں۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="qarabadeen" aria-labelledby="t-qarabadeen" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">2</bdi>۔ قرابادین</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><p>قرابادین وہ کتاب یا مجموعہ ہے جس میں زیادہ تر <span class="key">مرکب ادویہ کے نسخے، اجزاء اور طریقۂ تیاری</span> بیان کیے جاتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>قرابادین میں کیا ملتا ہے؟</div><div class="chips"><span class="chip">دوا کا نام</span><span class="chip">اجزاءِ ترکیبی</span><span class="chip">ہر جز کی مقدار</span><span class="chip">ترکیبِ تیاری</span><span class="chip">افعال و خواص</span><span class="chip">محلِ استعمال</span><span class="chip">مقدارِ خوراک</span><span class="chip">طریقۂ استعمال</span><span class="chip">احتیاط</span><span class="chip">بعض اوقات دوا محفوظ رکھنے کا طریقہ</span></div><p class="tip">💡 ہر کتاب میں ان معلومات کی ترتیب <span class="key">ایک جیسی نہیں</span> ہوتی۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہمیت</div><ul class="dots"><li>قدیم نسخوں کو <span class="key">محفوظ</span> کرتی ہے۔</li><li>مرکبات کی تیاری میں <span class="key">رہنمائی</span> دیتی ہے۔</li><li>اجزاء اور طریقے سمجھنے میں مدد کرتی ہے۔</li><li><span class="key">تدریس، تحقیق اور دوا سازی</span> کے لیے حوالہ فراہم کرتی ہے۔</li><li>بعض قرابادین <span class="key">قانونی طور پر مستند</span> کتابوں کی فہرست میں شامل ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مثالیں</div><div class="chips"><span class="chip">قرابادین قادری</span><span class="chip">قرابادین کبیر</span><span class="chip">قرابادین اعظم</span><span class="chip">القرابادین</span><span class="chip">قرابادین جدید</span></div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہم بات</div><p>ایک ہی نام کی دوا کے نسخے مختلف کتابوں میں <span class="key">مختلف</span> ہو سکتے ہیں؛ اس لیے نسخہ نقل کرتے وقت <span class="key">کتاب اور اس کا ایڈیشن</span> ضرور دیکھیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="pharmacopoeia" aria-labelledby="t-pharmacopoeia" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">3</bdi>۔ فارماکوپیا</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><ul class="dots"><li>فارماکوپیا ادویہ اور دواسازی کی تیاریوں کے <span class="key">سرکاری معیارات</span> کا مجموعہ ہے۔</li><li>کسی دوا یا تیاری کی الگ تفصیلی تحریر کو <span class="key">مونوگراف</span> کہتے ہیں۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مونوگراف میں کیا ہوتا ہے؟</div><p>حسبِ ضرورت یہ چیزیں شامل ہو سکتی ہیں:</p><div class="chips"><span class="chip">دوا کا نام</span><span class="chip">شناخت</span><span class="chip">ظاہری خصوصیات</span><span class="chip">شناخت کے ٹیسٹ</span><span class="chip">خالص پن</span><span class="chip">طبعی و کیمیائی معیارات</span><span class="chip">آلودگی کی حدود</span><span class="chip">ذخیرہ کرنے کی ہدایات</span><span class="chip">دوسری ضروری معلومات</span></div><p class="tip">💡 ہر مونوگراف کی تفصیلات ایک جیسی نہیں ہوتیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>یونانی فارماکوپیا آف انڈیا (<bdi class="en" dir="ltr">UPI</bdi>)</div><p>یہ ان یونانی ادویہ اور مرکبات کے <span class="key">معیارات</span> فراہم کرتی ہے جن کے مونوگراف اس میں موجود ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہمیت</div><ul class="dots"><li>دوا کی <span class="key">شناخت، خالص پن اور معیار</span> جانچنے میں مدد۔</li><li><span class="key">ملاوٹ</span> یا غیر مطلوبہ <span class="key">آلودگی</span> معلوم کرنے میں مدد۔</li><li>مختلف <span class="key">بیچوں میں یکسانیت</span> پیدا کرنے میں مدد۔</li><li>دوا سازی اور <span class="key">لیبارٹری جانچ</span> کے لیے معیاری حوالہ۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="formulary" aria-labelledby="t-formulary" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">4</bdi>۔ فارمولری</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><p>فارمولری <span class="key">منتخب دوائی نسخوں</span> کا مجموعہ ہے، جس میں عموماً <span class="key">اجزاء اور طریقۂ تیاری</span> بیان ہوتے ہیں۔ ضرورت کے مطابق افعال، استعمالات اور خوراک بھی درج ہو سکتے ہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>نیشنل فارمولری آف یونانی میڈیسن (<bdi class="en" dir="ltr">NFUM</bdi>)</div><ul class="dots"><li>یونانی مرکبات کے نسخوں اور تیاری کا <span class="key">اہم سرکاری حوالہ</span> ہے۔</li><li>اس میں یہ چیزیں شامل ہو سکتی ہیں:</li></ul><div class="chips"><span class="chip">نام</span><span class="chip">اجزاء</span><span class="chip">ان کی مقدار</span><span class="chip">طریقۂ تیاری</span><span class="chip">استعمال</span><span class="chip">خوراک</span><span class="chip">دیگر ہدایات</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>فارماکوپیا اور فارمولری میں فرق</div><table class="mini"><thead><tr><th>فارماکوپیا</th><th>فارمولری</th></tr></thead><tbody><tr><td>زیادہ تر دوا کی <span class="key">شناخت، خالص پن اور معیار</span> پر توجہ</td><td>زیادہ تر <span class="key">نسخے، اجزاء اور طریقۂ تیاری</span> پر توجہ</td></tr><tr><td>بتاتی ہے کہ دوا کا <span class="key">معیار کیسے جانچا</span> جائے</td><td>بتاتی ہے کہ دوا میں <span class="key">کیا شامل</span> ہے اور اسے <span class="key">کیسے تیار</span> کیا جائے</td></tr></tbody></table><p class="tip">💡 دونوں میں بعض معلومات <span class="key">مشترک</span> بھی ہو سکتی ہیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="kunnash" aria-labelledby="t-kunnash" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">5</bdi>۔ کناش</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><p>کناش ایک <span class="key">طبی تالیف یا مجموعہ</span> ہے جس میں <span class="key">بیماریوں، علاج، طبی اصولوں اور نسخوں</span> کا بیان ہو سکتا ہے۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہمیت</div><p>اس میں یہ چیزیں مل سکتی ہیں:</p><ul class="dots"><li>مختلف امراض کا روایتی بیان</li><li>علاج کے طریقے</li><li>بیماریوں کے مطابق نسخے</li><li>مرکبات کا طبی استعمال</li><li>بعض صورتوں میں مشاہدات</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>قرابادین اور کناش میں فرق</div><table class="mini"><thead><tr><th>قرابادین</th><th>کناش</th></tr></thead><tbody><tr><td>بنیادی طور پر <span class="key">مرکب ادویہ اور ان کی تیاری</span> سے متعلق</td><td>دائرہ نسبتاً <span class="key">وسیع</span>: امراض، علاج اور نسخے بھی</td></tr></tbody></table><p class="tip">💡 کتابوں کے موضوعات میں <span class="key">باہمی اشتراک</span> ممکن ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="bayaz" aria-labelledby="t-bayaz" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">6</bdi>۔ بیاض</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📖</span>تعریف</div><p>بیاض <span class="key">طبی نسخوں، مشاہدات اور عملی معلومات</span> کے مجموعے یا <span class="key">نوٹ بک</span> کو کہتے ہیں، جسے کسی <span class="key">طبیب یا مصنف</span> نے جمع کیا ہو۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>بیاض میں کیا ہوتا ہے؟</div><div class="chips"><span class="chip">طبی نسخے</span><span class="chip">مرکبات کی تراکیب</span><span class="chip">طریقۂ تیاری</span><span class="chip">مختلف امراض کے نسخے</span><span class="chip">عملی مشاہدات</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">⚖️</span>کناش اور بیاض میں فرق</div><table class="mini"><thead><tr><th>کناش</th><th>بیاض</th></tr></thead><tbody><tr><td>عموماً <span class="key">امراض، علاج اور نسخوں</span> کا طبی مجموعہ</td><td><span class="key">نسخوں اور عملی معلومات</span> کی جمع شدہ کتاب یا نوٹ بک</td></tr></tbody></table><p class="tip">💡 ان اصطلاحات کا استعمال مختلف کتابوں میں ایک دوسرے سے <span class="key">مل</span> بھی سکتا ہے۔</p></div></section>
+<section class="panel" role="tabpanel" id="act" aria-labelledby="t-act" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">7</bdi>۔ ڈرگس اینڈ کاسمیٹکس ایکٹ کے تحت مستند کتابیں</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>قانونی نظام کے اہم مآخذ</div><ul class="dots"><li>ہندوستان میں: <span class="key"><bdi class="en" dir="ltr">Drugs and Cosmetics Act, 1940</bdi></span> اور <span class="key"><bdi class="en" dir="ltr">Drugs and Cosmetics Rules, 1945</bdi></span>۔</li><li>ان میں <span class="key">آیوروید، سدھا اور یونانی</span> ادویہ سے متعلق دفعات بھی موجود ہیں۔</li><li>ایکٹ کے <span class="key">فرسٹ شیڈول</span> میں متعلقہ نظام ہائے طب کی <span class="key">مستند کتابوں کی فہرست</span> دی گئی ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>یونانی کتابوں کی مثالیں</div><div class="chips"><span class="chip">قرابادین قادری</span><span class="chip">قرابادین کبیر</span><span class="chip">قرابادین اعظم</span><span class="chip">علاج الامراض</span><span class="chip">القرابادین</span><span class="chip">بیاض کبیر جلد دوم</span><span class="chip">قرابادین جدید</span><span class="chip">کتاب التکلیس</span><span class="chip">صنعت التکلیس</span><span class="chip">مفتاح الخزائن</span><span class="chip">نیشنل فارمولری آف یونانی میڈیسن</span><span class="chip">یونانی فارماکوپیا آف انڈیا</span></div><p class="tip">💡 یہ <span class="key">مثالیں</span> ہیں، مکمل قانونی فہرست نہیں۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہمیت اور اطلاق</div><ul class="dots"><li>کلاسیکی نسخوں کے <span class="key">مستند حوالے</span> فراہم کرتی ہیں۔</li><li>اجزاء اور اصل ماخذ کی <span class="key">شناخت</span> میں مدد دیتی ہیں۔</li><li>متعلقہ <span class="key">قانونی تعریفوں</span> کے اطلاق میں مدد کرتی ہیں۔</li><li>دوا سازی، ریکارڈ، تدریس، تحقیق اور معیار کی جانچ کے لیے حوالہ فراہم کرتی ہیں۔</li></ul></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">⚠️</span>احتیاط</div><ul class="dots"><li>قانون اور شیڈول میں <span class="key">ترامیم</span> ہو سکتی ہیں؛ موجودہ صورتِ حال کے لیے <span class="key">تازہ قانونی متن</span> دیکھیں۔</li><li>کسی کتاب کا فہرست میں شامل ہونا، بغیر <span class="key">لائسنس، مطلوبہ معیار، لیبلنگ</span> اور دوسرے قانونی تقاضوں کے، دوا بنانے یا فروخت کرنے کی <span class="key">اجازت نہیں</span> دیتا۔</li></ul></div></section>
+<section class="panel" role="tabpanel" id="pcimh" aria-labelledby="t-pcimh" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">8</bdi>۔ فارماکوپیا کمیشن فار انڈین میڈیسن اینڈ ہومیوپیتھی</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>پورا نام اور مخفف</div><ul class="dots"><li><span class="key"><bdi class="en" dir="ltr">Pharmacopoeia Commission for Indian Medicine &amp; Homoeopathy</bdi></span></li><li>عام مخفف <span class="key"><bdi class="en" dir="ltr">PCIM&amp;H</bdi></span> ہے؛ نصاب میں <span class="key"><bdi class="en" dir="ltr">PCMIH</bdi></span> بھی لکھا گیا ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>تعارف</div><ul class="dots"><li>یہ <span class="key">وزارتِ آیوش</span> کے تحت ایک ادارہ ہے۔</li><li>ہندوستانی نظام ہائے طب اور ہومیوپیتھی کے <span class="key">فارماکوپیائی معیارات</span> سے متعلق کام کرتا ہے۔</li></ul><div class="chips"><span class="chip">آیوروید</span><span class="chip">سدھا</span><span class="chip">یونانی</span><span class="chip">ہومیوپیتھی</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہمیت: کن کاموں میں مدد کرتا ہے؟</div><ul class="dots"><li>فارماکوپیائی معیارات اور ادویہ کی <span class="key">معیار بندی</span>۔</li><li><span class="key">یونانی فارماکوپیا آف انڈیا</span> اور <span class="key">نیشنل فارمولری آف یونانی میڈیسن</span> سے متعلق کام۔</li><li>ادویہ کی <span class="key">شناخت، خالص پن، کیمیائی جانچ</span>۔</li><li><span class="key">آلودگی اور بھاری دھاتوں</span> کی جانچ کے طریقے۔</li></ul></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📌</span>یاد رکھیں</div><p><span class="key">فارماکوپیائی معیارات کا کام</span> اور کسی خاص ادارے کو <span class="key">دوا سازی کا لائسنس دینا</span> مختلف امور ہیں۔</p></div></section>
+<section class="panel" role="tabpanel" id="tkdl" aria-labelledby="t-tkdl" hidden><div class="banner"><div class="big"><bdi class="n" dir="ltr">9</bdi>۔ ٹریڈیشنل نالج ڈیجیٹل لائبریری</div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">🏷️</span>پورا نام اور مخفف</div><p><span class="key"><bdi class="en" dir="ltr">Traditional Knowledge Digital Library</bdi></span> ؛ مخفف <span class="key"><bdi class="en" dir="ltr">TKDL</bdi></span>۔</p></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>تعارف</div><ul class="dots"><li>یہ <span class="key">ہندوستان کا ایک منصوبہ</span> ہے۔</li><li>مقصد: روایتی علم کو <span class="key">منظم ڈیجیٹل شکل</span> میں محفوظ کرنا، اور اس علم پر <span class="key">غلط پیٹنٹ</span> حاصل کرنے کی کوششوں کو روکنے میں مدد دینا۔</li><li>اس میں ان سے متعلق معلومات شامل ہیں:</li></ul><div class="chips"><span class="chip">یونانی</span><span class="chip">آیوروید</span><span class="chip">سدھا</span><span class="chip">سووا رگپا</span><span class="chip">یوگا</span></div></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>ضرورت کیوں پڑی؟</div><ul class="dots"><li>روایتی طبی علم مختلف <span class="key">قدیم کتابوں، زبانوں اور انداز</span> میں موجود تھا۔</li><li>دوسرے ممالک کے <span class="key">پیٹنٹ جانچنے والوں</span> کے لیے اسے تلاش کرنا اور سمجھنا مشکل تھا۔</li><li>اس وجہ سے <span class="key">پہلے سے موجود علم</span> پر غلط پیٹنٹ کا خطرہ پیدا ہوتا تھا۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>مقاصد</div><ol class="steps"><li>روایتی علم کو <span class="key">ڈیجیٹل اور قابلِ تلاش</span> شکل میں مرتب کرنا۔</li><li><span class="key">زبان اور انداز کی رکاوٹ</span> کم کرنا۔</li><li>پیٹنٹ جانچنے والوں کو پہلے سے موجود معلومات تک <span class="key">رسائی</span> دینا۔</li><li><span class="key">غلط پیٹنٹ روکنے</span> اور روایتی علم کے <span class="key">دفاعی تحفظ</span> میں مدد دینا۔</li></ol></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span><bdi class="en" dir="ltr">Prior Art</bdi></div><ul class="dots"><li>ایسی معلومات جو دعویٰ کردہ ایجاد سے <span class="key">پہلے عوامی طور پر</span> موجود ہوں۔</li><li>یہ جائزہ لینے میں مدد دیتی ہیں کہ آیا دعویٰ <span class="key">واقعی نیا</span> ہے۔</li></ul></div><div class="card"><div class="label"><span class="ic" aria-hidden="true">📌</span>زبانیں</div><div class="chips"><span class="chip">انگریزی</span><span class="chip">فرانسیسی</span><span class="chip">جرمن</span><span class="chip">جاپانی</span><span class="chip">ہسپانوی</span></div></div><div class="card note"><div class="label"><span class="ic" aria-hidden="true">📌</span>اہم بات</div><p><bdi class="en" dir="ltr">TKDL</bdi> میں نسخے کا درج ہونا اس کی <span class="key">طبی افادیت یا حفاظت کا ثبوت نہیں</span>، اور نہ ہی یہ <span class="key">دوا سازی کا لائسنس</span> ہے۔</p></div></section>
+</main>
+
+<div class="footer"> <p>© <span id="year"></span> Accela. All rights reserved</p> </div><script>document.getElementById("year").textContent = new Date().getFullYear(); </script>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var bar=document.getElementById('tabbar');
+  function show(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    if(history.replaceState)history.replaceState(null,'','#'+panels[i].id);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){var n=tabs.length;
+      if(e.key==='ArrowLeft'){e.preventDefault();show((i+1)%n,true);}
+      else if(e.key==='ArrowRight'){e.preventDefault();show((i-1+n)%n,true);}});
+  });
+  function openRow(r){
+    var id=r.getAttribute('data-go');
+    for(var k=0;k<panels.length;k++){if(panels[k].id===id){show(k);break;}}
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+  [].slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(r){
+    r.addEventListener('click',function(){openRow(r);});
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r);}});
+  });
+  var h=(location.hash||'').slice(1);
+  for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k);break;}}
+})();
+</script>
+</body>
+</html>
