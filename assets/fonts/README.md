@@ -1,6 +1,6 @@
 # Noto Nastaliq Urdu
 
-Locally hosted variable font (weight 400–700), used by `mufradat-revision.html`.
+Locally hosted variable font (weight 400–700), used by `Pages/Mufradaat/revision/mufradat-revision.html`.
 
 - Source: https://github.com/google/fonts/tree/main/ofl/notonastaliqurdu
 - Original filename: `NotoNastaliqUrdu[wght].ttf`

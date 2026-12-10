@@ -3,7 +3,7 @@
 
 Each source file in scripts/murakkabat_html/src/<term>/<name>.txt is written in a
 tiny line-based format (described below) and is rendered into
-one self-contained page: Murakkabat/<term>/<name>.html (HTML + CSS + JS inline).
+one self-contained page: Pages/Murakkabat/<term>/<name>.html (HTML + CSS + JS inline).
 
 Folders and files follow the NCISM II BUMS syllabus (Paper II, Murakkabat):
 one folder per term (1-First-Term, 2-Second-Term, 3-Third-Term) and one file per
@@ -11,7 +11,7 @@ syllabus topic, numbered 01-34 in syllabus order (01 = syllabus topic 24 ...
 34 = topic 57), e.g. 1-First-Term/03-arq.txt, 2-Second-Term/11-majoon.txt,
 3-Third-Term/34-nizam-list.txt. The same <term>/<name> is used for the raw note
 (Notes/Murakkabat/<term>/<name>.txt), the flashcards
-(Jsons/Murakkabat/<term>/<name>.json) and the page (Murakkabat/<term>/<name>.html).
+(Jsons/Murakkabat/<term>/<name>.json) and the page (Pages/Murakkabat/<term>/<name>.html).
 
 Source format, one directive per line ("//" starts a comment):
   title: / theme: N                 page meta (before anything else)
@@ -36,7 +36,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = pathlib.Path(__file__).resolve().parent / "src"
-OUT = ROOT / "Murakkabat"
+OUT = ROOT / "Pages" / "Murakkabat"
 
 # --------------------------------------------------------------------------
 # Themes: every page uses the same skeleton but a different look.
