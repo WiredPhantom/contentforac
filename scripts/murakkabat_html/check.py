@@ -12,7 +12,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-NOTES = ROOT / "Notes" / "Murakkabat main "
+NOTES = ROOT / "Notes" / "Murakkabat"
 OUT = ROOT / "Murakkabat"
 
 STOP = set("""
@@ -36,11 +36,11 @@ def html_text(p):
 
 
 def note_for(term, name):
-    d = NOTES / term
-    for cand in (name + ".txt", name, name.replace("-", " ")):
-        if (d / cand).exists():
-            return d / cand
-    raise SystemExit("no note for %s/%s" % (term, name))
+    # notes, flashcards and pages share one syllabus-based name: <term>/<NN-name>
+    note = NOTES / term / (name + ".txt")
+    if not note.exists():
+        raise SystemExit("no note for %s/%s" % (term, name))
+    return note
 
 
 def nums(s):
