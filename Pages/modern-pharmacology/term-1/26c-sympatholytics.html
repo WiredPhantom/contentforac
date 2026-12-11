@@ -1,379 +1,779 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sympatholytics — II BUMS, UNIUG-IA, Paper I, Term I. An English pharmacology lesson with a worked case and answered questions.">
-  <title>26C · Sympatholytics | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-      table caption { text-align:left; font-weight:650; padding:0 0 .5rem; }
-    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
-    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
-    .rail .topics a { padding-block:.28rem; }
-    th,td { overflow-wrap:anywhere; }
-    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto .4rem; height:auto; }
-    .map-group li { align-items:baseline; }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
-    @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sympatholytics · 26C · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) " "; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:.35em; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pharmacology · Ilmul Advia</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav class="topics" aria-label="Sections in this chapter"><p class="nav-label">In this chapter</p>
-        <a href="#targets">Separate vascular tone, cardiac drive and transmitter supply</a>
-        <a href="#indications">Benefit and harm are often the same action in different settings</a>
-        <a class="map-link" href="22-foundations.html#term-map">Study map &amp; marks →</a></nav>
-        <nav aria-label="Modern pharmacology chapters"><p class="nav-label">Paper I · All chapters</p>
-        <details class="group" open><summary>Term I<span class="arr" aria-hidden="true"></span></summary>
-        <a href="22-foundations.html"><span class="key">22</span>What is pharmacology?</a>
-        <a href="23-pharmacokinetics.html"><span class="key">23</span>Pharmacokinetics: follow the drug</a>
-        <a href="24-pharmacodynamics.html"><span class="key">24</span>Pharmacodynamics: from target to response</a>
-        <a href="25-important-concepts.html"><span class="key">25</span>Ten ideas that guide the use of medicines</a>
-        <a href="26a-sympathomimetics.html"><span class="key">26A</span>Sympathomimetics</a>
-        <a href="26b-parasympathomimetics.html"><span class="key">26B</span>Parasympathomimetics</a>
-        <a href="#notes" aria-current="page"><span class="key">26C</span>Sympatholytics</a>
-        <a href="26d-parasympatholytics.html"><span class="key">26D</span>Parasympatholytics</a>
-        <a href="27-local-anaesthetics.html"><span class="key">27</span>Local anaesthetics</a>
-        <a href="28a-opioid-analgesics.html"><span class="key">28A</span>Opioid analgesics</a>
-        <a href="28b-sedatives-hypnotics.html"><span class="key">28B</span>Sedatives and hypnotics</a>
-        </details>
-        <details class="group"><summary>Term II<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-2/29a-antihypertensives.html"><span class="key">29A</span>Antihypertensives, including diuretics</a>
-        <a href="../term-2/29b-antianginals.html"><span class="key">29B</span>Anti-anginal drugs</a>
-        <a href="../term-2/29c-diabetes-medicines.html"><span class="key">29C</span>Insulin and oral glucose-lowering drugs</a>
-        <a href="../term-2/29d-hormonal-contraceptives.html"><span class="key">29D</span>Hormonal contraceptives</a>
-        <a href="../term-2/29e-androgens.html"><span class="key">29E</span>Androgens used as medicines</a>
-        <a href="../term-2/29f-corticosteroids.html"><span class="key">29F</span>Corticosteroids: replacement and suppression</a>
-        <a href="../term-2/29g-thyroid-drugs.html"><span class="key">29G</span>Thyroid hormones and antithyroid drugs</a>
-        <a href="../term-2/29h-uterine-drugs.html"><span class="key">29H</span>Uterine stimulants and relaxants</a>
-        </details>
-        <details class="group"><summary>Term III<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-3/30a-blood-products.html"><span class="key">30A</span>Blood products: replace the missing function</a>
-        <a href="../term-3/30b-haematinics.html"><span class="key">30B</span>Haematinics: iron, folate and vitamin B₁₂</a>
-        <a href="../term-3/30c-intravenous-fluids.html"><span class="key">30C</span>Intravenous fluids</a>
-        <a href="../term-3/30d-plasma-expanders.html"><span class="key">30D</span>Plasma expanders: volume without oxygen carriage</a>
-        <a href="../term-3/31a-antacids.html"><span class="key">31A</span>Antacids and the acid they neutralise</a>
-        <a href="../term-3/31b-antiemetics.html"><span class="key">31B</span>Antiemetics: identify the incoming signal</a>
-        <a href="../term-3/31c-bowel-drugs.html"><span class="key">31C</span>Drugs for diarrhoea and constipation</a>
-        <a href="../term-3/32a-anti-inflammatory-drugs.html"><span class="key">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a>
-        <a href="../term-3/32b-antihistamines.html"><span class="key">32B</span>Antihistamines: the receptor and the route to the brain</a>
-        <a href="../term-3/33-respiratory-drugs.html"><span class="key">33</span>Cough, COPD and bronchial asthma</a>
-        <a href="../term-3/34a-antimicrobial-principles.html"><span class="key">34A</span>Principles of antimicrobial therapy</a>
-        <a href="../term-3/34b-antimicrobial-resistance.html"><span class="key">34B</span>Antimicrobial resistance and stewardship</a>
-        <a href="../term-3/34c-beta-lactams.html"><span class="key">34C</span>Beta-lactams: penicillins and cephalosporins</a>
-        <a href="../term-3/34d-fluoroquinolones.html"><span class="key">34D</span>Fluoroquinolones</a>
-        <a href="../term-3/34e-aminoglycosides.html"><span class="key">34E</span>Aminoglycosides</a>
-        <a href="../term-3/34f-antitubercular-drugs.html"><span class="key">34F</span>Antitubercular drugs</a>
-        <a href="../term-3/34g-antifungal-drugs.html"><span class="key">34G</span>Antifungal drugs</a>
-        <a href="../term-3/34h-antimalarial-drugs.html"><span class="key">34H</span>Antimalarial drugs: match the life stage</a>
-        <a href="../term-3/34i-antiprotozoal-drugs.html"><span class="key">34I</span>Antiprotozoal drugs beyond malaria</a>
-        <a href="../term-3/34j-anthelmintics.html"><span class="key">34J</span>Anthelmintics: drugs for parasitic worms</a>
-        <a href="../term-3/34k-antiviral-drugs.html"><span class="key">34K</span>Antiviral drugs: target a viral step</a>
-        </details>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="26c" data-topic="26" data-term="1">
-    <header class="intro">
-    <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 26C</p><h1>Sympatholytics</h1>
-    <p class="lead">Blocking a sympathetic response is not the same as turning the entire autonomic system off. A drug can block one receptor, reduce transmitter release or diminish central sympathetic outflow.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term I · Chapter 7 of 40</p>
-    <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 26 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
-    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><abbr class="rank mk" data-row="26.1" title="Must know">MK</abbr><a href="#targets">Classify autonomic drugs and explain their mechanisms</a></li>
-    <li><abbr class="rank mk" data-row="26.2" title="Must know">MK</abbr><a href="#indications">Connect therapeutic uses with adverse effects and contraindications</a></li>
-    </ul></details>
-    <section class="unit" id="targets" aria-labelledby="h-targets"><p class="flag"><abbr class="rank mk" data-row="26.1" title="Must know">MK</abbr> Must know</p>
-    <h2 id="h-targets">Separate vascular tone, cardiac drive and transmitter supply</h2>
-    <p><strong>Sympatholytics</strong> reduce effects of sympathetic signalling. α₁ antagonists such as prazosin reduce arteriolar and venous tone. Tamsulosin preferentially affects α₁ receptors in the prostate and bladder outlet. Phentolamine blocks α₁ and α₂ reversibly; phenoxybenzamine is a long-acting non-selective α blocker. Blocking presynaptic α₂ feedback can increase noradrenaline release and contribute to tachycardia. Selective α₁ blockade leaves this feedback more intact.</p>
-    <p>β antagonists slow heart rate, reduce contraction and reduce renin release. Propranolol blocks β₁ and β₂; metoprolol and bisoprolol preferentially block β₁. Cardioselectivity is incomplete and diminishes at higher exposures. Labetalol and carvedilol block α₁ as well as β receptors. Central α₂ agonists such as clonidine reduce sympathetic outflow; methyldopa acts via a central active metabolite. These are receptor agonists with a <i>sympatholytic net effect</i>. Reserpine illustrates a less commonly used mechanism, depletion of vesicular monoamine stores.</p>
-    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-    <figcaption id="visual-title"><span class="atlas-label">Reasoning map</span><strong>Identify what has been taken away</strong></figcaption>
-    <div class="atlas-body"><strong class="map-root">Less sympathetic drive</strong><ul class="branches">
-    <li><strong>Vessels fail to tighten on standing</strong><span>α₁ blockade favours venous pooling and postural dizziness.</span></li>
-    <li><strong>Heart cannot accelerate as readily</strong><span>β₁ blockade reduces oxygen demand but can worsen bradycardia or conduction block.</span></li>
-    <li><strong>Airway relaxation is opposed</strong><span>β₂ blockade can narrow susceptible airways and blunt a β₂ rescue medicine.</span></li>
-    </ul></div>
-    <p class="atlas-note">Look for the normal compensatory response the patient will now find harder to make.</p></figure>
-    </section>
-    <section class="unit" id="indications" aria-labelledby="h-indications"><p class="flag"><abbr class="rank mk" data-row="26.2" title="Must know">MK</abbr> Must know</p>
-    <h2 id="h-indications">Benefit and harm are often the same action in different settings</h2>
-    <p>α₁ blockade can improve urinary flow in benign prostatic enlargement; systemic vasodilatation can cause first-dose syncope. Non-selective α blockade has a specialist role in catecholamine-secreting tumours. Blocking β first in that setting can leave severe α-mediated vasoconstriction unopposed. β blockers can reduce effort angina, control certain tachyarrhythmias and, for selected agents introduced in stable patients, improve outcomes in chronic systolic heart failure. A weak acutely decompensated pump is not the same situation as stable chronic disease.</p>
-    <p>Marked bradycardia, advanced heart block and active bronchospasm influence selection. Combining a β blocker with verapamil or diltiazem can excessively slow conduction. β blockade can mask tachycardia during hypoglycaemia; sweating may remain. Abrupt interruption of chronic β blockade can worsen angina. Central agents can cause sedation, dry mouth and bradycardia; sudden clonidine withdrawal can produce severe rebound hypertension. These are reasons for medication review, not for unsupervised discontinuation.</p>
-    </section>
-    <section class="case-study" id="worked-case" aria-labelledby="case-title">
-    <p class="case-label">Worked example</p><h2 id="case-title">The upright reading changes the interpretation</h2><p class="case-stem">After starting an α₁ blocker for urinary symptoms, a person feels faint on rising. The seated pressure and resting pulse look acceptable.</p>
-    <ol class="case-reasoning">
-    <li><strong>Explain the posture dependence.</strong> Standing shifts blood towards the legs. Normal sympathetic venoconstriction helps preserve return to the heart. α₁ blockade reduces this compensation.</li>
-    <li><strong>Connect the two organs.</strong> Relaxed smooth muscle may improve outlet flow and simultaneously permit vascular pooling. Improvement of the intended symptom does not exclude a treatment-related fall risk.</li>
-    </ol></section>
-    <section class="revision" id="recall"><p class="flag">Revision</p><h2>Check your recall</h2><p>Try the question before opening the explanation.</p>
-    <details class="quiz"><summary><span class="qtype">Q1</span><span>How can an adrenergic agonist be sympatholytic?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Activating inhibitory α₂ pathways centrally reduces outgoing sympathetic signals. The sign of the whole-body effect depends on where the receptor is, not merely on whether the drug is an agonist.</p><p class="answer-link"><a href="#targets">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q2</span><span>Why is a non-selective β blocker particularly concerning in asthma?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Blocking β₂ receptors opposes airway relaxation and can reduce response to a β₂ bronchodilator. A preference for β₁ reduces, but does not abolish, this risk.</p><p class="answer-link"><a href="#indications">Revisit the explanation</a></p></div></details>
-    </section>
-    <footer class="reader-footer"><p class="top-link"><a href="22-foundations.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
-    <nav class="pager" aria-label="Previous and next chapters">
-    <a href="26b-parasympathomimetics.html" rel="prev"><small>← Previous · 26B</small>Parasympathomimetics</a>
-    <a href="26d-parasympatholytics.html" rel="next"><small>Next → · 26D</small>Parasympatholytics</a>
-    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pharmacology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Sympatholytics</h1>
+  <p class="lede"><span><em>Topic</em>26C</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + LAQ</span><span><em>Marks</em>10 shared · Topics 26–33</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="26c" data-topic="26" data-term="1">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="26.1" title="Must know">MK</abbr><span>Classify autonomic drugs and explain their mechanisms</span></li><li><abbr class="rank mk" data-row="26.2" title="Must know">MK</abbr><span>Connect therapeutic uses with adverse effects and contraindications</span></li></ul><p class="marks-line" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong> · <span>Across Topics 26–33 in the full paper · Topic 26 eligible: MCQ and LAQ</span></p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term I · Chapter 7 of 40</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Identify what has been taken away</a></nav>
+<h2>Understand it first</h2>
+<p>Sympatholytics (<em>lytic</em> = loosen) <strong>reduce</strong> the effect of the sympathetic system. Think of the fight-or-flight effects from 26A and ask: what happens if I take one of them away? Block α₁ and vessels relax, so BP falls. Block β₁ and the heart slows. Blocking one receptor is not the same as switching off the whole autonomic system.</p>
+<h3 id="targets"><span class="no">1</span>Three ways to reduce sympathetic effects</h3>
+<ol class="steps"><li><strong>Block the receptor on the organ</strong><span class="via">α-blockers (prazosin), β-blockers (propranolol)</span></li><li><strong>Reduce the outflow from the brain</strong><span class="via">central α₂ agonists: clonidine, methyldopa</span></li><li><strong>Empty the nerve stores</strong><span class="via">reserpine depletes stored noradrenaline (rarely used now)</span></li></ol>
+<p>Clonidine is an <strong>agonist</strong> but its net effect is sympatholytic: it activates inhibitory α₂ receptors in the brainstem, so fewer sympathetic signals go out. Where the receptor sits decides the whole-body result.</p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Reasoning map</span><strong>Identify what has been taken away</strong></figcaption>
+<div class="atlas-body"><strong class="map-root">Less sympathetic drive</strong><ul class="branches">
+<li><strong>Vessels fail to tighten on standing</strong><span>α₁ blockade favours venous pooling and postural dizziness.</span></li>
+<li><strong>Heart cannot accelerate as readily</strong><span>β₁ blockade reduces oxygen demand but can worsen bradycardia or conduction block.</span></li>
+<li><strong>Airway relaxation is opposed</strong><span>β₂ blockade can narrow susceptible airways and blunt a β₂ rescue medicine.</span></li>
+</ul></div>
+<p class="atlas-note">Look for the normal compensatory response the patient will now find harder to make.</p></figure>
+<h3><span class="no">2</span>α-blockers</h3>
+<ul>
+<li><strong>Prazosin, terazosin, doxazosin</strong>: selective α₁. Relax arterioles and veins → <span class="down">↓</span>BP.</li>
+<li><strong>Tamsulosin</strong>: prefers α₁ₐ in prostate and bladder neck → better urine flow, less fall in BP.</li>
+<li><strong>Phentolamine</strong>: non-selective α₁ + α₂, reversible, short acting.</li>
+<li><strong>Phenoxybenzamine</strong>: non-selective, irreversible (covalent bond), long acting.</li>
+</ul>
+<p>Blocking <strong>presynaptic α₂</strong> removes the brake on noradrenaline release, so non-selective blockers cause more <strong>reflex tachycardia</strong>. Selective α₁ blockers leave this brake working.</p>
+<h3><span class="no">3</span>β-blockers</h3>
+<p>Block β₁ in the heart (<span class="down">↓</span> rate, <span class="down">↓</span> force, <span class="down">↓</span> conduction) and in the kidney (<span class="down">↓</span> renin). Lowering cardiac work and renin lowers BP and O₂ demand.</p>
+
+<div class="tw"><table class="st"><caption>β-blockers by selectivity</caption>
+<thead>
+<tr>
+<th>Group</th>
+<th>Drugs</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">Non-selective (β₁ + β₂)</td>
+<td data-label="Drugs">Propranolol, timolol, nadolol, sotalol</td>
+<td data-label="Note">Risk of bronchospasm</td>
+</tr>
+<tr>
+<td data-label="Group">Cardioselective (β₁)</td>
+<td data-label="Drugs">Metoprolol, atenolol, bisoprolol, esmolol, nebivolol</td>
+<td data-label="Note">Safer, but selectivity is lost at high doses</td>
+</tr>
+<tr>
+<td data-label="Group">With α₁ block</td>
+<td data-label="Drugs">Labetalol, carvedilol</td>
+<td data-label="Note">Extra vasodilatation</td>
+</tr>
+<tr>
+<td data-label="Group">With partial agonist action (ISA)</td>
+<td data-label="Drugs">Pindolol, acebutolol</td>
+<td data-label="Note">Less resting bradycardia</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lipid-soluble</strong> propranolol enters the brain (vivid dreams, used in anxiety and migraine) and is metabolised by the liver. <strong>Water-soluble</strong> atenolol is excreted by the kidney and causes fewer CNS effects. <strong>Esmolol</strong> acts for only about 10 minutes (IV in emergencies).</p>
+<div class="note warn"><span class="k">Same action, different setting</span><p>Relaxed smooth muscle can improve urine flow and also let blood pool in the legs. A slower heart helps angina but can be dangerous in heart block. Benefit and harm often come from the same action.</p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>The 10-mark answer</h2>
+<div class="q-exam"><span class="k">Long answer question · 10 marks</span><p>Classify β-adrenergic blockers. Describe their pharmacological actions, therapeutic uses and adverse effects.</p><ul aria-label="Suggested mark split" class="marks"><li>Classification <b>2</b></li><li>Actions <b>2</b></li><li>Uses <b>3</b></li><li>Adverse effects &amp; CI <b>3</b></li></ul></div>
+<h3><span class="no">1</span>Definition</h3>
+<p>Drugs that block the effects of sympathetic stimulation or adrenergic drugs are <strong>sympatholytics</strong> (adrenergic blockers). β-blockers competitively block β receptors.</p>
+<h3><span class="no">2</span>Classification</h3>
+
+<div class="tw"><table><caption>Classification of β-blockers</caption>
+<thead>
+<tr>
+<th>Group</th>
+<th>Drugs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">Non-selective (β₁ + β₂)</td>
+<td data-label="Drugs">Propranolol, sotalol, timolol, nadolol</td>
+</tr>
+<tr>
+<td data-label="Group">Non-selective with partial agonist action</td>
+<td data-label="Drugs">Pindolol</td>
+</tr>
+<tr>
+<td data-label="Group">Cardioselective (β₁)</td>
+<td data-label="Drugs">Metoprolol, atenolol, bisoprolol, esmolol, acebutolol, nebivolol (also releases NO)</td>
+</tr>
+<tr>
+<td data-label="Group">With additional α₁ block</td>
+<td data-label="Drugs">Labetalol, carvedilol</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="no">3</span>Pharmacological actions</h3>
+<ul>
+<li><strong>Heart:</strong> <span class="down">↓</span> rate, <span class="down">↓</span> force, <span class="down">↓</span> AV conduction, <span class="down">↓</span> O₂ demand. Effect is greatest when sympathetic tone is high (exercise, stress).</li>
+<li><strong>Blood pressure:</strong> falls slowly over days (<span class="down">↓</span> cardiac output, <span class="down">↓</span> renin, central action).</li>
+<li><strong>Bronchi:</strong> non-selective drugs block β₂ → bronchospasm in asthmatics.</li>
+<li><strong>Metabolism:</strong> block glycogen breakdown; <strong>mask warning signs of hypoglycaemia</strong> (tremor, palpitation; sweating remains).</li>
+<li><strong>Eye:</strong> <span class="down">↓</span> aqueous production → <span class="down">↓</span> intraocular pressure (timolol).</li>
+<li><strong>CNS:</strong> propranolol reduces tremor and the physical signs of anxiety.</li>
+</ul>
+<h3 id="indications"><span class="no">4</span>Therapeutic uses</h3>
+<ul>
+<li><strong>Hypertension</strong> (with other drugs), especially with angina or after a heart attack.</li>
+<li><strong>Angina of effort:</strong> fewer attacks by lowering O₂ demand.</li>
+<li><strong>After myocardial infarction:</strong> reduces deaths and repeat attacks.</li>
+<li><strong>Chronic stable heart failure:</strong> metoprolol, bisoprolol, carvedilol, started at low dose and raised slowly (not in acute failure).</li>
+<li><strong>Arrhythmias:</strong> atrial fibrillation (rate control), sinus tachycardia, exercise-induced arrhythmias; esmolol IV.</li>
+<li><strong>Thyrotoxicosis:</strong> propranolol controls tremor and tachycardia while antithyroid drugs act.</li>
+<li><strong>Glaucoma:</strong> timolol eye drops.</li>
+<li><strong>Migraine prophylaxis, essential tremor, performance anxiety:</strong> propranolol.</li>
+<li><strong>Phaeochromocytoma:</strong> only <strong>after</strong> α-blockade.</li>
+<li><strong>Portal hypertension:</strong> propranolol reduces variceal bleeding.</li>
+</ul>
+<h3><span class="no">5</span>Adverse effects</h3>
+<ul>
+<li>Bradycardia, heart block, worsening of <strong>acute</strong> heart failure.</li>
+<li><strong>Bronchospasm</strong> in asthma and COPD.</li>
+<li>Cold hands, worsening of peripheral vascular disease (unopposed α vasoconstriction).</li>
+<li>Masking of hypoglycaemia; delayed recovery from it in diabetics on insulin.</li>
+<li>Fatigue, reduced exercise capacity, vivid dreams, depression; sexual dysfunction.</li>
+<li><strong>Rebound</strong> angina or arrhythmia if stopped suddenly: taper over 1–2 weeks.</li>
+</ul>
+<h3><span class="no">6</span>Contraindications and interactions</h3>
+<ul>
+<li>Bronchial asthma (non-selective drugs), bradycardia, 2nd/3rd-degree heart block, acute decompensated heart failure, Prinzmetal (variant) angina.</li>
+<li><strong>Verapamil or diltiazem + β-blocker</strong> → severe bradycardia and heart block.</li>
+<li>Caution in diabetes on insulin and in peripheral vascular disease.</li>
+</ul>
+<div class="note"><span class="k">Exam tip</span><p>Use the classification table, then group uses as "heart, BP, eye, brain, thyroid". Always write "not in asthma" and "do not stop suddenly".</p></div>
+<h2>Short notes</h2>
+<p>5 marks each. Five clear points = five marks.</p>
+<div class="sn"><h3>Prazosin and α₁ blockers</h3><ul>
+<li>Selective α₁ blockers: prazosin, terazosin, doxazosin; tamsulosin (prostate-selective α₁ₐ).</li>
+<li>Dilate arterioles and veins → <span class="down">↓</span>BP with little reflex tachycardia (α₂ brake intact).</li>
+<li>Relax prostate and bladder neck → better urine flow in benign prostatic hyperplasia.</li>
+<li>Uses: hypertension (with enlarged prostate), BPH, Raynaud's phenomenon.</li>
+<li>Adverse effect: <strong>first-dose postural hypotension (syncope)</strong>; give a small first dose at bedtime. Also nasal stuffiness, dizziness.</li>
+</ul></div>
+<div class="sn"><h3>Phaeochromocytoma: drug management</h3><ul>
+<li>Adrenal tumour releasing adrenaline and noradrenaline: episodes of <span class="up">↑</span>BP, headache, sweating, palpitation; urinary VMA <span class="up">↑</span>.</li>
+<li>Start α-blocker first: phenoxybenzamine (long acting) or prazosin.</li>
+<li>Add a β-blocker only after α-blockade, to control tachycardia.</li>
+<li>β-blocker first is dangerous: it leaves α vasoconstriction unopposed → hypertensive crisis.</li>
+<li>Phentolamine IV for crises during surgery; surgery removes the tumour.</li>
+</ul></div>
+<div class="sn"><h3>Clonidine</h3><ul>
+<li>Central α₂ agonist: reduces sympathetic outflow from the brainstem → <span class="down">↓</span>BP, <span class="down">↓</span> heart rate.</li>
+<li>An agonist with a sympatholytic net effect; methyldopa acts the same way through its metabolite.</li>
+<li>Uses: hypertension (rarely first line), opioid and alcohol withdrawal, ADHD, menopausal flushes.</li>
+<li>Adverse effects: sedation, dry mouth, bradycardia, constipation.</li>
+<li><strong>Sudden withdrawal → severe rebound hypertension</strong>; taper slowly.</li>
+</ul></div>
+<div class="sn"><h3>Labetalol and carvedilol</h3><ul>
+<li>Block both β (non-selective) and α₁ receptors.</li>
+<li>β-block slows the heart; α₁-block dilates vessels; little reflex tachycardia.</li>
+<li>Labetalol: hypertension in pregnancy, hypertensive emergency (IV).</li>
+<li>Carvedilol: chronic heart failure (reduces deaths), hypertension; also antioxidant.</li>
+<li>Adverse effects: postural hypotension, bradycardia, bronchospasm (avoid in asthma).</li>
+</ul></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> Faint on standing</h3><p>A 65-year-old man starts prazosin for urinary symptoms. The next morning he feels faint on getting up from bed. His seated BP and pulse look normal.</p>
+<ol class="ask">
+<li>Why does he feel faint only on standing?</li>
+<li>How could this have been prevented?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Standing shifts blood to the legs. Normally α₁-mediated venoconstriction keeps blood returning to the heart. Prazosin blocks this, so BP falls on standing: <mark>first-dose postural hypotension</mark>.</li>
+<li>Start with a small dose at <strong>bedtime</strong>, increase slowly, and advise him to rise slowly. Tamsulosin affects BP less.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Wheeze after eye drops</h3><p>A 50-year-old woman with asthma uses timolol drops for glaucoma. She develops wheeze and her salbutamol inhaler works poorly.</p>
+<ol class="ask">
+<li>How can an eye drop cause wheeze?</li>
+<li>Why does salbutamol work poorly?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Timolol is a <strong>non-selective</strong> β-blocker; it drains through the tear duct into the nose and is absorbed into the blood. Blocking β₂ in the bronchi causes bronchospasm.</li>
+<li>Salbutamol acts on β₂ receptors, which timolol is occupying. Change to a different glaucoma drug.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Diabetic with no warning</h3><p>A man with type 1 diabetes takes propranolol for migraine. He was found confused with a blood sugar of 40 mg/dL but says he felt no shakiness or palpitation.</p>
+<ol class="ask">
+<li>Why did he get no warning?</li>
+<li>Which warning sign usually remains?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>β-blockers <mark>mask the adrenergic warning signs</mark> of hypoglycaemia (tremor, palpitation) and slow recovery of blood sugar.</li>
+<li><strong>Sweating</strong>, because sweat glands are cholinergic. A cardioselective drug is safer if a β-blocker is essential.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> Headache attacks and a β-blocker</h3><p>A 35-year-old woman has episodes of severe headache, sweating, palpitation and BP of 220/130 mmHg. Urinary VMA is high. A doctor wants to start propranolol at once.</p>
+<ol class="ask">
+<li>Is this right?</li>
+<li>What is the correct order?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> In phaeochromocytoma, blocking β first removes β₂ vasodilatation and leaves α vasoconstriction unopposed: BP can rise further.</li>
+<li><mark>α-blocker first</mark> (phenoxybenzamine), then a β-blocker for tachycardia, then surgery.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Numbers to remember</h3>
+<div class="nums"><div><b>~10 min</b><span>Half-life of esmolol (IV)</span></div><div><b>1–2 weeks</b><span>Taper period when stopping a β-blocker</span></div><div><b>α first</b><span>Phaeochromocytoma: α-blocker before β-blocker</span></div></div>
+<h3>Every drug in one table</h3>
+
+<div class="tw"><table class="st"><caption>Sympatholytics at a glance</caption>
+<thead>
+<tr>
+<th>Drug</th>
+<th>Action</th>
+<th>Key use</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Drug">Prazosin</td>
+<td data-label="Action">α₁ block</td>
+<td data-label="Key use">Hypertension, BPH</td>
+<td data-label="Watch out">First-dose syncope</td>
+</tr>
+<tr>
+<td data-label="Drug">Tamsulosin</td>
+<td data-label="Action">α₁ₐ block (prostate)</td>
+<td data-label="Key use">BPH</td>
+<td data-label="Watch out">Ejaculation problems</td>
+</tr>
+<tr>
+<td data-label="Drug">Phentolamine</td>
+<td data-label="Action">α₁ + α₂, reversible</td>
+<td data-label="Key use">Phaeochromocytoma crisis, NA extravasation</td>
+<td data-label="Watch out">Reflex tachycardia</td>
+</tr>
+<tr>
+<td data-label="Drug">Phenoxybenzamine</td>
+<td data-label="Action">α, irreversible</td>
+<td data-label="Key use">Phaeochromocytoma before surgery</td>
+<td data-label="Watch out">Long-lasting hypotension</td>
+</tr>
+<tr>
+<td data-label="Drug">Propranolol</td>
+<td data-label="Action">β₁ + β₂</td>
+<td data-label="Key use">Angina, migraine, tremor, thyrotoxicosis</td>
+<td data-label="Watch out">Asthma, masks hypoglycaemia</td>
+</tr>
+<tr>
+<td data-label="Drug">Metoprolol, atenolol, bisoprolol</td>
+<td data-label="Action">β₁</td>
+<td data-label="Key use">Hypertension, angina, after MI, heart failure</td>
+<td data-label="Watch out">Bradycardia, block</td>
+</tr>
+<tr>
+<td data-label="Drug">Esmolol</td>
+<td data-label="Action">β₁, ultra-short</td>
+<td data-label="Key use">Arrhythmia, perioperative (IV)</td>
+<td data-label="Watch out">Hypotension</td>
+</tr>
+<tr>
+<td data-label="Drug">Timolol</td>
+<td data-label="Action">β₁ + β₂ (topical)</td>
+<td data-label="Key use">Glaucoma</td>
+<td data-label="Watch out">Systemic bronchospasm</td>
+</tr>
+<tr>
+<td data-label="Drug">Labetalol</td>
+<td data-label="Action">α₁ + β</td>
+<td data-label="Key use">Hypertension in pregnancy, emergencies</td>
+<td data-label="Watch out">Postural hypotension</td>
+</tr>
+<tr>
+<td data-label="Drug">Carvedilol</td>
+<td data-label="Action">α₁ + β</td>
+<td data-label="Key use">Heart failure</td>
+<td data-label="Watch out">Bradycardia</td>
+</tr>
+<tr>
+<td data-label="Drug">Clonidine</td>
+<td data-label="Action">Central α₂ agonist</td>
+<td data-label="Key use">Hypertension, withdrawal states</td>
+<td data-label="Watch out">Rebound <span class="up">↑</span>BP on stopping</td>
+</tr>
+<tr>
+<td data-label="Drug">Methyldopa</td>
+<td data-label="Action">Central α₂ (metabolite)</td>
+<td data-label="Key use">Hypertension in pregnancy</td>
+<td data-label="Watch out">Sedation, haemolytic anaemia</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">β-blocker names</span><p class="hook">"-olol is a β-blocker; -alol also blocks α."</p><p>Labetalol, carvedilol (–ilol) block α + β.</p></div>
+<div class="mn"><span class="k">Cardioselective</span><p class="hook">"A BEAM of heart."</p><p>Atenolol, Bisoprolol, Esmolol, Acebutolol, Metoprolol are β₁-selective.</p></div>
+<div class="mn"><span class="k">Phaeochromocytoma</span><p class="hook">"Alpha before beta, like the alphabet."</p></div>
+<div class="mn"><span class="k">Contraindications</span><p class="hook">"ABCD."</p><p>Asthma, Bradycardia and block, Cardiac failure (acute), Diabetes on insulin (caution).</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>A cardioselective β-blocker: A) Propranolol   B) Metoprolol   C) Timolol   D) Sotalol  — Answer B. Metoprolol prefers β₁; the others block β₁ and β₂.</li><li>First-dose syncope is typical of: A) Prazosin   B) Propranolol   C) Clonidine   D) Atenolol  — Answer A. α₁ block removes venoconstriction on standing.</li><li>In phaeochromocytoma the drug to start first is: A) Propranolol   B) Phenoxybenzamine   C) Atenolol   D) Clonidine  — Answer B. α-blocker first; β-blocker alone leaves α vasoconstriction unopposed.</li><li>Severe rebound hypertension follows sudden withdrawal of: A) Prazosin   B) Clonidine   C) Methyldopa   D) Amlodipine  — Answer B. Clonidine withdrawal causes a surge of sympathetic activity.</li><li>Which β-blocker is used as eye drops in glaucoma? A) Esmolol   B) Timolol   C) Labetalol   D) Pindolol  — Answer B. Timolol reduces aqueous humour production.</li><li>An ultra-short-acting IV β-blocker: A) Atenolol   B) Nadolol   C) Esmolol   D) Carvedilol  — Answer C. Esmolol is broken down by blood esterases; half-life about 10 min.</li><li>β-blockers are contraindicated in: A) Hypertension   B) Angina of effort   C) Bronchial asthma   D) Thyrotoxicosis  — Answer C. Blocking β₂ causes bronchospasm.</li><li>The drug that blocks both α and β receptors: A) Atenolol   B) Labetalol   C) Prazosin   D) Propranolol  — Answer B. Labetalol (and carvedilol) block α₁ and β.</li><li>Which warning sign of hypoglycaemia is NOT masked by β-blockers? A) Tremor   B) Palpitation   C) Sweating   D) Anxiety  — Answer C. Sweat glands are cholinergic.</li><li>Tamsulosin is preferred in benign prostatic hyperplasia because it: A) Shrinks the prostate   B) Selectively blocks α₁ₐ receptors in the prostate   C) Blocks β₂ receptors   D) Inhibits 5α-reductase  — Answer B. Less effect on BP than prazosin.</li><li>Combining propranolol with verapamil can cause: A) Hypertension   B) Severe bradycardia and heart block   C) Hyperkalaemia   D) Bronchodilatation  — Answer B. Both slow AV conduction.</li><li>Propranolol is useful in thyrotoxicosis because it: A) Blocks thyroid hormone synthesis   B) Controls tremor and tachycardia   C) Destroys thyroid tissue   D) Lowers iodine uptake  — Answer B. It treats the adrenergic symptoms while antithyroid drugs act.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>How can an adrenergic agonist be sympatholytic?</summary><div class="a">Clonidine activates inhibitory α₂ receptors in the brainstem and reduces sympathetic outflow, so the whole-body effect is less sympathetic activity.</div></details><details class="viva"><summary><span class="n">2</span>Why is a non-selective β-blocker dangerous in asthma?</summary><div class="a">Blocking β₂ opposes airway relaxation and reduces the response to β₂ bronchodilators. β₁ selectivity reduces but does not remove this risk.</div></details><details class="viva"><summary><span class="n">3</span>Why do non-selective α-blockers cause more tachycardia than prazosin?</summary><div class="a">Blocking presynaptic α₂ removes the brake on noradrenaline release, and more noradrenaline acts on cardiac β₁ receptors.</div></details><details class="viva"><summary><span class="n">4</span>Why should β-blockers not be stopped suddenly?</summary><div class="a">Receptors become more sensitive during long treatment; sudden withdrawal can cause rebound angina, arrhythmia or even infarction.</div></details><details class="viva"><summary><span class="n">5</span>Why α-blocker before β-blocker in phaeochromocytoma?</summary><div class="a">A β-blocker alone removes β₂ vasodilatation and leaves α vasoconstriction unopposed, so BP may rise further.</div></details><details class="viva"><summary><span class="n">6</span>What is first-dose phenomenon?</summary><div class="a">Marked postural hypotension and fainting after the first dose of prazosin. Prevented by a small first dose at bedtime.</div></details><details class="viva"><summary><span class="n">7</span>Which β-blockers are used in chronic heart failure?</summary><div class="a">Metoprolol (extended release), bisoprolol and carvedilol, started low and increased slowly in stable patients.</div></details><details class="viva"><summary><span class="n">8</span>Why does propranolol cause vivid dreams but atenolol rarely does?</summary><div class="a">Propranolol is lipid soluble and enters the brain; atenolol is water soluble and stays mostly outside it.</div></details><details class="viva"><summary><span class="n">9</span>What is intrinsic sympathomimetic activity?</summary><div class="a">Partial agonist action of a β-blocker (pindolol), giving less slowing of the resting heart rate.</div></details><details class="viva"><summary><span class="n">10</span>Which antihypertensives are safe in pregnancy?</summary><div class="a">Methyldopa, labetalol and nifedipine.</div></details><details class="viva"><summary><span class="n">11</span>Why does an α₁ blocker cause dizziness on standing even if the seated BP is normal?</summary><div class="a">On standing, α₁ venoconstriction normally keeps venous return; with it blocked, blood pools in the legs and BP falls.</div></details><details class="viva"><summary><span class="n">12</span>Name a drug that empties noradrenaline stores.</summary><div class="a">Reserpine, which blocks the vesicle transporter so stored noradrenaline is broken down. Rarely used because of depression.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="26b-parasympathomimetics.html"><small>← Previous · 26B</small>Parasympathomimetics</a><a rel="next" href="26d-parasympatholytics.html"><small>Next · 26D →</small>Parasympatholytics</a></nav>
+<details class="topics" id="term-map"><summary>All 40 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="22-foundations.html"><span class="c">22</span>What is pharmacology?</a></li><li><a class="chapter-entry" href="23-pharmacokinetics.html"><span class="c">23</span>Pharmacokinetics: follow the drug</a></li><li><a class="chapter-entry" href="24-pharmacodynamics.html"><span class="c">24</span>Pharmacodynamics: from target to response</a></li><li><a class="chapter-entry" href="25-important-concepts.html"><span class="c">25</span>Ten ideas that guide the use of medicines</a></li><li><a class="chapter-entry" href="26a-sympathomimetics.html"><span class="c">26A</span>Sympathomimetics</a></li><li><a class="chapter-entry" href="26b-parasympathomimetics.html"><span class="c">26B</span>Parasympathomimetics</a></li><li><a class="chapter-entry" href="26c-sympatholytics.html" aria-current="page"><span class="c">26C</span>Sympatholytics</a></li><li><a class="chapter-entry" href="26d-parasympatholytics.html"><span class="c">26D</span>Parasympatholytics</a></li><li><a class="chapter-entry" href="27-local-anaesthetics.html"><span class="c">27</span>Local anaesthetics</a></li><li><a class="chapter-entry" href="28a-opioid-analgesics.html"><span class="c">28A</span>Opioid analgesics</a></li><li><a class="chapter-entry" href="28b-sedatives-hypnotics.html"><span class="c">28B</span>Sedatives and hypnotics</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="../term-2/29a-antihypertensives.html"><span class="c">29A</span>Antihypertensives, including diuretics</a></li><li><a class="chapter-entry" href="../term-2/29b-antianginals.html"><span class="c">29B</span>Anti-anginal drugs</a></li><li><a class="chapter-entry" href="../term-2/29c-diabetes-medicines.html"><span class="c">29C</span>Insulin and oral glucose-lowering drugs</a></li><li><a class="chapter-entry" href="../term-2/29d-hormonal-contraceptives.html"><span class="c">29D</span>Hormonal contraceptives</a></li><li><a class="chapter-entry" href="../term-2/29e-androgens.html"><span class="c">29E</span>Androgens used as medicines</a></li><li><a class="chapter-entry" href="../term-2/29f-corticosteroids.html"><span class="c">29F</span>Corticosteroids: replacement and suppression</a></li><li><a class="chapter-entry" href="../term-2/29g-thyroid-drugs.html"><span class="c">29G</span>Thyroid hormones and antithyroid drugs</a></li><li><a class="chapter-entry" href="../term-2/29h-uterine-drugs.html"><span class="c">29H</span>Uterine stimulants and relaxants</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="../term-3/30a-blood-products.html"><span class="c">30A</span>Blood products: replace the missing function</a></li><li><a class="chapter-entry" href="../term-3/30b-haematinics.html"><span class="c">30B</span>Haematinics: iron, folate and vitamin B₁₂</a></li><li><a class="chapter-entry" href="../term-3/30c-intravenous-fluids.html"><span class="c">30C</span>Intravenous fluids</a></li><li><a class="chapter-entry" href="../term-3/30d-plasma-expanders.html"><span class="c">30D</span>Plasma expanders: volume without oxygen carriage</a></li><li><a class="chapter-entry" href="../term-3/31a-antacids.html"><span class="c">31A</span>Antacids and the acid they neutralise</a></li><li><a class="chapter-entry" href="../term-3/31b-antiemetics.html"><span class="c">31B</span>Antiemetics: identify the incoming signal</a></li><li><a class="chapter-entry" href="../term-3/31c-bowel-drugs.html"><span class="c">31C</span>Drugs for diarrhoea and constipation</a></li><li><a class="chapter-entry" href="../term-3/32a-anti-inflammatory-drugs.html"><span class="c">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a></li><li><a class="chapter-entry" href="../term-3/32b-antihistamines.html"><span class="c">32B</span>Antihistamines: the receptor and the route to the brain</a></li><li><a class="chapter-entry" href="../term-3/33-respiratory-drugs.html"><span class="c">33</span>Cough, COPD and bronchial asthma</a></li><li><a class="chapter-entry" href="../term-3/34a-antimicrobial-principles.html"><span class="c">34A</span>Principles of antimicrobial therapy</a></li><li><a class="chapter-entry" href="../term-3/34b-antimicrobial-resistance.html"><span class="c">34B</span>Antimicrobial resistance and stewardship</a></li><li><a class="chapter-entry" href="../term-3/34c-beta-lactams.html"><span class="c">34C</span>Beta-lactams: penicillins and cephalosporins</a></li><li><a class="chapter-entry" href="../term-3/34d-fluoroquinolones.html"><span class="c">34D</span>Fluoroquinolones</a></li><li><a class="chapter-entry" href="../term-3/34e-aminoglycosides.html"><span class="c">34E</span>Aminoglycosides</a></li><li><a class="chapter-entry" href="../term-3/34f-antitubercular-drugs.html"><span class="c">34F</span>Antitubercular drugs</a></li><li><a class="chapter-entry" href="../term-3/34g-antifungal-drugs.html"><span class="c">34G</span>Antifungal drugs</a></li><li><a class="chapter-entry" href="../term-3/34h-antimalarial-drugs.html"><span class="c">34H</span>Antimalarial drugs: match the life stage</a></li><li><a class="chapter-entry" href="../term-3/34i-antiprotozoal-drugs.html"><span class="c">34I</span>Antiprotozoal drugs beyond malaria</a></li><li><a class="chapter-entry" href="../term-3/34j-anthelmintics.html"><span class="c">34J</span>Anthelmintics: drugs for parasitic worms</a></li><li><a class="chapter-entry" href="../term-3/34k-antiviral-drugs.html"><span class="c">34K</span>Antiviral drugs: target a viral step</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 26C Sympatholytics</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "A cardioselective β-blocker:", "o": ["Propranolol", "Metoprolol", "Timolol", "Sotalol"], "a": 1, "w": "Metoprolol prefers β₁; the others block β₁ and β₂."}, {"q": "First-dose syncope is typical of:", "o": ["Prazosin", "Propranolol", "Clonidine", "Atenolol"], "a": 0, "w": "α₁ block removes venoconstriction on standing."}, {"q": "In phaeochromocytoma the drug to start first is:", "o": ["Propranolol", "Phenoxybenzamine", "Atenolol", "Clonidine"], "a": 1, "w": "α-blocker first; β-blocker alone leaves α vasoconstriction unopposed."}, {"q": "Severe rebound hypertension follows sudden withdrawal of:", "o": ["Prazosin", "Clonidine", "Methyldopa", "Amlodipine"], "a": 1, "w": "Clonidine withdrawal causes a surge of sympathetic activity."}, {"q": "Which β-blocker is used as eye drops in glaucoma?", "o": ["Esmolol", "Timolol", "Labetalol", "Pindolol"], "a": 1, "w": "Timolol reduces aqueous humour production."}, {"q": "An ultra-short-acting IV β-blocker:", "o": ["Atenolol", "Nadolol", "Esmolol", "Carvedilol"], "a": 2, "w": "Esmolol is broken down by blood esterases; half-life about 10 min."}, {"q": "β-blockers are contraindicated in:", "o": ["Hypertension", "Angina of effort", "Bronchial asthma", "Thyrotoxicosis"], "a": 2, "w": "Blocking β₂ causes bronchospasm."}, {"q": "The drug that blocks both α and β receptors:", "o": ["Atenolol", "Labetalol", "Prazosin", "Propranolol"], "a": 1, "w": "Labetalol (and carvedilol) block α₁ and β."}, {"q": "Which warning sign of hypoglycaemia is NOT masked by β-blockers?", "o": ["Tremor", "Palpitation", "Sweating", "Anxiety"], "a": 2, "w": "Sweat glands are cholinergic."}, {"q": "Tamsulosin is preferred in benign prostatic hyperplasia because it:", "o": ["Shrinks the prostate", "Selectively blocks α₁ₐ receptors in the prostate", "Blocks β₂ receptors", "Inhibits 5α-reductase"], "a": 1, "w": "Less effect on BP than prazosin."}, {"q": "Combining propranolol with verapamil can cause:", "o": ["Hypertension", "Severe bradycardia and heart block", "Hyperkalaemia", "Bronchodilatation"], "a": 1, "w": "Both slow AV conduction."}, {"q": "Propranolol is useful in thyrotoxicosis because it:", "o": ["Blocks thyroid hormone synthesis", "Controls tremor and tachycardia", "Destroys thyroid tissue", "Lowers iodine uptake"], "a": 1, "w": "It treats the adrenergic symptoms while antithyroid drugs act."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
