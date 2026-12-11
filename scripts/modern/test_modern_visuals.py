@@ -37,7 +37,7 @@ class ModernVisuals(unittest.TestCase):
         for (path, anchor), (page, figure) in self.figures.items():
             with self.subTest(chapter=path.name):
                 self.assertIsNotNone(page.select_one(f'.study-jumps a[href="#{anchor}"]'))
-                self.assertIsNotNone(figure.find_parent('section', class_='unit'))
+                self.assertTrue(figure.find_parent('section', class_='unit') or figure.find_parent('section', class_='panel'))
                 self.assertEqual(figure.get('aria-labelledby'), figure.figcaption['id'])
                 self.assertTrue(figure.select_one('.atlas-note').get_text(strip=True))
         for subject in SUBJECTS:
