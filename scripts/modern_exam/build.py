@@ -90,9 +90,12 @@ def legacy_info(path):
         objectives.append({'row': ranks[0]['row'], 'rank': ranks[0]['rank'],
                            'ranks': ranks, 'text': text.strip()})
     figures = {}
+    n = 0
     for f in main.select('figure'):
-        if f.get('id'):
-            figures[f['id']] = str(f)
+        if not f.get('id'):     # unnamed figure (sequence list, drawn schematic): give it a stable id
+            n += 1
+            f['id'] = f'figure-{n}'
+        figures[f['id']] = str(f)
     eyebrow = main.select_one('.eyebrow').get_text(' ', strip=True)
     if weight is not None:
         w = {'kind': 'shared', 'group': weight['data-mark-group'], 'marks': weight['data-shared-marks'],
