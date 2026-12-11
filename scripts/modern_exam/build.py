@@ -332,7 +332,7 @@ def polish(panel_html, tab):
         if tb.caption is None:
             raise BuildError('every table needs a "Table: caption" line (and a blank line) right before it: '
                              + tb.get_text(' ', strip=True)[:60])
-        heads = [th.get_text(' ', strip=True) for th in tb.select('thead th')]
+        heads = [' '.join(th.get_text().split()) for th in tb.select('thead th')]
         rows = tb.select('tbody tr')
         longest = max((len(td.get_text(strip=True)) for tr in rows for td in tr.find_all('td')), default=0)
         # a table that cannot fit a 320 px phone (its longest words cannot wrap) is stacked as cards
