@@ -2,123 +2,270 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>26A Sympathomimetics · Exam version · Modern pharmacology</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26A Sympathomimetics · Exam version · accela</title>
 <style>
-  @font-face { font-family:"Noto Nastaliq Urdu"; src:url("../../assets/fonts/NotoNastaliqUrdu-Variable.ttf") format("truetype"); font-weight:400 700; font-display:swap; }
-  :root { color-scheme:light; --paper:#fff; --side:#f6f8f7; --ink:#232724; --muted:#59645e; --line:#dde3df; --accent:#2f6b50; --tint:#ecf5ef;
-          --gold:#8a5a00; --goldbg:#fff6df; --red:#a32626; --redbg:#fdecec; --blue:#1f5b94; --bluebg:#e9f2fb;
-          font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
-  @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --paper:#1f2120; --side:#181a19; --ink:#eceeed; --muted:#b2bcb6; --line:#3c4540; --accent:#9fd3b6; --tint:#26352c;
-          --gold:#f1c76b; --goldbg:#3a3020; --red:#ff9b9b; --redbg:#3d2323; --blue:#9cc8f2; --bluebg:#1e2d3d; } }
+  :root {
+    color-scheme: light;
+    --bg:#f3f4fa; --paper:#ffffff; --ink:#1c1f33; --muted:#5f6480; --line:#e2e4f0; --soft:#f6f7fc;
+    --brand:#5b4bdb; --brandsoft:#eeebff;
+    --c1:#3366e0; --c1s:#eaf0ff;  --c2:#d97f00; --c2s:#fff4e2;  --c3:#0b9a8a; --c3s:#e4f7f4;
+    --c4:#d43f78; --c4s:#fdebf2;  --c5:#2a9a52; --c5s:#e6f6ec;  --c6:#8448d6; --c6s:#f2eafe;
+    --up:#c62828; --down:#1e63b5; --ok:#23924c; --oksoft:#e3f5e9; --bad:#c43333; --badsoft:#fdeaea;
+    --shadow:0 1px 2px rgba(25,28,60,.05), 0 6px 20px rgba(25,28,60,.06);
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#11121b; --paper:#1a1c29; --ink:#eceefb; --muted:#a6aac4; --line:#2d3046; --soft:#202336;
+    --brand:#a99dff; --brandsoft:#2a2650;
+    --c1:#8fb0ff; --c1s:#1f2a48;  --c2:#ffc061; --c2s:#3a2e18;  --c3:#5fd9c8; --c3s:#16332f;
+    --c4:#ff8fb8; --c4s:#3d1f2c;  --c5:#7ddc9c; --c5s:#183323;  --c6:#c9a6ff; --c6s:#2d2045;
+    --up:#ff8a8a; --down:#8ec0ff; --ok:#7ddc9c; --oksoft:#183323; --bad:#ff9090; --badsoft:#3d2020;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg:#11121b; --paper:#1a1c29; --ink:#eceefb; --muted:#a6aac4; --line:#2d3046; --soft:#202336;
+      --brand:#a99dff; --brandsoft:#2a2650;
+      --c1:#8fb0ff; --c1s:#1f2a48;  --c2:#ffc061; --c2s:#3a2e18;  --c3:#5fd9c8; --c3s:#16332f;
+      --c4:#ff8fb8; --c4s:#3d1f2c;  --c5:#7ddc9c; --c5s:#183323;  --c6:#c9a6ff; --c6s:#2d2045;
+      --up:#ff8a8a; --down:#8ec0ff; --ok:#7ddc9c; --oksoft:#183323; --bad:#ff9090; --badsoft:#3d2020;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    }
+  }
   *,*::before,*::after { box-sizing:border-box; }
-  body { margin:0; background:var(--side); color:var(--ink); line-height:1.6; font-size:16.5px; }
-  a { color:var(--accent); text-underline-offset:.18em; }
-  .wrap { max-width:860px; margin:0 auto; padding:0 14px 40px; }
-  header.top { background:var(--paper); border-bottom:1px solid var(--line); }
-  header.top .wrap { padding-top:14px; padding-bottom:14px; }
-  .crumb { font-size:.82rem; color:var(--muted); }
-  h1 { font-size:1.55rem; line-height:1.25; margin:.3rem 0 .4rem; letter-spacing:-.01em; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:.4rem 0 0; }
-  .tag { font-size:.75rem; padding:2px 9px; border-radius:99px; background:var(--tint); color:var(--accent); font-weight:600; }
-  .tag.sample { background:var(--goldbg); color:var(--gold); }
-  nav.jump { position:sticky; top:0; z-index:3; background:var(--paper); border-bottom:1px solid var(--line); }
-  nav.jump .wrap { display:flex; gap:6px; overflow-x:auto; padding:8px 14px; scrollbar-width:none; }
-  nav.jump .wrap::-webkit-scrollbar { display:none; }
-  nav.jump a { flex:none; text-decoration:none; font-size:.82rem; font-weight:600; padding:5px 11px; border-radius:99px; border:1px solid var(--line); color:var(--ink); background:var(--paper); }
-  nav.jump a:hover { border-color:var(--accent); color:var(--accent); }
-  section.card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:16px 0; scroll-margin-top:56px; }
-  h2 { font-size:1.2rem; margin:0 0 .2rem; display:flex; align-items:center; gap:.5rem; }
-  h2 .n { flex:none; width:1.7rem; height:1.7rem; border-radius:8px; background:var(--accent); color:var(--paper); font-size:.9rem; display:grid; place-items:center; }
-  h3 { font-size:1.02rem; margin:1.1rem 0 .4rem; color:var(--accent); }
-  .sub { color:var(--muted); font-size:.9rem; margin:0 0 .6rem; }
-  .oneline { background:var(--tint); border-radius:10px; padding:9px 12px; margin:.6rem 0; font-size:.95rem; }
-  .oneline b { color:var(--accent); }
-  .split { display:flex; flex-wrap:wrap; gap:6px; margin:.5rem 0 .8rem; }
-  .split span { font-size:.8rem; border:1px dashed var(--accent); color:var(--accent); border-radius:8px; padding:3px 8px; }
-  ol.pts, ul.pts { margin:.3rem 0 .6rem; padding-left:1.3rem; }
-  ol.pts li, ul.pts li { margin:.18rem 0; }
-  .tbl { width:100%; overflow-x:auto; margin:.4rem 0 .7rem; }
-  table { border-collapse:collapse; width:100%; font-size:.9rem; min-width:520px; }
-  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
-  th { background:var(--tint); color:var(--accent); font-weight:700; }
-  td .d { font-weight:650; }
-  .up { color:var(--red); font-weight:700; } .down { color:var(--blue); font-weight:700; }
-  .memo { background:var(--goldbg); border-left:4px solid var(--gold); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
-  .memo .t { font-weight:700; color:var(--gold); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
-  .memo p { margin:.25rem 0 0; }
-  .warn { background:var(--redbg); border-left:4px solid var(--red); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
-  .warn .t { font-weight:700; color:var(--red); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
-  .tip { background:var(--bluebg); border-left:4px solid var(--blue); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
-  .tip .t { font-weight:700; color:var(--blue); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
-  .ladder { display:grid; gap:6px; margin:.5rem 0 .8rem; }
-  .rung { display:grid; grid-template-columns:7.5rem 1fr; gap:8px; align-items:center; font-size:.9rem; }
-  .rung .dose { font-weight:700; text-align:right; }
-  .rung .bar { border-radius:8px; padding:6px 10px; color:#fff; }
-  .r1 { background:#3d8a63; width:45%; } .r2 { background:#c27a14; width:70%; } .r3 { background:#b23a3a; width:100%; }
-  /* MCQ */
-  .score { font-size:.9rem; color:var(--muted); margin:.2rem 0 .6rem; }
-  .score b { color:var(--accent); }
-  .q { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:10px 0; }
-  .q .stem { font-weight:650; margin:0 0 .45rem; }
-  .q .opts { display:grid; gap:6px; }
-  .q button.opt { text-align:left; font:inherit; font-size:.95rem; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .q button.opt:hover:not([disabled]) { border-color:var(--accent); }
-  .q button.opt.right { background:var(--tint); border-color:var(--accent); color:var(--accent); font-weight:700; }
-  .q button.opt.wrong { background:var(--redbg); border-color:var(--red); color:var(--red); }
-  .q button.opt[disabled] { cursor:default; }
-  .q .why { display:none; margin:.5rem 0 0; font-size:.9rem; color:var(--muted); }
-  .q.done .why { display:block; }
-  .btnrow { display:flex; gap:8px; flex-wrap:wrap; }
-  .btn { font:inherit; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:99px; border:1px solid var(--accent); background:var(--paper); color:var(--accent); cursor:pointer; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.62; font-size:16.5px; }
+  a { color:var(--brand); text-underline-offset:.18em; }
+  b { font-weight:700; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+
+  /* ---------- hero ---------- */
+  .hero { background:linear-gradient(135deg,#5b4bdb 0%,#3b7be0 55%,#12b3a3 100%); color:#fff; padding:14px 0 22px; }
+  .hero .bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .brand { font-size:.85rem; font-weight:700; opacity:.92; letter-spacing:.01em; }
+  .iconbtn { font:inherit; font-size:1rem; width:38px; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; display:grid; place-items:center; }
+  .kicker { margin:16px 0 2px; font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.9; }
+  .hero h1 { font-size:2rem; line-height:1.15; margin:0 0 10px; letter-spacing:-.02em; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; }
+  .pill { font-size:.76rem; font-weight:700; padding:4px 10px; border-radius:99px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); }
+  .pill.hot { background:#ffd54a; color:#4a3500; border-color:#ffd54a; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 0; }
+  .stat { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:9px 10px; text-align:center; }
+  .stat .v { display:block; font-size:1.3rem; font-weight:800; line-height:1.1; }
+  .stat .l { font-size:.74rem; opacity:.92; }
+  .prog { margin:14px 0 0; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:10px 12px; }
+  .prog .row { display:flex; justify-content:space-between; font-size:.84rem; font-weight:700; }
+  .prog .track { height:8px; border-radius:99px; background:rgba(255,255,255,.25); margin-top:7px; overflow:hidden; }
+  .prog .fill { height:100%; width:0; border-radius:99px; background:#ffd54a; transition:width .35s ease; }
+
+  /* ---------- sticky chips ---------- */
+  nav.jump { position:sticky; top:0; z-index:5; background:var(--paper); background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav.jump .chips { display:flex; gap:6px; overflow-x:auto; padding:9px 16px; max-width:880px; margin:0 auto; scrollbar-width:none; }
+  nav.jump .chips::-webkit-scrollbar { display:none; }
+  nav.jump a { flex:none; text-decoration:none; font-size:.83rem; font-weight:700; padding:6px 12px; border-radius:99px; border:1px solid var(--line); color:var(--ink); background:var(--paper); transition:background .2s, color .2s, border-color .2s; }
+  nav.jump a.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+  nav.jump a.ticked::after { content:" ✓"; color:var(--ok); }
+  nav.jump a.on.ticked::after { color:#fff; }
+  .readbar { height:3px; background:transparent; }
+  .readbar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#5b4bdb,#12b3a3); }
+
+  /* ---------- section cards ---------- */
+  main { padding:6px 0 10px; }
+  section.card { --sec:var(--brand); --secs:var(--brandsoft);
+    background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:18px 18px 16px; margin:16px 0; box-shadow:var(--shadow); scroll-margin-top:64px; }
+  .s1 { --sec:var(--c1)!important; --secs:var(--c1s)!important; } .s2 { --sec:var(--c2)!important; --secs:var(--c2s)!important; }
+  .s3 { --sec:var(--c3)!important; --secs:var(--c3s)!important; } .s4 { --sec:var(--c4)!important; --secs:var(--c4s)!important; }
+  .s5 { --sec:var(--c5)!important; --secs:var(--c5s)!important; } .s6 { --sec:var(--c6)!important; --secs:var(--c6s)!important; }
+  .shead { display:flex; align-items:center; gap:12px; margin:0 0 6px; }
+  .shead .ico { flex:none; width:44px; height:44px; border-radius:14px; background:var(--secs); display:grid; place-items:center; font-size:1.35rem; }
+  .shead h2 { font-size:1.25rem; margin:0; line-height:1.2; }
+  .shead .meta { font-size:.8rem; color:var(--muted); font-weight:600; }
+  h3 { font-size:1.03rem; margin:1.25rem 0 .45rem; color:var(--sec); display:flex; align-items:center; gap:.45rem; }
+  h3::before { content:""; width:8px; height:8px; border-radius:3px; background:var(--sec); flex:none; }
+  .sub { color:var(--muted); font-size:.92rem; margin:.2rem 0 .7rem; }
+  .question { background:var(--secs); border-radius:14px; padding:11px 13px; margin:.6rem 0; font-weight:650; }
+  .question small { display:block; font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--sec); margin-bottom:2px; }
+  .split { display:flex; flex-wrap:wrap; gap:6px; margin:.55rem 0 .7rem; }
+  .split span { font-size:.78rem; font-weight:700; border-radius:10px; padding:4px 9px; background:var(--soft); border:1px solid var(--line); }
+  .split span em { font-style:normal; color:var(--sec); }
+  .oneline { border:1.5px dashed var(--sec); border-radius:14px; padding:10px 13px; margin:.7rem 0; font-size:.96rem; }
+  .oneline b { color:var(--sec); }
+  ol.pts, ul.pts { margin:.3rem 0 .6rem; padding-left:1.35rem; }
+  ol.pts li, ul.pts li { margin:.24rem 0; padding-left:.15rem; }
+  ol.pts li::marker { color:var(--sec); font-weight:800; }
+
+  /* tables */
+  .tbl { width:100%; overflow-x:auto; margin:.45rem 0 .8rem; border-radius:14px; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; font-size:.91rem; }
+  th, td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  th { background:var(--secs); color:var(--sec); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+  td.d { font-weight:700; }
+  tbody tr:nth-child(odd) td { background:color-mix(in srgb, var(--soft) 70%, transparent); }
+  .up { color:var(--up); font-weight:800; } .down { color:var(--down); font-weight:800; }
+  @media (max-width:620px) {
+    .tbl:has(table.stack) { border:none; overflow:visible; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display:block; width:100%; }
+    table.stack tr:first-child { display:none; }
+    table.stack tr { border:1px solid var(--line); border-radius:14px; margin:0 0 8px; padding:8px 12px; background:var(--paper); }
+    table.stack tbody tr:nth-child(odd) td { background:transparent; }
+    table.stack td { border:none; padding:2px 0; }
+    table.stack td::before { content:attr(data-label); display:block; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    table.stack td.d { font-size:1rem; color:var(--sec); padding-bottom:3px; }
+    table.stack td.d::before { display:none; }
+  }
+
+  /* callouts */
+  .box { border-radius:14px; padding:11px 13px; margin:.75rem 0; display:flex; gap:10px; }
+  .box .e { font-size:1.25rem; line-height:1.3; flex:none; }
+  .box .t { font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+  .box p { margin:.15rem 0 0; }
+  .box.warn { background:var(--badsoft); } .box.warn .t { color:var(--bad); }
+  .box.tip { background:var(--c1s); } .box.tip .t { color:var(--c1); }
+
+  /* mnemonics */
+  .memos { display:grid; gap:10px; grid-template-columns:1fr; margin-top:.6rem; }
+  @media (min-width:700px) { .memos { grid-template-columns:1fr 1fr; } .memo.wide { grid-column:1 / -1; } }
+  .memo { background:var(--secs); border-radius:16px; padding:13px 14px; }
+  .memo .t { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--sec); }
+  .memo .hook { font-size:1.12rem; font-weight:800; margin:.2rem 0 .25rem; line-height:1.3; }
+  .memo p { margin:0; font-size:.93rem; }
+  .ladder { display:grid; gap:7px; margin:.7rem 0 .2rem; }
+  .rung { display:grid; grid-template-columns:6.6rem 1fr; gap:8px; align-items:center; font-size:.88rem; }
+  .rung .dose { font-weight:800; text-align:right; }
+  .rung .lvl { border-radius:10px; padding:6px 10px; color:#fff; font-weight:650; }
+  .r1 { background:#2f9a62; width:48%; } .r2 { background:#d08316; width:74%; } .r3 { background:#c23d3d; width:100%; }
+
+  /* revision sheet */
+  .rowbtns { display:flex; gap:8px; flex-wrap:wrap; margin:.4rem 0 .2rem; }
+
+  /* short notes */
+  .notes { display:grid; gap:10px; margin-top:.6rem; }
+  .note { border:1px solid var(--line); border-radius:16px; padding:12px 14px 6px; background:var(--soft); }
+  .note h4 { margin:0 0 .3rem; font-size:1rem; display:flex; gap:.55rem; align-items:center; }
+  .note h4 .k { flex:none; width:26px; height:26px; border-radius:8px; background:var(--sec); color:#fff; display:grid; place-items:center; font-size:.85rem; }
+
+  /* buttons */
+  .btn { font:inherit; font-size:.88rem; font-weight:700; padding:8px 15px; border-radius:99px; border:1.5px solid var(--sec,var(--brand)); background:var(--paper); color:var(--sec,var(--brand)); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:.35rem; }
+  .btn.solid { background:var(--sec,var(--brand)); color:#fff; }
+  .btn[disabled] { opacity:.4; cursor:default; }
+  .sfoot { display:flex; justify-content:flex-end; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); }
+  .donebtn { font:inherit; font-size:.86rem; font-weight:700; padding:8px 14px; border-radius:99px; border:1.5px solid var(--line); background:var(--paper); color:var(--muted); cursor:pointer; }
+  .donebtn.is { background:var(--oksoft); border-color:var(--ok); color:var(--ok); }
+
+  /* quiz */
+  .quiz { margin-top:.5rem; }
+  .qtop { display:flex; justify-content:space-between; font-size:.85rem; font-weight:700; color:var(--muted); }
+  .qtop .sc { color:var(--sec); }
+  .qtrack { height:8px; border-radius:99px; background:var(--soft); border:1px solid var(--line); margin:7px 0 12px; overflow:hidden; }
+  .qtrack i { display:block; height:100%; width:0; background:var(--sec); border-radius:99px; transition:width .3s ease; }
+  .qcard { border:1px solid var(--line); border-radius:16px; padding:14px; background:var(--soft); }
+  .qcard .stem { font-weight:750; font-size:1.05rem; margin:0 0 .7rem; }
+  .opts { display:grid; gap:8px; }
+  button.opt { text-align:left; font:inherit; font-size:.97rem; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; display:flex; gap:.6rem; align-items:flex-start; transition:transform .08s, border-color .15s; }
+  button.opt .L { flex:none; width:24px; height:24px; border-radius:7px; background:var(--soft); border:1px solid var(--line); display:grid; place-items:center; font-size:.78rem; font-weight:800; }
+  button.opt:hover:not([disabled]) { border-color:var(--sec); }
+  button.opt:active:not([disabled]) { transform:scale(.98); }
+  button.opt.right { background:var(--oksoft); border-color:var(--ok); color:var(--ok); font-weight:700; }
+  button.opt.right .L { background:var(--ok); color:#fff; border-color:var(--ok); }
+  button.opt.wrong { background:var(--badsoft); border-color:var(--bad); color:var(--bad); }
+  button.opt.wrong .L { background:var(--bad); color:#fff; border-color:var(--bad); }
+  button.opt[disabled] { cursor:default; }
+  .why { margin:.7rem 0 0; font-size:.92rem; padding:9px 11px; border-radius:12px; background:var(--paper); border:1px solid var(--line); }
+  .why b { color:var(--sec); }
+  .qnav { display:flex; justify-content:space-between; gap:8px; margin-top:12px; }
+  .result { text-align:center; padding:18px 10px 6px; }
+  .result .big { font-size:3rem; line-height:1; }
+  .result .num { font-size:2.2rem; font-weight:850; color:var(--sec); margin:.3rem 0 0; }
+  .result .msg { font-weight:700; margin:.2rem 0 1rem; }
+  .result .rowbtns { justify-content:center; }
+  .review .qcard { margin:10px 0; }
+  .printlist { display:none; }
+
   /* viva */
-  details.viva { border:1px solid var(--line); border-radius:10px; margin:8px 0; background:var(--paper); }
-  details.viva summary { list-style:none; cursor:pointer; padding:9px 12px; font-weight:650; display:flex; gap:.6rem; }
+  .vivatop { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  details.viva { border:1px solid var(--line); border-radius:14px; margin:8px 0; background:var(--paper); overflow:hidden; }
+  details.viva summary { list-style:none; cursor:pointer; padding:11px 13px; font-weight:700; display:flex; gap:.65rem; align-items:flex-start; }
   details.viva summary::-webkit-details-marker { display:none; }
-  details.viva summary::after { content:"+"; margin-left:auto; color:var(--muted); }
-  details.viva[open] summary::after { content:"−"; }
-  details.viva .a { padding:0 12px 10px; color:var(--ink); }
-  /* Urdu */
-  .ur { font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif; direction:rtl; unicode-bidi:isolate; line-height:2.1; font-size:1.02rem; }
-  .gloss td:first-child { font-weight:650; white-space:nowrap; }
-  .gloss td.ur { text-align:right; }
-  footer { color:var(--muted); font-size:.85rem; text-align:center; padding:18px 10px 30px; }
-  @media (max-width:520px) { body { font-size:16px; } h1 { font-size:1.35rem; } section.card { padding:13px 12px; border-radius:12px; } .rung { grid-template-columns:5.6rem 1fr; } }
-  @media print { nav.jump, .btnrow { display:none; } body { background:#fff; } section.card { break-inside:avoid-page; border-color:#bbb; } .q .why { display:block; } }
+  details.viva summary .n { flex:none; min-width:30px; height:24px; border-radius:8px; background:var(--secs); color:var(--sec); display:grid; place-items:center; font-size:.76rem; font-weight:800; }
+  details.viva summary::after { content:"Tap"; margin-left:auto; flex:none; font-size:.7rem; font-weight:800; color:var(--sec); background:var(--secs); border-radius:99px; padding:2px 8px; align-self:center; }
+  details.viva[open] summary::after { content:"Hide"; }
+  details.viva[open] { border-color:var(--sec); }
+  details.viva .a { padding:0 13px 12px 52px; color:var(--ink); }
+
+  /* full notes card */
+  .more { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .more .txt { flex:1 1 300px; }
+  .more p { margin:.25rem 0 0; color:var(--muted); font-size:.93rem; }
+
+  footer { color:var(--muted); font-size:.84rem; text-align:center; padding:14px 10px 34px; }
+
+  @media (max-width:520px) {
+    body { font-size:16px; }
+    .hero h1 { font-size:1.65rem; }
+    section.card { padding:15px 13px 13px; border-radius:18px; }
+    .rung { grid-template-columns:5.4rem 1fr; }
+    details.viva .a { padding-left:13px; }
+  }
+  @media print {
+    nav.jump, .iconbtn, .prog, .sfoot, .rowbtns, .qnav, .quiz, .vivatop .btn, .more .btn { display:none !important; }
+    .hero { background:none; color:#000; padding:0; } .pill, .stat { border-color:#999; background:none; }
+    body { background:#fff; color:#000; } section.card { box-shadow:none; break-inside:avoid-page; border-color:#bbb; }
+    .printlist { display:block; } details.viva .a { display:block; }
+    body.only-sheet .hero, body.only-sheet footer, body.only-sheet main > section:not(#sheet) { display:none !important; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
 
-<header class="top"><div class="wrap">
-  <div class="crumb">Modern pharmacology / Term I / Topic 26 · <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">full explanation page</a></div>
-  <h1>26A Sympathomimetics: exam version</h1>
-  <div class="tags">
-    <span class="tag">UNIUG-IA · Paper I · Term I</span>
-    <span class="tag">Topic 26 · MCQ + LAQ</span>
-    <span class="tag">Must know</span>
-    <span class="tag sample">Sample format</span>
+<header class="hero"><div class="wrap">
+  <div class="bar">
+    <span class="brand">⚡ accela · Modern Pharmacology</span>
+    <button class="iconbtn" type="button" id="theme" aria-label="Switch light / dark mode" title="Light / dark mode">🌙</button>
+  </div>
+  <div class="kicker">Topic 26A · Exam version</div>
+  <h1>Sympathomimetics</h1>
+  <div class="pills">
+    <span class="pill">Paper I · Term I</span>
+    <span class="pill">MCQ + LAQ</span>
+    <span class="pill hot">⭐ Must know</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="v">10</span><span class="l">mark answer</span></div>
+    <div class="stat"><span class="v">10</span><span class="l">MCQs</span></div>
+    <div class="stat"><span class="v">12</span><span class="l">viva Qs</span></div>
+  </div>
+  <div class="prog" aria-live="polite">
+    <div class="row"><span>Your progress</span><span id="progtxt">0 / 6 done</span></div>
+    <div class="track"><div class="fill" id="progfill"></div></div>
   </div>
 </div></header>
 
-<nav class="jump" aria-label="Sections"><div class="wrap">
-  <a href="#answer">✍️ 10-mark answer</a>
-  <a href="#memory">🧠 Mnemonics</a>
-  <a href="#sheet">📄 1-page revision</a>
-  <a href="#saq">📝 Short notes</a>
-  <a href="#mcq">✅ MCQs</a>
-  <a href="#viva">🎤 Viva</a>
-  <a href="#urdu">🔤 Urdu terms</a>
-  <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">📘 Understand it</a>
-</div></nav>
+<nav class="jump" aria-label="Sections">
+  <div class="chips" id="chips">
+    <a href="#answer">✍️ Answer</a>
+    <a href="#memory">🧠 Mnemonics</a>
+    <a href="#sheet">📄 Revision</a>
+    <a href="#saq">📝 Short notes</a>
+    <a href="#mcq">✅ MCQs</a>
+    <a href="#viva">🎤 Viva</a>
+  </div>
+  <div class="readbar"><i id="readbar"></i></div>
+</nav>
 
 <main class="wrap">
 
 <!-- ===================================================== 1. LAQ -->
-<section class="card" id="answer">
-  <h2><span class="n">1</span>The 10-mark answer</h2>
-  <p class="sub">Q. Classify sympathomimetic drugs. Describe the pharmacological actions, uses and adverse effects of adrenaline.</p>
+<section class="card s1" id="answer">
+  <div class="shead"><div class="ico">✍️</div><div><h2>The 10-mark answer</h2><div class="meta">Write it in this order · ~12 min read</div></div></div>
+  <div class="question"><small>Long answer question</small>Classify sympathomimetic drugs. Describe the pharmacological actions, uses and adverse effects of adrenaline.</div>
   <div class="split" aria-label="Suggested mark split">
-    <span>Definition · 1</span><span>Classification · 3</span><span>Receptors &amp; actions · 2</span><span>Uses · 2</span><span>Adverse effects &amp; CI · 2</span>
+    <span>Definition <em>1</em></span><span>Classification <em>3</em></span><span>Receptors &amp; actions <em>2</em></span><span>Uses <em>2</em></span><span>Adverse effects &amp; CI <em>2</em></span>
   </div>
   <div class="oneline"><b>In one line:</b> sympathomimetics copy the "fight or flight" nerve messenger (noradrenaline / adrenaline): the heart beats faster, vessels tighten, airways open, pupils widen.</div>
 
@@ -126,7 +273,7 @@
   <p>Drugs that produce effects similar to stimulation of the <b>sympathetic</b> (adrenergic) nervous system are called <b>sympathomimetics</b> or <b>adrenergic agonists</b>.</p>
 
   <h3>Classification A: by mode of action</h3>
-  <div class="tbl"><table>
+  <div class="tbl"><table class="stack">
     <tr><th>Type</th><th>How it works</th><th>Drugs</th></tr>
     <tr><td class="d">1. Direct-acting: catecholamines</td><td>Act on α/β receptors themselves</td><td>Adrenaline, noradrenaline, isoprenaline, dopamine, dobutamine</td></tr>
     <tr><td class="d">2. Direct-acting: non-catecholamines</td><td>Act on receptors; oral, longer acting</td><td>Phenylephrine, salbutamol, terbutaline, salmeterol, formoterol, clonidine, xylometazoline</td></tr>
@@ -135,7 +282,7 @@
   </table></div>
 
   <h3>Classification B: by therapeutic use</h3>
-  <div class="tbl"><table>
+  <div class="tbl"><table class="stack">
     <tr><th>Use</th><th>Drugs</th></tr>
     <tr><td class="d">1. Pressor agents (raise BP)</td><td>Noradrenaline, phenylephrine, ephedrine, mephentermine, dopamine</td></tr>
     <tr><td class="d">2. Cardiac stimulants</td><td>Adrenaline, isoprenaline, dobutamine</td></tr>
@@ -147,7 +294,7 @@
   </table></div>
 
   <h3>Receptors and what they do</h3>
-  <div class="tbl"><table>
+  <div class="tbl"><table class="stack">
     <tr><th>Receptor</th><th>Main site</th><th>Effect of stimulation</th></tr>
     <tr><td class="d">α₁</td><td>Blood vessels, radial muscle of iris, bladder neck</td><td>Vasoconstriction <span class="up">↑BP</span>, mydriasis, urinary retention</td></tr>
     <tr><td class="d">α₂</td><td>Nerve endings, brainstem (CNS)</td><td>↓ noradrenaline release, ↓ sympathetic outflow <span class="down">↓BP</span></td></tr>
@@ -167,7 +314,7 @@
     <li><b>Uterus:</b> relaxes during pregnancy (β₂).</li>
   </ol>
   <div class="tbl"><table>
-    <tr><th>Drug (IV)</th><th>Systolic BP</th><th>Diastolic BP</th><th>Heart rate</th></tr>
+    <tr><th>Drug (IV)</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th></tr>
     <tr><td class="d">Adrenaline</td><td class="up">↑</td><td class="down">↓ / no change</td><td class="up">↑</td></tr>
     <tr><td class="d">Noradrenaline</td><td class="up">↑↑</td><td class="up">↑↑</td><td class="down">↓ (reflex)</td></tr>
     <tr><td class="d">Isoprenaline</td><td>↑ / no change</td><td class="down">↓↓</td><td class="up">↑↑</td></tr>
@@ -209,30 +356,35 @@
     <li><b>Non-selective β-blockers</b> + adrenaline → unopposed α → severe hypertension with reflex bradycardia.</li>
     <li><b>Halothane</b> sensitises the heart to catecholamines → arrhythmia.</li>
   </ol>
-  <div class="warn"><div class="t">Exam trap</div><p>There is <b>no absolute contraindication</b> to adrenaline in true anaphylaxis, even in heart disease. Write this line; examiners look for it.</p></div>
-  <div class="tip"><div class="t">Scoring tip</div><p>Draw both classification tables and the BP table. Tables score faster than paragraphs and show the examiner the structure at a glance.</p></div>
+  <div class="box warn"><span class="e">⚠️</span><div><div class="t">Exam trap</div><p>There is <b>no absolute contraindication</b> to adrenaline in true anaphylaxis, even in heart disease. Write this line; examiners look for it.</p></div></div>
+  <div class="box tip"><span class="e">💡</span><div><div class="t">Scoring tip</div><p>Draw both classification tables and the BP table. Tables score faster than paragraphs and show the examiner the structure at a glance.</p></div></div>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="answer">Mark as done</button></div>
 </section>
 
 <!-- ===================================================== 2. Mnemonics -->
-<section class="card" id="memory">
-  <h2><span class="n">2</span>Mnemonics</h2>
-  <div class="memo"><div class="t">Receptors</div><p><b>"1 heart, 2 lungs":</b> β<b>1</b> acts on the heart (you have 1 heart), β<b>2</b> on the lungs (you have 2 lungs). <b>α1 Constricts, α2 Calms</b> (reduces outflow).</p></div>
-  <div class="memo"><div class="t">Dopamine dose ladder</div><p><b>"Dose goes up, the letters go down: D → B → A".</b> Low dose = Dopamine receptors (kidney), medium = Beta₁ (heart), high = Alpha₁ (vessels).</p></div>
-  <div class="ladder" aria-label="Dopamine dose ladder">
-    <div class="rung"><span class="dose">2–5 µg/kg/min</span><span class="bar r1">D₁: renal &amp; mesenteric vasodilatation</span></div>
-    <div class="rung"><span class="dose">5–10</span><span class="bar r2">β₁: ↑ force, ↑ output</span></div>
-    <div class="rung"><span class="dose">&gt; 10</span><span class="bar r3">α₁: vasoconstriction, ↑ BP</span></div>
+<section class="card s2" id="memory">
+  <div class="shead"><div class="ico">🧠</div><div><h2>Mnemonics</h2><div class="meta">Tricks so it sticks · 3 min</div></div></div>
+  <div class="memos">
+    <div class="memo"><div class="t">Receptors</div><div class="hook">"1 heart, 2 lungs"</div><p>β<b>1</b> acts on the heart (you have 1 heart), β<b>2</b> on the lungs (you have 2 lungs). <b>α1 Constricts, α2 Calms</b> (reduces outflow).</p></div>
+    <div class="memo"><div class="t">Name endings</div><div class="hook">-terol = lungs, -zoline = nose</div><p><b>-terol / -taline / -butamol</b>: β₂ bronchodilators (salbutamol, salmeterol, formoterol, terbutaline). <b>-zoline</b>: nasal α agonists (xylometazoline, oxymetazoline, naphazoline).</p></div>
+    <div class="memo wide"><div class="t">Dopamine dose ladder</div><div class="hook">"Dose goes up, letters go down: D → B → A"</div><p>Low dose = Dopamine receptors (kidney), medium = Beta₁ (heart), high = Alpha₁ (vessels).</p>
+      <div class="ladder" aria-label="Dopamine dose ladder">
+        <div class="rung"><span class="dose">2–5 µg/kg/min</span><span class="lvl r1">D₁: renal &amp; mesenteric vasodilatation</span></div>
+        <div class="rung"><span class="dose">5–10</span><span class="lvl r2">β₁: ↑ force, ↑ output</span></div>
+        <div class="rung"><span class="dose">&gt; 10</span><span class="lvl r3">α₁: vasoconstriction, ↑ BP</span></div>
+      </div>
+    </div>
+    <div class="memo"><div class="t">Why catecholamines fail orally</div><div class="hook">"MAO and COMT eat them in the gut"</div><p>Destroyed in the gut wall and liver, so they are given by injection or inhalation; they are short acting and enter the brain poorly.</p></div>
+    <div class="memo"><div class="t">Dale's vasomotor reversal</div><div class="hook">"Block α, adrenaline drops BP"</div><p>After an α-blocker, only adrenaline's β₂ vasodilatation remains, so BP falls instead of rising.</p></div>
   </div>
-  <div class="memo"><div class="t">Name endings</div><p><b>-terol / -taline / -butamol</b> = β₂ bronchodilators (salbu<b>tamol</b>, salme<b>terol</b>, formo<b>terol</b>, terbu<b>taline</b>). <b>-zoline</b> = nasal α agonists (xylometa<b>zoline</b>, oxymeta<b>zoline</b>, napha<b>zoline</b>).</p></div>
-  <div class="memo"><div class="t">Why catecholamines fail orally</div><p><b>"MAO and COMT eat them in the gut."</b> Destroyed in the gut wall and liver, so they are given by injection or inhalation; they are short acting and enter the brain poorly.</p></div>
-  <div class="memo"><div class="t">Dale's vasomotor reversal</div><p><b>"Block α, adrenaline drops BP."</b> After an α-blocker, only adrenaline's β₂ vasodilatation remains, so BP falls instead of rising.</p></div>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="memory">Mark as done</button></div>
 </section>
 
 <!-- ===================================================== 3. One-page revision -->
-<section class="card" id="sheet">
-  <h2><span class="n">3</span>One-page revision sheet</h2>
-  <p class="sub">The night before the exam: read this table only.</p>
-  <div class="tbl"><table>
+<section class="card s3" id="sheet">
+  <div class="shead"><div class="ico">📄</div><div><h2>One-page revision sheet</h2><div class="meta">The night before the exam: read only this</div></div></div>
+  <div class="rowbtns"><button class="btn" type="button" id="printsheet">🖨️ Print just this sheet</button></div>
+  <div class="tbl"><table class="stack">
     <tr><th>Drug</th><th>Receptor</th><th>Key use</th><th>Watch out</th></tr>
     <tr><td class="d">Adrenaline</td><td>α + β</td><td>Anaphylaxis (0.5 mg IM), cardiac arrest, with LA</td><td>Arrhythmia, ↑BP</td></tr>
     <tr><td class="d">Noradrenaline</td><td>α₁, β₁</td><td>Septic shock (IV infusion)</td><td>Extravasation necrosis → phentolamine</td></tr>
@@ -248,98 +400,178 @@
     <tr><td class="d">Ritodrine / isoxsuprine</td><td>β₂</td><td>Premature labour</td><td>Tachycardia, hypotension</td></tr>
     <tr><td class="d">Amphetamine / methylphenidate</td><td>Indirect</td><td>ADHD, narcolepsy</td><td>Abuse, insomnia, ↓ appetite</td></tr>
   </table></div>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="sheet">Mark as done</button></div>
 </section>
 
 <!-- ===================================================== 4. Short notes -->
-<section class="card" id="saq">
-  <h2><span class="n">4</span>Short notes (5 marks)</h2>
-  <h3>a) Adrenaline in anaphylactic shock</h3>
-  <ol class="pts">
-    <li>Drug of choice, given first, before antihistamines and steroids.</li>
-    <li>Dose: <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if no response.</li>
-    <li>α₁: raises BP, reduces oedema of the larynx. β₁: supports the heart. β₂: opens bronchi and stops further mediator release.</li>
-    <li>IM is preferred to SC: faster, more reliable absorption.</li>
-    <li>Supportive: oxygen, IV fluids, then antihistamine and hydrocortisone.</li>
-  </ol>
-  <h3>b) Dopamine</h3>
-  <ol class="pts">
-    <li>Catecholamine; precursor of noradrenaline. Given as IV infusion only.</li>
-    <li>Dose-dependent actions: D₁ (2–5) → β₁ (5–10) → α₁ (&gt;10 µg/kg/min). Draw the ladder.</li>
-    <li>Use: cardiogenic shock with low output (raises output while maintaining renal flow).</li>
-    <li>Adverse effects: nausea, tachycardia, arrhythmia, hypertension at high dose.</li>
-    <li>Note: "renal-dose" dopamine to protect the kidneys is no longer recommended.</li>
-  </ol>
-  <h3>c) Selective β₂ agonists (salbutamol)</h3>
-  <ol class="pts">
-    <li>Examples: salbutamol, terbutaline (short acting); salmeterol, formoterol (long acting).</li>
-    <li>Action: relax bronchial smooth muscle via β₂ → bronchodilatation.</li>
-    <li>Uses: acute asthma (inhaler 100 µg/puff, 1–2 puffs), COPD, premature labour, hyperkalaemia (nebulised).</li>
-    <li>Adverse effects: tremor, palpitation, hypokalaemia, tolerance with overuse.</li>
-    <li>Selectivity is relative: large doses also stimulate β₁ on the heart.</li>
-  </ol>
+<section class="card s4" id="saq">
+  <div class="shead"><div class="ico">📝</div><div><h2>Short notes</h2><div class="meta">5 marks each · 5 points = 5 marks</div></div></div>
+  <div class="notes">
+    <div class="note"><h4><span class="k">a</span>Adrenaline in anaphylactic shock</h4>
+      <ol class="pts">
+        <li>Drug of choice, given first, before antihistamines and steroids.</li>
+        <li>Dose: <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if no response.</li>
+        <li>α₁: raises BP, reduces oedema of the larynx. β₁: supports the heart. β₂: opens bronchi and stops further mediator release.</li>
+        <li>IM is preferred to SC: faster, more reliable absorption.</li>
+        <li>Supportive: oxygen, IV fluids, then antihistamine and hydrocortisone.</li>
+      </ol></div>
+    <div class="note"><h4><span class="k">b</span>Dopamine</h4>
+      <ol class="pts">
+        <li>Catecholamine; precursor of noradrenaline. Given as IV infusion only.</li>
+        <li>Dose-dependent actions: D₁ (2–5) → β₁ (5–10) → α₁ (&gt;10 µg/kg/min). Draw the ladder.</li>
+        <li>Use: cardiogenic shock with low output (raises output while maintaining renal flow).</li>
+        <li>Adverse effects: nausea, tachycardia, arrhythmia, hypertension at high dose.</li>
+        <li>Note: "renal-dose" dopamine to protect the kidneys is no longer recommended.</li>
+      </ol></div>
+    <div class="note"><h4><span class="k">c</span>Selective β₂ agonists (salbutamol)</h4>
+      <ol class="pts">
+        <li>Examples: salbutamol, terbutaline (short acting); salmeterol, formoterol (long acting).</li>
+        <li>Action: relax bronchial smooth muscle via β₂ → bronchodilatation.</li>
+        <li>Uses: acute asthma (inhaler 100 µg/puff, 1–2 puffs), COPD, premature labour, hyperkalaemia (nebulised).</li>
+        <li>Adverse effects: tremor, palpitation, hypokalaemia, tolerance with overuse.</li>
+        <li>Selectivity is relative: large doses also stimulate β₁ on the heart.</li>
+      </ol></div>
+  </div>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="saq">Mark as done</button></div>
 </section>
 
 <!-- ===================================================== 5. MCQs -->
-<section class="card" id="mcq">
-  <h2><span class="n">5</span>MCQs: test yourself</h2>
-  <p class="score" id="score">Tap an option. Score: <b>0</b> / 10</p>
-  <div id="quiz"></div>
-  <div class="btnrow"><button class="btn" type="button" id="reset">Try again</button><button class="btn" type="button" id="reveal">Show all answers</button></div>
+<section class="card s5" id="mcq">
+  <div class="shead"><div class="ico">✅</div><div><h2>MCQ quiz</h2><div class="meta">10 questions · one at a time · instant answer</div></div></div>
+  <div class="quiz" id="quiz">
+    <div class="qtop"><span id="qcount">Question 1 of 10</span><span class="sc" id="qscore">Score 0</span></div>
+    <div class="qtrack"><i id="qfill"></i></div>
+    <div id="qstage"></div>
+    <div class="qnav"><button class="btn" type="button" id="qprev">← Back</button><button class="btn solid" type="button" id="qnext">Skip →</button></div>
+    <div class="result" id="qresult" hidden></div>
+    <div class="review" id="qreview" hidden></div>
+  </div>
+  <ol class="printlist" id="printlist"></ol>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="mcq">Mark as done</button></div>
 </section>
 
 <!-- ===================================================== 6. Viva -->
-<section class="card" id="viva">
-  <h2><span class="n">6</span>Viva questions</h2>
-  <p class="sub">Say the answer aloud before opening it.</p>
-  <details class="viva"><summary>Why is adrenaline given IM and not SC in anaphylaxis?</summary><div class="a">IM absorption from the thigh is faster and more reliable. Under the skin, adrenaline constricts the local vessels and delays its own absorption.</div></details>
-  <details class="viva"><summary>Why is adrenaline added to lignocaine?</summary><div class="a">Vasoconstriction keeps the anaesthetic at the site: longer action, less systemic toxicity, less bleeding.</div></details>
-  <details class="viva"><summary>Where should lignocaine with adrenaline be avoided?</summary><div class="a">Fingers, toes, penis and ear lobes: areas supplied by end arteries (traditional teaching, because of the risk of ischaemia).</div></details>
-  <details class="viva"><summary>How do adrenaline and noradrenaline differ in their effect on BP and pulse?</summary><div class="a">Adrenaline: systolic ↑, diastolic ↓ or unchanged, pulse ↑. Noradrenaline: both systolic and diastolic ↑, pulse ↓ by baroreceptor reflex.</div></details>
-  <details class="viva"><summary>What is Dale's vasomotor reversal?</summary><div class="a">After an α-blocker, adrenaline lowers BP instead of raising it, because only its β₂ vasodilator action remains.</div></details>
-  <details class="viva"><summary>What is tachyphylaxis? Give an example.</summary><div class="a">Rapid loss of response on repeated doses. Ephedrine: repeated doses exhaust the stored noradrenaline it releases.</div></details>
-  <details class="viva"><summary>Why does phenylephrine slow the pulse?</summary><div class="a">It raises BP through α₁ vasoconstriction; the baroreceptor reflex increases vagal tone and slows the heart.</div></details>
-  <details class="viva"><summary>Why do β₂ agonists cause hypokalaemia?</summary><div class="a">They push K⁺ into cells (Na⁺/K⁺-ATPase). This is why nebulised salbutamol is used to treat hyperkalaemia.</div></details>
-  <details class="viva"><summary>Why is salmeterol not used for an acute asthma attack?</summary><div class="a">Its onset is slow; it is a long-acting maintenance drug, given with an inhaled steroid. Use salbutamol for acute relief.</div></details>
-  <details class="viva"><summary>What is the "cheese reaction"?</summary><div class="a">A hypertensive crisis when a patient on an MAO inhibitor eats tyramine-rich food (cheese, wine). Tyramine releases large amounts of noradrenaline that is not broken down.</div></details>
-  <details class="viva"><summary>Which drug is used for septic shock, and which for cardiogenic shock?</summary><div class="a">Septic shock: noradrenaline. Cardiogenic shock: dobutamine (or dopamine).</div></details>
-  <details class="viva"><summary>Antidote for noradrenaline extravasation?</summary><div class="a">Local infiltration of phentolamine (an α-blocker).</div></details>
+<section class="card s6" id="viva">
+  <div class="shead"><div class="ico">🎤</div><div><h2>Viva questions</h2><div class="meta">Say the answer aloud, then tap to check</div></div></div>
+  <div class="vivatop"><span class="sub">12 questions examiners love to ask</span><button class="btn" type="button" id="vivaall">Open all</button></div>
+  <div id="vivalist">
+  <details class="viva"><summary><span class="n">Q1</span>Why is adrenaline given IM and not SC in anaphylaxis?</summary><div class="a">IM absorption from the thigh is faster and more reliable. Under the skin, adrenaline constricts the local vessels and delays its own absorption.</div></details>
+  <details class="viva"><summary><span class="n">Q2</span>Why is adrenaline added to lignocaine?</summary><div class="a">Vasoconstriction keeps the anaesthetic at the site: longer action, less systemic toxicity, less bleeding.</div></details>
+  <details class="viva"><summary><span class="n">Q3</span>Where should lignocaine with adrenaline be avoided?</summary><div class="a">Fingers, toes, penis and ear lobes: areas supplied by end arteries (traditional teaching, because of the risk of ischaemia).</div></details>
+  <details class="viva"><summary><span class="n">Q4</span>How do adrenaline and noradrenaline differ in their effect on BP and pulse?</summary><div class="a">Adrenaline: systolic ↑, diastolic ↓ or unchanged, pulse ↑. Noradrenaline: both systolic and diastolic ↑, pulse ↓ by baroreceptor reflex.</div></details>
+  <details class="viva"><summary><span class="n">Q5</span>What is Dale's vasomotor reversal?</summary><div class="a">After an α-blocker, adrenaline lowers BP instead of raising it, because only its β₂ vasodilator action remains.</div></details>
+  <details class="viva"><summary><span class="n">Q6</span>What is tachyphylaxis? Give an example.</summary><div class="a">Rapid loss of response on repeated doses. Ephedrine: repeated doses exhaust the stored noradrenaline it releases.</div></details>
+  <details class="viva"><summary><span class="n">Q7</span>Why does phenylephrine slow the pulse?</summary><div class="a">It raises BP through α₁ vasoconstriction; the baroreceptor reflex increases vagal tone and slows the heart.</div></details>
+  <details class="viva"><summary><span class="n">Q8</span>Why do β₂ agonists cause hypokalaemia?</summary><div class="a">They push K⁺ into cells (Na⁺/K⁺-ATPase). This is why nebulised salbutamol is used to treat hyperkalaemia.</div></details>
+  <details class="viva"><summary><span class="n">Q9</span>Why is salmeterol not used for an acute asthma attack?</summary><div class="a">Its onset is slow; it is a long-acting maintenance drug, given with an inhaled steroid. Use salbutamol for acute relief.</div></details>
+  <details class="viva"><summary><span class="n">Q10</span>What is the "cheese reaction"?</summary><div class="a">A hypertensive crisis when a patient on an MAO inhibitor eats tyramine-rich food (cheese, wine). Tyramine releases large amounts of noradrenaline that is not broken down.</div></details>
+  <details class="viva"><summary><span class="n">Q11</span>Which drug is used for septic shock, and which for cardiogenic shock?</summary><div class="a">Septic shock: noradrenaline. Cardiogenic shock: dobutamine (or dopamine).</div></details>
+  <details class="viva"><summary><span class="n">Q12</span>Antidote for noradrenaline extravasation?</summary><div class="a">Local infiltration of phentolamine (an α-blocker).</div></details>
+  </div>
+  <div class="sfoot"><button class="donebtn" type="button" data-sec="viva">Mark as done</button></div>
 </section>
 
-<!-- ===================================================== 7. Urdu glossary -->
-<section class="card" id="urdu">
-  <h2><span class="n">7</span>Key terms in Urdu</h2>
-  <div class="tbl"><table class="gloss">
-    <tr><th>Term</th><th class="ur">اردو مفہوم</th></tr>
-    <tr><td>Sympathomimetic</td><td class="ur">سمپیتھیٹک اعصاب کے اثر کی نقل کرنے والی دوا</td></tr>
-    <tr><td>Vasoconstriction</td><td class="ur">خون کی نالیوں کا سکڑنا</td></tr>
-    <tr><td>Vasodilatation</td><td class="ur">خون کی نالیوں کا پھیلنا</td></tr>
-    <tr><td>Bronchodilator</td><td class="ur">سانس کی نالیاں کھولنے والی دوا</td></tr>
-    <tr><td>Mydriasis</td><td class="ur">آنکھ کی پتلی کا پھیلنا</td></tr>
-    <tr><td>Tachycardia</td><td class="ur">دل کی دھڑکن کا تیز ہونا</td></tr>
-    <tr><td>Bradycardia</td><td class="ur">دل کی دھڑکن کا سست ہونا</td></tr>
-    <tr><td>Arrhythmia</td><td class="ur">دل کی دھڑکن کی بے ترتیبی</td></tr>
-    <tr><td>Anaphylaxis</td><td class="ur">شدید اور فوری الرجی کا ردِعمل (صدمہ)</td></tr>
-    <tr><td>Decongestant</td><td class="ur">ناک کی بندش کھولنے والی دوا</td></tr>
-    <tr><td>Tachyphylaxis</td><td class="ur">بار بار دینے سے اثر کا جلد کم ہو جانا</td></tr>
-    <tr><td>Tremor</td><td class="ur">رعشہ (کپکپی)</td></tr>
-    <tr><td>Hypokalaemia</td><td class="ur">خون میں پوٹاشیم کی کمی</td></tr>
-    <tr><td>Extravasation</td><td class="ur">دوا کا رگ سے باہر نکل جانا</td></tr>
-    <tr><td>Inotrope</td><td class="ur">دل کی قوتِ انقباض بڑھانے والی دوا</td></tr>
-    <tr><td>Tocolytic</td><td class="ur">رحم کے انقباض کو روکنے والی دوا</td></tr>
-  </table></div>
-</section>
-
-<section class="card">
-  <h2><span class="n">📘</span>Want the reasoning behind it?</h2>
-  <p>The <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">full explanation page</a> walks through why each receptor gives each effect, with a clinical photograph and a worked case. Read it once to understand; use this page to write and revise.</p>
+<!-- ===================================================== Full notes -->
+<section class="card" id="full">
+  <div class="more">
+    <div class="shead" style="margin:0"><div class="ico">📘</div></div>
+    <div class="txt"><h2 style="margin:0;font-size:1.15rem">Want the "why" behind it?</h2>
+      <p>The full chapter <b>26A Sympathomimetics</b> in the Modern Pharmacology notes explains step by step why each receptor gives each effect, with a clinical photo and a worked patient case. Read it once to understand; use this page to write and revise.</p></div>
+    <a class="btn solid" href="../modern-pharmacology/term-1/26a-sympathomimetics.html">Open full chapter →</a>
+  </div>
 </section>
 
 </main>
 
-<footer>Sample exam-format page · Doses follow standard teaching (KD Tripathi / national anaphylaxis &amp; resuscitation guidance); confirm with your college textbook. © accela</footer>
+<footer>Sample exam-format page · © accela</footer>
 
 <script>
 (function () {
+  "use strict";
+  var KEY = "accela-26a-exam", mem = {};
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
+  function save(o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function paintTheme() { themeBtn.textContent = isDark() ? "☀️" : "🌙"; }
+  var st0 = load(); if (st0.theme) root.setAttribute("data-theme", st0.theme);
+  paintTheme();
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next);
+    var s = load(); s.theme = next; save(s); paintTheme();
+  });
+
+  /* ---------- stacked tables on phones ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("table.stack"), function (t) {
+    var rows = t.querySelectorAll("tr"); if (!rows.length) return;
+    var heads = Array.prototype.map.call(rows[0].querySelectorAll("th"), function (h) { return h.textContent; });
+    for (var r = 1; r < rows.length; r++) {
+      Array.prototype.forEach.call(rows[r].children, function (td, i) { td.setAttribute("data-label", heads[i] || ""); });
+    }
+  });
+
+  /* ---------- progress / mark as done ---------- */
+  var SECS = ["answer", "memory", "sheet", "saq", "mcq", "viva"];
+  var chips = {};
+  Array.prototype.forEach.call(document.querySelectorAll("#chips a"), function (a) { chips[a.getAttribute("href").slice(1)] = a; });
+  function paintDone() {
+    var d = load().done || {}, n = 0;
+    SECS.forEach(function (id) {
+      var on = !!d[id]; if (on) n++;
+      var b = document.querySelector('.donebtn[data-sec="' + id + '"]');
+      if (b) { b.classList.toggle("is", on); b.textContent = on ? "✓ Done" : "Mark as done"; }
+      if (chips[id]) chips[id].classList.toggle("ticked", on);
+    });
+    document.getElementById("progtxt").textContent = (n === SECS.length ? "🎉 " : "") + n + " / " + SECS.length + " done";
+    document.getElementById("progfill").style.width = (n / SECS.length * 100) + "%";
+  }
+  function setDone(id, on) { var s = load(); s.done = s.done || {}; s.done[id] = on; save(s); paintDone(); }
+  Array.prototype.forEach.call(document.querySelectorAll(".donebtn"), function (b) {
+    b.addEventListener("click", function () { var id = b.getAttribute("data-sec"); setDone(id, !((load().done || {})[id])); });
+  });
+  paintDone();
+
+  /* ---------- reading bar + active chip ---------- */
+  var readbar = document.getElementById("readbar"), chipRow = document.getElementById("chips");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    readbar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(chips).forEach(function (k) { chips[k].classList.toggle("on", k === e.target.id); });
+        var c = chips[e.target.id];
+        if (c && chipRow.scrollTo) chipRow.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    SECS.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* ---------- print just the sheet ---------- */
+  document.getElementById("printsheet").addEventListener("click", function () {
+    document.body.classList.add("only-sheet");
+    try { window.print(); } catch (e) {}
+    setTimeout(function () { document.body.classList.remove("only-sheet"); }, 600);
+  });
+
+  /* ---------- viva open all ---------- */
+  var vivaBtn = document.getElementById("vivaall");
+  vivaBtn.addEventListener("click", function () {
+    var ds = document.querySelectorAll("#vivalist details"), open = vivaBtn.textContent === "Open all";
+    Array.prototype.forEach.call(ds, function (d) { d.open = open; });
+    vivaBtn.textContent = open ? "Close all" : "Open all";
+  });
+
+  /* ---------- MCQ quiz ---------- */
   var Q = [
     ["Drug of choice in anaphylactic shock:", ["Noradrenaline", "Adrenaline", "Dopamine", "Hydrocortisone"], 1,
      "Adrenaline 0.5 mg IM. Steroids act too slowly to be the first drug."],
@@ -362,44 +594,75 @@
     ["Hypertensive crisis after eating cheese occurs in a patient taking:", ["A β-blocker", "An MAO inhibitor", "An ACE inhibitor", "A statin"], 1,
      "Tyramine is not broken down and releases large amounts of noradrenaline."]
   ];
-  var box = document.getElementById('quiz'), scoreEl = document.getElementById('score'), score = 0, answered = 0;
-  function render() {
-    box.innerHTML = ''; score = 0; answered = 0; update();
-    Q.forEach(function (q, i) {
-      var d = document.createElement('div'); d.className = 'q';
-      var p = document.createElement('p'); p.className = 'stem'; p.textContent = (i + 1) + '. ' + q[0]; d.appendChild(p);
-      var o = document.createElement('div'); o.className = 'opts';
-      q[1].forEach(function (t, k) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
-        b.textContent = String.fromCharCode(97 + k) + ') ' + t;
-        b.addEventListener('click', function () { pick(d, o, k, q[2]); });
-        o.appendChild(b);
-      });
-      d.appendChild(o);
-      var w = document.createElement('p'); w.className = 'why'; w.textContent = 'Answer: ' + String.fromCharCode(97 + q[2]) + '. ' + q[3]; d.appendChild(w);
-      box.appendChild(d);
+  var N = Q.length, cur = 0, ans = [];
+  var stage = document.getElementById("qstage"), prevB = document.getElementById("qprev"), nextB = document.getElementById("qnext"),
+      res = document.getElementById("qresult"), rev = document.getElementById("qreview"), nav = prevB.parentNode;
+  var L = function (k) { return String.fromCharCode(65 + k); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function score() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i][2]) s++; return s; }
+  function answered() { var a = 0; for (var i = 0; i < N; i++) if (ans[i] != null) a++; return a; }
+  function card(i, interactive) {
+    var q = Q[i], c = el("div", "qcard"), chosen = ans[i];
+    c.appendChild(el("p", "stem", (i + 1) + ". " + q[0]));
+    var o = el("div", "opts");
+    q[1].forEach(function (t, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, t));
+      if (chosen != null) {
+        b.disabled = true;
+        if (k === q[2]) b.classList.add("right"); else if (k === chosen) b.classList.add("wrong");
+      } else if (interactive) {
+        b.addEventListener("click", function () { ans[i] = k; show(); });
+      } else { b.disabled = true; if (k === q[2]) b.classList.add("right"); }
+      o.appendChild(b);
     });
+    c.appendChild(o);
+    if (chosen != null || !interactive) {
+      var w = el("p", "why"), tag = chosen == null ? "Answer " + L(q[2]) + ". " : (chosen === q[2] ? "✅ Correct! " : "❌ Answer is " + L(q[2]) + ". ");
+      w.appendChild(el("b", null, tag)); w.appendChild(document.createTextNode(q[3])); c.appendChild(w);
+    }
+    return c;
   }
-  function pick(d, o, k, right) {
-    if (d.classList.contains('done')) return;
-    var bs = o.querySelectorAll('button');
-    bs[right].classList.add('right');
-    if (k !== right) bs[k].classList.add('wrong'); else score++;
-    bs.forEach(function (b) { b.disabled = true; });
-    d.classList.add('done'); answered++; update();
+  function counters() {
+    document.getElementById("qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    document.getElementById("qscore").textContent = "Score " + score();
+    document.getElementById("qfill").style.width = (answered() / N * 100) + "%";
   }
-  function update() {
-    scoreEl.innerHTML = (answered === Q.length ? 'Done! ' : 'Tap an option. ') + 'Score: <b>' + score + '</b> / ' + Q.length;
+  function show() {
+    rev.hidden = true;
+    if (cur >= N) { result(); return; }
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(card(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See result 🎉" : (ans[cur] == null ? "Skip →" : "Next →");
+    counters();
   }
-  document.getElementById('reset').addEventListener('click', render);
-  document.getElementById('reveal').addEventListener('click', function () {
-    box.querySelectorAll('.q').forEach(function (d, i) {
-      if (d.classList.contains('done')) return;
-      var bs = d.querySelectorAll('button'); bs[Q[i][2]].classList.add('right');
-      bs.forEach(function (b) { b.disabled = true; }); d.classList.add('done');
+  function result() {
+    var s = score(), pct = Math.round(s / N * 100), big, msg;
+    if (s >= 9) { big = "🏆"; msg = "Topper level! You are exam-ready."; }
+    else if (s >= 7) { big = "🔥"; msg = "Great! Revise the tricky ones once more."; }
+    else if (s >= 5) { big = "👍"; msg = "Good start. Read the revision sheet and try again."; }
+    else { big = "📚"; msg = "Read the 10-mark answer and the mnemonics, then try again."; }
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    res.appendChild(el("div", "big", big));
+    res.appendChild(el("div", "num", s + " / " + N));
+    res.appendChild(el("div", "msg", msg + " (" + pct + "%)"));
+    var row = el("div", "rowbtns");
+    var again = el("button", "btn solid", "↻ Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "👀 Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; show(); });
+    see.addEventListener("click", function () {
+      rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(card(i, false)); rev.hidden = false;
     });
-  });
-  render();
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+    if (answered() === N) setDone("mcq", true);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; show(); } });
+  nextB.addEventListener("click", function () { cur++; show(); });
+  var pl = document.getElementById("printlist");
+  Q.forEach(function (q) { pl.appendChild(el("li", null, q[0] + " " + q[1].map(function (t, k) { return L(k) + ") " + t; }).join("  ") + "  ➜ Answer " + L(q[2]) + ". " + q[3])); });
+  show();
 })();
 </script>
 </body>
