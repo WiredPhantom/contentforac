@@ -1,434 +1,880 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cough, COPD and bronchial asthma — II BUMS, UNIUG-IA, Paper I, Term III. An English pharmacology lesson with a worked case and answered questions.">
-  <title>33 · Cough, COPD and bronchial asthma | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-      table caption { text-align:left; font-weight:650; padding:0 0 .5rem; }
-    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
-    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
-    .rail .topics a { padding-block:.28rem; }
-    th,td { overflow-wrap:anywhere; }
-    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto .4rem; height:auto; }
-    .map-group li { align-items:baseline; }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
-    @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
-    /* Keep the image and its reading key together in a saved or printed chapter. */
-    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
-    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
-    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
-    .plate-frame.photo { background:#ecede8; }
-    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
-    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
-    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
-    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
-    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Cough, COPD and bronchial asthma · 33 · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) " "; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:.35em; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pharmacology · Ilmul Advia</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav class="topics" aria-label="Sections in this chapter"><p class="nav-label">In this chapter</p>
-        <a href="#classes">Classify by purpose, not just by symptom</a>
-        <a href="#safety">Mechanism points to contraindications and specific harms</a>
-        <a href="#emergency">Recognise and explain emergency care for severe asthma</a>
-        <a class="map-link" href="../term-1/22-foundations.html#term-map">Study map &amp; marks →</a></nav>
-        <nav aria-label="Modern pharmacology chapters"><p class="nav-label">Paper I · All chapters</p>
-        <details class="group"><summary>Term I<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-1/22-foundations.html"><span class="key">22</span>What is pharmacology?</a>
-        <a href="../term-1/23-pharmacokinetics.html"><span class="key">23</span>Pharmacokinetics: follow the drug</a>
-        <a href="../term-1/24-pharmacodynamics.html"><span class="key">24</span>Pharmacodynamics: from target to response</a>
-        <a href="../term-1/25-important-concepts.html"><span class="key">25</span>Ten ideas that guide the use of medicines</a>
-        <a href="../term-1/26a-sympathomimetics.html"><span class="key">26A</span>Sympathomimetics</a>
-        <a href="../term-1/26b-parasympathomimetics.html"><span class="key">26B</span>Parasympathomimetics</a>
-        <a href="../term-1/26c-sympatholytics.html"><span class="key">26C</span>Sympatholytics</a>
-        <a href="../term-1/26d-parasympatholytics.html"><span class="key">26D</span>Parasympatholytics</a>
-        <a href="../term-1/27-local-anaesthetics.html"><span class="key">27</span>Local anaesthetics</a>
-        <a href="../term-1/28a-opioid-analgesics.html"><span class="key">28A</span>Opioid analgesics</a>
-        <a href="../term-1/28b-sedatives-hypnotics.html"><span class="key">28B</span>Sedatives and hypnotics</a>
-        </details>
-        <details class="group"><summary>Term II<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-2/29a-antihypertensives.html"><span class="key">29A</span>Antihypertensives, including diuretics</a>
-        <a href="../term-2/29b-antianginals.html"><span class="key">29B</span>Anti-anginal drugs</a>
-        <a href="../term-2/29c-diabetes-medicines.html"><span class="key">29C</span>Insulin and oral glucose-lowering drugs</a>
-        <a href="../term-2/29d-hormonal-contraceptives.html"><span class="key">29D</span>Hormonal contraceptives</a>
-        <a href="../term-2/29e-androgens.html"><span class="key">29E</span>Androgens used as medicines</a>
-        <a href="../term-2/29f-corticosteroids.html"><span class="key">29F</span>Corticosteroids: replacement and suppression</a>
-        <a href="../term-2/29g-thyroid-drugs.html"><span class="key">29G</span>Thyroid hormones and antithyroid drugs</a>
-        <a href="../term-2/29h-uterine-drugs.html"><span class="key">29H</span>Uterine stimulants and relaxants</a>
-        </details>
-        <details class="group" open><summary>Term III<span class="arr" aria-hidden="true"></span></summary>
-        <a href="30a-blood-products.html"><span class="key">30A</span>Blood products: replace the missing function</a>
-        <a href="30b-haematinics.html"><span class="key">30B</span>Haematinics: iron, folate and vitamin B₁₂</a>
-        <a href="30c-intravenous-fluids.html"><span class="key">30C</span>Intravenous fluids</a>
-        <a href="30d-plasma-expanders.html"><span class="key">30D</span>Plasma expanders: volume without oxygen carriage</a>
-        <a href="31a-antacids.html"><span class="key">31A</span>Antacids and the acid they neutralise</a>
-        <a href="31b-antiemetics.html"><span class="key">31B</span>Antiemetics: identify the incoming signal</a>
-        <a href="31c-bowel-drugs.html"><span class="key">31C</span>Drugs for diarrhoea and constipation</a>
-        <a href="32a-anti-inflammatory-drugs.html"><span class="key">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a>
-        <a href="32b-antihistamines.html"><span class="key">32B</span>Antihistamines: the receptor and the route to the brain</a>
-        <a href="#notes" aria-current="page"><span class="key">33</span>Cough, COPD and bronchial asthma</a>
-        <a href="34a-antimicrobial-principles.html"><span class="key">34A</span>Principles of antimicrobial therapy</a>
-        <a href="34b-antimicrobial-resistance.html"><span class="key">34B</span>Antimicrobial resistance and stewardship</a>
-        <a href="34c-beta-lactams.html"><span class="key">34C</span>Beta-lactams: penicillins and cephalosporins</a>
-        <a href="34d-fluoroquinolones.html"><span class="key">34D</span>Fluoroquinolones</a>
-        <a href="34e-aminoglycosides.html"><span class="key">34E</span>Aminoglycosides</a>
-        <a href="34f-antitubercular-drugs.html"><span class="key">34F</span>Antitubercular drugs</a>
-        <a href="34g-antifungal-drugs.html"><span class="key">34G</span>Antifungal drugs</a>
-        <a href="34h-antimalarial-drugs.html"><span class="key">34H</span>Antimalarial drugs: match the life stage</a>
-        <a href="34i-antiprotozoal-drugs.html"><span class="key">34I</span>Antiprotozoal drugs beyond malaria</a>
-        <a href="34j-anthelmintics.html"><span class="key">34J</span>Anthelmintics: drugs for parasitic worms</a>
-        <a href="34k-antiviral-drugs.html"><span class="key">34K</span>Antiviral drugs: target a viral step</a>
-        </details>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="33" data-topic="33" data-term="3">
-    <header class="intro">
-    <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 33</p><h1>Cough, COPD and bronchial asthma</h1>
-    <p class="lead">Cough can clear secretions; wheeze can reflect narrowed airways; breathlessness can persist after chest sounds fade. Identify the function at risk before deciding whether to suppress a symptom, open an airway or control inflammation.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 29 of 40</p>
-    <p class="weight" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong><span>Across Topics 26–33 in the full paper · Topic 33 eligible: MCQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#airway-calibre">Airway cross-sections</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
-    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><abbr class="rank mk" data-row="32.1" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.1" title="Must know">MK</abbr><a href="#classes">Classify drugs for cough, COPD and asthma</a></li>
-    <li><abbr class="rank mk" data-row="32.2" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.2" title="Must know">MK</abbr><a href="#safety">Explain respiratory drug mechanisms, contraindications and specific adverse effects</a></li>
-    <li><abbr class="rank nk" data-row="32.3" title="Nice to know">NK</abbr> <abbr class="rank dk" data-row="33.3" title="Desirable to know">DK</abbr><a href="#emergency">Explain emergency treatment of severe and life-threatening asthma</a></li>
-    </ul></details>
-    <section class="unit" id="classes" aria-labelledby="h-classes"><p class="flag"><abbr class="rank mk" data-row="32.1" title="Must know">MK</abbr> Topic 32 · <abbr class="rank mk" data-row="33.1" title="Must know">MK</abbr> Topic 33</p>
-    <h2 id="h-classes">Classify by purpose, not just by symptom</h2>
-    <p>A <strong>bronchodilator</strong> relaxes airway muscle. A <strong>controller</strong> reduces future symptoms or exacerbations, often by reducing inflammation. A <strong>reliever</strong> provides rapid symptom relief; some prescribed inhaler strategies combine rapid bronchodilation with inhaled corticosteroid. In asthma, variable narrowing and inflammation coexist: rapid relief alone does not control the inflammatory risk. In chronic obstructive pulmonary disease (<strong>COPD</strong>), persistent airflow limitation and exacerbations often require sustained bronchodilation. A wheeze or cough by itself proves neither diagnosis.</p>
-    <figure class="atlas study-plate" id="airway-calibre" aria-labelledby="airway-calibre-heading">
-      <figcaption id="airway-calibre-heading"><span class="atlas-label">Drug-target atlas · airway</span><strong>A bronchodilator opens the lumen without clearing the whole wall</strong></figcaption>
-      <div class="plate-pair">
-        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Asthmatic airway before and after relief of muscle tone</title><desc id="plate-img-desc">The first airway has a small lumen. The second is wider after smooth muscle relaxation, yet inflamed mucosa and an adherent plug of mucus are still shown.</desc>
-          <text x="80" y="26" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Tight muscle</text>
-          <text x="249" y="26" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">After relaxation</text>
-          <ellipse cx="80" cy="107" rx="62" ry="52.699999999999996" fill="#a8d4c4" stroke="#21685a" stroke-width="2"/>
-          <ellipse cx="80" cy="107" rx="40" ry="32.8" fill="#e4a79b" stroke="#99504a" stroke-width="1.6"/>
-          <g transform="translate(80 107)">
-          <path d="M-20 1 Q-24 -6 -14 -8 Q-13 -19 -4 -13 Q2 -22 9 -14 Q19 -17 18 -7 Q28 2 17 6 Q15 17 5 13 Q-4 24 -10 14 Q-21 16 -17 8Z" fill="#fcf9f2" stroke="#99504a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-          <path d="M62 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
-          <ellipse cx="250" cy="107" rx="69" ry="58.65" fill="#a8d4c4" stroke="#21685a" stroke-width="2"/>
-          <ellipse cx="250" cy="107" rx="60" ry="49.199999999999996" fill="#e4a79b" stroke="#99504a" stroke-width="1.6"/>
-          <ellipse cx="250" cy="107" rx="41" ry="32.800000000000004" fill="#fcf9f2" stroke="#99504a" stroke-width="1.5"/>
-          <path d="M212 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M48 162L41 179" fill="none" stroke="#21685a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M218 162L211 179" fill="none" stroke="#21685a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="158" y="199" fill="#49635a" text-anchor="middle" font-size="13" font-weight="580">Outer band: muscle · inner wall: mucosa</text>
-</svg></div>
-        <dl class="plate-key">
-          <dt>Change in minutes</dt><dd>A β₂ agonist can relax bronchial smooth muscle, increasing calibre and easing airflow. Symptom relief tells you that a reversible component was present.</dd>
-          <dt>What can remain</dt><dd>Mucosal oedema, inflammatory cells and mucus can continue to narrow the passage. Inhaled corticosteroid-containing treatment addresses airway inflammation over time; steroid alone is not an immediate smooth muscle relaxant.</dd>
-        </dl>
-      </div>
-      <p class="atlas-note"><strong>Quiet is not always better.</strong> Less wheeze with greater air entry can mean improvement. Less wheeze with exhaustion and very poor air entry can signal critically low flow and needs emergency assessment.</p>
-    </figure>
-    <table>
-    <caption>Drug groups in three clinical settings</caption>
-    <thead><tr><th scope="col">Setting</th><th scope="col">Main classes</th><th scope="col">What the classification tells you</th></tr></thead>
-    <tbody>
-    <tr><th scope="row">Cough</th><td data-label="Main classes">Centrally acting antitussives (e.g. dextromethorphan) suppress the reflex; expectorants such as guaifenesin aim to aid clearance; mucolytics such as acetylcysteine reduce secretion viscosity.</td><td data-label="What the classification tells you">Productive and protective cough is different from a distressing dry cough. Treat the cause, not just the sound; benefit of some symptomatic agents is limited.</td></tr>
-    <tr><th scope="row">Bronchospasm in asthma or COPD</th><td data-label="Main classes">Short- or long-acting β₂ agonists (SABA/LABA) and short- or long-acting muscarinic antagonists (SAMA/LAMA). Methylxanthines have a much narrower safety margin.</td><td data-label="What the classification tells you">Duration and onset are different properties. Maintenance-only agents are not emergency substitutes.</td></tr>
-    <tr><th scope="row">Inflammatory asthma</th><td data-label="Main classes">Inhaled corticosteroids (ICS), short systemic courses when indicated, leukotriene receptor antagonists and selected specialist biologics (e.g. anti-IgE or anti-IL-5).</td><td data-label="What the classification tells you">Anti-inflammatory treatment reduces attacks; it is not necessarily an immediate mechanical bronchodilator.</td></tr>
-    <tr><th scope="row">COPD maintenance</th><td data-label="Main classes">Long-acting bronchodilators, sometimes combined; inhaled steroid added for selected exacerbation-prone patients or coexisting asthma.</td><td data-label="What the classification tells you">Unlike asthma, not every COPD patient benefits from an ICS. Prior exacerbations, eosinophils and pneumonia risk influence selection.</td></tr>
-    </tbody></table>
-    </section>
-    <section class="unit" id="safety" aria-labelledby="h-safety"><p class="flag"><abbr class="rank mk" data-row="32.2" title="Must know">MK</abbr> Topic 32 · <abbr class="rank mk" data-row="33.2" title="Must know">MK</abbr> Topic 33</p>
-    <h2 id="h-safety">Mechanism points to contraindications and specific harms</h2>
-    <p><strong>Salbutamol</strong> rapidly activates β₂ receptors to increase cyclic AMP and relax airway muscle; tremor, palpitations and hypokalaemia may follow. Formoterol is long acting but has a rapid onset and is used with ICS in specified reliever regimens; salmeterol is not a rescue drug. LABA monotherapy is unsafe in asthma: symptoms may improve while inflammatory risk persists. Frequent need for relief should trigger review of control, exposure, technique and adherence. A non-selective β blocker can oppose bronchodilation.</p>
-    <p><strong>Ipratropium and tiotropium</strong> block airway muscarinic constriction. Dry mouth, urinary retention or ocular exposure in susceptible glaucoma are concerns. Ipratropium can add to rapid β₂ therapy during severe acute obstruction. <strong>Theophylline</strong> has bronchodilator activity involving phosphodiesterase inhibition and other effects, but variable hepatic clearance and a narrow therapeutic window limit use. Interacting drugs or illness can raise levels, causing nausea, arrhythmias or seizures; it is not a routine first response to acute asthma.</p>
-    <p><strong>ICS</strong> such as budesonide reduce inflammatory gene expression and airway hyperresponsiveness over time. Oral thrush and dysphonia reflect local deposition; correct device use, an appropriate spacer for compatible devices and mouth rinsing reduce these risks. Systemic glucocorticoids can cause hyperglycaemia and other systemic effects. Montelukast blocks cysteinyl leukotriene receptors, may help selected patients, and is not a rescue drug; neuropsychiatric symptoms require attention. Biologics target selected severe phenotypes and require specialist assessment, not just a history of any wheeze.</p>
-    <p><strong>Cough preparations:</strong> dextromethorphan can interact with serotonergic drugs, notably MAO inhibitors. Opioid antitussives can cause sedation and respiratory depression and are inappropriate in important groups including children in many settings. Acetylcysteine can reduce mucus viscosity by disrupting disulfide bonds; inhaled forms can provoke bronchospasm. Suppressing a cough needed for secretion clearance may worsen retention. Haemoptysis, hypoxaemia, foreign body suspicion or persistent unexplained cough requires evaluation, not repeated suppressant use.</p>
-    </section>
-    <section class="unit" id="emergency" aria-labelledby="h-emergency"><p class="flag"><abbr class="rank nk" data-row="32.3" title="Nice to know">NK</abbr> Topic 32 · <abbr class="rank dk" data-row="33.3" title="Desirable to know">DK</abbr> Topic 33</p>
-    <h2 id="h-emergency">Recognise and explain emergency care for severe asthma</h2>
-    <p>An exhausted patient may be unable to finish sentences, use accessory muscles or have a low oxygen saturation or severely reduced peak flow. A <strong>silent chest</strong>, altered consciousness, cyanosis or poor respiratory effort is particularly dangerous: less airflow may mean less audible wheeze. A normalising or rising carbon dioxide in a severely distressed patient can signal failing ventilation, not recovery. This respiratory objective appears twice: <strong>NK under Topic 32 and DK under Topic 33</strong>. It describes one emergency, not two treatments.</p>
-    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-    <figcaption id="visual-title"><span class="atlas-label">Mechanism map</span><strong>Address oxygenation, obstruction and inflammation together</strong></figcaption>
-    <ol class="flow-list">
-    <li><strong>Escalate and assess</strong><span>Severe or life-threatening signs require immediate emergency help, airway and breathing assessment, monitoring and controlled oxygen for hypoxaemia to the appropriate clinical target.</span></li>
-    <li><strong>Reverse bronchospasm</strong><span>Rapid repeated inhaled short-acting β₂ bronchodilator is central; add inhaled ipratropium in severe attacks. Delivery must reach the obstructed airway. Reassess oxygen saturation, speech, respiratory effort, pulse and air entry; use peak expiratory flow when feasible. Improvement in only one sign is insufficient.</span></li>
-    <li><strong>Treat inflammation early</strong><span>Systemic corticosteroid is given early because its benefit is delayed. It complements rather than replaces immediate bronchodilation and oxygenation.</span></li>
-    <li><strong>Reassess and escalate</strong><span>Persistent severe obstruction may warrant IV magnesium in monitored care and urgent critical-care review for ventilatory support. Avoid sedatives that depress respiration. Antibiotics are not routine without evidence of infection.</span></li>
-    </ol>
-    <p class="atlas-note">This is the rationale for emergency-team care, not a home regimen. Reassess the patient, not just the audible wheeze; do not delay help for peak-flow testing.</p></figure>
-    </section>
-    <section class="case-study" id="worked-case" aria-labelledby="case-title">
-    <p class="case-label">Worked example</p><h2 id="case-title">A quieter chest in a tiring patient</h2><p class="case-stem">During a severe asthma attack wheeze becomes less audible, but the patient is drowsier, speaks less and moves little air. Another patient wheezes less while talking comfortably with improving measured flow.</p>
-    <ol class="case-reasoning">
-    <li><strong>Use the direction of airflow.</strong> Wheeze requires moving air. Less noise in the first patient may mean critically poor ventilation; the accompanying exhaustion and drowsiness are ominous.</li>
-    <li><strong>Use concordant evidence.</strong> In the second patient speech and flow improve alongside the sound. Objective and clinical improvement, not sound alone, supports recovery. The first pattern demands immediate emergency escalation.</li>
-    </ol></section>
-    <section class="revision" id="recall"><p class="flag">Revision</p><h2>Check your recall</h2><p>Try the question before opening the explanation.</p>
-    <details class="quiz"><summary><span class="qtype">Q1</span><span>Why not use a LABA alone to control persistent asthma?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>It can relax muscle and mask symptoms without treating the underlying inflammation or reducing risk adequately. An ICS-containing strategy addresses that component; long-acting does not necessarily mean suitable for rescue.</p><p class="answer-link"><a href="#classes">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q2</span><span>Which observation would make a cough suppressant a poor first response?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Copious retained secretions or impaired clearance suggest a protective role for cough; haemoptysis or breathlessness may indicate serious disease. Suppressing the reflex would not address the cause and can impede clearance.</p><p class="answer-link"><a href="#safety">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q3</span><span>Why start a systemic steroid early if the patient still needs an immediate bronchodilator?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>They act on different time scales and targets. A rapid β₂ agonist relaxes smooth muscle now; glucocorticoids reduce inflammation later. Waiting for one to replace the other can leave a dangerous gap in care.</p><p class="answer-link"><a href="#emergency">Revisit the explanation</a></p></div></details>
-    </section>
-    <footer class="reader-footer"><p class="top-link"><a href="../term-1/22-foundations.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
-    <nav class="pager" aria-label="Previous and next chapters">
-    <a href="32b-antihistamines.html" rel="prev"><small>← Previous · 32B</small>Antihistamines: the receptor and the route to the brain</a>
-    <a href="34a-antimicrobial-principles.html" rel="next"><small>Next → · 34A</small>Principles of antimicrobial therapy</a>
-    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pharmacology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Cough, COPD and bronchial asthma</h1>
+  <p class="lede"><span><em>Topic</em>33</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + LAQ</span><span><em>Marks</em>10 shared · Topics 26–33</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="33" data-topic="33" data-term="3">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="32.1" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.1" title="Must know">MK</abbr><span>Classify drugs for cough, COPD and asthma</span></li><li><abbr class="rank mk" data-row="32.2" title="Must know">MK</abbr> <abbr class="rank mk" data-row="33.2" title="Must know">MK</abbr><span>Explain respiratory drug mechanisms, contraindications and specific adverse effects</span></li><li><abbr class="rank nk" data-row="32.3" title="Nice to know">NK</abbr> <abbr class="rank dk" data-row="33.3" title="Desirable to know">DK</abbr><span>Explain emergency treatment of severe and life-threatening asthma</span></li></ul><p class="marks-line" data-mark-group="26–33" data-shared-marks="10"><strong>10 marks shared</strong> · <span>Across Topics 26–33 in the full paper · Topic 33 eligible: MCQ and LAQ</span></p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 29 of 40</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#airway-calibre">A bronchodilator opens the lumen without clearing the whole wall</a><a href="#visual-guide">Address oxygenation, obstruction and inflammation together</a></nav>
+<h2>Understand it first</h2>
+<p>Cough can <strong>clear secretions</strong>; wheeze means <strong>narrowed airways</strong>; breathlessness can continue even after chest sounds quieten. First ask <mark>which function is at risk</mark>, then decide whether to suppress a symptom, open the airway, or control inflammation. In asthma, narrowing and inflammation happen together, so quick relief alone is not control.</p>
+<h3 id="classes"><span class="no">1</span>Classify by purpose</h3>
+<ul>
+<li><strong>Bronchodilator:</strong> relaxes airway smooth muscle.</li>
+<li><strong>Reliever:</strong> rapid symptom relief (salbutamol; or budesonide–formoterol in some regimens).</li>
+<li><strong>Controller:</strong> reduces future symptoms and attacks, mainly by reducing inflammation (inhaled corticosteroids).</li>
+<li><strong>COPD:</strong> persistent, only partly reversible airflow limitation (smoking, biomass smoke); long-acting bronchodilators are the base.</li>
+</ul>
+
+<div class="tw"><table><caption>Classification of drugs for bronchial asthma and COPD</caption>
+<thead>
+<tr>
+<th>Group</th>
+<th>Drugs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">β₂-agonists: short acting (SABA)</td>
+<td data-label="Drugs">Salbutamol, terbutaline, levosalbutamol</td>
+</tr>
+<tr>
+<td data-label="Group">β₂-agonists: long acting (LABA)</td>
+<td data-label="Drugs">Salmeterol, formoterol; ultra-long: indacaterol, vilanterol, olodaterol</td>
+</tr>
+<tr>
+<td data-label="Group">Antimuscarinics</td>
+<td data-label="Drugs">Short: ipratropium (SAMA); long: tiotropium, glycopyrronium (LAMA)</td>
+</tr>
+<tr>
+<td data-label="Group">Methylxanthines</td>
+<td data-label="Drugs">Theophylline, aminophylline, doxofylline</td>
+</tr>
+<tr>
+<td data-label="Group">Inhaled corticosteroids (ICS)</td>
+<td data-label="Drugs">Beclometasone, budesonide, fluticasone, ciclesonide</td>
+</tr>
+<tr>
+<td data-label="Group">Systemic corticosteroids</td>
+<td data-label="Drugs">Prednisolone, hydrocortisone, methylprednisolone</td>
+</tr>
+<tr>
+<td data-label="Group">Leukotriene antagonists</td>
+<td data-label="Drugs">Montelukast, zafirlukast; 5-LOX inhibitor zileuton</td>
+</tr>
+<tr>
+<td data-label="Group">Mast cell stabilisers</td>
+<td data-label="Drugs">Sodium cromoglycate, ketotifen</td>
+</tr>
+<tr>
+<td data-label="Group">Biologics (anti-IgE, anti-IL-5)</td>
+<td data-label="Drugs">Omalizumab, mepolizumab, benralizumab</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="tw"><table class="st"><caption>Drugs for cough</caption>
+<thead>
+<tr>
+<th>Group</th>
+<th>Drugs</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Group">Antitussives (cough suppressants): opioid</td>
+<td data-label="Drugs">Codeine, pholcodine</td>
+<td data-label="Note">Sedation, constipation, respiratory depression; avoid in children</td>
+</tr>
+<tr>
+<td data-label="Group">Antitussives: non-opioid</td>
+<td data-label="Drugs">Dextromethorphan, noscapine</td>
+<td data-label="Note">Dextromethorphan + MAO inhibitors/SSRIs → serotonin syndrome</td>
+</tr>
+<tr>
+<td data-label="Group">Antitussives: antihistamines</td>
+<td data-label="Drugs">Chlorpheniramine, diphenhydramine</td>
+<td data-label="Note">Sedation</td>
+</tr>
+<tr>
+<td data-label="Group">Expectorants</td>
+<td data-label="Drugs">Guaifenesin, ammonium chloride, potassium iodide</td>
+<td data-label="Note">Limited evidence</td>
+</tr>
+<tr>
+<td data-label="Group">Mucolytics</td>
+<td data-label="Drugs">Bromhexine, ambroxol, acetylcysteine, carbocisteine</td>
+<td data-label="Note">Acetylcysteine breaks disulfide bonds; inhaled form can cause bronchospasm</td>
+</tr>
+<tr>
+<td data-label="Group">Demulcents</td>
+<td data-label="Drugs">Honey, lozenges, syrups</td>
+<td data-label="Note">Soothe throat (pharyngeal cough)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Treat the cause</strong>, not just the sound: a productive cough clears secretions and should not be suppressed. Dry, tiring cough (e.g., at night) may be suppressed.</p>
+<figure aria-labelledby="airway-calibre-heading" class="atlas study-plate" id="airway-calibre">
+<figcaption id="airway-calibre-heading"><span class="atlas-label">Drug-target atlas · airway</span><strong>A bronchodilator opens the lumen without clearing the whole wall</strong></figcaption>
+<div class="plate-pair">
+<div class="plate-frame"><svg aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif" role="img" viewbox="0 0 330 220" xmlns="http://www.w3.org/2000/svg"><title id="plate-img-title">Asthmatic airway before and after relief of muscle tone</title><desc id="plate-img-desc">The first airway has a small lumen. The second is wider after smooth muscle relaxation, yet inflamed mucosa and an adherent plug of mucus are still shown.</desc>
+<text fill="#263e38" font-size="15" font-weight="580" text-anchor="middle" x="80" y="26">Tight muscle</text>
+<text fill="#263e38" font-size="15" font-weight="580" text-anchor="middle" x="249" y="26">After relaxation</text>
+<ellipse cx="80" cy="107" fill="#a8d4c4" rx="62" ry="52.699999999999996" stroke="#21685a" stroke-width="2"></ellipse>
+<ellipse cx="80" cy="107" fill="#e4a79b" rx="40" ry="32.8" stroke="#99504a" stroke-width="1.6"></ellipse>
+<g transform="translate(80 107)">
+<path d="M-20 1 Q-24 -6 -14 -8 Q-13 -19 -4 -13 Q2 -22 9 -14 Q19 -17 18 -7 Q28 2 17 6 Q15 17 5 13 Q-4 24 -10 14 Q-21 16 -17 8Z" fill="#fcf9f2" stroke="#99504a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</g>
+<path d="M62 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"></path>
+<ellipse cx="250" cy="107" fill="#a8d4c4" rx="69" ry="58.65" stroke="#21685a" stroke-width="2"></ellipse>
+<ellipse cx="250" cy="107" fill="#e4a79b" rx="60" ry="49.199999999999996" stroke="#99504a" stroke-width="1.6"></ellipse>
+<ellipse cx="250" cy="107" fill="#fcf9f2" rx="41" ry="32.800000000000004" stroke="#99504a" stroke-width="1.5"></ellipse>
+<path d="M212 112 q7 -10 14 -5 q5 4 0 11 q-6 5 -12 -1Z" fill="#ecc17f" stroke="#a76121" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"></path>
+<path d="M48 162L41 179" fill="none" stroke="#21685a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path>
+<path d="M218 162L211 179" fill="none" stroke="#21685a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path>
+<text fill="#49635a" font-size="13" font-weight="580" text-anchor="middle" x="158" y="199">Outer band: muscle · inner wall: mucosa</text>
+</svg></div>
+<dl class="plate-key">
+<dt>Change in minutes</dt><dd>A β₂ agonist can relax bronchial smooth muscle, increasing calibre and easing airflow. Symptom relief tells you that a reversible component was present.</dd>
+<dt>What can remain</dt><dd>Mucosal oedema, inflammatory cells and mucus can continue to narrow the passage. Inhaled corticosteroid-containing treatment addresses airway inflammation over time; steroid alone is not an immediate smooth muscle relaxant.</dd>
+</dl>
+</div>
+<p class="atlas-note"><strong>Quiet is not always better.</strong> Less wheeze with greater air entry can mean improvement. Less wheeze with exhaustion and very poor air entry can signal critically low flow and needs emergency assessment.</p>
+</figure>
+<h3 id="safety"><span class="no">2</span>Mechanism points to contraindications and harms</h3>
+<ol class="steps"><li><strong>β₂-agonist on airway smooth muscle → <span class="up">↑</span> cAMP</strong><span class="via">relaxation in minutes (salbutamol)</span></li><li><strong>Muscarinic antagonist blocks vagal ACh (M₃)</strong><span class="via">less bronchoconstriction and mucus</span></li><li><strong>Theophylline inhibits phosphodiesterase (<span class="up">↑</span> cAMP) and blocks adenosine</strong><span class="via">weak bronchodilation, narrow safety margin</span></li><li><strong>ICS switches off inflammatory genes</strong><span class="via">fewer eosinophils, less hyperresponsiveness over weeks</span></li><li><strong>Montelukast blocks cysteinyl-leukotriene (CysLT₁) receptors</strong><span class="via">less bronchoconstriction and mucus</span></li></ol>
+
+<div class="tw"><table class="st"><caption>Key respiratory drugs: harms and cautions</caption>
+<thead>
+<tr>
+<th>Drug</th>
+<th>Main points</th>
+<th>Adverse effects / cautions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Drug">Salbutamol (inhaled 100–200 µg)</td>
+<td data-label="Main points">Acts in 5 min, lasts 4–6 h; reliever and acute attacks</td>
+<td data-label="Adverse effects / cautions">Tremor, palpitations, <strong>hypokalaemia</strong>; frequent use = poor control</td>
+</tr>
+<tr>
+<td data-label="Drug">Salmeterol, formoterol</td>
+<td data-label="Main points">Last 12 h; formoterol fast onset (used with ICS as reliever); salmeterol is <strong>not</strong> a rescue drug</td>
+<td data-label="Adverse effects / cautions"><strong>LABA alone is unsafe in asthma</strong>: always with ICS</td>
+</tr>
+<tr>
+<td data-label="Drug">Ipratropium, tiotropium</td>
+<td data-label="Main points">COPD maintenance (tiotropium once daily); ipratropium added in severe acute attacks</td>
+<td data-label="Adverse effects / cautions">Dry mouth, urinary retention, glaucoma if sprayed into eyes</td>
+</tr>
+<tr>
+<td data-label="Drug">Theophylline</td>
+<td data-label="Main points">Oral; therapeutic range <strong>10–20 mg/L</strong> (narrow)</td>
+<td data-label="Adverse effects / cautions">Nausea, insomnia, tachycardia, arrhythmia, <strong>seizures</strong>. Levels raised by erythromycin, ciprofloxacin, cimetidine, heart/liver failure; lowered by smoking, rifampicin</td>
+</tr>
+<tr>
+<td data-label="Drug">Aminophylline IV</td>
+<td data-label="Main points">Theophylline + ethylenediamine</td>
+<td data-label="Adverse effects / cautions">Give slowly (arrhythmia, seizures)</td>
+</tr>
+<tr>
+<td data-label="Drug">ICS (budesonide, fluticasone)</td>
+<td data-label="Main points">Mainstay of persistent asthma</td>
+<td data-label="Adverse effects / cautions">Oral thrush, hoarseness (use spacer, rinse mouth); high dose → systemic effects, growth slowing</td>
+</tr>
+<tr>
+<td data-label="Drug">Systemic steroids</td>
+<td data-label="Main points">Short course for exacerbations</td>
+<td data-label="Adverse effects / cautions">Hyperglycaemia, mood change; long term → full steroid toxicity</td>
+</tr>
+<tr>
+<td data-label="Drug">Montelukast</td>
+<td data-label="Main points">Oral add-on; aspirin-sensitive and exercise-induced asthma, allergic rhinitis</td>
+<td data-label="Adverse effects / cautions">Neuropsychiatric effects (nightmares, mood change); not a rescue drug</td>
+</tr>
+<tr>
+<td data-label="Drug">Omalizumab</td>
+<td data-label="Main points">Anti-IgE injection for severe allergic asthma</td>
+<td data-label="Adverse effects / cautions">Anaphylaxis (rare), costly</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step approach (asthma):</strong> as-needed reliever → add low-dose ICS → ICS + LABA → higher dose → add LAMA, montelukast, biologic, specialist care. Check inhaler technique, adherence and triggers before stepping up.</p>
+<p><strong>COPD:</strong> stop smoking; LAMA or LABA, then LAMA + LABA; add ICS only for frequent exacerbations or high eosinophils (ICS raises pneumonia risk); vaccines, pulmonary rehabilitation, oxygen when indicated.</p>
+<p><strong>Drugs that worsen asthma:</strong> non-selective β-blockers (even eye drops), aspirin and NSAIDs (in sensitive patients), morphine (histamine release), cholinergic drugs.</p>
+<h3 id="emergency"><span class="no">3</span>Emergency care for severe asthma</h3>
+<p><strong>Recognise severe asthma:</strong> cannot complete sentences, respiratory rate &gt;25/min, pulse &gt;110/min, peak flow 33–50% of best.</p>
+<p><strong>Life-threatening:</strong> peak flow &lt;33%, SpO₂ &lt;92%, <strong>silent chest</strong>, cyanosis, exhaustion, confusion, low BP, arrhythmia. A <strong>normal or rising CO₂</strong> in a distressed patient means failing ventilation, not recovery.</p>
+<ol class="steps"><li><strong>Sit up; oxygen to keep SpO₂ 93–95%</strong><span class="via">correct hypoxia</span></li><li><strong>Nebulised salbutamol 5 mg, repeat every 15–20 min or continuously</strong><span class="via">rapid bronchodilation</span></li><li><strong>Add nebulised ipratropium 0.5 mg every 4–6 h</strong><span class="via">extra bronchodilation in severe attacks</span></li><li><strong>Prednisolone 40–50 mg oral or hydrocortisone 100 mg IV early</strong><span class="via">reduces inflammation over hours</span></li><li><strong>If poor response: IV magnesium sulfate 1.2–2 g over 20 min</strong><span class="via">relaxes smooth muscle</span></li><li><strong>Still worsening: ICU, consider IV aminophylline, intubation and ventilation</strong><span class="via">specialist care</span></li></ol>
+<p><strong>Avoid sedatives</strong> in acute asthma (respiratory depression). Antibiotics only if infection is evident.</p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Mechanism map</span><strong>Address oxygenation, obstruction and inflammation together</strong></figcaption>
+<ol class="flow-list">
+<li><strong>Escalate and assess</strong><span>Severe or life-threatening signs require immediate emergency help, airway and breathing assessment, monitoring and controlled oxygen for hypoxaemia to the appropriate clinical target.</span></li>
+<li><strong>Reverse bronchospasm</strong><span>Rapid repeated inhaled short-acting β₂ bronchodilator is central; add inhaled ipratropium in severe attacks. Delivery must reach the obstructed airway. Reassess oxygen saturation, speech, respiratory effort, pulse and air entry; use peak expiratory flow when feasible. Improvement in only one sign is insufficient.</span></li>
+<li><strong>Treat inflammation early</strong><span>Systemic corticosteroid is given early because its benefit is delayed. It complements rather than replaces immediate bronchodilation and oxygenation.</span></li>
+<li><strong>Reassess and escalate</strong><span>Persistent severe obstruction may warrant IV magnesium in monitored care and urgent critical-care review for ventilatory support. Avoid sedatives that depress respiration. Antibiotics are not routine without evidence of infection.</span></li>
+</ol>
+<p class="atlas-note">This is the rationale for emergency-team care, not a home regimen. Reassess the patient, not just the audible wheeze; do not delay help for peak-flow testing.</p></figure>
+<div class="note warn"><span class="k">A quiet chest can be the worst sign</span><p>Wheeze needs moving air. A tiring patient whose wheeze fades while speech and alertness get worse is in danger. Judge recovery by speech, peak flow and SpO₂, not by noise.</p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>The 10-mark answer</h2>
+<div class="q-exam"><span class="k">Long answer question · 10 marks</span><p>Classify drugs used in bronchial asthma. Describe the mechanism of action and adverse effects of β₂-agonists and inhaled corticosteroids. Outline the treatment of acute severe asthma.</p><ul aria-label="Suggested mark split" class="marks"><li>Classification <b>2</b></li><li>β₂-agonists <b>2.5</b></li><li>Inhaled steroids <b>2.5</b></li><li>Acute severe asthma <b>3</b></li></ul></div>
+<h3><span class="no">1</span>Classification</h3>
+<p>Write the classification table from the Learn tab: bronchodilators (β₂-agonists, antimuscarinics, methylxanthines) and anti-inflammatory drugs (corticosteroids, leukotriene antagonists, mast cell stabilisers, biologics).</p>
+<h3><span class="no">2</span>β₂-agonists</h3>
+<ul>
+<li>Stimulate β₂ receptors → Gs → adenylyl cyclase → <span class="up">↑</span> <strong>cAMP</strong> → protein kinase A → relaxation of airway smooth muscle.</li>
+<li>Also inhibit mediator release from mast cells and improve mucociliary clearance.</li>
+<li><strong>SABA</strong> (salbutamol, terbutaline): onset 5 min, 4–6 h; relief of acute symptoms, prevention of exercise-induced asthma.</li>
+<li><strong>LABA</strong> (salmeterol, formoterol): 12 h; maintenance, always with ICS in asthma.</li>
+<li><strong>Adverse effects:</strong> tremor (most common), palpitations, tachycardia, hypokalaemia, hyperglycaemia, tolerance; LABA monotherapy → increased asthma deaths.</li>
+<li>Inhaled route preferred: rapid action, small dose, fewer systemic effects.</li>
+</ul>
+<h3><span class="no">3</span>Inhaled corticosteroids</h3>
+<ul>
+<li>Beclometasone, budesonide, fluticasone, ciclesonide.</li>
+<li>Reduce inflammatory gene expression → fewer eosinophils, mast cells, T cells; less mucosal oedema and hyperresponsiveness; upregulate β₂ receptors.</li>
+<li>Most effective controllers; reduce attacks and deaths. Not for immediate relief.</li>
+<li><strong>Adverse effects:</strong> oral candidiasis, hoarseness (dysphonia), cough; at high doses: adrenal suppression, osteoporosis, cataract, growth slowing.</li>
+<li>Prevent local effects with a spacer and mouth rinse.</li>
+</ul>
+<h3><span class="no">4</span>Acute severe asthma</h3>
+<p>Write the six emergency steps from the Learn tab: oxygen, nebulised salbutamol (repeated), ipratropium, systemic steroid, IV magnesium, ICU/aminophylline/ventilation. Add: no sedatives; monitor SpO₂, peak flow, blood gases.</p>
+<div class="note"><span class="k">Exam tip</span><p>Draw the airway: smooth muscle (β₂ → relax; M₃ → constrict) and inflamed wall (ICS). Then "relievers relax, controllers calm".</p></div>
+<h2>Short notes</h2>
+<p>5 marks each. Five clear points = five marks.</p>
+<div class="sn"><h3>Theophylline</h3><ul>
+<li>Methylxanthine; inhibits phosphodiesterase (<span class="up">↑</span> cAMP), blocks adenosine receptors, activates histone deacetylase.</li>
+<li>Bronchodilator, CNS stimulant, diuretic, cardiac stimulant.</li>
+<li>Narrow therapeutic range 10–20 mg/L; metabolised by CYP1A2.</li>
+<li>Toxicity: vomiting, tachycardia, arrhythmia, seizures.</li>
+<li>Levels <span class="up">↑</span> with erythromycin, ciprofloxacin, cimetidine, liver/heart failure; <span class="down">↓</span> with smoking, rifampicin.</li>
+</ul></div>
+<div class="sn"><h3>Montelukast</h3><ul>
+<li>Cysteinyl-leukotriene (CysLT₁) receptor antagonist; oral, once daily.</li>
+<li>Reduces bronchoconstriction, mucus and eosinophilic inflammation.</li>
+<li>Uses: add-on in mild–moderate asthma, aspirin-induced and exercise-induced asthma, allergic rhinitis.</li>
+<li>Not for acute attacks; less effective than ICS.</li>
+<li>Adverse effects: headache, neuropsychiatric effects (nightmares, depression).</li>
+</ul></div>
+<div class="sn"><h3>Antitussives</h3><ul>
+<li>Suppress cough reflex centrally (codeine, dextromethorphan, noscapine) or peripherally (demulcents).</li>
+<li>Use only for dry, distressing cough.</li>
+<li>Codeine: sedation, constipation, respiratory depression, dependence; avoid in children.</li>
+<li>Dextromethorphan: no analgesia or dependence; serotonin syndrome with MAO inhibitors.</li>
+<li>Do not suppress productive cough (bronchiectasis, pneumonia).</li>
+</ul></div>
+<div class="sn"><h3>Mucolytics</h3><ul>
+<li>Bromhexine, ambroxol (its metabolite), acetylcysteine, carbocisteine.</li>
+<li>Reduce viscosity of sputum (acetylcysteine breaks disulfide bonds; bromhexine depolymerises mucopolysaccharides).</li>
+<li>Uses: chronic bronchitis, COPD, cystic fibrosis (dornase alfa).</li>
+<li>Acetylcysteine also antidote for paracetamol poisoning.</li>
+<li>Inhaled acetylcysteine can cause bronchospasm (give with a bronchodilator).</li>
+</ul></div>
+<div class="sn"><h3>Ipratropium and tiotropium</h3><ul>
+<li>Quaternary antimuscarinics; inhaled, poorly absorbed, few systemic effects.</li>
+<li>Block M₃ receptors → bronchodilation, less mucus secretion.</li>
+<li>Tiotropium: once daily, first-line maintenance in COPD.</li>
+<li>Ipratropium: added to salbutamol in acute severe asthma and COPD exacerbation.</li>
+<li>Adverse effects: dry mouth, urinary retention, glaucoma if sprayed in eyes.</li>
+</ul></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> The quiet chest</h3><p>During a severe asthma attack, a 25-year-old's wheeze fades, but she is drowsy, speaks single words and SpO₂ is 88%. Blood gas: PaCO₂ 48 mmHg.</p>
+<ol class="ask">
+<li>Is she improving?</li>
+<li>Management?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> A <mark>silent chest</mark> with drowsiness and a rising CO₂ means life-threatening asthma and tiring respiratory muscles.</li>
+<li>High-flow oxygen, continuous nebulised salbutamol + ipratropium, IV hydrocortisone, IV magnesium sulfate, urgent ICU referral for possible ventilation. No sedatives.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Salmeterol alone</h3><p>A young man with asthma uses only a salmeterol inhaler because "it lasts longer". He has a near-fatal attack.</p>
+<ol class="ask">
+<li>What went wrong?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>LABA monotherapy</strong> relaxes muscle and hides symptoms while <mark>airway inflammation is untreated</mark>, raising the risk of severe attacks. Asthma needs an ICS-containing regimen (e.g., budesonide–formoterol). Salmeterol is also not a rescue drug.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Fits on theophylline</h3><p>An elderly COPD patient on theophylline is given ciprofloxacin for a chest infection. He develops vomiting, palpitations and a seizure.</p>
+<ol class="ask">
+<li>Explain.</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Ciprofloxacin <strong>inhibits CYP1A2</strong>, raising theophylline above its narrow range → <mark>theophylline toxicity</mark>. Stop theophylline, check level, treat seizures (benzodiazepine) and arrhythmia; choose an antibiotic without this interaction.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> Hoarse voice on an inhaler</h3><p>A woman on high-dose inhaled fluticasone has a hoarse voice and white patches in her mouth.</p>
+<ol class="ask">
+<li>Cause and prevention?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Local steroid deposition → <strong>oral candidiasis</strong> and dysphonia. Use a <strong>spacer</strong>, rinse mouth and gargle after each dose, check technique, treat thrush (nystatin), and step down dose if asthma is controlled.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Numbers to remember</h3>
+<div class="nums"><div><b>5 mg neb</b><span>Salbutamol in acute severe asthma</span></div><div><b>0.5 mg neb</b><span>Ipratropium</span></div><div><b>40–50 mg / 100 mg IV</b><span>Prednisolone / hydrocortisone</span></div><div><b>1.2–2 g IV</b><span>Magnesium sulfate over 20 min</span></div><div><b>10–20 mg/L</b><span>Theophylline therapeutic range</span></div><div><b>&lt;92% · &lt;33%</b><span>SpO₂ · peak flow = life-threatening</span></div></div>
+<h3>Every drug in one table</h3>
+
+<div class="tw"><table class="st"><caption>Respiratory drugs at a glance</caption>
+<thead>
+<tr>
+<th>Drug</th>
+<th>Class</th>
+<th>Use</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Drug">Salbutamol</td>
+<td data-label="Class">SABA</td>
+<td data-label="Use">Reliever, acute attack</td>
+<td data-label="Watch out">Tremor, <span class="down">↓</span> K⁺</td>
+</tr>
+<tr>
+<td data-label="Drug">Formoterol</td>
+<td data-label="Class">LABA (fast)</td>
+<td data-label="Use">With ICS, reliever regimen</td>
+<td data-label="Watch out">Never alone in asthma</td>
+</tr>
+<tr>
+<td data-label="Drug">Salmeterol</td>
+<td data-label="Class">LABA (slow)</td>
+<td data-label="Use">Maintenance with ICS</td>
+<td data-label="Watch out">Not rescue</td>
+</tr>
+<tr>
+<td data-label="Drug">Ipratropium</td>
+<td data-label="Class">SAMA</td>
+<td data-label="Use">Acute attack add-on</td>
+<td data-label="Watch out">Dry mouth</td>
+</tr>
+<tr>
+<td data-label="Drug">Tiotropium</td>
+<td data-label="Class">LAMA</td>
+<td data-label="Use">COPD maintenance</td>
+<td data-label="Watch out">Urinary retention</td>
+</tr>
+<tr>
+<td data-label="Drug">Theophylline</td>
+<td data-label="Class">Methylxanthine</td>
+<td data-label="Use">Add-on</td>
+<td data-label="Watch out">Narrow range, seizures</td>
+</tr>
+<tr>
+<td data-label="Drug">Budesonide, fluticasone</td>
+<td data-label="Class">ICS</td>
+<td data-label="Use">Asthma control</td>
+<td data-label="Watch out">Thrush, hoarseness</td>
+</tr>
+<tr>
+<td data-label="Drug">Prednisolone</td>
+<td data-label="Class">Systemic steroid</td>
+<td data-label="Use">Exacerbations</td>
+<td data-label="Watch out">Hyperglycaemia</td>
+</tr>
+<tr>
+<td data-label="Drug">Montelukast</td>
+<td data-label="Class">LTRA</td>
+<td data-label="Use">Aspirin/exercise asthma</td>
+<td data-label="Watch out">Nightmares</td>
+</tr>
+<tr>
+<td data-label="Drug">Omalizumab</td>
+<td data-label="Class">Anti-IgE</td>
+<td data-label="Use">Severe allergic asthma</td>
+<td data-label="Watch out">Cost</td>
+</tr>
+<tr>
+<td data-label="Drug">Dextromethorphan</td>
+<td data-label="Class">Antitussive</td>
+<td data-label="Use">Dry cough</td>
+<td data-label="Watch out">Serotonin syndrome</td>
+</tr>
+<tr>
+<td data-label="Drug">Acetylcysteine</td>
+<td data-label="Class">Mucolytic</td>
+<td data-label="Use">Thick sputum</td>
+<td data-label="Watch out">Bronchospasm</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Acute severe asthma</span><p class="hook">"O SHIT Me."</p><p>Oxygen, Salbutamol, Hydrocortisone, Ipratropium, Theophylline (aminophylline), Magnesium.</p></div>
+<div class="mn"><span class="k">Relievers vs controllers</span><p class="hook">"Relievers relax; controllers calm."</p></div>
+<div class="mn"><span class="k">Theophylline raisers</span><p class="hook">"Cipro, Cimetidine, Erythro push theo up."</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Drug of choice for relief of an acute asthma attack: A) Inhaled salbutamol   B) Inhaled budesonide   C) Oral montelukast   D) Inhaled salmeterol  — Answer A. Fast-acting β₂ agonist.</li><li>Most common adverse effect of inhaled salbutamol: A) Hyperkalaemia   B) Tremor   C) Oral thrush   D) Bradycardia  — Answer B. β₂ action on skeletal muscle.</li><li>Oral candidiasis is a side effect of: A) Salbutamol   B) Tiotropium   C) Inhaled budesonide   D) Montelukast  — Answer C. Prevent with spacer and mouth rinse.</li><li>Theophylline levels are increased by: A) Smoking   B) Rifampicin   C) Ciprofloxacin   D) Phenytoin  — Answer C. CYP1A2 inhibition.</li><li>Montelukast acts by: A) Blocking H₁ receptors   B) Blocking leukotriene CysLT₁ receptors   C) Inhibiting PDE   D) Stimulating β₂ receptors  — Answer B. Useful in aspirin-induced asthma.</li><li>Long-acting antimuscarinic used once daily in COPD: A) Ipratropium   B) Tiotropium   C) Atropine   D) Glycopyrrolate IV  — Answer B. LAMA.</li><li>LABA monotherapy in asthma is unsafe because it: A) Causes bronchospasm   B) Masks symptoms while inflammation persists   C) Causes hypokalaemia only   D) Is too short acting  — Answer B. Always combine with ICS.</li><li>Dextromethorphan with MAO inhibitors may cause: A) Hypotension   B) Serotonin syndrome   C) Hypoglycaemia   D) Bronchospasm  — Answer B. Serotonergic interaction.</li><li>A sign of life-threatening asthma: A) Wheeze heard throughout chest   B) Pulse 100/min   C) Silent chest   D) Peak flow 70%  — Answer C. Very little air movement.</li><li>IV drug used in acute severe asthma not responding to nebulisers: A) Propranolol   B) Magnesium sulfate   C) Morphine   D) Diazepam  — Answer B. Relaxes smooth muscle.</li><li>Therapeutic range of theophylline: A) 1–5 mg/L   B) 10–20 mg/L   C) 50–100 mg/L   D) 200 mg/L  — Answer B. Narrow margin.</li><li>Anti-IgE monoclonal antibody for severe allergic asthma: A) Omalizumab   B) Mepolizumab   C) Montelukast   D) Cromoglycate  — Answer A. Given by injection.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Why not use a LABA alone in persistent asthma?</summary><div class="a">It masks symptoms without treating inflammation; an ICS-containing strategy is needed.</div></details><details class="viva"><summary><span class="n">2</span>Which observation makes a cough suppressant a poor first choice?</summary><div class="a">Copious secretions, haemoptysis or breathlessness; cough may be protective or signal serious disease.</div></details><details class="viva"><summary><span class="n">3</span>Why start a systemic steroid early in severe asthma when a bronchodilator is still needed?</summary><div class="a">They act on different targets and times; β₂ agonists relax muscle now, steroids reduce inflammation over hours.</div></details><details class="viva"><summary><span class="n">4</span>What is a silent chest?</summary><div class="a">Very little air movement in severe asthma, so wheeze disappears; it is life-threatening.</div></details><details class="viva"><summary><span class="n">5</span>Mechanism of β₂ agonists?</summary><div class="a">β₂ → Gs → <span class="up">↑</span> cAMP → smooth muscle relaxation.</div></details><details class="viva"><summary><span class="n">6</span>Why is the inhaled route preferred in asthma?</summary><div class="a">Rapid action at the airway with small doses and fewer systemic effects.</div></details><details class="viva"><summary><span class="n">7</span>Why does theophylline need monitoring?</summary><div class="a">Narrow therapeutic range and many interactions; toxicity causes arrhythmia and seizures.</div></details><details class="viva"><summary><span class="n">8</span>Uses of ipratropium?</summary><div class="a">COPD maintenance and as an add-on to salbutamol in acute severe asthma.</div></details><details class="viva"><summary><span class="n">9</span>What is the role of ICS in COPD?</summary><div class="a">Only for patients with frequent exacerbations or high eosinophils; they increase pneumonia risk.</div></details><details class="viva"><summary><span class="n">10</span>Name drugs that can worsen asthma.</summary><div class="a">Non-selective β-blockers, aspirin and NSAIDs in sensitive patients, morphine and cholinergic drugs.</div></details><details class="viva"><summary><span class="n">11</span>Why should sedatives be avoided in acute asthma?</summary><div class="a">They depress breathing in a patient already near respiratory failure.</div></details><details class="viva"><summary><span class="n">12</span>How do mucolytics work?</summary><div class="a">They reduce sputum viscosity, e.g., acetylcysteine breaks disulfide bonds in mucus.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="32b-antihistamines.html"><small>← Previous · 32B</small>Antihistamines: the receptor and the route to the brain</a><a rel="next" href="34a-antimicrobial-principles.html"><small>Next · 34A →</small>Principles of antimicrobial therapy</a></nav>
+<details class="topics" id="term-map"><summary>All 40 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/22-foundations.html"><span class="c">22</span>What is pharmacology?</a></li><li><a class="chapter-entry" href="../term-1/23-pharmacokinetics.html"><span class="c">23</span>Pharmacokinetics: follow the drug</a></li><li><a class="chapter-entry" href="../term-1/24-pharmacodynamics.html"><span class="c">24</span>Pharmacodynamics: from target to response</a></li><li><a class="chapter-entry" href="../term-1/25-important-concepts.html"><span class="c">25</span>Ten ideas that guide the use of medicines</a></li><li><a class="chapter-entry" href="../term-1/26a-sympathomimetics.html"><span class="c">26A</span>Sympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26b-parasympathomimetics.html"><span class="c">26B</span>Parasympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26c-sympatholytics.html"><span class="c">26C</span>Sympatholytics</a></li><li><a class="chapter-entry" href="../term-1/26d-parasympatholytics.html"><span class="c">26D</span>Parasympatholytics</a></li><li><a class="chapter-entry" href="../term-1/27-local-anaesthetics.html"><span class="c">27</span>Local anaesthetics</a></li><li><a class="chapter-entry" href="../term-1/28a-opioid-analgesics.html"><span class="c">28A</span>Opioid analgesics</a></li><li><a class="chapter-entry" href="../term-1/28b-sedatives-hypnotics.html"><span class="c">28B</span>Sedatives and hypnotics</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="../term-2/29a-antihypertensives.html"><span class="c">29A</span>Antihypertensives, including diuretics</a></li><li><a class="chapter-entry" href="../term-2/29b-antianginals.html"><span class="c">29B</span>Anti-anginal drugs</a></li><li><a class="chapter-entry" href="../term-2/29c-diabetes-medicines.html"><span class="c">29C</span>Insulin and oral glucose-lowering drugs</a></li><li><a class="chapter-entry" href="../term-2/29d-hormonal-contraceptives.html"><span class="c">29D</span>Hormonal contraceptives</a></li><li><a class="chapter-entry" href="../term-2/29e-androgens.html"><span class="c">29E</span>Androgens used as medicines</a></li><li><a class="chapter-entry" href="../term-2/29f-corticosteroids.html"><span class="c">29F</span>Corticosteroids: replacement and suppression</a></li><li><a class="chapter-entry" href="../term-2/29g-thyroid-drugs.html"><span class="c">29G</span>Thyroid hormones and antithyroid drugs</a></li><li><a class="chapter-entry" href="../term-2/29h-uterine-drugs.html"><span class="c">29H</span>Uterine stimulants and relaxants</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="30a-blood-products.html"><span class="c">30A</span>Blood products: replace the missing function</a></li><li><a class="chapter-entry" href="30b-haematinics.html"><span class="c">30B</span>Haematinics: iron, folate and vitamin B₁₂</a></li><li><a class="chapter-entry" href="30c-intravenous-fluids.html"><span class="c">30C</span>Intravenous fluids</a></li><li><a class="chapter-entry" href="30d-plasma-expanders.html"><span class="c">30D</span>Plasma expanders: volume without oxygen carriage</a></li><li><a class="chapter-entry" href="31a-antacids.html"><span class="c">31A</span>Antacids and the acid they neutralise</a></li><li><a class="chapter-entry" href="31b-antiemetics.html"><span class="c">31B</span>Antiemetics: identify the incoming signal</a></li><li><a class="chapter-entry" href="31c-bowel-drugs.html"><span class="c">31C</span>Drugs for diarrhoea and constipation</a></li><li><a class="chapter-entry" href="32a-anti-inflammatory-drugs.html"><span class="c">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a></li><li><a class="chapter-entry" href="32b-antihistamines.html"><span class="c">32B</span>Antihistamines: the receptor and the route to the brain</a></li><li><a class="chapter-entry" href="33-respiratory-drugs.html" aria-current="page"><span class="c">33</span>Cough, COPD and bronchial asthma</a></li><li><a class="chapter-entry" href="34a-antimicrobial-principles.html"><span class="c">34A</span>Principles of antimicrobial therapy</a></li><li><a class="chapter-entry" href="34b-antimicrobial-resistance.html"><span class="c">34B</span>Antimicrobial resistance and stewardship</a></li><li><a class="chapter-entry" href="34c-beta-lactams.html"><span class="c">34C</span>Beta-lactams: penicillins and cephalosporins</a></li><li><a class="chapter-entry" href="34d-fluoroquinolones.html"><span class="c">34D</span>Fluoroquinolones</a></li><li><a class="chapter-entry" href="34e-aminoglycosides.html"><span class="c">34E</span>Aminoglycosides</a></li><li><a class="chapter-entry" href="34f-antitubercular-drugs.html"><span class="c">34F</span>Antitubercular drugs</a></li><li><a class="chapter-entry" href="34g-antifungal-drugs.html"><span class="c">34G</span>Antifungal drugs</a></li><li><a class="chapter-entry" href="34h-antimalarial-drugs.html"><span class="c">34H</span>Antimalarial drugs: match the life stage</a></li><li><a class="chapter-entry" href="34i-antiprotozoal-drugs.html"><span class="c">34I</span>Antiprotozoal drugs beyond malaria</a></li><li><a class="chapter-entry" href="34j-anthelmintics.html"><span class="c">34J</span>Anthelmintics: drugs for parasitic worms</a></li><li><a class="chapter-entry" href="34k-antiviral-drugs.html"><span class="c">34K</span>Antiviral drugs: target a viral step</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 33 Cough, COPD and bronchial asthma</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "Drug of choice for relief of an acute asthma attack:", "o": ["Inhaled salbutamol", "Inhaled budesonide", "Oral montelukast", "Inhaled salmeterol"], "a": 0, "w": "Fast-acting β₂ agonist."}, {"q": "Most common adverse effect of inhaled salbutamol:", "o": ["Hyperkalaemia", "Tremor", "Oral thrush", "Bradycardia"], "a": 1, "w": "β₂ action on skeletal muscle."}, {"q": "Oral candidiasis is a side effect of:", "o": ["Salbutamol", "Tiotropium", "Inhaled budesonide", "Montelukast"], "a": 2, "w": "Prevent with spacer and mouth rinse."}, {"q": "Theophylline levels are increased by:", "o": ["Smoking", "Rifampicin", "Ciprofloxacin", "Phenytoin"], "a": 2, "w": "CYP1A2 inhibition."}, {"q": "Montelukast acts by:", "o": ["Blocking H₁ receptors", "Blocking leukotriene CysLT₁ receptors", "Inhibiting PDE", "Stimulating β₂ receptors"], "a": 1, "w": "Useful in aspirin-induced asthma."}, {"q": "Long-acting antimuscarinic used once daily in COPD:", "o": ["Ipratropium", "Tiotropium", "Atropine", "Glycopyrrolate IV"], "a": 1, "w": "LAMA."}, {"q": "LABA monotherapy in asthma is unsafe because it:", "o": ["Causes bronchospasm", "Masks symptoms while inflammation persists", "Causes hypokalaemia only", "Is too short acting"], "a": 1, "w": "Always combine with ICS."}, {"q": "Dextromethorphan with MAO inhibitors may cause:", "o": ["Hypotension", "Serotonin syndrome", "Hypoglycaemia", "Bronchospasm"], "a": 1, "w": "Serotonergic interaction."}, {"q": "A sign of life-threatening asthma:", "o": ["Wheeze heard throughout chest", "Pulse 100/min", "Silent chest", "Peak flow 70%"], "a": 2, "w": "Very little air movement."}, {"q": "IV drug used in acute severe asthma not responding to nebulisers:", "o": ["Propranolol", "Magnesium sulfate", "Morphine", "Diazepam"], "a": 1, "w": "Relaxes smooth muscle."}, {"q": "Therapeutic range of theophylline:", "o": ["1–5 mg/L", "10–20 mg/L", "50–100 mg/L", "200 mg/L"], "a": 1, "w": "Narrow margin."}, {"q": "Anti-IgE monoclonal antibody for severe allergic asthma:", "o": ["Omalizumab", "Mepolizumab", "Montelukast", "Cromoglycate"], "a": 0, "w": "Given by injection."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>

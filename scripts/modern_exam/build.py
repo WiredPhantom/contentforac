@@ -1,0 +1,564 @@
+#!/usr/bin/env python3
+"""Build the exam-format modern chapter pages.
+
+For every chapter of a subject this script combines
+
+  * the topic notes written in Markdown   Notes/<subject>/term-N/<page>.md
+  * the earlier chapter page, kept as is  Archive/<subject>-old/term-N/<page>.html
+    (syllabus objectives and priorities, marks, title and every figure)
+  * the shared design                     scripts/modern_exam/exam_template.html
+
+into   Pages/<subject>/term-N/<page>.html
+
+A chapter without a Markdown file yet keeps its earlier page (copied from the
+archive), so the subject stays complete while it is being converted.
+
+Usage (from the repository root or this folder; needs beautifulsoup4 + markdown):
+    python3 scripts/modern_exam/build.py modern-pharmacology
+    python3 scripts/modern_exam/build.py modern-pharmacology --check   # exit 1 if a page is out of date
+
+Markdown conventions (see Notes/<subject>/README.md for the full list):
+    # Learn / # Answer / # Cases / # Revise / # Practice   the five tabs, in this order
+    [[fig:<id>]]                                           place a figure from the earlier page
+    ## Heading {#old-id}                                   keep every old section id (links point at them)
+    ==text==                                               highlighter
+    ::: note Title | ::: warn Title | ::: steps | ::: laq | ::: sn Title
+    ::: case Title (answer after a line '???') | ::: mn Label | ::: nums
+    ::: mcq  (? stem / - wrong / + right / = why)   ::: viva (Q: / A:)
+    ::: end every container with a line ':::'
+"""
+import datetime
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import markdown
+from bs4 import BeautifulSoup, NavigableString
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+TEMPLATE = HERE / 'exam_template.html'
+
+SUBJECTS = {
+    'modern-pharmacology': {'name': 'Modern Pharmacology', 'paper': 'Paper I'},
+}
+TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise'), ('practice', 'Practice')]
+NEXT_LABEL = {'answer': 'Exam answers', 'cases': 'Clinical cases', 'revise': 'Revise', 'practice': 'Practice: MCQs and viva'}
+RANK_NAME = {'MK': 'Must know', 'DK': 'Desirable to know', 'NK': 'Nice to know'}
+TERM_NAME = {'1': 'Term I', '2': 'Term II', '3': 'Term III'}
+MIN = {'mcq': 10, 'viva': 10, 'case': 3}
+
+
+class BuildError(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------- legacy page
+def legacy_info(path):
+    s = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
+    main = s.main
+    weight = main.select_one('[data-shared-marks]')
+    objectives = []
+    for li in s.select('details.local li'):
+        abs_ = li.select('abbr.rank')
+        if not abs_:            # heading without its own syllabus row
+            continue
+        a = li.select_one('a')
+        text = (a or li).get_text(' ', strip=True)
+        if a is None:
+            for ab in abs_:
+                text = text.replace(ab.get_text(strip=True), '', 1)
+        # one list item can carry several syllabus rows (e.g. 32.1 and 33.1)
+        ranks = [{'row': ab['data-row'], 'rank': ab.get_text(strip=True)} for ab in abs_]
+        objectives.append({'row': ranks[0]['row'], 'rank': ranks[0]['rank'],
+                           'ranks': ranks, 'text': text.strip()})
+    figures = {}
+    for f in main.select('figure'):
+        if f.get('id'):
+            figures[f['id']] = str(f)
+    eyebrow = main.select_one('.eyebrow').get_text(' ', strip=True)
+    return {
+        'chapter': main['data-chapter'], 'topic': main['data-topic'], 'term': main['data-term'],
+        'title': s.h1.get_text(' ', strip=True),
+        'display': eyebrow.split('/')[-1].strip(),
+        'meta': main.select_one('.meta').get_text(' ', strip=True),
+        'weight': {'group': weight['data-mark-group'], 'marks': weight['data-shared-marks'],
+                   'strong': weight.strong.get_text(' ', strip=True), 'span': weight.span.get_text(' ', strip=True)},
+        'objectives': objectives,
+        'units': [u['id'] for u in main.select('section.unit[id]')],
+        'figures': figures,
+    }
+
+
+# --------------------------------------------------------------------------- markdown source
+CONTAINER = re.compile(r'^:::\s*(\w+)\s*(.*?)\s*$')
+
+
+def split_tabs(text):
+    parts, cur = {}, None
+    for line in text.splitlines():
+        m = re.match(r'^#\s+(Learn|Answer|Cases|Revise|Practice)\s*$', line)
+        if m:
+            cur = m.group(1).lower()
+            if cur in parts:
+                raise BuildError(f'tab "{m.group(1)}" appears twice')
+            parts[cur] = []
+            continue
+        if cur is None:
+            if line.strip():
+                raise BuildError(f'text before the first tab heading: {line[:60]!r}')
+            continue
+        parts[cur].append(line)
+    missing = [t for t, _ in TABS if t not in parts]
+    if missing:
+        raise BuildError('missing tabs: ' + ', '.join(missing))
+    order = [t for t in parts]
+    if order != [t for t, _ in TABS]:
+        raise BuildError('tabs must be in the order Learn, Answer, Cases, Revise, Practice')
+    return {k: '\n'.join(v) for k, v in parts.items()}
+
+
+def md(text):
+    text = re.sub(r'==(.+?)==', r'<mark>\1</mark>', text)
+    return markdown.markdown(text, extensions=['tables', 'def_list', 'attr_list', 'sane_lists', 'md_in_html'],
+                             output_format='html')
+
+
+def inline(text):
+    """Markdown for a single line, without the wrapping <p>."""
+    out = md(text).strip()
+    if out.startswith('<p>') and out.endswith('</p>'):
+        out = out[3:-4]
+    return out
+
+
+class Ctx:
+    def __init__(self, info):
+        self.info = info
+        self.mcq = []
+        self.viva = []
+        self.cases = 0
+        self.figs_used = []
+
+
+def render_container(kind, title, body, ctx):
+    t = inline(title) if title else ''
+    if kind in ('note', 'warn'):
+        cls = 'note warn' if kind == 'warn' else 'note'
+        k = f'<span class="k">{t}</span>' if t else ''
+        return f'<div class="{cls}">{k}{md(body)}</div>'
+    if kind == 'steps':
+        items = []
+        for line in body.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if not line.startswith('- '):
+                raise BuildError(f'steps: every line must start with "- ": {line[:50]!r}')
+            head, _, via = line[2:].partition(' | ')
+            v = f'<span class="via">{inline(via)}</span>' if via else ''
+            items.append(f'<li><strong>{inline(head)}</strong>{v}</li>')
+        return '<ol class="steps">' + ''.join(items) + '</ol>'
+    if kind == 'laq':
+        lines = body.strip().splitlines()
+        marks = [l for l in lines if l.lower().startswith('marks:')]
+        q = '\n'.join(l for l in lines if not l.lower().startswith('marks:')).strip()
+        label = t or 'Long answer question'
+        mk = ''
+        if marks:
+            cells = []
+            for part in marks[0].split(':', 1)[1].split('|'):
+                part = part.strip()
+                m = re.match(r'(.*?)\s+(\d+(?:\.\d+)?)$', part)
+                cells.append(f'<li>{html.escape(m.group(1))} <b>{m.group(2)}</b></li>' if m else f'<li>{html.escape(part)}</li>')
+            mk = '<ul class="marks" aria-label="Suggested mark split">' + ''.join(cells) + '</ul>'
+        return f'<div class="q-exam"><span class="k">{label}</span><p>{inline(q)}</p>{mk}</div>'
+    if kind == 'sn':
+        return f'<div class="sn"><h3>{t}</h3>{md(body)}</div>'
+    if kind == 'case':
+        ctx.cases += 1
+        story, sep, answer = body.partition('\n???')
+        if not sep:
+            raise BuildError(f'case "{title}" has no ??? line before its answer')
+        story_html = md(story).replace('<ol>', '<ol class="ask">', 1)
+        return (f'<article class="case"><h3><span class="no">Case {ctx.cases}</span> {t}</h3>{story_html}'
+                f'<details class="reveal"><summary>Show answer</summary><div class="ans">{md(answer)}</div></details></article>')
+    if kind == 'mn':
+        lines = body.strip().splitlines()
+        hook = lines[0].strip()
+        rest = '\n'.join(lines[1:]).strip()
+        return (f'<div class="mn"><span class="k">{t}</span><p class="hook">{inline(hook)}</p>'
+                f'{md(rest) if rest else ""}</div>')
+    if kind == 'nums':
+        cells = []
+        for line in body.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            m = re.match(r'^-\s+\*\*(.+?)\*\*\s*(.*)$', line)
+            if not m:
+                raise BuildError(f'nums: use "- **value** meaning": {line[:50]!r}')
+            cells.append(f'<div><b>{inline(m.group(1))}</b><span>{inline(m.group(2))}</span></div>')
+        return '<div class="nums">' + ''.join(cells) + '</div>'
+    if kind == 'mcq':
+        cur = None
+        for raw in body.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            tag, rest = line[0], line[1:].strip()
+            if tag == '?':
+                cur = {'q': rest, 'o': [], 'a': None, 'w': ''}
+                ctx.mcq.append(cur)
+            elif cur is None:
+                raise BuildError(f'mcq: option before a "?" stem: {line[:50]!r}')
+            elif tag in '-+':
+                if tag == '+':
+                    if cur['a'] is not None:
+                        raise BuildError(f'mcq: two right answers in {cur["q"][:50]!r}')
+                    cur['a'] = len(cur['o'])
+                cur['o'].append(rest)
+            elif tag == '=':
+                cur['w'] = rest
+            else:
+                raise BuildError(f'mcq: unknown line {line[:50]!r}')
+        for q in ctx.mcq:
+            if q['a'] is None or len(q['o']) < 3:
+                raise BuildError(f'mcq: needs 3+ options and one "+": {q["q"][:60]!r}')
+        return ''
+    if kind == 'viva':
+        cur = None
+        for raw in body.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith('Q:'):
+                cur = [line[2:].strip(), '']
+                ctx.viva.append(cur)
+            elif line.startswith('A:') and cur is not None:
+                cur[1] = line[2:].strip()
+            elif cur is not None and cur[1]:
+                cur[1] += ' ' + line
+            else:
+                raise BuildError(f'viva: unexpected line {line[:50]!r}')
+        for q, a in ctx.viva:
+            if not a:
+                raise BuildError(f'viva: no answer for {q[:60]!r}')
+        return ''
+    raise BuildError(f'unknown container ::: {kind}')
+
+
+def render_tab(text, ctx):
+    out, buf, lines, i = [], [], text.splitlines(), 0
+    while i < len(lines):
+        line = lines[i]
+        m = CONTAINER.match(line)
+        fig = re.match(r'^\[\[fig:([\w-]+)\]\]\s*$', line.strip())
+        if m and m.group(1):
+            kind, title = m.group(1), m.group(2)
+            body = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != ':::':
+                if CONTAINER.match(lines[i]) and CONTAINER.match(lines[i]).group(1):
+                    raise BuildError(f'container ::: {kind} is not closed before ::: {CONTAINER.match(lines[i]).group(1)}')
+                body.append(lines[i])
+                i += 1
+            if i == len(lines):
+                raise BuildError(f'container ::: {kind} {title} is not closed')
+            out.append(md('\n'.join(buf)))
+            buf = []
+            out.append(render_container(kind, title, '\n'.join(body), ctx))
+        elif fig:
+            fid = fig.group(1)
+            if fid not in ctx.info['figures']:
+                raise BuildError(f'[[fig:{fid}]] is not a figure of the earlier page (have: {", ".join(ctx.info["figures"])})')
+            out.append(md('\n'.join(buf)))
+            buf = []
+            out.append(ctx.info['figures'][fid])
+            ctx.figs_used.append(fid)
+        else:
+            buf.append(line)
+        i += 1
+    out.append(md('\n'.join(buf)))
+    return '\n'.join(x for x in out if x.strip())
+
+
+ARROW = re.compile('([↑↓])')
+
+
+def polish(panel_html, tab):
+    s = BeautifulSoup(panel_html, 'html.parser')
+    # tables: wrapper, labels for the phone layout, stack wide ones
+    for tb in s.find_all('table'):
+        prev = tb.find_previous_sibling()
+        if prev is not None and prev.name == 'p' and prev.get_text().startswith('Table:'):
+            cap = s.new_tag('caption')
+            for x in list(prev.contents):
+                cap.append(x.extract())
+            cap.contents[0].replace_with(cap.contents[0].replace('Table:', '', 1).lstrip())
+            prev.decompose()
+            tb.insert(0, cap)
+        if tb.caption is None:
+            raise BuildError('every table needs a "Table: caption" line (and a blank line) right before it: '
+                             + tb.get_text(' ', strip=True)[:60])
+        heads = [th.get_text(' ', strip=True) for th in tb.select('thead th')]
+        rows = tb.select('tbody tr')
+        longest = max((len(td.get_text(strip=True)) for tr in rows for td in tr.find_all('td')), default=0)
+        # a table that cannot fit a 320 px phone (its longest words cannot wrap) is stacked as cards
+        cols = [[c.get_text(' ', strip=True) for c in tr.find_all(['td', 'th'])] for tr in tb.find_all('tr')]
+        widest = [max((len(w) for row in cols if k < len(row) for w in row[k].split()), default=0)
+                  for k in range(len(heads))]
+        min_px = sum(w * 8.5 + 18 for w in widest)
+        if len(heads) >= 3 and (longest > 40 or min_px > 290):
+            tb['class'] = tb.get('class', []) + ['st']
+        for tr in rows:
+            for k, td in enumerate(tr.find_all('td')):
+                if k < len(heads):
+                    td['data-label'] = heads[k]
+        for cell in tb.find_all(['td', 'th']):
+            if cell.get('style'):
+                del cell['style']
+        if not (tb.parent and tb.parent.name == 'div' and 'tw' in tb.parent.get('class', [])):
+            tb.wrap(s.new_tag('div', attrs={'class': 'tw'}))
+    # numbered h3 in Learn / Answer (not inside short notes, cases or figures)
+    if tab in ('learn', 'answer'):
+        n = 0
+        for h in s.find_all('h3'):
+            if h.find_parent(class_=['sn', 'case', 'atlas']):
+                continue
+            if h.find_previous('h2') is not None and h.find_previous('h2').get_text(strip=True).lower().startswith('short notes'):
+                continue
+            n += 1
+            no = s.new_tag('span', attrs={'class': 'no'})
+            no.string = str(n)
+            h.insert(0, no)
+    for dl in s.find_all('dl'):
+        if not dl.find_parent('figure'):
+            dl['class'] = dl.get('class', []) + ['defs']
+            pairs = []
+            dts = dl.find_all('dt', recursive=False)
+            for dt in dts:
+                dd = dt.find_next_sibling('dd')
+                pairs.append((dt.extract(), dd.extract() if dd else None))
+            for dt, dd in pairs:
+                div = s.new_tag('div')
+                div.append(dt)
+                if dd:
+                    div.append(dd)
+                dl.append(div)
+    # colour arrows (outside figures)
+    for node in list(s.find_all(string=ARROW)):
+        if node.find_parent(['figure', 'script', 'style', 'svg']) or node.parent.get('class') in (['up'], ['down']):
+            continue
+        parts = ARROW.split(str(node))
+        new = []
+        for p in parts:
+            if p == '↑' or p == '↓':
+                sp = s.new_tag('span', attrs={'class': 'up' if p == '↑' else 'down'})
+                sp.string = p
+                new.append(sp)
+            elif p:
+                new.append(NavigableString(p))
+        for x in new:
+            node.insert_before(x)
+        node.extract()
+    return str(s)
+
+
+# --------------------------------------------------------------------------- page assembly
+def lede(info):
+    ranks = [r['rank'] for o in info['objectives'] for r in o['ranks']]
+    pri = next((r for r in ('MK', 'DK', 'NK') if r in ranks), None)
+    fmt = info['weight']['span'].split('eligible:')[-1].strip()
+    fmt = fmt.replace(' and ', ' + ')
+    bits = [f'<span><em>Topic</em>{html.escape(info["display"])}</span>']
+    if pri:
+        bits.append(f'<span><em>Priority</em>{RANK_NAME[pri]}</span>')
+    bits.append(f'<span><em>Asked as</em>{html.escape(fmt)}</span>')
+    bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} shared · Topics {html.escape(info["weight"]["group"])}</span>')
+    return ''.join(bits)
+
+
+def syllabus_box(info):
+    w = info['weight']
+    items = ''.join(
+        '<li>' + ' '.join(
+            f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
+            for r in o['ranks']) +
+        f'<span>{html.escape(o["text"])}</span></li>' for o in info['objectives'])
+    ul = f'<ul>{items}</ul>' if items else '<p class="small" style="margin:0">Covered within the shared topic; no separate objective row in the syllabus table.</p>'
+    return (f'<div class="syl" id="syllabus"><span class="k">In the syllabus</span>{ul}'
+            f'<p class="marks-line" data-mark-group="{w["group"]}" data-shared-marks="{w["marks"]}">'
+            f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
+            f'<p class="meta">{html.escape(info["meta"])}</p></div>')
+
+
+def jumps(info):
+    links = []
+    for fid, fhtml in info['figures'].items():
+        f = BeautifulSoup(fhtml, 'html.parser').figure
+        cap = f.figcaption
+        label = cap.select_one('strong') or cap
+        name = label.get_text(' ', strip=True)
+        if cap.select_one('.atlas-label') and label is cap:
+            name = name.replace(cap.select_one('.atlas-label').get_text(' ', strip=True), '', 1).strip()
+        links.append(f'<a href="#{fid}">{html.escape(name)}</a>')
+    return ('<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span>'
+            + ''.join(links) + '</nav>') if links else ''
+
+
+def practice_extras(ctx):
+    viva = ''.join(
+        f'<details class="viva"><summary><span class="n">{i}</span>{inline(q)}</summary><div class="a">{inline(a)}</div></details>'
+        for i, (q, a) in enumerate(ctx.viva, 1))
+    printlist = ''.join(
+        '<li>' + html.escape(q['q']) + ' ' + '   '.join(f'{chr(65 + k)}) {html.escape(o)}' for k, o in enumerate(q['o']))
+        + f'  — Answer {chr(65 + q["a"])}. {html.escape(q["w"])}</li>' for q in ctx.mcq)
+    quiz = (f'<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of {len(ctx.mcq)}</span>'
+            '<span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div>'
+            '<div class="qnav" id="qnav"><button class="btn" type="button" id="qprev">Back</button>'
+            '<button class="btn pri" type="button" id="qnext">Skip</button></div>'
+            '<div class="result" id="qresult" hidden></div><div class="review" id="qreview" hidden></div></div>'
+            f'<ol class="printlist" id="printlist">{printlist}</ol>')
+    vivablock = ('<hr><div class="vhead"><h2 style="margin:0">Viva</h2>'
+                 '<button class="btn link" type="button" id="vivaToggle">Show all answers</button></div>'
+                 '<p class="small">Say the answer aloud before you open it.</p>'
+                 f'<div id="vivalist">{viva}</div>')
+    return quiz, vivablock
+
+
+def build_page(subject, info, src_text, chapters, idx):
+    ctx = Ctx(info)
+    tabs = split_tabs(src_text)
+    panels = []
+    for n, (tid, tname) in enumerate(TABS):
+        body = render_tab(tabs[tid], ctx)
+        if tid == 'practice':
+            quiz, vivablock = practice_extras(ctx)
+            body = quiz + '\n' + body + '\n' + vivablock
+        body = polish(body, tid)
+        if tid == 'learn':
+            body = syllabus_box(info) + '\n' + jumps(info) + '\n' + body
+        if n + 1 < len(TABS):
+            nxt = TABS[n + 1][0]
+            body += (f'\n<div class="next"><button type="button" data-go="{nxt}"><small>Next</small>'
+                     f'{NEXT_LABEL[nxt]} →</button></div>')
+        hidden = '' if n == 0 else ' hidden'
+        panels.append(f'<section class="panel" id="panel-{tid}" role="tabpanel" aria-labelledby="t-{tid}"{hidden}>\n{body}\n</section>')
+    # checks
+    ids = set(re.findall(r'\sid="([^"]+)"', '\n'.join(panels)))
+    lost = [u for u in info['units'] if u not in ids]
+    if lost:
+        raise BuildError('keep the old section ids so links still work; add {#id} to a heading for: ' + ', '.join(lost))
+    unused = [f for f in info['figures'] if f not in ctx.figs_used]
+    dup = sorted({f for f in ctx.figs_used if ctx.figs_used.count(f) > 1})
+    if unused:
+        raise BuildError('figures from the earlier page not placed: ' + ', '.join(f'[[fig:{f}]]' for f in unused))
+    if dup:
+        raise BuildError('figures placed twice: ' + ', '.join(dup))
+    if len(ctx.mcq) < MIN['mcq'] or len(ctx.viva) < MIN['viva'] or ctx.cases < MIN['case']:
+        raise BuildError(f'needs at least {MIN["mcq"]} MCQs, {MIN["viva"]} viva and {MIN["case"]} cases '
+                         f'(has {len(ctx.mcq)}, {len(ctx.viva)}, {ctx.cases})')
+
+    tabs_html = '\n'.join(
+        f'  <button role="tab" id="t-{tid}" aria-controls="panel-{tid}" aria-selected="{"true" if n == 0 else "false"}"'
+        f'{"" if n == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{tname}</button>'
+        for n, (tid, tname) in enumerate(TABS))
+    me = chapters[idx]
+    pager = []
+    if idx > 0:
+        p = chapters[idx - 1]
+        pager.append(f'<a rel="prev" href="{rel(me["out"], p["out"])}"><small>← Previous · {html.escape(p["display"])}</small>{html.escape(p["title"])}</a>')
+    if idx + 1 < len(chapters):
+        q = chapters[idx + 1]
+        pager.append(f'<a rel="next" href="{rel(me["out"], q["out"])}"><small>Next · {html.escape(q["display"])} →</small>{html.escape(q["title"])}</a>')
+    pager_html = '<nav class="pager" aria-label="Previous and next chapters">' + ''.join(pager) + '</nav>'
+    terms = {}
+    for c in chapters:
+        terms.setdefault(c['term'], []).append(c)
+    groups = []
+    for term, cs in terms.items():
+        lis = ''.join(
+            f'<li><a class="chapter-entry" href="{rel(me["out"], c["out"])}"{" aria-current=" + chr(34) + "page" + chr(34) if c is me else ""}>'
+            f'<span class="c">{html.escape(c["display"])}</span>{html.escape(c["title"])}</a></li>' for c in cs)
+        groups.append(f'<div class="term"><h4>{TERM_NAME[term]}</h4><ol>{lis}</ol></div>')
+    topics = (f'<details class="topics" id="term-map"><summary>All {len(chapters)} topics</summary>' + ''.join(groups) + '</details>')
+
+    conf = SUBJECTS[subject]
+    title = info['title']
+    h1 = html.escape(title)
+    page = TEMPLATE.read_text(encoding='utf-8')
+    mcq_json = json.dumps(ctx.mcq, ensure_ascii=False).replace('</', '<\\/')
+    rep = {
+        '@@TITLE@@': html.escape(title), '@@CODE@@': html.escape(info['display']), '@@SUBJECT@@': conf['name'],
+        '@@PAPER@@': conf['paper'], '@@TERMNAME@@': TERM_NAME[info['term']], '@@H1@@': h1, '@@LEDE@@': lede(info),
+        '@@TABS@@': tabs_html, '@@CHAPTER@@': info['chapter'], '@@TOPIC@@': info['topic'], '@@TERM@@': info['term'],
+        '@@PANELS@@': '\n\n'.join(panels), '@@PAGER@@': pager_html, '@@TOPICS@@': topics,
+        '@@MCQ@@': mcq_json,
+    }
+    for k, v in rep.items():
+        page = page.replace(k, v)
+    if '@@' in page:
+        raise BuildError('unfilled placeholder: ' + re.search(r'@@\w+@@', page).group(0))
+    return page
+
+
+def rel(a, b):
+    import os
+    return os.path.relpath(b, a.parent).replace(os.sep, '/')
+
+
+def chapters_of(subject):
+    legacy_root = ROOT / 'Archive' / f'{subject}-old'
+    pages = sorted(legacy_root.glob('term-*/*.html'))
+    if not pages:
+        raise BuildError(f'no earlier pages in {legacy_root}')
+    chapters = []
+    for p in pages:
+        info = legacy_info(p)
+        out = ROOT / 'Pages' / subject / p.parent.name / p.name
+        src = ROOT / 'Notes' / subject / p.parent.name / (p.stem + '.md')
+        chapters.append({**info, 'legacy': p, 'out': out, 'src': src})
+    key = lambda c: (int(c['term']), int(re.match(r'\d+', c['chapter']).group(0)), c['chapter'])
+    chapters.sort(key=key)
+    return chapters
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] not in SUBJECTS:
+        print(__doc__)
+        return 2
+    subject, check = argv[1], '--check' in argv
+    chapters = chapters_of(subject)
+    built, kept, stale, errors = 0, 0, [], []
+    for i, c in enumerate(chapters):
+        try:
+            if c['src'].exists():
+                page = build_page(subject, c, c['src'].read_text(encoding='utf-8'), chapters, i)
+                built += 1
+            else:
+                page = c['legacy'].read_text(encoding='utf-8')
+                kept += 1
+        except BuildError as e:
+            errors.append(f'{c["src"].relative_to(ROOT)}: {e}')
+            continue
+        if check:
+            if not c['out'].exists() or c['out'].read_text(encoding='utf-8') != page:
+                stale.append(str(c['out'].relative_to(ROOT)))
+        else:
+            c['out'].parent.mkdir(parents=True, exist_ok=True)
+            if not c['out'].exists() or c['out'].read_text(encoding='utf-8') != page:
+                c['out'].write_text(page, encoding='utf-8')
+    for e in errors:
+        print('ERROR', e)
+    if check and stale:
+        print('out of date (run build.py):', *stale, sep='\n  ')
+    print(f'{subject}: {built} exam-format pages, {kept} earlier pages kept, {len(errors)} errors')
+    return 1 if errors or (check and stale) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

@@ -1,376 +1,725 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Antimicrobial resistance and stewardship — II BUMS, UNIUG-IA, Paper I, Term III. An English pharmacology lesson with a worked case and answered questions.">
-  <title>34B · Antimicrobial resistance and stewardship | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-      table caption { text-align:left; font-weight:650; padding:0 0 .5rem; }
-    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
-    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
-    .rail .topics a { padding-block:.28rem; }
-    th,td { overflow-wrap:anywhere; }
-    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto .4rem; height:auto; }
-    .map-group li { align-items:baseline; }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
-    @media print { .answer-link { display:none; } caption,figcaption { break-after:avoid; } }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Antimicrobial resistance and stewardship · 34B · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) " "; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:.35em; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pharmacology · Ilmul Advia</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav class="topics" aria-label="Sections in this chapter"><p class="nav-label">In this chapter</p>
-        <a href="#resistance">Recognise broad mechanisms without confusing them with treatment failure</a>
-        <a class="map-link" href="../term-1/22-foundations.html#term-map">Study map &amp; marks →</a></nav>
-        <nav aria-label="Modern pharmacology chapters"><p class="nav-label">Paper I · All chapters</p>
-        <details class="group"><summary>Term I<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-1/22-foundations.html"><span class="key">22</span>What is pharmacology?</a>
-        <a href="../term-1/23-pharmacokinetics.html"><span class="key">23</span>Pharmacokinetics: follow the drug</a>
-        <a href="../term-1/24-pharmacodynamics.html"><span class="key">24</span>Pharmacodynamics: from target to response</a>
-        <a href="../term-1/25-important-concepts.html"><span class="key">25</span>Ten ideas that guide the use of medicines</a>
-        <a href="../term-1/26a-sympathomimetics.html"><span class="key">26A</span>Sympathomimetics</a>
-        <a href="../term-1/26b-parasympathomimetics.html"><span class="key">26B</span>Parasympathomimetics</a>
-        <a href="../term-1/26c-sympatholytics.html"><span class="key">26C</span>Sympatholytics</a>
-        <a href="../term-1/26d-parasympatholytics.html"><span class="key">26D</span>Parasympatholytics</a>
-        <a href="../term-1/27-local-anaesthetics.html"><span class="key">27</span>Local anaesthetics</a>
-        <a href="../term-1/28a-opioid-analgesics.html"><span class="key">28A</span>Opioid analgesics</a>
-        <a href="../term-1/28b-sedatives-hypnotics.html"><span class="key">28B</span>Sedatives and hypnotics</a>
-        </details>
-        <details class="group"><summary>Term II<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-2/29a-antihypertensives.html"><span class="key">29A</span>Antihypertensives, including diuretics</a>
-        <a href="../term-2/29b-antianginals.html"><span class="key">29B</span>Anti-anginal drugs</a>
-        <a href="../term-2/29c-diabetes-medicines.html"><span class="key">29C</span>Insulin and oral glucose-lowering drugs</a>
-        <a href="../term-2/29d-hormonal-contraceptives.html"><span class="key">29D</span>Hormonal contraceptives</a>
-        <a href="../term-2/29e-androgens.html"><span class="key">29E</span>Androgens used as medicines</a>
-        <a href="../term-2/29f-corticosteroids.html"><span class="key">29F</span>Corticosteroids: replacement and suppression</a>
-        <a href="../term-2/29g-thyroid-drugs.html"><span class="key">29G</span>Thyroid hormones and antithyroid drugs</a>
-        <a href="../term-2/29h-uterine-drugs.html"><span class="key">29H</span>Uterine stimulants and relaxants</a>
-        </details>
-        <details class="group" open><summary>Term III<span class="arr" aria-hidden="true"></span></summary>
-        <a href="30a-blood-products.html"><span class="key">30A</span>Blood products: replace the missing function</a>
-        <a href="30b-haematinics.html"><span class="key">30B</span>Haematinics: iron, folate and vitamin B₁₂</a>
-        <a href="30c-intravenous-fluids.html"><span class="key">30C</span>Intravenous fluids</a>
-        <a href="30d-plasma-expanders.html"><span class="key">30D</span>Plasma expanders: volume without oxygen carriage</a>
-        <a href="31a-antacids.html"><span class="key">31A</span>Antacids and the acid they neutralise</a>
-        <a href="31b-antiemetics.html"><span class="key">31B</span>Antiemetics: identify the incoming signal</a>
-        <a href="31c-bowel-drugs.html"><span class="key">31C</span>Drugs for diarrhoea and constipation</a>
-        <a href="32a-anti-inflammatory-drugs.html"><span class="key">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a>
-        <a href="32b-antihistamines.html"><span class="key">32B</span>Antihistamines: the receptor and the route to the brain</a>
-        <a href="33-respiratory-drugs.html"><span class="key">33</span>Cough, COPD and bronchial asthma</a>
-        <a href="34a-antimicrobial-principles.html"><span class="key">34A</span>Principles of antimicrobial therapy</a>
-        <a href="#notes" aria-current="page"><span class="key">34B</span>Antimicrobial resistance and stewardship</a>
-        <a href="34c-beta-lactams.html"><span class="key">34C</span>Beta-lactams: penicillins and cephalosporins</a>
-        <a href="34d-fluoroquinolones.html"><span class="key">34D</span>Fluoroquinolones</a>
-        <a href="34e-aminoglycosides.html"><span class="key">34E</span>Aminoglycosides</a>
-        <a href="34f-antitubercular-drugs.html"><span class="key">34F</span>Antitubercular drugs</a>
-        <a href="34g-antifungal-drugs.html"><span class="key">34G</span>Antifungal drugs</a>
-        <a href="34h-antimalarial-drugs.html"><span class="key">34H</span>Antimalarial drugs: match the life stage</a>
-        <a href="34i-antiprotozoal-drugs.html"><span class="key">34I</span>Antiprotozoal drugs beyond malaria</a>
-        <a href="34j-anthelmintics.html"><span class="key">34J</span>Anthelmintics: drugs for parasitic worms</a>
-        <a href="34k-antiviral-drugs.html"><span class="key">34K</span>Antiviral drugs: target a viral step</a>
-        </details>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="34b" data-topic="34" data-term="3">
-    <header class="intro">
-    <p class="eyebrow">Modern pharmacology &nbsp;/&nbsp; 34B</p><h1>Antimicrobial resistance and stewardship</h1>
-    <p class="lead">The patient does not “become resistant” to an antibiotic in the usual microbiological sense. Resistance is a property of the infecting organism relative to a particular drug and exposure; symptoms that persist can have many other explanations.</p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 31 of 40</p>
-    <p class="weight" data-mark-group="34" data-shared-marks="6"><strong>6 marks shared</strong><span>Across Topic 34 A–K in the full paper · Topic 34 eligible: MCQ and SAQ</span></p>
-    <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked example</a><a href="#recall">Test yourself</a></nav></header>
-    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><abbr class="rank mk" data-row="34.2" title="Must know">MK</abbr><a href="#resistance">Outline resistance mechanisms and their public-health impact</a></li>
-    </ul></details>
-    <section class="unit" id="resistance" aria-labelledby="h-resistance"><p class="flag"><abbr class="rank mk" data-row="34.2" title="Must know">MK</abbr> Must know</p>
-    <h2 id="h-resistance">Recognise broad mechanisms without confusing them with treatment failure</h2>
-    <p><strong>Intrinsic resistance</strong> follows from normal features of a species, such as absence of the target. <strong>Acquired resistance</strong> means organisms previously expected to be susceptible now have features that reduce the drug's effectiveness. Variation can arise or be inherited, and resistance determinants can be shared among bacteria. Antimicrobial exposure can favour already less-susceptible populations; it does not teach the patient's body to destroy the drug. Resistance in one person and the frequency of resistance in a community are related but different measurements.</p>
-    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-    <figcaption id="visual-title"><span class="atlas-label">Reasoning map</span><strong>Where did drug action fail?</strong></figcaption>
-    <div class="atlas-body"><strong class="map-root">Four points where activity can be lost</strong><ul class="branches">
-    <li><strong>Drug inactivated</strong><span>A bacterial enzyme may destroy or modify a drug before it acts. β-lactamase-mediated loss of activity is a familiar example; not every inhibitor restores activity against every isolate.</span></li>
-    <li><strong>Target changed or absent</strong><span>The drug binds poorly or lacks a relevant target. A cell-wall drug cannot act on an organism without the target wall structure.</span></li>
-    <li><strong>Insufficient access</strong><span>Reduced entry or increased export can lower concentration at the target even when the drug is present outside the organism.</span></li>
-    <li><strong>Pathway bypassed</strong><span>An alternative metabolic route or replacement function can reduce dependence on a step inhibited by a drug.</span></li>
-    </ul></div>
-    <p class="atlas-note">These are explanations for a susceptibility finding, not instructions for testing a patient by trial and error. More than one mechanism may contribute to a clinical report.</p></figure>
-    <p>A <strong>susceptibility report</strong> is interpreted using standard categories and breakpoints specific to drug and organism; the meaning of an intermediate or increased-exposure category depends on the laboratory standard. It does not license arbitrary escalation. <strong>Cross-resistance</strong> is reduced susceptibility to more than one drug because of a shared mechanism; it is not the same as <strong>cross-allergy</strong>, which is a host immune issue. A population antibiogram summarises local patterns and can support empirical choices; it does not replace an individual isolate's result or establish that the isolate causes illness.</p>
-    <h3>Consequences for the patient and the community</h3>
-    <p>Delayed effective treatment can prolong illness, increase mortality, hospital stay, costs and reliance on more toxic or less accessible alternatives. Procedures such as surgery, chemotherapy and transplantation depend on reliable prevention and treatment of infections. Resistance can affect people who have never taken that antibiotic. Stewardship therefore combines timely effective care with avoiding unnecessary exposure, not restricting indicated treatment until a patient deteriorates.</p>
-    <p>Prevention includes vaccination where available, clean water, hand hygiene, infection-control measures, appropriate diagnostic sampling and review of local prescribing. Use a justified indication and an evidence-based regimen; review culture and clinical progress, narrow or stop when justified, and do not save, share or self-start leftovers. Treatment failure can instead reflect non-adherence, poor absorption, inadequate penetration, an undrained focus, non-infectious disease or an impaired host response. No single symptom distinguishes these from resistance.</p>
-    </section>
-    <section class="case-study" id="worked-case" aria-labelledby="case-title">
-    <p class="case-label">Worked example</p><h2 id="case-title">A treatment that should work on paper</h2><p class="case-stem">A patient has a recurrent infection after treatment interrupted by vomiting. Another patient's organism is formally reported resistant to the initial drug. Do these histories establish the same mechanism?</p>
-    <ol class="case-reasoning">
-    <li><strong>Separate delivery from susceptibility.</strong> Vomiting may have reduced oral exposure; recurrence alone does not establish a change in the organism. The susceptibility report gives different evidence about expected activity.</li>
-    <li><strong>Review cause and consequence.</strong> Both cases need clinical reassessment, including site and source control. Labelling all recurrence “resistance” can lead to unnecessarily broad and harmful treatment and hide a correctable delivery problem.</li>
-    </ol></section>
-    <section class="revision" id="recall"><p class="flag">Revision</p><h2>Check your recall</h2><p>Try the question before opening the explanation.</p>
-    <details class="quiz"><summary><span class="qtype">Q1</span><span>How does intrinsic lack of a target differ from a new resistance pattern in a formerly susceptible species?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>An intrinsically absent target makes the drug inappropriate from the outset for that organism. An acquired pattern changes the expected activity within a population where susceptibility once could be expected.</p><p class="answer-link"><a href="#resistance">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q2</span><span>Why report a local resistance pattern if every patient is different?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>It helps estimate the probability of adequate initial coverage while the cause is uncertain and guides public-health measures. Once individual evidence and clinical context are available, they can change the choice.</p><p class="answer-link"><a href="#resistance">Revisit the explanation</a></p></div></details>
-    </section>
-    <footer class="reader-footer"><p class="top-link"><a href="../term-1/22-foundations.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
-    <nav class="pager" aria-label="Previous and next chapters">
-    <a href="34a-antimicrobial-principles.html" rel="prev"><small>← Previous · 34A</small>Principles of antimicrobial therapy</a>
-    <a href="34c-beta-lactams.html" rel="next"><small>Next → · 34C</small>Beta-lactams: penicillins and cephalosporins</a>
-    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pharmacology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Antimicrobial resistance and stewardship</h1>
+  <p class="lede"><span><em>Topic</em>34B</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + SAQ</span><span><em>Marks</em>6 shared · Topics 34</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="34b" data-topic="34" data-term="3">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="34.2" title="Must know">MK</abbr><span>Outline resistance mechanisms and their public-health impact</span></li></ul><p class="marks-line" data-mark-group="34" data-shared-marks="6"><strong>6 marks shared</strong> · <span>Across Topic 34 A–K in the full paper · Topic 34 eligible: MCQ and SAQ</span></p><p class="meta">II BUMS · UNIUG-IA · Paper I · Term III · Chapter 31 of 40</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Where did drug action fail?</a></nav>
+<h2>Understand it first</h2>
+<p>The <strong>patient</strong> does not become resistant to an antibiotic; the <mark>organism does</mark>. Resistance is a property of a microbe against a particular drug at a particular concentration. When symptoms persist, resistance is only one possible reason; vomiting the tablets, undrained pus or a wrong diagnosis are others.</p>
+<h3 id="resistance"><span class="no">1</span>Mechanisms, and how they differ from treatment failure</h3>
+<ul>
+<li><strong>Intrinsic (natural) resistance:</strong> built into the species, e.g., no target (mycoplasma has no cell wall → β-lactams useless), impermeable outer membrane (Gram-negatives to vancomycin), anaerobes to aminoglycosides (need oxygen for uptake).</li>
+<li><strong>Acquired resistance:</strong> an organism that used to be susceptible changes, by <strong>mutation</strong> or by <strong>gene transfer</strong>.</li>
+</ul>
+
+<div class="tw"><table class="st"><caption>How resistance genes spread</caption>
+<thead>
+<tr>
+<th>Method</th>
+<th>What happens</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Method">Mutation</td>
+<td data-label="What happens">Random change in a chromosomal gene, selected by drug exposure</td>
+<td data-label="Example">Rifampicin, isoniazid resistance in TB; fluoroquinolone resistance</td>
+</tr>
+<tr>
+<td data-label="Method">Conjugation</td>
+<td data-label="What happens">Plasmid (R factor) passed through a sex pilus between bacteria, even across species</td>
+<td data-label="Example">Multidrug resistance in Gram-negative gut bacteria</td>
+</tr>
+<tr>
+<td data-label="Method">Transduction</td>
+<td data-label="What happens">Gene carried by a bacteriophage</td>
+<td data-label="Example">Penicillinase in staphylococci</td>
+</tr>
+<tr>
+<td data-label="Method">Transformation</td>
+<td data-label="What happens">Free DNA taken up from the environment</td>
+<td data-label="Example">Penicillin resistance in pneumococci</td>
+</tr>
+<tr>
+<td data-label="Method">Transposons ("jumping genes")</td>
+<td data-label="What happens">Genes move between plasmid and chromosome</td>
+<td data-label="Example">Spread of β-lactamase genes</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="tw"><table><caption>Biochemical mechanisms of resistance</caption>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mechanism">Drug-destroying enzymes</td>
+<td data-label="Example"><strong>β-lactamases</strong> (penicillinase, ESBL, carbapenemases like NDM-1) destroy β-lactams; acetylating/phosphorylating enzymes inactivate aminoglycosides; chloramphenicol acetyltransferase</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Altered target</td>
+<td data-label="Example">Altered PBP2a in <strong>MRSA</strong>; altered DNA gyrase (fluoroquinolones); altered ribosome (macrolides); altered peptidoglycan end D-Ala-D-Lac (vancomycin-resistant enterococci)</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Reduced entry</td>
+<td data-label="Example">Loss of porins in Gram-negatives (carbapenems, aminoglycosides)</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Efflux pumps</td>
+<td data-label="Example">Pump out tetracyclines, macrolides, fluoroquinolones</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Alternative pathway</td>
+<td data-label="Example">Bacteria use preformed folate or make altered dihydropteroate synthase (sulfonamides) or DHFR (trimethoprim)</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Biofilm</td>
+<td data-label="Example">Bacteria in a slime layer on catheters and implants are protected</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Cross-resistance:</strong> resistance to several drugs sharing a mechanism (e.g., one tetracycline → all tetracyclines). Different from cross-allergy.</li>
+<li><strong>Selection pressure:</strong> antibiotics kill susceptible organisms and leave resistant ones to multiply, in the patient and in the community.</li>
+</ul>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Reasoning map</span><strong>Where did drug action fail?</strong></figcaption>
+<div class="atlas-body"><strong class="map-root">Four points where activity can be lost</strong><ul class="branches">
+<li><strong>Drug inactivated</strong><span>A bacterial enzyme may destroy or modify a drug before it acts. β-lactamase-mediated loss of activity is a familiar example; not every inhibitor restores activity against every isolate.</span></li>
+<li><strong>Target changed or absent</strong><span>The drug binds poorly or lacks a relevant target. A cell-wall drug cannot act on an organism without the target wall structure.</span></li>
+<li><strong>Insufficient access</strong><span>Reduced entry or increased export can lower concentration at the target even when the drug is present outside the organism.</span></li>
+<li><strong>Pathway bypassed</strong><span>An alternative metabolic route or replacement function can reduce dependence on a step inhibited by a drug.</span></li>
+</ul></div>
+<p class="atlas-note">These are explanations for a susceptibility finding, not instructions for testing a patient by trial and error. More than one mechanism may contribute to a clinical report.</p></figure>
+<h3><span class="no">2</span>Causes of rising resistance</h3>
+<ul>
+<li>Antibiotics for viral infections; wrong drug, low dose, short or broken courses.</li>
+<li>Over-the-counter sale without prescription; self-medication; leftover antibiotics shared.</li>
+<li>Broad-spectrum drugs when narrow would do; long hospital stays, ICUs.</li>
+<li>Poor infection control, sanitation and hand hygiene.</li>
+<li>Antibiotic use in animals and poultry for growth.</li>
+<li>Lack of diagnostics and of culture-guided therapy.</li>
+</ul>
+<h3><span class="no">3</span>Consequences for patients and community</h3>
+<p>Longer illness, more deaths, longer hospital stay, higher costs, reliance on more toxic or expensive drugs (colistin), and danger to surgery, cancer chemotherapy and transplants. Resistance can affect people who never took that antibiotic. <strong>Important resistant organisms:</strong> MRSA, VRE, ESBL-producing <em>E. coli</em> and <em>Klebsiella</em>, carbapenem-resistant <em>Enterobacterales</em> (NDM-1), MDR and XDR-TB, resistant <em>Salmonella typhi</em>, chloroquine-resistant <em>P. falciparum</em>.</p>
+<h3><span class="no">4</span>Prevention: antimicrobial stewardship</h3>
+<ol>
+<li>Prescribe only when indicated; send cultures; use local antibiograms for empirical choice.</li>
+<li>Right drug, dose, route and duration; de-escalate after culture; <strong>stop</strong> when not needed.</li>
+<li>Use combinations where proven (TB, HIV, <em>H. pylori</em>).</li>
+<li>Infection control: hand hygiene, isolation, sterilisation, vaccination, clean water.</li>
+<li>Ban over-the-counter sales (India's <strong>Red Line campaign</strong>: Schedule H1 antibiotics marked with a red vertical line), and growth promoters in animals.</li>
+<li>India's <strong>National Action Plan on AMR (2017)</strong>, WHO AWaRe classification (Access, Watch, Reserve antibiotics).</li>
+<li>Educate patients: complete prescribed course, do not save, share or self-start leftovers.</li>
+</ol>
+<div class="note warn"><span class="k">Recurrence is not proof of resistance</span><p>If treatment fails, check adherence, vomiting, drug interactions, dose, source control and diagnosis before escalating to a broader drug.</p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 34 is asked as MCQs and <strong>short answers</strong>.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Describe the mechanisms of antimicrobial resistance and the measures to prevent it.</p><ul aria-label="Suggested mark split" class="marks"><li>Types &amp; transfer <b>1.5</b></li><li>Biochemical mechanisms <b>2</b></li><li>Prevention <b>1.5</b></li></ul></div>
+<h3><span class="no">1</span>Types</h3>
+<p>Natural (intrinsic) and acquired (mutation; gene transfer by conjugation, transduction, transformation, transposons).</p>
+<h3><span class="no">2</span>Biochemical mechanisms</h3>
+<ol>
+<li>Inactivating enzymes (β-lactamases, aminoglycoside-modifying enzymes).</li>
+<li>Altered target (MRSA PBP2a, gyrase mutations, ribosomal methylation).</li>
+<li>Reduced permeability (porin loss).</li>
+<li>Efflux pumps (tetracyclines, fluoroquinolones).</li>
+<li>Alternative metabolic pathway (sulfonamides, trimethoprim).</li>
+<li>Biofilm formation.</li>
+</ol>
+<h3><span class="no">3</span>Prevention</h3>
+<p>Rational prescribing, culture-guided therapy, correct dose and duration, combination where indicated, infection control, no OTC sale (Red Line), surveillance, stewardship programmes, vaccination, public education.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Write a note on β-lactamases and β-lactamase inhibitors.</p><ul aria-label="Suggested mark split" class="marks"><li>β-lactamases <b>2.5</b></li><li>Inhibitors <b>2.5</b></li></ul></div>
+<ul>
+<li><strong>β-lactamases</strong> hydrolyse the β-lactam ring. Penicillinases (staphylococci); ESBLs (destroy third-generation cephalosporins); AmpC; carbapenemases (KPC, NDM-1).</li>
+<li><strong>Inhibitors:</strong> clavulanic acid, sulbactam, tazobactam (suicide inhibitors, bind irreversibly), avibactam, relebactam (newer, some carbapenemases).</li>
+<li><strong>Combinations:</strong> amoxicillin–clavulanate, ampicillin–sulbactam, piperacillin–tazobactam, ceftazidime–avibactam.</li>
+<li>They protect the partner drug only from certain enzymes; they do <strong>not</strong> overcome altered targets (MRSA) or porin loss.</li>
+</ul>
+<h2>Short notes</h2>
+<div class="sn"><h3>MRSA</h3><ul>
+<li>Methicillin-resistant Staphylococcus aureus.</li>
+<li>mecA gene makes PBP2a with low affinity for all usual β-lactams.</li>
+<li>Resistant to cloxacillin, cephalosporins (except ceftaroline), carbapenems.</li>
+<li>Treatment: vancomycin, linezolid, daptomycin, teicoplanin; mild cases: cotrimoxazole, doxycycline, clindamycin.</li>
+<li>Prevention: hand hygiene, isolation, decolonisation (mupirocin nasal).</li>
+</ul></div>
+<div class="sn"><h3>Antimicrobial stewardship</h3><ul>
+<li>Coordinated programme to improve antibiotic use in hospitals and community.</li>
+<li>Right indication, drug, dose, duration; de-escalation; IV-to-oral switch.</li>
+<li>Uses local antibiograms, audit and feedback, restricted Reserve antibiotics (WHO AWaRe).</li>
+<li>Reduces resistance, C. difficile infection, side effects and cost.</li>
+<li>India: National Action Plan on AMR, Red Line campaign, Kerala's KARSAP.</li>
+</ul></div>
+<div class="sn"><h3>Transferable (plasmid) resistance</h3><ul>
+<li>R plasmids carry resistance genes, often to several drugs.</li>
+<li>Passed by conjugation, even between species (gut bacteria).</li>
+<li>Spread rapidly in hospitals; cause MDR Gram-negative infections.</li>
+<li>Examples: ESBL, NDM-1 carbapenemase.</li>
+<li>Selection pressure from broad-spectrum use promotes spread.</li>
+</ul></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> Same recurrence, different reasons</h3><p>Patient A's UTI returned after he vomited most doses of oral antibiotic. Patient B's culture shows <em>E. coli</em> resistant to the first drug.</p>
+<ol class="ask">
+<li>Is the cause the same?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> In A, the problem is <mark>delivery</mark> (low drug exposure), not a change in the organism. In B, the lab shows true resistance. Both need reassessment, but labelling A "resistant" could lead to an unnecessarily broad drug.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Hospital outbreak</h3><p>In an ICU, three patients develop <em>Klebsiella</em> infections resistant to carbapenems within a month.</p>
+<ol class="ask">
+<li>Likely mechanism and response?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Carbapenemase</strong> (e.g., NDM-1), often on a plasmid that spreads between patients via hands and equipment. Respond with contact isolation, hand hygiene, environmental cleaning, surveillance, restriction of carbapenems, and treatment guided by sensitivity (e.g., ceftazidime–avibactam, colistin under expert advice).</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Leftover antibiotics</h3><p>A college student keeps leftover azithromycin and takes it whenever she has a cold.</p>
+<ol class="ask">
+<li>Why is this harmful?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Colds are viral, so there is no benefit. Repeated low, short exposure <strong>selects resistant bacteria</strong> in her body and community, causes side effects, and future infections may not respond. Advise against self-medication.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Key facts</h3>
+<div class="nums"><div><b>2017</b><span>India's National Action Plan on AMR</span></div><div><b>Red line</b><span>Prescription-only antibiotics (Schedule H1)</span></div><div><b>AWaRe</b><span>WHO: Access, Watch, Reserve</span></div><div><b>mecA → PBP2a</b><span>MRSA mechanism</span></div></div>
+<h3>Mechanisms in one table</h3>
+
+<div class="tw"><table><caption>Resistance mechanisms at a glance</caption>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Classic example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mechanism">Enzyme destruction</td>
+<td data-label="Classic example">β-lactamase, ESBL, NDM-1</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Altered target</td>
+<td data-label="Classic example">MRSA (PBP2a), VRE (D-Ala-D-Lac)</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Reduced entry</td>
+<td data-label="Classic example">Porin loss (Pseudomonas)</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Efflux</td>
+<td data-label="Classic example">Tetracyclines</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Alternative pathway</td>
+<td data-label="Classic example">Sulfonamides</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Biofilm</td>
+<td data-label="Classic example">Catheter infections</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Mutation</td>
+<td data-label="Classic example">TB drugs</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Conjugation (plasmid)</td>
+<td data-label="Classic example">MDR Gram-negatives</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Resistance mechanisms</span><p class="hook">"BEAT PAMs."</p><p>β-lactamase/Enzymes, Efflux, Altered target, Transfer (plasmids), Permeability <span class="down">↓</span>, Alternative pathway, Mutation.</p></div>
+<div class="mn"><span class="k">Gene transfer</span><p class="hook">"Conjugation = Contact; Transduction = Through a phage; Transformation = Take-up of free DNA."</p></div>
+<div class="mn"><span class="k">Who is resistant?</span><p class="hook">"Bugs become resistant, not people."</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>The most common mechanism of resistance to β-lactams: A) Production of β-lactamases   B) Efflux pumps   C) Altered ribosomes   D) Alternative folate pathway  — Answer A. Hydrolyse the β-lactam ring.</li><li>MRSA resistance is due to: A) β-lactamase only   B) Altered penicillin-binding protein (PBP2a)   C) Efflux pumps   D) Reduced porins  — Answer B. mecA gene.</li><li>Transfer of resistance by a bacteriophage is: A) Conjugation   B) Transduction   C) Transformation   D) Mutation  — Answer B. Phage carries bacterial DNA.</li><li>Plasmid-mediated multidrug resistance in Gram-negatives spreads mainly by: A) Conjugation   B) Transduction   C) Transformation   D) Mutation  — Answer A. Through sex pili.</li><li>Resistance of TB bacilli to rifampicin arises mainly by: A) Plasmid transfer   B) Chromosomal mutation   C) Transduction   D) β-lactamase  — Answer B. Prevented by multidrug therapy.</li><li>Clavulanic acid acts as: A) A broad-spectrum antibiotic   B) A β-lactamase inhibitor   C) An efflux pump blocker   D) A PBP activator  — Answer B. Suicide inhibitor.</li><li>Vancomycin resistance in enterococci is due to: A) β-lactamase   B) Changed peptidoglycan terminal D-Ala-D-Lac   C) Efflux pumps   D) Porin loss  — Answer B. Lower binding affinity.</li><li>NDM-1 is a: A) Penicillin-binding protein   B) Carbapenemase   C) Efflux pump   D) Ribosomal methylase  — Answer B. Destroys carbapenems.</li><li>India's Red Line campaign aims to: A) Stop over-the-counter sale of antibiotics   B) Promote broad-spectrum antibiotics   C) Mark expiry dates   D) Label vaccines  — Answer A. Prescription-only medicines marked with a red line.</li><li>Intrinsic resistance of Mycoplasma to penicillin is due to: A) β-lactamase   B) Absence of a cell wall   C) Efflux pumps   D) Mutation  — Answer B. No target.</li><li>Cross-resistance means: A) Allergy to related drugs   B) Resistance to several drugs sharing a mechanism   C) Resistance after mutation only   D) Resistance in two patients  — Answer B. E.g., all tetracyclines.</li><li>An important factor promoting resistance: A) Culture-guided therapy   B) Antibiotics for viral infections   C) Hand hygiene   D) Vaccination  — Answer B. Unnecessary selection pressure.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>How does intrinsic resistance differ from acquired resistance?</summary><div class="a">Intrinsic resistance is inherent in a species (no target); acquired resistance appears in a formerly susceptible organism.</div></details><details class="viva"><summary><span class="n">2</span>Why report local resistance patterns if every patient differs?</summary><div class="a">They guide empirical choice and public health until individual culture results are available.</div></details><details class="viva"><summary><span class="n">3</span>Does the patient become resistant to an antibiotic?</summary><div class="a">No, the organism does; persistent symptoms may have other causes.</div></details><details class="viva"><summary><span class="n">4</span>Name four biochemical mechanisms of resistance.</summary><div class="a">Inactivating enzymes, altered target, reduced permeability and efflux pumps.</div></details><details class="viva"><summary><span class="n">5</span>What is an ESBL?</summary><div class="a">Extended-spectrum β-lactamase that destroys penicillins and third-generation cephalosporins.</div></details><details class="viva"><summary><span class="n">6</span>Mechanism of MRSA?</summary><div class="a">mecA gene encoding PBP2a with low affinity for β-lactams.</div></details><details class="viva"><summary><span class="n">7</span>What is conjugation?</summary><div class="a">Transfer of plasmid DNA through a sex pilus between bacteria.</div></details><details class="viva"><summary><span class="n">8</span>Why does a β-lactamase inhibitor not help against MRSA?</summary><div class="a">MRSA resistance is due to altered PBPs, not just enzymes.</div></details><details class="viva"><summary><span class="n">9</span>What is antimicrobial stewardship?</summary><div class="a">A coordinated programme to optimise antibiotic choice, dose, duration and de-escalation.</div></details><details class="viva"><summary><span class="n">10</span>What is the WHO AWaRe classification?</summary><div class="a">Grouping of antibiotics into Access, Watch and Reserve to guide prudent use.</div></details><details class="viva"><summary><span class="n">11</span>How does combination therapy prevent resistance in TB?</summary><div class="a">A bacillus resistant to one drug by mutation is killed by the other drugs.</div></details><details class="viva"><summary><span class="n">12</span>Name drugs for MRSA.</summary><div class="a">Vancomycin, linezolid, teicoplanin, daptomycin; cotrimoxazole or doxycycline for mild infection.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="34a-antimicrobial-principles.html"><small>← Previous · 34A</small>Principles of antimicrobial therapy</a><a rel="next" href="34c-beta-lactams.html"><small>Next · 34C →</small>Beta-lactams: penicillins and cephalosporins</a></nav>
+<details class="topics" id="term-map"><summary>All 40 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/22-foundations.html"><span class="c">22</span>What is pharmacology?</a></li><li><a class="chapter-entry" href="../term-1/23-pharmacokinetics.html"><span class="c">23</span>Pharmacokinetics: follow the drug</a></li><li><a class="chapter-entry" href="../term-1/24-pharmacodynamics.html"><span class="c">24</span>Pharmacodynamics: from target to response</a></li><li><a class="chapter-entry" href="../term-1/25-important-concepts.html"><span class="c">25</span>Ten ideas that guide the use of medicines</a></li><li><a class="chapter-entry" href="../term-1/26a-sympathomimetics.html"><span class="c">26A</span>Sympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26b-parasympathomimetics.html"><span class="c">26B</span>Parasympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26c-sympatholytics.html"><span class="c">26C</span>Sympatholytics</a></li><li><a class="chapter-entry" href="../term-1/26d-parasympatholytics.html"><span class="c">26D</span>Parasympatholytics</a></li><li><a class="chapter-entry" href="../term-1/27-local-anaesthetics.html"><span class="c">27</span>Local anaesthetics</a></li><li><a class="chapter-entry" href="../term-1/28a-opioid-analgesics.html"><span class="c">28A</span>Opioid analgesics</a></li><li><a class="chapter-entry" href="../term-1/28b-sedatives-hypnotics.html"><span class="c">28B</span>Sedatives and hypnotics</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="../term-2/29a-antihypertensives.html"><span class="c">29A</span>Antihypertensives, including diuretics</a></li><li><a class="chapter-entry" href="../term-2/29b-antianginals.html"><span class="c">29B</span>Anti-anginal drugs</a></li><li><a class="chapter-entry" href="../term-2/29c-diabetes-medicines.html"><span class="c">29C</span>Insulin and oral glucose-lowering drugs</a></li><li><a class="chapter-entry" href="../term-2/29d-hormonal-contraceptives.html"><span class="c">29D</span>Hormonal contraceptives</a></li><li><a class="chapter-entry" href="../term-2/29e-androgens.html"><span class="c">29E</span>Androgens used as medicines</a></li><li><a class="chapter-entry" href="../term-2/29f-corticosteroids.html"><span class="c">29F</span>Corticosteroids: replacement and suppression</a></li><li><a class="chapter-entry" href="../term-2/29g-thyroid-drugs.html"><span class="c">29G</span>Thyroid hormones and antithyroid drugs</a></li><li><a class="chapter-entry" href="../term-2/29h-uterine-drugs.html"><span class="c">29H</span>Uterine stimulants and relaxants</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="30a-blood-products.html"><span class="c">30A</span>Blood products: replace the missing function</a></li><li><a class="chapter-entry" href="30b-haematinics.html"><span class="c">30B</span>Haematinics: iron, folate and vitamin B₁₂</a></li><li><a class="chapter-entry" href="30c-intravenous-fluids.html"><span class="c">30C</span>Intravenous fluids</a></li><li><a class="chapter-entry" href="30d-plasma-expanders.html"><span class="c">30D</span>Plasma expanders: volume without oxygen carriage</a></li><li><a class="chapter-entry" href="31a-antacids.html"><span class="c">31A</span>Antacids and the acid they neutralise</a></li><li><a class="chapter-entry" href="31b-antiemetics.html"><span class="c">31B</span>Antiemetics: identify the incoming signal</a></li><li><a class="chapter-entry" href="31c-bowel-drugs.html"><span class="c">31C</span>Drugs for diarrhoea and constipation</a></li><li><a class="chapter-entry" href="32a-anti-inflammatory-drugs.html"><span class="c">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a></li><li><a class="chapter-entry" href="32b-antihistamines.html"><span class="c">32B</span>Antihistamines: the receptor and the route to the brain</a></li><li><a class="chapter-entry" href="33-respiratory-drugs.html"><span class="c">33</span>Cough, COPD and bronchial asthma</a></li><li><a class="chapter-entry" href="34a-antimicrobial-principles.html"><span class="c">34A</span>Principles of antimicrobial therapy</a></li><li><a class="chapter-entry" href="34b-antimicrobial-resistance.html" aria-current="page"><span class="c">34B</span>Antimicrobial resistance and stewardship</a></li><li><a class="chapter-entry" href="34c-beta-lactams.html"><span class="c">34C</span>Beta-lactams: penicillins and cephalosporins</a></li><li><a class="chapter-entry" href="34d-fluoroquinolones.html"><span class="c">34D</span>Fluoroquinolones</a></li><li><a class="chapter-entry" href="34e-aminoglycosides.html"><span class="c">34E</span>Aminoglycosides</a></li><li><a class="chapter-entry" href="34f-antitubercular-drugs.html"><span class="c">34F</span>Antitubercular drugs</a></li><li><a class="chapter-entry" href="34g-antifungal-drugs.html"><span class="c">34G</span>Antifungal drugs</a></li><li><a class="chapter-entry" href="34h-antimalarial-drugs.html"><span class="c">34H</span>Antimalarial drugs: match the life stage</a></li><li><a class="chapter-entry" href="34i-antiprotozoal-drugs.html"><span class="c">34I</span>Antiprotozoal drugs beyond malaria</a></li><li><a class="chapter-entry" href="34j-anthelmintics.html"><span class="c">34J</span>Anthelmintics: drugs for parasitic worms</a></li><li><a class="chapter-entry" href="34k-antiviral-drugs.html"><span class="c">34K</span>Antiviral drugs: target a viral step</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 34B Antimicrobial resistance and stewardship</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "The most common mechanism of resistance to β-lactams:", "o": ["Production of β-lactamases", "Efflux pumps", "Altered ribosomes", "Alternative folate pathway"], "a": 0, "w": "Hydrolyse the β-lactam ring."}, {"q": "MRSA resistance is due to:", "o": ["β-lactamase only", "Altered penicillin-binding protein (PBP2a)", "Efflux pumps", "Reduced porins"], "a": 1, "w": "mecA gene."}, {"q": "Transfer of resistance by a bacteriophage is:", "o": ["Conjugation", "Transduction", "Transformation", "Mutation"], "a": 1, "w": "Phage carries bacterial DNA."}, {"q": "Plasmid-mediated multidrug resistance in Gram-negatives spreads mainly by:", "o": ["Conjugation", "Transduction", "Transformation", "Mutation"], "a": 0, "w": "Through sex pili."}, {"q": "Resistance of TB bacilli to rifampicin arises mainly by:", "o": ["Plasmid transfer", "Chromosomal mutation", "Transduction", "β-lactamase"], "a": 1, "w": "Prevented by multidrug therapy."}, {"q": "Clavulanic acid acts as:", "o": ["A broad-spectrum antibiotic", "A β-lactamase inhibitor", "An efflux pump blocker", "A PBP activator"], "a": 1, "w": "Suicide inhibitor."}, {"q": "Vancomycin resistance in enterococci is due to:", "o": ["β-lactamase", "Changed peptidoglycan terminal D-Ala-D-Lac", "Efflux pumps", "Porin loss"], "a": 1, "w": "Lower binding affinity."}, {"q": "NDM-1 is a:", "o": ["Penicillin-binding protein", "Carbapenemase", "Efflux pump", "Ribosomal methylase"], "a": 1, "w": "Destroys carbapenems."}, {"q": "India's Red Line campaign aims to:", "o": ["Stop over-the-counter sale of antibiotics", "Promote broad-spectrum antibiotics", "Mark expiry dates", "Label vaccines"], "a": 0, "w": "Prescription-only medicines marked with a red line."}, {"q": "Intrinsic resistance of Mycoplasma to penicillin is due to:", "o": ["β-lactamase", "Absence of a cell wall", "Efflux pumps", "Mutation"], "a": 1, "w": "No target."}, {"q": "Cross-resistance means:", "o": ["Allergy to related drugs", "Resistance to several drugs sharing a mechanism", "Resistance after mutation only", "Resistance in two patients"], "a": 1, "w": "E.g., all tetracyclines."}, {"q": "An important factor promoting resistance:", "o": ["Culture-guided therapy", "Antibiotics for viral infections", "Hand hygiene", "Vaccination"], "a": 1, "w": "Unnecessary selection pressure."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>

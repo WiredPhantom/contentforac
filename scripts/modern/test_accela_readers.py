@@ -68,12 +68,35 @@ class AccelaReaders(unittest.TestCase):
                 self.assertTrue(figure.figcaption.get_text(strip=True))
                 # The illustrated panels and the mind maps also describe the lesson in text.
                 self.assertTrue(figure.select('.sketches small, .branches li, .flow-list li, svg[role="img"] desc'))
+                if page.main.get('data-format') == 'exam':
+                    self.check_exam_practice(page)
+                    continue
                 case = page.select_one('section#worked-case')
                 self.assertTrue(case.select_one('.case-stem').get_text(strip=True))
                 self.assertGreaterEqual(len(case.select('.case-reasoning li')), 2)
                 case_titles.add(case.h2.get_text(strip=True))
                 self.assertTrue(page.select_one('#recall details .answer').get_text(strip=True))
-        self.assertEqual(len(case_titles), len(self.pages))
+        legacy = [p for p in self.pages.values() if p.main.get('data-format') != 'exam']
+        self.assertEqual(len(case_titles), len(legacy))
+
+    def check_exam_practice(self, page):
+        """Tabbed exam pages: five panels, model answers, cases with hidden answers, MCQs and viva."""
+        import json
+        tabs = [b['aria-controls'] for b in page.select('[role=tab]')]
+        self.assertEqual(tabs, ['panel-learn', 'panel-answer', 'panel-cases', 'panel-revise', 'panel-practice'])
+        self.assertTrue(all(page.find(id=t) for t in tabs))
+        self.assertTrue(page.select('#panel-answer .q-exam'))
+        cases = page.select('#panel-cases article.case')
+        self.assertGreaterEqual(len(cases), 3)
+        for case in cases:
+            self.assertTrue(case.select_one('details.reveal .ans').get_text(strip=True))
+        self.assertGreaterEqual(len(page.select('#vivalist details.viva .a')), 10)
+        mcq = json.loads(page.select_one('#mcq-data').string)
+        self.assertGreaterEqual(len(mcq), 10)
+        for q in mcq:
+            self.assertTrue(q['q'] and q['w'])
+            self.assertIn(q['a'], range(len(q['o'])))
+        self.assertEqual(len(page.select('#printlist li')), len(mcq))
 
     def test_microbiology_priorities_and_profiles(self):
         first = self.pages[MICRO / '5a-classification.html']

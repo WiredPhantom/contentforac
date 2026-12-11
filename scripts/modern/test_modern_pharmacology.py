@@ -42,6 +42,11 @@ def resolve(page, href):
     return ((page.parent / dest.path).resolve() if dest.path else page, dest.fragment)
 
 
+def is_exam(page):
+    """Pages rebuilt in the tabbed exam format (scripts/modern_exam/build.py)."""
+    return page.main.get('data-format') == 'exam'
+
+
 def ranks(node):
     return [(a['data-row'], a.get_text(strip=True)) for a in node.select('abbr.rank')]
 
@@ -84,7 +89,9 @@ class Pharmacology(unittest.TestCase):
                 topic = int(code[:2])
                 expected = (ROWS[code].split() if code in ROWS else
                             [key for key in official if key.startswith(f'{topic}.')])
-                body = [pair for flag in self.pages[path].select('.unit > .flag') for pair in ranks(flag)]
+                page = self.pages[path]
+                flags = page.select('#syllabus li') if is_exam(page) else page.select('.unit > .flag')
+                body = [pair for flag in flags for pair in ranks(flag)]
                 self.assertEqual(body, [(key, official[key]) for key in expected])
                 seen.update(body)
         self.assertEqual(seen, official)
@@ -106,10 +113,22 @@ class Pharmacology(unittest.TestCase):
         first = self.files['22']
         study_map, = self.pages[first].select('#term-map')
         self.assertEqual(len(study_map.select('a.chapter-entry')), 40)
-        expected = []
+        expected = []  # legacy pages only: units listed on the first page's map
         for code in self.order:
             path = self.files[code]
             page = self.pages[path]
+            if is_exam(page):
+                # Every exam page carries the full topic list (footer) and links to it from the header.
+                own, = page.select('#term-map')
+                self.assertEqual([resolve(path, a['href'])[0] for a in own.select('a.chapter-entry')],
+                                 [self.files[k] for k in self.order])
+                self.assertEqual(page.select_one('header a.tm')['href'], '#term-map')
+                for table in page.select('main table'):
+                    self.assertTrue(table.caption.get_text(strip=True))
+                    labels = [th.text for th in table.select('thead th')]
+                    for tr in table.select('tbody tr'):
+                        self.assertEqual([td['data-label'] for td in tr.select('td')], labels)
+                continue
             self.assertEqual(resolve(path, page.select_one('.map-link')['href']), (first, 'term-map'))
             self.assertEqual(bool(page.select('#term-map')), path == first)
             expected.extend(((path, unit['id']), ranks(unit.select_one('.flag'))) for unit in page.select('section.unit'))
@@ -118,8 +137,11 @@ class Pharmacology(unittest.TestCase):
                 labels = [th.text for th in table.select('thead th')][1:]
                 for tr in table.select('tbody tr'):
                     self.assertEqual([td['data-label'] for td in tr.select('td')], labels)
-        self.assertEqual([(resolve(first, li.a['href']), ranks(li)) for li in study_map.select('.map-group li')],
-                         expected)
+        if not is_exam(self.pages[first]):
+            listed = [(resolve(first, li.a['href']), ranks(li)) for li in study_map.select('.map-group li')]
+            # while a subject is being converted, exam-format pages are checked by their own syllabus box
+            listed = [x for x in listed if not is_exam(self.pages[x[0][0]])]
+            self.assertEqual(listed, expected)
 
 
 if __name__ == '__main__':
