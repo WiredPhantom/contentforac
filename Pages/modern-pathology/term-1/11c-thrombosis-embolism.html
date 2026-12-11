@@ -1,464 +1,804 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Thrombosis and embolism: English notes for NCISM UNIUG-MA, II BUMS, Paper II, Term I, Topic 11c.">
-  <title>11c · Thrombosis and embolism · Modern pathology | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-    /* Keep the image and its reading key together in a saved or printed chapter. */
-    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
-    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
-    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
-    .plate-frame.photo { background:#ecede8; }
-    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
-    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
-    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
-    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
-    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Thrombosis and embolism · 11c · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) "\00a0\00a0"; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    table.st caption { display:block; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pathology · Mahiyatul Amraz</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav aria-label="Modern pathology chapters">
-          <p class="nav-label">Paper II · Term I</p>
-          <details class="group">
-            <summary><span class="group-no">09</span>Cell injury &amp; adaptation<span class="arr" aria-hidden="true"></span></summary>
-            <a href="9a-cell-injury.html"><span class="key">9a</span>Cell injury</a>
-            <a href="9b-cellular-adaptation.html"><span class="key">9b</span>Cellular adaptation</a>
-          </details>
-          <details class="group">
-            <summary><span class="group-no">10</span>Inflammation &amp; repair<span class="arr" aria-hidden="true"></span></summary>
-            <a href="10a-acute-inflammation.html"><span class="key">10a</span>Acute inflammation</a>
-            <a href="10b-inflammatory-mediators.html"><span class="key">10b</span>Mediators &amp; regulation</a>
-            <a href="10c-chronic-inflammation-tb.html"><span class="key">10c</span>Chronic inflammation &amp; TB</a>
-            <a href="10d-regeneration-repair.html"><span class="key">10d</span>Regeneration &amp; repair</a>
-          </details>
-          <details class="group" open>
-            <summary><span class="group-no">11</span>Haemodynamic disorders<span class="arr" aria-hidden="true"></span></summary>
-            <a href="11a-hyperaemia-congestion.html"><span class="key">11a</span>Hyperaemia &amp; congestion</a>
-            <a href="11b-oedema.html"><span class="key">11b</span>Oedema</a>
-            <a href="#notes" aria-current="page"><span class="key">11c</span>Thrombosis &amp; embolism</a>
-            <a href="11d-shock.html"><span class="key">11d</span>Shock</a>
-          </details>
-          <details class="group">
-            <summary><span class="group-no">12</span>Immune disorders<span class="arr" aria-hidden="true"></span></summary>
-            <a href="12a-hypersensitivity.html"><span class="key">12a</span>Hypersensitivity</a>
-            <a href="12b-autoimmunity.html"><span class="key">12b</span>Autoimmune diseases</a>
-            <a href="12c-immunodeficiency.html"><span class="key">12c</span>Immunodeficiency</a>
-          </details>
-          <details class="group">
-            <summary><span class="group-no">13</span>Neoplasia<span class="arr" aria-hidden="true"></span></summary>
-            <a href="13a-tumour-nomenclature.html"><span class="key">13a</span>Tumour nomenclature</a>
-            <a href="13b-tumour-characteristics.html"><span class="key">13b</span>Tumour characteristics</a>
-            <a href="13c-benign-malignant.html"><span class="key">13c</span>Benign vs malignant</a>
-            <a href="13d-grading-staging.html"><span class="key">13d</span>Grading &amp; staging</a>
-            <a href="13e-cancer-aetiology.html"><span class="key">13e</span>Aetiology of cancer</a>
-          </details>
-          <a class="map-link" href="9a-cell-injury.html#term-map">Study map &amp; marks →</a>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="11c" data-topic="11">
-      <header class="intro">
-        <p class="eyebrow">Modern pathology &nbsp;/&nbsp; 11c</p>
-        <h1>Thrombosis and embolism</h1>
-        <p class="lead">A thrombus forms in one place. An embolus travels. That distinction connects a deep leg-vein thrombosis to sudden obstruction of a pulmonary artery.</p>
-        <p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 9 of 18</p>
-        <p class="weight" data-topic-marks="5"><strong>Topic 11: 5 marks</strong><span>Shared across 11a–11d · MCQ and SAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#thrombus-layers">Thrombus section</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
-      </header>
-      <details class="local">
-        <summary>In this chapter <span class="count">5 sections</span><span class="arr" aria-hidden="true"></span></summary><ul>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#thrombus">Define thrombosis and describe how a thrombus forms.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#arterial-venous">Distinguish arterial and venous thrombi.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#fate">Explain the morphology, fate and clinical effects of thrombi.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#emboli">Define embolism and describe the types of emboli.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#pulmonary">Describe the causes, pathogenesis and consequences of pulmonary thromboembolism.</a></li>
-        </ul>
-      </details>
-      <section class="unit" id="thrombus" aria-labelledby="h-thrombus" data-row="11.8" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
-        <h2 id="h-thrombus">A thrombus forms within the circulation</h2>
-        <p><strong>Thrombosis</strong> is formation of a solid mass from blood constituents within the heart or vessels during life. It is usually attached at its origin. Normal haemostasis limits bleeding at an injury; a pathological thrombus can obstruct an intact vessel or extend beyond what repair requires.</p>
-        <h3>Virchow’s triad: why a thrombus forms</h3>
-        <ul>
-          <li><strong>Endothelial injury or dysfunction:</strong> loss of the normal antithrombotic surface favours platelet adhesion and coagulation. An ulcerated atherosclerotic plaque is a classic arterial example.</li>
-          <li><strong>Disturbed flow:</strong> stasis in a poorly emptied vein or cardiac chamber and turbulence around an abnormal valve bring platelets into contact with the wall and reduce washout of activated clotting factors.</li>
-          <li><strong>Hypercoagulability:</strong> inherited conditions such as factor V Leiden or acquired states such as malignancy, pregnancy or major surgery increase the tendency to clot. One patient may have several components of the triad.</li>
-        </ul>
-        <p>Platelets adhere and aggregate; fibrin stabilises the mass and traps other blood cells. The relative proportions depend on where and under what flow conditions it forms.</p>
-    <figure class="atlas study-plate" id="thrombus-layers" aria-labelledby="thrombus-layers-heading">
-      <figcaption id="thrombus-layers-heading"><span class="atlas-label">Gross pathology · sketch</span><strong>Read the layers as a record of moving blood</strong></figcaption>
-      <div class="plate-pair">
-        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Laminated thrombus attached to the vessel wall</title><desc id="plate-img-desc">A wall-attached mass projects into the lumen. Alternating pale and dark bands run through it, while a channel for blood remains above.</desc>
-          <path d="M9 55 Q127 46 320 62 V164 Q147 157 9 168Z" fill="#e4a79b" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M9 70 Q150 62 320 77 V149 Q145 141 9 154Z" fill="#f8ebe0" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M56 150 Q78 147 93 121 Q119 80 154 82 Q184 83 212 106 Q246 135 281 146Q150 141 56 150Z" fill="#ab6256" stroke="#99504a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M76 144 Q113 132 117 106 Q122 92 132 88" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M100 144 Q139 128 143 102 Q145 91 153 86" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M130 143 Q162 131 168 110 Q173 97 179 94" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M165 143 Q195 130 202 106" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M199 143 Q222 132 225 122" fill="none" stroke="#f8dbad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M16 91L73 91" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M65.94 87.23 L73 91 L65.94 94.77" fill="none" stroke="#35647e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="26" y="39" fill="#35647e" text-anchor="start" font-size="14" font-weight="580">Blood flow</text>
-          <path d="M158 105L224 43" fill="none" stroke="#263e38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="230" y="43" fill="#263e38" text-anchor="start" font-size="14" font-weight="580">Layers</text>
-          <path d="M145 146L151 182" fill="none" stroke="#263e38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="162" y="204" fill="#263e38" text-anchor="middle" font-size="15" font-weight="580">Attachment to the vessel wall</text>
-</svg></div>
-        <dl class="plate-key">
-          <dt>Alternating bands</dt><dd>In flowing blood, platelet- and fibrin-rich pale layers can alternate with darker red-cell-rich layers (lines of Zahn). They support formation during life and may be subtle in venous thrombi.</dd>
-          <dt>Attachment matters</dt><dd>A thrombus forms in relation to an endothelial or endocardial surface. A smooth, gelatinous, unattached postmortem clot can separate by gravity but lacks the same repeated lamination.</dd>
-        </dl>
-      </div>
-      <p class="atlas-note"><strong>Do not confuse thrombus with embolus.</strong> The mural mass is still in place here. A detached fragment becomes a thromboembolus only when it is carried to another site.</p>
-    </figure>
-        <h3>Why a normal clot stops but a pathological thrombus can grow</h3>
-        <p>At a small vessel injury, exposed subendothelial material supports platelet adhesion. Activated platelets recruit neighbours, and fibrin stabilises the plug. Adjacent intact endothelium ordinarily discourages platelet attachment and restrains coagulation. Flow carries active clotting factors away. As healing proceeds, fibrinolysis (enzymatic breakdown of fibrin) helps clear the plug. A thrombus forms when pro-clotting influences extend beyond what is needed for haemostasis or appear where no protective seal is required.</p>
-        <p>Stasis matters particularly in veins: active factors are not carried away efficiently and fresh inhibitors arrive less readily. At an injured arterial plaque, a roughened surface and rapid flow favour platelet attachment. Neither “red venous” nor “pale arterial” means a pure material. Both can contain platelets, fibrin and blood cells, in different proportions. Layers formed during blood flow, <strong>lines of Zahn</strong>, can help distinguish a thrombus formed during life from a soft, usually unattached post-mortem clot.</p>
-      </section>
-      <section class="unit" id="arterial-venous" aria-labelledby="h-arterial-venous" data-row="11.9" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
-        <h2 id="h-arterial-venous">Arterial and venous thrombi compared</h2>
-        <table><thead><tr><th scope="col">Feature</th><th scope="col">Arterial thrombus</th><th scope="col">Venous thrombus</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Dominant setting</th><td data-label="Arterial thrombus">Endothelial injury and abnormal flow, often over an atherosclerotic plaque.</td><td data-label="Venous thrombus">Stasis and hypercoagulability, notably in deep leg veins.</td></tr>
-          <tr><th scope="row">Typical appearance</th><td data-label="Arterial thrombus">Relatively pale, firm and platelet/fibrin-rich, often with visible laminations.</td><td data-label="Venous thrombus">Relatively red, rich in trapped erythrocytes, often a long occlusive cast of a vein.</td></tr>
-          <tr><th scope="row">Extension</th><td data-label="Arterial thrombus">Tends to grow back from the point of attachment against arterial flow.</td><td data-label="Venous thrombus">Usually extends in the direction of venous flow towards the heart.</td></tr>
-          <tr><th scope="row">Main hazard</th><td data-label="Arterial thrombus">Downstream ischaemia and infarction; embolism is also possible.</td><td data-label="Venous thrombus">Local congestion and swelling, or a fragment travelling to the pulmonary arteries.</td></tr>
-        </tbody></table>
-        <p>These are tendencies, not absolute colour rules. Mural thrombi are attached to a heart chamber or large vessel wall and need not initially fill the lumen.</p>
-      </section>
-      <section class="unit" id="fate" aria-labelledby="h-fate" data-row="11.10" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
-        <h2 id="h-fate">Morphology, fate and effects of thrombi</h2>
-        <p>A fresh antemortem thrombus is attached and may show <strong>lines of Zahn</strong>: alternating pale layers of platelets/fibrin and darker red-cell-rich layers formed in flowing blood. They are easiest to see in the heart or arteries. A postmortem clot is typically soft, gelatinous and not attached, without true lines of Zahn.</p>
-        <table><thead><tr><th scope="col">Fate</th><th scope="col">Meaning</th><th scope="col">Possible consequence</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Propagation</th><td data-label="Meaning">Additional platelets and fibrin enlarge the thrombus.</td><td data-label="Possible consequence">A partial obstruction becomes occlusive.</td></tr>
-          <tr><th scope="row">Embolisation</th><td data-label="Meaning">Part detaches and travels.</td><td data-label="Possible consequence">A distant vascular bed is obstructed.</td></tr>
-          <tr><th scope="row">Dissolution</th><td data-label="Meaning">Fibrinolysis removes some or all of a recent thrombus.</td><td data-label="Possible consequence">Flow may be restored.</td></tr>
-          <tr><th scope="row">Organisation and recanalisation</th><td data-label="Meaning">Fibrovascular tissue grows into the mass. New channels may develop through it.</td><td data-label="Possible consequence">It becomes incorporated into the wall; flow may return incompletely.</td></tr>
-        </tbody></table>
-        <p>An arterial blockage can starve tissue of oxygen; a venous blockage impedes drainage and causes oedema. Chronic damage to venous valves can leave lasting swelling even after the original thrombus has organised.</p>
-        <h3>Reopening a channel is not the same as dissolving the clot</h3>
-        <p>Early fibrinolysis can remove a recent thrombus and restore a nearly normal lumen. In <strong>organisation</strong>, endothelial cells and fibroblasts instead grow into the thrombus and convert it into tissue incorporated into the vessel wall. Small vascular channels through this tissue produce <strong>recanalisation</strong>. Blood may pass again through several narrow channels, yet the original lumen is not fully restored. Residual narrowing or damaged venous valves can maintain high venous pressure and cause persistent limb swelling long after the acute event.</p>
-      </section>
-      <section class="unit" id="emboli" aria-labelledby="h-emboli" data-row="11.11" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
-        <h2 id="h-emboli">An embolus travels to another site</h2>
-        <p>An <strong>embolus</strong> is a detached intravascular solid, liquid or gaseous mass carried by blood to a site away from its origin. <strong>Thromboemboli</strong> (fragments of thrombi) are the commonest. Venous emboli usually reach the lungs; a left-sided cardiac or aortic embolus enters systemic arteries and may lodge in brain, kidney, spleen or limbs. A venous embolus crossing a right-to-left shunt into systemic arteries is a <strong>paradoxical embolus</strong>.</p>
-        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Predict the destination before naming the injury</strong></figcaption>
-          <div class="atlas-body">
-            <strong class="map-root">Where does the fragment start?</strong>
-            <ul class="branches">
-            <li><strong>Leg or pelvic vein</strong><span>Systemic venous return goes to the right heart, then to pulmonary arteries. A fragment usually lodges in the lung circulation.</span></li>
-            <li><strong>Left heart or aorta</strong><span>Arterial flow carries a fragment to systemic organs such as the brain, kidney, spleen or limb.</span></li>
-            <li><strong>Venous system with a right-to-left passage</strong><span>An embolus that crosses into the arterial circulation bypasses the lung filter. This is a paradoxical embolus, not the usual venous route.</span></li>
-            </ul>
-          </div>
-        </figure>
-        <p>Other types include fat/marrow emboli after major bone injury, gas emboli, amniotic fluid embolism as a rare obstetric emergency, cholesterol debris from an atherosclerotic plaque and emboli containing infected material or tumour cells. Not all emboli cause infarction; size, site and collateral blood supply matter.</p>
-      </section>
-      <section class="unit" id="pulmonary" aria-labelledby="h-pulmonary" data-row="11.12" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p>
-        <h2 id="h-pulmonary">Pulmonary thromboembolism</h2>
-        <figure class="sequence"><figcaption>Typical route</figcaption><ol><li>Deep vein thrombus in the leg or pelvis</li><li>Fragment enters inferior vena cava</li><li>Right atrium then right ventricle</li><li>Pulmonary artery or its branches</li></ol></figure>
-        <p>Proximal deep vein thrombosis is an important source; local leg symptoms may be absent. A pulmonary arterial obstruction leaves some ventilated lung poorly perfused. A large or multiple embolic burden can abruptly raise pulmonary vascular resistance, strain the right ventricle and reduce left-heart filling and cardiac output.</p>
-        <ul>
-          <li><strong>Small emboli</strong> may cause little recognisable injury and may resolve. Dual pulmonary and bronchial blood supply helps explain why not every embolus causes an infarct.</li>
-          <li><strong>Peripheral emboli</strong> can produce pulmonary haemorrhage or a pleural-based, wedge-shaped red infarct, particularly when circulation is already impaired. Pleuritic pain or haemoptysis may result.</li>
-          <li><strong>Large acute emboli</strong> can cause sudden breathlessness, obstructive shock or sudden death. A saddle embolus lies across the main pulmonary artery bifurcation; haemodynamic effect depends on the degree of obstruction.</li>
-          <li><strong>Recurrent unresolved emboli</strong> may organise and cause chronic thromboembolic pulmonary hypertension and right-heart strain.</li>
-        </ul>
-        <h3>Air can reach an alveolus that blood no longer reaches</h3>
-        <p>Gas exchange requires ventilation (air reaching alveoli) and perfusion (blood reaching their capillaries). An embolus can leave an alveolus ventilated but barely perfused. That breath cannot exchange much oxygen with blood at that site: the region contributes to <strong>physiological dead space</strong>. This is not the same as an airway plugged with mucus, where ventilation is lost despite continuing blood flow. The patient may be breathless even without a large area of dead lung tissue.</p>
-        <p>With a major obstruction, the right ventricle suddenly has to pump against a much higher resistance. It may dilate and eject less; left ventricular filling then falls. Hypotension in this setting is <strong>obstructive shock</strong>, not evidence that a primary left ventricular infarct caused the collapse. Obstruction, loss of gas exchange, and tissue infarction are three different outcomes to look for in a pulmonary embolus.</p>
-      </section>
-      <section class="case-study" id="worked-case" aria-labelledby="case-title">
-        <p class="case-label">Worked case</p>
-        <h2 id="case-title">One thrombus remains attached; a second lesion appears elsewhere</h2>
-        <p class="case-stem">After immobilisation a patient develops a deep leg-vein thrombus. Later a fragment is found in a pulmonary artery. A separate patient with a left atrial thrombus has a renal infarct. Use a different term for each step.</p>
-        <ol class="case-reasoning">
-          <li><strong>Origin.</strong> The attached mass in each patient is a thrombus: blood constituents assembled within the circulation during life. Stasis in an immobile limb or a poorly emptying atrium can contribute to its formation.</li>
-          <li><strong>Journey.</strong> A detached fragment travelling in blood is a thromboembolus. The destination follows the circuit. A leg vein drains to the right heart and lungs; a left atrial fragment can enter the aorta and renal artery.</li>
-          <li><strong>Tissue result.</strong> An embolus is the obstructing material. An infarct is the tissue that dies if the obstruction deprives it of enough blood. Dual blood supply can protect lung tissue from infarction, so a pulmonary embolus need not leave an infarct at all.</li>
-        </ol>
-      </section>
-      <section class="revision" id="recall" aria-labelledby="h-recall">
-        <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
-        <p>Answer first, then open the explanation. These are practice questions, not predictions.</p>
-        <details class="quiz"><summary><span class="qtype">Short answer · MK</span><span>Trace a calf-vein thrombus to an embolus in the lung. Why is infarction not inevitable?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer"><p>A fragment from a deep vein passes through larger veins, the vena cava and right heart, then lodges in a pulmonary artery. The embolus blocks perfusion, but bronchial blood supply and oxygen from adjacent air spaces can preserve tissue. Circulatory reserve and the site and extent of obstruction affect the outcome.</p></div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>An old thrombus is replaced by fibrous tissue containing tiny endothelial-lined spaces. Which fate does this illustrate, and why might flow remain limited?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer"><p>Organisation with recanalisation. Tissue has replaced the thrombus and channels allow partial passage. The original wide lumen has not simply been cleared by fibrinolysis.</p></div>
-        </details>
-      </section>
-      <footer class="reader-footer">
-        <p class="top-link"><a href="9a-cell-injury.html#term-map">Term I study map</a> · <a href="#notes">Back to top ↑</a></p>
-        <nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="11b-oedema.html"><small>← Previous · 11b</small>Oedema</a> <a rel="next" href="11d-shock.html"><small>Next · 11d →</small>Shock</a></nav>
-        <p class="copyright">© <span data-current-year></span> accela</p>
-      </footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pathology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Thrombosis and embolism</h1>
+  <p class="lede"><span><em>Topic</em>11c</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + SAQ</span><span><em>Marks</em>5 for Topic 11</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="11c" data-topic="11" data-term="1">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="11.8" title="Must know">MK</abbr><a href="#thrombus">Define thrombosis and describe how a thrombus forms.</a></li><li><abbr class="rank mk" data-row="11.9" title="Must know">MK</abbr><a href="#arterial-venous">Distinguish arterial and venous thrombi.</a></li><li><abbr class="rank mk" data-row="11.10" title="Must know">MK</abbr><a href="#fate">Explain the morphology, fate and clinical effects of thrombi.</a></li><li><abbr class="rank mk" data-row="11.11" title="Must know">MK</abbr><a href="#emboli">Define embolism and describe the types of emboli.</a></li><li><abbr class="rank mk" data-row="11.12" title="Must know">MK</abbr><a href="#pulmonary">Describe the causes, pathogenesis and consequences of pulmonary thromboembolism.</a></li></ul><p class="marks-line" data-topic-marks="5"><strong>Topic 11: 5 marks</strong> · <span>Shared across 11a–11d · MCQ and SAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper II · Term I · Chapter 9 of 24</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#thrombus-layers">Read the layers as a record of moving blood</a><a href="#visual-guide">Predict the destination before naming the injury</a><a href="#figure-1">Typical route</a></nav>
+<h2>Understand it first</h2>
+<p><mark>A thrombus forms in one place. An embolus travels.</mark> That distinction connects a deep leg-vein thrombosis to sudden obstruction of a pulmonary artery.</p>
+<h2 id="thrombus">A thrombus forms within the circulation</h2>
+<p><strong>Thrombosis</strong> is formation of a solid mass from blood constituents within the heart or vessels <strong>during life</strong>. It is usually attached at its origin. Normal haemostasis limits bleeding at an injury; a pathological thrombus can obstruct an intact vessel or extend beyond what repair requires.</p>
+<h3><span class="no">1</span>Virchow's triad: why a thrombus forms</h3>
+<ul>
+<li><strong>Endothelial injury or dysfunction:</strong> loss of the normal antithrombotic surface favours platelet adhesion and coagulation. An ulcerated atherosclerotic plaque is a classic arterial example; others are myocardial infarction (mural thrombus), vasculitis and valve damage.</li>
+<li><strong>Disturbed flow:</strong> stasis in a poorly emptied vein or cardiac chamber and turbulence around an abnormal valve bring platelets into contact with the wall and reduce washout of activated clotting factors. Examples: immobility, atrial fibrillation, aneurysm.</li>
+<li><strong>Hypercoagulability:</strong> inherited conditions such as factor V Leiden (also prothrombin mutation, antithrombin, protein C or S deficiency) or acquired states such as malignancy, pregnancy, oral contraceptives, antiphospholipid antibodies or major surgery increase the tendency to clot. One patient may have several components of the triad.</li>
+</ul>
+<p>Platelets adhere and aggregate; fibrin stabilises the mass and traps other blood cells. The relative proportions depend on where and under what flow conditions it forms.</p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Predict the destination before naming the injury</strong></figcaption>
+<div class="atlas-body">
+<strong class="map-root">Where does the fragment start?</strong>
+<ul class="branches">
+<li><strong>Leg or pelvic vein</strong><span>Systemic venous return goes to the right heart, then to pulmonary arteries. A fragment usually lodges in the lung circulation.</span></li>
+<li><strong>Left heart or aorta</strong><span>Arterial flow carries a fragment to systemic organs such as the brain, kidney, spleen or limb.</span></li>
+<li><strong>Venous system with a right-to-left passage</strong><span>An embolus that crosses into the arterial circulation bypasses the lung filter. This is a paradoxical embolus, not the usual venous route.</span></li>
+</ul>
+</div>
+</figure>
+<h3><span class="no">2</span>Why a normal clot stops but a pathological thrombus can grow</h3>
+<p>At a small vessel injury, exposed subendothelial material supports platelet adhesion. Activated platelets recruit neighbours, and fibrin stabilises the plug. Adjacent intact endothelium ordinarily discourages platelet attachment and restrains coagulation (prostacyclin, nitric oxide, thrombomodulin, heparin-like molecules). Flow carries active clotting factors away. As healing proceeds, <strong>fibrinolysis</strong> (enzymatic breakdown of fibrin by plasmin) helps clear the plug. A thrombus forms when pro-clotting influences extend beyond what is needed for haemostasis or appear where no protective seal is required.</p>
+<p>Stasis matters particularly in veins: active factors are not carried away efficiently and fresh inhibitors arrive less readily. At an injured arterial plaque, a roughened surface and rapid flow favour platelet attachment. Neither "red venous" nor "pale arterial" means a pure material. Both can contain platelets, fibrin and blood cells, in different proportions. Layers formed during blood flow, <strong>lines of Zahn</strong>, can help distinguish a thrombus formed during life from a soft, usually unattached post-mortem clot.</p>
+<h2 id="arterial-venous">Arterial and venous thrombi compared</h2>
+
+<div class="tw"><table class="st"><caption>Arterial versus venous thrombus</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Arterial thrombus</th>
+<th>Venous thrombus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Dominant setting</td>
+<td data-label="Arterial thrombus">Endothelial injury and abnormal flow, often over an atherosclerotic plaque.</td>
+<td data-label="Venous thrombus">Stasis and hypercoagulability, notably in deep leg veins.</td>
+</tr>
+<tr>
+<td data-label="Feature">Typical appearance</td>
+<td data-label="Arterial thrombus">Relatively pale, firm and platelet/fibrin-rich, often with visible laminations (white thrombus).</td>
+<td data-label="Venous thrombus">Relatively red, rich in trapped erythrocytes, often a long occlusive cast of a vein (red thrombus).</td>
+</tr>
+<tr>
+<td data-label="Feature">Extension</td>
+<td data-label="Arterial thrombus">Tends to grow back from the point of attachment against arterial flow (retrograde).</td>
+<td data-label="Venous thrombus">Usually extends in the direction of venous flow towards the heart (propagating tail).</td>
+</tr>
+<tr>
+<td data-label="Feature">Common sites</td>
+<td data-label="Arterial thrombus">Coronary, cerebral, femoral arteries</td>
+<td data-label="Venous thrombus">Deep veins of the leg (90%), pelvic veins</td>
+</tr>
+<tr>
+<td data-label="Feature">Main hazard</td>
+<td data-label="Arterial thrombus">Downstream ischaemia and infarction; embolism is also possible.</td>
+<td data-label="Venous thrombus">Local congestion and swelling, or a fragment travelling to the pulmonary arteries.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are tendencies, not absolute colour rules. <strong>Mural thrombi</strong> are attached to a heart chamber or large vessel wall and need not initially fill the lumen. <strong>Vegetations</strong> are thrombi on heart valves (infective or sterile).</p>
+<h2 id="fate">Morphology, fate and effects of thrombi</h2>
+<p>A fresh <strong>antemortem thrombus</strong> is attached and may show <strong>lines of Zahn</strong>: alternating pale layers of platelets/fibrin and darker red-cell-rich layers formed in flowing blood. They are easiest to see in the heart or arteries. A <strong>postmortem clot</strong> is typically soft, gelatinous and not attached, without true lines of Zahn ("chicken fat" upper layer over a "currant jelly" lower layer).</p>
+<figure aria-labelledby="thrombus-layers-heading" class="atlas study-plate" id="thrombus-layers">
+<figcaption id="thrombus-layers-heading"><span class="atlas-label">Gross pathology · sketch</span><strong>Read the layers as a record of moving blood</strong></figcaption>
+<div class="plate-pair">
+<div class="plate-frame"><svg aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif" role="img" viewbox="0 0 330 220" xmlns="http://www.w3.org/2000/svg"><title id="plate-img-title">Laminated thrombus attached to the vessel wall</title><desc id="plate-img-desc">A wall-attached mass projects into the lumen. Alternating pale and dark bands run through it, while a channel for blood remains above.</desc>
+<path d="M9 55 Q127 46 320 62 V164 Q147 157 9 168Z" fill="#e4a79b" stroke="#99504a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M9 70 Q150 62 320 77 V149 Q145 141 9 154Z" fill="#f8ebe0" stroke="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M56 150 Q78 147 93 121 Q119 80 154 82 Q184 83 212 106 Q246 135 281 146Q150 141 56 150Z" fill="#ab6256" stroke="#99504a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M76 144 Q113 132 117 106 Q122 92 132 88" fill="none" stroke="#f8dbad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M100 144 Q139 128 143 102 Q145 91 153 86" fill="none" stroke="#f8dbad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M130 143 Q162 131 168 110 Q173 97 179 94" fill="none" stroke="#f8dbad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M165 143 Q195 130 202 106" fill="none" stroke="#f8dbad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M199 143 Q222 132 225 122" fill="none" stroke="#f8dbad" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M16 91L73 91" fill="none" stroke="#35647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<path d="M65.94 87.23 L73 91 L65.94 94.77" fill="none" stroke="#35647e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+<text fill="#35647e" font-size="14" font-weight="580" text-anchor="start" x="26" y="39">Blood flow</text>
+<path d="M158 105L224 43" fill="none" stroke="#263e38" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path>
+<text fill="#263e38" font-size="14" font-weight="580" text-anchor="start" x="230" y="43">Layers</text>
+<path d="M145 146L151 182" fill="none" stroke="#263e38" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path>
+<text fill="#263e38" font-size="15" font-weight="580" text-anchor="middle" x="162" y="204">Attachment to the vessel wall</text>
+</svg></div>
+<dl class="plate-key">
+<dt>Alternating bands</dt><dd>In flowing blood, platelet- and fibrin-rich pale layers can alternate with darker red-cell-rich layers (lines of Zahn). They support formation during life and may be subtle in venous thrombi.</dd>
+<dt>Attachment matters</dt><dd>A thrombus forms in relation to an endothelial or endocardial surface. A smooth, gelatinous, unattached postmortem clot can separate by gravity but lacks the same repeated lamination.</dd>
+</dl>
+</div>
+<p class="atlas-note"><strong>Do not confuse thrombus with embolus.</strong> The mural mass is still in place here. A detached fragment becomes a thromboembolus only when it is carried to another site.</p>
+</figure>
+
+<div class="tw"><table class="st"><caption>Antemortem thrombus versus postmortem clot</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Antemortem thrombus</th>
+<th>Postmortem clot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Attachment</td>
+<td data-label="Antemortem thrombus">Attached to the wall</td>
+<td data-label="Postmortem clot">Not attached</td>
+</tr>
+<tr>
+<td data-label="Feature">Consistency</td>
+<td data-label="Antemortem thrombus">Firm, dry, friable</td>
+<td data-label="Postmortem clot">Soft, rubbery, gelatinous</td>
+</tr>
+<tr>
+<td data-label="Feature">Lines of Zahn</td>
+<td data-label="Antemortem thrombus">Present</td>
+<td data-label="Postmortem clot">Absent</td>
+</tr>
+<tr>
+<td data-label="Feature">Shape</td>
+<td data-label="Antemortem thrombus">May not fit the vessel</td>
+<td data-label="Postmortem clot">Cast of the vessel</td>
+</tr>
+<tr>
+<td data-label="Feature">Colour</td>
+<td data-label="Antemortem thrombus">Grey-red, layered</td>
+<td data-label="Postmortem clot">"Chicken fat" over "currant jelly"</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="tw"><table class="st"><caption>Fate of a thrombus</caption>
+<thead>
+<tr>
+<th>Fate</th>
+<th>Meaning</th>
+<th>Possible consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Fate">Propagation</td>
+<td data-label="Meaning">Additional platelets and fibrin enlarge the thrombus.</td>
+<td data-label="Possible consequence">A partial obstruction becomes occlusive.</td>
+</tr>
+<tr>
+<td data-label="Fate">Embolisation</td>
+<td data-label="Meaning">Part detaches and travels.</td>
+<td data-label="Possible consequence">A distant vascular bed is obstructed.</td>
+</tr>
+<tr>
+<td data-label="Fate">Dissolution</td>
+<td data-label="Meaning">Fibrinolysis removes some or all of a recent thrombus.</td>
+<td data-label="Possible consequence">Flow may be restored.</td>
+</tr>
+<tr>
+<td data-label="Fate">Organisation and recanalisation</td>
+<td data-label="Meaning">Fibrovascular tissue grows into the mass. New channels may develop through it.</td>
+<td data-label="Possible consequence">It becomes incorporated into the wall; flow may return incompletely.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An arterial blockage can starve tissue of oxygen; a venous blockage impedes drainage and causes oedema. Chronic damage to venous valves can leave lasting swelling even after the original thrombus has organised.</p>
+<h3><span class="no">3</span>Reopening a channel is not the same as dissolving the clot</h3>
+<p>Early fibrinolysis can remove a recent thrombus and restore a nearly normal lumen. In <strong>organisation</strong>, endothelial cells and fibroblasts instead grow into the thrombus and convert it into tissue incorporated into the vessel wall. Small vascular channels through this tissue produce <strong>recanalisation</strong>. Blood may pass again through several narrow channels, yet the original lumen is not fully restored. Residual narrowing or damaged venous valves can maintain high venous pressure and cause persistent limb swelling long after the acute event.</p>
+<h2 id="emboli">An embolus travels to another site</h2>
+<p>An <strong>embolus</strong> is a detached intravascular solid, liquid or gaseous mass carried by blood to a site away from its origin. <strong>Thromboemboli</strong> (fragments of thrombi) are the commonest. Venous emboli usually reach the lungs; a left-sided cardiac or aortic embolus enters systemic arteries and may lodge in brain, kidney, spleen or limbs. A venous embolus crossing a right-to-left shunt (e.g. patent foramen ovale) into systemic arteries is a <strong>paradoxical embolus</strong>.</p>
+<p>Other types include <strong>fat/marrow</strong> emboli after major bone injury, <strong>gas</strong> emboli (air embolism, decompression sickness), <strong>amniotic fluid</strong> embolism as a rare obstetric emergency, <strong>cholesterol</strong> (atheromatous) debris from an atherosclerotic plaque and emboli containing <strong>infected</strong> material (septic) or <strong>tumour</strong> cells. Not all emboli cause infarction; size, site and collateral blood supply matter.</p>
+
+<div class="tw"><table class="st"><caption>Types of emboli</caption>
+<thead>
+<tr>
+<th>Type</th>
+<th>Source or setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type">Thromboembolus</td>
+<td data-label="Source or setting">DVT (pulmonary); left heart or aorta (systemic)</td>
+<td data-label="Effect">Commonest; infarction depends on site</td>
+</tr>
+<tr>
+<td data-label="Type">Fat embolism</td>
+<td data-label="Source or setting">Fractures of long bones, soft-tissue trauma</td>
+<td data-label="Effect">Breathlessness, confusion, petechial rash 1–3 days later</td>
+</tr>
+<tr>
+<td data-label="Type">Air (gas) embolism</td>
+<td data-label="Source or setting">Neck veins, chest injury, decompression sickness ("the bends")</td>
+<td data-label="Effect">~100 mL of air can obstruct circulation</td>
+</tr>
+<tr>
+<td data-label="Type">Amniotic fluid</td>
+<td data-label="Source or setting">Labour, delivery</td>
+<td data-label="Effect">Sudden respiratory distress, shock, DIC</td>
+</tr>
+<tr>
+<td data-label="Type">Atheromatous</td>
+<td data-label="Source or setting">Ulcerated plaque</td>
+<td data-label="Effect">Small infarcts (kidney, brain, toes)</td>
+</tr>
+<tr>
+<td data-label="Type">Septic / tumour</td>
+<td data-label="Source or setting">Infective endocarditis; cancers</td>
+<td data-label="Effect">Abscess or metastasis at the site</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pulmonary">Pulmonary thromboembolism</h2>
+<p><strong>Proximal deep vein thrombosis</strong> (popliteal and above) is an important source; local leg symptoms may be absent. A pulmonary arterial obstruction leaves some ventilated lung poorly perfused. A large or multiple embolic burden can abruptly raise pulmonary vascular resistance, strain the right ventricle and reduce left-heart filling and cardiac output.</p>
+<figure class="sequence" id="figure-1"><figcaption>Typical route</figcaption><ol><li>Deep vein thrombus in the leg or pelvis</li><li>Fragment enters inferior vena cava</li><li>Right atrium then right ventricle</li><li>Pulmonary artery or its branches</li></ol></figure>
+<ul>
+<li><strong>Small emboli</strong> may cause little recognisable injury and may resolve. Dual pulmonary and bronchial blood supply helps explain why not every embolus causes an infarct.</li>
+<li><strong>Peripheral emboli</strong> can produce pulmonary haemorrhage or a pleural-based, wedge-shaped <strong>red infarct</strong>, particularly when circulation is already impaired (e.g. heart failure). Pleuritic pain or haemoptysis may result.</li>
+<li><strong>Large acute emboli</strong> can cause sudden breathlessness, obstructive shock or sudden death. A <strong>saddle embolus</strong> lies across the main pulmonary artery bifurcation; haemodynamic effect depends on the degree of obstruction (&gt; 60% obstruction is often fatal).</li>
+<li><strong>Recurrent unresolved emboli</strong> may organise and cause chronic thromboembolic pulmonary hypertension and right-heart strain.</li>
+</ul>
+<h3><span class="no">4</span>Air can reach an alveolus that blood no longer reaches</h3>
+<p>Gas exchange requires <strong>ventilation</strong> (air reaching alveoli) and <strong>perfusion</strong> (blood reaching their capillaries). An embolus can leave an alveolus ventilated but barely perfused. That breath cannot exchange much oxygen with blood at that site: the region contributes to <strong>physiological dead space</strong>. This is not the same as an airway plugged with mucus, where ventilation is lost despite continuing blood flow. The patient may be breathless even without a large area of dead lung tissue.</p>
+<p>With a major obstruction, the right ventricle suddenly has to pump against a much higher resistance. It may dilate and eject less; left ventricular filling then falls. Hypotension in this setting is <strong>obstructive shock</strong>, not evidence that a primary left ventricular infarct caused the collapse. <mark>Obstruction, loss of gas exchange, and tissue infarction are three different outcomes</mark> to look for in a pulmonary embolus.</p>
+<div class="note warn"><span class="k">Thrombus, embolus, infarct: three different words</span><p>The thrombus is the mass formed in place; the embolus is the fragment that travels; the infarct is tissue that dies if the obstruction cuts off enough blood.</p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 11 is asked as MCQs and <strong>short answers</strong> (5 marks).</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Define thrombosis. Discuss the pathogenesis and fate of a thrombus.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Virchow's triad <b>2</b></li><li>Fate <b>2</b></li></ul></div>
+<p><strong>Thrombosis</strong> is formation of a solid mass from blood constituents within the vascular system during life. <strong>Pathogenesis (Virchow's triad):</strong> endothelial injury (atherosclerosis, MI, vasculitis), abnormal flow (stasis: immobility, AF; turbulence: aneurysm, valves), hypercoagulability (inherited: factor V Leiden, protein C/S, antithrombin deficiency; acquired: malignancy, pregnancy, OCPs, surgery, antiphospholipid syndrome). <strong>Fate:</strong> write the table from the Learn tab: propagation, embolisation, dissolution, organisation and recanalisation.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Define embolism. Describe the types of emboli and pulmonary thromboembolism.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition and types <b>2</b></li><li>Pulmonary embolism <b>3</b></li></ul></div>
+<p><strong>Embolism:</strong> a detached intravascular solid, liquid or gaseous mass carried to a distant site. Write the types-of-emboli table. <strong>Pulmonary embolism:</strong> source DVT of leg (&gt; 90%); route via IVC, right heart to pulmonary arteries. Effects: small → silent or resolve (dual blood supply); medium → haemorrhage or red wedge-shaped infarct, pleuritic pain, haemoptysis; large/saddle → acute right heart failure, obstructive shock, sudden death; recurrent → pulmonary hypertension.</p>
+<h2>Short notes</h2>
+<div class="sn"><h3>Virchow's triad</h3><ul>
+<li>Endothelial injury: atherosclerosis, MI, vasculitis, trauma.</li>
+<li>Abnormal blood flow: stasis (immobility, AF, varicose veins) and turbulence (aneurysm, valves).</li>
+<li>Hypercoagulability: inherited (factor V Leiden) or acquired (cancer, pregnancy, OCPs, surgery).</li>
+<li>Endothelial injury dominates in arteries; stasis in veins.</li>
+</ul></div>
+<div class="sn"><h3>Lines of Zahn</h3><ul>
+<li>Alternating pale (platelets and fibrin) and dark (red cells) layers.</li>
+<li>Form in flowing blood.</li>
+<li>Indicate an antemortem thrombus.</li>
+<li>Best seen in heart and arteries.</li>
+<li>Absent in postmortem clots.</li>
+</ul></div>
+<div class="sn"><h3>Fat embolism</h3><ul>
+<li>After fractures of long bones (femur, tibia) or soft-tissue trauma.</li>
+<li>Fat globules enter veins and lodge in lung and brain capillaries.</li>
+<li>Symptoms 1–3 days later: breathlessness, confusion, petechial rash, thrombocytopenia.</li>
+<li>Fat globules seen with fat stains in lung and brain vessels.</li>
+</ul></div>
+<div class="sn"><h3>Paradoxical embolism</h3><ul>
+<li>Venous embolus that enters the systemic arteries.</li>
+<li>Requires a right-to-left shunt (patent foramen ovale, septal defect).</li>
+<li>May cause stroke or systemic infarcts from a DVT.</li>
+</ul></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> One thrombus stays; a lesion appears elsewhere</h3><p>After immobilisation, a patient develops a deep leg-vein thrombus; later a fragment is found in a pulmonary artery. A second patient with a left atrial thrombus has a renal infarct.</p>
+<ol class="ask">
+<li>Name each step correctly.</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Origin:</strong> the attached mass in each patient is a <mark>thrombus</mark>; stasis in an immobile limb or poorly emptying atrium contributes. <strong>Journey:</strong> a detached fragment travelling in blood is a <mark>thromboembolus</mark>; a leg vein drains to the right heart and lungs, while a left atrial fragment enters the aorta and renal artery. <strong>Tissue result:</strong> an <mark>infarct</mark> is tissue that dies if the obstruction deprives it of enough blood; dual blood supply can protect the lung, so a pulmonary embolus need not leave an infarct.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Calf vein to lung</h3><p>A patient has a calf-vein thrombus and later a pulmonary embolus.</p>
+<ol class="ask">
+<li>Trace the route.</li>
+<li>Why is infarction not inevitable?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Deep vein → larger veins → inferior vena cava → right atrium → right ventricle → <mark>pulmonary artery</mark>.</li>
+<li>Bronchial blood supply and oxygen from adjacent air spaces can preserve tissue. Circulatory reserve and the site and extent of obstruction affect the outcome; infarction is likelier in heart failure.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Channels in an old thrombus</h3><p>An old thrombus is replaced by fibrous tissue containing tiny endothelial-lined spaces.</p>
+<ol class="ask">
+<li>Which fate does this illustrate, and why might flow remain limited?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><mark>Organisation with recanalisation.</mark> Tissue has replaced the thrombus and channels allow partial passage; the original wide lumen has not been cleared by fibrinolysis.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> Collapse after a fracture</h3><p>Two days after a femur fracture, a young man becomes breathless and confused, with petechiae on his chest.</p>
+<ol class="ask">
+<li>What is the likely diagnosis?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><mark>Fat embolism syndrome</mark>: fat globules from marrow lodge in lung and brain capillaries, typically 1–3 days after a long-bone fracture.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Key facts</h3>
+<div class="nums"><div><b>3</b><span>Virchow's triad: endothelial injury, abnormal flow, hypercoagulability</span></div><div><b>4</b><span>Fates: propagation, embolisation, dissolution, organisation</span></div><div><b><blockquote>
+<p>90%</p>
+</blockquote></b><span>Pulmonary emboli from leg DVT</span></div><div><b>1–3 days</b><span>Onset of fat embolism after a fracture</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Virchow's triad</span><p class="hook">"SHE": Stasis, Hypercoagulability, Endothelial injury.</p></div>
+<div class="mn"><span class="k">Types of emboli</span><p class="hook">"FAT BAT": Fat, Air, Thrombus, Bacteria (septic), Amniotic fluid, Tumour.</p></div>
+<div class="mn"><span class="k">Fates</span><p class="hook">"PEDO": Propagation, Embolisation, Dissolution, Organisation.</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Virchow's triad includes all EXCEPT: A) Endothelial injury   B) Stasis   C) Hypercoagulability   D) Hypertension alone  — Answer D. Three components only.</li><li>Lines of Zahn indicate: A) An antemortem thrombus   B) A postmortem clot   C) An embolus   D) An infarct  — Answer A. Formed in flowing blood.</li><li>The commonest source of pulmonary embolism: A) Left atrium   B) Deep veins of the leg   C) Carotid artery   D) Portal vein  — Answer B. Proximal DVT.</li><li>Arterial thrombi are: A) Pale and platelet-rich   B) Red and soft   C) Unattached   D) Without layers  — Answer A. White thrombus.</li><li>Venous thrombi typically extend: A) Against blood flow   B) Towards the heart   C) Away from the heart   D) Not at all  — Answer B. With venous flow.</li><li>A saddle embolus lodges at: A) Carotid bifurcation   B) Bifurcation of the main pulmonary artery   C) Aortic arch   D) Renal artery  — Answer B. Large embolus.</li><li>Paradoxical embolism requires: A) Atrial fibrillation   B) A right-to-left shunt   C) Mitral stenosis   D) Aortic aneurysm  — Answer B. Venous embolus reaches arteries.</li><li>Factor V Leiden causes: A) Bleeding   B) Hypercoagulability   C) Endothelial injury   D) Stasis  — Answer B. Resistance to protein C.</li><li>Fat embolism typically follows: A) Myocardial infarction   B) Fracture of long bones   C) Pregnancy   D) Pneumonia  — Answer B. Marrow fat enters veins.</li><li>Organisation of a thrombus involves: A) Complete dissolution   B) Ingrowth of fibroblasts and capillaries   C) Detachment   D) Calcification only  — Answer B. May recanalise.</li><li>Pulmonary infarcts are usually: A) Red (haemorrhagic) and wedge-shaped   B) White and round   C) Liquefactive   D) Caseous  — Answer A. Dual blood supply.</li><li>Decompression sickness is a form of: A) Fat embolism   B) Gas embolism   C) Amniotic fluid embolism   D) Septic embolism  — Answer B. Nitrogen bubbles.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define thrombosis.</summary><div class="a">Formation of a solid mass from blood constituents within the heart or vessels during life.</div></details><details class="viva"><summary><span class="n">2</span>What is Virchow's triad?</summary><div class="a">Endothelial injury, abnormal blood flow and hypercoagulability.</div></details><details class="viva"><summary><span class="n">3</span>Arterial versus venous thrombus?</summary><div class="a">Arterial is pale and platelet-rich over injured endothelium; venous is red and red-cell-rich from stasis.</div></details><details class="viva"><summary><span class="n">4</span>What are lines of Zahn?</summary><div class="a">Alternating platelet/fibrin and red cell layers showing a thrombus formed in flowing blood.</div></details><details class="viva"><summary><span class="n">5</span>How do you tell a thrombus from a postmortem clot?</summary><div class="a">A thrombus is attached, firm and layered; a postmortem clot is soft, unattached and not layered.</div></details><details class="viva"><summary><span class="n">6</span>Fates of a thrombus?</summary><div class="a">Propagation, embolisation, dissolution, organisation and recanalisation.</div></details><details class="viva"><summary><span class="n">7</span>Define embolism.</summary><div class="a">Obstruction by a detached mass carried in the blood to a distant site.</div></details><details class="viva"><summary><span class="n">8</span>Types of emboli?</summary><div class="a">Thrombus, fat, gas, amniotic fluid, atheroma, septic and tumour.</div></details><details class="viva"><summary><span class="n">9</span>What is a paradoxical embolus?</summary><div class="a">A venous embolus crossing a right-to-left shunt into systemic arteries.</div></details><details class="viva"><summary><span class="n">10</span>Commonest source of pulmonary embolism?</summary><div class="a">Deep vein thrombosis of the leg.</div></details><details class="viva"><summary><span class="n">11</span>Why does pulmonary embolism not always cause infarction?</summary><div class="a">The lung has a dual blood supply from pulmonary and bronchial arteries.</div></details><details class="viva"><summary><span class="n">12</span>What is a saddle embolus?</summary><div class="a">A large embolus straddling the main pulmonary artery bifurcation.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="11b-oedema.html"><small>← Previous · 11b</small>Oedema</a><a rel="next" href="11d-shock.html"><small>Next · 11d →</small>Shock</a></nav>
+<details class="topics" id="term-map"><summary>All 24 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="9a-cell-injury.html"><span class="c">9a</span>Cell injury and cell death</a></li><li><a class="chapter-entry" href="9b-cellular-adaptation.html"><span class="c">9b</span>Cellular adaptation</a></li><li><a class="chapter-entry" href="10a-acute-inflammation.html"><span class="c">10a</span>Acute inflammation</a></li><li><a class="chapter-entry" href="10b-inflammatory-mediators.html"><span class="c">10b</span>Inflammatory mediators and regulation</a></li><li><a class="chapter-entry" href="10c-chronic-inflammation-tb.html"><span class="c">10c</span>Chronic inflammation and tuberculosis</a></li><li><a class="chapter-entry" href="10d-regeneration-repair.html"><span class="c">10d</span>Regeneration and repair</a></li><li><a class="chapter-entry" href="11a-hyperaemia-congestion.html"><span class="c">11a</span>Hyperaemia and congestion</a></li><li><a class="chapter-entry" href="11b-oedema.html"><span class="c">11b</span>Oedema</a></li><li><a class="chapter-entry" href="11c-thrombosis-embolism.html" aria-current="page"><span class="c">11c</span>Thrombosis and embolism</a></li><li><a class="chapter-entry" href="11d-shock.html"><span class="c">11d</span>Shock</a></li><li><a class="chapter-entry" href="12a-hypersensitivity.html"><span class="c">12a</span>Hypersensitivity reactions</a></li><li><a class="chapter-entry" href="12b-autoimmunity.html"><span class="c">12b</span>Autoimmune diseases</a></li><li><a class="chapter-entry" href="12c-immunodeficiency.html"><span class="c">12c</span>Immune deficiency disorders</a></li><li><a class="chapter-entry" href="13a-tumour-nomenclature.html"><span class="c">13a</span>Neoplasia and tumour nomenclature</a></li><li><a class="chapter-entry" href="13b-tumour-characteristics.html"><span class="c">13b</span>Characteristics of tumours</a></li><li><a class="chapter-entry" href="13c-benign-malignant.html"><span class="c">13c</span>Benign versus malignant tumours</a></li><li><a class="chapter-entry" href="13d-grading-staging.html"><span class="c">13d</span>Grading and staging of tumours</a></li><li><a class="chapter-entry" href="13e-cancer-aetiology.html"><span class="c">13e</span>Aetiology of cancer</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="../term-2/14b-digestive-tract.html"><span class="c">14b</span>Gastritis, ulcers and intestinal disease</a></li><li><a class="chapter-entry" href="../term-2/15b-liver-biliary-pancreas.html"><span class="c">15b</span>Liver, gallbladder and pancreatic disease</a></li><li><a class="chapter-entry" href="../term-2/16b-kidney-urinary-tract.html"><span class="c">16b</span>Renal failure, glomerular disease and stones</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="../term-3/18b-heart-disease.html"><span class="c">18b</span>Disease of the heart</a></li><li><a class="chapter-entry" href="../term-3/18c-vascular-disease.html"><span class="c">18c</span>Disease of arteries and arterioles</a></li><li><a class="chapter-entry" href="../term-3/19b-respiratory-disease.html"><span class="c">19b</span>Airway and lung disease</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 11c Thrombosis and embolism</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "Virchow's triad includes all EXCEPT:", "o": ["Endothelial injury", "Stasis", "Hypercoagulability", "Hypertension alone"], "a": 3, "w": "Three components only."}, {"q": "Lines of Zahn indicate:", "o": ["An antemortem thrombus", "A postmortem clot", "An embolus", "An infarct"], "a": 0, "w": "Formed in flowing blood."}, {"q": "The commonest source of pulmonary embolism:", "o": ["Left atrium", "Deep veins of the leg", "Carotid artery", "Portal vein"], "a": 1, "w": "Proximal DVT."}, {"q": "Arterial thrombi are:", "o": ["Pale and platelet-rich", "Red and soft", "Unattached", "Without layers"], "a": 0, "w": "White thrombus."}, {"q": "Venous thrombi typically extend:", "o": ["Against blood flow", "Towards the heart", "Away from the heart", "Not at all"], "a": 1, "w": "With venous flow."}, {"q": "A saddle embolus lodges at:", "o": ["Carotid bifurcation", "Bifurcation of the main pulmonary artery", "Aortic arch", "Renal artery"], "a": 1, "w": "Large embolus."}, {"q": "Paradoxical embolism requires:", "o": ["Atrial fibrillation", "A right-to-left shunt", "Mitral stenosis", "Aortic aneurysm"], "a": 1, "w": "Venous embolus reaches arteries."}, {"q": "Factor V Leiden causes:", "o": ["Bleeding", "Hypercoagulability", "Endothelial injury", "Stasis"], "a": 1, "w": "Resistance to protein C."}, {"q": "Fat embolism typically follows:", "o": ["Myocardial infarction", "Fracture of long bones", "Pregnancy", "Pneumonia"], "a": 1, "w": "Marrow fat enters veins."}, {"q": "Organisation of a thrombus involves:", "o": ["Complete dissolution", "Ingrowth of fibroblasts and capillaries", "Detachment", "Calcification only"], "a": 1, "w": "May recanalise."}, {"q": "Pulmonary infarcts are usually:", "o": ["Red (haemorrhagic) and wedge-shaped", "White and round", "Liquefactive", "Caseous"], "a": 0, "w": "Dual blood supply."}, {"q": "Decompression sickness is a form of:", "o": ["Fat embolism", "Gas embolism", "Amniotic fluid embolism", "Septic embolism"], "a": 1, "w": "Nitrogen bubbles."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>

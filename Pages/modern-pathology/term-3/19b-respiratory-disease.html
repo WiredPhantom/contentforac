@@ -1,541 +1,1023 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Airway and lung disease: English pathology lessons for II BUMS, UNIUG-MA, Paper II, Term III, with diagrams, clinical cases and explained answers.">
-  <title>19b · Airway and lung disease · Modern pathology | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count { white-space:nowrap; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump,.answer-link { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { text-align:left; padding:.65rem .8rem; }
-      .sketches .sketch { width:min(100%,14rem); height:6.6rem; margin:0 auto .4rem; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-    table caption { text-align:left; font-weight:650; color:var(--ink); padding:0 0 .5rem; }
-    .rail .topics a { padding-block:.28rem; }
-    .map-group > p { font-size:.86rem; color:var(--muted); }
-    .local .rank { min-width:2.1rem; }
-    @media screen and (max-width:36rem) { table caption { display:block; } }
-    @media print { caption,figcaption { break-after:avoid; } }
-    /* The stem splits into alternatives, not successive steps. */
-    .study-map { container-type:inline-size; }
-    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
-    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
-    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
-    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
-    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
-    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
-    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
-    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
-    @container (max-width:30rem) {
-      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
-      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
-      .fork-arms > li { margin-top:.55rem; }
-      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
-      .fork-arms > li:last-child::before { bottom:50%; }
-      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
-    }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Airway and lung disease · 19b · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) "\00a0\00a0"; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    table.st caption { display:block; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pathology · Mahiyatul Amraz</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav aria-label="Modern pathology chapters">
-          <p class="nav-label">Paper II · Term III</p>
-          <a href="18b-heart-disease.html"><span class="key">18b</span>Heart disease</a>
-          <a href="18c-vascular-disease.html"><span class="key">18c</span>Blood vessels</a>
-          <a href="#notes" aria-current="page"><span class="key">19b</span>Respiratory disease</a>
-        </nav>
-        <nav class="topics" aria-label="Conditions in this chapter">
-          <p class="nav-label">In this chapter</p>
-          <a href="#chronic-bronchitis">Chronic bronchitis</a>
-          <a href="#emphysema">Emphysema</a>
-          <a href="#asthma">Bronchial asthma</a>
-          <a href="#bronchiectasis">Bronchiectasis</a>
-          <a href="#pneumonia">Pneumonia</a>
-          <a class="map-link" href="18b-heart-disease.html#term-map">Study map &amp; marks →</a>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="19b" data-topic="19">
-      <header class="intro">
-        <p class="eyebrow">Modern pathology &nbsp;/&nbsp; 19b</p>
-        <h1>Airway and lung disease</h1>
-        <p class="lead">When someone struggles to breathe, is air failing to reach alveoli, is the exchange surface disappearing, or are air spaces filling with exudate? Use anatomy to distinguish chronic airway disease from acute pneumonia.</p>
-        <p class="meta">UNIUG-MA · II BUMS · Paper II · Term III · Chapter 3 of 3</p>
-        <p class="weight" data-topic-marks="15"><strong>Topic 19: 15 marks</strong><span>Shared across 19a and 19b in the full paper · MCQ, SAQ and LAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#obstructed-breath">Airflow map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
-      </header>
-      <details class="local"><summary>Learning objectives <span class="count">5 objectives</span><span class="arr" aria-hidden="true"></span></summary>
-        <ul>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#chronic-bronchitis">Define chronic bronchitis and explain its pathogenesis, morphology and clinical features.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#emphysema">Define emphysema and explain its types, pathogenesis, morphology and clinical features.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#asthma">Define bronchial asthma and explain its types, pathogenesis, morphology and clinical features.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#bronchiectasis">Define bronchiectasis and explain its types, pathogenesis, morphology, clinical features and complications.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#pneumonia">Classify pneumonia and compare the pathogenesis, morphology, clinical features and complications of community-acquired bacterial and viral pneumonia.</a></li>
-        </ul>
-      </details>
-      <section class="unit" id="chronic-bronchitis" aria-labelledby="h-chronic-bronchitis" data-row="19.11" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Large and small airways</p>
-        <h2 id="h-chronic-bronchitis">Chronic bronchitis: why the cough produces sputum</h2>
-        <p>Follow one breath. The lung is the <i>Ri’a</i> in <i>Amrāz Ri’a</i> (diseases of the lung). The <strong>bronchi</strong> are conducting tubes supported by cartilage and containing mucus glands. Smaller <strong>bronchioles</strong> lack cartilage; their calibre depends in part on the outward pull of neighbouring lung tissue. Beyond the last purely conducting bronchiole lies the <strong>acinus</strong>, a respiratory unit containing small passages and <strong>alveoli</strong>, the thin-walled air sacs where oxygen and carbon dioxide are exchanged with capillary blood. A patient may struggle to breathe because the tubes are narrowed, the supporting air-sac walls have disappeared, or the air spaces are filled with fluid. These are different lesions even if all cause breathlessness.</p>
-        <p><strong>Chronic bronchitis</strong> is defined clinically: productive cough (bringing up sputum) on most days for <strong>at least three months in each of two consecutive years</strong>, after other explanations for chronic cough have been excluded. The duration refers to each year, not six months added together in any pattern. It is not defined by a particular sputum colour, biopsy or measurement of airflow. Chronic bronchitis and <a href="#emphysema">emphysema</a> frequently overlap in chronic obstructive pulmonary disease (<strong>COPD</strong>), but mucus hypersecretion can occur without demonstrable persistent airflow obstruction.</p>
-        <h3>From repeated irritation to impaired airflow</h3>
-        <p>Repeated inhaled irritants, especially cigarette smoke and biomass smoke exposure, stimulate mucus production and injure ciliated epithelium. Healthy cilia normally move a thin film of mucus and trapped particles towards the throat. Irritation increases the amount to be cleared while impairing this clearance. Mucous gland enlargement and excess goblet cells (mucus-secreting surface cells) increase secretions; inflammatory cells and retained mucus worsen obstruction. Respiratory infections can precipitate exacerbations rather than being the sole initiating cause in every patient. With repeated injury and repair, fibrosis in the walls of small airways can produce persistent narrowing.</p>
-        <table>
-          <caption>Describe the airway at three scales</caption>
-          <thead><tr><th scope="col">Site</th><th scope="col">Structural finding</th><th scope="col">What it explains</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Large bronchi, gross</th><td data-label="Structural finding">Congested and oedematous mucosa with abundant mucus or mucopurulent secretions in the lumen.</td><td data-label="What it explains">A chronic productive cough. Extra pus can signal superimposed inflammation; colour alone does not identify the cause.</td></tr>
-            <tr><th scope="row">Large bronchi, microscopic</th><td data-label="Structural finding">Enlarged submucosal mucous glands and increased goblet cells. The Reid index is the thickness of the gland layer divided by the wall thickness between epithelium and cartilage. It is increased, often above 0.5, rather than around 0.4 or less.</td><td data-label="What it explains">Glands occupy an unusually large fraction of the bronchial wall. This explains mucus production; the index is a tissue correlate, not a clinical diagnostic requirement.</td></tr>
-            <tr><th scope="row">Small airways</th><td data-label="Structural finding">Goblet cell metaplasia (replacement by a mucus-secreting cell pattern), mucus plugs, inflammation and peribronchiolar fibrosis.</td><td data-label="What it explains">A small absolute loss of radius can substantially increase resistance. Small-airway disease explains much of the persistent airflow limitation when it develops.</td></tr>
-          </tbody>
-        </table>
-        <p>For example, if gland thickness is 0.6 mm and the epithelium-to-cartilage wall thickness is 1.0 mm, the ratio is <strong>0.6</strong>, not “60% of the airway is obstructed”. The denominator is a <i>wall</i> measurement, not the width of the lumen. A bronchiole has no cartilage or submucosal glands, so it is not where this index is measured.</p>
-        <p>Cough and sputum may precede dyspnoea for years. Exacerbations can increase sputum volume and breathlessness. If air no longer reaches some perfused alveoli well, blood leaving those units remains relatively low in oxygen: a low <strong>ventilation–perfusion ratio</strong>. In advanced disease widespread low alveolar oxygen and loss or remodelling of pulmonary vessels can raise pulmonary arterial pressure, placing a load on the right ventricle (<strong>cor pulmonale</strong>). Hypoxaemia, carbon dioxide retention or oedema can occur but not in every patient; appearance alone cannot separate chronic bronchitis from coexisting emphysema.</p>
-      </section>
-      <section class="unit" id="emphysema" aria-labelledby="h-emphysema" data-row="19.12" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Gas-exchange spaces</p>
-        <h2 id="h-emphysema">Emphysema: loss of walls and elastic recoil</h2>
-        <p><strong>Emphysema</strong> is permanent enlargement of air spaces distal to the terminal bronchiole <strong>with destruction of their walls</strong>, classically without conspicuous fibrosis. The second part of the definition matters: air trapping or temporary overinflation without wall destruction is not by itself emphysema. Fewer intervening septa mean less surface area and fewer capillaries available for gas exchange. Loss of elastic recoil and radial traction also allows small airways to close prematurely during expiration; this explains why a lesion of air sacs can produce <i>obstructive</i> physiology.</p>
-        <figure class="atlas" id="visual-guide" aria-labelledby="visual-guide-title">
-          <figcaption id="visual-guide-title"><span class="atlas-label">Illustrated guide</span><strong>Which part of the acinus is destroyed first?</strong></figcaption>
-          <div class="sketches">
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="ac-0" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"/></pattern></defs><path d="M5 39h22m-22 11h22"/><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="url(#ac-0)"/><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="var(--tint)"/><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="var(--tint)"/><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"/></svg><b>Centriacinar</b><small>The respiratory bronchiole at the start of the acinus is affected first; distal sacs are relatively spared early.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="ac-012" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"/></pattern></defs><path d="M5 39h22m-22 11h22"/><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="url(#ac-012)"/><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="url(#ac-012)"/><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="url(#ac-012)"/><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"/></svg><b>Panacinar</b><small>The acinus is enlarged more uniformly, from respiratory bronchiole to terminal sacs.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="ac-2" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"/></pattern></defs><path d="M5 39h22m-22 11h22"/><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="var(--tint)"/><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="var(--tint)"/><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="url(#ac-2)"/><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"/></svg><b>Distal acinar</b><small>The distal region near a pleural or septal boundary (dashed line) is affected. Subpleural bullae can rupture.</small></div>
-          </div>
-          <p class="atlas-note">Read each schematic from the small airway on the left towards the edge of the acinus on the right. Hatching marks the region predominantly affected, not a blocked passage. Irregular scar-associated emphysema has no consistent location along this axis.</p>
-        </figure>
-        <table>
-          <caption>Types are distributions of tissue loss, not stages that everybody passes through</caption>
-          <thead><tr><th scope="col">Type</th><th scope="col">Site within the acinus</th><th scope="col">Usual association or consequence</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Centriacinar (centrilobular)</th><td data-label="Site within the acinus">Central or proximal acinus around respiratory bronchioles; more distal alveoli remain relatively intact early.</td><td data-label="Usual association or consequence">Commonly smoking-related, with upper-lobe and apical predominance. Advanced areas can merge and the original pattern may be less obvious.</td></tr>
-            <tr><th scope="row">Panacinar (panlobular)</th><td data-label="Site within the acinus">More uniform enlargement of respiratory bronchioles, ducts and sacs throughout the acinus.</td><td data-label="Usual association or consequence">Classically associated with severe inherited alpha-1 antitrypsin deficiency, often more marked in lower lobes. The term describes distribution, not a genetic test result.</td></tr>
-            <tr><th scope="row">Distal acinar (paraseptal)</th><td data-label="Site within the acinus">Distal acinus near pleura, lobular septa or scars.</td><td data-label="Usual association or consequence">Subpleural enlarged spaces may coalesce into bullae. Rupture into the pleural space can cause a spontaneous pneumothorax and sudden pleuritic pain.</td></tr>
-            <tr><th scope="row">Irregular (scar-associated)</th><td data-label="Site within the acinus">Patchy involvement of different parts of an acinus adjacent to a scar.</td><td data-label="Usual association or consequence">Often a local incidental finding; it need not cause the widespread obstruction of symptomatic COPD.</td></tr>
-          </tbody>
-        </table>
-        <h3>Why elastic walls disappear</h3>
-        <p>Proteases are enzymes that break down proteins. Inflammatory cells such as neutrophils and macrophages release proteases; local antiproteases normally limit injury to elastic and other matrix proteins. <strong>Alpha-1 antitrypsin</strong> is an important inhibitor of neutrophil elastase. Severe deficiency reduces this protection. In smoking-related disease, inflammatory recruitment increases the protease burden, oxidants injure the lining and can impair antiprotease activity, and repair is insufficient to replace the damaged architecture. These are interacting explanations for matrix loss, not two competing kinds of emphysema. Smoke exposure can worsen inherited susceptibility.</p>
-        <p>Grossly the lungs can be overexpanded and pale, sometimes with large thin-walled air spaces (<strong>bullae</strong>) near the surface. Microscopically enlarged neighbouring air spaces run together as septa and their capillaries are lost; remaining septa are stretched and attenuated. Small conducting airways lose the surrounding attachments that previously held them open. During expiration the pressure around these unsupported airways can narrow them, trapping gas and increasing residual lung volume. Hyperinflation flattens the diaphragm and makes each subsequent breath mechanically costly.</p>
-        <p>Progressive exertional breathlessness, prolonged expiration and diminished breath sounds fit this mechanism. Cough with heavy sputum points to an airway component as well; not all patients fit one pattern. Spirometry measures volume exhaled in the first second (<strong>FEV₁</strong>) and the forced vital capacity (<strong>FVC</strong>, the total volume forcibly exhaled after a full inspiration). A persistently low FEV₁/FVC ratio after a bronchodilator supports persistent airflow obstruction in the proper context; it does not show under the microscope <i>which</i> lesion is present. Gas transfer capacity is often reduced in significant emphysema because septal surface and capillaries have been lost, unlike uncomplicated asthma. Severe disease can progress to respiratory failure or pulmonary hypertension.</p>
-      </section>
-      <section class="unit" id="asthma" aria-labelledby="h-asthma" data-row="19.13" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Reactive airways</p>
-        <h2 id="h-asthma">Bronchial asthma: why airflow varies</h2>
-        <p><strong>Bronchial asthma</strong> is a heterogeneous inflammatory airway disorder characterised by variable symptoms and variable expiratory airflow limitation. The bronchi can narrow excessively in response to stimuli (<strong>airway hyperresponsiveness</strong>). Smooth muscle contraction, mucosal swelling and mucus all narrow the lumen; relief of contraction may improve flow rapidly even while inflammation persists. Repeated inflammation can remodel the wall and leave a less reversible component. Thus “often reversible” does not mean every episode reverses completely or routine spirometry must be abnormal between episodes.</p>
-        <table>
-          <caption>Causes and clinical contexts of bronchial asthma</caption>
-          <thead><tr><th scope="col">Pattern or trigger</th><th scope="col">What is distinctive</th><th scope="col">How to avoid over-interpreting the label</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Allergic (atopic) asthma</th><td data-label="What is distinctive">Often begins early in a person with allergic rhinitis, eczema or a family tendency to atopy. An IgE-mediated response to an allergen can produce immediate narrowing and later inflammation.</td><td data-label="How to avoid over-interpreting the label">Atopy is a predisposition to IgE responses. A positive allergy test shows sensitisation, not proof that every episode is caused by that allergen.</td></tr>
-            <tr><th scope="row">Non-atopic asthma</th><td data-label="What is distinctive">Symptoms can be provoked by respiratory viral illness, irritants, cold air, exercise or emotion without demonstrable sensitisation to a specific allergen.</td><td data-label="How to avoid over-interpreting the label">A trigger is not a complete cellular mechanism. Exercise and infection can also trigger symptoms in someone with allergic asthma.</td></tr>
-            <tr><th scope="row">Drug-associated asthma</th><td data-label="What is distinctive">In susceptible people, aspirin and other cyclo-oxygenase-1 inhibitors can provoke bronchoconstriction in association with abnormal leukotriene signalling, often with nasal polyps.</td><td data-label="How to avoid over-interpreting the label">This is not usually an IgE response to the tablet and does not apply to everyone with asthma.</td></tr>
-            <tr><th scope="row">Occupational asthma</th><td data-label="What is distinctive">Repeated workplace exposure to a sensitising substance or an intense irritant can cause symptoms related to that environment.</td><td data-label="How to avoid over-interpreting the label">Improvement away from work is a useful history clue, not a tissue diagnosis. These categories can overlap.</td></tr>
-          </tbody>
-        </table>
-        <h3>Two time scales: contraction now, remodelling later</h3>
-        <p>In a common allergic pathway, type 2 helper T cells release messenger proteins that promote production of the allergy-associated antibody immunoglobulin E (IgE) (especially through interleukin-4), eosinophil recruitment (interleukin-5) and mucus production (interleukin-13). In a sensitised airway, allergen exposure can activate IgE-bearing mast cells. Histamine and leukotrienes cause early smooth muscle contraction, increased vascular permeability and secretion. Later, eosinophils and other inflammatory cells can injure the epithelium and maintain hyperresponsiveness. Not every asthma phenotype is eosinophil-rich or IgE-driven; the variable pattern of airflow and symptoms remains central.</p>
-        <p>In a severe episode the lungs may be distended and smaller airways obstructed by tenacious mucus. Microscopy can show mucus plugs, epithelial shedding, eosinophils and oedema. <strong>Curschmann spirals</strong> are coiled mucus casts of small airways; <strong>Charcot–Leyden crystals</strong> reflect eosinophil breakdown. They can be clues but are neither necessary nor specific. Over time, subepithelial collagen makes the basement membrane region appear thickened, smooth muscle enlarges, goblet cells and mucous glands increase and vascularity can increase. This combination is <strong>airway remodelling</strong>; destruction of alveolar septa is not its defining lesion.</p>
-        <p>Episodes of wheeze, chest tightness, cough and breathlessness often vary across the day or night and with exposures. A fall in expiratory flow during symptoms followed by demonstrable improvement, or significant variation over time, supports variable airflow limitation. Wheezing alone does not distinguish asthma from other narrowing. In a severe attack a quiet or “silent” chest with exhaustion can mean too little air is moving to make a wheeze, not recovery. A sustained severe attack (historically <strong>status asthmaticus</strong>) can cause respiratory failure and is an emergency.</p>
-        <p class="takeaway"><strong>Contrast two airway walls:</strong> smooth muscle contraction in asthma can change calibre from hour to hour; remodelling can add fixed narrowing. In <a href="#bronchiectasis">bronchiectasis</a>, muscle and elastic support have been destroyed and the affected lumen is permanently enlarged. Both can contain mucus, but mucus alone cannot tell them apart.</p>
-    <figure class="atlas study-map" id="obstructed-breath" aria-labelledby="obstructed-breath-heading">
-      <figcaption id="obstructed-breath-heading"><span class="atlas-label">Mind map</span><strong>Three lesions that make expiration difficult</strong></figcaption>
-      <p class="fork-root">Air leaves slowly. Which structure is responsible?</p>
-      <ul class="fork-arms">
-        <li><strong>Contracted smooth muscle</strong>In asthma, variable bronchial muscle contraction can rapidly change lumen size. A bronchodilator may relieve this component without removing the underlying inflammation.</li>
-        <li><strong>Mucus and swollen wall</strong>Chronic bronchitis can narrow airways from within and from the wall; productive cough is an important clue. Mucus plugging can coexist with asthma.</li>
-        <li><strong>Loss of supporting walls</strong>In emphysema, loss of elastic recoil and radial traction promotes small-airway collapse on expiration. Opening the airway does not reconstruct destroyed alveolar walls.</li>
-      </ul>
-      <p class="atlas-note"><strong>Connect mechanism to the patient.</strong> These mechanisms can coexist. An obstructive spirometry pattern establishes airflow limitation, not which lesion is present by itself.</p>
-    </figure>
-      </section>
-      <section class="unit" id="bronchiectasis" aria-labelledby="h-bronchiectasis" data-row="19.14" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Damaged bronchi</p>
-        <h2 id="h-bronchiectasis">Bronchiectasis: a permanently dilated airway</h2>
-        <p><strong>Bronchiectasis</strong> is abnormal <i>permanent dilatation</i> of bronchi and bronchioles associated with destruction of their supporting muscle and elastic tissue. In the classic suppurative form, defective clearance or obstruction allows persistent inflammation; the dilated tubes then retain more secretions, perpetuating injury. A wide, flabby tube full of mucus is not an efficiently ventilated tube. Reversible airway dilatation during an acute infection alone does not establish this chronic lesion.</p>
-        <figure class="atlas" id="clearance-loop" aria-labelledby="clearance-loop-title">
-          <figcaption id="clearance-loop-title"><span class="atlas-label">Mechanism map</span><strong>Why loss of clearance becomes a cycle</strong></figcaption>
-          <ol class="flow-list">
-              <li><strong>Impaired clearance</strong><span>Obstruction, thick secretions or poorly functioning cilia allow material to remain in an airway.</span></li>
-              <li><strong>Suppurative inflammation</strong><span>Persistent or recurrent infection and neutrophil-rich inflammation injure the lining and deeper wall.</span></li>
-              <li><strong>Structural loss</strong><span>Damage extends to elastic tissue and smooth muscle; repair with scarring leaves distorted, widened bronchi.</span></li>
-              <li><strong>Further retention</strong><span>Secretions pool in these abnormal spaces. Recurrent exacerbations add more inflammatory injury.</span></li>
-          </ol>
-          <p class="atlas-note">The final change feeds back to the first: damaged, widened bronchi empty poorly. Cystic fibrosis, ciliary disorders, local obstruction and severe previous infection can enter the cycle at different points.</p>
-        </figure>
-        <h3>Distribution asks “why here?”; shape asks “what remains?”</h3>
-        <p>A tumour, inhaled foreign body or external compression can block one bronchus and cause <strong>localised</strong> disease beyond it. More widespread or bilateral disease suggests a general clearance problem such as cystic fibrosis (abnormally tenacious secretions), primary ciliary dyskinesia (impaired ciliary transport), immune deficiency with recurrent infection, or extensive post-infective injury. Allergic bronchopulmonary aspergillosis is an immune disease associated with asthma and often central bronchiectasis. In <strong>traction bronchiectasis</strong>, surrounding fibrotic lung physically pulls airways open: it gives a similar imaging appearance but is not initiated by the same suppurative cycle.</p>
-        <p>Morphological types describe the outline. <strong>Cylindrical</strong> bronchi are uniformly widened and fail to taper; <strong>varicose</strong> bronchi show alternating dilatation and narrowing; <strong>saccular or cystic</strong> bronchi end in large bag-like spaces, often containing pus. The gross cut surface may show dilated thick-walled airways extending almost to the pleura instead of tapering away. Microscopy shows acute and chronic inflammation, epithelial ulceration and loss of muscle or elastic tissue; fibrosis may replace the destroyed wall. Dilatation of conducting tubes is the key, unlike the distal air-space enlargement of emphysema.</p>
-        <p>Clinical clues include a longstanding cough with copious or intermittently purulent sputum, recurrent febrile exacerbations, crackles and sometimes clubbing (bulbous enlargement of the fingertips). Haemoptysis (coughing blood) can result from enlarged, fragile bronchial vessels in the chronically inflamed wall. High-resolution CT may show bronchi wider than accompanying pulmonary arterial branches (the “signet-ring” appearance), absent tapering or visible airways close to the pleura. Interpreting these signs in clinical context supports permanent structural disease; sputum quantity alone does not.</p>
-        <p>Complications include recurrent pneumonia, focal abscesses, severe bronchial bleeding, respiratory failure and pulmonary hypertension with right heart strain in extensive disease. Longstanding uncontrolled suppuration can rarely give rise to secondary AA amyloidosis, in which an inflammation-related protein accumulates in organs such as the kidney. Significant haemoptysis or acute respiratory distress needs urgent assessment. Chronic bronchitis can produce cough and sputum too, but its clinical duration criterion does not demonstrate permanent bronchial dilatation.</p>
-      </section>
-      <section class="unit" id="pneumonia" aria-labelledby="h-pneumonia" data-row="19.15" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Alveoli and interstitium</p>
-        <h2 id="h-pneumonia">Community-acquired bacterial and viral pneumonia</h2>
-        <p><strong>Pneumonia</strong> is infection of lung parenchyma, the gas-exchanging tissue, with an inflammatory response in alveoli, their supporting walls (<strong>interstitium</strong>), or both. It is not just inflammation of the conducting bronchi. <strong>Community-acquired</strong> describes where the illness was acquired, outside the hospital setting or already developing at admission. It does not identify the organism, the lobe involved or the severity. Compare <a href="#bacterial-pneumonia">bacterial air-space disease</a> with <a href="#viral-pneumonia">viral interstitial disease</a>; these are characteristic patterns with important overlap.</p>
-        <table>
-          <caption>Three useful axes of classification</caption>
-          <thead><tr><th scope="col">Question</th><th scope="col">Categories</th><th scope="col">Clinical use and limitation</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Where or in whom?</th><td data-label="Categories">Community-acquired, hospital-acquired (including ventilator-associated), and infections in an immunocompromised host.</td><td data-label="Clinical use and limitation">Setting and host defences change the likely causes; immune compromise can exist in the community or in hospital.</td></tr>
-            <tr><th scope="row">What initiated it?</th><td data-label="Categories">Bacterial, viral, fungal or other infection. Aspiration can lead to infection when contaminated material reaches the lower tract.</td><td data-label="Clinical use and limitation">Sterile chemical injury from aspirated gastric contents is pneumonitis; it is not necessarily bacterial pneumonia at onset.</td></tr>
-            <tr><th scope="row">Where is the inflammation?</th><td data-label="Categories">Lobar air-space consolidation; patchy bronchiolocentric air-space disease (bronchopneumonia); predominantly interstitial inflammation.</td><td data-label="Clinical use and limitation">Morphology and cause are separate axes. A bacterial infection may be interstitial, and viral disease may damage or fill alveoli in severe cases.</td></tr>
-          </tbody>
-        </table>
-        <figure class="atlas" id="lung-spaces" aria-labelledby="lung-spaces-title">
-          <figcaption id="lung-spaces-title"><span class="atlas-label">Illustrated guide</span><strong>Look inside the alveolus, then at its wall</strong></figcaption>
-          <div class="sketches">
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="var(--paper)" stroke-width="1.6"/><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="var(--paper)" stroke-width="1.6"/><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="var(--paper)" stroke-width="1.6"/><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="var(--paper)" stroke-width="1.6"/><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="var(--paper)" stroke-width="1.6"/><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="var(--paper)" stroke-width="1.6"/></svg><b>Air-filled alveoli</b><small>Air is separated from capillary blood by thin septa; empty space is normal here.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="lung-fill" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"/></pattern></defs><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="url(#lung-fill)" stroke-width="1.6"/><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="url(#lung-fill)" stroke-width="1.6"/><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="url(#lung-fill)" stroke-width="1.6"/><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="url(#lung-fill)" stroke-width="1.6"/><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="url(#lung-fill)" stroke-width="1.6"/><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="url(#lung-fill)" stroke-width="1.6"/></svg><b>Alveolar exudate</b><small>Hatching occupies the spaces. Fluid, neutrophils and fibrin displace air, causing consolidation.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="var(--paper)" stroke-width="5"/><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="var(--paper)" stroke-width="5"/><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="var(--paper)" stroke-width="5"/><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="var(--paper)" stroke-width="5"/><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="var(--paper)" stroke-width="5"/><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="var(--paper)" stroke-width="5"/></svg><b>Interstitial injury</b><small>Thick lines represent expanded, inflamed septa; air spaces may be relatively open early.</small></div>
-          </div>
-          <p class="atlas-note">These are patterns, not organism tests. An air space filled with inflammatory exudate transmits sound and appears dense on imaging; thickened septa can impair exchange even when the air space is not full of pus.</p>
-        </figure>
-        <h3 id="bacterial-pneumonia">Community-acquired bacterial pneumonia</h3>
-        <p><strong>Cause and development.</strong> Cough, ciliary transport and alveolar macrophages normally protect the distal lung. Aspiration of small amounts of upper-airway secretions or inhalation can introduce organisms. When host defences are impaired or overwhelmed, alveolar inflammation increases capillary permeability and recruits neutrophils. An <strong>exudate</strong> rich in protein, fluid, fibrin and inflammatory cells replaces air. The tissue becomes relatively solid (<strong>consolidation</strong>). Blood can still cross these poorly ventilated areas, so arterial oxygen can fall. Older age, impaired swallowing or consciousness, chronic lung disease and a recent viral illness are common predisposing contexts.</p>
-        <p>Streptococcus pneumoniae is a classic community-acquired bacterial cause. Haemophilus influenzae is important in people with chronic airway disease; Staphylococcus aureus is one possible cause of severe secondary bacterial disease after influenza. These are associations, not one-to-one rules. Some community-acquired bacteria, such as Mycoplasma pneumoniae, can produce a less exudative, predominantly interstitial picture. A radiograph alone does not name the pathogen.</p>
-        <p><strong>Morphology.</strong> In <strong>lobar pneumonia</strong> confluent consolidation occupies much or all of a lobe. The classic sequence in untreated pneumococcal lobar disease is a model of the inflammatory response, not a clock observed in every patient. In <strong>bronchopneumonia</strong>, patchy neutrophilic foci cluster around bronchioles, often at multiple sites or on both sides; neighbouring patches can merge. Both can cause fever and hypoxaemia and both may be bacterial. Fibrinous pleuritis can occur when the lesion reaches a pleural surface.</p>
-        <table>
-          <caption>Classic lobar changes: explain the name of each stage</caption>
-          <thead><tr><th scope="col">Stage</th><th scope="col">What fills the lung or its air spaces?</th><th scope="col">Gross or functional effect</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Congestion</th><td data-label="What fills the lung or its air spaces?">Engorged capillaries, intra-alveolar oedema and relatively few neutrophils initially.</td><td data-label="Gross or functional effect">The lobe is heavy, red and wet; there is less air than normal.</td></tr>
-            <tr><th scope="row">Red hepatisation</th><td data-label="What fills the lung or its air spaces?">Red cells, neutrophils and fibrin pack the alveolar spaces.</td><td data-label="Gross or functional effect">Firm, red and airless, with liver-like solidity. “Hepatisation” describes texture, not a change into liver tissue.</td></tr>
-            <tr><th scope="row">Grey hepatisation</th><td data-label="What fills the lung or its air spaces?">Red cells break down while fibrin and neutrophilic exudate remain.</td><td data-label="Gross or functional effect">The lobe turns grey-brown and is still consolidated; the colour change alone is not resolution.</td></tr>
-            <tr><th scope="row">Resolution</th><td data-label="What fills the lung or its air spaces?">Enzymatic breakdown and macrophage clearance remove exudate if the framework remains intact.</td><td data-label="Gross or functional effect">Air spaces reopen and architecture can return towards normal. Unresolved exudate may instead organise into fibrous tissue.</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Features and complications.</strong> A typical presentation is acute fever with rigors, cough producing sputum, breathlessness and pleuritic pain when the pleura is involved. Rapid breathing, localised crackles, dullness to percussion or bronchial breath sounds over a dense lobe can follow. Older people may present with confusion rather than classic symptoms. Extension to pleura can produce a parapneumonic effusion; <strong>empyema</strong> is pus in the pleural space. Destruction <i>within lung tissue</i> can form an <strong>abscess</strong>, a cavity containing pus. Other complications include bacteraemia and sepsis, distant infection, organisation of exudate and acute respiratory failure. An effusion beside a pneumonia is not automatically an empyema.</p>
-        <h3 id="viral-pneumonia">Community-acquired viral pneumonia</h3>
-        <p><strong>Cause and development.</strong> Influenza viruses, respiratory syncytial virus and SARS-CoV-2 are among community causes. Involvement of respiratory epithelium and the host inflammatory response can injure bronchiolar lining and alveolar septa. Age, pregnancy for some infections, impaired immunity and underlying heart or lung disease can influence severity. Upper-airway symptoms alone do not establish pneumonia: the important change is injury reaching the gas-exchanging lung.</p>
-        <p><strong>Morphology.</strong> The lungs may be congested with patchy or more diffuse involvement rather than a single solid lobe. Microscopically alveolar septa are widened by oedema and predominantly mononuclear cells, often lymphocytes. In milder interstitial disease the air spaces are relatively free of neutrophil-rich exudate. In severe disease injury to the alveolar–capillary barrier can produce <strong>diffuse alveolar damage</strong>: protein-rich oedema and necrotic cell debris line alveoli as hyaline membranes, followed by proliferation of reparative type II pneumocytes (alveolar lining cells). This can underlie acute respiratory distress syndrome (<strong>ARDS</strong>). Hyaline membranes indicate severe injury, not a specific virus.</p>
-        <p><strong>Features and complications.</strong> Fever, malaise, muscle aches, dry cough and breathlessness are common, often with diffuse rather than sharply lobar imaging changes. Hypoxaemia can be marked because the injured barrier impairs exchange. Severe disease may lead to ARDS, respiratory failure and, in some cases, organising injury after the acute illness. Epithelial damage and impaired clearance can permit a <i>second</i>, bacterial pneumonia. New fever, purulent sputum and focal consolidation after initial improvement justify considering superinfection, but do not prove it without further clinical assessment. Viral illness need not be mild, and bacterial disease need not produce coloured sputum.</p>
-        <p class="takeaway"><strong>Compare causes, not stereotypes:</strong> dense focal air-space exudate with many neutrophils favours a typical bacterial pattern. Predominant lymphocytic septal inflammation with relatively open spaces favours an interstitial pattern, often viral. Imaging, oxygenation, clinical course and appropriate diagnostic evidence must be integrated; neither symptom pattern nor one field of tissue identifies the cause on its own.</p>
-      </section>
-      <section class="case-study" id="worked-case" aria-labelledby="case-title">
-        <p class="case-label">Worked case</p><h2 id="case-title">First the walls, then the air spaces</h2>
-        <p class="case-stem">An older adult has influenza with fever, dry cough and bilateral patchy lung changes. After a brief improvement, fever returns with productive cough and a new dense opacity confined to one lobe. Oxygen saturation falls. How could two different pathological processes account for this sequence?</p>
-        <ol class="case-reasoning">
-          <li><strong>Locate the first injury.</strong> A viral illness can inflame the bronchiolar lining and interstitium. Oedema and mononuclear cells widen the alveolar septa, so gas exchange can be impaired even without a lobe full of pus.</li>
-          <li><strong>Explain the change of course.</strong> Renewed fever and focal consolidation after improvement raise concern for secondary bacterial pneumonia in a lung with injured epithelium and impaired clearance. Worsening viral injury and other causes are also possible; the sequence is a clue, not an organism test.</li>
-          <li><strong>Account for the dense lobe and hypoxaemia.</strong> If many contiguous alveoli fill with neutrophilic exudate they lose their air and become radiologically dense. Perfusion of poorly ventilated spaces contributes to falling oxygen saturation. This does not require primary obstruction of a large bronchus.</li>
-          <li><strong>Place a complication.</strong> Pus within a newly formed parenchymal cavity is an abscess; pus in the pleural space is empyema. Both can complicate bacterial pneumonia but their locations differ. Severe respiratory deterioration warrants urgent assessment rather than waiting for a textbook sequence.</li>
-        </ol>
-      </section>
-      <section class="revision" id="recall" aria-labelledby="h-recall">
-        <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
-        <p>Try answering first, then open the reasoning. The labels describe the material, not the likelihood of a particular exam question.</p>
-        <details class="quiz"><summary><span class="qtype">Define · MK</span><span>A person reports productive cough for six months during one year only. Does this alone meet the clinical definition of chronic bronchitis?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>No. The conventional definition requires at least three months in each of two consecutive years after other causes are excluded. A gland-rich bronchial wall can explain the mucus but the Reid index is not a substitute for this history. Persistent airflow obstruction is a related, separate assessment.</p>
-            <p class="answer-link"><a href="#chronic-bronchitis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Explain · MK</span><span>In emphysema the air spaces are larger. Why is exhalation harder and gas transfer often worse?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>The enlarged spaces result from destruction of walls, not creation of useful exchange area. Septa and capillaries are lost, reducing transfer area. Reduced elastic recoil and loss of traction allow small airways to close during expiration, trapping air in the larger but inefficient spaces.</p>
-            <p class="answer-link"><a href="#emphysema">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Compare · MK</span><span>Compare the early acinar distribution in smoking-related emphysema and severe alpha-1 antitrypsin deficiency.</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Smoking-related centriacinar disease tends to begin around proximal respiratory bronchioles, often in upper lobes. Severe deficiency classically gives more uniform panacinar destruction with lower-lobe predominance. These are typical associations, not findings that establish the exposure or genotype by themselves.</p>
-            <p class="answer-link"><a href="#emphysema">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Apply · MK</span><span>During one attack airflow improves quickly; after years of illness some obstruction persists. Are these findings incompatible with asthma?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>No. Smooth muscle contraction is variable and can abate rapidly. Mucosal oedema and mucus may persist longer, and repeated injury can cause subepithelial fibrosis and increased muscle mass. A remodelled wall may not return fully to its original calibre when the acute contraction ends.</p>
-            <p class="answer-link"><a href="#asthma">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Differentiate · MK</span><span>A CT scan shows bronchi that fail to taper and reach nearly to the pleura in a patient with recurrent purulent sputum. What would chronic bronchitis alone fail to explain?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Chronic bronchitis explains recurrent mucus production. Permanent dilatation with loss of normal taper points to bronchiectasis and damage to the muscle and elastic wall. Secretions then pool and recurrent inflammation can produce further destruction or bleeding.</p>
-            <p class="answer-link"><a href="#bronchiectasis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Classify · MK</span><span>Does a report of “bronchopneumonia” prove that the infection began in hospital?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>No. Bronchopneumonia describes patchy bronchiolocentric consolidation; hospital-acquired describes the setting. Either patchy or lobar disease may occur in the community. The distribution, setting and likely cause are useful but independent axes.</p>
-            <p class="answer-link"><a href="#pneumonia">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Long-answer practice · MK</span><span>Contrast a red hepatised lobe with a lung showing thickened, lymphocyte-rich septa. What would suggest progression to severe barrier injury?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>In red hepatisation alveoli fill with red cells, neutrophils and fibrin, producing liver-like consolidation in a classic bacterial pattern. In interstitial pneumonia inflammation chiefly expands the septa; spaces can remain partly aerated early. Diffuse alveolar damage with protein-rich oedema and hyaline membranes indicates severe barrier injury and may accompany viral pneumonia with ARDS, but is not virus-specific.</p>
-            <p class="answer-link"><a href="#pneumonia">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Locate · MK</span><span>Why are post-pneumonic empyema and lung abscess not interchangeable terms?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Empyema is pus in the pleural space around the lung; an abscess is destruction of lung tissue with a pus-containing cavity inside it. Both can follow infection, but the tissue compartment and mechanism of accumulation differ.</p>
-            <p class="answer-link"><a href="#pneumonia">Revisit the explanation</a></p>
-          </div>
-        </details>
-      </section>
-      <footer class="reader-footer">
-        <p class="top-link"><a href="18b-heart-disease.html#term-map">Term III study map</a> · <a href="#notes">Back to top ↑</a></p>
-        <nav class="pager" aria-label="Previous and next chapters">
-          <a rel="prev" href="18c-vascular-disease.html"><small>← Previous · 18c</small>Blood vessels</a>
-        </nav>
-        <p class="copyright">© <span data-current-year></span> accela</p>
-      </footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pathology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Airway and lung disease</h1>
+  <p class="lede"><span><em>Topic</em>19b</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ, SAQ + LAQ</span><span><em>Marks</em>15 for Topic 19</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="19b" data-topic="19" data-term="3">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="19.11" title="Must know">MK</abbr><a href="#chronic-bronchitis">Define chronic bronchitis and explain its pathogenesis, morphology and clinical features.</a></li><li><abbr class="rank mk" data-row="19.12" title="Must know">MK</abbr><a href="#emphysema">Define emphysema and explain its types, pathogenesis, morphology and clinical features.</a></li><li><abbr class="rank mk" data-row="19.13" title="Must know">MK</abbr><a href="#asthma">Define bronchial asthma and explain its types, pathogenesis, morphology and clinical features.</a></li><li><abbr class="rank mk" data-row="19.14" title="Must know">MK</abbr><a href="#bronchiectasis">Define bronchiectasis and explain its types, pathogenesis, morphology, clinical features and complications.</a></li><li><abbr class="rank mk" data-row="19.15" title="Must know">MK</abbr><a href="#pneumonia">Classify pneumonia and compare the pathogenesis, morphology, clinical features and complications of community-acquired bacterial and viral pneumonia.</a></li></ul><p class="marks-line" data-topic-marks="15"><strong>Topic 19: 15 marks</strong> · <span>Shared across 19a and 19b in the full paper · MCQ, SAQ and LAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper II · Term III · Chapter 24 of 24</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Which part of the acinus is destroyed first?</a><a href="#obstructed-breath">Three lesions that make expiration difficult</a><a href="#clearance-loop">Why loss of clearance becomes a cycle</a><a href="#lung-spaces">Look inside the alveolus, then at its wall</a></nav>
+<h2>Understand it first</h2>
+<p>When someone struggles to breathe, <mark>is air failing to reach alveoli, is the exchange surface disappearing, or are air spaces filling with exudate?</mark> Use anatomy to distinguish chronic airway disease from acute pneumonia.</p>
+<h2 id="chronic-bronchitis">Chronic bronchitis: why the cough produces sputum</h2>
+<p>Follow one breath. The lung is the Ri'a in Amrāz Ri'a (diseases of the lung). The <strong>bronchi</strong> are conducting tubes supported by cartilage and containing mucus glands. Smaller <strong>bronchioles</strong> lack cartilage; their calibre depends in part on the outward pull of neighbouring lung tissue. Beyond the last purely conducting bronchiole lies the <strong>acinus</strong>, a respiratory unit containing small passages and <strong>alveoli</strong>, the thin-walled air sacs where oxygen and carbon dioxide are exchanged with capillary blood. A patient may struggle to breathe because the tubes are narrowed, the supporting air-sac walls have disappeared, or the air spaces are filled with fluid. These are different lesions even if all cause breathlessness.</p>
+<figure aria-labelledby="visual-guide-title" class="atlas" id="visual-guide">
+<figcaption id="visual-guide-title"><span class="atlas-label">Illustrated guide</span><strong>Which part of the acinus is destroyed first?</strong></figcaption>
+<div class="sketches">
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><defs><pattern height="6" id="ac-0" patternunits="userSpaceOnUse" width="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"></path></pattern></defs><path d="M5 39h22m-22 11h22"></path><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="url(#ac-0)"></path><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="var(--tint)"></path><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="var(--tint)"></path><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"></path></svg><b>Centriacinar</b><small>The respiratory bronchiole at the start of the acinus is affected first; distal sacs are relatively spared early.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><defs><pattern height="6" id="ac-012" patternunits="userSpaceOnUse" width="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"></path></pattern></defs><path d="M5 39h22m-22 11h22"></path><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="url(#ac-012)"></path><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="url(#ac-012)"></path><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="url(#ac-012)"></path><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"></path></svg><b>Panacinar</b><small>The acinus is enlarged more uniformly, from respiratory bronchiole to terminal sacs.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><defs><pattern height="6" id="ac-2" patternunits="userSpaceOnUse" width="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"></path></pattern></defs><path d="M5 39h22m-22 11h22"></path><path d="M27 34q19-13 30 3v16q-10 15-30 3Z" fill="var(--tint)"></path><path d="M61 30q23-16 31 6v18q-14 19-31 6Z" fill="var(--tint)"></path><path d="M96 26q13-13 23-5t12 15q14 9 1 20 0 14-14 15-13 4-22-10Z" fill="url(#ac-2)"></path><path d="M58 43h3m32 0h3m49-31v65" stroke-dasharray="3 3"></path></svg><b>Distal acinar</b><small>The distal region near a pleural or septal boundary (dashed line) is affected. Subpleural bullae can rupture.</small></div>
+</div>
+<p class="atlas-note">Read each schematic from the small airway on the left towards the edge of the acinus on the right. Hatching marks the region predominantly affected, not a blocked passage. Irregular scar-associated emphysema has no consistent location along this axis.</p>
+</figure>
+<p><strong>Chronic bronchitis</strong> is defined clinically: <mark>productive cough (bringing up sputum) on most days for at least three months in each of two consecutive years</mark>, after other explanations for chronic cough have been excluded. The duration refers to each year, not six months added together in any pattern. It is not defined by a particular sputum colour, biopsy or measurement of airflow. Chronic bronchitis and emphysema frequently overlap in chronic obstructive pulmonary disease (<strong>COPD</strong>), but mucus hypersecretion can occur without demonstrable persistent airflow obstruction.</p>
+<h3><span class="no">1</span>From repeated irritation to impaired airflow</h3>
+<p>Repeated inhaled irritants, especially <strong>cigarette smoke</strong> and biomass smoke exposure (also air pollution and occupational dusts), stimulate mucus production and injure ciliated epithelium. Healthy cilia normally move a thin film of mucus and trapped particles towards the throat. Irritation increases the amount to be cleared while impairing this clearance. Mucous gland enlargement (<strong>hypertrophy</strong>) and excess <strong>goblet cells</strong> (mucus-secreting surface cells) increase secretions; inflammatory cells and retained mucus worsen obstruction. Respiratory infections can precipitate exacerbations rather than being the sole initiating cause in every patient. With repeated injury and repair, fibrosis in the walls of small airways can produce persistent narrowing.</p>
+
+<div class="tw"><table class="st"><caption>Morphology of chronic bronchitis</caption>
+<thead>
+<tr>
+<th>Site</th>
+<th>Structural finding</th>
+<th>What it explains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Site">Large bronchi, gross</td>
+<td data-label="Structural finding">Congested and oedematous mucosa with abundant mucus or mucopurulent secretions in the lumen.</td>
+<td data-label="What it explains">A chronic productive cough. Extra pus can signal superimposed inflammation; colour alone does not identify the cause.</td>
+</tr>
+<tr>
+<td data-label="Site">Large bronchi, microscopic</td>
+<td data-label="Structural finding">Enlarged submucosal mucous glands and increased goblet cells. The <strong>Reid index</strong> is the thickness of the gland layer divided by the wall thickness between epithelium and cartilage. It is increased, often above 0.5, rather than around 0.4 or less. Squamous metaplasia may occur.</td>
+<td data-label="What it explains">Glands occupy an unusually large fraction of the bronchial wall. This explains mucus production; the index is a tissue correlate, not a clinical diagnostic requirement.</td>
+</tr>
+<tr>
+<td data-label="Site">Small airways</td>
+<td data-label="Structural finding">Goblet cell metaplasia (replacement by a mucus-secreting cell pattern), mucus plugs, inflammation and peribronchiolar fibrosis.</td>
+<td data-label="What it explains">A small absolute loss of radius can substantially increase resistance. Small-airway disease explains much of the persistent airflow limitation when it develops.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, if gland thickness is 0.6 mm and the epithelium-to-cartilage wall thickness is 1.0 mm, the ratio is <mark>0.6</mark>, not "60% of the airway is obstructed". The denominator is a wall measurement, not the width of the lumen. A bronchiole has no cartilage or submucosal glands, so it is not where this index is measured.</p>
+<p><strong>Clinical features.</strong> Cough and sputum may precede dyspnoea for years. Exacerbations can increase sputum volume and breathlessness. If air no longer reaches some perfused alveoli well, blood leaving those units remains relatively low in oxygen: a <strong>low ventilation–perfusion ratio</strong>. In advanced disease widespread low alveolar oxygen and loss or remodelling of pulmonary vessels can raise pulmonary arterial pressure, placing a load on the right ventricle (<strong>cor pulmonale</strong>). Hypoxaemia, carbon dioxide retention or oedema can occur (the traditional "blue bloater") but not in every patient; appearance alone cannot separate chronic bronchitis from coexisting emphysema.</p>
+<h2 id="emphysema">Emphysema: loss of walls and elastic recoil</h2>
+<p><strong>Emphysema</strong> is <mark>permanent enlargement of air spaces distal to the terminal bronchiole with destruction of their walls</mark>, classically without conspicuous fibrosis. The second part of the definition matters: air trapping or temporary overinflation without wall destruction is not by itself emphysema. Fewer intervening septa mean less surface area and fewer capillaries available for gas exchange. Loss of elastic recoil and radial traction also allows small airways to close prematurely during expiration; this explains why a lesion of air sacs can produce obstructive physiology.</p>
+<figure aria-labelledby="obstructed-breath-heading" class="atlas study-map" id="obstructed-breath">
+<figcaption id="obstructed-breath-heading"><span class="atlas-label">Mind map</span><strong>Three lesions that make expiration difficult</strong></figcaption>
+<p class="fork-root">Air leaves slowly. Which structure is responsible?</p>
+<ul class="fork-arms">
+<li><strong>Contracted smooth muscle</strong>In asthma, variable bronchial muscle contraction can rapidly change lumen size. A bronchodilator may relieve this component without removing the underlying inflammation.</li>
+<li><strong>Mucus and swollen wall</strong>Chronic bronchitis can narrow airways from within and from the wall; productive cough is an important clue. Mucus plugging can coexist with asthma.</li>
+<li><strong>Loss of supporting walls</strong>In emphysema, loss of elastic recoil and radial traction promotes small-airway collapse on expiration. Opening the airway does not reconstruct destroyed alveolar walls.</li>
+</ul>
+<p class="atlas-note"><strong>Connect mechanism to the patient.</strong> These mechanisms can coexist. An obstructive spirometry pattern establishes airflow limitation, not which lesion is present by itself.</p>
+</figure>
+
+<div class="tw"><table class="st"><caption>Types of emphysema</caption>
+<thead>
+<tr>
+<th>Type</th>
+<th>Site within the acinus</th>
+<th>Usual association or consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type">Centriacinar (centrilobular)</td>
+<td data-label="Site within the acinus">Central or proximal acinus around respiratory bronchioles; more distal alveoli remain relatively intact early.</td>
+<td data-label="Usual association or consequence">Commonly smoking-related (commonest type), with upper-lobe and apical predominance. Advanced areas can merge and the original pattern may be less obvious.</td>
+</tr>
+<tr>
+<td data-label="Type">Panacinar (panlobular)</td>
+<td data-label="Site within the acinus">More uniform enlargement of respiratory bronchioles, ducts and sacs throughout the acinus.</td>
+<td data-label="Usual association or consequence">Classically associated with severe inherited alpha-1 antitrypsin deficiency, often more marked in lower lobes. The term describes distribution, not a genetic test result.</td>
+</tr>
+<tr>
+<td data-label="Type">Distal acinar (paraseptal)</td>
+<td data-label="Site within the acinus">Distal acinus near pleura, lobular septa or scars.</td>
+<td data-label="Usual association or consequence">Subpleural enlarged spaces may coalesce into bullae. Rupture into the pleural space can cause a spontaneous pneumothorax and sudden pleuritic pain.</td>
+</tr>
+<tr>
+<td data-label="Type">Irregular (scar-associated)</td>
+<td data-label="Site within the acinus">Patchy involvement of different parts of an acinus adjacent to a scar.</td>
+<td data-label="Usual association or consequence">Often a local incidental finding; it need not cause the widespread obstruction of symptomatic COPD.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="no">2</span>Why elastic walls disappear</h3>
+<p><strong>Protease–antiprotease imbalance.</strong> Proteases are enzymes that break down proteins. Inflammatory cells such as neutrophils and macrophages release proteases (elastase); local antiproteases normally limit injury to elastic and other matrix proteins. <strong>Alpha-1 antitrypsin</strong> is an important inhibitor of neutrophil elastase. Severe deficiency reduces this protection. In smoking-related disease, inflammatory recruitment increases the protease burden, <strong>oxidants</strong> injure the lining and can impair antiprotease activity, and repair is insufficient to replace the damaged architecture. These are interacting explanations for matrix loss, not two competing kinds of emphysema. Smoke exposure can worsen inherited susceptibility.</p>
+<p><strong>Morphology.</strong> Grossly the lungs can be overexpanded (voluminous) and pale, sometimes with large thin-walled air spaces (<strong>bullae</strong>) near the surface. Microscopically enlarged neighbouring air spaces run together as septa and their capillaries are lost; remaining septa are stretched and attenuated, with free-floating septal ends. Small conducting airways lose the surrounding attachments that previously held them open. During expiration the pressure around these unsupported airways can narrow them, trapping gas and increasing residual lung volume. Hyperinflation flattens the diaphragm and makes each subsequent breath mechanically costly (barrel chest).</p>
+<p><strong>Clinical features.</strong> Progressive exertional breathlessness, prolonged expiration (often through pursed lips, the traditional "pink puffer") and diminished breath sounds fit this mechanism. Cough with heavy sputum points to an airway component as well; not all patients fit one pattern. Spirometry measures volume exhaled in the first second (<strong>FEV₁</strong>) and the forced vital capacity (<strong>FVC</strong>, the total volume forcibly exhaled after a full inspiration). A persistently <mark>low FEV₁/FVC ratio after a bronchodilator</mark> supports persistent airflow obstruction in the proper context (commonly below 0.7); it does not show under the microscope which lesion is present. Gas transfer capacity is often reduced in significant emphysema because septal surface and capillaries have been lost, unlike uncomplicated asthma. Severe disease can progress to respiratory failure or pulmonary hypertension.</p>
+<h2 id="asthma">Bronchial asthma: why airflow varies</h2>
+<p><strong>Bronchial asthma</strong> is a heterogeneous inflammatory airway disorder characterised by <mark>variable symptoms and variable expiratory airflow limitation</mark>. The bronchi can narrow excessively in response to stimuli (<strong>airway hyperresponsiveness</strong>). Smooth muscle contraction, mucosal swelling and mucus all narrow the lumen; relief of contraction may improve flow rapidly even while inflammation persists. Repeated inflammation can remodel the wall and leave a less reversible component. Thus "often reversible" does not mean every episode reverses completely or routine spirometry must be abnormal between episodes.</p>
+
+<div class="tw"><table class="st"><caption>Types of asthma</caption>
+<thead>
+<tr>
+<th>Pattern or trigger</th>
+<th>What is distinctive</th>
+<th>How to avoid over-interpreting the label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Pattern or trigger">Allergic (atopic, extrinsic) asthma</td>
+<td data-label="What is distinctive">Often begins early in a person with allergic rhinitis, eczema or a family tendency to atopy. An IgE-mediated (type I) response to an allergen can produce immediate narrowing and later inflammation.</td>
+<td data-label="How to avoid over-interpreting the label">Atopy is a predisposition to IgE responses. A positive allergy test shows sensitisation, not proof that every episode is caused by that allergen.</td>
+</tr>
+<tr>
+<td data-label="Pattern or trigger">Non-atopic (intrinsic) asthma</td>
+<td data-label="What is distinctive">Symptoms can be provoked by respiratory viral illness, irritants, cold air, exercise or emotion without demonstrable sensitisation to a specific allergen.</td>
+<td data-label="How to avoid over-interpreting the label">A trigger is not a complete cellular mechanism. Exercise and infection can also trigger symptoms in someone with allergic asthma.</td>
+</tr>
+<tr>
+<td data-label="Pattern or trigger">Drug-associated asthma</td>
+<td data-label="What is distinctive">In susceptible people, aspirin and other cyclo-oxygenase-1 inhibitors can provoke bronchoconstriction in association with abnormal leukotriene signalling, often with nasal polyps.</td>
+<td data-label="How to avoid over-interpreting the label">This is not usually an IgE response to the tablet and does not apply to everyone with asthma.</td>
+</tr>
+<tr>
+<td data-label="Pattern or trigger">Occupational asthma</td>
+<td data-label="What is distinctive">Repeated workplace exposure to a sensitising substance or an intense irritant can cause symptoms related to that environment.</td>
+<td data-label="How to avoid over-interpreting the label">Improvement away from work is a useful history clue, not a tissue diagnosis. These categories can overlap.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="no">3</span>Two time scales: contraction now, remodelling later</h3>
+<p>In a common allergic pathway, <strong>type 2 helper T cells</strong> release messenger proteins that promote production of the allergy-associated antibody immunoglobulin E (IgE) (especially through <strong>interleukin-4</strong>), eosinophil recruitment (<strong>interleukin-5</strong>) and mucus production (<strong>interleukin-13</strong>). In a sensitised airway, allergen exposure can activate IgE-bearing <strong>mast cells</strong>.</p>
+<ol class="steps"><li><strong><strong>Early phase (minutes)</strong></strong><span class="via">Histamine and leukotrienes cause smooth muscle contraction, increased vascular permeability and mucus secretion.</span></li><li><strong><strong>Late phase (hours)</strong></strong><span class="via">Eosinophils and other inflammatory cells injure the epithelium and maintain hyperresponsiveness.</span></li><li><strong><strong>Remodelling (years)</strong></strong><span class="via">Repeated inflammation thickens the wall and adds a less reversible component.</span></li></ol>
+<p>Not every asthma phenotype is eosinophil-rich or IgE-driven; the variable pattern of airflow and symptoms remains central.</p>
+<p><strong>Morphology.</strong> In a severe episode the lungs may be distended (overinflated) and smaller airways obstructed by tenacious mucus. Microscopy can show mucus plugs, epithelial shedding, eosinophils and oedema. <strong>Curschmann spirals</strong> are coiled mucus casts of small airways; <strong>Charcot–Leyden crystals</strong> reflect eosinophil breakdown. They can be clues but are neither necessary nor specific. Over time, subepithelial collagen makes the basement membrane region appear thickened, smooth muscle enlarges, goblet cells and mucous glands increase and vascularity can increase. This combination is <strong>airway remodelling</strong>; destruction of alveolar septa is not its defining lesion.</p>
+<p><strong>Clinical features.</strong> Episodes of wheeze, chest tightness, cough and breathlessness often vary across the day or night and with exposures. A fall in expiratory flow during symptoms followed by demonstrable improvement, or significant variation over time, supports variable airflow limitation. Wheezing alone does not distinguish asthma from other narrowing. In a severe attack <mark>a quiet or "silent" chest with exhaustion can mean too little air is moving to make a wheeze</mark>, not recovery. A sustained severe attack (historically <strong>status asthmaticus</strong>) can cause respiratory failure and is an emergency.</p>
+<p>Contrast two airway walls: smooth muscle contraction in asthma can change calibre from hour to hour; remodelling can add fixed narrowing. In <strong>bronchiectasis</strong>, muscle and elastic support have been destroyed and the affected lumen is permanently enlarged. Both can contain mucus, but mucus alone cannot tell them apart.</p>
+<h2 id="bronchiectasis">Bronchiectasis: a permanently dilated airway</h2>
+<p><strong>Bronchiectasis</strong> is <mark>abnormal permanent dilatation of bronchi and bronchioles associated with destruction of their supporting muscle and elastic tissue</mark>. In the classic suppurative form, defective clearance or obstruction allows persistent inflammation; the dilated tubes then retain more secretions, perpetuating injury (a vicious cycle of <strong>obstruction and infection</strong>). A wide, flabby tube full of mucus is not an efficiently ventilated tube. Reversible airway dilatation during an acute infection alone does not establish this chronic lesion.</p>
+<figure aria-labelledby="clearance-loop-title" class="atlas" id="clearance-loop">
+<figcaption id="clearance-loop-title"><span class="atlas-label">Mechanism map</span><strong>Why loss of clearance becomes a cycle</strong></figcaption>
+<ol class="flow-list">
+<li><strong>Impaired clearance</strong><span>Obstruction, thick secretions or poorly functioning cilia allow material to remain in an airway.</span></li>
+<li><strong>Suppurative inflammation</strong><span>Persistent or recurrent infection and neutrophil-rich inflammation injure the lining and deeper wall.</span></li>
+<li><strong>Structural loss</strong><span>Damage extends to elastic tissue and smooth muscle; repair with scarring leaves distorted, widened bronchi.</span></li>
+<li><strong>Further retention</strong><span>Secretions pool in these abnormal spaces. Recurrent exacerbations add more inflammatory injury.</span></li>
+</ol>
+<p class="atlas-note">The final change feeds back to the first: damaged, widened bronchi empty poorly. Cystic fibrosis, ciliary disorders, local obstruction and severe previous infection can enter the cycle at different points.</p>
+</figure>
+<h3><span class="no">4</span>Distribution asks "why here?"; shape asks "what remains?"</h3>
+<p><strong>Causes.</strong> A tumour, inhaled foreign body or external compression (e.g. enlarged nodes) can block one bronchus and cause <strong>localised</strong> disease beyond it. More widespread or bilateral disease suggests a general clearance problem such as <strong>cystic fibrosis</strong> (abnormally tenacious secretions), <strong>primary ciliary dyskinesia</strong> (impaired ciliary transport; Kartagener syndrome with situs inversus), immune deficiency with recurrent infection, or extensive <strong>post-infective</strong> injury (severe necrotising pneumonia, measles, whooping cough, tuberculosis). <strong>Allergic bronchopulmonary aspergillosis</strong> is an immune disease associated with asthma and often central bronchiectasis. In <strong>traction bronchiectasis</strong>, surrounding fibrotic lung physically pulls airways open: it gives a similar imaging appearance but is not initiated by the same suppurative cycle.</p>
+<p><strong>Types.</strong> Morphological types describe the outline:</p>
+<ul>
+<li><strong>Cylindrical:</strong> bronchi are uniformly widened and fail to taper.</li>
+<li><strong>Varicose:</strong> alternating dilatation and narrowing.</li>
+<li><strong>Saccular or cystic:</strong> bronchi end in large bag-like spaces, often containing pus.</li>
+</ul>
+<p><strong>Morphology.</strong> Usually the lower lobes are affected bilaterally. The gross cut surface may show dilated thick-walled airways <mark>extending almost to the pleura instead of tapering away</mark>. Microscopy shows acute and chronic inflammation, epithelial ulceration (sometimes squamous metaplasia) and loss of muscle or elastic tissue; fibrosis may replace the destroyed wall. Dilatation of conducting tubes is the key, unlike the distal air-space enlargement of emphysema.</p>
+<p><strong>Clinical features.</strong> Clinical clues include a longstanding cough with copious or intermittently purulent (often foul-smelling) sputum, recurrent febrile exacerbations, crackles and sometimes <strong>clubbing</strong> (bulbous enlargement of the fingertips). <strong>Haemoptysis</strong> (coughing blood) can result from enlarged, fragile bronchial vessels in the chronically inflamed wall. High-resolution CT may show bronchi wider than accompanying pulmonary arterial branches (the "<strong>signet-ring</strong>" appearance), absent tapering or visible airways close to the pleura. Interpreting these signs in clinical context supports permanent structural disease; sputum quantity alone does not.</p>
+<p><strong>Complications.</strong> Recurrent pneumonia, focal lung abscesses (and rarely metastatic brain abscess), severe bronchial bleeding, empyema, respiratory failure and pulmonary hypertension with right heart strain (cor pulmonale) in extensive disease. Longstanding uncontrolled suppuration can rarely give rise to secondary <strong>AA amyloidosis</strong>, in which an inflammation-related protein accumulates in organs such as the kidney. Significant haemoptysis or acute respiratory distress needs urgent assessment. Chronic bronchitis can produce cough and sputum too, but its clinical duration criterion does not demonstrate permanent bronchial dilatation.</p>
+<h2 id="pneumonia">Community-acquired bacterial and viral pneumonia</h2>
+<p><strong>Pneumonia</strong> is infection of lung <strong>parenchyma</strong>, the gas-exchanging tissue, with an inflammatory response in alveoli, their supporting walls (<strong>interstitium</strong>), or both. It is not just inflammation of the conducting bronchi. <strong>Community-acquired</strong> describes where the illness was acquired, outside the hospital setting or already developing at admission. It does not identify the organism, the lobe involved or the severity. Compare bacterial <strong>air-space disease</strong> with viral <strong>interstitial disease</strong>; these are characteristic patterns with important overlap.</p>
+<figure aria-labelledby="lung-spaces-title" class="atlas" id="lung-spaces">
+<figcaption id="lung-spaces-title"><span class="atlas-label">Illustrated guide</span><strong>Look inside the alveolus, then at its wall</strong></figcaption>
+<div class="sketches">
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="var(--paper)" stroke-width="1.6"></path><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="var(--paper)" stroke-width="1.6"></path><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="var(--paper)" stroke-width="1.6"></path><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="var(--paper)" stroke-width="1.6"></path><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="var(--paper)" stroke-width="1.6"></path><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="var(--paper)" stroke-width="1.6"></path></svg><b>Air-filled alveoli</b><small>Air is separated from capillary blood by thin septa; empty space is normal here.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><defs><pattern height="6" id="lung-fill" patternunits="userSpaceOnUse" width="6"><path d="M-3 3l6 -6M0 6l6 -6m-3 9l6 -6" stroke-width="1.3"></path></pattern></defs><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="url(#lung-fill)" stroke-width="1.6"></path><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="url(#lung-fill)" stroke-width="1.6"></path><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="url(#lung-fill)" stroke-width="1.6"></path><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="url(#lung-fill)" stroke-width="1.6"></path><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="url(#lung-fill)" stroke-width="1.6"></path><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="url(#lung-fill)" stroke-width="1.6"></path></svg><b>Alveolar exudate</b><small>Hatching occupies the spaces. Fluid, neutrophils and fibrin displace air, causing consolidation.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><path d="M9 17q16-11 40-4l-2 28-24 5Z" fill="var(--paper)" stroke-width="5"></path><path d="M53 14q19-8 48 0l-6 27-26 6-18-9Z" fill="var(--paper)" stroke-width="5"></path><path d="M108 15q21-7 41 5l-6 23-30 2-11-9Z" fill="var(--paper)" stroke-width="5"></path><path d="M16 52l30-6 14 16-4 18q-21 6-38-3Z" fill="var(--paper)" stroke-width="5"></path><path d="M61 49l35-5 13 15-9 22-39-2 5-16Z" fill="var(--paper)" stroke-width="5"></path><path d="M104 48l38 1 7 28q-24 10-43 3l10-21Z" fill="var(--paper)" stroke-width="5"></path></svg><b>Interstitial injury</b><small>Thick lines represent expanded, inflamed septa; air spaces may be relatively open early.</small></div>
+</div>
+<p class="atlas-note">These are patterns, not organism tests. An air space filled with inflammatory exudate transmits sound and appears dense on imaging; thickened septa can impair exchange even when the air space is not full of pus.</p>
+</figure>
+
+<div class="tw"><table class="st"><caption>Three ways to classify pneumonia</caption>
+<thead>
+<tr>
+<th>Question</th>
+<th>Categories</th>
+<th>Clinical use and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Where or in whom?</td>
+<td data-label="Categories">Community-acquired, hospital-acquired (including ventilator-associated), and infections in an immunocompromised host.</td>
+<td data-label="Clinical use and limitation">Setting and host defences change the likely causes; immune compromise can exist in the community or in hospital.</td>
+</tr>
+<tr>
+<td data-label="Question">What initiated it?</td>
+<td data-label="Categories">Bacterial, viral, fungal or other infection. Aspiration can lead to infection when contaminated material reaches the lower tract.</td>
+<td data-label="Clinical use and limitation">Sterile chemical injury from aspirated gastric contents is pneumonitis; it is not necessarily bacterial pneumonia at onset.</td>
+</tr>
+<tr>
+<td data-label="Question">Where is the inflammation?</td>
+<td data-label="Categories">Lobar air-space consolidation; patchy bronchiolocentric air-space disease (bronchopneumonia); predominantly interstitial inflammation.</td>
+<td data-label="Clinical use and limitation">Morphology and cause are separate axes. A bacterial infection may be interstitial, and viral disease may damage or fill alveoli in severe cases.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bacterial-pneumonia"><span class="no">5</span>Community-acquired bacterial pneumonia</h3>
+<p><strong>Cause and development.</strong> Cough, ciliary transport and alveolar macrophages normally protect the distal lung. Aspiration of small amounts of upper-airway secretions or inhalation can introduce organisms. When host defences are impaired or overwhelmed, alveolar inflammation increases capillary permeability and recruits neutrophils. An exudate rich in protein, fluid, fibrin and inflammatory cells replaces air. The tissue becomes relatively solid (<strong>consolidation</strong>). Blood can still cross these poorly ventilated areas, so arterial oxygen can fall. Older age, impaired swallowing or consciousness, chronic lung disease, alcoholism and a recent viral illness are common predisposing contexts.</p>
+<p><strong><em>Streptococcus pneumoniae</em></strong> (pneumococcus) is the classic community-acquired bacterial cause. <em>Haemophilus influenzae</em> is important in people with chronic airway disease; <em>Staphylococcus aureus</em> is one possible cause of severe secondary bacterial disease after influenza; <em>Klebsiella</em> is associated with alcoholism. These are associations, not one-to-one rules. Some community-acquired bacteria, such as <em>Mycoplasma pneumoniae</em>, can produce a less exudative, predominantly interstitial ("atypical") picture. A radiograph alone does not name the pathogen.</p>
+<p><strong>Morphology.</strong> In <strong>lobar pneumonia</strong> confluent consolidation occupies much or all of a lobe. The classic sequence in untreated pneumococcal lobar disease is a model of the inflammatory response, not a clock observed in every patient. In <strong>bronchopneumonia</strong>, patchy neutrophilic foci cluster around bronchioles, often at multiple sites or on both sides (often basal); neighbouring patches can merge. Both can cause fever and hypoxaemia and both may be bacterial. Fibrinous pleuritis can occur when the lesion reaches a pleural surface.</p>
+
+<div class="tw"><table class="st"><caption>Stages of lobar pneumonia</caption>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What fills the lung or its air spaces?</th>
+<th>Gross or functional effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stage">Congestion (first 1–2 days)</td>
+<td data-label="What fills the lung or its air spaces?">Engorged capillaries, intra-alveolar oedema and relatively few neutrophils initially; many bacteria.</td>
+<td data-label="Gross or functional effect">The lobe is heavy, red and wet; there is less air than normal.</td>
+</tr>
+<tr>
+<td data-label="Stage">Red hepatisation (about days 2–4)</td>
+<td data-label="What fills the lung or its air spaces?">Red cells, neutrophils and fibrin pack the alveolar spaces.</td>
+<td data-label="Gross or functional effect">Firm, red and airless, with liver-like solidity. "Hepatisation" describes texture, not a change into liver tissue.</td>
+</tr>
+<tr>
+<td data-label="Stage">Grey hepatisation (about days 4–8)</td>
+<td data-label="What fills the lung or its air spaces?">Red cells break down while fibrin and neutrophilic exudate remain.</td>
+<td data-label="Gross or functional effect">The lobe turns grey-brown and is still consolidated; the colour change alone is not resolution.</td>
+</tr>
+<tr>
+<td data-label="Stage">Resolution (from about day 8)</td>
+<td data-label="What fills the lung or its air spaces?">Enzymatic breakdown and macrophage clearance remove exudate if the framework remains intact.</td>
+<td data-label="Gross or functional effect">Air spaces reopen and architecture can return towards normal. Unresolved exudate may instead organise into fibrous tissue.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Features and complications.</strong> A typical presentation is acute fever with rigors, cough producing (sometimes rusty) sputum, breathlessness and pleuritic pain when the pleura is involved. Rapid breathing, localised crackles, dullness to percussion or bronchial breath sounds over a dense lobe can follow. Older people may present with confusion rather than classic symptoms.</p>
+<ul>
+<li>Extension to pleura can produce a <strong>parapneumonic effusion</strong>; <strong>empyema</strong> is pus in the pleural space.</li>
+<li>Destruction within lung tissue can form an <strong>abscess</strong>, a cavity containing pus.</li>
+<li><strong>Bacteraemia</strong> and sepsis, distant infection (meningitis, endocarditis, arthritis), <strong>organisation</strong> of exudate (carnification) and acute respiratory failure.</li>
+</ul>
+<p>An effusion beside a pneumonia is not automatically an empyema.</p>
+<h3 id="viral-pneumonia"><span class="no">6</span>Community-acquired viral pneumonia</h3>
+<p><strong>Cause and development.</strong> Influenza viruses, respiratory syncytial virus and SARS-CoV-2 are among community causes. Involvement of respiratory epithelium and the host inflammatory response can injure bronchiolar lining and alveolar septa. Age, pregnancy for some infections, impaired immunity and underlying heart or lung disease can influence severity. Upper-airway symptoms alone do not establish pneumonia: the important change is injury reaching the gas-exchanging lung.</p>
+<p><strong>Morphology.</strong> The lungs may be congested with patchy or more diffuse involvement rather than a single solid lobe. Microscopically <mark>alveolar septa are widened by oedema and predominantly mononuclear cells</mark>, often lymphocytes. In milder interstitial disease the air spaces are relatively free of neutrophil-rich exudate. In severe disease injury to the alveolar–capillary barrier can produce <strong>diffuse alveolar damage</strong>: protein-rich oedema and necrotic cell debris line alveoli as <strong>hyaline membranes</strong>, followed by proliferation of reparative type II pneumocytes (alveolar lining cells). This can underlie acute respiratory distress syndrome (<strong>ARDS</strong>). Hyaline membranes indicate severe injury, not a specific virus. Some viruses leave inclusion bodies or multinucleate cells.</p>
+<p><strong>Features and complications.</strong> Fever, malaise, muscle aches, dry cough and breathlessness are common, often with diffuse rather than sharply lobar imaging changes. Hypoxaemia can be marked because the injured barrier impairs exchange. Severe disease may lead to ARDS, respiratory failure and, in some cases, organising injury after the acute illness. Epithelial damage and impaired clearance can permit a <strong>second, bacterial pneumonia</strong>. New fever, purulent sputum and focal consolidation after initial improvement justify considering superinfection, but do not prove it without further clinical assessment. Viral illness need not be mild, and bacterial disease need not produce coloured sputum.</p>
+
+<div class="tw"><table class="st"><caption>Bacterial versus viral pneumonia</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Typical bacterial (e.g. pneumococcal)</th>
+<th>Typical viral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Main site of inflammation</td>
+<td data-label="Typical bacterial (e.g. pneumococcal)">Alveolar spaces (air-space consolidation)</td>
+<td data-label="Typical viral">Alveolar septa (interstitium)</td>
+</tr>
+<tr>
+<td data-label="Feature">Inflammatory cells</td>
+<td data-label="Typical bacterial (e.g. pneumococcal)">Neutrophils with fibrin and red cells</td>
+<td data-label="Typical viral">Lymphocytes, macrophages, plasma cells</td>
+</tr>
+<tr>
+<td data-label="Feature">Distribution</td>
+<td data-label="Typical bacterial (e.g. pneumococcal)">Lobar or patchy bronchopneumonia</td>
+<td data-label="Typical viral">Patchy or diffuse, often bilateral</td>
+</tr>
+<tr>
+<td data-label="Feature">Sputum</td>
+<td data-label="Typical bacterial (e.g. pneumococcal)">Productive, purulent or rusty</td>
+<td data-label="Typical viral">Scanty, dry cough</td>
+</tr>
+<tr>
+<td data-label="Feature">Severe form</td>
+<td data-label="Typical bacterial (e.g. pneumococcal)">Abscess, empyema, sepsis</td>
+<td data-label="Typical viral">Diffuse alveolar damage with hyaline membranes, ARDS; secondary bacterial infection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare causes, not stereotypes: dense focal air-space exudate with many neutrophils favours a typical bacterial pattern. Predominant lymphocytic septal inflammation with relatively open spaces favours an interstitial pattern, often viral. Imaging, oxygenation, clinical course and appropriate diagnostic evidence must be integrated; neither symptom pattern nor one field of tissue identifies the cause on its own.</p>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 19 is asked as MCQs, <strong>short answers and long answers</strong> (15 marks shared across 19a and 19b).</p>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Define pneumonia and classify it. Describe the aetiopathogenesis, morphology (stages), clinical features and complications of lobar pneumonia.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition and classification <b>2</b></li><li>Aetiopathogenesis <b>2</b></li><li>Morphology and stages <b>4</b></li><li>Clinical features and complications <b>2</b></li></ul></div>
+<p><strong>Definition:</strong> infection of the lung parenchyma (alveoli, interstitium or both) with an inflammatory response.</p>
+<p><strong>Classification:</strong></p>
+<ul>
+<li><strong>By setting:</strong> community-acquired, hospital-acquired (including ventilator-associated), immunocompromised host, aspiration.</li>
+<li><strong>By cause:</strong> bacterial, viral, fungal, other.</li>
+<li><strong>By anatomy:</strong> lobar pneumonia, bronchopneumonia, interstitial (atypical) pneumonia.</li>
+</ul>
+<p><strong>Aetiopathogenesis:</strong> commonest cause <em>Streptococcus pneumoniae</em> (also <em>H. influenzae</em>, <em>Klebsiella</em>, <em>S. aureus</em>). Defences (cough, cilia, macrophages) are impaired by age, alcohol, smoking, chronic lung disease, recent viral infection, impaired consciousness → organisms reach alveoli → increased capillary permeability, neutrophil-rich exudate with fibrin fills alveoli → <mark>consolidation</mark> of a whole lobe; perfusion of airless lung lowers oxygen.</p>
+
+<div class="tw"><table class="st"><caption>Stages of lobar pneumonia (model answer)</caption>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Gross</th>
+<th>Microscopy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Stage">Congestion (1–2 days)</td>
+<td data-label="Gross">Heavy, red, boggy, wet</td>
+<td data-label="Microscopy">Vascular engorgement, intra-alveolar oedema, few neutrophils, many bacteria</td>
+</tr>
+<tr>
+<td data-label="Stage">Red hepatisation (2–4 days)</td>
+<td data-label="Gross">Red, firm, airless, liver-like</td>
+<td data-label="Microscopy">Alveoli packed with neutrophils, red cells and fibrin</td>
+</tr>
+<tr>
+<td data-label="Stage">Grey hepatisation (4–8 days)</td>
+<td data-label="Gross">Grey-brown, dry, still firm</td>
+<td data-label="Microscopy">Red cells lysed; fibrin and neutrophils persist</td>
+</tr>
+<tr>
+<td data-label="Stage">Resolution (8+ days)</td>
+<td data-label="Gross">Lung re-aerates</td>
+<td data-label="Microscopy">Enzymatic digestion; macrophages clear exudate; architecture restored</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fibrinous pleuritis over the affected lobe.</p>
+<p><strong>Clinical features:</strong> sudden fever with rigors, cough with rusty sputum, pleuritic chest pain, breathlessness; dullness, bronchial breathing and crackles over the lobe; confusion in the elderly.</p>
+<p><strong>Complications:</strong></p>
+<ul>
+<li><strong>Lung abscess</strong> (tissue destruction).</li>
+<li><strong>Empyema</strong> (pus in pleura); parapneumonic effusion.</li>
+<li><strong>Organisation</strong> of exudate (carnification).</li>
+<li><strong>Bacteraemia</strong> → meningitis, endocarditis, arthritis; sepsis.</li>
+<li>Respiratory failure.</li>
+</ul>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Define chronic obstructive pulmonary disease. Describe the pathogenesis, types and morphology of emphysema, and compare it with chronic bronchitis.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Pathogenesis <b>3</b></li><li>Types and morphology <b>3</b></li><li>Comparison <b>3</b></li></ul></div>
+<p><strong>COPD:</strong> persistent, largely irreversible airflow obstruction (FEV₁/FVC below about 0.7 after bronchodilator) caused by emphysema and/or chronic bronchitis (with small-airway disease).</p>
+<p><strong>Emphysema:</strong> <mark>permanent enlargement of air spaces distal to the terminal bronchiole with destruction of their walls</mark>, without obvious fibrosis.</p>
+<p><strong>Pathogenesis (protease–antiprotease and oxidant–antioxidant imbalance):</strong> smoke → recruitment of neutrophils and macrophages → release of elastase and other proteases; oxidants in smoke inactivate alpha-1 antitrypsin → destruction of elastic tissue in alveolar walls. Inherited <strong>alpha-1 antitrypsin deficiency</strong> removes protection (panacinar). Loss of elastic recoil and radial traction → small airways collapse in expiration → air trapping.</p>
+<p><strong>Types:</strong> centriacinar (smokers, upper lobes), panacinar (alpha-1 antitrypsin deficiency, lower lobes), distal acinar or paraseptal (subpleural, bullae, pneumothorax), irregular (scar).</p>
+<p><strong>Morphology:</strong> voluminous pale lungs, bullae; microscopy: enlarged air spaces, thin stretched septa, loss of capillaries, free-floating septal ends.</p>
+
+<div class="tw"><table class="st"><caption>Emphysema versus chronic bronchitis (model answer)</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Emphysema</th>
+<th>Chronic bronchitis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Definition</td>
+<td data-label="Emphysema">Morphological: destruction of air-space walls</td>
+<td data-label="Chronic bronchitis">Clinical: productive cough ≥ 3 months in each of 2 consecutive years</td>
+</tr>
+<tr>
+<td data-label="Feature">Main site</td>
+<td data-label="Emphysema">Acinus (distal to terminal bronchiole)</td>
+<td data-label="Chronic bronchitis">Bronchi and bronchioles</td>
+</tr>
+<tr>
+<td data-label="Feature">Key lesion</td>
+<td data-label="Emphysema">Loss of septa and elastic recoil</td>
+<td data-label="Chronic bronchitis">Mucous gland hypertrophy (Reid index &gt; 0.5), goblet cells</td>
+</tr>
+<tr>
+<td data-label="Feature">Sputum</td>
+<td data-label="Emphysema">Scanty</td>
+<td data-label="Chronic bronchitis">Copious</td>
+</tr>
+<tr>
+<td data-label="Feature">Traditional picture</td>
+<td data-label="Emphysema">"Pink puffer": thin, breathless, hyperinflated</td>
+<td data-label="Chronic bronchitis">"Blue bloater": cyanosed, oedematous</td>
+</tr>
+<tr>
+<td data-label="Feature">Gas transfer</td>
+<td data-label="Emphysema">Reduced</td>
+<td data-label="Chronic bronchitis">Relatively preserved</td>
+</tr>
+<tr>
+<td data-label="Feature">Late complication</td>
+<td data-label="Emphysema">Respiratory failure, pneumothorax</td>
+<td data-label="Chronic bronchitis">Cor pulmonale, hypoxaemia, CO₂ retention</td>
+</tr>
+</tbody>
+</table></div>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Define bronchiectasis. Describe its aetiopathogenesis, types, morphology, clinical features and complications.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Aetiopathogenesis <b>3</b></li><li>Types and morphology <b>3</b></li><li>Clinical features and complications <b>3</b></li></ul></div>
+<p><strong>Definition:</strong> <mark>abnormal permanent dilatation of bronchi and bronchioles due to destruction of muscle and elastic tissue</mark>, from chronic necrotising infection.</p>
+<p><strong>Aetiopathogenesis:</strong> two key factors, <strong>obstruction and infection</strong>, feed a vicious cycle (poor clearance → infection → wall destruction → dilatation → more pooling).</p>
+<ul>
+<li><strong>Obstruction:</strong> tumour, foreign body, enlarged nodes, mucus plugs (localised).</li>
+<li><strong>Congenital or hereditary:</strong> cystic fibrosis, primary ciliary dyskinesia (Kartagener syndrome), immunodeficiency.</li>
+<li><strong>Post-infective:</strong> necrotising pneumonia, measles, whooping cough, tuberculosis.</li>
+<li><strong>Others:</strong> allergic bronchopulmonary aspergillosis (central bronchiectasis); traction bronchiectasis in fibrosis.</li>
+</ul>
+<p><strong>Types:</strong> cylindrical, varicose, saccular (cystic).</p>
+<p><strong>Morphology:</strong> usually bilateral lower lobes; dilated airways reaching almost to the pleura, filled with pus; microscopy: acute and chronic inflammation, ulceration, squamous metaplasia, loss of muscle and elastic tissue, fibrosis.</p>
+<p><strong>Clinical features:</strong> chronic cough with copious foul purulent sputum (worse on lying down), recurrent fever, haemoptysis, crackles, clubbing; HRCT shows signet-ring sign and lack of tapering.</p>
+<p><strong>Complications:</strong> recurrent pneumonia, lung abscess, empyema, metastatic brain abscess, massive haemoptysis, cor pulmonale, respiratory failure, secondary (AA) amyloidosis.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Bronchial asthma: definition, types and pathogenesis.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Types <b>1.5</b></li><li>Pathogenesis <b>2.5</b></li></ul></div>
+<p><strong>Definition:</strong> chronic inflammatory airway disorder with hyperresponsiveness causing <mark>variable, often reversible airflow limitation</mark> (wheeze, breathlessness, chest tightness, cough).</p>
+<p><strong>Types:</strong> atopic (extrinsic, IgE), non-atopic (intrinsic, viral or irritant), drug-induced (aspirin), occupational.</p>
+<p><strong>Pathogenesis (atopic):</strong> sensitisation → <strong>Th2</strong> cells release IL-4 (IgE), IL-5 (eosinophils), IL-13 (mucus) → IgE coats mast cells → re-exposure → <strong>early phase</strong> (minutes): histamine, leukotrienes → bronchospasm, oedema, mucus → <strong>late phase</strong> (hours): eosinophils, epithelial damage → <strong>remodelling</strong>: basement membrane thickening, smooth muscle and gland hypertrophy.</p>
+<p><strong>Morphology:</strong> overinflated lungs, mucus plugs, Curschmann spirals, Charcot–Leyden crystals, eosinophils.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Chronic bronchitis: definition, pathogenesis and morphology.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Pathogenesis <b>2</b></li><li>Morphology <b>2</b></li></ul></div>
+<p><strong>Definition:</strong> <mark>persistent productive cough for at least 3 months in each of 2 consecutive years</mark>, other causes excluded.</p>
+<p><strong>Pathogenesis:</strong> smoking, pollution → mucus hypersecretion and ciliary injury → retained mucus, infection-triggered exacerbations → small-airway inflammation and fibrosis → obstruction.</p>
+<p><strong>Morphology:</strong> hyperaemic oedematous mucosa with mucopurulent secretions; <strong>mucous gland hypertrophy (Reid index &gt; 0.5)</strong>, goblet cell hyperplasia, squamous metaplasia; small airways: goblet cell metaplasia, mucus plugs, peribronchiolar fibrosis. Complications: cor pulmonale, respiratory failure.</p>
+<h2>Short notes</h2>
+<div class="sn"><h3>Reid index</h3><p>Ratio of the thickness of the mucous gland layer to the wall thickness between epithelium and cartilage in a bronchus. Normal about 0.4 or less; <mark>increased (&gt; 0.5) in chronic bronchitis</mark>. A tissue correlate of mucus hypersecretion, not a clinical criterion; not measurable in bronchioles (no cartilage or glands).</p></div>
+<div class="sn"><h3>Alpha-1 antitrypsin and emphysema</h3><p>Alpha-1 antitrypsin is the main inhibitor of neutrophil elastase. Severe inherited deficiency causes <mark>panacinar emphysema, lower-lobe predominant</mark>, at a young age, worsened by smoking. In smokers oxidants inactivate the enzyme, contributing to centriacinar emphysema.</p></div>
+<div class="sn"><h3>Curschmann spirals and Charcot–Leyden crystals</h3><p>Found in the sputum or airways in asthma. <strong>Curschmann spirals:</strong> coiled mucus casts of small airways with shed epithelium. <strong>Charcot–Leyden crystals:</strong> slender crystals from eosinophil breakdown (galectin-10). Clues, neither necessary nor specific.</p></div>
+<div class="sn"><h3>Lobar pneumonia versus bronchopneumonia</h3><p><strong>Lobar:</strong> confluent consolidation of a whole lobe, typically pneumococcal, with four stages. <strong>Bronchopneumonia:</strong> patchy foci of consolidation around bronchioles, often bilateral and basal, in the very young, old and debilitated; many organisms. Both are bacterial air-space patterns; neither defines the setting.</p></div>
+<div class="sn"><h3>Diffuse alveolar damage</h3><p>Severe injury to the alveolar–capillary barrier (viral pneumonia, sepsis, aspiration). Protein-rich oedema and necrotic debris form <mark>hyaline membranes</mark> lining alveoli, followed by type II pneumocyte proliferation and possible organisation. Morphological basis of ARDS; not virus-specific.</p></div>
+<div class="sn"><h3>Lung abscess versus empyema</h3><p><strong>Abscess:</strong> localised necrosis of lung tissue with a pus-filled cavity (aspiration, necrotising pneumonia, bronchial obstruction). <strong>Empyema:</strong> pus in the pleural space. Both complicate bacterial pneumonia; the compartments differ.</p></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> First the walls, then the air spaces</h3><p>An older adult has influenza with fever, dry cough and bilateral patchy lung changes. After a brief improvement, fever returns with productive cough and a new dense opacity confined to one lobe. Oxygen saturation falls.</p>
+<ol class="ask">
+<li>Where is the first injury?</li>
+<li>Why did the course change?</li>
+<li>What explains the dense lobe and hypoxaemia?</li>
+<li>Where would a complication be located?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Locate the first injury.</strong> A viral illness can inflame the bronchiolar lining and interstitium. Oedema and mononuclear cells widen the alveolar septa, so gas exchange can be impaired even without a lobe full of pus.</li>
+<li><strong>Explain the change of course.</strong> Renewed fever and focal consolidation after improvement raise concern for <mark>secondary bacterial pneumonia</mark> in a lung with injured epithelium and impaired clearance. Worsening viral injury and other causes are also possible; the sequence is a clue, not an organism test.</li>
+<li><strong>Account for the dense lobe and hypoxaemia.</strong> If many contiguous alveoli fill with neutrophilic exudate they lose their air and become radiologically dense. Perfusion of poorly ventilated spaces contributes to falling oxygen saturation. This does not require primary obstruction of a large bronchus.</li>
+<li><strong>Place a complication.</strong> Pus within a newly formed parenchymal cavity is an <strong>abscess</strong>; pus in the pleural space is <strong>empyema</strong>. Both can complicate bacterial pneumonia but their locations differ. Severe respiratory deterioration warrants urgent assessment rather than waiting for a textbook sequence.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Six months of cough</h3><p>A person reports productive cough for six months during one year only.</p>
+<ol class="ask">
+<li>Does this alone meet the clinical definition of chronic bronchitis?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> The conventional definition requires <mark>at least three months in each of two consecutive years</mark> after other causes are excluded. A gland-rich bronchial wall can explain the mucus but the Reid index is not a substitute for this history. Persistent airflow obstruction is a related, separate assessment.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Bigger spaces, worse breathing</h3><p>A long-term smoker with emphysema has hyperinflated lungs on X-ray.</p>
+<ol class="ask">
+<li>Why is exhalation harder and gas transfer often worse, if the air spaces are larger?</li>
+<li>Compare the early acinar distribution in smoking-related emphysema with severe alpha-1 antitrypsin deficiency.</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>The enlarged spaces result from <strong>destruction of walls</strong>, not creation of useful exchange area. Septa and capillaries are lost, reducing transfer area. Reduced elastic recoil and loss of traction allow small airways to close during expiration, trapping air in the larger but inefficient spaces.</li>
+<li>Smoking-related <strong>centriacinar</strong> disease tends to begin around proximal respiratory bronchioles, often in upper lobes. Severe deficiency classically gives more uniform <strong>panacinar</strong> destruction with lower-lobe predominance. These are typical associations, not findings that establish the exposure or genotype by themselves.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> Quick relief, slow scars</h3><p>During one attack a patient's airflow improves quickly with a bronchodilator; after years of illness some obstruction persists.</p>
+<ol class="ask">
+<li>Are these findings incompatible with asthma?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> Smooth muscle contraction is variable and can abate rapidly. Mucosal oedema and mucus may persist longer, and repeated injury can cause subepithelial fibrosis and increased muscle mass (<mark>airway remodelling</mark>). A remodelled wall may not return fully to its original calibre when the acute contraction ends.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 5</span> Airways that reach the pleura</h3><p>A CT scan shows bronchi that fail to taper and reach nearly to the pleura in a patient with recurrent purulent sputum and occasional haemoptysis.</p>
+<ol class="ask">
+<li>What would chronic bronchitis alone fail to explain?</li>
+<li>Why the haemoptysis?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Chronic bronchitis explains recurrent mucus production. <mark>Permanent dilatation with loss of normal taper</mark> points to <strong>bronchiectasis</strong> and damage to the muscle and elastic wall. Secretions then pool and recurrent inflammation can produce further destruction or bleeding.</li>
+<li>Enlarged, fragile <strong>bronchial vessels</strong> in the chronically inflamed wall bleed; significant haemoptysis needs urgent assessment.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 6</span> Red lobe or thick septa</h3><p>Two lung biopsies: one shows a red, firm, airless lobe; the other shows thickened, lymphocyte-rich alveolar septa.</p>
+<ol class="ask">
+<li>Name the pattern in each.</li>
+<li>What would suggest progression to severe barrier injury?</li>
+<li>Does a report of "bronchopneumonia" prove the infection began in hospital?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>In <strong>red hepatisation</strong> alveoli fill with red cells, neutrophils and fibrin, producing liver-like consolidation in a classic bacterial pattern. In <strong>interstitial pneumonia</strong> inflammation chiefly expands the septa; spaces can remain partly aerated early.</li>
+<li><mark>Diffuse alveolar damage</mark> with protein-rich oedema and <strong>hyaline membranes</strong> indicates severe barrier injury and may accompany viral pneumonia with ARDS, but is not virus-specific.</li>
+<li><strong>No.</strong> Bronchopneumonia describes patchy bronchiolocentric consolidation; hospital-acquired describes the setting. Either patchy or lobar disease may occur in the community. The distribution, setting and likely cause are useful but independent axes.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Key facts</h3>
+<div class="nums"><div><b>3 months × 2 years</b><span>Productive cough defining chronic bronchitis</span></div><div><b><blockquote>
+<p>0.5</p>
+</blockquote></b><span>Reid index in chronic bronchitis (normal ≤ 0.4)</span></div><div><b>&lt; 0.7</b><span>Post-bronchodilator FEV₁/FVC suggesting persistent obstruction</span></div><div><b>Centriacinar</b><span>Smokers, upper lobes</span></div><div><b>Panacinar</b><span>Alpha-1 antitrypsin deficiency, lower lobes</span></div><div><b>Paraseptal</b><span>Bullae and spontaneous pneumothorax</span></div><div><b>4 stages</b><span>Congestion, red hepatisation, grey hepatisation, resolution</span></div><div><b>Pneumococcus</b><span>Commonest cause of lobar pneumonia</span></div><div><b>Lower lobes</b><span>Usual site of bronchiectasis</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Emphysema types</span><p class="hook">"Centre for Smokers up top, Pan for Alpha down low": centriacinar = smoking, upper lobes; panacinar = alpha-1 antitrypsin deficiency, lower lobes; paraseptal = pneumothorax.</p></div>
+<div class="mn"><span class="k">Lobar pneumonia stages</span><p class="hook">"Can Ravi Get Rid?": Congestion → Red hepatisation → Grey hepatisation → Resolution.</p></div>
+<div class="mn"><span class="k">Causes of bronchiectasis</span><p class="hook">"Obstruction plus infection": tumour or foreign body, cystic fibrosis, ciliary dyskinesia (Kartagener), immune deficiency, post-infective (measles, pertussis, TB), ABPA.</p></div>
+<div class="mn"><span class="k">Asthma interleukins</span><p class="hook">"4 makes IgE, 5 calls eosinophils, 13 makes mucus."</p></div>
+<h3>Differentiate quickly</h3>
+
+<div class="tw"><table class="st"><caption>Four obstructive diseases at a glance</caption>
+<thead>
+<tr>
+<th>Disease</th>
+<th>Primary site</th>
+<th>Defining lesion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Disease">Chronic bronchitis</td>
+<td data-label="Primary site">Bronchi, small airways</td>
+<td data-label="Defining lesion">Mucus gland hypertrophy (clinical definition)</td>
+</tr>
+<tr>
+<td data-label="Disease">Emphysema</td>
+<td data-label="Primary site">Acinus</td>
+<td data-label="Defining lesion">Wall destruction, loss of recoil</td>
+</tr>
+<tr>
+<td data-label="Disease">Asthma</td>
+<td data-label="Primary site">Bronchi</td>
+<td data-label="Defining lesion">Variable bronchospasm, eosinophilic inflammation, remodelling</td>
+</tr>
+<tr>
+<td data-label="Disease">Bronchiectasis</td>
+<td data-label="Primary site">Bronchi and bronchioles</td>
+<td data-label="Defining lesion">Permanent dilatation with wall destruction</td>
+</tr>
+</tbody>
+</table></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 19</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>The clinical definition of chronic bronchitis requires productive cough for: A) 6 months in any one year   B) At least 3 months in each of 2 consecutive years   C) 2 months in 3 consecutive years   D) 1 month every year  — Answer B. Clinical, duration-based definition.</li><li>A Reid index above 0.5 is characteristic of: A) Emphysema   B) Chronic bronchitis   C) Bronchiectasis   D) Lobar pneumonia  — Answer B. Mucous gland hypertrophy.</li><li>The Reid index is measured in: A) Bronchi (gland layer : epithelium-to-cartilage wall)   B) Terminal bronchioles   C) Alveolar septa   D) Pleura  — Answer A. Bronchioles lack cartilage and glands.</li><li>Emphysema is defined as enlargement of air spaces: A) Proximal to the terminal bronchiole with fibrosis   B) Distal to the terminal bronchiole with wall destruction   C) Of bronchi with loss of muscle   D) Caused by reversible overinflation  — Answer B. Destruction is essential.</li><li>Panacinar emphysema is classically associated with: A) Smoking, upper lobes   B) Alpha-1 antitrypsin deficiency, lower lobes   C) Scarring   D) Coal dust  — Answer B. Inherited loss of antiprotease.</li><li>Spontaneous pneumothorax in young adults is linked to: A) Centriacinar emphysema   B) Panacinar emphysema   C) Paraseptal (distal acinar) emphysema with bullae   D) Irregular emphysema  — Answer C. Subpleural bullae rupture.</li><li>Alpha-1 antitrypsin chiefly inhibits: A) Neutrophil elastase   B) Trypsin in the pancreas   C) Histamine   D) Collagenase in bone  — Answer A. Main antiprotease of the lung.</li><li>Curschmann spirals are seen in: A) Lobar pneumonia   B) Bronchial asthma   C) Emphysema   D) Lung abscess  — Answer B. Coiled mucus casts.</li><li>Charcot–Leyden crystals are derived from: A) Neutrophils   B) Eosinophils   C) Mast cells   D) Macrophages  — Answer B. Eosinophil breakdown.</li><li>In atopic asthma, IgE production is driven mainly by: A) Interleukin-4   B) Interleukin-5   C) Interleukin-2   D) Interferon gamma  — Answer A. IL-5 for eosinophils, IL-13 for mucus.</li><li>A "silent chest" in severe acute asthma indicates: A) Recovery   B) Very little air movement (life-threatening)   C) Pneumothorax only   D) Good response to treatment  — Answer B. Too little air to wheeze.</li><li>Bronchiectasis is defined as: A) Reversible dilatation of bronchi during infection   B) Permanent dilatation of bronchi with destruction of muscle and elastic tissue   C) Enlargement of alveoli   D) Narrowing of bronchioles  — Answer B. Permanent and destructive.</li><li>Kartagener syndrome causes bronchiectasis through: A) Mucus hyperviscosity   B) Primary ciliary dyskinesia   C) IgA deficiency   D) Bronchial tumour  — Answer B. With situs inversus and sinusitis.</li><li>The "signet-ring" sign on HRCT is seen in: A) Emphysema   B) Bronchiectasis   C) Asthma   D) Lobar pneumonia  — Answer B. Bronchus wider than its artery.</li><li>The commonest cause of community-acquired lobar pneumonia is: A) Streptococcus pneumoniae   B) Mycoplasma pneumoniae   C) Staphylococcus aureus   D) Influenza virus  — Answer A. Pneumococcus.</li><li>Alveoli packed with neutrophils, red cells and fibrin indicate: A) Congestion   B) Red hepatisation   C) Grey hepatisation   D) Resolution  — Answer B. Days 2–4.</li><li>Hyaline membranes lining alveoli indicate: A) Lobar pneumonia stage of resolution   B) Diffuse alveolar damage   C) Chronic bronchitis   D) Asthma  — Answer B. Basis of ARDS; not virus-specific.</li><li>Pus in the pleural space after pneumonia is called: A) Lung abscess   B) Empyema   C) Pleural effusion   D) Bulla  — Answer B. Abscess is within lung tissue.</li><li>Viral pneumonia classically shows inflammation mainly in the: A) Alveolar spaces with neutrophils   B) Alveolar septa with lymphocytes   C) Bronchial glands   D) Pleura  — Answer B. Interstitial pattern.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define chronic bronchitis.</summary><div class="a">Productive cough on most days for at least 3 months in each of 2 consecutive years, other causes excluded.</div></details><details class="viva"><summary><span class="n">2</span>What is the Reid index?</summary><div class="a">Thickness of the mucous gland layer divided by the bronchial wall thickness between epithelium and cartilage; above 0.5 in chronic bronchitis.</div></details><details class="viva"><summary><span class="n">3</span>What is COPD?</summary><div class="a">Persistent airflow obstruction caused by emphysema and/or chronic bronchitis, with post-bronchodilator FEV₁/FVC below about 0.7.</div></details><details class="viva"><summary><span class="n">4</span>Define emphysema.</summary><div class="a">Permanent enlargement of air spaces distal to the terminal bronchiole with destruction of their walls, without obvious fibrosis.</div></details><details class="viva"><summary><span class="n">5</span>Types of emphysema?</summary><div class="a">Centriacinar, panacinar, distal acinar (paraseptal) and irregular.</div></details><details class="viva"><summary><span class="n">6</span>Pathogenesis of emphysema?</summary><div class="a">Protease–antiprotease and oxidant–antioxidant imbalance: elastase from neutrophils and macrophages destroys elastic walls.</div></details><details class="viva"><summary><span class="n">7</span>Why does emphysema cause obstruction?</summary><div class="a">Loss of elastic recoil and radial traction lets small airways collapse during expiration, trapping air.</div></details><details class="viva"><summary><span class="n">8</span>Pink puffer versus blue bloater?</summary><div class="a">Pink puffer: emphysema-predominant, thin, breathless, hyperinflated. Blue bloater: bronchitis-predominant, cyanosed, oedematous, cor pulmonale.</div></details><details class="viva"><summary><span class="n">9</span>What is a bulla?</summary><div class="a">A large thin-walled air space (over 1 cm) formed by coalescence of destroyed air spaces, often subpleural.</div></details><details class="viva"><summary><span class="n">10</span>Define bronchial asthma.</summary><div class="a">Chronic inflammatory airway disease with hyperresponsiveness and variable, often reversible, airflow limitation.</div></details><details class="viva"><summary><span class="n">11</span>Types of asthma?</summary><div class="a">Atopic, non-atopic, drug-induced (aspirin) and occupational.</div></details><details class="viva"><summary><span class="n">12</span>Mediators of the early phase of asthma?</summary><div class="a">Histamine and leukotrienes from mast cells: bronchospasm, oedema and mucus.</div></details><details class="viva"><summary><span class="n">13</span>What is airway remodelling?</summary><div class="a">Basement membrane thickening, smooth muscle and gland hypertrophy and increased vascularity from repeated inflammation.</div></details><details class="viva"><summary><span class="n">14</span>What is status asthmaticus?</summary><div class="a">A severe, sustained asthma attack unresponsive to usual treatment; can cause respiratory failure.</div></details><details class="viva"><summary><span class="n">15</span>Define bronchiectasis.</summary><div class="a">Permanent dilatation of bronchi and bronchioles with destruction of muscle and elastic tissue.</div></details><details class="viva"><summary><span class="n">16</span>Two main factors in bronchiectasis?</summary><div class="a">Obstruction and infection, forming a vicious cycle.</div></details><details class="viva"><summary><span class="n">17</span>Types of bronchiectasis?</summary><div class="a">Cylindrical, varicose and saccular (cystic).</div></details><details class="viva"><summary><span class="n">18</span>Complications of bronchiectasis?</summary><div class="a">Pneumonia, lung and brain abscess, empyema, haemoptysis, cor pulmonale and secondary amyloidosis.</div></details><details class="viva"><summary><span class="n">19</span>Stages of lobar pneumonia?</summary><div class="a">Congestion, red hepatisation, grey hepatisation and resolution.</div></details><details class="viva"><summary><span class="n">20</span>Difference between lobar pneumonia and bronchopneumonia?</summary><div class="a">Lobar: confluent consolidation of a whole lobe. Bronchopneumonia: patchy consolidation centred on bronchioles, often bilateral.</div></details><details class="viva"><summary><span class="n">21</span>Morphology of viral pneumonia?</summary><div class="a">Septal widening by oedema and lymphocytes; in severe cases diffuse alveolar damage with hyaline membranes.</div></details><details class="viva"><summary><span class="n">22</span>Complications of lobar pneumonia?</summary><div class="a">Abscess, empyema, organisation, bacteraemia with meningitis or endocarditis, and respiratory failure.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="18c-vascular-disease.html"><small>← Previous · 18c</small>Disease of arteries and arterioles</a></nav>
+<details class="topics" id="term-map"><summary>All 24 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/9a-cell-injury.html"><span class="c">9a</span>Cell injury and cell death</a></li><li><a class="chapter-entry" href="../term-1/9b-cellular-adaptation.html"><span class="c">9b</span>Cellular adaptation</a></li><li><a class="chapter-entry" href="../term-1/10a-acute-inflammation.html"><span class="c">10a</span>Acute inflammation</a></li><li><a class="chapter-entry" href="../term-1/10b-inflammatory-mediators.html"><span class="c">10b</span>Inflammatory mediators and regulation</a></li><li><a class="chapter-entry" href="../term-1/10c-chronic-inflammation-tb.html"><span class="c">10c</span>Chronic inflammation and tuberculosis</a></li><li><a class="chapter-entry" href="../term-1/10d-regeneration-repair.html"><span class="c">10d</span>Regeneration and repair</a></li><li><a class="chapter-entry" href="../term-1/11a-hyperaemia-congestion.html"><span class="c">11a</span>Hyperaemia and congestion</a></li><li><a class="chapter-entry" href="../term-1/11b-oedema.html"><span class="c">11b</span>Oedema</a></li><li><a class="chapter-entry" href="../term-1/11c-thrombosis-embolism.html"><span class="c">11c</span>Thrombosis and embolism</a></li><li><a class="chapter-entry" href="../term-1/11d-shock.html"><span class="c">11d</span>Shock</a></li><li><a class="chapter-entry" href="../term-1/12a-hypersensitivity.html"><span class="c">12a</span>Hypersensitivity reactions</a></li><li><a class="chapter-entry" href="../term-1/12b-autoimmunity.html"><span class="c">12b</span>Autoimmune diseases</a></li><li><a class="chapter-entry" href="../term-1/12c-immunodeficiency.html"><span class="c">12c</span>Immune deficiency disorders</a></li><li><a class="chapter-entry" href="../term-1/13a-tumour-nomenclature.html"><span class="c">13a</span>Neoplasia and tumour nomenclature</a></li><li><a class="chapter-entry" href="../term-1/13b-tumour-characteristics.html"><span class="c">13b</span>Characteristics of tumours</a></li><li><a class="chapter-entry" href="../term-1/13c-benign-malignant.html"><span class="c">13c</span>Benign versus malignant tumours</a></li><li><a class="chapter-entry" href="../term-1/13d-grading-staging.html"><span class="c">13d</span>Grading and staging of tumours</a></li><li><a class="chapter-entry" href="../term-1/13e-cancer-aetiology.html"><span class="c">13e</span>Aetiology of cancer</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="../term-2/14b-digestive-tract.html"><span class="c">14b</span>Gastritis, ulcers and intestinal disease</a></li><li><a class="chapter-entry" href="../term-2/15b-liver-biliary-pancreas.html"><span class="c">15b</span>Liver, gallbladder and pancreatic disease</a></li><li><a class="chapter-entry" href="../term-2/16b-kidney-urinary-tract.html"><span class="c">16b</span>Renal failure, glomerular disease and stones</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="18b-heart-disease.html"><span class="c">18b</span>Disease of the heart</a></li><li><a class="chapter-entry" href="18c-vascular-disease.html"><span class="c">18c</span>Disease of arteries and arterioles</a></li><li><a class="chapter-entry" href="19b-respiratory-disease.html" aria-current="page"><span class="c">19b</span>Airway and lung disease</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 19b Airway and lung disease</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "The clinical definition of chronic bronchitis requires productive cough for:", "o": ["6 months in any one year", "At least 3 months in each of 2 consecutive years", "2 months in 3 consecutive years", "1 month every year"], "a": 1, "w": "Clinical, duration-based definition."}, {"q": "A Reid index above 0.5 is characteristic of:", "o": ["Emphysema", "Chronic bronchitis", "Bronchiectasis", "Lobar pneumonia"], "a": 1, "w": "Mucous gland hypertrophy."}, {"q": "The Reid index is measured in:", "o": ["Bronchi (gland layer : epithelium-to-cartilage wall)", "Terminal bronchioles", "Alveolar septa", "Pleura"], "a": 0, "w": "Bronchioles lack cartilage and glands."}, {"q": "Emphysema is defined as enlargement of air spaces:", "o": ["Proximal to the terminal bronchiole with fibrosis", "Distal to the terminal bronchiole with wall destruction", "Of bronchi with loss of muscle", "Caused by reversible overinflation"], "a": 1, "w": "Destruction is essential."}, {"q": "Panacinar emphysema is classically associated with:", "o": ["Smoking, upper lobes", "Alpha-1 antitrypsin deficiency, lower lobes", "Scarring", "Coal dust"], "a": 1, "w": "Inherited loss of antiprotease."}, {"q": "Spontaneous pneumothorax in young adults is linked to:", "o": ["Centriacinar emphysema", "Panacinar emphysema", "Paraseptal (distal acinar) emphysema with bullae", "Irregular emphysema"], "a": 2, "w": "Subpleural bullae rupture."}, {"q": "Alpha-1 antitrypsin chiefly inhibits:", "o": ["Neutrophil elastase", "Trypsin in the pancreas", "Histamine", "Collagenase in bone"], "a": 0, "w": "Main antiprotease of the lung."}, {"q": "Curschmann spirals are seen in:", "o": ["Lobar pneumonia", "Bronchial asthma", "Emphysema", "Lung abscess"], "a": 1, "w": "Coiled mucus casts."}, {"q": "Charcot–Leyden crystals are derived from:", "o": ["Neutrophils", "Eosinophils", "Mast cells", "Macrophages"], "a": 1, "w": "Eosinophil breakdown."}, {"q": "In atopic asthma, IgE production is driven mainly by:", "o": ["Interleukin-4", "Interleukin-5", "Interleukin-2", "Interferon gamma"], "a": 0, "w": "IL-5 for eosinophils, IL-13 for mucus."}, {"q": "A \"silent chest\" in severe acute asthma indicates:", "o": ["Recovery", "Very little air movement (life-threatening)", "Pneumothorax only", "Good response to treatment"], "a": 1, "w": "Too little air to wheeze."}, {"q": "Bronchiectasis is defined as:", "o": ["Reversible dilatation of bronchi during infection", "Permanent dilatation of bronchi with destruction of muscle and elastic tissue", "Enlargement of alveoli", "Narrowing of bronchioles"], "a": 1, "w": "Permanent and destructive."}, {"q": "Kartagener syndrome causes bronchiectasis through:", "o": ["Mucus hyperviscosity", "Primary ciliary dyskinesia", "IgA deficiency", "Bronchial tumour"], "a": 1, "w": "With situs inversus and sinusitis."}, {"q": "The \"signet-ring\" sign on HRCT is seen in:", "o": ["Emphysema", "Bronchiectasis", "Asthma", "Lobar pneumonia"], "a": 1, "w": "Bronchus wider than its artery."}, {"q": "The commonest cause of community-acquired lobar pneumonia is:", "o": ["Streptococcus pneumoniae", "Mycoplasma pneumoniae", "Staphylococcus aureus", "Influenza virus"], "a": 0, "w": "Pneumococcus."}, {"q": "Alveoli packed with neutrophils, red cells and fibrin indicate:", "o": ["Congestion", "Red hepatisation", "Grey hepatisation", "Resolution"], "a": 1, "w": "Days 2–4."}, {"q": "Hyaline membranes lining alveoli indicate:", "o": ["Lobar pneumonia stage of resolution", "Diffuse alveolar damage", "Chronic bronchitis", "Asthma"], "a": 1, "w": "Basis of ARDS; not virus-specific."}, {"q": "Pus in the pleural space after pneumonia is called:", "o": ["Lung abscess", "Empyema", "Pleural effusion", "Bulla"], "a": 1, "w": "Abscess is within lung tissue."}, {"q": "Viral pneumonia classically shows inflammation mainly in the:", "o": ["Alveolar spaces with neutrophils", "Alveolar septa with lymphocytes", "Bronchial glands", "Pleura"], "a": 1, "w": "Interstitial pattern."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
