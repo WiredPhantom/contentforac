@@ -1,602 +1,1115 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Liver, gallbladder and pancreatic disease: a detailed English lesson for II BUMS, UNIUG-MA, Paper II, Term II, with illustrations, worked cases and recall.">
-  <title>15b · Liver, gallbladder and pancreatic disease · Modern pathology | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump,.answer-link { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-    table caption { text-align:left; font-weight:650; color:var(--ink); padding:0 0 .5rem; }
-    .rail .topics a { padding-block:.28rem; }
-    .map-group > p { font-size:.86rem; color:var(--muted); }
-    .local .rank { min-width:2.1rem; }
-    @media screen and (max-width:36rem) { table caption { display:block; } }
-    @media print { caption,figcaption { break-after:avoid; } }
-    /* Keep the image and its reading key together in a saved or printed chapter. */
-    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
-    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
-    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
-    .plate-frame.photo { background:#ecede8; }
-    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
-    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
-    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
-    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
-    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Liver, gallbladder and pancreatic disease · 15b · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) " "; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:.35em; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Modern pathology · Mahiyatul Amraz</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav aria-label="Modern pathology chapters">
-          <p class="nav-label">Paper II · Term II</p>
-          <a href="14b-digestive-tract.html"><span class="key">14b</span>Digestive tract</a>
-          <a href="#notes" aria-current="page"><span class="key">15b</span>Liver, gallbladder &amp; pancreas</a>
-          <a href="16b-kidney-urinary-tract.html"><span class="key">16b</span>Kidney &amp; urinary tract</a>
-        </nav>
-        <nav class="topics" aria-label="Conditions in this chapter">
-          <p class="nav-label">In this chapter</p>
-          <a href="#viral-hepatitis">Viral hepatitis</a>
-          <a href="#jaundice">Jaundice</a>
-          <a href="#cirrhosis">Cirrhosis</a>
-          <a href="#cholecystitis">Cholecystitis</a>
-          <a href="#pancreatitis">Pancreatitis</a>
-          <a href="#diabetes">Diabetes mellitus</a>
-          <a class="map-link" href="14b-digestive-tract.html#term-map">Study map &amp; marks →</a>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="15b" data-topic="15">
-      <header class="intro">
-        <p class="eyebrow">Modern pathology &nbsp;/&nbsp; 15b</p>
-        <h1>Liver, gallbladder and pancreatic disease</h1>
-        <p class="lead">A yellow sclera, a tender gallbladder and a high glucose result point to different functions of neighbouring organs. Follow the route of bile, the architecture of the liver and the two jobs of the pancreas.</p>
-        <p class="meta">UNIUG-MA · II BUMS · Paper II · Term II · Chapter 2 of 3</p>
-        <p class="weight" data-topic-marks="15"><strong>Topic 15: 15 marks</strong><span>Shared across 15a and 15b in the full paper · MCQ and LAQ</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#stone-level">Biliary tree</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
-      </header>
-      <details class="local"><summary>Learning objectives <span class="count">9 objectives</span><span class="arr" aria-hidden="true"></span></summary>
-        <ul>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#viral-hepatitis">Compare hepatitis viruses by type, transmission, incubation, chronicity, oncogenic risk and diagnosis.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#hepatitis-syndromes">Explain the clinicopathological syndromes of viral hepatitis.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#jaundice">Explain the types and pathogenesis of jaundice.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#jaundice-patterns">Distinguish the characteristic findings of prehepatic, hepatic and posthepatic jaundice.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#cirrhosis">Define cirrhosis and describe types, pathogenesis, morphology, clinical features and complications.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#alcohol-cirrhosis">Describe the morphology of alcohol-associated (alcoholic) cirrhosis.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#cholecystitis">Explain the types, pathogenesis, morphology, clinical features and complications of cholecystitis.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#pancreatitis">Explain the types, pathogenesis, morphology, clinical features and complications of pancreatitis.</a></li>
-          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#diabetes">Describe the types, pathogenesis, diagnosis and complications of diabetes mellitus.</a></li>
-        </ul>
-      </details>
-      <section class="unit" id="viral-hepatitis" aria-labelledby="h-viral-hepatitis" data-row="15.10" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Viral hepatitis</p>
-        <h2 id="h-viral-hepatitis">Five viruses, five clinical histories</h2>
-        <p><strong>Hepatitis</strong> is inflammation of the liver. It is a tissue response, not a synonym for jaundice or a diagnosis of viral infection. Drugs, autoimmunity and other conditions can produce a similar injury pattern. The major hepatitis viruses are grouped here because they affect the same organ; they do not all belong to one virus family or have the same clinical course. Ask three questions about a patient: <strong>What exposure and interval fit? What does the test detect? Is this self-limited injury, persistent infection or a complication of scarring?</strong></p>
-        <table>
-          <caption>Compare the usual clinical setting and incubation interval</caption>
-          <thead><tr><th scope="col">Virus type</th><th scope="col">Usual exposure route</th><th scope="col">Approximate exposure-to-symptom interval</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">HAV: hepatitis A, non-enveloped RNA picornavirus</th><td data-label="Usual exposure route">Faecal–oral, including contaminated food or water and close contact.</td><td data-label="Approximate exposure-to-symptom interval">About 15–50 days, commonly around four weeks.</td></tr>
-            <tr><th scope="row">HBV: hepatitis B, enveloped partially double-stranded DNA hepadnavirus</th><td data-label="Usual exposure route">Infected blood or body fluids, sexual contact or perinatal exposure.</td><td data-label="Approximate exposure-to-symptom interval">Roughly one to six months; symptoms often appear after two to three months.</td></tr>
-            <tr><th scope="row">HCV: hepatitis C, enveloped RNA virus of the Flaviviridae family</th><td data-label="Usual exposure route">Principally blood exposure; sexual and perinatal transmission are also possible.</td><td data-label="Approximate exposure-to-symptom interval">About two weeks to six months; acute infection is often not recognised clinically.</td></tr>
-            <tr><th scope="row">HDV: hepatitis D, circular RNA agent dependent on HBV surface antigen</th><td data-label="Usual exposure route">Blood/body-fluid exposure in the setting of simultaneous HBV infection (coinfection) or established HBV (superinfection).</td><td data-label="Approximate exposure-to-symptom interval">Coinfection broadly follows the HBV interval; illness in superinfection often develops over several weeks, roughly two to eight.</td></tr>
-            <tr><th scope="row">HEV: hepatitis E, RNA hepevirus</th><td data-label="Usual exposure route">Usually faecal–oral, particularly waterborne; some infections are foodborne zoonoses.</td><td data-label="Approximate exposure-to-symptom interval">Roughly two to ten weeks, often five to six.</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Incubation</strong> is the interval until illness, not the interval until a particular laboratory marker appears. Ranges overlap and many infections are asymptomatic. A compatible interval helps interpret a history; it is not an identification test. Waterborne hepatitis after an outbreak, for example, need not be HAV simply because the patient lacks a blood exposure.</p>
-        <table>
-          <caption>What happens later, and what establishes infection?</caption>
-          <thead><tr><th scope="col">Virus</th><th scope="col">Chronic liver disease and cancer risk</th><th scope="col">Interpreting key tests</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">HAV</th><td data-label="Chronic liver disease and cancer risk">Acute and usually self-limited. No chronic carrier state or established oncogenic role. Relapse during recovery is possible without chronic infection.</td><td data-label="Interpreting key tests">Anti-HAV IgM supports recent infection with a compatible illness. IgG alone commonly indicates previous infection or vaccination.</td></tr>
-            <tr><th scope="row">HBV</th><td data-label="Chronic liver disease and cancer risk">Chronicity depends strongly on age at acquisition: about 90% after perinatal infection versus under about 5% in immunocompetent adults. Chronic HBV increases hepatocellular carcinoma (HCC) risk, even without established cirrhosis.</td><td data-label="Interpreting key tests">HBsAg indicates current infection; persistence for at least six months supports chronic infection. IgM anti-HBc supports recent infection but can rise during a flare. HBV DNA helps assess current viral activity.</td></tr>
-            <tr><th scope="row">HCV</th><td data-label="Chronic liver disease and cancer risk">Without clearance or treatment, roughly 55–85% develop chronic infection. Fibrosis and cirrhosis increase HCC risk. Absence of jaundice at onset is not a sign of a harmless course.</td><td data-label="Interpreting key tests">Anti-HCV shows exposure, not whether infection persists. Detectable HCV RNA indicates current infection. Early infection may precede detectable antibody.</td></tr>
-            <tr><th scope="row">HDV</th><td data-label="Chronic liver disease and cancer risk">Simultaneous acute HBV/HDV infection can be severe but usually clears in immunocompetent adults. HDV superinfection of chronic HBV persists in most cases (often over 80%); cirrhosis can progress more rapidly and HCC risk rises. It is not an independent infection in a person without HBV.</td><td data-label="Interpreting key tests">In a patient with HBsAg, anti-HDV indicates exposure; detectable HDV RNA supports current infection. The HBV history and markers help distinguish coinfection from superinfection.</td></tr>
-            <tr><th scope="row">HEV</th><td data-label="Chronic liver disease and cancer risk">Usually resolves. Severe acute illness is a particular concern in pregnancy in some endemic settings. Chronic infection is uncommon but can occur in immunosuppressed patients, especially transplant recipients. No established direct oncogenic role.</td><td data-label="Interpreting key tests">Anti-HEV IgM supports recent infection. HEV RNA helps confirm current infection, particularly where the antibody response is weak or persistent infection is suspected.</td></tr>
-          </tbody>
-        </table>
-        <h3>Read a hepatitis B report by asking what each marker is</h3>
-        <p><strong>HBsAg</strong> is surface antigen, an actual viral component. <strong>Anti-HBs</strong> is antibody to that surface antigen; it generally indicates immunity after recovery or vaccination. <strong>Anti-HBc</strong> is antibody to the core antigen and indicates natural exposure, not the response to surface-antigen vaccination alone. Total anti-HBc can persist after recovery. HBeAg often accompanies higher viral activity, but its absence does not rule out active infection; it does not replace a DNA measurement.</p>
-        <p>If HBsAg is negative, anti-HBs positive and anti-HBc negative, vaccination is one coherent explanation. Anti-HBs together with anti-HBc in a patient who has cleared HBsAg usually points instead to recovered natural infection. Between disappearance of HBsAg and appearance of anti-HBs, IgM anti-HBc can help identify a recent infection. An isolated marker is not always interpretable: timing, prior tests, symptoms and immunosuppression matter. None of these tests measures how much functioning liver tissue remains.</p>
-      </section>
-      <section class="unit" id="hepatitis-syndromes" aria-labelledby="h-hepatitis-syndromes" data-row="15.11" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Viral hepatitis</p>
-        <h2 id="h-hepatitis-syndromes">Patterns of liver injury over time</h2>
-        <p>Hepatocytes are the main functional cells of the liver. Immune injury to infected hepatocytes produces cell death and inflammation, often most obvious in the lobules. Acute biopsies can show disarray of liver-cell plates, ballooned hepatocytes, scattered apoptotic bodies and small inflammatory foci (<strong>spotty necrosis</strong>). In more extensive injury, confluent loss can join regions of a lobule. Different viruses can give overlapping appearances: a pattern of lobular hepatitis cannot identify the virus by itself.</p>
-        <ul>
-          <li><strong>Asymptomatic or anicteric infection:</strong> enzymes or specific viral markers may be abnormal without visible jaundice. Anicteric means “without jaundice”, not “no injury”.</li>
-          <li><strong>Acute symptomatic hepatitis:</strong> fatigue, poor appetite, nausea and right upper quadrant discomfort may precede the icteric phase (jaundice, often dark urine). Convalescence brings improving symptoms and tests. A prolonged cholestatic form may produce persistent jaundice and itching even as acute hepatocyte injury subsides.</li>
-          <li><strong>Fulminant hepatitis (acute liver failure):</strong> extensive loss of functional hepatocytes may cause coagulopathy and encephalopathy in a person without pre-existing cirrhosis. Confusion or declining alertness with a prolonged clotting time during acute hepatitis is an emergency, not just a more intense yellow colour.</li>
-          <li><strong>Chronic hepatitis:</strong> persisting injury, classically beyond six months, may be clinically quiet. Portal inflammation can extend across the portal–parenchymal border (interface hepatitis). Progressive fibrous bridges can eventually remodel the liver into cirrhosis. Chronic infection and active inflammation are related but not identical. For example, an asymptomatic person with persistent HBsAg and little current activity may be described as having inactive chronic HBV infection (older term: carrier state). Activity can change; absence of current symptoms is not evidence of clearance.</li>
-        </ul>
-        <h3>Distinguish a test of injury from a test of function</h3>
-        <p>Alanine and aspartate aminotransferases (ALT and AST) enter blood from injured cells. They are not a count of surviving hepatocytes. Bilirubin reflects processing and excretion. A prolonged prothrombin time or elevated international normalised ratio (<strong>INR</strong>) may indicate loss of clotting-factor synthesis; albumin better reflects a longer time scale and also falls in non-hepatic conditions. ALT falling in a person who feels well and has an improving INR suggests a different course from ALT falling while confusion and INR worsen. The same numerical trend can accompany recovery or profound loss of viable tissue.</p>
-      </section>
-      <section class="unit" id="jaundice" aria-labelledby="h-jaundice" data-row="15.14" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Jaundice</p>
-        <h2 id="h-jaundice">Follow bilirubin from blood to bowel</h2>
-        <p><strong>Jaundice</strong> (icterus) is visible yellow discolouration of sclerae and other tissues caused by bilirubin accumulation. It is a sign. <i>Yarqān</i> is the related classical term; the mechanism here is described using bilirubin physiology. Most bilirubin comes from haem breakdown when old red cells are removed. Its behaviour in plasma changes once the liver conjugates it. That single distinction explains many apparently unrelated findings in blood, urine and stool.</p>
-        <figure class="atlas" id="visual-guide" aria-labelledby="visual-guide-title">
-          <figcaption id="visual-guide-title"><span class="atlas-label">Process map</span><strong>One pigment, four compartments</strong></figcaption>
-          <ol class="flow-list">
-              <li><strong>Blood</strong><span>Haem is converted to bilirubin. Unconjugated bilirubin travels tightly bound to albumin to the liver.</span></li>
-              <li><strong>Hepatocyte</strong><span>Uptake and conjugation with glucuronic acid produce water-soluble conjugated bilirubin.</span></li>
-              <li><strong>Bile ducts</strong><span>Hepatocytes secrete conjugated bilirubin into canaliculi. Bile drains through ducts into the intestine.</span></li>
-              <li><strong>Bowel</strong><span>Bacteria convert pigment to urobilinogen. Most pigment leaves in stool as brown derivatives; a small amount is reabsorbed, and some reaches urine.</span></li>
-          </ol>
-          <p class="atlas-note">Read from left to right (top to bottom on a phone). Albumin-bound unconjugated bilirubin is not normally filtered into urine. Once conjugated, bilirubin is water-soluble and can enter urine if it backs up into blood.</p>
-        </figure>
-        <p><strong>Prehepatic jaundice</strong> usually means production exceeds the intact liver's capacity, for example during brisk haemolysis. The predominant rise is unconjugated. Impaired hepatic uptake or conjugation can also give an unconjugated pattern even though the fault lies in the liver, as in Gilbert syndrome (reduced conjugating activity). The word “unconjugated” is not by itself proof of red-cell destruction.</p>
-        <p><strong>Hepatic jaundice</strong> can reflect injury affecting more than one step. Hepatocytes may take up or conjugate less and fail to secrete conjugated bilirubin efficiently; conjugated pigment returns to plasma. Viral hepatitis therefore often gives a mixed pattern with aminotransferase elevation. Drugs or other diseases can predominantly impair canalicular flow within the liver (<strong>intrahepatic cholestasis</strong>).</p>
-        <p><strong>Posthepatic jaundice</strong> results when an obstacle such as a common bile duct stone, stricture or pancreatic head mass impedes extrahepatic flow. Conjugation may still be effective, but pigment cannot reach the gut normally. Conjugated bilirubin backs up into blood and is filtered into urine. Little pigment reaches the bowel in complete obstruction, so the stool can be pale. <strong>Cholestasis</strong> means impaired bile formation or flow; it need not mean a visible stone.</p>
-      </section>
-      <section class="unit" id="jaundice-patterns" aria-labelledby="h-jaundice-patterns" data-row="15.15" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Jaundice</p>
-        <h2 id="h-jaundice-patterns">Localise the fault using blood, urine and stool</h2>
-        <table>
-          <caption>Use a pattern of findings, not the colour alone</caption>
-          <thead><tr><th scope="col">Finding</th><th scope="col">Prehepatic (e.g. haemolysis)</th><th scope="col">Hepatocellular (e.g. acute hepatitis)</th><th scope="col">Posthepatic (e.g. common duct stone)</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Serum bilirubin</th><td data-label="Prehepatic (e.g. haemolysis)">Predominantly unconjugated; look for independent evidence of haemolysis.</td><td data-label="Hepatocellular (e.g. acute hepatitis)">Often mixed, with variable impairment of uptake and excretion.</td><td data-label="Posthepatic (e.g. common duct stone)">Predominantly conjugated, especially in sustained obstruction.</td></tr>
-            <tr><th scope="row">Urine bilirubin and urobilinogen</th><td data-label="Prehepatic (e.g. haemolysis)">Bilirubin absent; more pigment entering the bowel often increases urinary urobilinogen.</td><td data-label="Hepatocellular (e.g. acute hepatitis)">Bilirubin can be present. Urobilinogen varies with uptake and bile flow.</td><td data-label="Posthepatic (e.g. common duct stone)">Bilirubin present; urobilinogen low or absent in complete obstruction.</td></tr>
-            <tr><th scope="row">Stool and associated signs</th><td data-label="Prehepatic (e.g. haemolysis)">Usually pigmented, sometimes darker. Pallor, reticulocytosis and other signs may suggest haemolysis.</td><td data-label="Hepatocellular (e.g. acute hepatitis)">Variable stool colour; malaise or tender hepatomegaly may accompany inflammation.</td><td data-label="Posthepatic (e.g. common duct stone)">Pale stools, dark urine and pruritus are typical with significant cholestasis. Partial obstruction need not produce clay-coloured stools.</td></tr>
-            <tr><th scope="row">Dominant enzyme pattern</th><td data-label="Prehepatic (e.g. haemolysis)">Liver enzymes may be relatively normal.</td><td data-label="Hepatocellular (e.g. acute hepatitis)">ALT/AST generally rise more prominently relative to their normal limits.</td><td data-label="Posthepatic (e.g. common duct stone)">Alkaline phosphatase (ALP) and gamma-glutamyl transferase (GGT) often rise disproportionately. Imaging helps locate obstruction.</td></tr>
-          </tbody>
-        </table>
-        <p>“Direct” bilirubin on a routine report broadly reflects conjugated bilirubin; “indirect” broadly reflects the unconjugated fraction. A blood result describes a pool of pigment; a urine result tells you whether filterable pigment reached plasma. Dark urine in haemolysis can have other causes, including haemoglobin; it does not establish bilirubinuria. Similarly, ALP can come from bone. An accompanying increase in GGT supports a hepatobiliary source but cannot locate an obstructing lesion on its own.</p>
-        <p class="takeaway"><strong>Interpret a paired result:</strong> total bilirubin is 8 mg/dL and direct bilirubin 6.5 mg/dL. The direct fraction is the majority. This is consistent with failed biliary excretion, not isolated excess production. A marked ALP rise, pale stools and dilated ducts would add evidence for obstruction; the fraction alone cannot distinguish intrahepatic cholestasis from a blocked common duct.</p>
-      </section>
-      <section class="unit" id="cirrhosis" aria-labelledby="h-cirrhosis" data-row="15.12" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Cirrhosis</p>
-        <h2 id="h-cirrhosis">When scar changes the circulation</h2>
-        <p><strong>Cirrhosis</strong> is diffuse distortion of liver architecture by <strong>bridging fibrosis and regenerative nodules</strong>. Fibrosis means collagen deposition; a nodule is an island of regenerating hepatocytes. A single scar, a fatty liver or a nodule viewed in isolation is insufficient. The crucial change is that bands and nodules reorganise the relationships among portal inflow, sinusoids (the exchange channels) and hepatic venous outflow.</p>
-        <h3>How repeated injury changes both function and pressure</h3>
-        <p>In a normal lobule, branches of the portal vein (carrying blood from the bowel) and hepatic artery deliver blood at the periphery. It crosses sinusoids towards a central vein. Bile takes a different path: canaliculi between hepatocytes carry it towards bile ducts in the portal tracts. A scar can disrupt both exchange and flow even while islands of living hepatocytes remain.</p>
-        <p>In chronic injury, inflammatory and damaged cells signal to stellate cells, which become matrix-producing myofibroblast-like cells. Collagen accumulates in the exchange space and along bands connecting portal tracts or central veins. Surviving hepatocytes divide inside the new boundaries, but regeneration in a distorted framework does not rebuild normal lobules. Sinusoidal exchange deteriorates; some blood bypasses adequate contact with functioning hepatocytes. Resistance to portal flow rises while useful tissue mass and synthetic capacity fall.</p>
-        <p>Aetiological categories include chronic viral hepatitis, alcohol-associated liver disease, metabolic dysfunction-associated steatohepatitis, chronic biliary obstruction or inflammation, autoimmune hepatitis, and inherited disorders such as iron or copper overload. Some advanced cases have no identified cause. Gross <strong>micronodular</strong>, <strong>macronodular</strong> or mixed patterns describe nodule size and variability. Traditionally the division is around 3 mm. A pattern can change over time; nodule size alone is an unreliable way to assign an aetiology.</p>
-        <figure class="atlas" id="liver-architecture" aria-labelledby="liver-architecture-title">
-          <figcaption id="liver-architecture-title"><span class="atlas-label">Illustrated guide</span><strong>Fibrosis is not yet the whole definition of cirrhosis</strong></figcaption>
-          <div class="sketches">
-            <div><svg class="sketch" viewBox="0 0 160 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m79 5 55 18v44L79 87 25 67V23Z"/><circle cx="79" cy="44" r="5"/><path d="m37 30 28 10-4-7m4 7-8 2m65 18-29-12 5 8m-5-8 9-1"/></svg><b>Preserved architecture</b><small>Blood passes from portal tracts at the edges through sinusoids to a central vein.</small></div>
-            <div><svg class="sketch" viewBox="0 0 160 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m79 5 55 18v44L79 87 25 67V23Z"/><circle cx="79" cy="44" r="5"/><path d="m26 22 51 18 56-18v6L79 49 26 29Z" fill="var(--tint)"/></svg><b>Bridging fibrosis</b><small>Broad scar bands link vascular regions. A bridge is more than isolated scarring around one cell.</small></div>
-            <div><svg class="sketch" viewBox="0 0 160 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="136" height="80" rx="9" fill="var(--tint)"/><path d="M20 17q27-18 43 2t-3 28q-25 10-39-1t-1-29ZM77 16q24-14 51 0t8 24q-19 12-44 3T77 16ZM25 58q20-13 37-3t-1 22q-19 6-34-1t-2-18ZM82 58q14-14 38-7t15 22q-13 13-38 6t-15-21Z" fill="var(--paper)"/></svg><b>Cirrhosis</b><small>Fibrous bands encircle islands of regenerating hepatocytes and distort vascular connections.</small></div>
-          </div>
-          <p class="atlas-note">Compare altered architecture, not just the quantity of collagen. A regenerative nodule within an abnormal vascular network does not replace a normal lobule.</p>
-        </figure>
-        <table>
-          <caption>Two linked routes from a scarred liver to clinical illness</caption>
-          <thead><tr><th scope="col">Mechanism</th><th scope="col">What follows</th><th scope="col">Why it matters</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Increased portal resistance</th><td data-label="What follows">Splenic congestion, collateral veins and oesophageal or gastric varices.</td><td data-label="Why it matters">Fragile high-flow collaterals can bleed severely; splenic sequestration can lower platelets.</td></tr>
-            <tr><th scope="row">Portal pressure plus sodium retention</th><td data-label="What follows">Ascites. Splanchnic vasodilatation reduces effective arterial filling; renal retention and reduced albumin can enlarge the fluid collection.</td><td data-label="Why it matters">Total body water may be high even while effective arterial filling is low. Ascitic fluid can become infected.</td></tr>
-            <tr><th scope="row">Reduced hepatic function and shunting</th><td data-label="What follows">Jaundice, low albumin, reduced clotting-factor synthesis and neuropsychiatric change (hepatic encephalopathy).</td><td data-label="Why it matters">Encephalopathy can fluctuate and has precipitants; portal pressure alone cannot explain every feature.</td></tr>
-            <tr><th scope="row">Progressive systemic and tissue injury</th><td data-label="What follows">Renal circulatory dysfunction in advanced disease and increased risk of HCC.</td><td data-label="Why it matters">A new liver mass is not automatically a regenerative nodule; not all cirrhotic patients develop cancer.</td></tr>
-          </tbody>
-        </table>
-        <p>The liver may initially be enlarged and later small, firm and nodular. Patients can be compensated, with few symptoms, until <strong>decompensation</strong> announces itself through ascites, variceal bleeding or encephalopathy. Easy bruising, muscle wasting, spider angiomas or palmar erythema can occur, but no one sign establishes cirrhosis. A near-normal ALT does not undo histological scarring.</p>
-      </section>
-      <section class="unit" id="alcohol-cirrhosis" aria-labelledby="h-alcohol-cirrhosis" data-row="15.13" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Cirrhosis</p>
-        <h2 id="h-alcohol-cirrhosis">Alcohol-associated cirrhosis: read the architecture</h2>
-        <p>Alcohol-associated liver disease can show three overlapping appearances. <strong>Steatosis</strong> is fat within viable hepatocytes, often beginning in the centrilobular zone. Large droplets displace the nucleus; the liver may be enlarged, soft, yellow and greasy. <strong>Steatohepatitis</strong> adds hepatocyte ballooning, lobular inflammation (often including neutrophils) and sometimes rope-like Mallory–Denk cytoplasmic inclusions. These inclusions are altered cytoskeletal proteins, not a stain for alcohol use. Neither fat nor a single inclusion proves cirrhosis.</p>
-        <p>Fibrosis often begins around central veins and individual hepatocytes; delicate pericellular bands produce a “chicken-wire” pattern. With continued injury, bands bridge territories and encircle regenerating parenchyma. Classical <strong>alcohol-associated cirrhosis</strong> is initially finely and fairly uniformly nodular; septa separate many small nodules. Later the nodules can enlarge and vary in size, and fat may be inconspicuous. Grossly a late liver can be contracted and firm. Microscopically, loss of normal central vein–portal tract relationships and bridging fibrosis distinguish a cirrhotic nodule from a cluster of fatty but otherwise normally arranged cells.</p>
-        <p class="takeaway"><strong>Do not read backwards from one clue:</strong> a uniformly nodular shrunken liver supports cirrhosis, not a certain alcohol history. Steatohepatitis from metabolic causes can resemble alcohol-associated injury. Describe the architecture first and relate it to clinical evidence of the cause second.</p>
-      </section>
-      <section class="unit" id="cholecystitis" aria-labelledby="h-cholecystitis" data-row="15.16" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Gallbladder</p>
-        <h2 id="h-cholecystitis">Cholecystitis: injury behind an obstructed outlet</h2>
-        <p>The gallbladder stores bile; the liver makes it. The <strong>cystic duct</strong> connects the gallbladder to the rest of the biliary tree, whereas the <strong>common bile duct</strong> carries bile to the duodenum. Obstruction of these two locations has different consequences. <strong>Cholelithiasis</strong> means stones in the gallbladder, and may be asymptomatic. <strong>Cholecystitis</strong> is inflammation of the gallbladder wall. A transient obstruction can cause biliary colic without sustained wall inflammation.</p>
-    <figure class="atlas study-plate" id="stone-level" aria-labelledby="stone-level-heading">
-      <figcaption id="stone-level-heading"><span class="atlas-label">Anatomy plate · obstructed ducts</span><strong>Move the same stone to two different outlets</strong></figcaption>
-      <div class="plate-pair">
-        <div class="plate-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" role="img" aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif"><title id="plate-img-title">Biliary tree and pancreatic duct</title><desc id="plate-img-desc">Position 1 is in the cystic duct draining the gallbladder but not the liver. Position 2 is at the shared distal outlet into the duodenum, where a stone may obstruct bile and pancreatic juice.</desc>
-          <text x="64" y="24" fill="#21685a" text-anchor="middle" font-size="15" font-weight="580">Liver ducts</text>
-          <path d="M48 61 Q72 49 83 29 M55 50L39 42 M83 29 L96 45 L113 50 M113 50L138 30 M128 42L145 44 M113 50Q123 58 125 74 L129 95 L143 150 L159 170" fill="none" stroke="#21685a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M49 85 Q26 83 26 106 Q27 129 42 131 Q59 132 63 107 Q68 94 81 91 L128 92" fill="none" stroke="#21685a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M49 86 Q27 88 28 108 Q30 132 43 129 Q55 124 59 109 Q62 95 72 93 Q59 89 49 86Z" fill="#a8d4c4" stroke="#21685a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M164 146 Q196 126 236 127 Q274 128 310 120 Q284 145 247 147 Q208 146 168 168Z" fill="#ecc17f" stroke="#a76121" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M291 132 Q263 138 230 137 Q194 136 157 167" fill="none" stroke="#a76121" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M95 165 Q116 175 148 167 Q164 161 177 175 Q193 207 134 209" fill="none" stroke="#bf8c77" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-          <ellipse cx="86" cy="91" rx="10" ry="10" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
-          <text x="86" y="95.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">1</text>
-          <ellipse cx="158" cy="168" rx="10" ry="10" fill="#715474" stroke="#fcf9f2" stroke-width="1"/>
-          <text x="158" y="172.8" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">2</text>
-          <text x="18" y="153" fill="#21685a" text-anchor="start" font-size="14" font-weight="580">Gallbladder</text>
-          <text x="243" y="111" fill="#a76121" text-anchor="middle" font-size="15" font-weight="580">Pancreas</text>
-          <text x="247" y="195" fill="#49635a" text-anchor="middle" font-size="14" font-weight="580">Duodenum</text>
-          <path d="M199 192L179 186" fill="none" stroke="#49635a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-</svg></div>
-        <dl class="plate-key">
-          <dt>1 · Cystic duct</dt><dd>The gallbladder distends behind an obstructed cystic duct. Hepatic bile still has a route to the duodenum, so isolated cholecystitis need not cause marked obstructive jaundice.</dd>
-          <dt>2 · Distal outlet</dt><dd>A stone near the ampulla can obstruct the common bile duct and may also obstruct pancreatic drainage. This helps explain jaundice and pancreatitis in the same episode; duct anatomy varies.</dd>
-        </dl>
-      </div>
-      <p class="atlas-note"><strong>Localise before naming the syndrome.</strong> Right upper quadrant pain alone does not locate a stone. Fever with jaundice and pain raises concern for infection of an obstructed biliary tree and needs urgent assessment.</p>
-    </figure>
-        <h3>A stone is common but not required</h3>
-        <p>In <strong>acute calculous cholecystitis</strong>, a stone persistently obstructs the cystic duct or gallbladder neck. Distension, chemical injury from concentrated bile and impaired wall perfusion promote inflammation; secondary bacterial infection may occur but is not required to initiate it. The gallbladder is tense and enlarged, with a congested or fibrin-coated surface. Microscopically there is oedema and neutrophilic wall inflammation. Severe ischaemia produces gangrene; pus within the lumen is empyema. Perforation can lead to a local abscess or peritonitis.</p>
-        <p><strong>Acute acalculous cholecystitis</strong> occurs without a stone, often during severe systemic illness, trauma or prolonged fasting. Stasis and ischaemia can injure the wall without a physical plug. The lack of a visible gallstone therefore does not exclude an important inflammatory lesion in a critically ill patient.</p>
-        <p><strong>Chronic cholecystitis</strong> commonly accompanies stones and repeated mechanical or chemical irritation; a history of repeated overt acute attacks is not necessary. The wall is often thickened and fibrotic, sometimes contracted. Chronic inflammatory cells, muscular hypertrophy and mucosal outpouchings into the wall (<strong>Rokitansky–Aschoff sinuses</strong>) support longstanding change. Recurrent pain or fatty-food intolerance can occur but is not specific. Repeated inflammation may create adhesions or a fistula into bowel; a large migrated stone can obstruct bowel (gallstone ileus).</p>
-        <table>
-          <caption>Which compartment is inflamed or obstructed?</caption>
-          <thead><tr><th scope="col">Presentation</th><th scope="col">Likely process</th><th scope="col">Discriminating observation</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Brief episodic right upper abdominal pain without sustained fever</th><td data-label="Likely process">Biliary colic from transient obstruction.</td><td data-label="Discriminating observation">Pain does not by itself show wall inflammation.</td></tr>
-            <tr><th scope="row">Persistent right upper quadrant pain, fever, tenderness and an inflamed gallbladder on ultrasound</th><td data-label="Likely process">Acute cholecystitis.</td><td data-label="Discriminating observation">Cystic duct obstruction need not prevent hepatic bile reaching the bowel, so marked jaundice is not essential.</td></tr>
-            <tr><th scope="row">Jaundice with a ductal stone; fever and systemic illness if ducts become infected</th><td data-label="Likely process">Common duct obstruction; possible ascending cholangitis.</td><td data-label="Discriminating observation">The common drainage pathway, not only the gallbladder neck, is affected. Fever, pain and jaundice with systemic illness demand urgent assessment.</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section class="unit" id="pancreatitis" aria-labelledby="h-pancreatitis" data-row="15.17" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Exocrine pancreas</p>
-        <h2 id="h-pancreatitis">Pancreatitis: acute injury versus chronic loss</h2>
-        <p>The exocrine pancreas secretes digestive enzymes into a duct leading to the duodenum. Many proteases normally leave acinar cells as inactive precursors. <strong>Acute pancreatitis</strong> involves acinar injury and inappropriate activation of enzymes within the gland, with tissue damage and an inflammatory response. Gallstones near the common outlet and alcohol-associated acinar injury are common causes. Hypertriglyceridaemia, hypercalcaemia, some drugs, trauma and pancreaticobiliary procedures are additional settings. They do not all require a stone. <strong>Chronic pancreatitis</strong> is irreversible fibrosing injury with loss of functioning acini, not just abdominal pain lasting several weeks.</p>
-        <table>
-          <caption>Structure, function and consequences in pancreatitis</caption>
-          <thead><tr><th scope="col">Feature</th><th scope="col">Acute pancreatitis</th><th scope="col">Chronic pancreatitis</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Morphology</th><td data-label="Acute pancreatitis">Interstitial oedema and acute inflammation in milder disease. Necrotising disease may destroy acini and vessels, with haemorrhage and peripancreatic fat necrosis.</td><td data-label="Chronic pancreatitis">Firm fibrotic gland, acinar atrophy, irregular dilated ducts, sometimes intraductal protein plugs and calcifications. Islets may be relatively preserved early and lost later.</td></tr>
-            <tr><th scope="row">Typical illness</th><td data-label="Acute pancreatitis">Sudden, often severe epigastric pain radiating to the back, nausea and vomiting. Elevated lipase supports acute injury in context.</td><td data-label="Chronic pancreatitis">Recurrent or persistent pain; later maldigestion, bulky greasy stools (steatorrhoea), weight loss and diabetes. Enzymes in blood may not be high once much acinar tissue is lost.</td></tr>
-            <tr><th scope="row">Causes and course</th><td data-label="Acute pancreatitis">A single episode may resolve or progress to local necrosis and systemic illness.</td><td data-label="Chronic pancreatitis">Repeated injury, prolonged alcohol exposure, duct obstruction, inherited disease and autoimmune pancreatitis are among the causes. Repeated fibrosing repair distorts ducts and progressively reduces reserve.</td></tr>
-            <tr><th scope="row">Complications</th><td data-label="Acute pancreatitis">Fluid collections, infected necrosis, haemorrhage and systemic inflammation with shock, lung or kidney injury.</td><td data-label="Chronic pancreatitis">Exocrine insufficiency, insulin deficiency, recurrent acute attacks, ductal or biliary obstruction, pseudocysts and increased pancreatic cancer risk in some settings.</td></tr>
-          </tbody>
-        </table>
-        <p>Pancreatic lipase breaks down nearby fat; released fatty acids bind calcium, leaving chalky white deposits (<strong>saponification</strong>). A mature <strong>pseudocyst</strong> is an enzyme-rich, predominantly fluid collection enclosed by fibrous or granulation tissue without an epithelial lining. It develops over time, not as an instant cyst at pain onset. A mature collection containing substantial solid necrotic debris is better described as walled-off necrosis. This distinction explains why “any collection on day one is a pseudocyst” is incorrect.</p>
-        <p>A common clinical definition of acute pancreatitis requires at least two of three findings: characteristic pain, serum lipase or amylase at least three times the upper limit of normal, and compatible imaging. A slightly raised enzyme alone does not meet that definition. Nor does the height of lipase alone grade the extent of necrosis or determine the cause. In a patient with a ductal stone, the anatomy can explain both pancreatitis and obstructive jaundice, but isolated cystic duct obstruction usually cannot.</p>
-      </section>
-      <section class="unit" id="diabetes" aria-labelledby="h-diabetes" data-row="15.18" data-priority="MK">
-        <p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know · Endocrine pancreas</p>
-        <h2 id="h-diabetes">Diabetes mellitus: from insulin failure to tissue injury</h2>
-        <p><strong>Diabetes mellitus</strong> is a group of disorders with persistent hyperglycaemia due to inadequate insulin secretion, reduced insulin action, or both. The endocrine islets release hormones into blood, unlike acini, which send digestive enzymes into ducts. Insulin from β cells normally helps tissues use or store nutrients and restrains glucose output by the liver. Without enough effective insulin, blood glucose rises even when some tissues cannot use fuel normally.</p>
-        <table>
-          <caption>Classify by mechanism, not by age or appearance alone</caption>
-          <thead><tr><th scope="col">Type</th><th scope="col">Pathogenesis</th><th scope="col">Consequence or clue</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Type 1</th><td data-label="Pathogenesis">Autoimmune destruction of islet β cells leads to severe, eventually absolute insulin deficiency. Genetic susceptibility interacts with other factors.</td><td data-label="Consequence or clue">Islet autoantibodies can support classification and C-peptide (a marker of endogenous insulin secretion) tends to be low when reserve is lost. It can present in adulthood as well as childhood.</td></tr>
-            <tr><th scope="row">Type 2</th><td data-label="Pathogenesis">Insulin resistance in muscle, adipose tissue and liver initially increases demand on β cells. Compensatory secretion becomes insufficient as β-cell function declines.</td><td data-label="Consequence or clue">Hyperglycaemia can develop silently over years. Islet amyloid may be present. Family history and adiposity are risk factors, not diagnostic criteria.</td></tr>
-            <tr><th scope="row">Gestational diabetes</th><td data-label="Pathogenesis">Pregnancy-related insulin resistance exceeds secretory reserve; hyperglycaemia is first diagnosed during pregnancy and is not clearly pre-existing overt diabetes.</td><td data-label="Consequence or clue">Pregnancy-specific testing and thresholds apply. Future type 2 diabetes risk is increased even when glucose normalises after delivery.</td></tr>
-            <tr><th scope="row">Other specific types</th><td data-label="Pathogenesis">Examples include monogenic β-cell disorders, loss of pancreatic tissue in chronic pancreatitis, endocrinopathies and drug-associated hyperglycaemia.</td><td data-label="Consequence or clue">A high glucose value establishes the metabolic abnormality, not which of these mechanisms caused it.</td></tr>
-          </tbody>
-        </table>
-        <h3>Diagnosis: read the test and its units</h3>
-        <p>For a <strong>non-pregnant</strong> person, standard diagnostic thresholds include fasting plasma glucose <strong>≥126 mg/dL (7.0 mmol/L)</strong> after at least eight hours without caloric intake; two-hour plasma glucose <strong>≥200 mg/dL (11.1 mmol/L)</strong> during a standard 75-g oral glucose tolerance test; or laboratory HbA1c <strong>≥6.5% (48 mmol/mol)</strong> using a standardised method. Random plasma glucose <strong>≥200 mg/dL</strong> with classic hyperglycaemic symptoms or a hyperglycaemic crisis also establishes diabetes. A finger-prick screening reading or urine glucose alone is not equivalent to these laboratory criteria.</p>
-        <p>In the absence of unequivocal hyperglycaemia, confirmation is needed: two abnormal results, either two different diagnostic tests or the same test repeated. With discordant tests, repeat the one above the diagnostic threshold and consider interference. HbA1c reflects exposure over the life of circulating red cells, roughly the preceding two to three months. Shortened red-cell survival, recent transfusion or some haemoglobin variants can make it misleading. A glucose of 130 mg/dL means different things in a fasting sample and immediately after a meal.</p>
-        <h3>From a biochemical abnormality to symptoms and organ damage</h3>
-        <p>Glucose spilling into urine carries water with it (<strong>osmotic diuresis</strong>), explaining polyuria, dehydration and thirst. Loss of usable energy and increased breakdown of fat and muscle can produce weight loss. In diabetic ketoacidosis, severe effective insulin deficiency promotes ketone production and metabolic acidosis. In the hyperosmolar hyperglycaemic state, profound water loss and high osmolality dominate, often with much less ketosis. These are emergencies with overlap, not diagnoses assigned solely by the patient’s age or diabetes type.</p>
-        <p>Persistent hyperglycaemia modifies proteins through non-enzymatic glycation and impairs vascular and neural function. <strong>Microvascular</strong> complications include retinal capillary damage, diabetic kidney disease with albumin leakage and glomerular sclerosis, and peripheral or autonomic neuropathy. <strong>Macrovascular</strong> disease is accelerated atherosclerosis, increasing coronary, cerebral and limb ischaemia. In the foot, loss of protective sensation, poor perfusion and impaired wound healing together make a small unnoticed wound dangerous. An infection or ulcer is therefore a possible downstream complication, not a diagnostic criterion for diabetes.</p>
-      </section>
-      <section class="case-study" id="worked-case" aria-labelledby="case-title">
-        <p class="case-label">Worked case</p><h2 id="case-title">One stone, two obstructed flows</h2>
-        <p class="case-stem">A patient has epigastric pain radiating to the back, dark urine and pale stools. Direct bilirubin predominates; ALP is disproportionately high. Lipase is six times the laboratory upper limit. Imaging shows a stone near the distal common bile duct where it approaches the pancreatic duct opening. How can one lesion account for both sets of findings?</p>
-        <ol class="case-reasoning">
-          <li><strong>Start with pigment.</strong> The liver can still conjugate bilirubin. Obstruction prevents normal delivery to the gut; conjugated pigment backs up and can appear in urine, while less stool pigment is formed. Haemolysis alone would predominantly raise unconjugated bilirubin and would not usually cause bilirubinuria.</li>
-          <li><strong>Localise the obstruction.</strong> A cystic duct stone by itself traps bile in the gallbladder. This stone is lower, in the common drainage region; it can interfere with bile from the liver as well as pancreatic outflow. The image provides location that the bilirubin fraction alone cannot.</li>
-          <li><strong>Account for the pain and lipase.</strong> Compatible pain plus a lipase above three times the upper limit supports acute pancreatitis. Acinar injury releases enzyme into blood; enzyme concentration is not a measure of the percentage of gland that is necrotic.</li>
-          <li><strong>Separate associated diagnoses.</strong> The findings do not automatically establish cholecystitis, infection of the bile ducts, viral hepatitis or chronic endocrine failure. Each requires evidence from its own compartment. Acute pain with jaundice or systemic illness warrants urgent medical assessment.</li>
-        </ol>
-      </section>
-      <section class="revision" id="recall" aria-labelledby="h-recall">
-        <p class="flag">Revision</p><h2 id="h-recall">Check your recall</h2>
-        <p>Try each question before opening the reasoning. The labels indicate the priority of the material, not a prediction of the exam.</p>
-        <details class="quiz"><summary><span class="qtype">Interpret · MK</span><span>Anti-HCV is positive but RNA is not detected. Does the antibody establish active chronic hepatitis C? How does the analogous HBV question differ?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>HCV antibody records exposure and can persist after clearance or cure. Undetected RNA does not establish current infection; timing and clinical circumstances matter. For HBV, persistent HBsAg for at least six months supports chronic infection; DNA assesses active viral material. Antibody to surface antigen alone can reflect vaccination.</p>
-            <p class="answer-link"><a href="#viral-hepatitis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Compare · MK</span><span>Why does acquiring HDV in established chronic HBV have a different prognosis from simultaneous acute infection?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>HDV depends on HBV surface antigen. In simultaneous infection an adult who clears HBV usually clears HDV as well. In superinfection an existing HBV infection supplies that background over time, so persistent hepatitis and progression to cirrhosis are substantially more frequent.</p>
-            <p class="answer-link"><a href="#viral-hepatitis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Apply · MK</span><span>Despite falling ALT in acute hepatitis, the patient becomes confused and the INR rises. Is this reassuring?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>No. ALT measures cell injury, not remaining liver function. Worsening synthetic failure and encephalopathy can accompany massive hepatocyte loss even while enzyme release declines. This is an emergency pattern.</p>
-            <p class="answer-link"><a href="#hepatitis-syndromes">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Interpret · MK</span><span>In complete bile duct obstruction why is urine bilirubin high but urinary urobilinogen low?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Conjugated bilirubin returns to blood and is filterable at the kidney. Little bilirubin reaches the bowel for conversion into urobilinogen, so less urobilinogen is available for reabsorption and urinary excretion. They are different substances at different steps of the pathway.</p>
-            <p class="answer-link"><a href="#jaundice-patterns">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Long-answer practice · MK</span><span>Connect the microscopic definition of cirrhosis to both a variceal bleed and a low albumin.</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Bridging fibrosis encloses regenerating nodules and distorts the vascular bed. Increased resistance to portal flow drives collateral formation; distended oesophageal veins can rupture. Loss of functioning hepatocytes and impaired exchange reduce protein synthesis, which can lower albumin. Back pressure and reduced synthesis are complementary mechanisms, not synonyms.</p>
-            <p class="answer-link"><a href="#cirrhosis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>Is a yellow, greasy liver with fat in hepatocytes sufficient to diagnose alcohol-associated cirrhosis?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>No. Fat describes steatosis. Cirrhosis requires diffuse architectural remodelling by fibrosis and regenerative nodules. Fat, ballooning or Mallory–Denk inclusions alone neither demonstrate cirrhosis nor prove an alcohol-related cause.</p>
-            <p class="answer-link"><a href="#alcohol-cirrhosis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Compare · MK</span><span>A gallbladder is inflamed in a critically ill patient but no stone is seen. How can that occur?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Acalculous cholecystitis can arise from stasis and ischaemic injury. A distended oedematous wall with acute inflammation is compatible even without a cystic duct stone. Chronic fibrosis and Rokitansky–Aschoff sinuses instead point to longstanding injury.</p>
-            <p class="answer-link"><a href="#cholecystitis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Recall · MK</span><span>A pancreatic fluid collection forms a fibrous wall after acute pancreatitis. Why call it a pseudocyst, and what would suggest a different collection?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>There is no epithelial lining; the wall represents an organising host response around predominantly fluid contents. Substantial mature solid necrotic debris suggests walled-off necrosis instead. An early unencapsulated collection should not automatically be called a pseudocyst.</p>
-            <p class="answer-link"><a href="#pancreatitis">Revisit the explanation</a></p>
-          </div>
-        </details>
-        <details class="quiz"><summary><span class="qtype">Apply · MK</span><span>An asymptomatic non-pregnant adult has fasting plasma glucose of 131 mg/dL and a subsequent fasting value of 129 mg/dL. What is established and what remains unknown?</span><span class="arr" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>Both properly measured values exceed the fasting threshold of 126 mg/dL, confirming diabetes in this example. They do not distinguish type 1 from type 2 or pancreatic and other specific causes, and do not show whether retinopathy or nephropathy is present. Each of those questions needs different evidence.</p>
-            <p class="answer-link"><a href="#diabetes">Revisit the explanation</a></p>
-          </div>
-        </details>
-      </section>
-      <footer class="reader-footer">
-        <p class="top-link"><a href="14b-digestive-tract.html#term-map">Term II study map</a> · <a href="#notes">Back to top ↑</a></p>
-        <nav class="pager" aria-label="Previous and next chapters">
-          <a rel="prev" href="14b-digestive-tract.html"><small>← Previous · 14b</small>Digestive tract</a>
-          <a rel="next" href="16b-kidney-urinary-tract.html"><small>Next · 16b →</small>Kidney &amp; urinary tract</a>
-        </nav>
-        <p class="copyright">© <span data-current-year></span> accela</p>
-      </footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pathology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Liver, gallbladder and pancreatic disease</h1>
+  <p class="lede"><span><em>Topic</em>15b</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + LAQ</span><span><em>Marks</em>15 for Topic 15</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="15b" data-topic="15" data-term="2">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="15.10" title="Must know">MK</abbr><a href="#viral-hepatitis">Compare hepatitis viruses by type, transmission, incubation, chronicity, oncogenic risk and diagnosis.</a></li><li><abbr class="rank mk" data-row="15.11" title="Must know">MK</abbr><a href="#hepatitis-syndromes">Explain the clinicopathological syndromes of viral hepatitis.</a></li><li><abbr class="rank mk" data-row="15.14" title="Must know">MK</abbr><a href="#jaundice">Explain the types and pathogenesis of jaundice.</a></li><li><abbr class="rank mk" data-row="15.15" title="Must know">MK</abbr><a href="#jaundice-patterns">Distinguish the characteristic findings of prehepatic, hepatic and posthepatic jaundice.</a></li><li><abbr class="rank mk" data-row="15.12" title="Must know">MK</abbr><a href="#cirrhosis">Define cirrhosis and describe types, pathogenesis, morphology, clinical features and complications.</a></li><li><abbr class="rank mk" data-row="15.13" title="Must know">MK</abbr><a href="#alcohol-cirrhosis">Describe the morphology of alcohol-associated (alcoholic) cirrhosis.</a></li><li><abbr class="rank mk" data-row="15.16" title="Must know">MK</abbr><a href="#cholecystitis">Explain the types, pathogenesis, morphology, clinical features and complications of cholecystitis.</a></li><li><abbr class="rank mk" data-row="15.17" title="Must know">MK</abbr><a href="#pancreatitis">Explain the types, pathogenesis, morphology, clinical features and complications of pancreatitis.</a></li><li><abbr class="rank mk" data-row="15.18" title="Must know">MK</abbr><a href="#diabetes">Describe the types, pathogenesis, diagnosis and complications of diabetes mellitus.</a></li></ul><p class="marks-line" data-topic-marks="15"><strong>Topic 15: 15 marks</strong> · <span>Shared across 15a and 15b in the full paper · MCQ and LAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper II · Term II · Chapter 20 of 24</p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">One pigment, four compartments</a><a href="#liver-architecture">Fibrosis is not yet the whole definition of cirrhosis</a><a href="#stone-level">Move the same stone to two different outlets</a></nav>
+<h2>Understand it first</h2>
+<p>A yellow sclera, a tender gallbladder and a high glucose result point to different functions of neighbouring organs. <mark>Follow the route of bile, the architecture of the liver and the two jobs of the pancreas.</mark></p>
+<h2 id="viral-hepatitis">Five viruses, five clinical histories</h2>
+<p><strong>Hepatitis</strong> is inflammation of the liver. It is a tissue response, not a synonym for jaundice or a diagnosis of viral infection. Drugs, autoimmunity and other conditions can produce a similar injury pattern. The major hepatitis viruses are grouped here because they affect the same organ; they do not all belong to one virus family or have the same clinical course. Ask three questions about a patient: <mark>What exposure and interval fit? What does the test detect? Is this self-limited injury, persistent infection or a complication of scarring?</mark></p>
+<figure aria-labelledby="visual-guide-title" class="atlas" id="visual-guide">
+<figcaption id="visual-guide-title"><span class="atlas-label">Process map</span><strong>One pigment, four compartments</strong></figcaption>
+<ol class="flow-list">
+<li><strong>Blood</strong><span>Haem is converted to bilirubin. Unconjugated bilirubin travels tightly bound to albumin to the liver.</span></li>
+<li><strong>Hepatocyte</strong><span>Uptake and conjugation with glucuronic acid produce water-soluble conjugated bilirubin.</span></li>
+<li><strong>Bile ducts</strong><span>Hepatocytes secrete conjugated bilirubin into canaliculi. Bile drains through ducts into the intestine.</span></li>
+<li><strong>Bowel</strong><span>Bacteria convert pigment to urobilinogen. Most pigment leaves in stool as brown derivatives; a small amount is reabsorbed, and some reaches urine.</span></li>
+</ol>
+<p class="atlas-note">Read from left to right (top to bottom on a phone). Albumin-bound unconjugated bilirubin is not normally filtered into urine. Once conjugated, bilirubin is water-soluble and can enter urine if it backs up into blood.</p>
+</figure>
+
+<div class="tw"><table class="st"><caption>Hepatitis viruses: type, route and incubation</caption>
+<thead>
+<tr>
+<th>Virus type</th>
+<th>Usual exposure route</th>
+<th>Approximate exposure-to-symptom interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Virus type">HAV: hepatitis A, non-enveloped RNA picornavirus</td>
+<td data-label="Usual exposure route">Faecal–oral, including contaminated food or water and close contact.</td>
+<td data-label="Approximate exposure-to-symptom interval">About 15–50 days, commonly around four weeks.</td>
+</tr>
+<tr>
+<td data-label="Virus type">HBV: hepatitis B, enveloped partially double-stranded DNA hepadnavirus</td>
+<td data-label="Usual exposure route">Infected blood or body fluids, sexual contact or perinatal exposure.</td>
+<td data-label="Approximate exposure-to-symptom interval">Roughly one to six months; symptoms often appear after two to three months.</td>
+</tr>
+<tr>
+<td data-label="Virus type">HCV: hepatitis C, enveloped RNA virus of the Flaviviridae family</td>
+<td data-label="Usual exposure route">Principally blood exposure; sexual and perinatal transmission are also possible.</td>
+<td data-label="Approximate exposure-to-symptom interval">About two weeks to six months; acute infection is often not recognised clinically.</td>
+</tr>
+<tr>
+<td data-label="Virus type">HDV: hepatitis D, circular RNA agent dependent on HBV surface antigen</td>
+<td data-label="Usual exposure route">Blood/body-fluid exposure in the setting of simultaneous HBV infection (coinfection) or established HBV (superinfection).</td>
+<td data-label="Approximate exposure-to-symptom interval">Coinfection broadly follows the HBV interval; illness in superinfection often develops over several weeks, roughly two to eight.</td>
+</tr>
+<tr>
+<td data-label="Virus type">HEV: hepatitis E, RNA hepevirus</td>
+<td data-label="Usual exposure route">Usually faecal–oral, particularly waterborne; some infections are foodborne zoonoses.</td>
+<td data-label="Approximate exposure-to-symptom interval">Roughly two to ten weeks, often five to six.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Incubation is the interval until illness, not the interval until a particular laboratory marker appears. Ranges overlap and many infections are asymptomatic. A compatible interval helps interpret a history; it is not an identification test. Waterborne hepatitis after an outbreak, for example, need not be HAV simply because the patient lacks a blood exposure.</p>
+
+<div class="tw"><table class="st"><caption>Hepatitis viruses: chronicity, cancer risk and diagnosis</caption>
+<thead>
+<tr>
+<th>Virus</th>
+<th>Chronic liver disease and cancer risk</th>
+<th>Interpreting key tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Virus">HAV</td>
+<td data-label="Chronic liver disease and cancer risk">Acute and usually self-limited. No chronic carrier state or established oncogenic role. Relapse during recovery is possible without chronic infection.</td>
+<td data-label="Interpreting key tests">Anti-HAV IgM supports recent infection with a compatible illness. IgG alone commonly indicates previous infection or vaccination.</td>
+</tr>
+<tr>
+<td data-label="Virus">HBV</td>
+<td data-label="Chronic liver disease and cancer risk">Chronicity depends strongly on age at acquisition: about 90% after perinatal infection versus under about 5% in immunocompetent adults. Chronic HBV increases hepatocellular carcinoma (HCC) risk, even without established cirrhosis.</td>
+<td data-label="Interpreting key tests">HBsAg indicates current infection; persistence for at least six months supports chronic infection. IgM anti-HBc supports recent infection but can rise during a flare. HBV DNA helps assess current viral activity.</td>
+</tr>
+<tr>
+<td data-label="Virus">HCV</td>
+<td data-label="Chronic liver disease and cancer risk">Without clearance or treatment, roughly 55–85% develop chronic infection. Fibrosis and cirrhosis increase HCC risk. Absence of jaundice at onset is not a sign of a harmless course.</td>
+<td data-label="Interpreting key tests">Anti-HCV shows exposure, not whether infection persists. Detectable HCV RNA indicates current infection. Early infection may precede detectable antibody.</td>
+</tr>
+<tr>
+<td data-label="Virus">HDV</td>
+<td data-label="Chronic liver disease and cancer risk">Simultaneous acute HBV/HDV infection can be severe but usually clears in immunocompetent adults. HDV superinfection of chronic HBV persists in most cases (often over 80%); cirrhosis can progress more rapidly and HCC risk rises. It is not an independent infection in a person without HBV.</td>
+<td data-label="Interpreting key tests">In a patient with HBsAg, anti-HDV indicates exposure; detectable HDV RNA supports current infection. The HBV history and markers help distinguish coinfection from superinfection.</td>
+</tr>
+<tr>
+<td data-label="Virus">HEV</td>
+<td data-label="Chronic liver disease and cancer risk">Usually resolves. Severe acute illness is a particular concern in pregnancy in some endemic settings. Chronic infection is uncommon but can occur in immunosuppressed patients, especially transplant recipients. No established direct oncogenic role.</td>
+<td data-label="Interpreting key tests">Anti-HEV IgM supports recent infection. HEV RNA helps confirm current infection, particularly where the antibody response is weak or persistent infection is suspected.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="no">1</span>Read a hepatitis B report by asking what each marker is</h3>
+<ul>
+<li><strong>HBsAg</strong> is surface antigen, an actual viral component.</li>
+<li><strong>Anti-HBs</strong> is antibody to that surface antigen; it generally indicates immunity after recovery or vaccination.</li>
+<li><strong>Anti-HBc</strong> is antibody to the core antigen and indicates natural exposure, not the response to surface-antigen vaccination alone. Total anti-HBc can persist after recovery.</li>
+<li><strong>HBeAg</strong> often accompanies higher viral activity, but its absence does not rule out active infection; it does not replace a DNA measurement.</li>
+</ul>
+<p>If HBsAg is negative, anti-HBs positive and anti-HBc negative, <mark>vaccination</mark> is one coherent explanation. Anti-HBs together with anti-HBc in a patient who has cleared HBsAg usually points instead to <mark>recovered natural infection</mark>. Between disappearance of HBsAg and appearance of anti-HBs (the "window period"), IgM anti-HBc can help identify a recent infection. An isolated marker is not always interpretable: timing, prior tests, symptoms and immunosuppression matter. None of these tests measures how much functioning liver tissue remains.</p>
+<h2 id="hepatitis-syndromes">Patterns of liver injury over time</h2>
+<p><strong>Hepatocytes</strong> are the main functional cells of the liver. Immune injury to infected hepatocytes produces cell death and inflammation, often most obvious in the lobules. Acute biopsies can show disarray of liver-cell plates, <strong>ballooned hepatocytes</strong>, scattered <strong>apoptotic (Councilman) bodies</strong> and small inflammatory foci (<strong>spotty necrosis</strong>). In more extensive injury, confluent loss can join regions of a lobule (bridging necrosis). Different viruses can give overlapping appearances: a pattern of lobular hepatitis cannot identify the virus by itself.</p>
+<ul>
+<li><strong>Asymptomatic or anicteric infection:</strong> enzymes or specific viral markers may be abnormal without visible jaundice. Anicteric means "without jaundice", not "no injury".</li>
+<li><strong>Acute symptomatic hepatitis:</strong> fatigue, poor appetite, nausea and right upper quadrant discomfort may precede the icteric phase (jaundice, often dark urine). Convalescence brings improving symptoms and tests. A prolonged cholestatic form may produce persistent jaundice and itching even as acute hepatocyte injury subsides.</li>
+<li><strong>Fulminant hepatitis (acute liver failure):</strong> extensive loss of functional hepatocytes may cause <strong>coagulopathy and encephalopathy</strong> in a person without pre-existing cirrhosis. Confusion or declining alertness with a prolonged clotting time during acute hepatitis is an emergency, not just a more intense yellow colour.</li>
+<li><strong>Chronic hepatitis:</strong> persisting injury, classically beyond <strong>six months</strong>, may be clinically quiet. Portal inflammation can extend across the portal–parenchymal border (<strong>interface hepatitis</strong>). Progressive fibrous bridges can eventually remodel the liver into cirrhosis. Chronic infection and active inflammation are related but not identical.</li>
+<li><strong>Carrier state:</strong> an asymptomatic person with persistent HBsAg and little current activity may be described as having inactive chronic HBV infection (older term: carrier state). Activity can change; absence of current symptoms is not evidence of clearance.</li>
+</ul>
+<h3><span class="no">2</span>Distinguish a test of injury from a test of function</h3>
+<p>Alanine and aspartate aminotransferases (<strong>ALT and AST</strong>) enter blood from injured cells. <mark>They are not a count of surviving hepatocytes.</mark> Bilirubin reflects processing and excretion. A prolonged prothrombin time or elevated international normalised ratio (<strong>INR</strong>) may indicate loss of clotting-factor synthesis; <strong>albumin</strong> better reflects a longer time scale and also falls in non-hepatic conditions. ALT falling in a person who feels well and has an improving INR suggests a different course from ALT falling while confusion and INR worsen. The same numerical trend can accompany recovery or profound loss of viable tissue.</p>
+<h2 id="jaundice">Follow bilirubin from blood to bowel</h2>
+<p><strong>Jaundice (icterus)</strong> is visible yellow discolouration of sclerae and other tissues caused by bilirubin accumulation (usually visible above about 2–3 mg/dL). It is a sign. Yarqān is the related classical term; the mechanism here is described using bilirubin physiology. Most bilirubin comes from haem breakdown when old red cells are removed. Its behaviour in plasma changes once the liver <strong>conjugates</strong> it. That single distinction explains many apparently unrelated findings in blood, urine and stool.</p>
+<ol class="steps"><li><strong><strong>Production</strong></strong><span class="via">Haem from old red cells → unconjugated bilirubin, carried bound to albumin (not filtered into urine).</span></li><li><strong><strong>Uptake and conjugation</strong></strong><span class="via">Hepatocytes take it up and conjugate it with glucuronic acid (water-soluble).</span></li><li><strong><strong>Excretion</strong></strong><span class="via">Conjugated bilirubin is secreted into bile canaliculi and ducts.</span></li><li><strong><strong>Bowel</strong></strong><span class="via">Bacteria convert it to urobilinogen; some is reabsorbed and excreted in urine; stercobilin colours stool.</span></li></ol>
+<p><strong>Prehepatic jaundice</strong> usually means production exceeds the intact liver's capacity, for example during brisk <strong>haemolysis</strong>. The predominant rise is <strong>unconjugated</strong>. Impaired hepatic uptake or conjugation can also give an unconjugated pattern even though the fault lies in the liver, as in <strong>Gilbert syndrome</strong> (reduced conjugating activity). The word "unconjugated" is not by itself proof of red-cell destruction.</p>
+<p><strong>Hepatic jaundice</strong> can reflect injury affecting more than one step. Hepatocytes may take up or conjugate less and fail to secrete conjugated bilirubin efficiently; conjugated pigment returns to plasma. Viral hepatitis therefore often gives a <strong>mixed</strong> pattern with aminotransferase elevation. Drugs or other diseases can predominantly impair canalicular flow within the liver (<strong>intrahepatic cholestasis</strong>).</p>
+<p><strong>Posthepatic jaundice</strong> results when an obstacle such as a common bile duct stone, stricture or pancreatic head mass impedes extrahepatic flow. Conjugation may still be effective, but pigment cannot reach the gut normally. <strong>Conjugated</strong> bilirubin backs up into blood and is filtered into urine. Little pigment reaches the bowel in complete obstruction, so the stool can be pale. <strong>Cholestasis</strong> means impaired bile formation or flow; it need not mean a visible stone.</p>
+<h2 id="jaundice-patterns">Localise the fault using blood, urine and stool</h2>
+
+<div class="tw"><table class="st"><caption>Prehepatic, hepatic and posthepatic jaundice</caption>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Prehepatic (e.g. haemolysis)</th>
+<th>Hepatocellular (e.g. acute hepatitis)</th>
+<th>Posthepatic (e.g. common duct stone)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Finding">Serum bilirubin</td>
+<td data-label="Prehepatic (e.g. haemolysis)">Predominantly unconjugated; look for independent evidence of haemolysis.</td>
+<td data-label="Hepatocellular (e.g. acute hepatitis)">Often mixed, with variable impairment of uptake and excretion.</td>
+<td data-label="Posthepatic (e.g. common duct stone)">Predominantly conjugated, especially in sustained obstruction.</td>
+</tr>
+<tr>
+<td data-label="Finding">Urine bilirubin and urobilinogen</td>
+<td data-label="Prehepatic (e.g. haemolysis)">Bilirubin absent (acholuric); more pigment entering the bowel often increases urinary urobilinogen.</td>
+<td data-label="Hepatocellular (e.g. acute hepatitis)">Bilirubin can be present. Urobilinogen varies with uptake and bile flow.</td>
+<td data-label="Posthepatic (e.g. common duct stone)">Bilirubin present; urobilinogen low or absent in complete obstruction.</td>
+</tr>
+<tr>
+<td data-label="Finding">Stool and associated signs</td>
+<td data-label="Prehepatic (e.g. haemolysis)">Usually pigmented, sometimes darker. Pallor, reticulocytosis and other signs may suggest haemolysis.</td>
+<td data-label="Hepatocellular (e.g. acute hepatitis)">Variable stool colour; malaise or tender hepatomegaly may accompany inflammation.</td>
+<td data-label="Posthepatic (e.g. common duct stone)">Pale stools, dark urine and pruritus are typical with significant cholestasis. Partial obstruction need not produce clay-coloured stools.</td>
+</tr>
+<tr>
+<td data-label="Finding">Dominant enzyme pattern</td>
+<td data-label="Prehepatic (e.g. haemolysis)">Liver enzymes may be relatively normal.</td>
+<td data-label="Hepatocellular (e.g. acute hepatitis)">ALT/AST generally rise more prominently relative to their normal limits.</td>
+<td data-label="Posthepatic (e.g. common duct stone)">Alkaline phosphatase (ALP) and gamma-glutamyl transferase (GGT) often rise disproportionately. Imaging helps locate obstruction.</td>
+</tr>
+</tbody>
+</table></div>
+<p>"<strong>Direct</strong>" bilirubin on a routine report broadly reflects conjugated bilirubin; "<strong>indirect</strong>" broadly reflects the unconjugated fraction. A blood result describes a pool of pigment; a urine result tells you whether filterable pigment reached plasma. Dark urine in haemolysis can have other causes, including haemoglobin; it does not establish bilirubinuria. Similarly, ALP can come from bone. An accompanying increase in GGT supports a hepatobiliary source but cannot locate an obstructing lesion on its own.</p>
+<p><strong>Interpret a paired result:</strong> total bilirubin is 8 mg/dL and direct bilirubin 6.5 mg/dL. The direct fraction is the majority. This is consistent with <mark>failed biliary excretion</mark>, not isolated excess production. A marked ALP rise, pale stools and dilated ducts would add evidence for obstruction; the fraction alone cannot distinguish intrahepatic cholestasis from a blocked common duct.</p>
+<h2 id="cirrhosis">When scar changes the circulation</h2>
+<p><strong>Cirrhosis</strong> is diffuse distortion of liver architecture by <mark>bridging fibrosis and regenerative nodules</mark>. Fibrosis means collagen deposition; a nodule is an island of regenerating hepatocytes. A single scar, a fatty liver or a nodule viewed in isolation is insufficient. The crucial change is that bands and nodules reorganise the relationships among portal inflow, sinusoids (the exchange channels) and hepatic venous outflow.</p>
+<h3><span class="no">3</span>How repeated injury changes both function and pressure</h3>
+<p>In a normal lobule, branches of the portal vein (carrying blood from the bowel) and hepatic artery deliver blood at the periphery. It crosses sinusoids towards a central vein. Bile takes a different path: canaliculi between hepatocytes carry it towards bile ducts in the portal tracts. A scar can disrupt both exchange and flow even while islands of living hepatocytes remain.</p>
+<figure aria-labelledby="liver-architecture-title" class="atlas" id="liver-architecture">
+<figcaption id="liver-architecture-title"><span class="atlas-label">Illustrated guide</span><strong>Fibrosis is not yet the whole definition of cirrhosis</strong></figcaption>
+<div class="sketches">
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><path d="m79 5 55 18v44L79 87 25 67V23Z"></path><circle cx="79" cy="44" r="5"></circle><path d="m37 30 28 10-4-7m4 7-8 2m65 18-29-12 5 8m-5-8 9-1"></path></svg><b>Preserved architecture</b><small>Blood passes from portal tracts at the edges through sinusoids to a central vein.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><path d="m79 5 55 18v44L79 87 25 67V23Z"></path><circle cx="79" cy="44" r="5"></circle><path d="m26 22 51 18 56-18v6L79 49 26 29Z" fill="var(--tint)"></path></svg><b>Bridging fibrosis</b><small>Broad scar bands link vascular regions. A bridge is more than isolated scarring around one cell.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 160 92"><rect fill="var(--tint)" height="80" rx="9" width="136" x="12" y="6"></rect><path d="M20 17q27-18 43 2t-3 28q-25 10-39-1t-1-29ZM77 16q24-14 51 0t8 24q-19 12-44 3T77 16ZM25 58q20-13 37-3t-1 22q-19 6-34-1t-2-18ZM82 58q14-14 38-7t15 22q-13 13-38 6t-15-21Z" fill="var(--paper)"></path></svg><b>Cirrhosis</b><small>Fibrous bands encircle islands of regenerating hepatocytes and distort vascular connections.</small></div>
+</div>
+<p class="atlas-note">Compare altered architecture, not just the quantity of collagen. A regenerative nodule within an abnormal vascular network does not replace a normal lobule.</p>
+</figure>
+<p><strong>Pathogenesis.</strong> In chronic injury, inflammatory and damaged cells signal to <strong>stellate (Ito) cells</strong>, which become matrix-producing myofibroblast-like cells. Collagen accumulates in the exchange space (space of Disse) and along bands connecting portal tracts or central veins. Surviving hepatocytes divide inside the new boundaries, but regeneration in a distorted framework does not rebuild normal lobules. Sinusoidal exchange deteriorates; some blood bypasses adequate contact with functioning hepatocytes. Resistance to portal flow rises while useful tissue mass and synthetic capacity fall.</p>
+<p><strong>Aetiology.</strong> Categories include chronic viral hepatitis (B, C), alcohol-associated liver disease, metabolic dysfunction-associated steatohepatitis, chronic biliary obstruction or inflammation (biliary cirrhosis), autoimmune hepatitis, and inherited disorders such as iron (haemochromatosis) or copper (Wilson disease) overload. Some advanced cases have no identified cause (cryptogenic).</p>
+<p><strong>Types.</strong> Gross <strong>micronodular</strong> (nodules &lt; 3 mm), <strong>macronodular</strong> (&gt; 3 mm) or <strong>mixed</strong> patterns describe nodule size and variability. A pattern can change over time; nodule size alone is an unreliable way to assign an aetiology.</p>
+
+<div class="tw"><table class="st"><caption>Complications of cirrhosis</caption>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What follows</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mechanism">Increased portal resistance</td>
+<td data-label="What follows">Splenic congestion, collateral veins and oesophageal or gastric varices; caput medusae; haemorrhoids.</td>
+<td data-label="Why it matters">Fragile high-flow collaterals can bleed severely; splenic sequestration can lower platelets.</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Portal pressure plus sodium retention</td>
+<td data-label="What follows">Ascites. Splanchnic vasodilatation reduces effective arterial filling; renal retention and reduced albumin can enlarge the fluid collection.</td>
+<td data-label="Why it matters">Total body water may be high even while effective arterial filling is low. Ascitic fluid can become infected (spontaneous bacterial peritonitis).</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Reduced hepatic function and shunting</td>
+<td data-label="What follows">Jaundice, low albumin, reduced clotting-factor synthesis and neuropsychiatric change (hepatic encephalopathy); gynaecomastia and spider angiomas from oestrogen excess.</td>
+<td data-label="Why it matters">Encephalopathy can fluctuate and has precipitants; portal pressure alone cannot explain every feature.</td>
+</tr>
+<tr>
+<td data-label="Mechanism">Progressive systemic and tissue injury</td>
+<td data-label="What follows">Renal circulatory dysfunction in advanced disease (hepatorenal syndrome) and increased risk of HCC.</td>
+<td data-label="Why it matters">A new liver mass is not automatically a regenerative nodule; not all cirrhotic patients develop cancer.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Clinical features.</strong> The liver may initially be enlarged and later small, firm and nodular. Patients can be <strong>compensated</strong>, with few symptoms, until <strong>decompensation</strong> announces itself through ascites, variceal bleeding or encephalopathy. Easy bruising, muscle wasting, spider angiomas or palmar erythema can occur, but no one sign establishes cirrhosis. A near-normal ALT does not undo histological scarring.</p>
+<h2 id="alcohol-cirrhosis">Alcohol-associated cirrhosis: read the architecture</h2>
+<p>Alcohol-associated liver disease can show three overlapping appearances:</p>
+<ol>
+<li><strong>Steatosis</strong> is fat within viable hepatocytes, often beginning in the centrilobular zone. Large droplets displace the nucleus; the liver may be enlarged, soft, yellow and greasy. It is reversible.</li>
+<li><strong>Steatohepatitis</strong> (alcoholic hepatitis) adds hepatocyte ballooning, lobular inflammation (often including neutrophils) and sometimes rope-like <strong>Mallory–Denk</strong> cytoplasmic inclusions. These inclusions are altered cytoskeletal proteins, not a stain for alcohol use. Neither fat nor a single inclusion proves cirrhosis.</li>
+<li><strong>Cirrhosis:</strong> fibrosis often begins around central veins and individual hepatocytes; delicate pericellular bands produce a "<strong>chicken-wire</strong>" pattern. With continued injury, bands bridge territories and encircle regenerating parenchyma.</li>
+</ol>
+<p>Classical alcohol-associated cirrhosis is initially <mark>finely and fairly uniformly nodular (micronodular)</mark>; septa separate many small nodules. Later the nodules can enlarge and vary in size, and fat may be inconspicuous. Grossly a late liver can be contracted and firm ("hobnail" liver). Microscopically, loss of normal central vein–portal tract relationships and bridging fibrosis distinguish a cirrhotic nodule from a cluster of fatty but otherwise normally arranged cells.</p>
+<p>Do not read backwards from one clue: a uniformly nodular shrunken liver supports cirrhosis, not a certain alcohol history. Steatohepatitis from metabolic causes can resemble alcohol-associated injury. Describe the architecture first and relate it to clinical evidence of the cause second.</p>
+<h2 id="cholecystitis">Cholecystitis: injury behind an obstructed outlet</h2>
+<p>The gallbladder stores bile; the liver makes it. The <strong>cystic duct</strong> connects the gallbladder to the rest of the biliary tree, whereas the <strong>common bile duct</strong> carries bile to the duodenum. Obstruction of these two locations has different consequences. <strong>Cholelithiasis</strong> means stones in the gallbladder, and may be asymptomatic. <strong>Cholecystitis</strong> is inflammation of the gallbladder wall. A transient obstruction can cause biliary colic without sustained wall inflammation.</p>
+<figure aria-labelledby="stone-level-heading" class="atlas study-plate" id="stone-level">
+<figcaption id="stone-level-heading"><span class="atlas-label">Anatomy plate · obstructed ducts</span><strong>Move the same stone to two different outlets</strong></figcaption>
+<div class="plate-pair">
+<div class="plate-frame"><svg aria-labelledby="plate-img-title plate-img-desc" font-family="system-ui, sans-serif" role="img" viewbox="0 0 330 220" xmlns="http://www.w3.org/2000/svg"><title id="plate-img-title">Biliary tree and pancreatic duct</title><desc id="plate-img-desc">Position 1 is in the cystic duct draining the gallbladder but not the liver. Position 2 is at the shared distal outlet into the duodenum, where a stone may obstruct bile and pancreatic juice.</desc>
+<text fill="#21685a" font-size="15" font-weight="580" text-anchor="middle" x="64" y="24">Liver ducts</text>
+<path d="M48 61 Q72 49 83 29 M55 50L39 42 M83 29 L96 45 L113 50 M113 50L138 30 M128 42L145 44 M113 50Q123 58 125 74 L129 95 L143 150 L159 170" fill="none" stroke="#21685a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M49 85 Q26 83 26 106 Q27 129 42 131 Q59 132 63 107 Q68 94 81 91 L128 92" fill="none" stroke="#21685a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M49 86 Q27 88 28 108 Q30 132 43 129 Q55 124 59 109 Q62 95 72 93 Q59 89 49 86Z" fill="#a8d4c4" stroke="#21685a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M164 146 Q196 126 236 127 Q274 128 310 120 Q284 145 247 147 Q208 146 168 168Z" fill="#ecc17f" stroke="#a76121" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M291 132 Q263 138 230 137 Q194 136 157 167" fill="none" stroke="#a76121" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<path d="M95 165 Q116 175 148 167 Q164 161 177 175 Q193 207 134 209" fill="none" stroke="#bf8c77" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<ellipse cx="86" cy="91" fill="#715474" rx="10" ry="10" stroke="#fcf9f2" stroke-width="1"></ellipse>
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="86" y="95.8">1</text>
+<ellipse cx="158" cy="168" fill="#715474" rx="10" ry="10" stroke="#fcf9f2" stroke-width="1"></ellipse>
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="158" y="172.8">2</text>
+<text fill="#21685a" font-size="14" font-weight="580" text-anchor="start" x="18" y="153">Gallbladder</text>
+<text fill="#a76121" font-size="15" font-weight="580" text-anchor="middle" x="243" y="111">Pancreas</text>
+<text fill="#49635a" font-size="14" font-weight="580" text-anchor="middle" x="247" y="195">Duodenum</text>
+<path d="M199 192L179 186" fill="none" stroke="#49635a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path>
+</svg></div>
+<dl class="plate-key">
+<dt>1 · Cystic duct</dt><dd>The gallbladder distends behind an obstructed cystic duct. Hepatic bile still has a route to the duodenum, so isolated cholecystitis need not cause marked obstructive jaundice.</dd>
+<dt>2 · Distal outlet</dt><dd>A stone near the ampulla can obstruct the common bile duct and may also obstruct pancreatic drainage. This helps explain jaundice and pancreatitis in the same episode; duct anatomy varies.</dd>
+</dl>
+</div>
+<p class="atlas-note"><strong>Localise before naming the syndrome.</strong> Right upper quadrant pain alone does not locate a stone. Fever with jaundice and pain raises concern for infection of an obstructed biliary tree and needs urgent assessment.</p>
+</figure>
+<h3><span class="no">4</span>A stone is common but not required</h3>
+<p>In <strong>acute calculous cholecystitis</strong> (about 90% of acute cases), a stone persistently obstructs the cystic duct or gallbladder neck. Distension, chemical injury from concentrated bile (lysolecithin) and impaired wall perfusion promote inflammation; secondary bacterial infection may occur but is not required to initiate it. The gallbladder is tense and enlarged, with a congested or fibrin-coated surface. Microscopically there is oedema and neutrophilic wall inflammation. Severe ischaemia produces <strong>gangrene</strong>; pus within the lumen is <strong>empyema</strong>. <strong>Perforation</strong> can lead to a local abscess or peritonitis.</p>
+<p><strong>Acute acalculous cholecystitis</strong> occurs without a stone, often during severe systemic illness, trauma, burns, sepsis or prolonged fasting. Stasis and ischaemia can injure the wall without a physical plug. The lack of a visible gallstone therefore does not exclude an important inflammatory lesion in a critically ill patient.</p>
+<p><strong>Chronic cholecystitis</strong> commonly accompanies stones and repeated mechanical or chemical irritation; a history of repeated overt acute attacks is not necessary. The wall is often thickened and fibrotic, sometimes contracted. Chronic inflammatory cells, muscular hypertrophy and mucosal outpouchings into the wall (<strong>Rokitansky–Aschoff sinuses</strong>) support longstanding change. Recurrent pain or fatty-food intolerance can occur but is not specific. Repeated inflammation may create adhesions or a fistula into bowel; a large migrated stone can obstruct bowel (<strong>gallstone ileus</strong>). Long-standing disease increases the risk of gallbladder carcinoma; dystrophic calcification can give a "porcelain gallbladder".</p>
+
+<div class="tw"><table class="st"><caption>Reading a right upper quadrant presentation</caption>
+<thead>
+<tr>
+<th>Presentation</th>
+<th>Likely process</th>
+<th>Discriminating observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Presentation">Brief episodic right upper abdominal pain without sustained fever</td>
+<td data-label="Likely process">Biliary colic from transient obstruction.</td>
+<td data-label="Discriminating observation">Pain does not by itself show wall inflammation.</td>
+</tr>
+<tr>
+<td data-label="Presentation">Persistent right upper quadrant pain, fever, tenderness (Murphy sign) and an inflamed gallbladder on ultrasound</td>
+<td data-label="Likely process">Acute cholecystitis.</td>
+<td data-label="Discriminating observation">Cystic duct obstruction need not prevent hepatic bile reaching the bowel, so marked jaundice is not essential.</td>
+</tr>
+<tr>
+<td data-label="Presentation">Jaundice with a ductal stone; fever and systemic illness if ducts become infected</td>
+<td data-label="Likely process">Common duct obstruction; possible ascending cholangitis.</td>
+<td data-label="Discriminating observation">The common drainage pathway, not only the gallbladder neck, is affected. Fever, pain and jaundice (Charcot triad) with systemic illness demand urgent assessment.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pancreatitis">Pancreatitis: acute injury versus chronic loss</h2>
+<p>The exocrine pancreas secretes digestive enzymes into a duct leading to the duodenum. Many proteases normally leave acinar cells as inactive precursors. <strong>Acute pancreatitis</strong> involves acinar injury and <mark>inappropriate activation of enzymes within the gland</mark> (trypsinogen → trypsin, which activates other enzymes), with tissue damage and an inflammatory response. <strong>Gallstones</strong> near the common outlet and <strong>alcohol</strong>-associated acinar injury are the commonest causes. Hypertriglyceridaemia, hypercalcaemia, some drugs, trauma, mumps and pancreaticobiliary procedures (ERCP) are additional settings. They do not all require a stone. <strong>Chronic pancreatitis</strong> is irreversible fibrosing injury with loss of functioning acini, not just abdominal pain lasting several weeks.</p>
+
+<div class="tw"><table class="st"><caption>Acute versus chronic pancreatitis</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Acute pancreatitis</th>
+<th>Chronic pancreatitis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Morphology</td>
+<td data-label="Acute pancreatitis">Interstitial oedema and acute inflammation in milder disease. Necrotising disease may destroy acini and vessels, with haemorrhage and peripancreatic fat necrosis.</td>
+<td data-label="Chronic pancreatitis">Firm fibrotic gland, acinar atrophy, irregular dilated ducts, sometimes intraductal protein plugs and calcifications. Islets may be relatively preserved early and lost later.</td>
+</tr>
+<tr>
+<td data-label="Feature">Typical illness</td>
+<td data-label="Acute pancreatitis">Sudden, often severe epigastric pain radiating to the back, nausea and vomiting. Elevated lipase supports acute injury in context.</td>
+<td data-label="Chronic pancreatitis">Recurrent or persistent pain; later maldigestion, bulky greasy stools (steatorrhoea), weight loss and diabetes. Enzymes in blood may not be high once much acinar tissue is lost.</td>
+</tr>
+<tr>
+<td data-label="Feature">Causes and course</td>
+<td data-label="Acute pancreatitis">A single episode may resolve or progress to local necrosis and systemic illness.</td>
+<td data-label="Chronic pancreatitis">Repeated injury, prolonged alcohol exposure, duct obstruction, inherited disease and autoimmune pancreatitis are among the causes. Repeated fibrosing repair distorts ducts and progressively reduces reserve.</td>
+</tr>
+<tr>
+<td data-label="Feature">Complications</td>
+<td data-label="Acute pancreatitis">Fluid collections, infected necrosis, haemorrhage, hypocalcaemia and systemic inflammation with shock, lung (ARDS) or kidney injury.</td>
+<td data-label="Chronic pancreatitis">Exocrine insufficiency, insulin deficiency, recurrent acute attacks, ductal or biliary obstruction, pseudocysts and increased pancreatic cancer risk in some settings.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pancreatic lipase breaks down nearby fat; released fatty acids bind calcium, leaving chalky white deposits (<strong>saponification</strong>, fat necrosis); calcium consumption can contribute to hypocalcaemia. A mature <strong>pseudocyst</strong> is an enzyme-rich, predominantly fluid collection enclosed by fibrous or granulation tissue <mark>without an epithelial lining</mark>. It develops over time (usually about four weeks or more), not as an instant cyst at pain onset. A mature collection containing substantial solid necrotic debris is better described as <strong>walled-off necrosis</strong>. This distinction explains why "any collection on day one is a pseudocyst" is incorrect.</p>
+<p>A common clinical definition of acute pancreatitis requires <strong>at least two of three</strong> findings: characteristic pain, serum lipase or amylase at least <strong>three times</strong> the upper limit of normal, and compatible imaging. A slightly raised enzyme alone does not meet that definition. Nor does the height of lipase alone grade the extent of necrosis or determine the cause. In a patient with a ductal stone, the anatomy can explain both pancreatitis and obstructive jaundice, but isolated cystic duct obstruction usually cannot.</p>
+<h2 id="diabetes">Diabetes mellitus: from insulin failure to tissue injury</h2>
+<p><strong>Diabetes mellitus</strong> is a group of disorders with persistent hyperglycaemia due to inadequate insulin secretion, reduced insulin action, or both. The endocrine <strong>islets</strong> release hormones into blood, unlike acini, which send digestive enzymes into ducts. Insulin from <strong>β cells</strong> normally helps tissues use or store nutrients and restrains glucose output by the liver. Without enough effective insulin, blood glucose rises even when some tissues cannot use fuel normally.</p>
+
+<div class="tw"><table class="st"><caption>Types of diabetes mellitus</caption>
+<thead>
+<tr>
+<th>Type</th>
+<th>Pathogenesis</th>
+<th>Consequence or clue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type">Type 1</td>
+<td data-label="Pathogenesis">Autoimmune destruction of islet β cells (insulitis) leads to severe, eventually absolute insulin deficiency. Genetic susceptibility (HLA) interacts with other factors.</td>
+<td data-label="Consequence or clue">Islet autoantibodies can support classification and C-peptide (a marker of endogenous insulin secretion) tends to be low when reserve is lost. It can present in adulthood as well as childhood.</td>
+</tr>
+<tr>
+<td data-label="Type">Type 2</td>
+<td data-label="Pathogenesis">Insulin resistance in muscle, adipose tissue and liver initially increases demand on β cells. Compensatory secretion becomes insufficient as β-cell function declines.</td>
+<td data-label="Consequence or clue">Hyperglycaemia can develop silently over years. Islet amyloid may be present. Family history and adiposity are risk factors, not diagnostic criteria.</td>
+</tr>
+<tr>
+<td data-label="Type">Gestational diabetes</td>
+<td data-label="Pathogenesis">Pregnancy-related insulin resistance exceeds secretory reserve; hyperglycaemia is first diagnosed during pregnancy and is not clearly pre-existing overt diabetes.</td>
+<td data-label="Consequence or clue">Pregnancy-specific testing and thresholds apply. Future type 2 diabetes risk is increased even when glucose normalises after delivery.</td>
+</tr>
+<tr>
+<td data-label="Type">Other specific types</td>
+<td data-label="Pathogenesis">Examples include monogenic β-cell disorders (MODY), loss of pancreatic tissue in chronic pancreatitis, endocrinopathies (Cushing syndrome, acromegaly) and drug-associated hyperglycaemia (steroids).</td>
+<td data-label="Consequence or clue">A high glucose value establishes the metabolic abnormality, not which of these mechanisms caused it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="no">5</span>Diagnosis: read the test and its units</h3>
+<p>For a non-pregnant person, standard diagnostic thresholds include:</p>
+<div class="nums"><div><b>≥ 126 mg/dL (7.0 mmol/L)</b><span>Fasting plasma glucose, after at least 8 hours without calories</span></div><div><b>≥ 200 mg/dL (11.1 mmol/L)</b><span>2-hour plasma glucose in a 75-g oral glucose tolerance test</span></div><div><b>≥ 6.5% (48 mmol/mol)</b><span>HbA1c by a standardised laboratory method</span></div><div><b>≥ 200 mg/dL</b><span>Random plasma glucose with classic symptoms or a hyperglycaemic crisis</span></div></div>
+<p>A finger-prick screening reading or urine glucose alone is not equivalent to these laboratory criteria.</p>
+<p>In the absence of unequivocal hyperglycaemia, <mark>confirmation is needed</mark>: two abnormal results, either two different diagnostic tests or the same test repeated. With discordant tests, repeat the one above the diagnostic threshold and consider interference. <strong>HbA1c</strong> reflects exposure over the life of circulating red cells, roughly the preceding <strong>two to three months</strong>. Shortened red-cell survival, recent transfusion or some haemoglobin variants can make it misleading. A glucose of 130 mg/dL means different things in a fasting sample and immediately after a meal.</p>
+<h3><span class="no">6</span>From a biochemical abnormality to symptoms and organ damage</h3>
+<p>Glucose spilling into urine carries water with it (<strong>osmotic diuresis</strong>), explaining <strong>polyuria</strong>, dehydration and thirst (<strong>polydipsia</strong>). Loss of usable energy and increased breakdown of fat and muscle can produce weight loss despite hunger (<strong>polyphagia</strong>). In <strong>diabetic ketoacidosis</strong>, severe effective insulin deficiency promotes ketone production and metabolic acidosis. In the <strong>hyperosmolar hyperglycaemic state</strong>, profound water loss and high osmolality dominate, often with much less ketosis. These are emergencies with overlap, not diagnoses assigned solely by the patient's age or diabetes type.</p>
+<p>Persistent hyperglycaemia modifies proteins through <strong>non-enzymatic glycation</strong> (advanced glycation end products) and impairs vascular and neural function.</p>
+<ul>
+<li><strong>Microvascular:</strong> retinal capillary damage (retinopathy), diabetic kidney disease with albumin leakage and glomerular sclerosis (nodular Kimmelstiel–Wilson lesions, hyaline arteriolosclerosis), and peripheral or autonomic neuropathy.</li>
+<li><strong>Macrovascular:</strong> accelerated atherosclerosis, increasing coronary, cerebral and limb ischaemia.</li>
+<li><strong>Infections and the foot:</strong> loss of protective sensation, poor perfusion and impaired wound healing together make a small unnoticed wound dangerous (diabetic foot, gangrene).</li>
+</ul>
+<p>An infection or ulcer is therefore a possible downstream complication, not a diagnostic criterion for diabetes.</p>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 15 is asked as MCQs and <strong>long answers</strong> (15 marks shared across 15a and 15b).</p>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Define jaundice. Classify it and describe the pathogenesis and laboratory findings of each type.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition and bilirubin metabolism <b>2</b></li><li>Classification and pathogenesis <b>4</b></li><li>Laboratory differences <b>4</b></li></ul></div>
+<p><strong>Definition:</strong> yellow discolouration of skin, sclerae and mucous membranes due to raised serum bilirubin (normal &lt; 1 mg/dL; visible above about 2–3 mg/dL).</p>
+<p><strong>Bilirubin metabolism:</strong> haem from senescent red cells → unconjugated bilirubin (albumin-bound, not in urine) → hepatic uptake and conjugation with glucuronic acid → excretion in bile → urobilinogen in the gut (part reabsorbed and excreted in urine) → stercobilin in stool.</p>
+<p><strong>Classification and pathogenesis:</strong></p>
+<ol>
+<li><strong>Prehepatic (haemolytic):</strong> excess production of bilirubin, e.g. haemolytic anaemias, ineffective erythropoiesis; unconjugated hyperbilirubinaemia. Defective uptake or conjugation (Gilbert, Crigler–Najjar, neonatal jaundice) also gives an unconjugated pattern.</li>
+<li><strong>Hepatic (hepatocellular):</strong> damaged hepatocytes fail at uptake, conjugation and excretion, e.g. viral hepatitis, alcohol, drugs, cirrhosis; mixed hyperbilirubinaemia. Defective excretion in Dubin–Johnson and Rotor syndromes.</li>
+<li><strong>Posthepatic (obstructive, cholestatic):</strong> obstruction to bile flow, e.g. common bile duct stone, carcinoma of the head of pancreas, stricture, biliary atresia; conjugated hyperbilirubinaemia.</li>
+</ol>
+
+<div class="tw"><table class="st"><caption>Laboratory differences in jaundice (model answer)</caption>
+<thead>
+<tr>
+<th>Test</th>
+<th>Prehepatic</th>
+<th>Hepatic</th>
+<th>Posthepatic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Test">Serum bilirubin</td>
+<td data-label="Prehepatic">Unconjugated <span class="up">↑</span></td>
+<td data-label="Hepatic">Both <span class="up">↑</span> (mixed)</td>
+<td data-label="Posthepatic">Conjugated <span class="up">↑</span></td>
+</tr>
+<tr>
+<td data-label="Test">Urine bilirubin</td>
+<td data-label="Prehepatic">Absent</td>
+<td data-label="Hepatic">Present</td>
+<td data-label="Posthepatic">Present (dark urine)</td>
+</tr>
+<tr>
+<td data-label="Test">Urine urobilinogen</td>
+<td data-label="Prehepatic">Increased</td>
+<td data-label="Hepatic">Variable</td>
+<td data-label="Posthepatic">Absent in complete obstruction</td>
+</tr>
+<tr>
+<td data-label="Test">Stool colour</td>
+<td data-label="Prehepatic">Normal or dark</td>
+<td data-label="Hepatic">Normal or pale</td>
+<td data-label="Posthepatic">Pale, clay-coloured</td>
+</tr>
+<tr>
+<td data-label="Test">ALT/AST</td>
+<td data-label="Prehepatic">Normal</td>
+<td data-label="Hepatic">Markedly raised</td>
+<td data-label="Posthepatic">Mildly raised</td>
+</tr>
+<tr>
+<td data-label="Test">ALP and GGT</td>
+<td data-label="Prehepatic">Normal</td>
+<td data-label="Hepatic">Mildly raised</td>
+<td data-label="Posthepatic">Markedly raised</td>
+</tr>
+<tr>
+<td data-label="Test">Other</td>
+<td data-label="Prehepatic">Anaemia, reticulocytosis</td>
+<td data-label="Hepatic">Malaise, tender liver</td>
+<td data-label="Posthepatic">Pruritus, steatorrhoea, dilated ducts</td>
+</tr>
+</tbody>
+</table></div>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Define cirrhosis. Describe its aetiology, pathogenesis, morphology, clinical features and complications.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Aetiology and types <b>2</b></li><li>Pathogenesis <b>2</b></li><li>Morphology <b>2</b></li><li>Clinical features and complications <b>3</b></li></ul></div>
+<p><strong>Definition:</strong> a diffuse process of the whole liver in which normal architecture is replaced by <strong>bridging fibrous septa</strong> and <strong>regenerative nodules</strong>, with disturbed vascular relationships.</p>
+<p><strong>Aetiology:</strong> alcohol, chronic hepatitis B and C, metabolic dysfunction-associated steatohepatitis, biliary disease (primary biliary cholangitis, secondary obstruction), autoimmune hepatitis, haemochromatosis, Wilson disease, α1-antitrypsin deficiency, drugs, cryptogenic. <strong>Types (morphological):</strong> micronodular (&lt; 3 mm, e.g. alcohol), macronodular (&gt; 3 mm, e.g. post-viral), mixed.</p>
+<p><strong>Pathogenesis:</strong> chronic hepatocyte injury and death → inflammation and cytokines (TGF-β, PDGF) → activation of stellate (Ito) cells into myofibroblasts → collagen deposition in the space of Disse (loss of sinusoidal fenestrations) and fibrous septa → regenerating hepatocytes form nodules → vascular reorganisation, intrahepatic shunts and portal hypertension.</p>
+<p><strong>Morphology.</strong> <em>Gross:</em> initially enlarged, later small, firm, nodular (hobnail) liver. <em>Microscopy:</em> regenerative nodules surrounded by fibrous septa, loss of normal lobular architecture (no central vein–portal tract relation), bile duct proliferation, chronic inflammation; features of the cause (fat, Mallory–Denk bodies, iron, interface hepatitis).</p>
+<p><strong>Clinical features and complications:</strong></p>
+<ol>
+<li><strong>Hepatocellular failure:</strong> jaundice, hypoalbuminaemia and oedema, coagulopathy, hepatic encephalopathy, gynaecomastia, testicular atrophy, palmar erythema, spider angiomas.</li>
+<li><strong>Portal hypertension:</strong> oesophageal varices (haematemesis), caput medusae, haemorrhoids, splenomegaly with hypersplenism, ascites.</li>
+<li><strong>Others:</strong> spontaneous bacterial peritonitis, hepatorenal syndrome, hepatopulmonary syndrome, <strong>hepatocellular carcinoma</strong>.</li>
+</ol>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Compare the hepatitis viruses. Describe the clinicopathological syndromes of viral hepatitis.</p><ul aria-label="Suggested mark split" class="marks"><li>Comparison table <b>5</b></li><li>Syndromes <b>3</b></li><li>Morphology <b>2</b></li></ul></div>
+
+<div class="tw"><table class="st"><caption>Hepatitis viruses compared (model answer)</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>HAV</th>
+<th>HBV</th>
+<th>HCV</th>
+<th>HDV</th>
+<th>HEV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Genome</td>
+<td data-label="HAV">RNA</td>
+<td data-label="HBV">DNA</td>
+<td data-label="HCV">RNA</td>
+<td data-label="HDV">Defective RNA (needs HBV)</td>
+<td data-label="HEV">RNA</td>
+</tr>
+<tr>
+<td data-label="Feature">Route</td>
+<td data-label="HAV">Faecal–oral</td>
+<td data-label="HBV">Blood, sexual, perinatal</td>
+<td data-label="HCV">Blood</td>
+<td data-label="HDV">Blood (with HBV)</td>
+<td data-label="HEV">Faecal–oral, waterborne</td>
+</tr>
+<tr>
+<td data-label="Feature">Incubation</td>
+<td data-label="HAV">2–6 weeks</td>
+<td data-label="HBV">1–6 months</td>
+<td data-label="HCV">2 weeks–6 months</td>
+<td data-label="HDV">Like HBV</td>
+<td data-label="HEV">2–10 weeks</td>
+</tr>
+<tr>
+<td data-label="Feature">Chronicity</td>
+<td data-label="HAV">Never</td>
+<td data-label="HBV">5–10% adults, 90% neonates</td>
+<td data-label="HCV">55–85%</td>
+<td data-label="HDV">High in superinfection</td>
+<td data-label="HEV">Rare (immunosuppressed)</td>
+</tr>
+<tr>
+<td data-label="Feature">Cancer (HCC)</td>
+<td data-label="HAV">No</td>
+<td data-label="HBV">Yes</td>
+<td data-label="HCV">Yes</td>
+<td data-label="HDV">Yes</td>
+<td data-label="HEV">No</td>
+</tr>
+<tr>
+<td data-label="Feature">Diagnosis</td>
+<td data-label="HAV">Anti-HAV IgM</td>
+<td data-label="HBV">HBsAg, IgM anti-HBc, HBV DNA</td>
+<td data-label="HCV">Anti-HCV, HCV RNA</td>
+<td data-label="HDV">Anti-HDV, HDV RNA</td>
+<td data-label="HEV">Anti-HEV IgM</td>
+</tr>
+<tr>
+<td data-label="Feature">Special point</td>
+<td data-label="HAV">—</td>
+<td data-label="HBV">Vaccine available</td>
+<td data-label="HCV">No vaccine</td>
+<td data-label="HDV">Prevented by HBV vaccine</td>
+<td data-label="HEV">Severe in pregnancy</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Clinicopathological syndromes:</strong> (1) asymptomatic infection with only serological evidence; (2) acute hepatitis: prodrome, icteric phase, convalescence; anicteric or cholestatic forms; (3) fulminant hepatitis with massive necrosis, coagulopathy and encephalopathy; (4) chronic hepatitis (&gt; 6 months) progressing to cirrhosis; (5) carrier state (HBV, HCV); (6) hepatocellular carcinoma.</p>
+<p><strong>Morphology:</strong> <em>acute:</em> ballooning degeneration, Councilman (apoptotic) bodies, spotty lobular necrosis, Kupffer cell hyperplasia, portal inflammation, cholestasis; bridging or massive necrosis in severe cases. <em>Chronic:</em> portal lymphocytic infiltrate, interface hepatitis, bridging fibrosis; ground-glass hepatocytes (HBV); fatty change and lymphoid aggregates (HCV).</p>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Describe the types, pathogenesis, diagnosis and complications of diabetes mellitus.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition and types <b>2</b></li><li>Pathogenesis <b>3</b></li><li>Diagnosis <b>2</b></li><li>Complications <b>3</b></li></ul></div>
+<p><strong>Definition:</strong> a group of metabolic disorders with chronic hyperglycaemia from defective insulin secretion, insulin action, or both.</p>
+<p><strong>Types:</strong> type 1 (β-cell destruction), type 2 (insulin resistance with relative insulin deficiency), gestational, and other specific types (MODY, pancreatic disease, endocrinopathies, drugs).</p>
+<p><strong>Pathogenesis.</strong> <em>Type 1:</em> genetic susceptibility (HLA-DR3, DR4) + environmental trigger (viruses) → autoimmune T-cell destruction of β cells (insulitis); islet autoantibodies; absolute insulin deficiency; prone to ketoacidosis. <em>Type 2:</em> genetic and lifestyle factors (obesity, inactivity) → insulin resistance in liver, muscle and fat (free fatty acids, adipokines, inflammation) + progressive β-cell dysfunction; islet amyloid; relative insulin deficiency.</p>
+<p><strong>Diagnosis (non-pregnant):</strong> fasting plasma glucose ≥ 126 mg/dL; 2-hour OGTT glucose ≥ 200 mg/dL; HbA1c ≥ 6.5%; random glucose ≥ 200 mg/dL with symptoms. Repeat to confirm in the absence of unequivocal hyperglycaemia.</p>
+<p><strong>Complications.</strong> <em>Acute:</em> diabetic ketoacidosis, hyperosmolar hyperglycaemic state, hypoglycaemia (treatment). <em>Chronic (via glycation, polyol pathway, protein kinase C):</em> <strong>microvascular</strong> (retinopathy, nephropathy with Kimmelstiel–Wilson nodules, neuropathy) and <strong>macrovascular</strong> (atherosclerosis: myocardial infarction, stroke, gangrene); infections; diabetic foot.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Describe the types, pathogenesis and complications of acute cholecystitis.</p><ul aria-label="Suggested mark split" class="marks"><li>Types <b>1</b></li><li>Pathogenesis <b>2</b></li><li>Morphology <b>1</b></li><li>Complications <b>1</b></li></ul></div>
+<p><strong>Types:</strong> calculous (about 90%) and acalculous. <strong>Pathogenesis:</strong> stone impacted in the cystic duct or neck → distension, chemical injury from bile (lysolecithin), ischaemia → inflammation; secondary infection (<em>E. coli</em>, enterococci). Acalculous: stasis and ischaemia in critically ill patients. <strong>Morphology:</strong> enlarged, tense, red gallbladder with fibrinous exudate; oedema and neutrophils in the wall; gangrene in severe cases. <strong>Complications:</strong> empyema, gangrene, perforation, peritonitis, abscess, cholangitis, fistula and gallstone ileus.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Differentiate acute and chronic pancreatitis.</p><ul aria-label="Suggested mark split" class="marks"><li>Causes and pathogenesis <b>2</b></li><li>Morphology <b>1.5</b></li><li>Clinical features and complications <b>1.5</b></li></ul></div>
+<p><strong>Acute:</strong> gallstones and alcohol (also hypertriglyceridaemia, hypercalcaemia, drugs, trauma, mumps); premature activation of trypsin → autodigestion; oedema, haemorrhagic necrosis and fat necrosis; sudden epigastric pain radiating to the back; lipase/amylase ≥ 3 × normal; complications: shock, ARDS, AKI, hypocalcaemia, infected necrosis, pseudocyst. <strong>Chronic:</strong> alcohol, duct obstruction, hereditary, autoimmune; repeated injury → fibrosis, acinar atrophy, dilated ducts with calcified protein plugs; recurrent pain; steatorrhoea, diabetes, pseudocyst, risk of pancreatic cancer.</p>
+<h2>Short notes</h2>
+<div class="sn"><h3>Hepatitis B serological markers</h3><ul>
+<li>HBsAg: current infection; &gt; 6 months = chronic.</li>
+<li>Anti-HBs: immunity (recovery or vaccination).</li>
+<li>IgM anti-HBc: recent infection (useful in the window period).</li>
+<li>HBeAg: high viral replication and infectivity.</li>
+<li>HBV DNA: viral load; anti-HBc distinguishes natural infection from vaccination.</li>
+</ul></div>
+<div class="sn"><h3>Alcoholic liver disease</h3><ul>
+<li>Fatty liver (steatosis): reversible, centrilobular large droplets.</li>
+<li>Alcoholic hepatitis: ballooning, Mallory–Denk bodies, neutrophils.</li>
+<li>Pericellular "chicken-wire" fibrosis.</li>
+<li>Alcoholic cirrhosis: micronodular, later mixed; hobnail liver.</li>
+</ul></div>
+<div class="sn"><h3>Portal hypertension</h3><ul>
+<li>Raised portal venous pressure; cirrhosis commonest cause.</li>
+<li>Varices (oesophagus, rectum, umbilicus: caput medusae).</li>
+<li>Splenomegaly with hypersplenism.</li>
+<li>Ascites.</li>
+<li>Hepatic encephalopathy from portosystemic shunting.</li>
+</ul></div>
+<div class="sn"><h3>Pancreatic pseudocyst</h3><ul>
+<li>Collection of enzyme-rich fluid after pancreatitis.</li>
+<li>Wall of fibrous or granulation tissue, no epithelial lining.</li>
+<li>Forms over about 4 weeks.</li>
+<li>Complications: infection, rupture, haemorrhage, compression.</li>
+<li>Distinct from walled-off necrosis (solid debris).</li>
+</ul></div>
+<div class="sn"><h3>Microvascular complications of diabetes</h3><ul>
+<li>Retinopathy: microaneurysms, haemorrhages, exudates, new vessels.</li>
+<li>Nephropathy: albuminuria, Kimmelstiel–Wilson nodules, hyaline arteriolosclerosis.</li>
+<li>Neuropathy: peripheral sensory loss, autonomic dysfunction.</li>
+<li>Due to glycation of proteins and capillary basement-membrane thickening.</li>
+</ul></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> One stone, two obstructed flows</h3><p>A patient has epigastric pain radiating to the back, dark urine and pale stools. Direct bilirubin predominates; ALP is disproportionately high. Lipase is six times the upper limit. Imaging shows a stone near the distal common bile duct where it approaches the pancreatic duct opening.</p>
+<ol class="ask">
+<li>Explain the pigment findings.</li>
+<li>Why does the stone's level matter?</li>
+<li>What explains the pain and lipase, and what is not yet established?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>The liver still conjugates bilirubin, but obstruction stops delivery to the gut: <mark>conjugated pigment backs up</mark> into blood and urine, and less stool pigment forms. Haemolysis would raise unconjugated bilirubin without bilirubinuria.</li>
+<li>A cystic duct stone traps bile only in the gallbladder. This stone is in the <mark>common drainage region</mark>, blocking bile from the liver and pancreatic outflow; imaging gives the location the bilirubin fraction cannot.</li>
+<li>Compatible pain plus lipase &gt; 3 × upper limit supports <mark>acute pancreatitis</mark>; lipase does not measure the extent of necrosis. Cholecystitis, cholangitis, hepatitis or diabetes each need their own evidence; pain with jaundice or systemic illness warrants urgent assessment.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Antibody but no RNA</h3><p>Anti-HCV is positive but HCV RNA is not detected.</p>
+<ol class="ask">
+<li>Does this establish active chronic hepatitis C? How does HBV differ?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> Anti-HCV records <mark>exposure</mark> and persists after clearance or cure; undetected RNA does not show current infection. For HBV, <mark>HBsAg persisting ≥ 6 months</mark> supports chronic infection; DNA assesses activity; anti-HBs alone can reflect vaccination.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Falling ALT, rising INR</h3><p>In acute hepatitis, ALT is falling but the patient becomes confused and the INR rises.</p>
+<ol class="ask">
+<li>Is this reassuring?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> ALT measures cell injury, not remaining function. Worsening synthetic failure and encephalopathy mean <mark>fulminant hepatitis</mark> with massive hepatocyte loss: an emergency.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> From scar to bleed</h3><p>A patient with cirrhosis vomits blood and has a low albumin.</p>
+<ol class="ask">
+<li>Connect the microscopic definition of cirrhosis to both findings.</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Bridging fibrosis around regenerative nodules distorts the vascular bed → <mark>portal hypertension</mark> → collaterals; distended oesophageal varices rupture. Loss of functioning hepatocytes and impaired exchange reduce protein synthesis → <mark>low albumin</mark>.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 5</span> Inflamed gallbladder, no stone</h3><p>A critically ill patient in intensive care has an inflamed gallbladder, but no stone is seen.</p>
+<ol class="ask">
+<li>How can that occur?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><mark>Acalculous cholecystitis</mark> arises from stasis and ischaemia; a distended oedematous wall with acute inflammation fits even without a stone. Fibrosis and Rokitansky–Aschoff sinuses would instead point to chronic injury.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 6</span> Two fasting values</h3><p>An asymptomatic non-pregnant adult has fasting plasma glucose of 131 mg/dL and then 129 mg/dL.</p>
+<ol class="ask">
+<li>What is established and what remains unknown?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Both exceed the 126 mg/dL threshold, so <mark>diabetes is confirmed</mark>. They do not tell type 1 from type 2 or other causes, nor whether retinopathy or nephropathy is present.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<p>The night before the exam, read only this tab.</p>
+<h3>Key facts</h3>
+<div class="nums"><div><b>A, E</b><span>Faecal–oral; never chronic (E rarely, in immunosuppression)</span></div><div><b>B, C, D</b><span>Blood-borne; chronic; HCC risk</span></div><div><b>90% · &lt; 5%</b><span>HBV chronicity after perinatal · adult infection</span></div><div><b><blockquote>
+<p>6 months</p>
+</blockquote></b><span>Chronic hepatitis or HBsAg carriage</span></div><div><b>3 mm</b><span>Micronodular versus macronodular cirrhosis</span></div><div><b>3 ×</b><span>Lipase or amylase threshold for acute pancreatitis</span></div><div><b>126 · 200 · 6.5%</b><span>Fasting glucose, OGTT/random glucose, HbA1c</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Hepatitis routes</span><p class="hook">"The vowels (A and E) hit your bowels; the consonants (B, C, D) are in your blood."</p></div>
+<div class="mn"><span class="k">Causes of acute pancreatitis</span><p class="hook">"I GET SMASHED": Idiopathic, Gallstones, Ethanol, Trauma, Steroids, Mumps, Autoimmune, Scorpion sting, Hypercalcaemia/hypertriglyceridaemia, ERCP, Drugs.</p></div>
+<div class="mn"><span class="k">Complications of cirrhosis</span><p class="hook">"Portal hypertension gives VASE": Varices, Ascites, Splenomegaly, Encephalopathy.</p></div>
+<div class="mn"><span class="k">Diabetes microvascular</span><p class="hook">"Can't see, can't pee, can't feel": retinopathy, nephropathy, neuropathy.</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 18</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Hepatitis virus with a DNA genome: A) HAV   B) HBV   C) HCV   D) HEV  — Answer B. Hepadnavirus.</li><li>Hepatitis D requires co-infection with: A) HAV   B) HBV   C) HCV   D) HEV  — Answer B. Needs HBsAg.</li><li>Hepatitis E is particularly severe in: A) Children   B) Pregnant women   C) Elderly men   D) Vaccinated adults  — Answer B. Endemic settings.</li><li>Chronicity is commonest after: A) HAV   B) HEV   C) HCV   D) HAV and HEV  — Answer C. 55–85%.</li><li>Marker of immunity after hepatitis B vaccination: A) HBsAg   B) Anti-HBs   C) Anti-HBc   D) HBeAg  — Answer B. Surface antibody.</li><li>Councilman bodies in acute hepatitis are: A) Apoptotic hepatocytes   B) Fat droplets   C) Mallory bodies   D) Bile plugs  — Answer A. Acidophil bodies.</li><li>Unconjugated hyperbilirubinaemia with increased urinary urobilinogen suggests: A) Haemolytic jaundice   B) Obstructive jaundice   C) Hepatitis   D) Dubin–Johnson syndrome  — Answer A. Prehepatic.</li><li>Pale stools and dark urine suggest: A) Haemolytic jaundice   B) Obstructive jaundice   C) Gilbert syndrome   D) Physiological jaundice  — Answer B. Posthepatic.</li><li>Markedly raised ALP and GGT suggest: A) Haemolysis   B) Cholestasis   C) Gilbert syndrome   D) Acute hepatitis only  — Answer B. Biliary.</li><li>Cirrhosis is defined by: A) Fatty change   B) Bridging fibrosis with regenerative nodules   C) Hepatocyte necrosis alone   D) Portal inflammation alone  — Answer B. Diffuse architecture change.</li><li>Cells mainly responsible for fibrosis in cirrhosis: A) Kupffer cells   B) Stellate (Ito) cells   C) Hepatocytes   D) Endothelial cells  — Answer B. Myofibroblasts.</li><li>Mallory–Denk bodies are composed of: A) Fat   B) Cytokeratin intermediate filaments   C) Bile   D) Iron  — Answer B. Alcoholic hepatitis.</li><li>Rokitansky–Aschoff sinuses are seen in: A) Acute cholecystitis   B) Chronic cholecystitis   C) Pancreatitis   D) Cirrhosis  — Answer B. Mucosal outpouchings.</li><li>Acalculous cholecystitis is seen in: A) Critically ill patients   B) Pregnancy only   C) Young healthy adults   D) Hepatitis A  — Answer A. Stasis, ischaemia.</li><li>Saponification in acute pancreatitis refers to: A) Haemorrhage   B) Fat necrosis with calcium soaps   C) Pseudocyst   D) Fibrosis  — Answer B. Chalky white.</li><li>A pancreatic pseudocyst lacks: A) Fluid   B) A fibrous wall   C) An epithelial lining   D) Enzymes  — Answer C. Not a true cyst.</li><li>Fasting plasma glucose diagnostic of diabetes: A) ≥ 100 mg/dL   B) ≥ 110 mg/dL   C) ≥ 126 mg/dL   D) ≥ 200 mg/dL  — Answer C. 7.0 mmol/L.</li><li>Kimmelstiel–Wilson lesion is seen in: A) Hypertension   B) Diabetic nephropathy   C) Amyloidosis   D) Lupus nephritis  — Answer B. Nodular glomerulosclerosis.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Which hepatitis viruses spread faeco-orally?</summary><div class="a">Hepatitis A and E.</div></details><details class="viva"><summary><span class="n">2</span>Which hepatitis viruses cause chronic disease and HCC?</summary><div class="a">B, C and D.</div></details><details class="viva"><summary><span class="n">3</span>What is coinfection and superinfection in HDV?</summary><div class="a">Coinfection is simultaneous HBV and HDV; superinfection is HDV in established HBV, which usually becomes chronic.</div></details><details class="viva"><summary><span class="n">4</span>What does anti-HBc indicate?</summary><div class="a">Natural exposure to HBV, not vaccination.</div></details><details class="viva"><summary><span class="n">5</span>Syndromes of viral hepatitis?</summary><div class="a">Asymptomatic, acute, fulminant, chronic hepatitis, carrier state and HCC.</div></details><details class="viva"><summary><span class="n">6</span>Microscopy of acute viral hepatitis?</summary><div class="a">Ballooning, Councilman bodies, spotty necrosis, portal and lobular inflammation.</div></details><details class="viva"><summary><span class="n">7</span>Define jaundice.</summary><div class="a">Yellow discolouration of tissues from raised serum bilirubin.</div></details><details class="viva"><summary><span class="n">8</span>Classify jaundice.</summary><div class="a">Prehepatic (haemolytic), hepatic (hepatocellular) and posthepatic (obstructive).</div></details><details class="viva"><summary><span class="n">9</span>Why is urine bilirubin absent in haemolytic jaundice?</summary><div class="a">Unconjugated bilirubin is albumin-bound and not filtered.</div></details><details class="viva"><summary><span class="n">10</span>Why are stools pale in obstructive jaundice?</summary><div class="a">Bilirubin cannot reach the gut to form stercobilin.</div></details><details class="viva"><summary><span class="n">11</span>Define cirrhosis.</summary><div class="a">Diffuse replacement of liver architecture by fibrous septa and regenerative nodules.</div></details><details class="viva"><summary><span class="n">12</span>Causes of cirrhosis?</summary><div class="a">Alcohol, hepatitis B and C, fatty liver disease, biliary disease, autoimmune, haemochromatosis, Wilson disease.</div></details><details class="viva"><summary><span class="n">13</span>Complications of cirrhosis?</summary><div class="a">Portal hypertension, varices, ascites, encephalopathy, hepatorenal syndrome and HCC.</div></details><details class="viva"><summary><span class="n">14</span>Morphology of alcoholic cirrhosis?</summary><div class="a">Micronodular cirrhosis with pericellular fibrosis, fat and Mallory–Denk bodies.</div></details><details class="viva"><summary><span class="n">15</span>Pathogenesis of acute calculous cholecystitis?</summary><div class="a">Stone obstructing the cystic duct causing distension, chemical injury and ischaemia, then infection.</div></details><details class="viva"><summary><span class="n">16</span>Complications of cholecystitis?</summary><div class="a">Empyema, gangrene, perforation, peritonitis, fistula and gallstone ileus.</div></details><details class="viva"><summary><span class="n">17</span>Commonest causes of acute pancreatitis?</summary><div class="a">Gallstones and alcohol.</div></details><details class="viva"><summary><span class="n">18</span>What is a pseudocyst?</summary><div class="a">A fluid collection walled by granulation or fibrous tissue without an epithelial lining.</div></details><details class="viva"><summary><span class="n">19</span>Type 1 versus type 2 diabetes?</summary><div class="a">Type 1 is autoimmune β-cell destruction; type 2 is insulin resistance with β-cell failure.</div></details><details class="viva"><summary><span class="n">20</span>Diagnostic criteria for diabetes?</summary><div class="a">Fasting glucose ≥ 126, 2-hour OGTT ≥ 200, HbA1c ≥ 6.5%, or random ≥ 200 mg/dL with symptoms.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="14b-digestive-tract.html"><small>← Previous · 14b</small>Gastritis, ulcers and intestinal disease</a><a rel="next" href="16b-kidney-urinary-tract.html"><small>Next · 16b →</small>Renal failure, glomerular disease and stones</a></nav>
+<details class="topics" id="term-map"><summary>All 24 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/9a-cell-injury.html"><span class="c">9a</span>Cell injury and cell death</a></li><li><a class="chapter-entry" href="../term-1/9b-cellular-adaptation.html"><span class="c">9b</span>Cellular adaptation</a></li><li><a class="chapter-entry" href="../term-1/10a-acute-inflammation.html"><span class="c">10a</span>Acute inflammation</a></li><li><a class="chapter-entry" href="../term-1/10b-inflammatory-mediators.html"><span class="c">10b</span>Inflammatory mediators and regulation</a></li><li><a class="chapter-entry" href="../term-1/10c-chronic-inflammation-tb.html"><span class="c">10c</span>Chronic inflammation and tuberculosis</a></li><li><a class="chapter-entry" href="../term-1/10d-regeneration-repair.html"><span class="c">10d</span>Regeneration and repair</a></li><li><a class="chapter-entry" href="../term-1/11a-hyperaemia-congestion.html"><span class="c">11a</span>Hyperaemia and congestion</a></li><li><a class="chapter-entry" href="../term-1/11b-oedema.html"><span class="c">11b</span>Oedema</a></li><li><a class="chapter-entry" href="../term-1/11c-thrombosis-embolism.html"><span class="c">11c</span>Thrombosis and embolism</a></li><li><a class="chapter-entry" href="../term-1/11d-shock.html"><span class="c">11d</span>Shock</a></li><li><a class="chapter-entry" href="../term-1/12a-hypersensitivity.html"><span class="c">12a</span>Hypersensitivity reactions</a></li><li><a class="chapter-entry" href="../term-1/12b-autoimmunity.html"><span class="c">12b</span>Autoimmune diseases</a></li><li><a class="chapter-entry" href="../term-1/12c-immunodeficiency.html"><span class="c">12c</span>Immune deficiency disorders</a></li><li><a class="chapter-entry" href="../term-1/13a-tumour-nomenclature.html"><span class="c">13a</span>Neoplasia and tumour nomenclature</a></li><li><a class="chapter-entry" href="../term-1/13b-tumour-characteristics.html"><span class="c">13b</span>Characteristics of tumours</a></li><li><a class="chapter-entry" href="../term-1/13c-benign-malignant.html"><span class="c">13c</span>Benign versus malignant tumours</a></li><li><a class="chapter-entry" href="../term-1/13d-grading-staging.html"><span class="c">13d</span>Grading and staging of tumours</a></li><li><a class="chapter-entry" href="../term-1/13e-cancer-aetiology.html"><span class="c">13e</span>Aetiology of cancer</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="14b-digestive-tract.html"><span class="c">14b</span>Gastritis, ulcers and intestinal disease</a></li><li><a class="chapter-entry" href="15b-liver-biliary-pancreas.html" aria-current="page"><span class="c">15b</span>Liver, gallbladder and pancreatic disease</a></li><li><a class="chapter-entry" href="16b-kidney-urinary-tract.html"><span class="c">16b</span>Renal failure, glomerular disease and stones</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="../term-3/18b-heart-disease.html"><span class="c">18b</span>Disease of the heart</a></li><li><a class="chapter-entry" href="../term-3/18c-vascular-disease.html"><span class="c">18c</span>Disease of arteries and arterioles</a></li><li><a class="chapter-entry" href="../term-3/19b-respiratory-disease.html"><span class="c">19b</span>Airway and lung disease</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 15b Liver, gallbladder and pancreatic disease</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "Hepatitis virus with a DNA genome:", "o": ["HAV", "HBV", "HCV", "HEV"], "a": 1, "w": "Hepadnavirus."}, {"q": "Hepatitis D requires co-infection with:", "o": ["HAV", "HBV", "HCV", "HEV"], "a": 1, "w": "Needs HBsAg."}, {"q": "Hepatitis E is particularly severe in:", "o": ["Children", "Pregnant women", "Elderly men", "Vaccinated adults"], "a": 1, "w": "Endemic settings."}, {"q": "Chronicity is commonest after:", "o": ["HAV", "HEV", "HCV", "HAV and HEV"], "a": 2, "w": "55–85%."}, {"q": "Marker of immunity after hepatitis B vaccination:", "o": ["HBsAg", "Anti-HBs", "Anti-HBc", "HBeAg"], "a": 1, "w": "Surface antibody."}, {"q": "Councilman bodies in acute hepatitis are:", "o": ["Apoptotic hepatocytes", "Fat droplets", "Mallory bodies", "Bile plugs"], "a": 0, "w": "Acidophil bodies."}, {"q": "Unconjugated hyperbilirubinaemia with increased urinary urobilinogen suggests:", "o": ["Haemolytic jaundice", "Obstructive jaundice", "Hepatitis", "Dubin–Johnson syndrome"], "a": 0, "w": "Prehepatic."}, {"q": "Pale stools and dark urine suggest:", "o": ["Haemolytic jaundice", "Obstructive jaundice", "Gilbert syndrome", "Physiological jaundice"], "a": 1, "w": "Posthepatic."}, {"q": "Markedly raised ALP and GGT suggest:", "o": ["Haemolysis", "Cholestasis", "Gilbert syndrome", "Acute hepatitis only"], "a": 1, "w": "Biliary."}, {"q": "Cirrhosis is defined by:", "o": ["Fatty change", "Bridging fibrosis with regenerative nodules", "Hepatocyte necrosis alone", "Portal inflammation alone"], "a": 1, "w": "Diffuse architecture change."}, {"q": "Cells mainly responsible for fibrosis in cirrhosis:", "o": ["Kupffer cells", "Stellate (Ito) cells", "Hepatocytes", "Endothelial cells"], "a": 1, "w": "Myofibroblasts."}, {"q": "Mallory–Denk bodies are composed of:", "o": ["Fat", "Cytokeratin intermediate filaments", "Bile", "Iron"], "a": 1, "w": "Alcoholic hepatitis."}, {"q": "Rokitansky–Aschoff sinuses are seen in:", "o": ["Acute cholecystitis", "Chronic cholecystitis", "Pancreatitis", "Cirrhosis"], "a": 1, "w": "Mucosal outpouchings."}, {"q": "Acalculous cholecystitis is seen in:", "o": ["Critically ill patients", "Pregnancy only", "Young healthy adults", "Hepatitis A"], "a": 0, "w": "Stasis, ischaemia."}, {"q": "Saponification in acute pancreatitis refers to:", "o": ["Haemorrhage", "Fat necrosis with calcium soaps", "Pseudocyst", "Fibrosis"], "a": 1, "w": "Chalky white."}, {"q": "A pancreatic pseudocyst lacks:", "o": ["Fluid", "A fibrous wall", "An epithelial lining", "Enzymes"], "a": 2, "w": "Not a true cyst."}, {"q": "Fasting plasma glucose diagnostic of diabetes:", "o": ["≥ 100 mg/dL", "≥ 110 mg/dL", "≥ 126 mg/dL", "≥ 200 mg/dL"], "a": 2, "w": "7.0 mmol/L."}, {"q": "Kimmelstiel–Wilson lesion is seen in:", "o": ["Hypertension", "Diabetic nephropathy", "Amyloidosis", "Lupus nephritis"], "a": 1, "w": "Nodular glomerulosclerosis."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
