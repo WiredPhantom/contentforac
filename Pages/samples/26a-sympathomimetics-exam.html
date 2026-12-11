@@ -3,458 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>26A Sympathomimetics · Complete exam notes · accela</title>
+<meta name="color-scheme" content="light dark">
+<title>Sympathomimetics · 26A · accela</title>
 <style>
   :root {
-    color-scheme: light;
-    --bg:#f3f4fa; --paper:#ffffff; --ink:#1c1f33; --muted:#5f6480; --line:#e2e4f0; --soft:#f6f7fc;
-    --brand:#5b4bdb; --brandsoft:#eeebff;
-    --c1:#3366e0; --c1s:#eaf0ff;  --c2:#d97f00; --c2s:#fff4e2;  --c3:#0b9a8a; --c3s:#e4f7f4;
-    --c4:#d43f78; --c4s:#fdebf2;  --c5:#2a9a52; --c5s:#e6f6ec;  --c6:#8448d6; --c6s:#f2eafe;
-    --c7:#0b84c6; --c7s:#e3f3fc;  --c8:#e0532f; --c8s:#fdede8;
-    --up:#c62828; --down:#1e63b5; --ok:#23924c; --oksoft:#e3f5e9; --bad:#c43333; --badsoft:#fdeaea;
-    --shadow:0 1px 2px rgba(25,28,60,.05), 0 6px 20px rgba(25,28,60,.06);
-    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    -webkit-text-size-adjust:100%;
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
   :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg:#11121b; --paper:#1a1c29; --ink:#eceefb; --muted:#a6aac4; --line:#2d3046; --soft:#202336;
-    --brand:#a99dff; --brandsoft:#2a2650;
-    --c1:#8fb0ff; --c1s:#1f2a48;  --c2:#ffc061; --c2s:#3a2e18;  --c3:#5fd9c8; --c3s:#16332f;
-    --c4:#ff8fb8; --c4s:#3d1f2c;  --c5:#7ddc9c; --c5s:#183323;  --c6:#c9a6ff; --c6s:#2d2045;
-    --c7:#7cc8f2; --c7s:#16303f;  --c8:#ff9a7d; --c8s:#3b221b;
-    --up:#ff8a8a; --down:#8ec0ff; --ok:#7ddc9c; --oksoft:#183323; --bad:#ff9090; --badsoft:#3d2020;
-    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg:#11121b; --paper:#1a1c29; --ink:#eceefb; --muted:#a6aac4; --line:#2d3046; --soft:#202336;
-      --brand:#a99dff; --brandsoft:#2a2650;
-      --c1:#8fb0ff; --c1s:#1f2a48;  --c2:#ffc061; --c2s:#3a2e18;  --c3:#5fd9c8; --c3s:#16332f;
-      --c4:#ff8fb8; --c4s:#3d1f2c;  --c5:#7ddc9c; --c5s:#183323;  --c6:#c9a6ff; --c6s:#2d2045;
-    --c7:#7cc8f2; --c7s:#16303f;  --c8:#ff9a7d; --c8s:#3b221b;
-      --up:#ff8a8a; --down:#8ec0ff; --ok:#7ddc9c; --oksoft:#183323; --bad:#ff9090; --badsoft:#3d2020;
-      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-    }
-  }
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
   *,*::before,*::after { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.62; font-size:16.5px; }
-  a { color:var(--brand); text-underline-offset:.18em; }
-  b { font-weight:700; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
 
-  /* ---------- hero ---------- */
-  .hero { background:linear-gradient(135deg,#5b4bdb 0%,#3b7be0 55%,#12b3a3 100%); color:#fff; padding:14px 0 22px; }
-  .hero .bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .brand { font-size:.85rem; font-weight:700; opacity:.92; letter-spacing:.01em; }
-  .iconbtn { font:inherit; font-size:1rem; width:38px; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); color:#fff; cursor:pointer; display:grid; place-items:center; }
-  .kicker { margin:16px 0 2px; font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.9; }
-  .hero h1 { font-size:2rem; line-height:1.15; margin:0 0 10px; letter-spacing:-.02em; }
-  .pills { display:flex; flex-wrap:wrap; gap:6px; }
-  .pill { font-size:.76rem; font-weight:700; padding:4px 10px; border-radius:99px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); }
-  .pill.hot { background:#ffd54a; color:#4a3500; border-color:#ffd54a; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 0; }
-  .stat { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:9px 10px; text-align:center; }
-  .stat .v { display:block; font-size:1.3rem; font-weight:800; line-height:1.1; }
-  .stat .l { font-size:.74rem; opacity:.92; }
-  .prog { margin:14px 0 0; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:10px 12px; }
-  .prog .row { display:flex; justify-content:space-between; font-size:.84rem; font-weight:700; }
-  .prog .track { height:8px; border-radius:99px; background:rgba(255,255,255,.25); margin-top:7px; overflow:hidden; }
-  .prog .fill { height:100%; width:0; border-radius:99px; background:#ffd54a; transition:width .35s ease; }
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
 
-  /* ---------- sticky chips ---------- */
-  nav.jump { position:sticky; top:0; z-index:5; background:var(--paper); background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-  nav.jump .chips { display:flex; gap:6px; overflow-x:auto; padding:9px 16px; max-width:880px; margin:0 auto; scrollbar-width:none; }
-  nav.jump .chips::-webkit-scrollbar { display:none; }
-  nav.jump a { flex:none; text-decoration:none; font-size:.83rem; font-weight:700; padding:6px 12px; border-radius:99px; border:1px solid var(--line); color:var(--ink); background:var(--paper); transition:background .2s, color .2s, border-color .2s; }
-  nav.jump a.on { background:var(--brand); border-color:var(--brand); color:#fff; }
-  nav.jump a.ticked::after { content:" ✓"; color:var(--ok); }
-  nav.jump a.on.ticked::after { color:#fff; }
-  .readbar { height:3px; background:transparent; }
-  .readbar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#5b4bdb,#12b3a3); }
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 
-  /* ---------- section cards ---------- */
-  main { padding:6px 0 10px; }
-  section.card { --sec:var(--brand); --secs:var(--brandsoft);
-    background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:18px 18px 16px; margin:16px 0; box-shadow:var(--shadow); scroll-margin-top:64px; }
-  .s1 { --sec:var(--c1)!important; --secs:var(--c1s)!important; } .s2 { --sec:var(--c2)!important; --secs:var(--c2s)!important; }
-  .s3 { --sec:var(--c3)!important; --secs:var(--c3s)!important; } .s4 { --sec:var(--c4)!important; --secs:var(--c4s)!important; }
-  .s7 { --sec:var(--c7)!important; --secs:var(--c7s)!important; } .s8 { --sec:var(--c8)!important; --secs:var(--c8s)!important; }
-  .s5 { --sec:var(--c5)!important; --secs:var(--c5s)!important; } .s6 { --sec:var(--c6)!important; --secs:var(--c6s)!important; }
-  .shead { display:flex; align-items:center; gap:12px; margin:0 0 6px; }
-  .shead .ico { flex:none; width:44px; height:44px; border-radius:14px; background:var(--secs); display:grid; place-items:center; font-size:1.35rem; }
-  .shead h2 { font-size:1.25rem; margin:0; line-height:1.2; }
-  .shead .meta { font-size:.8rem; color:var(--muted); font-weight:600; }
-  h3 { font-size:1.03rem; margin:1.25rem 0 .45rem; color:var(--sec); display:flex; align-items:center; gap:.45rem; }
-  h3::before { content:""; width:8px; height:8px; border-radius:3px; background:var(--sec); flex:none; }
-  .sub { color:var(--muted); font-size:.92rem; margin:.2rem 0 .7rem; }
-  .question { background:var(--secs); border-radius:14px; padding:11px 13px; margin:.6rem 0; font-weight:650; }
-  .question small { display:block; font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--sec); margin-bottom:2px; }
-  .split { display:flex; flex-wrap:wrap; gap:6px; margin:.55rem 0 .7rem; }
-  .split span { font-size:.78rem; font-weight:700; border-radius:10px; padding:4px 9px; background:var(--soft); border:1px solid var(--line); }
-  .split span em { font-style:normal; color:var(--sec); }
-  .oneline { border:1.5px dashed var(--sec); border-radius:14px; padding:10px 13px; margin:.7rem 0; font-size:.96rem; }
-  .oneline b { color:var(--sec); }
-  ol.pts, ul.pts { margin:.3rem 0 .6rem; padding-left:1.35rem; }
-  ol.pts li, ul.pts li { margin:.24rem 0; padding-left:.15rem; }
-  ol.pts li::marker { color:var(--sec); font-weight:800; }
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > h2:first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
 
   /* tables */
-  .tbl { width:100%; overflow-x:auto; margin:.45rem 0 .8rem; border-radius:14px; border:1px solid var(--line); }
-  table { border-collapse:collapse; width:100%; font-size:.91rem; }
-  th, td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
-  tr:last-child td { border-bottom:none; }
-  th { background:var(--secs); color:var(--sec); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
-  td.d { font-weight:700; }
-  tbody tr:nth-child(odd) td { background:color-mix(in srgb, var(--soft) 70%, transparent); }
-  .up { color:var(--up); font-weight:800; } .down { color:var(--down); font-weight:800; }
-  @media (max-width:620px) {
-    .tbl:has(table.stack) { border:none; overflow:visible; }
-    table.stack, table.stack tbody, table.stack tr, table.stack td { display:block; width:100%; }
-    table.stack tr:first-child { display:none; }
-    table.stack tr { border:1px solid var(--line); border-radius:14px; margin:0 0 8px; padding:8px 12px; background:var(--paper); }
-    table.stack tbody tr:nth-child(odd) td { background:transparent; }
-    table.stack td { border:none; padding:2px 0; }
-    table.stack td::before { content:attr(data-label); display:block; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-    table.stack td.d { font-size:1rem; color:var(--sec); padding-bottom:3px; }
-    table.stack td.d::before { display:none; }
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st tr:first-child { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-h) " "; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:.35em; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
   }
 
-  /* callouts */
-  .box { border-radius:14px; padding:11px 13px; margin:.75rem 0; display:flex; gap:10px; }
-  .box .e { font-size:1.25rem; line-height:1.3; flex:none; }
-  .box .t { font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
-  .box p { margin:.15rem 0 0; }
-  .box.warn { background:var(--badsoft); } .box.warn .t { color:var(--bad); }
-  .box.tip { background:var(--c1s); } .box.tip .t { color:var(--c1); }
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
 
-  /* mnemonics */
-  .memos { display:grid; gap:10px; grid-template-columns:1fr; margin-top:.6rem; }
-  @media (min-width:700px) { .memos { grid-template-columns:1fr 1fr; } .memo.wide { grid-column:1 / -1; } }
-  .memo { background:var(--secs); border-radius:16px; padding:13px 14px; }
-  .memo .t { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--sec); }
-  .memo .hook { font-size:1.12rem; font-weight:800; margin:.2rem 0 .25rem; line-height:1.3; }
-  .memo p { margin:0; font-size:.93rem; }
-  .ladder { display:grid; gap:7px; margin:.7rem 0 .2rem; }
-  .rung { display:grid; grid-template-columns:6.6rem 1fr; gap:8px; align-items:center; font-size:.88rem; }
-  .rung .dose { font-weight:800; text-align:right; }
-  .rung .lvl { border-radius:10px; padding:6px 10px; color:#fff; font-weight:650; }
-  .r1 { background:#2f9a62; width:48%; } .r2 { background:#d08316; width:74%; } .r3 { background:#c23d3d; width:100%; }
+  /* stepper */
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
 
-  /* revision sheet */
-  .rowbtns { display:flex; gap:8px; flex-wrap:wrap; margin:.4rem 0 .2rem; }
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
 
   /* short notes */
-  .notes { display:grid; gap:10px; margin-top:.6rem; }
-  .note { border:1px solid var(--line); border-radius:16px; padding:12px 14px 6px; background:var(--soft); }
-  .note h4 { margin:0 0 .3rem; font-size:1rem; display:flex; gap:.55rem; align-items:center; }
-  .note h4 .k { flex:none; width:26px; height:26px; border-radius:8px; background:var(--sec); color:#fff; display:grid; place-items:center; font-size:.85rem; }
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:inherit; font-size:.88rem; font-weight:700; padding:8px 15px; border-radius:99px; border:1.5px solid var(--sec,var(--brand)); background:var(--paper); color:var(--sec,var(--brand)); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:.35rem; }
-  .btn.solid { background:var(--sec,var(--brand)); color:#fff; }
-  .btn[disabled] { opacity:.4; cursor:default; }
-  .sfoot { display:flex; justify-content:flex-end; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); }
-  .donebtn { font:inherit; font-size:.86rem; font-weight:700; padding:8px 14px; border-radius:99px; border:1.5px solid var(--line); background:var(--paper); color:var(--muted); cursor:pointer; }
-  .donebtn.is { background:var(--oksoft); border-color:var(--ok); color:var(--ok); }
-
-
-  /* basics: fight-or-flight tiles */
-  .ff { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:.6rem 0 .4rem; }
-  @media (min-width:640px) { .ff { grid-template-columns:repeat(4,1fr); } }
-  .ff div { background:var(--secs); border-radius:14px; padding:10px 10px 9px; text-align:center; font-size:.86rem; font-weight:650; line-height:1.3; }
-  .ff .em { display:block; font-size:1.5rem; margin-bottom:2px; }
-  .ff .rc { display:inline-block; margin-top:4px; font-size:.72rem; font-weight:800; color:var(--sec); background:var(--paper); border-radius:99px; padding:1px 8px; }
-  /* pathway diagram */
-  .flow { display:grid; gap:10px; margin:.6rem 0 .5rem; }
-  .lane { border:1px solid var(--line); border-radius:14px; padding:10px; background:var(--soft); }
-  .lane .lt { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px; }
-  .steps { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-  .node { background:var(--paper); border:1.5px solid var(--line); border-radius:10px; padding:5px 9px; font-size:.84rem; font-weight:700; }
-  .node.key { border-color:var(--sec); color:var(--sec); }
-  .arr { font-size:.78rem; font-weight:700; color:var(--muted); white-space:nowrap; }
-  .arr b { color:var(--sec); }
-  /* synthesis chain */
-  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:.5rem 0 .3rem; }
-  .chain .m { background:var(--secs); color:var(--sec); font-weight:800; border-radius:10px; padding:6px 10px; font-size:.9rem; }
-  .chain .en { font-size:.74rem; color:var(--muted); font-weight:700; text-align:center; line-height:1.2; }
-  .chain .en::before { content:"→"; display:block; font-size:1rem; color:var(--ink); }
-  /* figure */
-  figure.photo { margin:.8rem 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--soft); }
-  figure.photo img { display:block; width:100%; height:auto; max-height:340px; object-fit:cover; }
-  figure.photo figcaption { padding:10px 13px 12px; font-size:.9rem; }
-  .two { display:grid; gap:8px; grid-template-columns:1fr; margin:.5rem 0; }
-  @media (min-width:620px) { .two { grid-template-columns:1fr 1fr; } }
-  .two div { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:9px 11px; }
-  .two b { color:var(--sec); }
-  .credit { font-size:.75rem; color:var(--muted); margin-top:.5rem; }
-  /* cases */
-  .case { border:1px solid var(--line); border-radius:16px; margin:12px 0; overflow:hidden; }
-  .case .ch { background:var(--secs); padding:10px 13px; display:flex; gap:.6rem; align-items:center; }
-  .case .ch .k { flex:none; width:28px; height:28px; border-radius:9px; background:var(--sec); color:#fff; display:grid; place-items:center; font-weight:800; font-size:.85rem; }
-  .case .ch b { font-size:1rem; }
-  .case .cb { padding:10px 13px 12px; }
-  .case .story { margin:0 0 .5rem; }
-  .case .ask { margin:.2rem 0 .5rem; padding-left:1.2rem; font-weight:650; }
-  .case details summary { cursor:pointer; list-style:none; display:inline-flex; font-weight:800; font-size:.86rem; color:var(--sec); border:1.5px solid var(--sec); border-radius:99px; padding:6px 13px; }
-  .case details summary::-webkit-details-marker { display:none; }
-  .case details[open] summary { background:var(--sec); color:#fff; }
-  .case details .ans { margin-top:.6rem; border-left:3px solid var(--sec); padding:2px 0 2px 11px; }
-  /* key numbers */
-  .nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:.5rem 0 .9rem; }
-  .nums div { background:var(--secs); border-radius:14px; padding:9px 11px; }
-  .nums b { display:block; font-size:1.1rem; color:var(--sec); line-height:1.25; }
-  .nums span { font-size:.82rem; }
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
 
   /* quiz */
-  .quiz { margin-top:.5rem; }
-  .qtop { display:flex; justify-content:space-between; font-size:.85rem; font-weight:700; color:var(--muted); }
-  .qtop .sc { color:var(--sec); }
-  .qtrack { height:8px; border-radius:99px; background:var(--soft); border:1px solid var(--line); margin:7px 0 12px; overflow:hidden; }
-  .qtrack i { display:block; height:100%; width:0; background:var(--sec); border-radius:99px; transition:width .3s ease; }
-  .qcard { border:1px solid var(--line); border-radius:16px; padding:14px; background:var(--soft); }
-  .qcard .stem { font-weight:750; font-size:1.05rem; margin:0 0 .7rem; }
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
   .opts { display:grid; gap:8px; }
-  button.opt { text-align:left; font:inherit; font-size:.97rem; padding:11px 13px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; display:flex; gap:.6rem; align-items:flex-start; transition:transform .08s, border-color .15s; }
-  button.opt .L { flex:none; width:24px; height:24px; border-radius:7px; background:var(--soft); border:1px solid var(--line); display:grid; place-items:center; font-size:.78rem; font-weight:800; }
-  button.opt:hover:not([disabled]) { border-color:var(--sec); }
-  button.opt:active:not([disabled]) { transform:scale(.98); }
-  button.opt.right { background:var(--oksoft); border-color:var(--ok); color:var(--ok); font-weight:700; }
-  button.opt.right .L { background:var(--ok); color:#fff; border-color:var(--ok); }
-  button.opt.wrong { background:var(--badsoft); border-color:var(--bad); color:var(--bad); }
-  button.opt.wrong .L { background:var(--bad); color:#fff; border-color:var(--bad); }
-  button.opt[disabled] { cursor:default; }
-  .why { margin:.7rem 0 0; font-size:.92rem; padding:9px 11px; border-radius:12px; background:var(--paper); border:1px solid var(--line); }
-  .why b { color:var(--sec); }
-  .qnav { display:flex; justify-content:space-between; gap:8px; margin-top:12px; }
-  .result { text-align:center; padding:18px 10px 6px; }
-  .result .big { font-size:3rem; line-height:1; }
-  .result .num { font-size:2.2rem; font-weight:850; color:var(--sec); margin:.3rem 0 0; }
-  .result .msg { font-weight:700; margin:.2rem 0 1rem; }
-  .result .rowbtns { justify-content:center; }
-  .review .qcard { margin:10px 0; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
   .printlist { display:none; }
 
   /* viva */
-  .vivatop { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  details.viva { border:1px solid var(--line); border-radius:14px; margin:8px 0; background:var(--paper); overflow:hidden; }
-  details.viva summary { list-style:none; cursor:pointer; padding:11px 13px; font-weight:700; display:flex; gap:.65rem; align-items:flex-start; }
-  details.viva summary::-webkit-details-marker { display:none; }
-  details.viva summary .n { flex:none; min-width:30px; height:24px; border-radius:8px; background:var(--secs); color:var(--sec); display:grid; place-items:center; font-size:.76rem; font-weight:800; }
-  details.viva summary::after { content:"Tap"; margin-left:auto; flex:none; font-size:.7rem; font-weight:800; color:var(--sec); background:var(--secs); border-radius:99px; padding:2px 8px; align-self:center; }
-  details.viva[open] summary::after { content:"Hide"; }
-  details.viva[open] { border-color:var(--sec); }
-  details.viva .a { padding:0 13px 12px 52px; color:var(--ink); }
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
-  footer { color:var(--muted); font-size:.84rem; text-align:center; padding:14px 10px 34px; }
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+  footer { border-top:1px solid var(--line); padding:20px 0 40px; font-size:.82rem; color:var(--muted); }
 
-  @media (max-width:520px) {
-    body { font-size:16px; }
-    .hero h1 { font-size:1.65rem; }
-    section.card { padding:15px 13px 13px; border-radius:18px; }
-    .rung { grid-template-columns:5.4rem 1fr; }
-    details.viva .a { padding-left:13px; }
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.jump, .iconbtn, .prog, .sfoot, .rowbtns, .qnav, .quiz, .vivatop .btn, .case details summary { display:none !important; }
-    .hero { background:none; color:#000; padding:0; } .pill, .stat { border-color:#999; background:none; }
-    body { background:#fff; color:#000; } section.card { box-shadow:none; break-inside:avoid-page; border-color:#bbb; }
-    .printlist { display:block; } details.viva .a, .case details .ans { display:block; }
-    body.only-sheet .hero, body.only-sheet footer, body.only-sheet main > section:not(#sheet) { display:none !important; }
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
 
-<header class="hero"><div class="wrap">
-  <div class="bar">
-    <span class="brand">⚡ accela · Modern Pharmacology</span>
-    <button class="iconbtn" type="button" id="theme" aria-label="Switch light / dark mode" title="Light / dark mode">🌙</button>
+<header class="top"><div class="col">
+  <div class="crumb"><span>Modern Pharmacology · Paper I · Term I</span>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
-  <div class="kicker">Topic 26A · Complete exam notes</div>
-  <h1>Sympathomimetics</h1>
-  <div class="pills">
-    <span class="pill">Paper I · Term I</span>
-    <span class="pill">MCQ + LAQ</span>
-    <span class="pill hot">⭐ Must know</span>
-    <span class="pill">⏱ Study ~35 min · Revise ~5 min</span>
-  </div>
-  <div class="stats">
-    <div class="stat"><span class="v">5</span><span class="l">clinical cases</span></div>
-    <div class="stat"><span class="v">15</span><span class="l">MCQs</span></div>
-    <div class="stat"><span class="v">17</span><span class="l">viva Qs</span></div>
-  </div>
-  <div class="prog" aria-live="polite">
-    <div class="row"><span>Your progress</span><span id="progtxt">0 / 8 done</span></div>
-    <div class="track"><div class="fill" id="progfill"></div></div>
-  </div>
+  <h1>Sympatho&shy;mimetics</h1>
+  <p class="lede"><span><em>Topic</em>26A</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + 10-mark LAQ</span></p>
 </div></header>
 
-<nav class="jump" aria-label="Sections">
-  <div class="chips" id="chips">
-    <a href="#basics">💡 Basics</a>
-    <a href="#answer">✍️ 10-mark answer</a>
-    <a href="#cases">🩺 Cases</a>
-    <a href="#saq">📝 Short notes</a>
-    <a href="#memory">🧠 Mnemonics</a>
-    <a href="#sheet">📄 Revision</a>
-    <a href="#mcq">✅ MCQs</a>
-    <a href="#viva">🎤 Viva</a>
-  </div>
-  <div class="readbar"><i id="readbar"></i></div>
-</nav>
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false">Practice</button>
+</div></nav>
 
-<main class="wrap">
+<main class="col">
 
-<!-- ===================================================== 1. Basics -->
-<section class="card s7" id="basics">
-  <div class="shead"><div class="ico">💡</div><div><h2>Understand it first</h2><div class="meta">Read once and the rest of the topic makes sense · 8 min</div></div></div>
+<!-- ======================================================= LEARN -->
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+  <h2>Understand it first</h2>
+  <p class="intro">Imagine a tiger is chasing you. Your body switches on the <b>sympathetic</b> system: "fight or flight". <b>Sympathomimetic</b> drugs (<i>mimetic</i> = copy) copy that system. Know what the body does in fight or flight, and you already know most of what these drugs do.</p>
 
-  <div class="oneline"><b>The idea:</b> imagine a tiger chasing you. Your body switches on the <b>sympathetic</b> system ("fight or flight"). <b>Sympathomimetic</b> drugs (<i>mimetic</i> = copy) copy this system. Learn what the body does in fight or flight, and you already know most of what these drugs do.</div>
+  <h3><span class="no">1</span>Fight or flight, organ by organ</h3>
+  <div class="tw"><table>
+    <tr><th>Organ</th><th>What happens</th><th>Receptor</th></tr>
+    <tr><td>Heart</td><td>Beats faster and stronger</td><td>β₁</td></tr>
+    <tr><td>Airways</td><td>Open wide</td><td>β₂</td></tr>
+    <tr><td>Pupil</td><td>Widens</td><td>α₁</td></tr>
+    <tr><td>Skin vessels</td><td>Tighten; BP rises</td><td>α₁</td></tr>
+    <tr><td>Muscle vessels</td><td>Open up</td><td>β₂</td></tr>
+    <tr><td>Liver</td><td>Releases sugar</td><td>β₂</td></tr>
+    <tr><td>Bladder neck</td><td>Holds urine</td><td>α₁</td></tr>
+    <tr><td>Pregnant uterus</td><td>Relaxes</td><td>β₂</td></tr>
+  </table></div>
 
-  <h3>What happens in "fight or flight"</h3>
-  <div class="ff">
-    <div><span class="em">❤️</span>Heart beats faster &amp; stronger<br><span class="rc">β₁</span></div>
-    <div><span class="em">🫁</span>Airways open wide<br><span class="rc">β₂</span></div>
-    <div><span class="em">👁️</span>Pupils widen<br><span class="rc">α₁</span></div>
-    <div><span class="em">🩸</span>Skin vessels tighten, BP rises<br><span class="rc">α₁</span></div>
-    <div><span class="em">💪</span>Muscle vessels open<br><span class="rc">β₂</span></div>
-    <div><span class="em">🍬</span>Blood sugar rises<br><span class="rc">β₂ (liver)</span></div>
-    <div><span class="em">🚽</span>Bladder holds urine<br><span class="rc">α₁ (bladder neck)</span></div>
-    <div><span class="em">🤰</span>Pregnant uterus relaxes<br><span class="rc">β₂</span></div>
-  </div>
+  <h3><span class="no">2</span>From nerve to organ</h3>
+  <p>The <b>autonomic nervous system</b> runs the heart, vessels, gut and pupils without our thinking about it. A sympathetic message passes through two nerves:</p>
+  <ol class="steps">
+    <li><strong>Spinal cord</strong><span class="via">preganglionic nerve releases acetylcholine (ACh) onto nicotinic receptors</span></li>
+    <li><strong>Ganglion</strong> (the relay station)<span class="via">postganglionic nerve releases noradrenaline</span></li>
+    <li><strong>α or β receptor on the organ</strong></li>
+  </ol>
+  <p>The <b>adrenal medulla</b> is a shortcut: it receives ACh directly and pours <mark>adrenaline (~80%)</mark> plus some noradrenaline into the blood, reaching receptors everywhere.</p>
+  <p class="small">Exception to remember: sweat glands are sympathetic but use ACh (muscarinic), not noradrenaline.</p>
 
-  <h3>The pathway: from nerve to organ</h3>
-  <p>The <b>autonomic nervous system</b> controls the heart, vessels, gut and pupils without us thinking about it. Each sympathetic message travels through two nerves:</p>
-  <div class="flow">
-    <div class="lane"><div class="lt">Usual route</div>
-      <div class="steps"><span class="node">Spinal cord</span><span class="arr">preganglionic nerve → <b>ACh</b> on nicotinic (N<sub>N</sub>)</span><span class="node">Ganglion (relay)</span><span class="arr">postganglionic nerve → <b>Noradrenaline</b></span><span class="node key">α / β receptor on organ</span></div></div>
-    <div class="lane"><div class="lt">Adrenal route</div>
-      <div class="steps"><span class="node">Spinal cord</span><span class="arr">→ <b>ACh</b></span><span class="node">Adrenal medulla</span><span class="arr">→ <b>Adrenaline</b> (~80%) + noradrenaline into blood</span><span class="node key">Receptors all over the body</span></div></div>
-    <div class="lane"><div class="lt">Exception to remember</div>
-      <div class="steps"><span class="node">Sweat glands</span><span class="arr">are sympathetic but use <b>ACh</b> (muscarinic), not noradrenaline</span></div></div>
-  </div>
-
-  <h3>Catecholamines: how the body makes them</h3>
-  <p><b>Catecholamine</b> = <i>catechol</i> (a benzene ring with two OH groups) + <i>amine</i>. Adrenaline, noradrenaline, dopamine, isoprenaline and dobutamine are catecholamines.</p>
-  <div class="chain" aria-label="Synthesis of catecholamines">
-    <span class="m">Tyrosine</span><span class="en">tyrosine hydroxylase<br>(rate-limiting)</span>
-    <span class="m">DOPA</span><span class="en">DOPA<br>decarboxylase</span>
-    <span class="m">Dopamine</span><span class="en">dopamine<br>β-hydroxylase</span>
-    <span class="m">Noradrenaline</span><span class="en">PNMT<br>(adrenal medulla)</span>
-    <span class="m">Adrenaline</span>
-  </div>
-  <p class="sub">Noradrenaline is stored in vesicles in the nerve ending and released when the nerve fires.</p>
-
-  <h3>How their action ends</h3>
-  <ol class="pts">
-    <li><b>Reuptake (uptake-1) into the nerve ending: the main way.</b> Cocaine and tricyclic antidepressants block it, so more noradrenaline stays at the receptor.</li>
-    <li><b>MAO</b> (inside the nerve ending) and <b>COMT</b> (mainly liver) break it down.</li>
-    <li>The end product <b>VMA</b> (vanillylmandelic acid) is passed in urine; urinary VMA is high in <b>phaeochromocytoma</b>.</li>
+  <h3><span class="no">3</span>How catecholamines are made</h3>
+  <p><b>Catecholamine</b> = <i>catechol</i> (benzene ring with two OH groups) + <i>amine</i>. Adrenaline, noradrenaline, dopamine, isoprenaline and dobutamine are catecholamines.</p>
+  <ol class="steps">
+    <li><strong>Tyrosine</strong><span class="via">tyrosine hydroxylase: <mark>the rate-limiting step</mark></span></li>
+    <li><strong>DOPA</strong><span class="via">DOPA decarboxylase</span></li>
+    <li><strong>Dopamine</strong><span class="via">dopamine β-hydroxylase (inside the storage vesicle)</span></li>
+    <li><strong>Noradrenaline</strong><span class="via">PNMT (adrenal medulla only)</span></li>
+    <li><strong>Adrenaline</strong></li>
   </ol>
 
-  <h3>Receptors and their messengers</h3>
-  <div class="tbl"><table class="stack">
+  <h3><span class="no">4</span>How their action ends</h3>
+  <ol>
+    <li><b>Reuptake (uptake-1) into the nerve ending: the main route.</b> Cocaine and tricyclic antidepressants block it, so more noradrenaline stays at the receptor.</li>
+    <li><b>MAO</b> (inside the nerve ending) and <b>COMT</b> (mainly in the liver) break it down.</li>
+    <li>The end product, <b>VMA</b> (vanillylmandelic acid), is passed in urine. Urinary VMA is raised in <b>phaeochromocytoma</b>.</li>
+  </ol>
+
+  <h3><span class="no">5</span>Receptors and their messengers</h3>
+  <div class="tw"><table class="st">
     <tr><th>Receptor</th><th>G-protein</th><th>Inside the cell</th></tr>
-    <tr><td class="d">α₁</td><td>Gq</td><td>Phospholipase C → IP₃ + DAG → ↑ Ca²⁺ → smooth muscle contracts</td></tr>
-    <tr><td class="d">α₂</td><td>Gi</td><td>↓ cAMP → less noradrenaline released</td></tr>
-    <tr><td class="d">β₁, β₂, β₃</td><td>Gs</td><td>↑ cAMP → heart stimulated, smooth muscle relaxes</td></tr>
+    <tr><td>α₁</td><td>Gq</td><td>Phospholipase C → IP₃ + DAG → ↑ Ca²⁺ → smooth muscle contracts</td></tr>
+    <tr><td>α₂</td><td>Gi</td><td>↓ cAMP → less noradrenaline released</td></tr>
+    <tr><td>β₁, β₂, β₃</td><td>Gs</td><td>↑ cAMP → heart stimulated, smooth muscle relaxes</td></tr>
   </table></div>
-  <div class="box tip"><span class="e">💡</span><div><div class="t">Easy way to remember</div><p>"<b>Q</b>uick squeeze" for α₁ (Gq, contracts); "<b>S</b>timulate" for β (Gs); "<b>I</b>nhibit" for α₂ (Gi).</p></div></div>
 
-  <h3>Three ways a drug can act</h3>
-  <div class="two">
-    <div><b>Direct:</b> sits on the receptor itself. Adrenaline (α + β), noradrenaline (α + β₁), phenylephrine (α₁), dobutamine (β₁), salbutamol (β₂).</div>
-    <div><b>Indirect:</b> makes the nerve release more noradrenaline, or stops its reuptake. Amphetamine, tyramine, cocaine. Works less once the stores run out.</div>
-    <div><b>Mixed:</b> both. Ephedrine, pseudoephedrine, mephentermine.</div>
-    <div><b>Catecholamine or not?</b> Catecholamines are destroyed in the gut (no oral use), act briefly and barely enter the brain. Non-catecholamines work orally, last longer, and some enter the brain (ephedrine, amphetamine).</div>
-  </div>
+  <h3><span class="no">6</span>Three ways a drug can act</h3>
+  <dl class="defs">
+    <div><dt>Direct</dt><dd>Sits on the receptor itself. Adrenaline (α + β), noradrenaline (α + β₁), phenylephrine (α₁), dobutamine (β₁), salbutamol (β₂).</dd></div>
+    <div><dt>Indirect</dt><dd>Makes the nerve release more noradrenaline, or blocks its reuptake. Amphetamine, tyramine, cocaine. Works less once the stores run out.</dd></div>
+    <div><dt>Mixed</dt><dd>Both. Ephedrine, pseudoephedrine, mephentermine.</dd></div>
+    <div><dt>Catecholamine or not</dt><dd>Catecholamines are destroyed in the gut (no oral use), act briefly and barely enter the brain. Non-catecholamines work orally, last longer, and some enter the brain (ephedrine, amphetamine).</dd></div>
+  </dl>
 
-  <figure class="photo">
+  <figure>
     <img src="data:image/jpeg;base64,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" width="640" height="477" alt="Close photograph of a dilated pupil. The broad dark central opening leaves only a narrow visible ring of iris." loading="lazy">
-    <figcaption><b>Mydriasis (large pupil): the same picture can come from two opposite actions.</b>
-      <div class="two">
-        <div><b>Pull the iris outwards:</b> phenylephrine stimulates α₁ on the <i>radial</i> (dilator) muscle. Focusing for near vision is spared (no cycloplegia).</div>
-        <div><b>Remove the inward pull:</b> atropine-like drugs relax the <i>sphincter</i> muscle and also paralyse focusing (cycloplegia).</div>
-      </div>
-      <div class="credit">Photo: OpenStax, <i>Anatomy and Physiology 2e</i>, "Mydriasis"; credited in the source to Corey Theiss / Vulegenda (Wikimedia Commons). Cropped and resized. CC BY 4.0.</div>
-    </figcaption>
+    <figcaption><b>A large pupil (mydriasis) can come from two opposite actions.</b> Phenylephrine <i>pulls</i> the iris outwards by stimulating α₁ on the radial (dilator) muscle, and near focusing is spared. Atropine-like drugs <i>release</i> the inward pull by relaxing the sphincter, and also paralyse focusing (cycloplegia).
+      <span class="credit">Photo: OpenStax, <i>Anatomy and Physiology 2e</i>, "Mydriasis"; credited in the source to Corey Theiss / Vulegenda (Wikimedia Commons). Cropped and resized. CC BY 4.0.</span></figcaption>
   </figure>
 
-  <div class="box warn"><span class="e">⚠️</span><div><div class="t">Two rules that answer many questions</div><p><b>1. Selectivity is relative.</b> A "β₂-selective" drug in a big dose also hits β₁ (palpitations) and β₂ in skeletal muscle (tremor). <b>2. Reflexes can hide the direct effect.</b> When a drug raises BP, the baroreceptor reflex slows the heart, so a pure α₁ drug can <i>lower</i> the pulse.</p></div></div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="basics">Mark as done</button></div>
+  <div class="note warn"><span class="k">Two rules that answer many questions</span>
+    <p><b>Selectivity is relative.</b> A "β₂-selective" drug in a big dose also hits β₁ (palpitations) and β₂ in skeletal muscle (tremor).</p>
+    <p><b>Reflexes can hide the direct effect.</b> When a drug raises BP, the baroreceptor reflex slows the heart, so a pure α₁ drug can <i>lower</i> the pulse.</p>
+  </div>
+
+  <div class="next"><button type="button" data-go="answer"><small>Next</small>The 10-mark answer →</button></div>
 </section>
 
-<!-- ===================================================== 2. LAQ -->
-<section class="card s1" id="answer">
-  <div class="shead"><div class="ico">✍️</div><div><h2>The 10-mark answer</h2><div class="meta">Write it in this order · ~12 min</div></div></div>
-  <div class="question"><small>Long answer question</small>Classify sympathomimetic drugs. Describe the pharmacological actions, uses and adverse effects of adrenaline.</div>
-  <div class="split" aria-label="Suggested mark split">
-    <span>Definition <em>1</em></span><span>Classification <em>3</em></span><span>Receptors &amp; actions <em>2</em></span><span>Uses <em>2</em></span><span>Adverse effects &amp; CI <em>2</em></span>
+<!-- ======================================================= ANSWER -->
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+  <h2>The 10-mark answer</h2>
+  <div class="q-exam"><span class="k">Long answer question</span>
+    <p>Classify sympathomimetic drugs. Describe the pharmacological actions, uses and adverse effects of adrenaline.</p>
+    <ul class="marks" aria-label="Suggested mark split"><li>Definition <b>1</b></li><li>Classification <b>3</b></li><li>Receptors &amp; actions <b>2</b></li><li>Uses <b>2</b></li><li>Adverse effects &amp; CI <b>2</b></li></ul>
   </div>
-  <div class="oneline"><b>In one line:</b> sympathomimetics copy the "fight or flight" nerve messenger (noradrenaline / adrenaline): the heart beats faster, vessels tighten, airways open, pupils widen.</div>
 
-  <h3>Definition</h3>
+  <h3><span class="no">1</span>Definition</h3>
   <p>Drugs that produce effects similar to stimulation of the <b>sympathetic</b> (adrenergic) nervous system are called <b>sympathomimetics</b> or <b>adrenergic agonists</b>.</p>
 
-  <h3>Classification A: by mode of action</h3>
-  <div class="tbl"><table class="stack">
+  <h3><span class="no">2</span>Classification by mode of action</h3>
+  <div class="tw"><table class="st">
     <tr><th>Type</th><th>How it works</th><th>Drugs</th></tr>
-    <tr><td class="d">1. Direct-acting: catecholamines</td><td>Act on α/β receptors themselves</td><td>Adrenaline, noradrenaline, isoprenaline, dopamine, dobutamine</td></tr>
-    <tr><td class="d">2. Direct-acting: non-catecholamines</td><td>Act on receptors; oral, longer acting</td><td>Phenylephrine, salbutamol, terbutaline, salmeterol, formoterol, clonidine, xylometazoline</td></tr>
-    <tr><td class="d">3. Indirect-acting</td><td>Release stored noradrenaline or block its reuptake</td><td>Amphetamine, tyramine, cocaine (reuptake block), methylphenidate</td></tr>
-    <tr><td class="d">4. Mixed-acting</td><td>Both direct and indirect</td><td>Ephedrine, pseudoephedrine, mephentermine</td></tr>
+    <tr><td>Direct: catecholamines</td><td>Act on α/β receptors themselves</td><td>Adrenaline, noradrenaline, isoprenaline, dopamine, dobutamine</td></tr>
+    <tr><td>Direct: non-catecholamines</td><td>Act on receptors; oral, longer acting</td><td>Phenylephrine, salbutamol, terbutaline, salmeterol, formoterol, clonidine, xylometazoline</td></tr>
+    <tr><td>Indirect</td><td>Release stored noradrenaline or block its reuptake</td><td>Amphetamine, tyramine, cocaine (reuptake block), methylphenidate</td></tr>
+    <tr><td>Mixed</td><td>Both direct and indirect</td><td>Ephedrine, pseudoephedrine, mephentermine</td></tr>
   </table></div>
 
-  <h3>Classification B: by therapeutic use</h3>
-  <div class="tbl"><table class="stack">
+  <h3><span class="no">3</span>Classification by therapeutic use</h3>
+  <div class="tw"><table class="st">
     <tr><th>Use</th><th>Drugs</th></tr>
-    <tr><td class="d">1. Pressor agents (raise BP)</td><td>Noradrenaline, phenylephrine, ephedrine, mephentermine, dopamine</td></tr>
-    <tr><td class="d">2. Cardiac stimulants</td><td>Adrenaline, isoprenaline, dobutamine</td></tr>
-    <tr><td class="d">3. Bronchodilators (β₂)</td><td>Salbutamol, terbutaline, salmeterol, formoterol</td></tr>
-    <tr><td class="d">4. Nasal decongestants (α)</td><td>Xylometazoline, oxymetazoline, naphazoline, phenylephrine, pseudoephedrine</td></tr>
-    <tr><td class="d">5. CNS stimulants</td><td>Amphetamine, dexamphetamine, methylphenidate</td></tr>
-    <tr><td class="d">6. Uterine relaxants (tocolytics)</td><td>Ritodrine, isoxsuprine, terbutaline</td></tr>
-    <tr><td class="d">7. Central α₂ agonists (lower BP)</td><td>Clonidine, methyldopa (acts through its α₂-active metabolite)</td></tr>
+    <tr><td>Pressor agents (raise BP)</td><td>Noradrenaline, phenylephrine, ephedrine, mephentermine, dopamine</td></tr>
+    <tr><td>Cardiac stimulants</td><td>Adrenaline, isoprenaline, dobutamine</td></tr>
+    <tr><td>Bronchodilators (β₂)</td><td>Salbutamol, terbutaline, salmeterol, formoterol</td></tr>
+    <tr><td>Nasal decongestants (α)</td><td>Xylometazoline, oxymetazoline, naphazoline, phenylephrine, pseudoephedrine</td></tr>
+    <tr><td>CNS stimulants</td><td>Amphetamine, dexamphetamine, methylphenidate</td></tr>
+    <tr><td>Uterine relaxants (tocolytics)</td><td>Ritodrine, isoxsuprine, terbutaline</td></tr>
+    <tr><td>Central α₂ agonists (lower BP)</td><td>Clonidine, methyldopa (acts through its α₂-active metabolite)</td></tr>
   </table></div>
 
-  <h3>Receptors and what they do</h3>
-  <div class="tbl"><table class="stack">
-    <tr><th>Receptor</th><th>Main site</th><th>Effect of stimulation</th></tr>
-    <tr><td class="d">α₁</td><td>Blood vessels, radial muscle of iris, bladder neck</td><td>Vasoconstriction <span class="up">↑BP</span>, mydriasis, urinary retention</td></tr>
-    <tr><td class="d">α₂</td><td>Nerve endings, brainstem (CNS)</td><td>↓ noradrenaline release, ↓ sympathetic outflow <span class="down">↓BP</span></td></tr>
-    <tr><td class="d">β₁</td><td>Heart, kidney (JG cells)</td><td><span class="up">↑</span> heart rate, <span class="up">↑</span> force, <span class="up">↑</span> conduction; renin release</td></tr>
-    <tr><td class="d">β₂</td><td>Bronchi, skeletal-muscle vessels, uterus, liver, muscle</td><td>Bronchodilatation, vasodilatation, uterine relaxation, glycogenolysis; tremor, K⁺ shift into cells</td></tr>
-    <tr><td class="d">β₃</td><td>Fat, bladder</td><td>Lipolysis, detrusor relaxation</td></tr>
+  <h3><span class="no">4</span>Receptors and what they do</h3>
+  <div class="tw"><table class="st">
+    <tr><th>Receptor</th><th>Main site</th><th>Effect</th></tr>
+    <tr><td>α₁</td><td>Blood vessels, radial muscle of iris, bladder neck</td><td>Vasoconstriction <span class="up">↑BP</span>, mydriasis, urinary retention</td></tr>
+    <tr><td>α₂</td><td>Nerve endings, brainstem</td><td>↓ noradrenaline release, ↓ sympathetic outflow <span class="down">↓BP</span></td></tr>
+    <tr><td>β₁</td><td>Heart, kidney (JG cells)</td><td><span class="up">↑</span> rate, <span class="up">↑</span> force, <span class="up">↑</span> conduction; renin release</td></tr>
+    <tr><td>β₂</td><td>Bronchi, muscle vessels, uterus, liver, skeletal muscle</td><td>Bronchodilatation, vasodilatation, uterine relaxation, glycogenolysis; tremor, K⁺ into cells</td></tr>
+    <tr><td>β₃</td><td>Fat, bladder</td><td>Lipolysis, detrusor relaxation</td></tr>
   </table></div>
 
-  <h3>Actions of adrenaline (α + β)</h3>
-  <ol class="pts">
+  <h3><span class="no">5</span>Actions of adrenaline (α + β)</h3>
+  <ol>
     <li><b>Heart (β₁):</b> ↑ rate, ↑ force, ↑ cardiac output, ↑ O₂ demand; can cause arrhythmia.</li>
-    <li><b>Blood pressure:</b> moderate dose: systolic <span class="up">↑</span> (β₁), diastolic <span class="down">↓</span> (β₂ vasodilatation in muscle). High dose: both rise (α₁ vasoconstriction).</li>
+    <li><b>Blood pressure:</b> moderate dose: systolic <span class="up">↑</span> (β₁), diastolic <span class="down">↓</span> (β₂ vasodilatation in muscle). High dose: both rise (α₁).</li>
     <li><b>Vessels:</b> constricts skin and mucosal vessels (α₁); dilates skeletal-muscle vessels (β₂).</li>
     <li><b>Bronchi (β₂):</b> powerful bronchodilatation; also reduces mucosal swelling (α₁).</li>
     <li><b>Eye:</b> mydriasis (α₁ on radial muscle); lowers intra-ocular pressure.</li>
     <li><b>Metabolic:</b> hyperglycaemia (glycogenolysis), lipolysis, hypokalaemia (K⁺ into cells).</li>
     <li><b>Uterus:</b> relaxes during pregnancy (β₂).</li>
   </ol>
-  <div class="tbl"><table>
-    <tr><th>Drug (IV)</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th></tr>
-    <tr><td class="d">Adrenaline</td><td class="up">↑</td><td class="down">↓ / no change</td><td class="up">↑</td></tr>
-    <tr><td class="d">Noradrenaline</td><td class="up">↑↑</td><td class="up">↑↑</td><td class="down">↓ (reflex)</td></tr>
-    <tr><td class="d">Isoprenaline</td><td>↑ / no change</td><td class="down">↓↓</td><td class="up">↑↑</td></tr>
+  <div class="tw"><table>
+    <tr><th>IV drug</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th></tr>
+    <tr><td>Adrenaline</td><td class="up">↑</td><td class="down">↓ / same</td><td class="up">↑</td></tr>
+    <tr><td>Noradrenaline</td><td class="up">↑↑</td><td class="up">↑↑</td><td class="down">↓ reflex</td></tr>
+    <tr><td>Isoprenaline</td><td>↑ / same</td><td class="down">↓↓</td><td class="up">↑↑</td></tr>
   </table></div>
 
-  <h3>Therapeutic uses</h3>
-  <ol class="pts">
-    <li><b>Anaphylactic shock (drug of choice):</b> adrenaline <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if needed. Child: 0.01 mg/kg.</li>
-    <li><b>Cardiac arrest:</b> adrenaline <b>1 mg IV</b> (10 mL of 1:10,000) every 3–5 min during resuscitation.</li>
+  <h3><span class="no">6</span>Therapeutic uses</h3>
+  <ol>
+    <li><b>Anaphylactic shock (drug of choice):</b> adrenaline <mark><b>0.5 mg IM</b> (0.5 mL of 1:1000)</mark> in the outer thigh; repeat after 5 min if needed. Child: 0.01 mg/kg.</li>
+    <li><b>Cardiac arrest:</b> adrenaline <mark><b>1 mg IV</b> (10 mL of 1:10,000)</mark> every 3–5 min during resuscitation.</li>
     <li><b>With local anaesthetics</b> (1:200,000 – 1:100,000): prolongs action, reduces systemic toxicity and bleeding.</li>
-    <li><b>Local haemostatic:</b> epistaxis, tooth socket (topical adrenaline-soaked gauze).</li>
+    <li><b>Local haemostatic:</b> epistaxis, tooth socket (adrenaline-soaked gauze).</li>
     <li><b>Shock:</b> noradrenaline (septic shock), dobutamine / dopamine (cardiogenic shock).</li>
     <li><b>Bronchial asthma:</b> salbutamol / terbutaline inhaled for acute relief; salmeterol / formoterol with inhaled steroid for maintenance.</li>
     <li><b>Hypotension during spinal anaesthesia:</b> ephedrine, phenylephrine, mephentermine.</li>
@@ -465,8 +392,8 @@
     <li><b>Hypertension:</b> clonidine, methyldopa (methyldopa is safe in pregnancy).</li>
   </ol>
 
-  <h3>Adverse effects</h3>
-  <ol class="pts">
+  <h3><span class="no">7</span>Adverse effects</h3>
+  <ol>
     <li>Palpitation, tachycardia, <b>arrhythmias</b>, angina.</li>
     <li>Severe <b>hypertension</b> → cerebral haemorrhage (overdose / rapid IV).</li>
     <li>Anxiety, restlessness, headache, <b>tremor</b> (especially β₂ agonists).</li>
@@ -476,8 +403,8 @@
     <li>Dependence and abuse with amphetamines.</li>
   </ol>
 
-  <h3>Contraindications and interactions</h3>
-  <ol class="pts">
+  <h3><span class="no">8</span>Contraindications and interactions</h3>
+  <ol>
     <li>Hypertension, ischaemic heart disease, arrhythmias, hyperthyroidism.</li>
     <li>Angle-closure glaucoma (mydriatics).</li>
     <li>Adrenaline with local anaesthetic in <b>fingers, toes, penis, ear lobes</b> (end arteries): traditionally avoided.</li>
@@ -485,409 +412,340 @@
     <li><b>Non-selective β-blockers</b> + adrenaline → unopposed α → severe hypertension with reflex bradycardia.</li>
     <li><b>Halothane</b> sensitises the heart to catecholamines → arrhythmia.</li>
   </ol>
-  <div class="box warn"><span class="e">⚠️</span><div><div class="t">Exam trap</div><p>There is <b>no absolute contraindication</b> to adrenaline in true anaphylaxis, even in heart disease. Write this line; examiners look for it.</p></div></div>
-  <div class="box tip"><span class="e">💡</span><div><div class="t">Scoring tip</div><p>Draw both classification tables and the BP table. Tables score faster than paragraphs and show the examiner the structure at a glance. Start with the pathway diagram from "Basics" if you have time: it earns easy presentation marks.</p></div></div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="answer">Mark as done</button></div>
+
+  <div class="note warn"><span class="k">Exam trap</span><p>There is <b>no absolute contraindication</b> to adrenaline in true anaphylaxis, even in heart disease. Write this line; examiners look for it.</p></div>
+  <div class="note"><span class="k">Scoring tip</span><p>Draw both classification tables and the BP table: tables score faster than paragraphs. If time allows, open with the nerve-to-organ pathway as a small diagram.</p></div>
+
+  <hr>
+  <h2>Short notes</h2>
+  <p class="small">5 marks each. Five clear points = five marks.</p>
+
+  <div class="sn"><h3>Adrenaline in anaphylactic shock</h3>
+    <ol>
+      <li>Drug of choice, given first, before antihistamines and steroids.</li>
+      <li>Dose: <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if no response.</li>
+      <li>α₁ raises BP and reduces laryngeal oedema; β₁ supports the heart; β₂ opens bronchi and stops further mediator release.</li>
+      <li>IM is preferred to SC: faster, more reliable absorption.</li>
+      <li>Supportive: oxygen, IV fluids, then antihistamine and hydrocortisone.</li>
+    </ol></div>
+  <div class="sn"><h3>Dopamine</h3>
+    <ol>
+      <li>Catecholamine; precursor of noradrenaline. Given as IV infusion only.</li>
+      <li>Dose-dependent actions: D₁ (2–5) → β₁ (5–10) → α₁ (&gt;10 µg/kg/min). Draw the ladder.</li>
+      <li>Use: cardiogenic shock with low output (raises output while maintaining renal flow).</li>
+      <li>Adverse effects: nausea, tachycardia, arrhythmia, hypertension at high dose.</li>
+      <li>"Renal-dose" dopamine to protect the kidneys is no longer recommended.</li>
+    </ol></div>
+  <div class="sn"><h3>Selective β₂ agonists (salbutamol)</h3>
+    <ol>
+      <li>Salbutamol, terbutaline (short acting); salmeterol, formoterol (long acting).</li>
+      <li>Relax bronchial smooth muscle via β₂ → bronchodilatation.</li>
+      <li>Uses: acute asthma (100 µg/puff, 1–2 puffs), COPD, premature labour, hyperkalaemia (nebulised).</li>
+      <li>Adverse effects: tremor, palpitation, hypokalaemia, tolerance with overuse.</li>
+      <li>Selectivity is relative: large doses also stimulate β₁ in the heart.</li>
+    </ol></div>
+  <div class="sn"><h3>Adrenaline vs noradrenaline</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Adrenaline</th><th>Noradrenaline</th></tr>
+      <tr><td>Receptors</td><td>α + β₁ + β₂</td><td>α + β₁ (little β₂)</td></tr>
+      <tr><td>BP</td><td>Systolic ↑, diastolic ↓ / same</td><td>Both ↑↑</td></tr>
+      <tr><td>Pulse</td><td>↑ (β₁)</td><td>↓ (reflex)</td></tr>
+      <tr><td>Bronchi</td><td>Strong dilatation</td><td>Little effect</td></tr>
+      <tr><td>Blood sugar</td><td>Marked ↑</td><td>Slight ↑</td></tr>
+      <tr><td>Route</td><td>IM, SC, IV, local</td><td>IV infusion only</td></tr>
+      <tr><td>Main use</td><td>Anaphylaxis, cardiac arrest, with LA</td><td>Septic shock</td></tr>
+    </table></div></div>
+  <div class="sn"><h3>Nasal decongestants</h3>
+    <ol>
+      <li>α agonists. Topical: xylometazoline, oxymetazoline, naphazoline. Oral: pseudoephedrine, phenylephrine.</li>
+      <li>Constrict the swollen vessels of the nasal lining, so the nose opens.</li>
+      <li>Uses: common cold, allergic rhinitis, sinusitis, before nasal procedures.</li>
+      <li>Adverse effects: <b>rebound congestion</b> (rhinitis medicamentosa) beyond 3–5 days, burning, dryness; oral forms raise BP and cause insomnia.</li>
+      <li>Caution: infants (drops can cause drowsiness), hypertension, MAO inhibitors.</li>
+    </ol></div>
+
+  <div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
 </section>
 
-<!-- ===================================================== 3. Cases -->
-<section class="card s8" id="cases">
-  <div class="shead"><div class="ico">🩺</div><div><h2>Clinical cases</h2><div class="meta">Think like a doctor · try first, then tap to check</div></div></div>
+<!-- ======================================================= CASES -->
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+  <h2>Clinical cases</h2>
+  <p class="intro">Answer in your head first, then open the answer.</p>
 
-  <div class="case"><div class="ch"><span class="k">1</span><b>Penicillin injection, then collapse</b></div><div class="cb">
-    <p class="story">A 25-year-old gets a penicillin injection. Within minutes his lips swell, he wheezes, and his BP is 70/40 mmHg.</p>
-    <ol class="ask"><li>What is happening, and what is the first drug?</li><li>Give the dose and route.</li><li>His wheeze settles after a salbutamol puff. Is he safe now?</li></ol>
-    <details><summary>See answer</summary><div class="ans">
+  <article class="case"><h3><span class="no">Case 1</span> Collapse after a penicillin injection</h3>
+    <p>A 25-year-old gets a penicillin injection. Within minutes his lips swell, he wheezes, and his BP is 70/40 mmHg.</p>
+    <ol class="ask"><li>What is happening, and what is the first drug?</li><li>Dose and route?</li><li>His wheeze settles after a salbutamol puff. Is he safe now?</li></ol>
+    <details class="reveal"><summary>Show answer</summary><div class="ans">
       <p><b>1.</b> Anaphylactic shock. First drug: <b>adrenaline</b>, before antihistamines and steroids.</p>
       <p><b>2.</b> <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if needed.</p>
-      <p><b>3.</b> No. Salbutamol only opens the airways (β₂). It does not fix the leaky, dilated vessels and the low BP. Adrenaline treats all three: α₁ raises BP and reduces swelling, β₁ supports the heart, β₂ opens the airways.</p>
-    </div></details>
-  </div></div>
+      <p><b>3.</b> No. Salbutamol only opens the airways (β₂); it does not fix the leaky, dilated vessels or the low BP. Adrenaline treats all three: α₁ raises BP and reduces swelling, β₁ supports the heart, β₂ opens the airways.</p>
+    </div></details></article>
 
-  <div class="case"><div class="ch"><span class="k">2</span><b>BP goes up but the pulse goes down</b></div><div class="cb">
-    <p class="story">During spinal anaesthesia a patient's BP falls, and phenylephrine is given IV. BP rises, but the pulse drops from 88 to 60/min.</p>
+  <article class="case"><h3><span class="no">Case 2</span> BP goes up, pulse goes down</h3>
+    <p>During spinal anaesthesia a patient's BP falls, and IV phenylephrine is given. BP rises, but the pulse drops from 88 to 60/min.</p>
     <ol class="ask"><li>Does phenylephrine block β₁ receptors in the heart?</li><li>Why did the pulse fall?</li></ol>
-    <details><summary>See answer</summary><div class="ans">
+    <details class="reveal"><summary>Show answer</summary><div class="ans">
       <p><b>1.</b> No. Phenylephrine is an α₁ agonist; it has no direct effect on β₁.</p>
-      <p><b>2.</b> α₁ constricts arterioles, so BP rises. Stretch receptors in the arteries (baroreceptors) sense this and increase vagal activity, which slows the heart. This is <b>reflex bradycardia</b>; noradrenaline does the same.</p>
-    </div></details>
-  </div></div>
+      <p><b>2.</b> α₁ constricts arterioles and BP rises. Baroreceptors sense the stretch and increase vagal activity, which slows the heart: <b>reflex bradycardia</b>. Noradrenaline does the same.</p>
+    </div></details></article>
 
-  <div class="case"><div class="ch"><span class="k">3</span><b>Septic shock not responding to fluids</b></div><div class="cb">
-    <p class="story">A woman with a severe urinary infection has BP 80/45 mmHg despite IV fluids. Her hands are warm.</p>
+  <article class="case"><h3><span class="no">Case 3</span> Septic shock not responding to fluids</h3>
+    <p>A woman with a severe urinary infection has BP 80/45 mmHg despite IV fluids. Her hands are warm.</p>
     <ol class="ask"><li>Which drug restores vessel tone?</li><li>Two dangers to watch for?</li></ol>
-    <details><summary>See answer</summary><div class="ans">
+    <details class="reveal"><summary>Show answer</summary><div class="ans">
       <p><b>1.</b> <b>Noradrenaline</b> IV infusion with monitoring; it constricts vessels mainly through α₁.</p>
-      <p><b>2.</b> Too much constriction can starve the fingers, gut and kidneys of blood. If the drip leaks out of the vein, the tissue can die: infiltrate <b>phentolamine</b>. It is never given SC.</p>
-    </div></details>
-  </div></div>
+      <p><b>2.</b> Too much constriction can starve the fingers, gut and kidneys of blood. If the drip leaks out of the vein, tissue can die: infiltrate <b>phentolamine</b>. Never given SC.</p>
+    </div></details></article>
 
-  <div class="case"><div class="ch"><span class="k">4</span><b>Asthma: shaky hands from the inhaler</b></div><div class="cb">
-    <p class="story">A student with asthma uses his salbutamol inhaler 6–8 times a day. He has shaky hands and palpitations.</p>
+  <article class="case"><h3><span class="no">Case 4</span> Shaky hands from the inhaler</h3>
+    <p>A student with asthma uses his salbutamol inhaler 6–8 times a day. He has shaky hands and palpitations.</p>
     <ol class="ask"><li>Why the tremor if salbutamol is "β₂-selective"?</li><li>What is wrong with his treatment?</li></ol>
-    <details><summary>See answer</summary><div class="ans">
-      <p><b>1.</b> Skeletal muscle also has β₂ receptors, which cause the tremor. Selectivity is relative: frequent doses also reach β₁ in the heart, which causes palpitations. Hypokalaemia can occur too.</p>
-      <p><b>2.</b> Salbutamol only relieves spasm; it does not treat the airway inflammation. Needing it this often means poor control. He needs a <b>preventer (inhaled steroid)</b>, with a long-acting β₂ agonist if required.</p>
-    </div></details>
-  </div></div>
+    <details class="reveal"><summary>Show answer</summary><div class="ans">
+      <p><b>1.</b> Skeletal muscle also has β₂ receptors, which cause the tremor. Selectivity is relative: frequent doses also reach β₁ in the heart, which causes palpitations. Hypokalaemia can occur.</p>
+      <p><b>2.</b> Salbutamol only relieves spasm; it does not treat airway inflammation. Needing it this often means poor control. He needs a <b>preventer (inhaled steroid)</b>, with a long-acting β₂ agonist if required.</p>
+    </div></details></article>
 
-  <div class="case"><div class="ch"><span class="k">5</span><b>Cold tablet + antidepressant = headache</b></div><div class="cb">
-    <p class="story">A man on an MAO-inhibitor antidepressant takes a cold tablet containing pseudoephedrine. An hour later he has a pounding headache and BP of 210/120 mmHg.</p>
+  <article class="case"><h3><span class="no">Case 5</span> Cold tablet plus antidepressant</h3>
+    <p>A man on an MAO-inhibitor antidepressant takes a cold tablet containing pseudoephedrine. An hour later he has a pounding headache and BP of 210/120 mmHg.</p>
     <ol class="ask"><li>Explain the reaction.</li><li>Which food causes the same problem?</li></ol>
-    <details><summary>See answer</summary><div class="ans">
-      <p><b>1.</b> Pseudoephedrine is mixed-acting: it releases stored noradrenaline. The MAO inhibitor has let extra noradrenaline build up in the nerve endings, so a large surge is released, causing a <b>hypertensive crisis</b>.</p>
+    <details class="reveal"><summary>Show answer</summary><div class="ans">
+      <p><b>1.</b> Pseudoephedrine releases stored noradrenaline. The MAO inhibitor has let extra noradrenaline build up in the nerve endings, so a large surge is released: <b>hypertensive crisis</b>.</p>
       <p><b>2.</b> Tyramine-rich food such as aged cheese and wine (the "cheese reaction").</p>
-    </div></details>
-  </div></div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="cases">Mark as done</button></div>
+    </div></details></article>
+
+  <div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
 </section>
 
-<!-- ===================================================== 4. Short notes -->
-<section class="card s4" id="saq">
-  <div class="shead"><div class="ico">📝</div><div><h2>Short notes</h2><div class="meta">5 marks each · 5 points = 5 marks</div></div></div>
-  <div class="notes">
-    <div class="note"><h4><span class="k">a</span>Adrenaline in anaphylactic shock</h4>
-      <ol class="pts">
-        <li>Drug of choice, given first, before antihistamines and steroids.</li>
-        <li>Dose: <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if no response.</li>
-        <li>α₁: raises BP, reduces oedema of the larynx. β₁: supports the heart. β₂: opens bronchi and stops further mediator release.</li>
-        <li>IM is preferred to SC: faster, more reliable absorption.</li>
-        <li>Supportive: oxygen, IV fluids, then antihistamine and hydrocortisone.</li>
-      </ol></div>
-    <div class="note"><h4><span class="k">b</span>Dopamine</h4>
-      <ol class="pts">
-        <li>Catecholamine; precursor of noradrenaline. Given as IV infusion only.</li>
-        <li>Dose-dependent actions: D₁ (2–5) → β₁ (5–10) → α₁ (&gt;10 µg/kg/min). Draw the ladder.</li>
-        <li>Use: cardiogenic shock with low output (raises output while maintaining renal flow).</li>
-        <li>Adverse effects: nausea, tachycardia, arrhythmia, hypertension at high dose.</li>
-        <li>Note: "renal-dose" dopamine to protect the kidneys is no longer recommended.</li>
-      </ol></div>
-    <div class="note"><h4><span class="k">c</span>Selective β₂ agonists (salbutamol)</h4>
-      <ol class="pts">
-        <li>Examples: salbutamol, terbutaline (short acting); salmeterol, formoterol (long acting).</li>
-        <li>Action: relax bronchial smooth muscle via β₂ → bronchodilatation.</li>
-        <li>Uses: acute asthma (inhaler 100 µg/puff, 1–2 puffs), COPD, premature labour, hyperkalaemia (nebulised).</li>
-        <li>Adverse effects: tremor, palpitation, hypokalaemia, tolerance with overuse.</li>
-        <li>Selectivity is relative: large doses also stimulate β₁ on the heart.</li>
-      </ol></div>
-    <div class="note"><h4><span class="k">d</span>Adrenaline vs noradrenaline</h4>
-      <div class="tbl"><table class="stack">
-        <tr><th>Feature</th><th>Adrenaline</th><th>Noradrenaline</th></tr>
-        <tr><td class="d">Receptors</td><td>α + β₁ + β₂</td><td>α + β₁ (little β₂)</td></tr>
-        <tr><td class="d">Blood pressure</td><td>Systolic ↑, diastolic ↓ / same</td><td>Systolic ↑↑, diastolic ↑↑</td></tr>
-        <tr><td class="d">Pulse</td><td>↑ (β₁)</td><td>↓ (reflex bradycardia)</td></tr>
-        <tr><td class="d">Bronchi</td><td>Strong dilatation</td><td>Little effect</td></tr>
-        <tr><td class="d">Blood sugar</td><td>Marked ↑</td><td>Slight ↑</td></tr>
-        <tr><td class="d">Route</td><td>IM, SC, IV, local</td><td>IV infusion only (never SC)</td></tr>
-        <tr><td class="d">Main use</td><td>Anaphylaxis, cardiac arrest, with LA</td><td>Septic shock</td></tr>
-      </table></div></div>
-    <div class="note"><h4><span class="k">e</span>Nasal decongestants</h4>
-      <ol class="pts">
-        <li>α agonists: <b>topical</b> xylometazoline, oxymetazoline, naphazoline; <b>oral</b> pseudoephedrine, phenylephrine.</li>
-        <li>Action: constrict the swollen blood vessels of the nasal lining → the nose opens.</li>
-        <li>Uses: common cold, allergic rhinitis, sinusitis, before nasal procedures.</li>
-        <li>Adverse effects: <b>rebound congestion</b> (rhinitis medicamentosa) with use beyond 3–5 days, burning, dryness; oral forms raise BP and cause insomnia.</li>
-        <li>Caution: infants (topical drops can cause drowsiness), hypertension, MAO inhibitors.</li>
-      </ol></div>
-  </div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="saq">Mark as done</button></div>
-</section>
+<!-- ======================================================= REVISE -->
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+  <h2>Last-minute revision</h2>
+  <p class="intro">The night before the exam, read only this tab.</p>
 
-<!-- ===================================================== 5. Mnemonics -->
-<section class="card s2" id="memory">
-  <div class="shead"><div class="ico">🧠</div><div><h2>Mnemonics</h2><div class="meta">Tricks so it sticks · 3 min</div></div></div>
-  <div class="memos">
-    <div class="memo"><div class="t">Receptors</div><div class="hook">"1 heart, 2 lungs"</div><p>β<b>1</b> acts on the heart (you have 1 heart), β<b>2</b> on the lungs (you have 2 lungs). <b>α1 Constricts, α2 Calms</b> (reduces outflow).</p></div>
-    <div class="memo"><div class="t">Name endings</div><div class="hook">-terol = lungs, -zoline = nose</div><p><b>-terol / -taline / -butamol</b>: β₂ bronchodilators (salbutamol, salmeterol, formoterol, terbutaline). <b>-zoline</b>: nasal α agonists (xylometazoline, oxymetazoline, naphazoline).</p></div>
-    <div class="memo wide"><div class="t">Dopamine dose ladder</div><div class="hook">"Dose goes up, letters go down: D → B → A"</div><p>Low dose = Dopamine receptors (kidney), medium = Beta₁ (heart), high = Alpha₁ (vessels).</p>
-      <div class="ladder" aria-label="Dopamine dose ladder">
-        <div class="rung"><span class="dose">2–5 µg/kg/min</span><span class="lvl r1">D₁: renal &amp; mesenteric vasodilatation</span></div>
-        <div class="rung"><span class="dose">5–10</span><span class="lvl r2">β₁: ↑ force, ↑ output</span></div>
-        <div class="rung"><span class="dose">&gt; 10</span><span class="lvl r3">α₁: vasoconstriction, ↑ BP</span></div>
-      </div>
-    </div>
-    <div class="memo"><div class="t">Synthesis order</div><div class="hook">"Tiny Dogs Don't Need Adrenaline"</div><p><b>T</b>yrosine → <b>D</b>OPA → <b>D</b>opamine → <b>N</b>oradrenaline → <b>A</b>drenaline.</p></div>
-    <div class="memo"><div class="t">G-proteins</div><div class="hook">"QISS": α₁ Q, α₂ I, β S S</div><p>α₁ = Gq (squeeze), α₂ = Gi (inhibit), β₁ / β₂ = Gs (stimulate cAMP).</p></div>
-    <div class="memo"><div class="t">Why catecholamines fail orally</div><div class="hook">"MAO and COMT eat them in the gut"</div><p>Destroyed in the gut wall and liver, so they are given by injection or inhalation; they are short acting and enter the brain poorly.</p></div>
-    <div class="memo"><div class="t">Dale's vasomotor reversal</div><div class="hook">"Block α, adrenaline drops BP"</div><p>After an α-blocker, only adrenaline's β₂ vasodilatation remains, so BP falls instead of rising.</p></div>
-  </div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="memory">Mark as done</button></div>
-</section>
-
-<!-- ===================================================== 6. One-page revision -->
-<section class="card s3" id="sheet">
-  <div class="shead"><div class="ico">📄</div><div><h2>One-page revision sheet</h2><div class="meta">The night before the exam: read only this</div></div></div>
-  <div class="rowbtns"><button class="btn" type="button" id="printsheet">🖨️ Print just this sheet</button></div>
   <h3>Numbers to remember</h3>
   <div class="nums">
-    <div><b>0.5 mg IM</b><span>adrenaline in anaphylaxis (1:1000, outer thigh)</span></div>
-    <div><b>1 mg IV</b><span>adrenaline in cardiac arrest (1:10,000), every 3–5 min</span></div>
-    <div><b>1:200,000</b><span>adrenaline with local anaesthetic</span></div>
-    <div><b>2–5 · 5–10 · &gt;10</b><span>dopamine µg/kg/min → D₁ · β₁ · α₁</span></div>
-    <div><b>100 µg/puff</b><span>salbutamol inhaler, 1–2 puffs</span></div>
-    <div><b>3–5 days</b><span>maximum for nasal decongestant drops</span></div>
+    <div><b>0.5 mg IM</b><span>Adrenaline in anaphylaxis (1:1000, outer thigh)</span></div>
+    <div><b>1 mg IV</b><span>Adrenaline in cardiac arrest (1:10,000), every 3–5 min</span></div>
+    <div><b>1:200,000</b><span>Adrenaline with local anaesthetic</span></div>
+    <div><b>2–5 · 5–10 · &gt;10</b><span>Dopamine µg/kg/min → D₁ · β₁ · α₁</span></div>
+    <div><b>100 µg</b><span>Salbutamol per puff, 1–2 puffs</span></div>
+    <div><b>3–5 days</b><span>Maximum for nasal decongestant drops</span></div>
   </div>
-  <h3>Drug table</h3>
-  <div class="tbl"><table class="stack">
+
+  <h3>Every drug in one table</h3>
+  <div class="tw"><table class="st">
     <tr><th>Drug</th><th>Receptor</th><th>Key use</th><th>Watch out</th></tr>
-    <tr><td class="d">Adrenaline</td><td>α + β</td><td>Anaphylaxis (0.5 mg IM), cardiac arrest, with LA</td><td>Arrhythmia, ↑BP</td></tr>
-    <tr><td class="d">Noradrenaline</td><td>α₁, β₁</td><td>Septic shock (IV infusion)</td><td>Extravasation necrosis → phentolamine</td></tr>
-    <tr><td class="d">Isoprenaline</td><td>β₁ + β₂</td><td>Heart block, bradycardia (rare now)</td><td>Tachycardia, ↓ diastolic BP</td></tr>
-    <tr><td class="d">Dopamine</td><td>D₁ → β₁ → α₁</td><td>Cardiogenic shock</td><td>Dose-dependent effects</td></tr>
-    <tr><td class="d">Dobutamine</td><td>β₁</td><td>Cardiogenic shock, acute heart failure</td><td>Tachyarrhythmia, worsens ischaemia</td></tr>
-    <tr><td class="d">Phenylephrine</td><td>α₁</td><td>Spinal hypotension, mydriatic, decongestant</td><td>Reflex bradycardia</td></tr>
-    <tr><td class="d">Ephedrine</td><td>Mixed</td><td>Spinal hypotension</td><td>Tachyphylaxis, insomnia</td></tr>
-    <tr><td class="d">Salbutamol</td><td>β₂</td><td>Acute asthma (inhaled)</td><td>Tremor, hypokalaemia, tachycardia</td></tr>
-    <tr><td class="d">Salmeterol</td><td>β₂ (long acting)</td><td>Maintenance asthma + inhaled steroid</td><td>Not for acute attack</td></tr>
-    <tr><td class="d">Xylometazoline</td><td>α</td><td>Nasal congestion</td><td>Rebound congestion</td></tr>
-    <tr><td class="d">Clonidine</td><td>α₂ (central)</td><td>Hypertension</td><td>Rebound ↑BP if stopped suddenly</td></tr>
-    <tr><td class="d">Ritodrine / isoxsuprine</td><td>β₂</td><td>Premature labour</td><td>Tachycardia, hypotension</td></tr>
-    <tr><td class="d">Amphetamine / methylphenidate</td><td>Indirect</td><td>ADHD, narcolepsy</td><td>Abuse, insomnia, ↓ appetite</td></tr>
+    <tr><td>Adrenaline</td><td>α + β</td><td>Anaphylaxis, cardiac arrest, with LA</td><td>Arrhythmia, ↑BP</td></tr>
+    <tr><td>Noradrenaline</td><td>α₁, β₁</td><td>Septic shock (IV infusion)</td><td>Extravasation necrosis → phentolamine</td></tr>
+    <tr><td>Isoprenaline</td><td>β₁ + β₂</td><td>Heart block, bradycardia (rare now)</td><td>Tachycardia, ↓ diastolic BP</td></tr>
+    <tr><td>Dopamine</td><td>D₁ → β₁ → α₁</td><td>Cardiogenic shock</td><td>Dose-dependent effects</td></tr>
+    <tr><td>Dobutamine</td><td>β₁</td><td>Cardiogenic shock, acute heart failure</td><td>Tachyarrhythmia, worsens ischaemia</td></tr>
+    <tr><td>Phenylephrine</td><td>α₁</td><td>Spinal hypotension, mydriatic, decongestant</td><td>Reflex bradycardia</td></tr>
+    <tr><td>Ephedrine</td><td>Mixed</td><td>Spinal hypotension</td><td>Tachyphylaxis, insomnia</td></tr>
+    <tr><td>Salbutamol</td><td>β₂</td><td>Acute asthma (inhaled)</td><td>Tremor, hypokalaemia, tachycardia</td></tr>
+    <tr><td>Salmeterol</td><td>β₂, long acting</td><td>Maintenance asthma + inhaled steroid</td><td>Not for an acute attack</td></tr>
+    <tr><td>Xylometazoline</td><td>α</td><td>Nasal congestion</td><td>Rebound congestion</td></tr>
+    <tr><td>Clonidine</td><td>α₂, central</td><td>Hypertension</td><td>Rebound ↑BP if stopped suddenly</td></tr>
+    <tr><td>Ritodrine, isoxsuprine</td><td>β₂</td><td>Premature labour</td><td>Tachycardia, hypotension</td></tr>
+    <tr><td>Amphetamine, methylphenidate</td><td>Indirect</td><td>ADHD, narcolepsy</td><td>Abuse, insomnia, ↓ appetite</td></tr>
   </table></div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="sheet">Mark as done</button></div>
+
+  <h3>Memory hooks</h3>
+  <div class="mn"><span class="k">Receptors</span><p class="hook">"One heart, two lungs."</p><p>β<b>1</b> → heart (you have 1 heart), β<b>2</b> → lungs (you have 2). α1 Constricts, α2 Calms.</p></div>
+  <div class="mn"><span class="k">Dopamine dose</span><p class="hook">"Dose goes up, letters go down: D, B, A."</p>
+    <div class="ladder" aria-label="Dopamine dose ladder">
+      <div><span class="d">2–5 µg/kg/min</span><span class="bar">D₁: renal &amp; mesenteric dilatation</span></div>
+      <div><span class="d">5–10</span><span class="bar">β₁: ↑ force, ↑ output</span></div>
+      <div><span class="d">&gt;10</span><span class="bar">α₁: vasoconstriction, ↑ BP</span></div>
+    </div></div>
+  <div class="mn"><span class="k">Synthesis order</span><p class="hook">"Tiny Dogs Don't Need Adrenaline."</p><p>Tyrosine → DOPA → Dopamine → Noradrenaline → Adrenaline.</p></div>
+  <div class="mn"><span class="k">G-proteins</span><p class="hook">"QISS."</p><p>α₁ Gq (squeeze), α₂ Gi (inhibit), β₁ / β₂ Gs (stimulate cAMP).</p></div>
+  <div class="mn"><span class="k">Name endings</span><p class="hook">"-terol for the lungs, -zoline for the nose."</p><p>Salbutamol, salmeterol, formoterol, terbutaline are β₂; xylometazoline, oxymetazoline, naphazoline are nasal α agonists.</p></div>
+  <div class="mn"><span class="k">No oral catecholamines</span><p class="hook">"MAO and COMT eat them in the gut."</p><p>Destroyed in the gut wall and liver, so they are injected or inhaled.</p></div>
+  <div class="mn"><span class="k">Dale's vasomotor reversal</span><p class="hook">"Block α, and adrenaline drops the BP."</p><p>After an α-blocker only β₂ vasodilatation remains, so BP falls instead of rising.</p></div>
+
+  <div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
 </section>
 
-<!-- ===================================================== 7. MCQs -->
-<section class="card s5" id="mcq">
-  <div class="shead"><div class="ico">✅</div><div><h2>MCQ quiz</h2><div class="meta">15 questions · one at a time · instant answer</div></div></div>
+<!-- ======================================================= PRACTICE -->
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+  <h2>MCQs</h2>
   <div class="quiz" id="quiz">
-    <div class="qtop"><span id="qcount">Question 1 of 15</span><span class="sc" id="qscore">Score 0</span></div>
-    <div class="qtrack"><i id="qfill"></i></div>
+    <div class="qhead"><span id="qcount">Question 1 of 15</span><span id="qscore">0 correct</span></div>
+    <div class="qbar"><i id="qfill"></i></div>
     <div id="qstage"></div>
-    <div class="qnav"><button class="btn" type="button" id="qprev">← Back</button><button class="btn solid" type="button" id="qnext">Skip →</button></div>
+    <div class="qnav" id="qnav"><button class="btn" type="button" id="qprev">Back</button><button class="btn pri" type="button" id="qnext">Skip</button></div>
     <div class="result" id="qresult" hidden></div>
     <div class="review" id="qreview" hidden></div>
   </div>
   <ol class="printlist" id="printlist"></ol>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="mcq">Mark as done</button></div>
-</section>
 
-<!-- ===================================================== 8. Viva -->
-<section class="card s6" id="viva">
-  <div class="shead"><div class="ico">🎤</div><div><h2>Viva questions</h2><div class="meta">Say the answer aloud, then tap to check</div></div></div>
-  <div class="vivatop"><span class="sub">17 questions examiners love to ask</span><button class="btn" type="button" id="vivaall">Open all</button></div>
+  <hr>
+  <div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" type="button" id="vivaToggle">Show all answers</button></div>
+  <p class="small">Say the answer aloud before you open it.</p>
   <div id="vivalist">
-  <details class="viva"><summary><span class="n">Q1</span>Why is adrenaline given IM and not SC in anaphylaxis?</summary><div class="a">IM absorption from the thigh is faster and more reliable. Under the skin, adrenaline constricts the local vessels and delays its own absorption.</div></details>
-  <details class="viva"><summary><span class="n">Q2</span>Why is adrenaline added to lignocaine?</summary><div class="a">Vasoconstriction keeps the anaesthetic at the site: longer action, less systemic toxicity, less bleeding.</div></details>
-  <details class="viva"><summary><span class="n">Q3</span>Where should lignocaine with adrenaline be avoided?</summary><div class="a">Fingers, toes, penis and ear lobes: areas supplied by end arteries (traditional teaching, because of the risk of ischaemia).</div></details>
-  <details class="viva"><summary><span class="n">Q4</span>How do adrenaline and noradrenaline differ in their effect on BP and pulse?</summary><div class="a">Adrenaline: systolic ↑, diastolic ↓ or unchanged, pulse ↑. Noradrenaline: both systolic and diastolic ↑, pulse ↓ by baroreceptor reflex.</div></details>
-  <details class="viva"><summary><span class="n">Q5</span>What is Dale's vasomotor reversal?</summary><div class="a">After an α-blocker, adrenaline lowers BP instead of raising it, because only its β₂ vasodilator action remains.</div></details>
-  <details class="viva"><summary><span class="n">Q6</span>What is tachyphylaxis? Give an example.</summary><div class="a">Rapid loss of response on repeated doses. Ephedrine: repeated doses exhaust the stored noradrenaline it releases.</div></details>
-  <details class="viva"><summary><span class="n">Q7</span>Why does phenylephrine slow the pulse?</summary><div class="a">It raises BP through α₁ vasoconstriction; the baroreceptor reflex increases vagal tone and slows the heart.</div></details>
-  <details class="viva"><summary><span class="n">Q8</span>Why do β₂ agonists cause hypokalaemia?</summary><div class="a">They push K⁺ into cells (Na⁺/K⁺-ATPase). This is why nebulised salbutamol is used to treat hyperkalaemia.</div></details>
-  <details class="viva"><summary><span class="n">Q9</span>Why is salmeterol not used for an acute asthma attack?</summary><div class="a">Its onset is slow; it is a long-acting maintenance drug, given with an inhaled steroid. Use salbutamol for acute relief.</div></details>
-  <details class="viva"><summary><span class="n">Q10</span>What is the "cheese reaction"?</summary><div class="a">A hypertensive crisis when a patient on an MAO inhibitor eats tyramine-rich food (cheese, wine). Tyramine releases large amounts of noradrenaline that is not broken down.</div></details>
-  <details class="viva"><summary><span class="n">Q11</span>Which drug is used for septic shock, and which for cardiogenic shock?</summary><div class="a">Septic shock: noradrenaline. Cardiogenic shock: dobutamine (or dopamine).</div></details>
-  <details class="viva"><summary><span class="n">Q12</span>Antidote for noradrenaline extravasation?</summary><div class="a">Local infiltration of phentolamine (an α-blocker).</div></details>
-  <details class="viva"><summary><span class="n">Q13</span>Why does a β₂-selective drug still cause tremor?</summary><div class="a">Selectivity means preference, not exclusive action on the airway. Skeletal muscle has β₂ receptors too, and stimulating them causes tremor.</div></details>
-  <details class="viva"><summary><span class="n">Q14</span>Why is relief of wheeze not proof that anaphylaxis is over?</summary><div class="a">Open airways do not mean the circulation has recovered. A bronchodilator does not correct leaky vessels and shock; adrenaline is still needed.</div></details>
-  <details class="viva"><summary><span class="n">Q15</span>Name the rate-limiting enzyme in catecholamine synthesis.</summary><div class="a">Tyrosine hydroxylase (tyrosine → DOPA).</div></details>
-  <details class="viva"><summary><span class="n">Q16</span>What is VMA and when is it measured?</summary><div class="a">Vanillylmandelic acid, the urinary end product of adrenaline and noradrenaline breakdown. It is raised in phaeochromocytoma.</div></details>
-  <details class="viva"><summary><span class="n">Q17</span>Why is noradrenaline never given subcutaneously?</summary><div class="a">Intense local vasoconstriction gives poor absorption and can cause tissue necrosis. It is given only as a monitored IV infusion.</div></details>
+  <details class="viva"><summary><span class="n">1</span>Why is adrenaline given IM and not SC in anaphylaxis?</summary><div class="a">IM absorption from the thigh is faster and more reliable. Under the skin, adrenaline constricts the local vessels and delays its own absorption.</div></details>
+  <details class="viva"><summary><span class="n">2</span>Why is adrenaline added to lignocaine?</summary><div class="a">Vasoconstriction keeps the anaesthetic at the site: longer action, less systemic toxicity, less bleeding.</div></details>
+  <details class="viva"><summary><span class="n">3</span>Where should lignocaine with adrenaline be avoided?</summary><div class="a">Fingers, toes, penis and ear lobes: areas supplied by end arteries (traditional teaching, because of the risk of ischaemia).</div></details>
+  <details class="viva"><summary><span class="n">4</span>How do adrenaline and noradrenaline differ in their effect on BP and pulse?</summary><div class="a">Adrenaline: systolic ↑, diastolic ↓ or unchanged, pulse ↑. Noradrenaline: both systolic and diastolic ↑, pulse ↓ by baroreceptor reflex.</div></details>
+  <details class="viva"><summary><span class="n">5</span>What is Dale's vasomotor reversal?</summary><div class="a">After an α-blocker, adrenaline lowers BP instead of raising it, because only its β₂ vasodilator action remains.</div></details>
+  <details class="viva"><summary><span class="n">6</span>What is tachyphylaxis? Give an example.</summary><div class="a">Rapid loss of response on repeated doses. Ephedrine: repeated doses exhaust the stored noradrenaline it releases.</div></details>
+  <details class="viva"><summary><span class="n">7</span>Why does phenylephrine slow the pulse?</summary><div class="a">It raises BP through α₁ vasoconstriction; the baroreceptor reflex increases vagal tone and slows the heart.</div></details>
+  <details class="viva"><summary><span class="n">8</span>Why do β₂ agonists cause hypokalaemia?</summary><div class="a">They push K⁺ into cells (Na⁺/K⁺-ATPase). This is why nebulised salbutamol is used to treat hyperkalaemia.</div></details>
+  <details class="viva"><summary><span class="n">9</span>Why is salmeterol not used for an acute asthma attack?</summary><div class="a">Its onset is slow; it is a long-acting maintenance drug, given with an inhaled steroid. Use salbutamol for acute relief.</div></details>
+  <details class="viva"><summary><span class="n">10</span>What is the "cheese reaction"?</summary><div class="a">A hypertensive crisis when a patient on an MAO inhibitor eats tyramine-rich food (cheese, wine). Tyramine releases large amounts of noradrenaline that is not broken down.</div></details>
+  <details class="viva"><summary><span class="n">11</span>Which drug is used for septic shock, and which for cardiogenic shock?</summary><div class="a">Septic shock: noradrenaline. Cardiogenic shock: dobutamine (or dopamine).</div></details>
+  <details class="viva"><summary><span class="n">12</span>Antidote for noradrenaline extravasation?</summary><div class="a">Local infiltration of phentolamine (an α-blocker).</div></details>
+  <details class="viva"><summary><span class="n">13</span>Why does a β₂-selective drug still cause tremor?</summary><div class="a">Selectivity means preference, not exclusive action on the airway. Skeletal muscle has β₂ receptors too, and stimulating them causes tremor.</div></details>
+  <details class="viva"><summary><span class="n">14</span>Why is relief of wheeze not proof that anaphylaxis is over?</summary><div class="a">Open airways do not mean the circulation has recovered. A bronchodilator does not correct leaky vessels and shock; adrenaline is still needed.</div></details>
+  <details class="viva"><summary><span class="n">15</span>Name the rate-limiting enzyme in catecholamine synthesis.</summary><div class="a">Tyrosine hydroxylase (tyrosine → DOPA).</div></details>
+  <details class="viva"><summary><span class="n">16</span>What is VMA and when is it measured?</summary><div class="a">Vanillylmandelic acid, the urinary end product of adrenaline and noradrenaline breakdown. It is raised in phaeochromocytoma.</div></details>
+  <details class="viva"><summary><span class="n">17</span>Why is noradrenaline never given subcutaneously?</summary><div class="a">Intense local vasoconstriction gives poor absorption and can cause tissue necrosis. It is given only as a monitored IV infusion.</div></details>
   </div>
-  <div class="sfoot"><button class="donebtn" type="button" data-sec="viva">Mark as done</button></div>
 </section>
 
 </main>
 
-<footer>Sample exam-format page · © accela</footer>
+<footer><div class="col">accela · Modern Pharmacology · 26A Sympathomimetics</div></footer>
 
 <script>
 (function () {
   "use strict";
-  var KEY = "accela-26a-exam", mem = {};
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
-  function save(o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- theme ---------- */
-  var root = document.documentElement, themeBtn = document.getElementById("theme");
-  function isDark() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t === "dark";
-    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* stacked-table labels */
+  $$("table.st").forEach(function (tb) {
+    var rows = tb.rows, h = Array.prototype.map.call(rows[0].cells, function (c) { return c.textContent; });
+    for (var r = 1; r < rows.length; r++) for (var c = 0; c < rows[r].cells.length; c++) rows[r].cells[c].setAttribute("data-h", h[c]);
+  });
+
+  /* tabs */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = "learn";
+    tabs.forEach(function (b) { var on = b.getAttribute("aria-controls") === "panel-" + id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    if (location.hash !== "#" + id && history.replaceState) history.replaceState(null, "", "#" + id);
   }
-  function paintTheme() { themeBtn.textContent = isDark() ? "☀️" : "🌙"; }
-  var st0 = load(); if (st0.theme) root.setAttribute("data-theme", st0.theme);
-  paintTheme();
-  themeBtn.addEventListener("click", function () {
-    var next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next);
-    var s = load(); s.theme = next; save(s); paintTheme();
-  });
-
-  /* ---------- stacked tables on phones ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll("table.stack"), function (t) {
-    var rows = t.querySelectorAll("tr"); if (!rows.length) return;
-    var heads = Array.prototype.map.call(rows[0].querySelectorAll("th"), function (h) { return h.textContent; });
-    for (var r = 1; r < rows.length; r++) {
-      Array.prototype.forEach.call(rows[r].children, function (td, i) { td.setAttribute("data-label", heads[i] || ""); });
-    }
-  });
-
-  /* ---------- progress / mark as done ---------- */
-  var SECS = ["basics", "answer", "cases", "saq", "memory", "sheet", "mcq", "viva"];
-  var chips = {};
-  Array.prototype.forEach.call(document.querySelectorAll("#chips a"), function (a) { chips[a.getAttribute("href").slice(1)] = a; });
-  function paintDone() {
-    var d = load().done || {}, n = 0;
-    SECS.forEach(function (id) {
-      var on = !!d[id]; if (on) n++;
-      var b = document.querySelector('.donebtn[data-sec="' + id + '"]');
-      if (b) { b.classList.toggle("is", on); b.textContent = on ? "✓ Done" : "Mark as done"; }
-      if (chips[id]) chips[id].classList.toggle("ticked", on);
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { show(tabId(b)); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true);
     });
-    document.getElementById("progtxt").textContent = (n === SECS.length ? "🎉 " : "") + n + " / " + SECS.length + " done";
-    document.getElementById("progfill").style.width = (n / SECS.length * 100) + "%";
-  }
-  function setDone(id, on) { var s = load(); s.done = s.done || {}; s.done[id] = on; save(s); paintDone(); }
-  Array.prototype.forEach.call(document.querySelectorAll(".donebtn"), function (b) {
-    b.addEventListener("click", function () { var id = b.getAttribute("data-sec"); setDone(id, !((load().done || {})[id])); });
   });
-  paintDone();
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-go")); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  show((location.hash || "#learn").slice(1));
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
-  /* ---------- reading bar + active chip ---------- */
-  var readbar = document.getElementById("readbar"), chipRow = document.getElementById("chips");
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    readbar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
-  }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        Object.keys(chips).forEach(function (k) { chips[k].classList.toggle("on", k === e.target.id); });
-        var c = chips[e.target.id];
-        if (c && chipRow.scrollTo) chipRow.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" });
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    SECS.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-  }
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* ---------- print just the sheet ---------- */
-  document.getElementById("printsheet").addEventListener("click", function () {
-    document.body.classList.add("only-sheet");
-    try { window.print(); } catch (e) {}
-    setTimeout(function () { document.body.classList.remove("only-sheet"); }, 600);
+  /* viva */
+  var vt = $("#vivaToggle");
+  vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
   });
 
-  /* ---------- open answers when printing ---------- */
-  var wasOpen = [];
-  window.addEventListener("beforeprint", function () {
-    wasOpen = [];
-    Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { if (!d.open) { wasOpen.push(d); d.open = true; } });
-  });
-  window.addEventListener("afterprint", function () { wasOpen.forEach(function (d) { d.open = false; }); wasOpen = []; });
-
-  /* ---------- viva open all ---------- */
-  var vivaBtn = document.getElementById("vivaall");
-  vivaBtn.addEventListener("click", function () {
-    var ds = document.querySelectorAll("#vivalist details"), open = vivaBtn.textContent === "Open all";
-    Array.prototype.forEach.call(ds, function (d) { d.open = open; });
-    vivaBtn.textContent = open ? "Close all" : "Open all";
-  });
-
-  /* ---------- MCQ quiz ---------- */
+  /* quiz */
   var Q = [
-    ["Drug of choice in anaphylactic shock:", ["Noradrenaline", "Adrenaline", "Dopamine", "Hydrocortisone"], 1,
-     "Adrenaline 0.5 mg IM. Steroids act too slowly to be the first drug."],
-    ["A selective β₂ agonist is:", ["Isoprenaline", "Dobutamine", "Salbutamol", "Phenylephrine"], 2,
-     "Isoprenaline is β₁ + β₂, dobutamine β₁, phenylephrine α₁."],
-    ["Mydriasis WITHOUT cycloplegia is produced by:", ["Atropine", "Phenylephrine", "Tropicamide", "Pilocarpine"], 1,
-     "Phenylephrine contracts the radial muscle (α₁) and spares accommodation. Atropine and tropicamide paralyse the ciliary muscle; pilocarpine constricts the pupil."],
-    ["Dale's vasomotor reversal is seen when adrenaline is given after:", ["A β-blocker", "An α-blocker", "Atropine", "A ganglion blocker"], 1,
-     "With α blocked, only β₂ vasodilatation remains, so BP falls."],
-    ["At 2–5 µg/kg/min, dopamine acts mainly on:", ["α₁ receptors", "β₁ receptors", "D₁ receptors", "β₂ receptors"], 2,
-     "D → B → A as the dose rises."],
-    ["Tachyphylaxis is characteristic of:", ["Adrenaline", "Ephedrine", "Salbutamol", "Phenylephrine"], 1,
-     "Ephedrine acts partly by releasing stored noradrenaline, which runs out with repeated doses."],
-    ["Catecholamines are ineffective orally because they are:", ["Insoluble in water", "Destroyed by MAO and COMT in the gut wall and liver", "Highly protein bound", "Excreted unchanged"], 1,
-     "\"MAO and COMT eat them in the gut.\""],
-    ["Rebound nasal congestion follows prolonged use of:", ["Xylometazoline", "Cetirizine", "Budesonide", "Montelukast"], 0,
-     "-zoline = nasal α agonist. Use for a short course only."],
-    ["A centrally acting α₂ agonist used in hypertension:", ["Prazosin", "Clonidine", "Phentolamine", "Isoprenaline"], 1,
-     "Clonidine reduces sympathetic outflow from the brainstem. Prazosin and phentolamine are α-blockers."],
-    ["Hypertensive crisis after eating cheese occurs in a patient taking:", ["A β-blocker", "An MAO inhibitor", "An ACE inhibitor", "A statin"], 1,
-     "Tyramine is not broken down and releases large amounts of noradrenaline."],
-    ["After IV phenylephrine, BP rises but the pulse slows. The slow pulse is due to:", ["Direct β₁ blockade", "Baroreceptor (vagal) reflex", "Hypokalaemia", "α₂ stimulation in the heart"], 1,
-     "α₁ constriction raises BP; the baroreceptor reflex increases vagal tone and slows the heart."],
-    ["Rate-limiting enzyme in noradrenaline synthesis:", ["DOPA decarboxylase", "Tyrosine hydroxylase", "Dopamine β-hydroxylase", "PNMT"], 1,
-     "Tyrosine → DOPA by tyrosine hydroxylase is the slowest step. \"Tiny Dogs Don't Need Adrenaline.\""],
-    ["The action of released noradrenaline is ended mainly by:", ["Breakdown by COMT in the synapse", "Reuptake into the nerve ending (uptake-1)", "Excretion by the kidney", "Acetylcholinesterase"], 1,
-     "Reuptake is the main route; cocaine and tricyclic antidepressants block it."],
-    ["β-adrenergic receptors act through:", ["Gq → IP₃ / Ca²⁺", "Gi → ↓ cAMP", "Gs → ↑ cAMP", "A ligand-gated ion channel"], 2,
-     "QISS: α₁ Gq, α₂ Gi, β Gs."],
-    ["A mainly β₁ agonist used to support a weak heart in cardiogenic shock:", ["Noradrenaline", "Dobutamine", "Phenylephrine", "Salbutamol"], 1,
-     "Dobutamine increases force (β₁). Watch for tachyarrhythmia and worsening ischaemia."]
+    ["Drug of choice in anaphylactic shock:", ["Noradrenaline", "Adrenaline", "Dopamine", "Hydrocortisone"], 1, "Adrenaline 0.5 mg IM. Steroids act too slowly to be the first drug."],
+    ["A selective β₂ agonist is:", ["Isoprenaline", "Dobutamine", "Salbutamol", "Phenylephrine"], 2, "Isoprenaline is β₁ + β₂, dobutamine β₁, phenylephrine α₁."],
+    ["Mydriasis without cycloplegia is produced by:", ["Atropine", "Phenylephrine", "Tropicamide", "Pilocarpine"], 1, "Phenylephrine contracts the radial muscle (α₁) and spares accommodation. Atropine and tropicamide paralyse the ciliary muscle; pilocarpine constricts the pupil."],
+    ["Dale's vasomotor reversal is seen when adrenaline is given after:", ["A β-blocker", "An α-blocker", "Atropine", "A ganglion blocker"], 1, "With α blocked, only β₂ vasodilatation remains, so BP falls."],
+    ["At 2–5 µg/kg/min, dopamine acts mainly on:", ["α₁ receptors", "β₁ receptors", "D₁ receptors", "β₂ receptors"], 2, "D, B, A as the dose rises."],
+    ["Tachyphylaxis is characteristic of:", ["Adrenaline", "Ephedrine", "Salbutamol", "Phenylephrine"], 1, "Ephedrine acts partly by releasing stored noradrenaline, which runs out with repeated doses."],
+    ["Catecholamines are ineffective orally because they are:", ["Insoluble in water", "Destroyed by MAO and COMT in the gut wall and liver", "Highly protein bound", "Excreted unchanged"], 1, "MAO and COMT eat them in the gut."],
+    ["Rebound nasal congestion follows prolonged use of:", ["Xylometazoline", "Cetirizine", "Budesonide", "Montelukast"], 0, "-zoline = nasal α agonist. Use for a short course only."],
+    ["A centrally acting α₂ agonist used in hypertension:", ["Prazosin", "Clonidine", "Phentolamine", "Isoprenaline"], 1, "Clonidine reduces sympathetic outflow from the brainstem. Prazosin and phentolamine are α-blockers."],
+    ["Hypertensive crisis after eating cheese occurs in a patient taking:", ["A β-blocker", "An MAO inhibitor", "An ACE inhibitor", "A statin"], 1, "Tyramine is not broken down and releases large amounts of noradrenaline."],
+    ["After IV phenylephrine, BP rises but the pulse slows. The slow pulse is due to:", ["Direct β₁ blockade", "Baroreceptor (vagal) reflex", "Hypokalaemia", "α₂ stimulation in the heart"], 1, "α₁ constriction raises BP; the baroreceptor reflex increases vagal tone and slows the heart."],
+    ["Rate-limiting enzyme in noradrenaline synthesis:", ["DOPA decarboxylase", "Tyrosine hydroxylase", "Dopamine β-hydroxylase", "PNMT"], 1, "Tyrosine → DOPA is the slowest step. Tiny Dogs Don't Need Adrenaline."],
+    ["The action of released noradrenaline is ended mainly by:", ["Breakdown by COMT in the synapse", "Reuptake into the nerve ending (uptake-1)", "Excretion by the kidney", "Acetylcholinesterase"], 1, "Reuptake is the main route; cocaine and tricyclic antidepressants block it."],
+    ["β-adrenergic receptors act through:", ["Gq → IP₃ / Ca²⁺", "Gi → ↓ cAMP", "Gs → ↑ cAMP", "A ligand-gated ion channel"], 2, "QISS: α₁ Gq, α₂ Gi, β Gs."],
+    ["A mainly β₁ agonist used to support a weak heart in cardiogenic shock:", ["Noradrenaline", "Dobutamine", "Phenylephrine", "Salbutamol"], 1, "Dobutamine increases force (β₁). Watch for tachyarrhythmia and worsening ischaemia."]
   ];
   var N = Q.length, cur = 0, ans = [];
-  var stage = document.getElementById("qstage"), prevB = document.getElementById("qprev"), nextB = document.getElementById("qnext"),
-      res = document.getElementById("qresult"), rev = document.getElementById("qreview"), nav = prevB.parentNode;
-  var L = function (k) { return String.fromCharCode(65 + k); };
+  var stage = $("#qstage"), prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function score() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i][2]) s++; return s; }
-  function answered() { var a = 0; for (var i = 0; i < N; i++) if (ans[i] != null) a++; return a; }
-  function card(i, interactive) {
-    var q = Q[i], c = el("div", "qcard"), chosen = ans[i];
-    c.appendChild(el("p", "stem", (i + 1) + ". " + q[0]));
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i][2]) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q[0]));
     var o = el("div", "opts");
-    q[1].forEach(function (t, k) {
+    q[1].forEach(function (txt, k) {
       var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, t));
-      if (chosen != null) {
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      var settled = pick != null || !live;
+      if (settled) {
         b.disabled = true;
-        if (k === q[2]) b.classList.add("right"); else if (k === chosen) b.classList.add("wrong");
-      } else if (interactive) {
-        b.addEventListener("click", function () { ans[i] = k; show(); });
-      } else { b.disabled = true; if (k === q[2]) b.classList.add("right"); }
+        if (k === q[2]) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
       o.appendChild(b);
     });
-    c.appendChild(o);
-    if (chosen != null || !interactive) {
-      var w = el("p", "why"), tag = chosen == null ? "Answer " + L(q[2]) + ". " : (chosen === q[2] ? "✅ Correct! " : "❌ Answer is " + L(q[2]) + ". ");
-      w.appendChild(el("b", null, tag)); w.appendChild(document.createTextNode(q[3])); c.appendChild(w);
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q[2]) + ". " : pick === q[2] ? "Correct. " : "Answer: " + L(q[2]) + ". "));
+      w.appendChild(document.createTextNode(q[3])); wrap.appendChild(w);
     }
-    return c;
+    return wrap;
   }
   function counters() {
-    document.getElementById("qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    document.getElementById("qscore").textContent = "Score " + score();
-    document.getElementById("qfill").style.width = (answered() / N * 100) + "%";
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
   }
-  function show() {
+  function render() {
     rev.hidden = true;
-    if (cur >= N) { result(); return; }
+    if (cur >= N) return result();
     res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(card(cur, true));
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
     prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See result 🎉" : (ans[cur] == null ? "Skip →" : "Next →");
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
     counters();
   }
   function result() {
-    var s = score(), pct = Math.round(s / N * 100), big, msg;
-    if (pct >= 90) { big = "🏆"; msg = "Topper level! You are exam-ready."; }
-    else if (pct >= 70) { big = "🔥"; msg = "Great! Revise the tricky ones once more."; }
-    else if (pct >= 50) { big = "👍"; msg = "Good start. Read the revision sheet and try again."; }
-    else { big = "📚"; msg = "Read the 10-mark answer and the mnemonics, then try again."; }
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
     stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
     res.innerHTML = "";
-    res.appendChild(el("div", "big", big));
-    res.appendChild(el("div", "num", s + " / " + N));
-    res.appendChild(el("div", "msg", msg + " (" + pct + "%)"));
-    var row = el("div", "rowbtns");
-    var again = el("button", "btn solid", "↻ Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "👀 Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; show(); });
-    see.addEventListener("click", function () {
-      rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(card(i, false)); rev.hidden = false;
-    });
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
     row.appendChild(again); row.appendChild(see); res.appendChild(row);
-    if (answered() === N) setDone("mcq", true);
   }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; show(); } });
-  nextB.addEventListener("click", function () { cur++; show(); });
-  var pl = document.getElementById("printlist");
-  Q.forEach(function (q) { pl.appendChild(el("li", null, q[0] + " " + q[1].map(function (t, k) { return L(k) + ") " + t; }).join("  ") + "  ➜ Answer " + L(q[2]) + ". " + q[3])); });
-  show();
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  var pl = $("#printlist");
+  Q.forEach(function (q) { pl.appendChild(el("li", null, q[0] + " " + q[1].map(function (t, k) { return L(k) + ") " + t; }).join("   ") + "  — Answer " + L(q[2]) + ". " + q[3])); });
+  render();
 })();
 </script>
 </body>
