@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Examining the spine and interpreting musculoskeletal tests — modern bedside clinic, II BUMS UNIUG-SUI, Practical, Term III. Includes a worked case and explained answers.">
+  <title>P9D · Examining the spine and interpreting musculoskeletal tests | accela</title>
+  <script>
+    // Apply a saved reading preference before the first paint, including when opened offline.
+    try {
+      const saved = localStorage.getItem('ma-notes-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) { /* Local file viewers may disable storage. */ }
+  </script>
+  <style>
+    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
+    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
+    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
+    a { color:var(--accent); text-underline-offset:.18em; }
+    a:hover { text-decoration-thickness:2px; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    [id] { scroll-margin-top:var(--anchor); }
+    [hidden] { display:none !important; }
+    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
+    .skip:focus { top:.5rem; }
+    button, summary { font:inherit; color:inherit; cursor:pointer; }
+    summary { list-style:none; }
+    summary::-webkit-details-marker { display:none; }
+    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
+    summary > .arr::after { content:'+'; }
+    details[open] > summary > .arr::after { content:'−'; }
+    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
+    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
+    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
+    .brand-line { gap:1rem; }
+    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
+    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
+    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
+    .tools { gap:.35rem; }
+    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
+    .tool:hover { background:var(--side); border-color:var(--line); }
+    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
+    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
+    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
+    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
+    .outline > summary { font-size:.96rem; }
+    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
+    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
+    .group { margin:.1rem 0; }
+    .group > summary { font-size:.86rem; color:var(--ink); }
+    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
+    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
+    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
+    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
+    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
+    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
+    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
+    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
+    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
+    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
+    p { margin:.67rem 0; }
+    strong { font-weight:650; }
+    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
+    .eyebrow,.flag,.qtype { color:var(--accent); }
+    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
+    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
+    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
+    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
+    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
+    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
+    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
+    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
+    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
+    .count + .arr { margin-left:.2rem; }
+    .local ul,.term-map ul { list-style:none; padding-left:0; }
+    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
+    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
+    .mk { background:var(--tint); color:var(--accent); }
+    .dk { background:var(--side); color:var(--ink); }
+    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
+    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
+    .unit,.revision,.reader-footer { padding-top:1.75rem; }
+    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
+    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
+    li { margin:.4rem 0; }
+    li::marker { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
+    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-weight:620; }
+    thead { background:var(--side); border-top:1px solid var(--line); }
+    tbody th { width:25%; }
+    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
+    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
+    .sequence figcaption { color:var(--accent); }
+    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
+    .sequence li { margin:.15rem 0; }
+    .quiz { border-bottom:1px solid var(--line); }
+    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
+    .quiz > summary:hover { color:var(--accent); }
+    .qtype { flex:none; font-size:.68rem; }
+    .answer { margin:0 .1rem 1rem; }
+    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
+    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
+    .map-group h3 { margin:.5rem 0; font-size:1rem; }
+    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
+    .pager a { font-weight:600; text-decoration:none; }
+    .pager a:hover { text-decoration:underline; }
+    .pager small { display:block; color:var(--muted); font-weight:450; }
+    .pager [rel="next"] { margin-left:auto; text-align:right; }
+    @media (max-width:52rem) {
+      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
+      .shell { display:block; }
+      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
+      .outline { max-width:44rem; margin:auto; }
+      .outline > summary { padding:.65rem 0; }
+      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
+    }
+    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
+    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
+      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
+      tbody th,td { border:0; padding:0; }
+      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
+    }
+    @page { margin:16mm; }
+    @media print {
+      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
+      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
+      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
+      h1,h2,h3,.flag,summary { break-after:avoid; }
+      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
+      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
+      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
+    }
+    table caption { text-align:left; font-weight:650; padding-bottom:.45rem; } th,td { overflow-wrap:anywhere; }
+    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
+    .map-group > summary { display:flex; gap:.45rem; align-items:baseline; font-size:.92rem; padding:.5rem 0; font-weight:620; } .map-weights { font-size:.81rem; color:var(--muted); margin:0 0 .55rem; }
+    .map-group > summary:hover { color:var(--accent); } .term-map h3 { margin-top:1.3rem; }
+    .chart text { font-family:system-ui,sans-serif; } .map-group[open] { padding-bottom:.8rem; }
+    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
+    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto; height:auto; }
+    .flow-list { display:block; } .flow-list li { padding:0 0 .8rem 2.55rem; min-height:2.3rem; }
+    .flow-list li::before { position:absolute; top:0; left:0; } .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
+    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
+    @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
+    /* Keep the image and its reading key together in a saved or printed chapter. */
+    .study-plate .plate-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.25rem),1fr)); align-items:center; gap:.75rem 1.15rem; margin:1rem 0 .6rem; }
+    .study-plate .plate-frame { background:#fcf9f2; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .plate-frame > svg,.plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+    .plate-frame.photo { background:#ecede8; }
+    .plate-key { margin:0; font-size:.93rem; line-height:1.5; }
+    .plate-key dt { font-weight:680; color:var(--accent); margin:0 0 .12rem; }
+    .plate-key dd { margin:0 0 .68rem; } .plate-key dd:last-child { margin:0; }
+    .study-plate .plate-credit { display:block; margin:.6rem 0 0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+    @media print { .plate-frame > svg,.plate-frame > img { max-height:15rem; } }
+  </style>
+  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  </svg>
+  <a class="skip" href="#notes">Skip to chapter</a>
+  <header class="bar">
+    <div class="brand-line">
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
+      <span class="course">Bedside clinic · Sareeriyat</span>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
+      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="rail">
+      <details id="outline" class="outline" open>
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
+        <nav class="topics" aria-label="In this chapter"><p class="nav-label">This chapter</p>
+        <a href="#spine">Inspect spinal curves and test safe active neck and trunk movement</a>
+        <a href="#leg-raise">Clinical application: the straight-leg raise</a>
+        <a href="#tests">Interpret musculoskeletal investigation reports</a>
+        <a class="map-link" href="../term-1/t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></nav>
+        <nav aria-label="Bedside clinic chapters"><p class="nav-label">Across three terms</p>
+        <details class="group"><summary>Term I · Theory<span class="arr" aria-hidden="true"></span></summary>
+        <a href="../term-1/t1-bedside-reasoning.html"><span class="key">T1</span>From a bedside finding to a working diagnosis</a>
+        <a href="../term-1/t2-history-taking.html"><span class="key">T2</span>History taking: reconstructing the illness</a>
+        <a href="../term-1/t3-general-examination.html"><span class="key">T3</span>General examination and the four vital signs</a>
+        <a href="../term-1/t4-digestive-system.html"><span class="key">T4</span>History and examination of the digestive system</a>
+        </details>
+        <details class="group"><summary>Term I · Practical<span class="arr" aria-hidden="true"></span></summary>
+        <a href="../term-1/p1a-patient-profile.html"><span class="key">P1A</span>Opening the interview and recording the patient profile</a>
+        <a href="../term-1/p1b-chief-complaints.html"><span class="key">P1B</span>Eliciting and presenting chief complaints</a>
+        <a href="../term-1/p1c-present-illness.html"><span class="key">P1C</span>Building the history of the present illness</a>
+        <a href="../term-1/p1d-past-illness.html"><span class="key">P1D</span>Taking a past illness history</a>
+        <a href="../term-1/p1e-treatment-surgery.html"><span class="key">P1E</span>Reconciling medicines, reactions and operations</a>
+        <a href="../term-1/p1f-family-occupation.html"><span class="key">P1F</span>Family history and occupational exposure</a>
+        <a href="../term-1/p1g-personal-social.html"><span class="key">P1G</span>Personal, social and economic history</a>
+        <a href="../term-1/p1h-obstetric-gynaecological.html"><span class="key">P1H</span>Obstetric and gynaecological history</a>
+        <a href="../term-1/p2a-general-appearance.html"><span class="key">P2A</span>The first look at the patient</a>
+        <a href="../term-1/p2b-facial-appearance.html"><span class="key">P2B</span>Facial appearance and expression</a>
+        <a href="../term-1/p2c-build-nutrition.html"><span class="key">P2C</span>Build, nutrition and weight change</a>
+        <a href="../term-1/p2d-gait-stance-posture.html"><span class="key">P2D</span>Gait, stance, posture and decubitus</a>
+        <a href="../term-1/p2e-external-signs.html"><span class="key">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a>
+        <a href="../term-1/p2f-jugular-venous-pressure.html"><span class="key">P2F</span>Measuring the jugular venous pressure</a>
+        <a href="../term-1/p2g-nails.html"><span class="key">P2G</span>Examining nails and recognising clubbing</a>
+        <a href="../term-1/p2h-lymph-nodes.html"><span class="key">P2H</span>Examining regional lymph nodes</a>
+        <a href="../term-1/p2i-skin.html"><span class="key">P2I</span>Describing a skin finding at the bedside</a>
+        <a href="../term-1/p2j-eyes-ears-nose-throat.html"><span class="key">P2J</span>Eyes, ears, nose, mouth and throat</a>
+        <a href="../term-1/p2k-measuring-vitals.html"><span class="key">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a>
+        <a href="../term-1/p3a-abdominal-inspection.html"><span class="key">P3A</span>Inspecting the abdomen</a>
+        <a href="../term-1/p3b-abdominal-palpation.html"><span class="key">P3B</span>Palpating the abdomen and assessing acute pain</a>
+        <a href="../term-1/p3c-abdominal-percussion.html"><span class="key">P3C</span>Percussing the abdomen: gas, liver and free fluid</a>
+        <a href="../term-1/p3d-abdominal-auscultation.html"><span class="key">P3D</span>Listening to bowel and vascular sounds</a>
+        </details>
+        <details class="group"><summary>Term II · Theory<span class="arr" aria-hidden="true"></span></summary>
+        <a href="../term-2/t5-respiratory-system.html"><span class="key">T5</span>History and examination of the respiratory system</a>
+        <a href="../term-2/t6-cardiovascular-system.html"><span class="key">T6</span>History and examination of the cardiovascular system</a>
+        <a href="../term-2/t7-pulse.html"><span class="key">T7</span>Nabz: reading the arterial pulse</a>
+        <a href="../term-2/t8-genitourinary-system.html"><span class="key">T8</span>History and examination of the genitourinary system</a>
+        <a href="../term-2/t9-urine-and-stool.html"><span class="key">T9</span>Baul wa Barāz: what urine and stool can tell you</a>
+        </details>
+        <details class="group"><summary>Term II · Practical<span class="arr" aria-hidden="true"></span></summary>
+        <a href="../term-2/p4a-respiratory-inspection.html"><span class="key">P4A</span>Watching the chest breathe</a>
+        <a href="../term-2/p4b-respiratory-palpation.html"><span class="key">P4B</span>Feeling expansion and tactile vocal fremitus</a>
+        <a href="../term-2/p4c-chest-percussion.html"><span class="key">P4C</span>Percussing lung fields and reading a chest film</a>
+        <a href="../term-2/p4d-respiratory-auscultation.html"><span class="key">P4D</span>Listening to breath, added sounds and voice</a>
+        <a href="../term-2/p5a-cardiac-inspection.html"><span class="key">P5A</span>Inspecting the precordium and peripheral circulation</a>
+        <a href="../term-2/p5b-cardiac-palpation.html"><span class="key">P5B</span>Palpating the apex, heaves and thrills</a>
+        <a href="../term-2/p5c-cardiac-percussion.html"><span class="key">P5C</span>Percussing cardiac dullness</a>
+        <a href="../term-2/p5d-heart-sounds-ecg.html"><span class="key">P5D</span>Heart sounds, murmurs and the ECG</a>
+        <a href="../term-2/p6a-pulse-sites-indicators.html"><span class="key">P6A</span>Finding pulse sites and describing each wave</a>
+        <a href="../term-2/p6c-pulse-comparison.html"><span class="key">P6C</span>Pulse patterns, delays and an absent pulse</a>
+        <a href="../term-2/p7a-genitourinary-inspection.html"><span class="key">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a>
+        <a href="../term-2/p7b-genitourinary-palpation.html"><span class="key">P7B</span>Palpating the kidney and differentiating scrotal swellings</a>
+        <a href="../term-2/p7c-bladder-percussion.html"><span class="key">P7C</span>Percussing a full bladder versus free fluid</a>
+        <a href="../term-2/p7d-renal-bruit.html"><span class="key">P7D</span>Listening for a renal artery bruit</a>
+        </details>
+        <details class="group"><summary>Term III · Theory<span class="arr" aria-hidden="true"></span></summary>
+        <a href="t10-nervous-system.html"><span class="key">T10</span>History and examination of the nervous system</a>
+        <a href="t11-musculoskeletal-system.html"><span class="key">T11</span>History and examination of joints, limbs and spine</a>
+        </details>
+        <details class="group" open><summary>Term III · Practical<span class="arr" aria-hidden="true"></span></summary>
+        <a href="p8a-higher-functions.html"><span class="key">P8A</span>Examining higher functions at the bedside</a>
+        <a href="p8b-unconscious-patient.html"><span class="key">P8B</span>Assessing an unresponsive patient</a>
+        <a href="p8c-cranium-spine.html"><span class="key">P8C</span>Examining the cranium and spine in a neurological patient</a>
+        <a href="p8d-cranial-nerves.html"><span class="key">P8D</span>Testing the twelve cranial nerves</a>
+        <a href="p8e-motor-functions.html"><span class="key">P8E</span>Examining muscle bulk, tone, power and coordination</a>
+        <a href="p8f-sensory-functions.html"><span class="key">P8F</span>Testing and mapping sensory loss</a>
+        <a href="p8g-reflexes.html"><span class="key">P8G</span>Eliciting and interpreting reflexes</a>
+        <a href="p8h-trophic-changes.html"><span class="key">P8H</span>Examining trophic changes and the insensate foot</a>
+        <a href="p8i-cerebellar-functions.html"><span class="key">P8I</span>Examining cerebellar coordination</a>
+        <a href="p8j-psychiatric-assessment.html"><span class="key">P8J</span>Psychiatric history and the mental state examination</a>
+        <a href="p9a-joint-inspection.html"><span class="key">P9A</span>Inspecting joints and observing functional gait</a>
+        <a href="p9b-joint-palpation.html"><span class="key">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a>
+        <a href="p9c-joint-movement.html"><span class="key">P9C</span>Examining active and passive joint movement</a>
+        <a href="#notes" aria-current="page"><span class="key">P9D</span>Examining the spine and interpreting musculoskeletal tests</a>
+        </details>
+        </nav>
+      </details>
+    </aside>
+    <main id="notes" tabindex="-1" data-chapter="p9d" data-term="3" data-track="practical">
+    <header class="intro">
+    <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P9D</p><h1>Examining the spine and interpreting musculoskeletal tests</h1>
+    <p class="lead">A spine examination links curve, tenderness, movement and neurology. Investigations belong to the musculoskeletal practical objectives too: choose and interpret a report for the problem found, not for a curve alone.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term III</p>
+    <p class="weight" data-mark-group="Musculoskeletal examination" data-marks="4"><strong>4 marks shared</strong><span>Musculoskeletal examination · whole practical exam head, not per activity</span></p>
+    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#hand-film">Hand radiograph</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
+    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
+    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#spine">Inspect spinal curves and test safe active neck and trunk movement</a></li>
+    <li>—<a href="#leg-raise">Clinical application: the straight-leg raise</a></li>
+    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#tests">Interpret musculoskeletal investigation reports</a></li>
+    </ul></details>
+    <section id="spine" class="unit" data-rows="P9.3 P9.4 P9.9" aria-labelledby="h-spine"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-spine">Inspect spinal curves and test safe active neck and trunk movement</h2>
+    <p>Explain, ask about trauma, fever, night pain, weight loss, leg weakness, saddle numbness and new bladder/bowel symptoms. Suspected instability, cord or cauda equina compression requires urgent assessment; do not move or load the spine to demonstrate range. With consent inspect from behind and the side, standing with support only if safe. Note shoulder/pelvic level, scars, muscle asymmetry, exaggerated thoracic kyphosis, lumbar lordosis, lateral curvature/rotation (scoliosis) and focal angular gibbus. A stable patient bending gently forward can reveal a rotational rib prominence; an apparent curve may also reflect pelvic tilt or painful spasm.</p>
+    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+    <figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>Describe curve, tenderness and movement separately</strong></figcaption>
+    <ol class="flow-list">
+    <li><strong>Localise</strong><span>Gently palpate midline versus adjacent muscles and identify the level of tenderness. Radiating pain or neurological loss changes its significance.</span></li>
+    <li><strong>Neck</strong><span>In a safe non-traumatic setting ask for active flexion, extension, rotation and lateral flexion while shoulders stay still. Stop for pain, dizziness or neurological symptoms. No forced passive manoeuvres.</span></li>
+    <li><strong>Trunk</strong><span>With stable support observe flexion, extension and side bending, and rotation with pelvis controlled. Hip flexion can masquerade as lumbar motion. Report restriction, pain distribution and any neurological findings.</span></li>
+    </ol>
+    <p class="atlas-note">A description should make it clear which part of the spine was actually observed moving.</p></figure>
+    </section>
+    <section id="leg-raise" class="unit" data-rows="" aria-labelledby="h-leg-raise"><p class="flag">Listed skill or supporting material · no separate priority</p><h2 id="h-leg-raise">Clinical application: the straight-leg raise</h2>
+    <p>Sciatica describes pain travelling down the leg along a lumbosacral nerve distribution. If indicated in a stable patient, a trained examiner supports the relaxed straight leg of the supine patient and gently flexes the hip with the knee extended. Stop at the first familiar symptoms. Reproduction of the usual radiating pain below the knee, often between about 30° and 70°, supports nerve-root irritation (straight-leg raise or Lasègue sign); isolated hamstring stretch or local back ache does not. Record side, angle and exact pain distribution. Relief on bending the knee helps distinguish tension-related symptoms. Do not test in suspected instability or delay urgent review for new neurological or bladder deficits.</p>
+    </section>
+    <section id="tests" class="unit" data-rows="P9.10" aria-labelledby="h-tests"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-tests">Interpret musculoskeletal investigation reports</h2>
+    <table>
+    <caption>Choose a test for the question, not a panel for every painful joint</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Test and interpretation</th><th scope="col">Common wrong inference</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Is there systemic inflammation?</th><td data-label="Test and interpretation">ESR (erythrocyte sedimentation rate) and CRP (C-reactive protein) can rise in inflammation or infection. CRP generally changes more rapidly.</td><td data-label="Common wrong inference">Neither identifies the cause; a normal early result does not rule out a joint infection.</td></tr>
+    <tr><th scope="row">Does the pattern fit immune disease?</th><td data-label="Test and interpretation">Rheumatoid factor (RF, also called RA factor) can support rheumatoid arthritis with persistent inflammatory synovitis; ANA (antinuclear antibody) can support connective tissue disease with appropriate clinical features.</td><td data-label="Common wrong inference">A positive RF or ANA alone is not a disease diagnosis; both occur in people without that disease.</td></tr>
+    <tr><th scope="row">Crystals or infection?</th><td data-label="Test and interpretation">Serum uric acid estimates urate burden; joint fluid examination checks cells, crystals by polarised light and evidence of infection by clinical lab testing. A persistently unexplained synovitis may need specialist synovial biopsy (lining tissue).</td><td data-label="Common wrong inference">Urate can be normal during an attack. Crystals do not exclude simultaneous infection; an acutely hot joint needs urgent assessment.</td></tr>
+    <tr><th scope="row">Bone outline or soft tissues?</th><td data-label="Test and interpretation">Plain X-rays show alignment, fractures, erosions or narrowing of joint space. CT details complex bone; MRI shows marrow, cartilage, ligaments and other soft tissues.</td><td data-label="Common wrong inference">A normal early X-ray does not exclude an occult fracture, early inflammation or soft-tissue injury.</td></tr>
+    <tr><th scope="row">Bone activity or density?</th><td data-label="Test and interpretation">Isotopic scanning highlights sites of increased bone turnover, often nonspecifically. DEXA (dual-energy X-ray absorptiometry) estimates bone mineral density for fracture risk.</td><td data-label="Common wrong inference">A hot spot is not a tissue diagnosis, and DEXA is not an image of an acute ligament tear.</td></tr>
+    </tbody></table>
+    <figure class="atlas study-plate" id="hand-film" aria-labelledby="hand-film-heading">
+      <figcaption id="hand-film-heading"><span class="atlas-label">Radiograph · joint spaces</span><strong>The dark joint space is not an empty joint</strong></figcaption>
+      <div class="plate-pair">
+        <div class="plate-frame photo"><img src="data:image/jpeg;base64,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" width="477" height="560" alt="Plain radiograph of an open hand; the bones appear pale and the spaces between adjacent finger bones are relatively dark." decoding="async"></div>
+        <dl class="plate-key">
+          <dt>Trace one finger</dt><dd>Follow the bright outer cortex along a phalanx, then across the darker gap to the next bone. The gap includes articular cartilage, which is not outlined like bone on a plain film.</dd>
+          <dt>Apply the comparison</dt><dd>On a symptomatic film, compare corresponding joint spaces and alignment. Narrowing can suggest cartilage loss; an erosion is a defect in the bone margin, not simply a thinner dark gap.</dd>
+        </dl>
+      </div>
+      <p class="atlas-note"><strong>Early disease can be invisible.</strong> A normal-looking gap cannot exclude active synovitis, infection or soft-tissue injury. Match the film to warmth, swelling, tenderness and loss of motion.</p>
+      <small class="plate-credit">OpenStax, <cite>Anatomy and Physiology 2e</cite>: “X-Ray of a Hand”. Radiograph: Trace Meek. Resized. CC BY 4.0 edition (creativecommons.org/licenses/by/4.0/).</small>
+    </figure>
+    <p>For an acute monoarthritis, report clinical urgency even when early X-ray is normal. For chronic symmetric small-joint symptoms, interpret inflammatory markers, serology and structural changes together. For fragility risk, DEXA measures density at defined sites, not infection or the cause of acute pain. Distinguish a test that localises disease from one that measures its consequences.</p>
+    </section>
+    <details class="local companions"><summary>Review the written lesson<span class="arr" aria-hidden="true"></span></summary><ul>
+    <li><a href="t11-musculoskeletal-system.html">T11 · History and examination of joints, limbs and spine</a></li>
+    </ul></details>
+    <section class="case-study" id="worked-case" aria-labelledby="case-heading">
+    <p class="case-label">Worked case</p><h2 id="case-heading">A low DEXA result and a new focal back pain</h2><p class="case-stem">An older patient with previously low bone density reports sudden focal thoracic pain after minor strain. They have a focal midline tender area and new difficulty walking.</p><ol class="case-reasoning">
+    <li><strong>Use the previous test correctly.</strong> DEXA indicates increased fragility risk; it does not show whether today's vertebra is fractured or whether neural tissue is compressed.</li>
+    <li><strong>Change examination and investigation.</strong> Avoid forced flexion/extension; check immediate neurological and bladder symptoms and seek urgent review. Appropriate imaging evaluates vertebral structure and possible cord compromise.</li>
+    </ol></section>
+    <section class="revision" id="recall"><p class="flag">Recall</p><h2>Check your reasoning</h2><p>Try each question, then open the explanation.</p>
+    <details class="quiz"><summary><span class="qtype">Q1</span><span>How does a gibbus differ from general kyphosis when viewed from the side?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>A gibbus is an abrupt focal angular prominence, whereas kyphosis is a broader posterior thoracic curvature. Record site and tenderness and assess for underlying vertebral disease.</p><p class="answer-link"><a href="#spine">Revisit the explanation</a></p></div></details>
+    <details class="quiz"><summary><span class="qtype">Q2</span><span>Why might a clinician request MRI despite a normal X-ray in a patient with back pain and new neurological deficits?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Plain films can miss marrow, disc, cord and other soft-tissue pathology. The neurological deficit raises an urgent anatomical question better answered by cross-sectional imaging.</p><p class="answer-link"><a href="#tests">Revisit the explanation</a></p></div></details>
+    <details class="quiz"><summary><span class="qtype">Q3</span><span>A patient with nonspecific joint pain has a positive ANA. Does this establish systemic lupus?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>No. ANA can be present without that disease. Interpret alongside specific systemic features, examination and additional targeted tests rather than treating a laboratory label.</p><p class="answer-link"><a href="#tests">Revisit the explanation</a></p></div></details>
+    </section>
+    <footer class="reader-footer"><p class="top-link"><a href="../term-1/t1-bedside-reasoning.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
+    <nav class="pager" aria-label="Previous and next chapters">
+    <a href="p9c-joint-movement.html" rel="prev"><small>← Previous · P9C</small>Examining active and passive joint movement</a>
+    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
+    </main>
+  </div>
+  <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
+    function updateThemeButton() {
+      const dark = currentTheme() === 'dark';
+      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      theme.setAttribute('aria-label', theme.title);
+      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    }
+    theme.addEventListener('click', () => {
+      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
+      updateThemeButton();
+    });
+    scheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    document.getElementById('print').addEventListener('click', () => window.print());
+    document.getElementById('tools').hidden = false;
+
+    const outline = document.getElementById('outline');
+    const compact = matchMedia('(max-width: 52rem)');
+    function sizeOutline() { outline.open = !compact.matches; }
+    sizeOutline();
+    compact.addEventListener('change', sizeOutline);
+    outline.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) outline.open = false;
+    });
+    const map = document.getElementById('term-map');
+    if (map) map.open = location.hash === '#term-map';
+    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
+    revealMap();
+    addEventListener('hashchange', revealMap);
+    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
+    let printAnswers = [];
+    addEventListener('beforeprint', () => {
+      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+    });
+    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
+  </script>
+</body>
+</html>

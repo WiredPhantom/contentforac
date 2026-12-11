@@ -92,6 +92,10 @@ class AccelaReaders(unittest.TestCase):
             self.assertTrue(case.select_one('details.reveal .ans').get_text(strip=True))
         self.assertGreaterEqual(len(page.select('#vivalist details.viva .a')), 10)
         mcq = json.loads(page.select_one('#mcq-data').string)
+        if page.main.get('data-track') == 'practical':   # bedside stations: viva only
+            self.assertEqual(mcq, [])
+            self.assertFalse(page.select('#quiz, #printlist'))
+            return
         self.assertGreaterEqual(len(mcq), 10)
         for q in mcq:
             self.assertTrue(q['q'] and q['w'])

@@ -78,6 +78,24 @@ def label(node):
     return badge.get_text(strip=True) if badge else None
 
 
+def exam(doc):
+    return doc.main.get('data-format') == 'exam'
+
+
+def units(doc):
+    """(id, rows, rank) for each learning point. Earlier pages: one section.unit each;
+    exam-format pages: one line of the syllabus box each, linking to its kept id."""
+    if exam(doc):
+        out = []
+        for li in doc.select('#syllabus li'):
+            badge = li.select_one('abbr.rank')
+            uid = li.a['href'][1:]
+            assert doc.find(id=uid) is not None, uid
+            out.append((uid, badge['data-row'].split() if badge else [], label(li)))
+        return out
+    return [(sec['id'], sec['data-rows'].split(), label(sec.select_one('.flag'))) for sec in doc.select('.unit')]
+
+
 class ModernBedside(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -116,13 +134,11 @@ class ModernBedside(unittest.TestCase):
         for k, path in self.paths.items():
             prefix = re.match(r'[tp]\d+', k)[0].upper()
             on_page = set()
-            for section in self.docs[path].select('.unit'):
-                with self.subTest(chapter=k, section=section['id']):
-                    rows = section['data-rows'].split()
-                    rank = label(section.select_one('.flag'))
+            for uid, rows, rank in units(self.docs[path]):
+                with self.subTest(chapter=k, section=uid):
                     if not rows:
                         self.assertIsNone(rank)
-                        unranked.add((k, section['id']))
+                        unranked.add((k, uid))
                     for row in rows:
                         self.assertTrue(row.startswith(prefix + '.'))
                         self.assertEqual(rank, expected[row], row)
@@ -142,7 +158,7 @@ class ModernBedside(unittest.TestCase):
                      '9': ('Musculoskeletal examination', '4')}
         for k, path in self.paths.items():
             with self.subTest(k=k):
-                w, = self.docs[path].select('header.intro .weight')
+                w, = self.docs[path].select('header.intro .weight, #syllabus .weight')
                 if k.startswith('t'):
                     n = int(k[1:])
                     group = next((g, m) for a, b, g, m in [(1, 2, '1–2', '8'), (3, 4, '3–4', '22'),
@@ -164,17 +180,22 @@ class ModernBedside(unittest.TestCase):
             path = self.paths[k]
             doc = self.docs[path]
             self.assertEqual(resolve(path, doc.select_one('.map-link')['href']), (first, 'term-map'))
-            self.assertEqual(bool(doc.select('#term-map')), first == path)
-            entries.extend(((path, sec['id']), label(sec.select_one('.flag'))) for sec in doc.select('.unit'))
+            if exam(doc):   # every exam page lists all topics; only the first carries the ranked map
+                self.assertEqual(bool(doc.select('#term-map .map-group')), first == path)
+            else:
+                self.assertEqual(bool(doc.select('#term-map')), first == path)
+            entries.extend(((path, uid), rank) for uid, _, rank in units(doc))
             quizzes = doc.select('#recall .quiz')
-            self.assertGreaterEqual(len(quizzes), 2)
+            self.assertGreaterEqual(len(quizzes), 0 if exam(doc) else 2)
             for quiz in quizzes:
                 self.assertTrue(quiz.select_one('.answer > p').get_text(strip=True))
                 self.assertIn(resolve(path, quiz.select_one('.answer-link a')['href'])[1],
                               {sec['id'] for sec in doc.select('.unit')})
             for table in doc.select('table'):
                 self.assertTrue(table.caption.get_text(strip=True))
-                headings = [th.text for th in table.select('thead th')][1:]
+                headings = [th.text for th in table.select('thead th')][0 if exam(doc) else 1:]
+                if exam(doc):
+                    headings = [' '.join(h.split()) for h in headings]
                 for row in table.select('tbody tr'):
                     self.assertEqual([c['data-label'] for c in row.select('td')], headings)
         self.assertEqual([(resolve(first, li.a['href']), label(li)) for li in study_map.select('.map-group li')], entries)
