@@ -15,6 +15,7 @@ archive), so the subject stays complete while it is being converted.
 
 Usage (from the repository root or this folder; needs beautifulsoup4 + markdown):
     python3 scripts/modern_exam/build.py modern-pharmacology
+    python3 scripts/modern_exam/build.py modern-pathology
     python3 scripts/modern_exam/build.py modern-pharmacology --check   # exit 1 if a page is out of date
 
 Markdown conventions (see Notes/<subject>/README.md for the full list):
@@ -44,7 +45,10 @@ TEMPLATE = HERE / 'exam_template.html'
 
 SUBJECTS = {
     'modern-pharmacology': {'name': 'Modern Pharmacology', 'paper': 'Paper I'},
+    # meta: rebuilt per page because the old pages counted chapters per term
+    'modern-pathology': {'name': 'Modern Pathology', 'paper': 'Paper II', 'meta': 'UNIUG-MA · II BUMS · Paper II'},
 }
+SKIP_IDS = {'notes', 'worked-case', 'recall', 'case-title', 'h-recall'}
 TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise'), ('practice', 'Practice')]
 NEXT_LABEL = {'answer': 'Exam answers', 'cases': 'Clinical cases', 'revise': 'Revise', 'practice': 'Practice: MCQs and viva'}
 RANK_NAME = {'MK': 'Must know', 'DK': 'Desirable to know', 'NK': 'Nice to know'}
@@ -62,7 +66,17 @@ def legacy_info(path):
     main = s.main
     weight = main.select_one('[data-shared-marks]')
     objectives = []
-    for li in s.select('details.local li'):
+    rowed = main.select('section[data-row][id]')
+    if rowed:
+        # one section per syllabus objective; list them in the order of the "In this chapter" list
+        texts = {a['href'][1:]: a.get_text(' ', strip=True) for a in s.select('details.local li a[href^="#"]')}
+        order = list(texts)
+        rowed = sorted(rowed, key=lambda sec: order.index(sec['id']) if sec['id'] in order else len(order))
+        for sec in rowed:
+            r = {'row': sec['data-row'], 'rank': sec['data-priority']}
+            objectives.append({**r, 'ranks': [r], 'href': '#' + sec['id'],
+                               'text': texts.get(sec['id']) or sec.find(['h2', 'h3']).get_text(' ', strip=True)})
+    for li in ([] if rowed else s.select('details.local li')):
         abs_ = li.select('abbr.rank')
         if not abs_:            # heading without its own syllabus row
             continue
@@ -80,15 +94,26 @@ def legacy_info(path):
         if f.get('id'):
             figures[f['id']] = str(f)
     eyebrow = main.select_one('.eyebrow').get_text(' ', strip=True)
+    if weight is not None:
+        w = {'kind': 'shared', 'group': weight['data-mark-group'], 'marks': weight['data-shared-marks'],
+             'strong': weight.strong.get_text(' ', strip=True), 'span': weight.span.get_text(' ', strip=True)}
+    else:
+        tw = s.select_one('[data-topic-marks]')
+        w = {'kind': 'topic', 'group': main['data-topic'], 'marks': tw['data-topic-marks'],
+             'strong': tw.strong.get_text(' ', strip=True), 'span': tw.span.get_text(' ', strip=True)}
+    # ids that must survive: every unit plus named sub-headings that other pages may link to
+    units = [u['id'] for u in main.select('section.unit[id]')]
+    units += [h['id'] for h in main.select('section.unit h3[id], section.unit h4[id]')
+              if not h['id'].startswith('h-') and h['id'] not in SKIP_IDS and h['id'] not in units]
     return {
-        'chapter': main['data-chapter'], 'topic': main['data-topic'], 'term': main['data-term'],
+        'chapter': main['data-chapter'], 'topic': main['data-topic'],
+        'term': main.get('data-term') or path.parent.name.split('-')[-1],
         'title': s.h1.get_text(' ', strip=True),
         'display': eyebrow.split('/')[-1].strip(),
         'meta': main.select_one('.meta').get_text(' ', strip=True),
-        'weight': {'group': weight['data-mark-group'], 'marks': weight['data-shared-marks'],
-                   'strong': weight.strong.get_text(' ', strip=True), 'span': weight.span.get_text(' ', strip=True)},
+        'weight': w,
         'objectives': objectives,
-        'units': [u['id'] for u in main.select('section.unit[id]')],
+        'units': units,
         'figures': figures,
     }
 
@@ -372,13 +397,17 @@ def polish(panel_html, tab):
 def lede(info):
     ranks = [r['rank'] for o in info['objectives'] for r in o['ranks']]
     pri = next((r for r in ('MK', 'DK', 'NK') if r in ranks), None)
-    fmt = info['weight']['span'].split('eligible:')[-1].strip()
+    span = info['weight']['span']
+    fmt = (span.split('eligible:')[-1] if 'eligible:' in span else span.split('·')[-1]).strip()
     fmt = fmt.replace(' and ', ' + ')
     bits = [f'<span><em>Topic</em>{html.escape(info["display"])}</span>']
     if pri:
         bits.append(f'<span><em>Priority</em>{RANK_NAME[pri]}</span>')
     bits.append(f'<span><em>Asked as</em>{html.escape(fmt)}</span>')
-    bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} shared · Topics {html.escape(info["weight"]["group"])}</span>')
+    if info['weight']['kind'] == 'shared':
+        bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} shared · Topics {html.escape(info["weight"]["group"])}</span>')
+    else:
+        bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} for Topic {html.escape(info["weight"]["group"])}</span>')
     return ''.join(bits)
 
 
@@ -388,10 +417,12 @@ def syllabus_box(info):
         '<li>' + ' '.join(
             f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
             for r in o['ranks']) +
-        f'<span>{html.escape(o["text"])}</span></li>' for o in info['objectives'])
+        (f'<a href="{o["href"]}">{html.escape(o["text"])}</a></li>' if o.get('href') else
+         f'<span>{html.escape(o["text"])}</span></li>') for o in info['objectives'])
     ul = f'<ul>{items}</ul>' if items else '<p class="small" style="margin:0">Covered within the shared topic; no separate objective row in the syllabus table.</p>'
     return (f'<div class="syl" id="syllabus"><span class="k">In the syllabus</span>{ul}'
-            f'<p class="marks-line" data-mark-group="{w["group"]}" data-shared-marks="{w["marks"]}">'
+            + (f'<p class="marks-line" data-mark-group="{w["group"]}" data-shared-marks="{w["marks"]}">' if w['kind'] == 'shared'
+               else f'<p class="marks-line" data-topic-marks="{w["marks"]}">') +
             f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
             f'<p class="meta">{html.escape(info["meta"])}</p></div>')
 
@@ -431,6 +462,9 @@ def practice_extras(ctx):
 
 
 def build_page(subject, info, src_text, chapters, idx):
+    conf = SUBJECTS[subject]
+    if 'meta' in conf:
+        info = {**info, 'meta': f'{conf["meta"]} · {TERM_NAME[info["term"]]} · Chapter {idx + 1} of {len(chapters)}'}
     ctx = Ctx(info)
     tabs = split_tabs(src_text)
     panels = []
