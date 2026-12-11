@@ -1,404 +1,617 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal, social and economic history — modern bedside clinic, II BUMS UNIUG-SUI, Practical, Term I. Includes a worked case and explained answers.">
-  <title>P1G · Personal, social and economic history | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-    table caption { text-align:left; font-weight:650; padding-bottom:.45rem; } th,td { overflow-wrap:anywhere; }
-    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
-    .map-group > summary { display:flex; gap:.45rem; align-items:baseline; font-size:.92rem; padding:.5rem 0; font-weight:620; } .map-weights { font-size:.81rem; color:var(--muted); margin:0 0 .55rem; }
-    .map-group > summary:hover { color:var(--accent); } .term-map h3 { margin-top:1.3rem; }
-    .chart text { font-family:system-ui,sans-serif; } .map-group[open] { padding-bottom:.8rem; }
-    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
-    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto; height:auto; }
-    .flow-list { display:block; } .flow-list li { padding:0 0 .8rem 2.55rem; min-height:2.3rem; }
-    .flow-list li::before { position:absolute; top:0; left:0; } .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
-    @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Personal, social and economic history · P1G · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) "\00a0\00a0"; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    table.st caption { display:block; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank, .rank.none { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .rank.none { color:var(--muted); font-size:.8rem; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
+  .map-group { margin:6px 0 18px; }
+  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
+  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
+  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
+  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
+  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
+  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
+  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
+  .map-ch ul { list-style:none; padding:0; margin:0; }
+  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
+  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
+  .map-ch li a { color:var(--ink2); text-decoration:none; }
+  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Bedside clinic · Sareeriyat</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav class="topics" aria-label="In this chapter"><p class="nav-label">This chapter</p>
-        <a href="#context">Invite sensitive information without judgement</a>
-        <a class="map-link" href="t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></nav>
-        <nav aria-label="Bedside clinic chapters"><p class="nav-label">Across three terms</p>
-        <details class="group"><summary>Term I · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="t1-bedside-reasoning.html"><span class="key">T1</span>From a bedside finding to a working diagnosis</a>
-        <a href="t2-history-taking.html"><span class="key">T2</span>History taking: reconstructing the illness</a>
-        <a href="t3-general-examination.html"><span class="key">T3</span>General examination and the four vital signs</a>
-        <a href="t4-digestive-system.html"><span class="key">T4</span>History and examination of the digestive system</a>
-        </details>
-        <details class="group" open><summary>Term I · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="p1a-patient-profile.html"><span class="key">P1A</span>Opening the interview and recording the patient profile</a>
-        <a href="p1b-chief-complaints.html"><span class="key">P1B</span>Eliciting and presenting chief complaints</a>
-        <a href="p1c-present-illness.html"><span class="key">P1C</span>Building the history of the present illness</a>
-        <a href="p1d-past-illness.html"><span class="key">P1D</span>Taking a past illness history</a>
-        <a href="p1e-treatment-surgery.html"><span class="key">P1E</span>Reconciling medicines, reactions and operations</a>
-        <a href="p1f-family-occupation.html"><span class="key">P1F</span>Family history and occupational exposure</a>
-        <a href="#notes" aria-current="page"><span class="key">P1G</span>Personal, social and economic history</a>
-        <a href="p1h-obstetric-gynaecological.html"><span class="key">P1H</span>Obstetric and gynaecological history</a>
-        <a href="p2a-general-appearance.html"><span class="key">P2A</span>The first look at the patient</a>
-        <a href="p2b-facial-appearance.html"><span class="key">P2B</span>Facial appearance and expression</a>
-        <a href="p2c-build-nutrition.html"><span class="key">P2C</span>Build, nutrition and weight change</a>
-        <a href="p2d-gait-stance-posture.html"><span class="key">P2D</span>Gait, stance, posture and decubitus</a>
-        <a href="p2e-external-signs.html"><span class="key">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a>
-        <a href="p2f-jugular-venous-pressure.html"><span class="key">P2F</span>Measuring the jugular venous pressure</a>
-        <a href="p2g-nails.html"><span class="key">P2G</span>Examining nails and recognising clubbing</a>
-        <a href="p2h-lymph-nodes.html"><span class="key">P2H</span>Examining regional lymph nodes</a>
-        <a href="p2i-skin.html"><span class="key">P2I</span>Describing a skin finding at the bedside</a>
-        <a href="p2j-eyes-ears-nose-throat.html"><span class="key">P2J</span>Eyes, ears, nose, mouth and throat</a>
-        <a href="p2k-measuring-vitals.html"><span class="key">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a>
-        <a href="p3a-abdominal-inspection.html"><span class="key">P3A</span>Inspecting the abdomen</a>
-        <a href="p3b-abdominal-palpation.html"><span class="key">P3B</span>Palpating the abdomen and assessing acute pain</a>
-        <a href="p3c-abdominal-percussion.html"><span class="key">P3C</span>Percussing the abdomen: gas, liver and free fluid</a>
-        <a href="p3d-abdominal-auscultation.html"><span class="key">P3D</span>Listening to bowel and vascular sounds</a>
-        </details>
-        <details class="group"><summary>Term II · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-2/t5-respiratory-system.html"><span class="key">T5</span>History and examination of the respiratory system</a>
-        <a href="../term-2/t6-cardiovascular-system.html"><span class="key">T6</span>History and examination of the cardiovascular system</a>
-        <a href="../term-2/t7-pulse.html"><span class="key">T7</span>Nabz: reading the arterial pulse</a>
-        <a href="../term-2/t8-genitourinary-system.html"><span class="key">T8</span>History and examination of the genitourinary system</a>
-        <a href="../term-2/t9-urine-and-stool.html"><span class="key">T9</span>Baul wa Barāz: what urine and stool can tell you</a>
-        </details>
-        <details class="group"><summary>Term II · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-2/p4a-respiratory-inspection.html"><span class="key">P4A</span>Watching the chest breathe</a>
-        <a href="../term-2/p4b-respiratory-palpation.html"><span class="key">P4B</span>Feeling expansion and tactile vocal fremitus</a>
-        <a href="../term-2/p4c-chest-percussion.html"><span class="key">P4C</span>Percussing lung fields and reading a chest film</a>
-        <a href="../term-2/p4d-respiratory-auscultation.html"><span class="key">P4D</span>Listening to breath, added sounds and voice</a>
-        <a href="../term-2/p5a-cardiac-inspection.html"><span class="key">P5A</span>Inspecting the precordium and peripheral circulation</a>
-        <a href="../term-2/p5b-cardiac-palpation.html"><span class="key">P5B</span>Palpating the apex, heaves and thrills</a>
-        <a href="../term-2/p5c-cardiac-percussion.html"><span class="key">P5C</span>Percussing cardiac dullness</a>
-        <a href="../term-2/p5d-heart-sounds-ecg.html"><span class="key">P5D</span>Heart sounds, murmurs and the ECG</a>
-        <a href="../term-2/p6a-pulse-sites-indicators.html"><span class="key">P6A</span>Finding pulse sites and describing each wave</a>
-        <a href="../term-2/p6c-pulse-comparison.html"><span class="key">P6C</span>Pulse patterns, delays and an absent pulse</a>
-        <a href="../term-2/p7a-genitourinary-inspection.html"><span class="key">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a>
-        <a href="../term-2/p7b-genitourinary-palpation.html"><span class="key">P7B</span>Palpating the kidney and differentiating scrotal swellings</a>
-        <a href="../term-2/p7c-bladder-percussion.html"><span class="key">P7C</span>Percussing a full bladder versus free fluid</a>
-        <a href="../term-2/p7d-renal-bruit.html"><span class="key">P7D</span>Listening for a renal artery bruit</a>
-        </details>
-        <details class="group"><summary>Term III · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-3/t10-nervous-system.html"><span class="key">T10</span>History and examination of the nervous system</a>
-        <a href="../term-3/t11-musculoskeletal-system.html"><span class="key">T11</span>History and examination of joints, limbs and spine</a>
-        </details>
-        <details class="group"><summary>Term III · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-3/p8a-higher-functions.html"><span class="key">P8A</span>Examining higher functions at the bedside</a>
-        <a href="../term-3/p8b-unconscious-patient.html"><span class="key">P8B</span>Assessing an unresponsive patient</a>
-        <a href="../term-3/p8c-cranium-spine.html"><span class="key">P8C</span>Examining the cranium and spine in a neurological patient</a>
-        <a href="../term-3/p8d-cranial-nerves.html"><span class="key">P8D</span>Testing the twelve cranial nerves</a>
-        <a href="../term-3/p8e-motor-functions.html"><span class="key">P8E</span>Examining muscle bulk, tone, power and coordination</a>
-        <a href="../term-3/p8f-sensory-functions.html"><span class="key">P8F</span>Testing and mapping sensory loss</a>
-        <a href="../term-3/p8g-reflexes.html"><span class="key">P8G</span>Eliciting and interpreting reflexes</a>
-        <a href="../term-3/p8h-trophic-changes.html"><span class="key">P8H</span>Examining trophic changes and the insensate foot</a>
-        <a href="../term-3/p8i-cerebellar-functions.html"><span class="key">P8I</span>Examining cerebellar coordination</a>
-        <a href="../term-3/p8j-psychiatric-assessment.html"><span class="key">P8J</span>Psychiatric history and the mental state examination</a>
-        <a href="../term-3/p9a-joint-inspection.html"><span class="key">P9A</span>Inspecting joints and observing functional gait</a>
-        <a href="../term-3/p9b-joint-palpation.html"><span class="key">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a>
-        <a href="../term-3/p9c-joint-movement.html"><span class="key">P9C</span>Examining active and passive joint movement</a>
-        <a href="../term-3/p9d-spine-investigations.html"><span class="key">P9D</span>Examining the spine and interpreting musculoskeletal tests</a>
-        </details>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="p1g" data-term="1" data-track="practical">
-    <header class="intro">
-    <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; P1G</p><h1>Personal, social and economic history</h1>
-    <p class="lead"><i>Zāti aur Samāji Ma‘āshi Rūdād</i> relates illness to daily life. Ask concrete questions about living, working and obtaining care rather than assigning a social label.</p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term I</p>
-    <p class="weight" data-mark-group="History taking" data-marks="5"><strong>5 marks shared</strong><span>History taking · whole practical exam head, not per activity</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
-    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#context">Invite sensitive information without judgement</a></li>
-    </ul></details>
-    <section id="context" class="unit" data-rows="P1.8" aria-labelledby="h-context"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-context">Invite sensitive information without judgement</h2>
-    <p>Ask permission to discuss daily routine. Explore intake and food access, appetite, sleep, bowel/bladder habits, activity, occupation, housing, ventilation, support, caring responsibilities, transport and ability to pay for investigations or medicines. Check which tasks the patient did independently before illness. Speak privately about alcohol, tobacco, other substances and personal safety; explain confidentiality and its safety limits.</p>
-    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-    <figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>Convert a label into usable information</strong></figcaption>
-    <ol class="flow-list">
-    <li><strong>Exposure</strong><span>For smoking, product, amount per day and years; distinguish bidis, cigarettes and smokeless tobacco. For alcohol, drink, serving size, frequency and last use.</span></li>
-    <li><strong>Quantify where valid</strong><span>For conventional 20-cigarette packs, 10 cigarettes/day for 20 years = (10 ÷ 20) × 20 = 10 pack-years. Do not silently convert different products to the same unit.</span></li>
-    <li><strong>Impact</strong><span>Ask “What gets in the way of collecting the tablets?” and “Who helps when you are unwell?” Document transport, cost or side effects in the patient's terms.</span></li>
-    </ol>
-    <p class="atlas-note">Ask about exposure, impact and what would make care feasible. Verify rather than assuming behaviour from appearance.</p></figure>
-    <p>Present relevant details respectfully: “Lives alone upstairs and now stops once to catch breath; missed two refills when travel money ran out.” Such details influence discharge safety and interpretation of apparent treatment failure.</p>
-    </section>
-    <details class="local companions"><summary>Review the written lesson<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><a href="t2-history-taking.html">T2 · History taking: reconstructing the illness</a></li>
-    </ul></details>
-    <section class="case-study" id="worked-case" aria-labelledby="case-heading">
-    <p class="case-label">Worked case</p><h2 id="case-heading">“Not taking treatment” has more than one meaning</h2><p class="case-stem">A patient with poorly controlled BP brings empty packets. They have been dividing tablets to make a month's supply last two months after losing work.</p><ol class="case-reasoning">
-    <li><strong>Clarify the exposure.</strong> Record actual intake and duration rather than documenting the listed dose as taken. Ask privately about access and side effects.</li>
-    <li><strong>Use the information.</strong> Report the barrier to the treating team so a feasible plan can be discussed. Increasing a nominal prescription without reconciling use could misjudge response.</li>
-    </ol></section>
-    <section class="revision" id="recall"><p class="flag">Recall</p><h2>Check your reasoning</h2><p>Try each question, then open the explanation.</p>
-    <details class="quiz"><summary><span class="qtype">Q1</span><span>How many pack-years are 20 cigarettes daily for five years, then 10 daily for ten years?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Using 20 cigarettes per pack: 1 × 5 plus 0.5 × 10 = 10 pack-years. Calculate each period separately rather than averaging years without weighting.</p><p class="answer-link"><a href="#context">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q2</span><span>Why ask about stairs and shopping in addition to occupation?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>They give a baseline for exertional symptoms, independence, home safety and practical support. A job title does not capture those demands.</p><p class="answer-link"><a href="#context">Revisit the explanation</a></p></div></details>
-    </section>
-    <footer class="reader-footer"><p class="top-link"><a href="t1-bedside-reasoning.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
-    <nav class="pager" aria-label="Previous and next chapters">
-    <a href="p1f-family-occupation.html" rel="prev"><small>← Previous · P1F</small>Family history and occupational exposure</a>
-    <a href="p1h-obstetric-gynaecological.html" rel="next"><small>Next → · P1H</small>Obstetric and gynaecological history</a>
-    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Bedside Clinic</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>Personal, social and economic history</h1>
+  <p class="lede"><span><em>Topic</em>P1G</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>Practical + viva</span><span><em>Marks</em>5 marks shared · History taking</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Station</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="p1g" data-topic="p1g" data-term="1" data-track="practical">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="P1.8" title="Must know">MK</abbr><a href="#context">Invite sensitive information without judgement</a></li></ul><p class="marks-line weight" data-mark-group="History taking" data-marks="5"><strong>5 marks shared</strong> · <span>History taking · whole practical exam head, not per activity</span></p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term I · <a class="map-link" href="t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Convert a label into usable information</a></nav>
+<h2>Understand it first</h2>
+<p><em>Zāti aur Samāji Ma'āshi Rūdād</em> relates illness to daily life. Ask <mark>concrete questions about living, working and obtaining care</mark> rather than assigning a social label.</p>
+<h2 id="context">Invite sensitive information without judgement</h2>
+<p>Ask permission to discuss daily routine. Explore <strong>intake and food access, appetite, sleep, bowel/bladder habits, activity, occupation, housing, ventilation, support, caring responsibilities, transport and ability to pay</strong> for investigations or medicines. Check which tasks the patient did independently before illness. Speak privately about <strong>alcohol, tobacco, other substances and personal safety</strong>; explain confidentiality and its safety limits.</p>
+<p>Present relevant details respectfully: "Lives alone upstairs and now stops once to catch breath; missed two refills when travel money ran out." Such details influence discharge safety and interpretation of apparent treatment failure.</p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>Convert a label into usable information</strong></figcaption>
+<ol class="flow-list">
+<li><strong>Exposure</strong><span>For smoking, product, amount per day and years; distinguish bidis, cigarettes and smokeless tobacco. For alcohol, drink, serving size, frequency and last use.</span></li>
+<li><strong>Quantify where valid</strong><span>For conventional 20-cigarette packs, 10 cigarettes/day for 20 years = (10 ÷ 20) × 20 = 10 pack-years. Do not silently convert different products to the same unit.</span></li>
+<li><strong>Impact</strong><span>Ask “What gets in the way of collecting the tablets?” and “Who helps when you are unwell?” Document transport, cost or side effects in the patient's terms.</span></li>
+</ol>
+<p class="atlas-note">Ask about exposure, impact and what would make care feasible. Verify rather than assuming behaviour from appearance.</p></figure>
+
+<div class="tw"><table><caption>Personal history checklist</caption>
+<thead>
+<tr>
+<th>Item</th>
+<th>Ask about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Item">Diet</td>
+<td data-label="Ask about">Vegetarian or mixed, meals per day, food access</td>
+</tr>
+<tr>
+<td data-label="Item">Appetite</td>
+<td data-label="Ask about">Normal, reduced or increased</td>
+</tr>
+<tr>
+<td data-label="Item">Sleep</td>
+<td data-label="Ask about">Duration, disturbance and cause (pain, breathlessness, worry)</td>
+</tr>
+<tr>
+<td data-label="Item">Bowel habits</td>
+<td data-label="Ask about">Frequency, consistency, recent change, blood</td>
+</tr>
+<tr>
+<td data-label="Item">Bladder habits</td>
+<td data-label="Ask about">Frequency, night urination, burning, stream</td>
+</tr>
+<tr>
+<td data-label="Item">Habits</td>
+<td data-label="Ask about">Tobacco (smoked or chewed), alcohol, other substances</td>
+</tr>
+<tr>
+<td data-label="Item">Activity</td>
+<td data-label="Ask about">Exercise, daily independence</td>
+</tr>
+<tr>
+<td data-label="Item">Socioeconomic</td>
+<td data-label="Ask about">Housing, crowding, ventilation, water, sanitation, income, support</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quantifying tobacco: pack-years.</strong> Pack-years = (cigarettes per day ÷ 20) × years smoked. For a bidi smoker, record number per day and years. For chewed tobacco, record type, frequency and duration.</p>
+<p><strong>Quantifying alcohol.</strong> Record type, amount, frequency and duration; ask about early-morning drinking and dependence. Screening questions such as CAGE (Cut down, Annoyed, Guilty, Eye-opener) can help.</p>
+<div class="note"><span class="k">Review the written lesson</span><p><a href="t2-history-taking.html">T2 · History taking: reconstructing the illness</a></p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Station guide →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Station guide</h2>
+<div class="q-exam"><span class="k">Practical station · History taking</span><p>Take a personal, social and socioeconomic history and quantify tobacco and alcohol use.</p></div>
+<ol class="steps"><li><strong><strong>Permission and privacy</strong></strong><span class="via">Explain confidentiality and its limits.</span></li><li><strong><strong>Daily routine</strong></strong><span class="via">Diet, appetite, sleep, bowel and bladder habits.</span></li><li><strong><strong>Habits</strong></strong><span class="via">Tobacco (type, amount, years), alcohol, other substances.</span></li><li><strong><strong>Function</strong></strong><span class="via">Independence before illness, stairs, shopping, work.</span></li><li><strong><strong>Social</strong></strong><span class="via">Housing, support, carers, transport, cost of care.</span></li><li><strong><strong>Safety</strong></strong><span class="via">Ask privately about personal safety.</span></li><li><strong><strong>Present</strong></strong><span class="via">Relevant details, respectfully, without labels.</span></li></ol>
+<p><strong>How to present:</strong> "Mixed diet, appetite reduced for a month, sleep disturbed by cough. Bowel and bladder normal. Smoked 20 cigarettes a day for 20 years (20 pack-years), stopped 2 years ago. Occasional alcohol. Lives with his wife in a one-room house; works as a daily-wage labourer."</p>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> "Not taking treatment" has more than one meaning</h3><p>A patient with poorly controlled BP brings empty packets. They have been dividing tablets to make a month's supply last two months after losing work.</p>
+<ol class="ask">
+<li>What exposure should be clarified?</li>
+<li>How is the information used?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Clarify the exposure.</strong> Record actual intake and duration rather than documenting the listed dose as taken. Ask privately about access and side effects.</li>
+<li><strong>Use the information.</strong> Report the barrier to the treating team so a feasible plan can be discussed. Increasing a nominal prescription without reconciling use could misjudge response.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Calculate the pack-years</h3><p>A patient smoked 20 cigarettes daily for five years, then 10 daily for ten years.</p>
+<ol class="ask">
+<li>How many pack-years?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Using 20 cigarettes per pack: 1 × 5 plus 0.5 × 10 = <mark>10 pack-years</mark>. Calculate each period separately rather than averaging years without weighting.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Stairs and shopping</h3><p>A retired teacher is breathless.</p>
+<ol class="ask">
+<li>Why ask about stairs and shopping in addition to occupation?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>They give a <strong>baseline</strong> for exertional symptoms, independence, home safety and practical support. A job title does not capture those demands.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<h3>Key facts</h3>
+<div class="nums"><div><b>Pack-years</b><span>Cigarettes per day ÷ 20 × years</span></div><div><b>CAGE</b><span>Cut down, Annoyed, Guilty, Eye-opener</span></div><div><b>Privacy</b><span>For habits and personal safety</span></div><div><b>Baseline</b><span>Independence before illness</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Personal history</span><p class="hook">"DABS-HAS": Diet, Appetite, Bowel, Sleep, Habits, Activity, Social circumstances (and bladder).</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+
+<div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>What does the personal history include?</summary><div class="a">Diet, appetite, sleep, bowel and bladder habits, habits such as tobacco and alcohol, and activity.</div></details><details class="viva"><summary><span class="n">2</span>How are pack-years calculated?</summary><div class="a">Cigarettes per day divided by 20, multiplied by years smoked.</div></details><details class="viva"><summary><span class="n">3</span>Calculate pack-years for 10 cigarettes a day for 20 years.</summary><div class="a">0.5 × 20 = 10 pack-years.</div></details><details class="viva"><summary><span class="n">4</span>What is the CAGE questionnaire?</summary><div class="a">Four screening questions for alcohol problems: Cut down, Annoyed, Guilty, Eye-opener.</div></details><details class="viva"><summary><span class="n">5</span>Why ask about sleep?</summary><div class="a">Disturbance may reflect pain, breathlessness, urinary frequency or mood.</div></details><details class="viva"><summary><span class="n">6</span>Why ask about housing and ventilation?</summary><div class="a">They affect infections such as tuberculosis and safety at discharge.</div></details><details class="viva"><summary><span class="n">7</span>Why ask about the cost of medicines?</summary><div class="a">Inability to pay may explain apparent treatment failure.</div></details><details class="viva"><summary><span class="n">8</span>How should sensitive questions be asked?</summary><div class="a">Privately, with permission, without judgement, explaining confidentiality.</div></details><details class="viva"><summary><span class="n">9</span>Why record independence before illness?</summary><div class="a">It is the baseline for judging new loss of function.</div></details><details class="viva"><summary><span class="n">10</span>Should a social label be used instead of details?</summary><div class="a">No; record concrete facts about living, working and access to care.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="p1f-family-occupation.html"><small>← Previous · P1F</small>Family history and occupational exposure</a><a rel="next" href="p1h-obstetric-gynaecological.html"><small>Next · P1H →</small>Obstetric and gynaecological history</a></nav>
+<details class="topics" id="term-map"><summary>All 62 topics</summary><div class="term"><h4>Term I · Theory</h4><ol><li><a class="chapter-entry" href="t1-bedside-reasoning.html"><span class="c">T1</span>From a bedside finding to a working diagnosis</a></li><li><a class="chapter-entry" href="t2-history-taking.html"><span class="c">T2</span>History taking: reconstructing the illness</a></li><li><a class="chapter-entry" href="t3-general-examination.html"><span class="c">T3</span>General examination and the four vital signs</a></li><li><a class="chapter-entry" href="t4-digestive-system.html"><span class="c">T4</span>History and examination of the digestive system</a></li></ol></div><div class="term"><h4>Term I · Practical</h4><ol><li><a class="chapter-entry" href="p1a-patient-profile.html"><span class="c">P1A</span>Opening the interview and recording the patient profile</a></li><li><a class="chapter-entry" href="p1b-chief-complaints.html"><span class="c">P1B</span>Eliciting and presenting chief complaints</a></li><li><a class="chapter-entry" href="p1c-present-illness.html"><span class="c">P1C</span>Building the history of the present illness</a></li><li><a class="chapter-entry" href="p1d-past-illness.html"><span class="c">P1D</span>Taking a past illness history</a></li><li><a class="chapter-entry" href="p1e-treatment-surgery.html"><span class="c">P1E</span>Reconciling medicines, reactions and operations</a></li><li><a class="chapter-entry" href="p1f-family-occupation.html"><span class="c">P1F</span>Family history and occupational exposure</a></li><li><a class="chapter-entry" href="p1g-personal-social.html" aria-current="page"><span class="c">P1G</span>Personal, social and economic history</a></li><li><a class="chapter-entry" href="p1h-obstetric-gynaecological.html"><span class="c">P1H</span>Obstetric and gynaecological history</a></li><li><a class="chapter-entry" href="p2a-general-appearance.html"><span class="c">P2A</span>The first look at the patient</a></li><li><a class="chapter-entry" href="p2b-facial-appearance.html"><span class="c">P2B</span>Facial appearance and expression</a></li><li><a class="chapter-entry" href="p2c-build-nutrition.html"><span class="c">P2C</span>Build, nutrition and weight change</a></li><li><a class="chapter-entry" href="p2d-gait-stance-posture.html"><span class="c">P2D</span>Gait, stance, posture and decubitus</a></li><li><a class="chapter-entry" href="p2e-external-signs.html"><span class="c">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a></li><li><a class="chapter-entry" href="p2f-jugular-venous-pressure.html"><span class="c">P2F</span>Measuring the jugular venous pressure</a></li><li><a class="chapter-entry" href="p2g-nails.html"><span class="c">P2G</span>Examining nails and recognising clubbing</a></li><li><a class="chapter-entry" href="p2h-lymph-nodes.html"><span class="c">P2H</span>Examining regional lymph nodes</a></li><li><a class="chapter-entry" href="p2i-skin.html"><span class="c">P2I</span>Describing a skin finding at the bedside</a></li><li><a class="chapter-entry" href="p2j-eyes-ears-nose-throat.html"><span class="c">P2J</span>Eyes, ears, nose, mouth and throat</a></li><li><a class="chapter-entry" href="p2k-measuring-vitals.html"><span class="c">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a></li><li><a class="chapter-entry" href="p3a-abdominal-inspection.html"><span class="c">P3A</span>Inspecting the abdomen</a></li><li><a class="chapter-entry" href="p3b-abdominal-palpation.html"><span class="c">P3B</span>Palpating the abdomen and assessing acute pain</a></li><li><a class="chapter-entry" href="p3c-abdominal-percussion.html"><span class="c">P3C</span>Percussing the abdomen: gas, liver and free fluid</a></li><li><a class="chapter-entry" href="p3d-abdominal-auscultation.html"><span class="c">P3D</span>Listening to bowel and vascular sounds</a></li></ol></div><div class="term"><h4>Term II · Theory</h4><ol><li><a class="chapter-entry" href="../term-2/t5-respiratory-system.html"><span class="c">T5</span>History and examination of the respiratory system</a></li><li><a class="chapter-entry" href="../term-2/t6-cardiovascular-system.html"><span class="c">T6</span>History and examination of the cardiovascular system</a></li><li><a class="chapter-entry" href="../term-2/t7-pulse.html"><span class="c">T7</span>Nabz: reading the arterial pulse</a></li><li><a class="chapter-entry" href="../term-2/t8-genitourinary-system.html"><span class="c">T8</span>History and examination of the genitourinary system</a></li><li><a class="chapter-entry" href="../term-2/t9-urine-and-stool.html"><span class="c">T9</span>Baul wa Barāz: what urine and stool can tell you</a></li></ol></div><div class="term"><h4>Term II · Practical</h4><ol><li><a class="chapter-entry" href="../term-2/p4a-respiratory-inspection.html"><span class="c">P4A</span>Watching the chest breathe</a></li><li><a class="chapter-entry" href="../term-2/p4b-respiratory-palpation.html"><span class="c">P4B</span>Feeling expansion and tactile vocal fremitus</a></li><li><a class="chapter-entry" href="../term-2/p4c-chest-percussion.html"><span class="c">P4C</span>Percussing lung fields and reading a chest film</a></li><li><a class="chapter-entry" href="../term-2/p4d-respiratory-auscultation.html"><span class="c">P4D</span>Listening to breath, added sounds and voice</a></li><li><a class="chapter-entry" href="../term-2/p5a-cardiac-inspection.html"><span class="c">P5A</span>Inspecting the precordium and peripheral circulation</a></li><li><a class="chapter-entry" href="../term-2/p5b-cardiac-palpation.html"><span class="c">P5B</span>Palpating the apex, heaves and thrills</a></li><li><a class="chapter-entry" href="../term-2/p5c-cardiac-percussion.html"><span class="c">P5C</span>Percussing cardiac dullness</a></li><li><a class="chapter-entry" href="../term-2/p5d-heart-sounds-ecg.html"><span class="c">P5D</span>Heart sounds, murmurs and the ECG</a></li><li><a class="chapter-entry" href="../term-2/p6a-pulse-sites-indicators.html"><span class="c">P6A</span>Finding pulse sites and describing each wave</a></li><li><a class="chapter-entry" href="../term-2/p6c-pulse-comparison.html"><span class="c">P6C</span>Pulse patterns, delays and an absent pulse</a></li><li><a class="chapter-entry" href="../term-2/p7a-genitourinary-inspection.html"><span class="c">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a></li><li><a class="chapter-entry" href="../term-2/p7b-genitourinary-palpation.html"><span class="c">P7B</span>Palpating the kidney and differentiating scrotal swellings</a></li><li><a class="chapter-entry" href="../term-2/p7c-bladder-percussion.html"><span class="c">P7C</span>Percussing a full bladder versus free fluid</a></li><li><a class="chapter-entry" href="../term-2/p7d-renal-bruit.html"><span class="c">P7D</span>Listening for a renal artery bruit</a></li></ol></div><div class="term"><h4>Term III · Theory</h4><ol><li><a class="chapter-entry" href="../term-3/t10-nervous-system.html"><span class="c">T10</span>History and examination of the nervous system</a></li><li><a class="chapter-entry" href="../term-3/t11-musculoskeletal-system.html"><span class="c">T11</span>History and examination of joints, limbs and spine</a></li></ol></div><div class="term"><h4>Term III · Practical</h4><ol><li><a class="chapter-entry" href="../term-3/p8a-higher-functions.html"><span class="c">P8A</span>Examining higher functions at the bedside</a></li><li><a class="chapter-entry" href="../term-3/p8b-unconscious-patient.html"><span class="c">P8B</span>Assessing an unresponsive patient</a></li><li><a class="chapter-entry" href="../term-3/p8c-cranium-spine.html"><span class="c">P8C</span>Examining the cranium and spine in a neurological patient</a></li><li><a class="chapter-entry" href="../term-3/p8d-cranial-nerves.html"><span class="c">P8D</span>Testing the twelve cranial nerves</a></li><li><a class="chapter-entry" href="../term-3/p8e-motor-functions.html"><span class="c">P8E</span>Examining muscle bulk, tone, power and coordination</a></li><li><a class="chapter-entry" href="../term-3/p8f-sensory-functions.html"><span class="c">P8F</span>Testing and mapping sensory loss</a></li><li><a class="chapter-entry" href="../term-3/p8g-reflexes.html"><span class="c">P8G</span>Eliciting and interpreting reflexes</a></li><li><a class="chapter-entry" href="../term-3/p8h-trophic-changes.html"><span class="c">P8H</span>Examining trophic changes and the insensate foot</a></li><li><a class="chapter-entry" href="../term-3/p8i-cerebellar-functions.html"><span class="c">P8I</span>Examining cerebellar coordination</a></li><li><a class="chapter-entry" href="../term-3/p8j-psychiatric-assessment.html"><span class="c">P8J</span>Psychiatric history and the mental state examination</a></li><li><a class="chapter-entry" href="../term-3/p9a-joint-inspection.html"><span class="c">P9A</span>Inspecting joints and observing functional gait</a></li><li><a class="chapter-entry" href="../term-3/p9b-joint-palpation.html"><span class="c">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a></li><li><a class="chapter-entry" href="../term-3/p9c-joint-movement.html"><span class="c">P9C</span>Examining active and passive joint movement</a></li><li><a class="chapter-entry" href="../term-3/p9d-spine-investigations.html"><span class="c">P9D</span>Examining the spine and interpreting musculoskeletal tests</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Bedside Clinic · P1G Personal, social and economic history</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
