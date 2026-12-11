@@ -301,7 +301,12 @@ def polish(panel_html, tab):
         heads = [th.get_text(' ', strip=True) for th in tb.select('thead th')]
         rows = tb.select('tbody tr')
         longest = max((len(td.get_text(strip=True)) for tr in rows for td in tr.find_all('td')), default=0)
-        if len(heads) >= 3 and longest > 40:
+        # a table that cannot fit a 320 px phone (its longest words cannot wrap) is stacked as cards
+        cols = [[c.get_text(' ', strip=True) for c in tr.find_all(['td', 'th'])] for tr in tb.find_all('tr')]
+        widest = [max((len(w) for row in cols if k < len(row) for w in row[k].split()), default=0)
+                  for k in range(len(heads))]
+        min_px = sum(w * 8.5 + 18 for w in widest)
+        if len(heads) >= 3 and (longest > 40 or min_px > 290):
             tb['class'] = tb.get('class', []) + ['st']
         for tr in rows:
             for k, td in enumerate(tr.find_all('td')):
