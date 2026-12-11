@@ -63,12 +63,18 @@ def legacy_info(path):
     weight = main.select_one('[data-shared-marks]')
     objectives = []
     for li in s.select('details.local li'):
-        ab = li.select_one('abbr.rank')
-        if ab is None:          # heading without its own syllabus row
+        abs_ = li.select('abbr.rank')
+        if not abs_:            # heading without its own syllabus row
             continue
         a = li.select_one('a')
-        objectives.append({'row': ab['data-row'], 'rank': ab.get_text(strip=True),
-                           'text': (a or li).get_text(' ', strip=True).replace(ab.get_text(strip=True), '', 1).strip()})
+        text = (a or li).get_text(' ', strip=True)
+        if a is None:
+            for ab in abs_:
+                text = text.replace(ab.get_text(strip=True), '', 1)
+        # one list item can carry several syllabus rows (e.g. 32.1 and 33.1)
+        ranks = [{'row': ab['data-row'], 'rank': ab.get_text(strip=True)} for ab in abs_]
+        objectives.append({'row': ranks[0]['row'], 'rank': ranks[0]['rank'],
+                           'ranks': ranks, 'text': text.strip()})
     figures = {}
     for f in main.select('figure'):
         if f.get('id'):
@@ -364,7 +370,7 @@ def polish(panel_html, tab):
 
 # --------------------------------------------------------------------------- page assembly
 def lede(info):
-    ranks = [o['rank'] for o in info['objectives']]
+    ranks = [r['rank'] for o in info['objectives'] for r in o['ranks']]
     pri = next((r for r in ('MK', 'DK', 'NK') if r in ranks), None)
     fmt = info['weight']['span'].split('eligible:')[-1].strip()
     fmt = fmt.replace(' and ', ' + ')
@@ -379,7 +385,9 @@ def lede(info):
 def syllabus_box(info):
     w = info['weight']
     items = ''.join(
-        f'<li><abbr class="rank {o["rank"].lower()}" data-row="{o["row"]}" title="{RANK_NAME[o["rank"]]}">{o["rank"]}</abbr>'
+        '<li>' + ' '.join(
+            f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
+            for r in o['ranks']) +
         f'<span>{html.escape(o["text"])}</span></li>' for o in info['objectives'])
     ul = f'<ul>{items}</ul>' if items else '<p class="small" style="margin:0">Covered within the shared topic; no separate objective row in the syllabus table.</p>'
     return (f'<div class="syl" id="syllabus"><span class="k">In the syllabus</span>{ul}'
