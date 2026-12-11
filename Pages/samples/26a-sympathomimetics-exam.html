@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26A Sympathomimetics · Exam version · Modern pharmacology</title>
+<style>
+  @font-face { font-family:"Noto Nastaliq Urdu"; src:url("../../assets/fonts/NotoNastaliqUrdu-Variable.ttf") format("truetype"); font-weight:400 700; font-display:swap; }
+  :root { color-scheme:light; --paper:#fff; --side:#f6f8f7; --ink:#232724; --muted:#59645e; --line:#dde3df; --accent:#2f6b50; --tint:#ecf5ef;
+          --gold:#8a5a00; --goldbg:#fff6df; --red:#a32626; --redbg:#fdecec; --blue:#1f5b94; --bluebg:#e9f2fb;
+          font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
+  @media (prefers-color-scheme:dark) { :root { color-scheme:dark; --paper:#1f2120; --side:#181a19; --ink:#eceeed; --muted:#b2bcb6; --line:#3c4540; --accent:#9fd3b6; --tint:#26352c;
+          --gold:#f1c76b; --goldbg:#3a3020; --red:#ff9b9b; --redbg:#3d2323; --blue:#9cc8f2; --bluebg:#1e2d3d; } }
+  *,*::before,*::after { box-sizing:border-box; }
+  body { margin:0; background:var(--side); color:var(--ink); line-height:1.6; font-size:16.5px; }
+  a { color:var(--accent); text-underline-offset:.18em; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 14px 40px; }
+  header.top { background:var(--paper); border-bottom:1px solid var(--line); }
+  header.top .wrap { padding-top:14px; padding-bottom:14px; }
+  .crumb { font-size:.82rem; color:var(--muted); }
+  h1 { font-size:1.55rem; line-height:1.25; margin:.3rem 0 .4rem; letter-spacing:-.01em; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:.4rem 0 0; }
+  .tag { font-size:.75rem; padding:2px 9px; border-radius:99px; background:var(--tint); color:var(--accent); font-weight:600; }
+  .tag.sample { background:var(--goldbg); color:var(--gold); }
+  nav.jump { position:sticky; top:0; z-index:3; background:var(--paper); border-bottom:1px solid var(--line); }
+  nav.jump .wrap { display:flex; gap:6px; overflow-x:auto; padding:8px 14px; scrollbar-width:none; }
+  nav.jump .wrap::-webkit-scrollbar { display:none; }
+  nav.jump a { flex:none; text-decoration:none; font-size:.82rem; font-weight:600; padding:5px 11px; border-radius:99px; border:1px solid var(--line); color:var(--ink); background:var(--paper); }
+  nav.jump a:hover { border-color:var(--accent); color:var(--accent); }
+  section.card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin:16px 0; scroll-margin-top:56px; }
+  h2 { font-size:1.2rem; margin:0 0 .2rem; display:flex; align-items:center; gap:.5rem; }
+  h2 .n { flex:none; width:1.7rem; height:1.7rem; border-radius:8px; background:var(--accent); color:var(--paper); font-size:.9rem; display:grid; place-items:center; }
+  h3 { font-size:1.02rem; margin:1.1rem 0 .4rem; color:var(--accent); }
+  .sub { color:var(--muted); font-size:.9rem; margin:0 0 .6rem; }
+  .oneline { background:var(--tint); border-radius:10px; padding:9px 12px; margin:.6rem 0; font-size:.95rem; }
+  .oneline b { color:var(--accent); }
+  .split { display:flex; flex-wrap:wrap; gap:6px; margin:.5rem 0 .8rem; }
+  .split span { font-size:.8rem; border:1px dashed var(--accent); color:var(--accent); border-radius:8px; padding:3px 8px; }
+  ol.pts, ul.pts { margin:.3rem 0 .6rem; padding-left:1.3rem; }
+  ol.pts li, ul.pts li { margin:.18rem 0; }
+  .tbl { width:100%; overflow-x:auto; margin:.4rem 0 .7rem; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; min-width:520px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--tint); color:var(--accent); font-weight:700; }
+  td .d { font-weight:650; }
+  .up { color:var(--red); font-weight:700; } .down { color:var(--blue); font-weight:700; }
+  .memo { background:var(--goldbg); border-left:4px solid var(--gold); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
+  .memo .t { font-weight:700; color:var(--gold); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
+  .memo p { margin:.25rem 0 0; }
+  .warn { background:var(--redbg); border-left:4px solid var(--red); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
+  .warn .t { font-weight:700; color:var(--red); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
+  .tip { background:var(--bluebg); border-left:4px solid var(--blue); border-radius:10px; padding:10px 12px; margin:.7rem 0; }
+  .tip .t { font-weight:700; color:var(--blue); font-size:.86rem; text-transform:uppercase; letter-spacing:.04em; }
+  .ladder { display:grid; gap:6px; margin:.5rem 0 .8rem; }
+  .rung { display:grid; grid-template-columns:7.5rem 1fr; gap:8px; align-items:center; font-size:.9rem; }
+  .rung .dose { font-weight:700; text-align:right; }
+  .rung .bar { border-radius:8px; padding:6px 10px; color:#fff; }
+  .r1 { background:#3d8a63; width:45%; } .r2 { background:#c27a14; width:70%; } .r3 { background:#b23a3a; width:100%; }
+  /* MCQ */
+  .score { font-size:.9rem; color:var(--muted); margin:.2rem 0 .6rem; }
+  .score b { color:var(--accent); }
+  .q { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:10px 0; }
+  .q .stem { font-weight:650; margin:0 0 .45rem; }
+  .q .opts { display:grid; gap:6px; }
+  .q button.opt { text-align:left; font:inherit; font-size:.95rem; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .q button.opt:hover:not([disabled]) { border-color:var(--accent); }
+  .q button.opt.right { background:var(--tint); border-color:var(--accent); color:var(--accent); font-weight:700; }
+  .q button.opt.wrong { background:var(--redbg); border-color:var(--red); color:var(--red); }
+  .q button.opt[disabled] { cursor:default; }
+  .q .why { display:none; margin:.5rem 0 0; font-size:.9rem; color:var(--muted); }
+  .q.done .why { display:block; }
+  .btnrow { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { font:inherit; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:99px; border:1px solid var(--accent); background:var(--paper); color:var(--accent); cursor:pointer; }
+  /* viva */
+  details.viva { border:1px solid var(--line); border-radius:10px; margin:8px 0; background:var(--paper); }
+  details.viva summary { list-style:none; cursor:pointer; padding:9px 12px; font-weight:650; display:flex; gap:.6rem; }
+  details.viva summary::-webkit-details-marker { display:none; }
+  details.viva summary::after { content:"+"; margin-left:auto; color:var(--muted); }
+  details.viva[open] summary::after { content:"−"; }
+  details.viva .a { padding:0 12px 10px; color:var(--ink); }
+  /* Urdu */
+  .ur { font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif; direction:rtl; unicode-bidi:isolate; line-height:2.1; font-size:1.02rem; }
+  .gloss td:first-child { font-weight:650; white-space:nowrap; }
+  .gloss td.ur { text-align:right; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; padding:18px 10px 30px; }
+  @media (max-width:520px) { body { font-size:16px; } h1 { font-size:1.35rem; } section.card { padding:13px 12px; border-radius:12px; } .rung { grid-template-columns:5.6rem 1fr; } }
+  @media print { nav.jump, .btnrow { display:none; } body { background:#fff; } section.card { break-inside:avoid-page; border-color:#bbb; } .q .why { display:block; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="crumb">Modern pharmacology / Term I / Topic 26 · <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">full explanation page</a></div>
+  <h1>26A Sympathomimetics: exam version</h1>
+  <div class="tags">
+    <span class="tag">UNIUG-IA · Paper I · Term I</span>
+    <span class="tag">Topic 26 · MCQ + LAQ</span>
+    <span class="tag">Must know</span>
+    <span class="tag sample">Sample format</span>
+  </div>
+</div></header>
+
+<nav class="jump" aria-label="Sections"><div class="wrap">
+  <a href="#answer">✍️ 10-mark answer</a>
+  <a href="#memory">🧠 Mnemonics</a>
+  <a href="#sheet">📄 1-page revision</a>
+  <a href="#saq">📝 Short notes</a>
+  <a href="#mcq">✅ MCQs</a>
+  <a href="#viva">🎤 Viva</a>
+  <a href="#urdu">🔤 Urdu terms</a>
+  <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">📘 Understand it</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ===================================================== 1. LAQ -->
+<section class="card" id="answer">
+  <h2><span class="n">1</span>The 10-mark answer</h2>
+  <p class="sub">Q. Classify sympathomimetic drugs. Describe the pharmacological actions, uses and adverse effects of adrenaline.</p>
+  <div class="split" aria-label="Suggested mark split">
+    <span>Definition · 1</span><span>Classification · 3</span><span>Receptors &amp; actions · 2</span><span>Uses · 2</span><span>Adverse effects &amp; CI · 2</span>
+  </div>
+  <div class="oneline"><b>In one line:</b> sympathomimetics copy the "fight or flight" nerve messenger (noradrenaline / adrenaline): the heart beats faster, vessels tighten, airways open, pupils widen.</div>
+
+  <h3>Definition</h3>
+  <p>Drugs that produce effects similar to stimulation of the <b>sympathetic</b> (adrenergic) nervous system are called <b>sympathomimetics</b> or <b>adrenergic agonists</b>.</p>
+
+  <h3>Classification A: by mode of action</h3>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>How it works</th><th>Drugs</th></tr>
+    <tr><td class="d">1. Direct-acting: catecholamines</td><td>Act on α/β receptors themselves</td><td>Adrenaline, noradrenaline, isoprenaline, dopamine, dobutamine</td></tr>
+    <tr><td class="d">2. Direct-acting: non-catecholamines</td><td>Act on receptors; oral, longer acting</td><td>Phenylephrine, salbutamol, terbutaline, salmeterol, formoterol, clonidine, xylometazoline</td></tr>
+    <tr><td class="d">3. Indirect-acting</td><td>Release stored noradrenaline or block its reuptake</td><td>Amphetamine, tyramine, cocaine (reuptake block), methylphenidate</td></tr>
+    <tr><td class="d">4. Mixed-acting</td><td>Both direct and indirect</td><td>Ephedrine, pseudoephedrine, mephentermine</td></tr>
+  </table></div>
+
+  <h3>Classification B: by therapeutic use</h3>
+  <div class="tbl"><table>
+    <tr><th>Use</th><th>Drugs</th></tr>
+    <tr><td class="d">1. Pressor agents (raise BP)</td><td>Noradrenaline, phenylephrine, ephedrine, mephentermine, dopamine</td></tr>
+    <tr><td class="d">2. Cardiac stimulants</td><td>Adrenaline, isoprenaline, dobutamine</td></tr>
+    <tr><td class="d">3. Bronchodilators (β₂)</td><td>Salbutamol, terbutaline, salmeterol, formoterol</td></tr>
+    <tr><td class="d">4. Nasal decongestants (α)</td><td>Xylometazoline, oxymetazoline, naphazoline, phenylephrine, pseudoephedrine</td></tr>
+    <tr><td class="d">5. CNS stimulants</td><td>Amphetamine, dexamphetamine, methylphenidate</td></tr>
+    <tr><td class="d">6. Uterine relaxants (tocolytics)</td><td>Ritodrine, isoxsuprine, terbutaline</td></tr>
+    <tr><td class="d">7. Central α₂ agonists (lower BP)</td><td>Clonidine, methyldopa (acts through its α₂-active metabolite)</td></tr>
+  </table></div>
+
+  <h3>Receptors and what they do</h3>
+  <div class="tbl"><table>
+    <tr><th>Receptor</th><th>Main site</th><th>Effect of stimulation</th></tr>
+    <tr><td class="d">α₁</td><td>Blood vessels, radial muscle of iris, bladder neck</td><td>Vasoconstriction <span class="up">↑BP</span>, mydriasis, urinary retention</td></tr>
+    <tr><td class="d">α₂</td><td>Nerve endings, brainstem (CNS)</td><td>↓ noradrenaline release, ↓ sympathetic outflow <span class="down">↓BP</span></td></tr>
+    <tr><td class="d">β₁</td><td>Heart, kidney (JG cells)</td><td><span class="up">↑</span> heart rate, <span class="up">↑</span> force, <span class="up">↑</span> conduction; renin release</td></tr>
+    <tr><td class="d">β₂</td><td>Bronchi, skeletal-muscle vessels, uterus, liver, muscle</td><td>Bronchodilatation, vasodilatation, uterine relaxation, glycogenolysis; tremor, K⁺ shift into cells</td></tr>
+    <tr><td class="d">β₃</td><td>Fat, bladder</td><td>Lipolysis, detrusor relaxation</td></tr>
+  </table></div>
+
+  <h3>Actions of adrenaline (α + β)</h3>
+  <ol class="pts">
+    <li><b>Heart (β₁):</b> ↑ rate, ↑ force, ↑ cardiac output, ↑ O₂ demand; can cause arrhythmia.</li>
+    <li><b>Blood pressure:</b> moderate dose: systolic <span class="up">↑</span> (β₁), diastolic <span class="down">↓</span> (β₂ vasodilatation in muscle). High dose: both rise (α₁ vasoconstriction).</li>
+    <li><b>Vessels:</b> constricts skin and mucosal vessels (α₁); dilates skeletal-muscle vessels (β₂).</li>
+    <li><b>Bronchi (β₂):</b> powerful bronchodilatation; also reduces mucosal swelling (α₁).</li>
+    <li><b>Eye:</b> mydriasis (α₁ on radial muscle); lowers intra-ocular pressure.</li>
+    <li><b>Metabolic:</b> hyperglycaemia (glycogenolysis), lipolysis, hypokalaemia (K⁺ into cells).</li>
+    <li><b>Uterus:</b> relaxes during pregnancy (β₂).</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>Drug (IV)</th><th>Systolic BP</th><th>Diastolic BP</th><th>Heart rate</th></tr>
+    <tr><td class="d">Adrenaline</td><td class="up">↑</td><td class="down">↓ / no change</td><td class="up">↑</td></tr>
+    <tr><td class="d">Noradrenaline</td><td class="up">↑↑</td><td class="up">↑↑</td><td class="down">↓ (reflex)</td></tr>
+    <tr><td class="d">Isoprenaline</td><td>↑ / no change</td><td class="down">↓↓</td><td class="up">↑↑</td></tr>
+  </table></div>
+
+  <h3>Therapeutic uses</h3>
+  <ol class="pts">
+    <li><b>Anaphylactic shock (drug of choice):</b> adrenaline <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if needed. Child: 0.01 mg/kg.</li>
+    <li><b>Cardiac arrest:</b> adrenaline <b>1 mg IV</b> (10 mL of 1:10,000) every 3–5 min during resuscitation.</li>
+    <li><b>With local anaesthetics</b> (1:200,000 – 1:100,000): prolongs action, reduces systemic toxicity and bleeding.</li>
+    <li><b>Local haemostatic:</b> epistaxis, tooth socket (topical adrenaline-soaked gauze).</li>
+    <li><b>Shock:</b> noradrenaline (septic shock), dobutamine / dopamine (cardiogenic shock).</li>
+    <li><b>Bronchial asthma:</b> salbutamol / terbutaline inhaled for acute relief; salmeterol / formoterol with inhaled steroid for maintenance.</li>
+    <li><b>Hypotension during spinal anaesthesia:</b> ephedrine, phenylephrine, mephentermine.</li>
+    <li><b>Nasal congestion:</b> xylometazoline / oxymetazoline drops (short course only).</li>
+    <li><b>Eye:</b> phenylephrine as a mydriatic for fundus examination (no cycloplegia).</li>
+    <li><b>Premature labour:</b> ritodrine, isoxsuprine, terbutaline.</li>
+    <li><b>ADHD, narcolepsy:</b> methylphenidate, amphetamine.</li>
+    <li><b>Hypertension:</b> clonidine, methyldopa (methyldopa is safe in pregnancy).</li>
+  </ol>
+
+  <h3>Adverse effects</h3>
+  <ol class="pts">
+    <li>Palpitation, tachycardia, <b>arrhythmias</b>, angina.</li>
+    <li>Severe <b>hypertension</b> → cerebral haemorrhage (overdose / rapid IV).</li>
+    <li>Anxiety, restlessness, headache, <b>tremor</b> (especially β₂ agonists).</li>
+    <li>Hyperglycaemia, <b>hypokalaemia</b>.</li>
+    <li>Tissue necrosis if noradrenaline leaks out of the vein (antidote: infiltrate <b>phentolamine</b>).</li>
+    <li><b>Rebound congestion</b> after prolonged nasal decongestant use.</li>
+    <li>Dependence and abuse with amphetamines.</li>
+  </ol>
+
+  <h3>Contraindications and interactions</h3>
+  <ol class="pts">
+    <li>Hypertension, ischaemic heart disease, arrhythmias, hyperthyroidism.</li>
+    <li>Angle-closure glaucoma (mydriatics).</li>
+    <li>Adrenaline with local anaesthetic in <b>fingers, toes, penis, ear lobes</b> (end arteries): traditionally avoided.</li>
+    <li><b>MAO inhibitors</b> + indirect agents (ephedrine, amphetamine, tyramine-rich cheese) → hypertensive crisis.</li>
+    <li><b>Non-selective β-blockers</b> + adrenaline → unopposed α → severe hypertension with reflex bradycardia.</li>
+    <li><b>Halothane</b> sensitises the heart to catecholamines → arrhythmia.</li>
+  </ol>
+  <div class="warn"><div class="t">Exam trap</div><p>There is <b>no absolute contraindication</b> to adrenaline in true anaphylaxis, even in heart disease. Write this line; examiners look for it.</p></div>
+  <div class="tip"><div class="t">Scoring tip</div><p>Draw both classification tables and the BP table. Tables score faster than paragraphs and show the examiner the structure at a glance.</p></div>
+</section>
+
+<!-- ===================================================== 2. Mnemonics -->
+<section class="card" id="memory">
+  <h2><span class="n">2</span>Mnemonics</h2>
+  <div class="memo"><div class="t">Receptors</div><p><b>"1 heart, 2 lungs":</b> β<b>1</b> acts on the heart (you have 1 heart), β<b>2</b> on the lungs (you have 2 lungs). <b>α1 Constricts, α2 Calms</b> (reduces outflow).</p></div>
+  <div class="memo"><div class="t">Dopamine dose ladder</div><p><b>"Dose goes up, the letters go down: D → B → A".</b> Low dose = Dopamine receptors (kidney), medium = Beta₁ (heart), high = Alpha₁ (vessels).</p></div>
+  <div class="ladder" aria-label="Dopamine dose ladder">
+    <div class="rung"><span class="dose">2–5 µg/kg/min</span><span class="bar r1">D₁: renal &amp; mesenteric vasodilatation</span></div>
+    <div class="rung"><span class="dose">5–10</span><span class="bar r2">β₁: ↑ force, ↑ output</span></div>
+    <div class="rung"><span class="dose">&gt; 10</span><span class="bar r3">α₁: vasoconstriction, ↑ BP</span></div>
+  </div>
+  <div class="memo"><div class="t">Name endings</div><p><b>-terol / -taline / -butamol</b> = β₂ bronchodilators (salbu<b>tamol</b>, salme<b>terol</b>, formo<b>terol</b>, terbu<b>taline</b>). <b>-zoline</b> = nasal α agonists (xylometa<b>zoline</b>, oxymeta<b>zoline</b>, napha<b>zoline</b>).</p></div>
+  <div class="memo"><div class="t">Why catecholamines fail orally</div><p><b>"MAO and COMT eat them in the gut."</b> Destroyed in the gut wall and liver, so they are given by injection or inhalation; they are short acting and enter the brain poorly.</p></div>
+  <div class="memo"><div class="t">Dale's vasomotor reversal</div><p><b>"Block α, adrenaline drops BP."</b> After an α-blocker, only adrenaline's β₂ vasodilatation remains, so BP falls instead of rising.</p></div>
+</section>
+
+<!-- ===================================================== 3. One-page revision -->
+<section class="card" id="sheet">
+  <h2><span class="n">3</span>One-page revision sheet</h2>
+  <p class="sub">The night before the exam: read this table only.</p>
+  <div class="tbl"><table>
+    <tr><th>Drug</th><th>Receptor</th><th>Key use</th><th>Watch out</th></tr>
+    <tr><td class="d">Adrenaline</td><td>α + β</td><td>Anaphylaxis (0.5 mg IM), cardiac arrest, with LA</td><td>Arrhythmia, ↑BP</td></tr>
+    <tr><td class="d">Noradrenaline</td><td>α₁, β₁</td><td>Septic shock (IV infusion)</td><td>Extravasation necrosis → phentolamine</td></tr>
+    <tr><td class="d">Isoprenaline</td><td>β₁ + β₂</td><td>Heart block, bradycardia (rare now)</td><td>Tachycardia, ↓ diastolic BP</td></tr>
+    <tr><td class="d">Dopamine</td><td>D₁ → β₁ → α₁</td><td>Cardiogenic shock</td><td>Dose-dependent effects</td></tr>
+    <tr><td class="d">Dobutamine</td><td>β₁</td><td>Cardiogenic shock, acute heart failure</td><td>Tachyarrhythmia</td></tr>
+    <tr><td class="d">Phenylephrine</td><td>α₁</td><td>Spinal hypotension, mydriatic, decongestant</td><td>Reflex bradycardia</td></tr>
+    <tr><td class="d">Ephedrine</td><td>Mixed</td><td>Spinal hypotension</td><td>Tachyphylaxis, insomnia</td></tr>
+    <tr><td class="d">Salbutamol</td><td>β₂</td><td>Acute asthma (inhaled)</td><td>Tremor, hypokalaemia, tachycardia</td></tr>
+    <tr><td class="d">Salmeterol</td><td>β₂ (long acting)</td><td>Maintenance asthma + inhaled steroid</td><td>Not for acute attack</td></tr>
+    <tr><td class="d">Xylometazoline</td><td>α</td><td>Nasal congestion</td><td>Rebound congestion</td></tr>
+    <tr><td class="d">Clonidine</td><td>α₂ (central)</td><td>Hypertension</td><td>Rebound ↑BP if stopped suddenly</td></tr>
+    <tr><td class="d">Ritodrine / isoxsuprine</td><td>β₂</td><td>Premature labour</td><td>Tachycardia, hypotension</td></tr>
+    <tr><td class="d">Amphetamine / methylphenidate</td><td>Indirect</td><td>ADHD, narcolepsy</td><td>Abuse, insomnia, ↓ appetite</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================================================== 4. Short notes -->
+<section class="card" id="saq">
+  <h2><span class="n">4</span>Short notes (5 marks)</h2>
+  <h3>a) Adrenaline in anaphylactic shock</h3>
+  <ol class="pts">
+    <li>Drug of choice, given first, before antihistamines and steroids.</li>
+    <li>Dose: <b>0.5 mg IM</b> (0.5 mL of 1:1000) in the outer thigh; repeat after 5 min if no response.</li>
+    <li>α₁: raises BP, reduces oedema of the larynx. β₁: supports the heart. β₂: opens bronchi and stops further mediator release.</li>
+    <li>IM is preferred to SC: faster, more reliable absorption.</li>
+    <li>Supportive: oxygen, IV fluids, then antihistamine and hydrocortisone.</li>
+  </ol>
+  <h3>b) Dopamine</h3>
+  <ol class="pts">
+    <li>Catecholamine; precursor of noradrenaline. Given as IV infusion only.</li>
+    <li>Dose-dependent actions: D₁ (2–5) → β₁ (5–10) → α₁ (&gt;10 µg/kg/min). Draw the ladder.</li>
+    <li>Use: cardiogenic shock with low output (raises output while maintaining renal flow).</li>
+    <li>Adverse effects: nausea, tachycardia, arrhythmia, hypertension at high dose.</li>
+    <li>Note: "renal-dose" dopamine to protect the kidneys is no longer recommended.</li>
+  </ol>
+  <h3>c) Selective β₂ agonists (salbutamol)</h3>
+  <ol class="pts">
+    <li>Examples: salbutamol, terbutaline (short acting); salmeterol, formoterol (long acting).</li>
+    <li>Action: relax bronchial smooth muscle via β₂ → bronchodilatation.</li>
+    <li>Uses: acute asthma (inhaler 100 µg/puff, 1–2 puffs), COPD, premature labour, hyperkalaemia (nebulised).</li>
+    <li>Adverse effects: tremor, palpitation, hypokalaemia, tolerance with overuse.</li>
+    <li>Selectivity is relative: large doses also stimulate β₁ on the heart.</li>
+  </ol>
+</section>
+
+<!-- ===================================================== 5. MCQs -->
+<section class="card" id="mcq">
+  <h2><span class="n">5</span>MCQs: test yourself</h2>
+  <p class="score" id="score">Tap an option. Score: <b>0</b> / 10</p>
+  <div id="quiz"></div>
+  <div class="btnrow"><button class="btn" type="button" id="reset">Try again</button><button class="btn" type="button" id="reveal">Show all answers</button></div>
+</section>
+
+<!-- ===================================================== 6. Viva -->
+<section class="card" id="viva">
+  <h2><span class="n">6</span>Viva questions</h2>
+  <p class="sub">Say the answer aloud before opening it.</p>
+  <details class="viva"><summary>Why is adrenaline given IM and not SC in anaphylaxis?</summary><div class="a">IM absorption from the thigh is faster and more reliable. Under the skin, adrenaline constricts the local vessels and delays its own absorption.</div></details>
+  <details class="viva"><summary>Why is adrenaline added to lignocaine?</summary><div class="a">Vasoconstriction keeps the anaesthetic at the site: longer action, less systemic toxicity, less bleeding.</div></details>
+  <details class="viva"><summary>Where should lignocaine with adrenaline be avoided?</summary><div class="a">Fingers, toes, penis and ear lobes: areas supplied by end arteries (traditional teaching, because of the risk of ischaemia).</div></details>
+  <details class="viva"><summary>How do adrenaline and noradrenaline differ in their effect on BP and pulse?</summary><div class="a">Adrenaline: systolic ↑, diastolic ↓ or unchanged, pulse ↑. Noradrenaline: both systolic and diastolic ↑, pulse ↓ by baroreceptor reflex.</div></details>
+  <details class="viva"><summary>What is Dale's vasomotor reversal?</summary><div class="a">After an α-blocker, adrenaline lowers BP instead of raising it, because only its β₂ vasodilator action remains.</div></details>
+  <details class="viva"><summary>What is tachyphylaxis? Give an example.</summary><div class="a">Rapid loss of response on repeated doses. Ephedrine: repeated doses exhaust the stored noradrenaline it releases.</div></details>
+  <details class="viva"><summary>Why does phenylephrine slow the pulse?</summary><div class="a">It raises BP through α₁ vasoconstriction; the baroreceptor reflex increases vagal tone and slows the heart.</div></details>
+  <details class="viva"><summary>Why do β₂ agonists cause hypokalaemia?</summary><div class="a">They push K⁺ into cells (Na⁺/K⁺-ATPase). This is why nebulised salbutamol is used to treat hyperkalaemia.</div></details>
+  <details class="viva"><summary>Why is salmeterol not used for an acute asthma attack?</summary><div class="a">Its onset is slow; it is a long-acting maintenance drug, given with an inhaled steroid. Use salbutamol for acute relief.</div></details>
+  <details class="viva"><summary>What is the "cheese reaction"?</summary><div class="a">A hypertensive crisis when a patient on an MAO inhibitor eats tyramine-rich food (cheese, wine). Tyramine releases large amounts of noradrenaline that is not broken down.</div></details>
+  <details class="viva"><summary>Which drug is used for septic shock, and which for cardiogenic shock?</summary><div class="a">Septic shock: noradrenaline. Cardiogenic shock: dobutamine (or dopamine).</div></details>
+  <details class="viva"><summary>Antidote for noradrenaline extravasation?</summary><div class="a">Local infiltration of phentolamine (an α-blocker).</div></details>
+</section>
+
+<!-- ===================================================== 7. Urdu glossary -->
+<section class="card" id="urdu">
+  <h2><span class="n">7</span>Key terms in Urdu</h2>
+  <div class="tbl"><table class="gloss">
+    <tr><th>Term</th><th class="ur">اردو مفہوم</th></tr>
+    <tr><td>Sympathomimetic</td><td class="ur">سمپیتھیٹک اعصاب کے اثر کی نقل کرنے والی دوا</td></tr>
+    <tr><td>Vasoconstriction</td><td class="ur">خون کی نالیوں کا سکڑنا</td></tr>
+    <tr><td>Vasodilatation</td><td class="ur">خون کی نالیوں کا پھیلنا</td></tr>
+    <tr><td>Bronchodilator</td><td class="ur">سانس کی نالیاں کھولنے والی دوا</td></tr>
+    <tr><td>Mydriasis</td><td class="ur">آنکھ کی پتلی کا پھیلنا</td></tr>
+    <tr><td>Tachycardia</td><td class="ur">دل کی دھڑکن کا تیز ہونا</td></tr>
+    <tr><td>Bradycardia</td><td class="ur">دل کی دھڑکن کا سست ہونا</td></tr>
+    <tr><td>Arrhythmia</td><td class="ur">دل کی دھڑکن کی بے ترتیبی</td></tr>
+    <tr><td>Anaphylaxis</td><td class="ur">شدید اور فوری الرجی کا ردِعمل (صدمہ)</td></tr>
+    <tr><td>Decongestant</td><td class="ur">ناک کی بندش کھولنے والی دوا</td></tr>
+    <tr><td>Tachyphylaxis</td><td class="ur">بار بار دینے سے اثر کا جلد کم ہو جانا</td></tr>
+    <tr><td>Tremor</td><td class="ur">رعشہ (کپکپی)</td></tr>
+    <tr><td>Hypokalaemia</td><td class="ur">خون میں پوٹاشیم کی کمی</td></tr>
+    <tr><td>Extravasation</td><td class="ur">دوا کا رگ سے باہر نکل جانا</td></tr>
+    <tr><td>Inotrope</td><td class="ur">دل کی قوتِ انقباض بڑھانے والی دوا</td></tr>
+    <tr><td>Tocolytic</td><td class="ur">رحم کے انقباض کو روکنے والی دوا</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">📘</span>Want the reasoning behind it?</h2>
+  <p>The <a href="../modern-pharmacology/term-1/26a-sympathomimetics.html">full explanation page</a> walks through why each receptor gives each effect, with a clinical photograph and a worked case. Read it once to understand; use this page to write and revise.</p>
+</section>
+
+</main>
+
+<footer>Sample exam-format page · Doses follow standard teaching (KD Tripathi / national anaphylaxis &amp; resuscitation guidance); confirm with your college textbook. © accela</footer>
+
+<script>
+(function () {
+  var Q = [
+    ["Drug of choice in anaphylactic shock:", ["Noradrenaline", "Adrenaline", "Dopamine", "Hydrocortisone"], 1,
+     "Adrenaline 0.5 mg IM. Steroids act too slowly to be the first drug."],
+    ["A selective β₂ agonist is:", ["Isoprenaline", "Dobutamine", "Salbutamol", "Phenylephrine"], 2,
+     "Isoprenaline is β₁ + β₂, dobutamine β₁, phenylephrine α₁."],
+    ["Mydriasis WITHOUT cycloplegia is produced by:", ["Atropine", "Phenylephrine", "Tropicamide", "Pilocarpine"], 1,
+     "Phenylephrine contracts the radial muscle (α₁) and spares accommodation. Atropine and tropicamide paralyse the ciliary muscle; pilocarpine constricts the pupil."],
+    ["Dale's vasomotor reversal is seen when adrenaline is given after:", ["A β-blocker", "An α-blocker", "Atropine", "A ganglion blocker"], 1,
+     "With α blocked, only β₂ vasodilatation remains, so BP falls."],
+    ["At 2–5 µg/kg/min, dopamine acts mainly on:", ["α₁ receptors", "β₁ receptors", "D₁ receptors", "β₂ receptors"], 2,
+     "D → B → A as the dose rises."],
+    ["Tachyphylaxis is characteristic of:", ["Adrenaline", "Ephedrine", "Salbutamol", "Phenylephrine"], 1,
+     "Ephedrine acts partly by releasing stored noradrenaline, which runs out with repeated doses."],
+    ["Catecholamines are ineffective orally because they are:", ["Insoluble in water", "Destroyed by MAO and COMT in the gut wall and liver", "Highly protein bound", "Excreted unchanged"], 1,
+     "\"MAO and COMT eat them in the gut.\""],
+    ["Rebound nasal congestion follows prolonged use of:", ["Xylometazoline", "Cetirizine", "Budesonide", "Montelukast"], 0,
+     "-zoline = nasal α agonist. Use for a short course only."],
+    ["A centrally acting α₂ agonist used in hypertension:", ["Prazosin", "Clonidine", "Phentolamine", "Isoprenaline"], 1,
+     "Clonidine reduces sympathetic outflow from the brainstem. Prazosin and phentolamine are α-blockers."],
+    ["Hypertensive crisis after eating cheese occurs in a patient taking:", ["A β-blocker", "An MAO inhibitor", "An ACE inhibitor", "A statin"], 1,
+     "Tyramine is not broken down and releases large amounts of noradrenaline."]
+  ];
+  var box = document.getElementById('quiz'), scoreEl = document.getElementById('score'), score = 0, answered = 0;
+  function render() {
+    box.innerHTML = ''; score = 0; answered = 0; update();
+    Q.forEach(function (q, i) {
+      var d = document.createElement('div'); d.className = 'q';
+      var p = document.createElement('p'); p.className = 'stem'; p.textContent = (i + 1) + '. ' + q[0]; d.appendChild(p);
+      var o = document.createElement('div'); o.className = 'opts';
+      q[1].forEach(function (t, k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+        b.textContent = String.fromCharCode(97 + k) + ') ' + t;
+        b.addEventListener('click', function () { pick(d, o, k, q[2]); });
+        o.appendChild(b);
+      });
+      d.appendChild(o);
+      var w = document.createElement('p'); w.className = 'why'; w.textContent = 'Answer: ' + String.fromCharCode(97 + q[2]) + '. ' + q[3]; d.appendChild(w);
+      box.appendChild(d);
+    });
+  }
+  function pick(d, o, k, right) {
+    if (d.classList.contains('done')) return;
+    var bs = o.querySelectorAll('button');
+    bs[right].classList.add('right');
+    if (k !== right) bs[k].classList.add('wrong'); else score++;
+    bs.forEach(function (b) { b.disabled = true; });
+    d.classList.add('done'); answered++; update();
+  }
+  function update() {
+    scoreEl.innerHTML = (answered === Q.length ? 'Done! ' : 'Tap an option. ') + 'Score: <b>' + score + '</b> / ' + Q.length;
+  }
+  document.getElementById('reset').addEventListener('click', render);
+  document.getElementById('reveal').addEventListener('click', function () {
+    box.querySelectorAll('.q').forEach(function (d, i) {
+      if (d.classList.contains('done')) return;
+      var bs = d.querySelectorAll('button'); bs[Q[i][2]].classList.add('right');
+      bs.forEach(function (b) { b.disabled = true; }); d.classList.add('done');
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
