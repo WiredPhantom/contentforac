@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="English study notes on classification of microorganisms for NCISM II BUMS, Mahiyatul Amraz (UNIUG-MA), Paper I, Topic 5a.">
+  <title>5a · Classification of microorganisms · Microbiology | accela</title>
+  <script>
+    // Apply a saved reading preference before the first paint, including when opened offline.
+    try {
+      const saved = localStorage.getItem('ma-notes-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) { /* Local file viewers may disable storage. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff; --side: #f8f9f8; --ink: #232625; --muted: #5d6561; --line: #dcdfdd;
+      --accent: #376c58; --tint: #eaf2ed; --plate: #f5f8f5; --draw-fill: #deebe1;
+      --bar: 3.65rem; --anchor: calc(var(--bar) + 1.35rem);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --paper: light-dark(#fff, #212121); --side: light-dark(#f8f9f8, #191a19);
+        --ink: light-dark(#232625, #eceeec); --muted: light-dark(#5d6561, #b2b9b5);
+        --line: light-dark(#dcdfdd, #3f4541); --accent: light-dark(#376c58, #a3d1b9);
+        --tint: light-dark(#eaf2ed, #2c3b32); --plate: light-dark(#f5f8f5, #252c27);
+        --draw-fill: light-dark(#deebe1, #34483b);
+      }
+    }
+    @supports not (color: light-dark(white, black)) {
+      :root[data-theme="dark"] {
+        --paper: #212121; --side: #191a19; --ink: #eceeec; --muted: #b2b9b5; --line: #3f4541;
+        --accent: #a3d1b9; --tint: #2c3b32; --plate: #252c27; --draw-fill: #34483b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.68; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a, summary, button { -webkit-tap-highlight-color: transparent; }
+    button, summary { font: inherit; color: inherit; cursor: pointer; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .skip { position: fixed; top: -5rem; left: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
+    .skip:focus { top: .5rem; }
+    .bar { position: sticky; z-index: 5; top: 0; height: var(--bar); border-bottom: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 clamp(1rem, 2vw, 2rem); }
+    .brand, .brand-line, .tools, .tool { display: flex; align-items: center; }
+    .brand-line { gap: 1.1rem; min-width: 0; }
+    .brand { gap: .65rem; font-size: 1rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border-radius: .62rem; color: #fff; background: #365e4c; }
+    .brand-mark .icon { width: 1.3rem; height: 1.3rem; }
+    .course { border-left: 1px solid var(--line); padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
+    .tools { gap: .45rem; }
+    .tools[hidden] { display: none; }
+    .tool { justify-content: center; gap: .5rem; line-height: 1; min-height: 2.35rem; min-width: 2.35rem; background: transparent; border: 1px solid transparent; border-radius: .55rem; padding: .45rem; }
+    .print { border-color: var(--line); padding-inline: .82rem; font-weight: 550; font-size: .86rem; }
+    .tool:hover { background: var(--side); border-color: var(--line); }
+    .shell { display: grid; grid-template-columns: clamp(14.7rem, 20vw, 16.75rem) minmax(0, 1fr); align-items: start; }
+    .rail { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar)); overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 2.15rem .95rem 1.4rem; }
+    .outline > summary { display: flex; align-items: center; gap: .55rem; padding: .42rem .65rem; font-size: .94rem; font-weight: 650; }
+    .chevron { width: .95rem; height: .95rem; margin-left: auto; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    .nav-label, .eyebrow, .sec-label, .fig-no, .q-type { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; text-transform: uppercase; letter-spacing: .09em; font-size: .7rem; font-weight: 600; line-height: 1.5; }
+    .nav-label { color: var(--muted); margin: 1.7rem .65rem .58rem; }
+    .rail nav a { display: flex; align-items: baseline; gap: .65rem; color: var(--muted); text-decoration: none; font-size: .89rem; line-height: 1.45; padding: .59rem .65rem; border-radius: .45rem; margin: .12rem 0; }
+    .rail nav a:hover { background: var(--paper); color: var(--ink); }
+    .rail nav a[aria-current="page"] { background: var(--tint); color: var(--accent); font-weight: 600; }
+    .nav-key { font: 500 .72rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; min-width: 1.35rem; }
+    .rail nav .extra { align-items: center; }
+    .rail .extra .icon { width: 1rem; height: 1rem; margin-right: .35rem; }
+    main { min-width: 0; width: 100%; max-width: 53rem; margin-inline: auto; padding: clamp(2.2rem, 4.1vw, 4rem) clamp(1.25rem, 3.2vw, 3rem) 5rem; font-size: 1.045rem; overflow-wrap: break-word; }
+    [id] { scroll-margin-top: var(--anchor); }
+    .intro { padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+    .eyebrow, .sec-label, .fig-no, .q-type { color: var(--accent); }
+    .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0; }
+    .eyebrow::before { content: ""; width: 1.65rem; height: 2px; background: currentColor; }
+    h1, h2, h3 { line-height: 1.22; text-wrap: pretty; }
+    h1 { margin: .65rem 0 .65rem; font-weight: 680; font-size: clamp(2.55rem, 3.9vw, 3.4rem); letter-spacing: -.052em; }
+    .intro .lead { max-width: 62ch; margin: 0; font-size: 1.12rem; line-height: 1.58; color: var(--muted); }
+    .meta { display: flex; gap: .35rem .7rem; flex-wrap: wrap; align-items: center; margin: 1.2rem 0 0; color: var(--muted); font-size: .82rem; }
+    .meta span + span::before { content: "·"; margin-right: .7rem; }
+    .meta .code { font: 600 .72rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: .035em; padding: .14rem .47rem; border-radius: .3rem; background: var(--tint); color: var(--accent); }
+    .chapter { padding-top: 2.1rem; }
+    .chapter + .chapter, .reader-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+    .sec-label { margin: 0 0 .42rem; }
+    h2 { font-size: clamp(1.52rem, 2.3vw, 1.91rem); font-weight: 650; letter-spacing: -.035em; margin: 0 0 .9rem; }
+    h3 { margin: 1.55rem 0 .48rem; font-size: 1.2rem; font-weight: 650; letter-spacing: -.018em; }
+    p { margin: .68rem 0; }
+    strong, b { font-weight: 650; }
+    ul, ol { margin: .65rem 0; padding-left: 1.4rem; }
+    li { padding-left: .15rem; margin-block: .43rem; }
+    li::marker { color: var(--muted); }
+    .plate { margin: 1.25rem 0 1.3rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+    .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--plate); }
+    .form { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 1.14rem .3rem .9rem; }
+    .form + .form { border-left: 1px solid var(--line); }
+    .drawing { width: 5.8rem; height: 3.4rem; margin-bottom: .33rem; color: var(--accent); fill: var(--draw-fill); stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .drawing .detail { fill: none; stroke-width: 1.4; }
+    .form b { font-size: .92rem; }
+    .form small { color: var(--muted); font-size: .76rem; }
+    figcaption { display: flex; gap: .8rem; align-items: baseline; padding: .56rem .85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .fig-no { white-space: nowrap; font-size: .65rem; }
+    .comparison { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.55; text-align: left; margin: 1rem 0 1.2rem; }
+    .comparison th, .comparison td { vertical-align: top; padding: .65rem .7rem; border-bottom: 1px solid var(--line); }
+    .comparison thead th { background: var(--side); border-top: 1px solid var(--line); }
+    .comparison th { font-weight: 620; }
+    .comparison tbody th { width: 23%; }
+    .aside-note { border-left: 3px solid var(--accent); padding: .23rem 0 .23rem 1rem; margin: 1.1rem 0; }
+    .aside-note p { margin: 0; }
+    .profile { padding-top: 1.2rem; margin-top: 1.2rem; border-top: 1px solid var(--line); }
+    .profile h3 { margin: 0 0 .55rem; font-size: 1.32rem; }
+    .profile .descriptor { font-weight: 450; color: var(--muted); font-size: .93rem; }
+    .rank { display: inline-block; vertical-align: .1em; padding: .07rem .34rem; border: 1px solid var(--line); border-radius: .3rem; font: 650 .73rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .045em; text-decoration: none; white-space: nowrap; }
+    .rank.mk { color: var(--accent); background: var(--tint); }
+    .rank.dk { color: var(--ink); background: var(--side); }
+    .rank.nk { color: var(--muted); background: var(--paper); border-style: dashed; }
+    .sec-label .rank, h3 .rank { margin-right: .45rem; }
+    .coverage { padding: 1rem 1.15rem; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: .65rem; }
+    .coverage summary { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: 1.05rem; font-weight: 650; }
+    .coverage summary small { color: var(--muted); font-size: .8rem; font-weight: 450; margin-left: auto; }
+    .coverage summary .chevron { margin-left: 0; }
+    .micro-weight { color:var(--muted); font-size:.84rem; margin:.45rem 0; }
+    .micro-weight strong { color:var(--accent); }
+    .profile h4 { font-size:1.04rem; margin:1rem 0 .45rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: .35rem .95rem; font-size: .84rem; }
+    .legend > span { white-space: nowrap; }
+    .objective-list { padding: 0; margin: .8rem 0 0; list-style: none; }
+    .objective-list > li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .7rem; border-top: 1px solid var(--line); margin: 0; padding: .42rem 0; font-size: .94rem; }
+    .objective-list .organism-links { display: flex; flex-wrap: wrap; gap: .15rem .85rem; margin: .2rem 0; font-size: .85rem; }
+    .profile-facts { margin: .75rem 0 0; }
+    .profile-facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem; border-top: 1px solid var(--line); padding: .55rem 0; }
+    .profile-facts dt { font-weight: 650; font-size: .94rem; }
+    .profile-facts dd { margin: 0; }
+    @media (max-width: 40rem) {
+      .profile-facts > div { display: block; }
+      .profile-facts dt { margin-bottom: .15rem; }
+    }
+    .jump-list { display: flex; gap: .35rem 1rem; flex-wrap: wrap; font-size: .87rem; }
+    .steps { padding: .8rem 1rem; background: var(--plate); border-radius: .5rem; font-weight: 600; font-size: .96rem; }
+    .recall { border-bottom: 1px solid var(--line); }
+    .recall:first-of-type { border-top: 1px solid var(--line); margin-top: 1.1rem; }
+    .recall > summary { padding: .9rem .2rem; display: flex; align-items: center; gap: .75rem; line-height: 1.5; font-weight: 600; }
+    .recall > summary:hover { color: var(--accent); }
+    .q-type { flex: none; font-size: .67rem; }
+    .answer { margin: 0 .2rem 1rem; }
+    .reader-footer { padding-top: 1.4rem; font-size: .89rem; color: var(--muted); }
+    .back { display: inline-block; margin-top: .5rem; }
+    @media (max-width: 52rem) {
+      :root { --bar: 3.25rem; --anchor: calc(var(--bar) + 3.5rem); }
+      .shell { display: block; }
+      .rail { z-index: 4; height: auto; max-height: calc(85vh - var(--bar)); max-height: calc(85dvh - var(--bar)); padding: 0; border-right: none; border-bottom: 1px solid var(--line); }
+      .outline { width: 100%; max-width: 46.5rem; margin: 0 auto; }
+      .outline > summary { padding: .62rem 1.25rem; }
+      .outline nav { padding: 0 .65rem .7rem; }
+      .nav-label { margin-top: .8rem; }
+      main { max-width: 46.5rem; padding: 2rem 1.25rem 3.25rem; }
+    }
+    @media (max-width: 38rem) {
+      .brand-line { gap: .65rem; }
+      .course { display: none; }
+      .form { padding: .62rem .3rem; }
+      .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form:nth-child(3) { border-left: 0; }
+      .form:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .comparison { font-size: .88rem; }
+      .comparison th, .comparison td { padding: .52rem .35rem; }
+      .intro .lead { font-size: 1.04rem; }
+      .profile .descriptor { display: block; margin: .25rem 0 0; }
+      .chapter { padding-top: 1.65rem; }
+      .chapter + .chapter { margin-top: 1.85rem; }
+    }
+    /* Read each comparison as a labelled pair on a narrow phone; no sideways scrolling. */
+    @media screen and (max-width: 32rem) {
+      .comparison, .comparison tbody, .comparison tbody tr, .comparison tbody th, .comparison td { display: block; width: 100%; }
+      .comparison { font-size: .96rem; }
+      .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .comparison tbody tr { border-top: 1px solid var(--line); padding: .7rem 0; }
+      .comparison tbody th, .comparison td { border: 0; padding: 0; }
+      .comparison td { margin-top: .3rem; }
+      .comparison td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--accent); }
+    }
+    .chapter-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .85rem 1.5rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .chapter-links a { display: block; font-weight: 600; text-decoration: none; }
+    .chapter-links a:hover { text-decoration: underline; }
+    .chapter-links a[rel="next"] { margin-left: auto; text-align: right; }
+    .chapter-links small { display: block; font-size: .76rem; font-weight: 450; color: var(--muted); }
+    @page { margin: 16mm; }
+    @media print {
+      :root { color-scheme: light !important; --paper: white; --ink: black; --muted: #333; --line: #bbb; --accent: #254b38; --plate: white; --side: #f7f7f7; --tint: #eee; --draw-fill: #eee; }
+      .bar, .rail, .skip, .jump-list, .chapter-links, .back, .chevron { display: none !important; }
+      .shell { display: block; }
+      main { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.5; }
+      h1 { font-size: 27pt; } h2 { font-size: 18pt; } h3 { font-size: 13pt; }
+      .chapter { padding-top: 1rem; } .chapter + .chapter { margin-top: 1rem; }
+      .forms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      h1, h2, h3, .sec-label, summary { break-after: avoid; }
+      figure, tr, .aside-note, .recall, .profile-facts > div, .objective-list > li { break-inside: avoid; }
+      .profile-facts > div { padding-block: .28rem; }
+      .coverage { margin-top: .65rem; }
+      details::details-content { display: block; content-visibility: visible; }
+      p { orphans: 3; widows: 3; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  </svg>
+  <a class="skip" href="#notes">Skip to chapter</a>
+  <header class="bar">
+    <div class="brand-line">
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
+      <span class="course">Microbiology · Mahiyatul Amraz</span>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
+      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="rail">
+      <details class="outline" id="outline" open>
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <nav aria-label="Microbiology chapters">
+          <p class="nav-label">Microbiology · Paper I</p>
+          <a href="#notes" aria-current="page"><span class="nav-key">5a</span>Classification</a>
+          <a href="5b-bacterial-toxins.html"><span class="nav-key">5b</span>Bacterial toxins</a>
+          <a href="5c-gram-positive-acid-fast.html"><span class="nav-key">5c</span>Gram-positive &amp; acid-fast</a>
+          <a href="5d-gram-negative.html"><span class="nav-key">5d</span>Gram-negative bacteria</a>
+          <a href="5e-viruses.html"><span class="nav-key">5e</span>Viruses</a>
+        </nav>
+        <nav aria-label="On this page">
+          <p class="nav-label">On this page</p>
+          <a href="#classification">Four groups at a glance</a>
+          <a href="#classify-examples">Classification answer</a>
+          <a href="#sterilisation">Sterilisation &amp; disinfection</a>
+          <a href="#recall">Check your recall</a>
+          <a href="#coverage">Topic 5 study map</a>
+        </nav>
+      </details>
+    </aside>
+    <main id="notes" tabindex="-1">
+      <header class="intro">
+        <p class="eyebrow">Microbiology &nbsp;/&nbsp; Topic 5a</p>
+        <h1>Classification of microorganisms</h1>
+        <p class="lead">A guide to bacteria, viruses, fungi and parasites: what each group is made of, how to recognise it, and one example to remember.</p>
+        <p class="meta"><span class="code">UNIUG-MA</span><span>II BUMS · Paper I</span><span>Term II</span><span>Chapter 1 of 5</span></p>
+        <p class="micro-weight"><strong>Topic 5: 15 marks</strong> shared across 5a–5e · MCQ and SAQ</p>
+        <p class="legend"><span><abbr class="rank mk" title="Must know">MK</abbr> Must know</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+      </header>
+
+      <section class="chapter" id="classification" aria-labelledby="h-classification">
+        <p class="sec-label"><abbr class="rank mk" title="Must know">MK</abbr> Topic 5a · Classification</p>
+        <h2 id="h-classification">The four groups at a glance</h2>
+        <p>Start with two questions: <strong>Is it made of cells?</strong> If it is, <strong>does the cell have a nucleus?</strong> A virus is not a cell. Bacteria have cells without a true nucleus. Fungi and parasites have cells with a nucleus.</p>
+        <figure class="plate">
+          <div class="forms">
+            <div class="form">
+              <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60">
+                <g transform="rotate(-32 41 27)"><rect x="14" y="17" width="53" height="20" rx="10"/><path class="detail" d="M23 29c6-1 2-10 9-6s3 11 11 6 6-4 11-2"/><circle cx="59" cy="24" r=".8"/></g>
+                <g transform="rotate(19 70 44)"><rect x="55" y="38" width="30" height="12" rx="6"/><path class="detail" d="m62 44 4-2 4 4 5-3"/></g>
+              </svg>
+              <b>Bacteria</b><small>Rod-shaped cells</small>
+            </div>
+            <div class="form">
+              <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60">
+                <path d="m50 4 20 10 6 20-13 19-24 2-15-17 4-22Z"/><path class="detail" d="m50 4-9 17 21 1-12-18Zm-22 12 13 5-17 17 22 2-5-19m21 1 8-8m6 20-14-12-16 18 17 13-1-31m-23 33 7-15"/>
+              </svg>
+              <b>Viruses</b><small>A protein shell</small>
+            </div>
+            <div class="form">
+              <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60">
+                <ellipse cx="46" cy="35" rx="18" ry="15" transform="rotate(-28 46 35)"/><ellipse cx="64" cy="18" rx="9" ry="7.5" transform="rotate(-28 64 18)"/><ellipse cx="23" cy="15" rx="7" ry="6"/><path class="detail" d="M35 35c1-6 7-10 12-10m11 10c-1 5-4 8-8 9"/><ellipse cx="47" cy="35" rx="4.8" ry="3.8"/>
+              </svg>
+              <b>Fungi</b><small>Budding yeast</small>
+            </div>
+            <div class="form">
+              <svg class="drawing" aria-hidden="true" viewBox="0 0 100 60">
+                <path d="M23 27c6-5 13-5 16-11 3-5-2-10 3-11 7-2 9 11 15 11s14-9 18-5c5 6-9 13-6 20 2 6 14 8 11 14-4 7-14-2-21 0s-10 11-16 9c-5-2-2-11-10-12-6-1-17 3-18-3-1-4 5-8 8-12Z"/><ellipse cx="49" cy="30" rx="7" ry="6"/><circle cx="49" cy="30" r="1.7"/><circle class="detail" cx="36" cy="32" r="2.8"/><circle class="detail" cx="59" cy="38" r="2"/>
+              </svg>
+              <b>Parasites</b><small>An amoeba</small>
+            </div>
+          </div>
+          <figcaption><span class="fig-no">Fig. 01</span>One example of each group. The drawings are not to scale.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Bacteria</strong> are single-celled <em>prokaryotes</em>: their DNA is not enclosed in a nucleus. Most have a wall made of <strong>peptidoglycan</strong>, a mesh that supports the cell. They divide into two by binary fission. Example: <i>Escherichia coli</i>.</li>
+          <li><strong>Viruses</strong> are particles with a DNA or RNA genome inside a protein coat. They lack ribosomes, so they need a living cell to make new viral proteins. Influenza virus is an example.</li>
+          <li><strong>Fungi</strong> have a nucleus and a cell wall containing chitin and glucans, not peptidoglycan. Yeasts are single cells; many reproduce by budding (for example, <i>Candida</i>). Moulds such as <i>Aspergillus</i> form filaments called <em>hyphae</em>.</li>
+          <li><strong>Parasites</strong> live in or on a host and obtain nourishment from it. Protozoa are single cells, as in <i>Plasmodium</i> (malaria). Helminths are multicellular worms, as in <i>Ascaris</i>. An adult worm may be visible to the eye even when its eggs are microscopic.</li>
+        </ul>
+        <h3 id="classify-examples">How to build a classification answer</h3>
+        <p>Give the <strong>group, distinguishing feature and example</strong>. Within bacteria, shape (coccus or rod) and cell-wall staining are useful subdivisions. Within viruses, compare the genome, capsid shape and presence or absence of an envelope. Within fungi, distinguish yeasts from moulds. Within medical parasitology, distinguish protozoa, helminths and ectoparasites (such as lice).</p>
+        <p class="aside-note"><strong>Try it:</strong> a slide shows a single cell with a nucleus and a small bud attached. “Single cell” alone could suggest a bacterium or protozoan. The nucleus rules out a bacterium, and budding in this example points to a yeast: a <em>fungus</em>.</p>
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Classify an unfamiliar example by its organisation</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">Is it a cell?</strong>
+            <ul class="branches">
+            <li><strong>No cellular machinery</strong><span>A genome in a protein coat, without ribosomes or independent metabolism, fits a virus. A viral particle is not a very small bacterium.</span></li>
+            <li><strong>A cell without a membrane-bound nucleus</strong><span>A bacterium has cytoplasm and ribosomes and divides as a cell. Shape and staining further describe it; neither alone names a species.</span></li>
+            <li><strong>Cells with a nucleus</strong><span>Consider fungi and parasites. Budding yeast or branching hyphae support a fungus; protozoa, worms and ectoparasites belong to medical parasitology.</span></li>
+            </ul>
+          </div>
+        </figure>
+        <h3>Read a name at the right level</h3>
+        <p>In <i>Escherichia coli</i>, <strong>Escherichia</strong> is the genus and <strong>coli</strong> is the species epithet; together they form the species name. After giving the full name, <i>E. coli</i> is a useful abbreviation. “Rod” is a shape, “Gram-negative” a staining category, and “urinary tract infection” a clinical syndrome. These four descriptions are not alternative names for the same thing. Many genera contain rods, and a single species can be associated with more than one syndrome.</p>
+        <p>Likewise “yeast” and “mould” describe forms of fungal growth, not a division into harmless and harmful organisms. A yeast is usually seen as individual cells; the threads of a mould are <strong>hyphae</strong>, and their branching network is a <strong>mycelium</strong>. A protozoan is also single-celled but is not thereby a yeast. Some parasites have life stages of very different appearance: a multicellular worm and its microscopic egg are stages of one parasite, not two unrelated groups.</p>
+        <h3>Presence, infection and disease are separate conclusions</h3>
+        <p>Normal skin, mouth and bowel carry microbial communities. <strong>Colonisation</strong> means that an organism is present at a site without causing disease there. <strong>Contamination</strong> means that material entered a specimen from somewhere other than the site being assessed. <strong>Infection</strong> involves an organism becoming established in a host; it can be asymptomatic. Infectious <strong>disease</strong> adds injury or dysfunction attributable to it. Finding a correctly named organism answers “what is present?” more directly than “what is making this person ill?”</p>
+        <p>For example, finding an ordinary gut bacterium in bowel contents is expected. Finding that species in urine from a patient with burning urination, white cells in urine and a compatible clinical assessment means something different. A report from a site normally free of microbes carries different weight again. Classification gives a vocabulary; the site, the host reaction and the symptoms give that vocabulary clinical meaning.</p>
+      </section>
+
+      <section class="chapter" id="sterilisation" aria-labelledby="h-sterilisation">
+        <p class="sec-label">Related concept · No separate theory priority</p>
+        <h2 id="h-sterilisation">Sterilisation, disinfection and antisepsis</h2>
+        <p>The meaning of “clean” depends on whether you are describing skin, a surface or an instrument.</p>
+        <p><strong>Cleaning</strong> removes dirt and organic material. A visibly clean instrument is not necessarily free of microbes. The next term depends on the object and the aim:</p>
+        <ul>
+          <li><strong>Sterilisation:</strong> eliminates all forms of microbial life, including bacterial spores. Example: validated steam sterilisation of reusable surgical instruments.</li>
+          <li><strong>Disinfection:</strong> inactivates many disease-causing organisms on an inanimate object, but not necessarily bacterial spores. Example: disinfecting a stethoscope between patients.</li>
+          <li><strong>Antisepsis:</strong> reduces microbes on living tissue. Example: an appropriate skin antiseptic before an injection. <strong>Asepsis</strong> is different: it means preventing contamination, as when maintaining a sterile field.</li>
+        </ul>
+        <h3>Choose the concept by the surface involved</h3>
+        <p>A clean-looking metal instrument may still carry microorganisms; removing visible material and achieving sterility are different endpoints. An intact skin surface, by contrast, remains living tissue with its own resident microbes. Preparing it for a procedure aims to lower microbial burden on tissue, not to claim that the whole patient is sterile. Keeping a previously sterile item from being contaminated is <strong>asepsis</strong>. These distinctions explain why “antiseptic skin”, “disinfected surface” and “sterile instrument” cannot be substituted in a clinical description.</p>
+      </section>
+
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">A bud in a mouth specimen and a rod in a urine report</h2>
+        <p class="case-stem">A mouth specimen shows oval, nucleated cells with attached buds. A separate report describes Gram-negative rods in urine from a person with urinary symptoms. Can either shape alone give both a species name and a diagnosis?</p>
+        <ol class="case-reasoning">
+          <li><strong>Classify the first finding.</strong> A nucleus makes a prokaryotic bacterium unlikely. Budding oval cells support a yeast, a type of fungus. The observation does not by itself prove a particular species or that a mouth complaint is caused by it; yeasts may be carried without disease.</li>
+          <li><strong>Classify the second finding.</strong> Rod shape and Gram-negative staining describe a group of bacteria. They do not uniquely identify a species. The urinary symptoms and evidence of inflammation make the anatomical context relevant in a way the shape alone cannot.</li>
+          <li><strong>Keep the answers separate.</strong> First state the observed form, then the group it supports, then the evidence for clinical significance. Skipping straight from “microbe present” to “cause proved” confuses classification with attribution.</li>
+        </ol>
+      </section>
+      <section class="chapter" id="recall" aria-labelledby="h-recall">
+        <p class="sec-label">Revision</p>
+        <h2 id="h-recall">Check your recall</h2>
+        <p>Try answering before opening the explanation. MK, DK and NK indicate study priority, not a predicted exam question.</p>
+        <details class="recall">
+          <summary><span class="q-type">SAQ<br><abbr class="rank mk" title="Must know">MK</abbr></span><span>Classify medically important microorganisms. Give one distinguishing feature and one example for each group.</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="answer">Start with the distinction between cells and particles. <strong>Bacteria</strong> are cells without a membrane-bound nucleus (e.g. <i>E. coli</i>). <strong>Viruses</strong> are not cells; their genome lies inside a protein coat (e.g. influenza virus). <strong>Fungi</strong> have a nucleus and a chitin-containing wall (e.g. <i>Candida</i>, a yeast). <strong>Parasites</strong> live in or on a host; they include single-celled protozoa (e.g. <i>Plasmodium</i>) and multicellular worms (e.g. <i>Ascaris</i>). A bacterium divides; a virus is assembled inside a host cell.</p>
+        </details>
+        <details class="recall"><summary><span class="q-type">Recall<br><abbr class="rank mk" title="Must know">MK</abbr></span><span>A large adult worm is visible without a microscope, but its eggs are microscopic. Does that place the adult outside medical parasitology?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="answer">No. Classification follows biological organisation, not the size of one stage. Both the adult and its eggs belong to the same helminth, a multicellular parasite.</p>
+        </details>
+      </section>
+
+      <details class="coverage" id="coverage" open>
+        <summary>Topic 5 study map <small>6 theory objectives</small><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p class="legend"><span><abbr class="rank mk" title="Must know">MK</abbr> Must know</span><span><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</span><span><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</span></p>
+        <ol class="objective-list" aria-label="Topic 5 learning objectives in study order">
+          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#classification">Classify microorganisms: bacteria, viruses, fungi and parasites.</a></li>
+          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="5b-bacterial-toxins.html#toxins">Differentiate exotoxins and endotoxin.</a></li>
+          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="5c-gram-positive-acid-fast.html#gram-comparison">Explain Gram-positive and Gram-negative features with examples.</a></li>
+          <li><abbr class="rank dk" title="Desirable to know">DK</abbr><div>Describe morphology, sensitivity, antigenic structure, enzymes/toxins, pathogenesis, clinical presentation and lab diagnosis for each of these bacterial topics:
+            <nav class="organism-links" aria-label="Eight bacterial profiles">
+              <a href="5c-gram-positive-acid-fast.html#staphylococcus">Staphylococcus</a><a href="5c-gram-positive-acid-fast.html#streptococcus">Streptococcus</a><a href="5c-gram-positive-acid-fast.html#pneumococcus">Pneumococcus</a><a href="5c-gram-positive-acid-fast.html#tuberculosis"><i>M. tuberculosis</i></a>
+              <a href="5d-gram-negative.html#ecoli"><i>E. coli</i></a><a href="5d-gram-negative.html#salmonella">Salmonella</a><a href="5d-gram-negative.html#shigella">Shigella</a><a href="5d-gram-negative.html#meningococcus"><i>N. meningitidis</i></a>
+            </nav>
+          </div></li>
+          <li><abbr class="rank mk" title="Must know">MK</abbr><a href="5e-viruses.html#viruses">Explain virus morphology and general properties.</a></li>
+          <li><abbr class="rank nk" title="Nice to know">NK</abbr><span>Describe <a href="5e-viruses.html#viral-replication">viral replication</a> and <a href="5e-viruses.html#viral-diagnosis">laboratory diagnosis</a>.</span></li>
+        </ol>
+        <p>Priorities apply to the objective. For example, recognising pneumococcus as a Gram-positive example is MK; explaining its full profile is DK.</p>
+        <p><strong>Exam weight:</strong> 15 marks across all five chapters in the full Paper I, not 15 per chapter. Formats are multiple-choice (MCQ) and five-mark short answer (SAQ), not long answer. Two SAQ slots are allocated to microbiology; some MCQ slots are shared with other topics.</p>
+      </details>
+
+      <footer class="reader-footer">
+        <p class="back"><a href="#coverage">Topic 5 study map</a> · <a href="#notes">Back to top ↑</a></p>
+        <nav class="chapter-links" aria-label="Previous and next chapters">
+          <a rel="next" href="5b-bacterial-toxins.html"><small>Next · 5b →</small>Bacterial toxins</a>
+        </nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
+    function updateThemeButton() {
+      const dark = currentTheme() === 'dark';
+      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      theme.setAttribute('aria-label', theme.title);
+      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    }
+    theme.addEventListener('click', () => {
+      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
+      updateThemeButton();
+    });
+    scheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    document.getElementById('print').addEventListener('click', () => window.print());
+    document.getElementById('tools').hidden = false;
+
+    const outline = document.getElementById('outline');
+    const compact = matchMedia('(max-width: 52rem)');
+    function sizeOutline() { outline.open = !compact.matches; }
+    sizeOutline();
+    compact.addEventListener('change', sizeOutline);
+    outline.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) outline.open = false;
+    });
+
+    const map = document.getElementById('coverage');
+    if (location.hash === '#coverage') map.open = true;
+    document.querySelectorAll('a[href="#coverage"]').forEach(link => {
+      link.addEventListener('click', () => { map.open = true; });
+    });
+
+    // Include the study map and every answer in print, then restore the reading view.
+    let openedForPrint = [];
+    addEventListener('beforeprint', () => {
+      document.querySelectorAll('.recall:not([open]), .coverage:not([open])').forEach(item => { openedForPrint.push(item); item.open = true; });
+    });
+    addEventListener('afterprint', () => { openedForPrint.forEach(item => { item.open = false; }); openedForPrint = []; });
+  </script>
+</body>
+</html>

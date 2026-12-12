@@ -110,12 +110,24 @@ class AccelaReaders(unittest.TestCase):
         self.assertEqual(len({a['href'] for a in profiles}), 8)
         for a in profiles:
             link = urlsplit(a['href'])
-            profile = self.pages[MICRO / link.path].find(id=link.fragment)
-            self.assertEqual(profile.select_one('.rank').get_text(strip=True), 'DK')
-            self.assertEqual([term.get_text(strip=True) for term in profile.select('dt')], [
+            page = self.pages[MICRO / link.path]
+            profile = page.find(id=link.fragment)
+            # exam pages: the profile is a heading followed by its seven-point definition list,
+            # and the chapter's syllabus box carries the DK rank of the profile objective
+            self.assertEqual(profile.name, 'h3')
+            self.assertIn('DK', [r.get_text(strip=True) for r in page.select('#syllabus abbr.rank')])
+            self.assertEqual([term.get_text(strip=True) for term in profile.find_next('dl').select('dt')], [
                 'Morphology', 'Sensitivity', 'Antigenic structure', 'Enzymes / toxins',
                 'Pathogenesis', 'Clinical presentation', 'Laboratory diagnosis',
             ])
+        # all five chapters use the exam format; the Topic 5 study map is only on 5a
+        micro = {p: page for p, page in self.pages.items() if p.parent == MICRO}
+        self.assertTrue(all(page.main.get('data-format') == 'exam' for page in micro.values()))
+        self.assertEqual([p.name for p, page in sorted(micro.items()) if page.select('#coverage')], ['5a-classification.html'])
+        for path, page in micro.items():
+            with self.subTest(chapter=path.name):
+                self.assertIn('Topic 5: 15 marks', page.select_one('#syllabus .marks-line').get_text(' ', strip=True))
+                self.assertTrue(page.select('#syllabus a.map-link[href$="#coverage"]'))
 
 
 if __name__ == '__main__':

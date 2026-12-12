@@ -8,7 +8,7 @@ exist. External links (http:, https:, mailto:, data:, ...) and pure #anchors
 are skipped. Archive/ (old copies kept for reference) and generator templates
 (scripts/**/*_template.html, whose links are relative to the page they produce)
 are not checked. Exam-page sources in Notes/modern-*/ are resolved against the
-page they build in Pages/modern-*/ (same relative path), because that is where
+page they build in Pages/modern-*/ (same relative path; Notes/microbiology likewise), because that is where
 their links end up. A link to a folder counts as fine when the folder exists
 (python3 -m http.server shows a listing).
 
@@ -68,7 +68,7 @@ def local_target(src, ref):
 def built_page(src):
     """Notes/modern-x/.../page.md builds Pages/modern-x/.../page.html."""
     rel = src.relative_to(ROOT).parts
-    if src.suffix.lower() == ".md" and len(rel) > 2 and rel[0] == "Notes" and rel[1].startswith("modern-"):
+    if src.suffix.lower() == ".md" and len(rel) > 2 and rel[0] == "Notes" and (rel[1].startswith("modern-") or rel[1] == "microbiology"):
         return ROOT.joinpath("Pages", *rel[1:]).with_suffix(".html")
     return src
 

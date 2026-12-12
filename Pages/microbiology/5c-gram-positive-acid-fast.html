@@ -1,514 +1,927 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="English study notes on gram-positive and acid-fast bacteria for NCISM II BUMS, Mahiyatul Amraz (UNIUG-MA), Paper I, Topic 5c.">
-  <title>5c · Gram-positive and acid-fast bacteria · Microbiology | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --paper: #fff; --side: #f8f9f8; --ink: #232625; --muted: #5d6561; --line: #dcdfdd;
-      --accent: #376c58; --tint: #eaf2ed; --plate: #f5f8f5; --draw-fill: #deebe1;
-      --bar: 3.65rem; --anchor: calc(var(--bar) + 1.35rem);
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      -webkit-text-size-adjust: 100%;
-    }
-    :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"] { color-scheme: dark; }
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --paper: light-dark(#fff, #212121); --side: light-dark(#f8f9f8, #191a19);
-        --ink: light-dark(#232625, #eceeec); --muted: light-dark(#5d6561, #b2b9b5);
-        --line: light-dark(#dcdfdd, #3f4541); --accent: light-dark(#376c58, #a3d1b9);
-        --tint: light-dark(#eaf2ed, #2c3b32); --plate: light-dark(#f5f8f5, #252c27);
-        --draw-fill: light-dark(#deebe1, #34483b);
-      }
-    }
-    @supports not (color: light-dark(white, black)) {
-      :root[data-theme="dark"] {
-        --paper: #212121; --side: #191a19; --ink: #eceeec; --muted: #b2b9b5; --line: #3f4541;
-        --accent: #a3d1b9; --tint: #2c3b32; --plate: #252c27; --draw-fill: #34483b;
-      }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.68; }
-    a { color: var(--accent); text-underline-offset: .18em; }
-    a:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    a, summary, button { -webkit-tap-highlight-color: transparent; }
-    button, summary { font: inherit; color: inherit; cursor: pointer; }
-    summary { list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .icon { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-    .skip { position: fixed; top: -5rem; left: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
-    .skip:focus { top: .5rem; }
-    .bar { position: sticky; z-index: 5; top: 0; height: var(--bar); border-bottom: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 clamp(1rem, 2vw, 2rem); }
-    .brand, .brand-line, .tools, .tool { display: flex; align-items: center; }
-    .brand-line { gap: 1.1rem; min-width: 0; }
-    .brand { gap: .65rem; font-size: 1rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); text-decoration: none; white-space: nowrap; }
-    .brand-mark { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border-radius: .62rem; color: #fff; background: #365e4c; }
-    .brand-mark .icon { width: 1.3rem; height: 1.3rem; }
-    .course { border-left: 1px solid var(--line); padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
-    .tools { gap: .45rem; }
-    .tools[hidden] { display: none; }
-    .tool { justify-content: center; gap: .5rem; line-height: 1; min-height: 2.35rem; min-width: 2.35rem; background: transparent; border: 1px solid transparent; border-radius: .55rem; padding: .45rem; }
-    .print { border-color: var(--line); padding-inline: .82rem; font-weight: 550; font-size: .86rem; }
-    .tool:hover { background: var(--side); border-color: var(--line); }
-    .shell { display: grid; grid-template-columns: clamp(14.7rem, 20vw, 16.75rem) minmax(0, 1fr); align-items: start; }
-    .rail { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar)); overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 2.15rem .95rem 1.4rem; }
-    .outline > summary { display: flex; align-items: center; gap: .55rem; padding: .42rem .65rem; font-size: .94rem; font-weight: 650; }
-    .chevron { width: .95rem; height: .95rem; margin-left: auto; }
-    details[open] > summary .chevron { transform: rotate(180deg); }
-    .nav-label, .eyebrow, .sec-label, .fig-no, .q-type { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; text-transform: uppercase; letter-spacing: .09em; font-size: .7rem; font-weight: 600; line-height: 1.5; }
-    .nav-label { color: var(--muted); margin: 1.7rem .65rem .58rem; }
-    .rail nav a { display: flex; align-items: baseline; gap: .65rem; color: var(--muted); text-decoration: none; font-size: .89rem; line-height: 1.45; padding: .59rem .65rem; border-radius: .45rem; margin: .12rem 0; }
-    .rail nav a:hover { background: var(--paper); color: var(--ink); }
-    .rail nav a[aria-current="page"] { background: var(--tint); color: var(--accent); font-weight: 600; }
-    .nav-key { font: 500 .72rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; min-width: 1.35rem; }
-    .rail nav .extra { align-items: center; }
-    .rail .extra .icon { width: 1rem; height: 1rem; margin-right: .35rem; }
-    main { min-width: 0; width: 100%; max-width: 53rem; margin-inline: auto; padding: clamp(2.2rem, 4.1vw, 4rem) clamp(1.25rem, 3.2vw, 3rem) 5rem; font-size: 1.045rem; overflow-wrap: break-word; }
-    [id] { scroll-margin-top: var(--anchor); }
-    .intro { padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
-    .eyebrow, .sec-label, .fig-no, .q-type { color: var(--accent); }
-    .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0; }
-    .eyebrow::before { content: ""; width: 1.65rem; height: 2px; background: currentColor; }
-    h1, h2, h3 { line-height: 1.22; text-wrap: pretty; }
-    h1 { margin: .65rem 0 .65rem; font-weight: 680; font-size: clamp(2.55rem, 3.9vw, 3.4rem); letter-spacing: -.052em; }
-    .intro .lead { max-width: 62ch; margin: 0; font-size: 1.12rem; line-height: 1.58; color: var(--muted); }
-    .meta { display: flex; gap: .35rem .7rem; flex-wrap: wrap; align-items: center; margin: 1.2rem 0 0; color: var(--muted); font-size: .82rem; }
-    .meta span + span::before { content: "·"; margin-right: .7rem; }
-    .meta .code { font: 600 .72rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: .035em; padding: .14rem .47rem; border-radius: .3rem; background: var(--tint); color: var(--accent); }
-    .chapter { padding-top: 2.1rem; }
-    .chapter + .chapter, .reader-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; }
-    .sec-label { margin: 0 0 .42rem; }
-    h2 { font-size: clamp(1.52rem, 2.3vw, 1.91rem); font-weight: 650; letter-spacing: -.035em; margin: 0 0 .9rem; }
-    h3 { margin: 1.55rem 0 .48rem; font-size: 1.2rem; font-weight: 650; letter-spacing: -.018em; }
-    p { margin: .68rem 0; }
-    strong, b { font-weight: 650; }
-    ul, ol { margin: .65rem 0; padding-left: 1.4rem; }
-    li { padding-left: .15rem; margin-block: .43rem; }
-    li::marker { color: var(--muted); }
-    .plate { margin: 1.25rem 0 1.3rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
-    .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--plate); }
-    .form { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 1.14rem .3rem .9rem; }
-    .form + .form { border-left: 1px solid var(--line); }
-    .drawing { width: 5.8rem; height: 3.4rem; margin-bottom: .33rem; color: var(--accent); fill: var(--draw-fill); stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .drawing .detail { fill: none; stroke-width: 1.4; }
-    .form b { font-size: .92rem; }
-    .form small { color: var(--muted); font-size: .76rem; }
-    figcaption { display: flex; gap: .8rem; align-items: baseline; padding: .56rem .85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; line-height: 1.5; }
-    .fig-no { white-space: nowrap; font-size: .65rem; }
-    .comparison { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.55; text-align: left; margin: 1rem 0 1.2rem; }
-    .comparison th, .comparison td { vertical-align: top; padding: .65rem .7rem; border-bottom: 1px solid var(--line); }
-    .comparison thead th { background: var(--side); border-top: 1px solid var(--line); }
-    .comparison th { font-weight: 620; }
-    .comparison tbody th { width: 23%; }
-    .aside-note { border-left: 3px solid var(--accent); padding: .23rem 0 .23rem 1rem; margin: 1.1rem 0; }
-    .aside-note p { margin: 0; }
-    .profile { padding-top: 1.2rem; margin-top: 1.2rem; border-top: 1px solid var(--line); }
-    .profile h3 { margin: 0 0 .55rem; font-size: 1.32rem; }
-    .profile .descriptor { font-weight: 450; color: var(--muted); font-size: .93rem; }
-    .rank { display: inline-block; vertical-align: .1em; padding: .07rem .34rem; border: 1px solid var(--line); border-radius: .3rem; font: 650 .73rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .045em; text-decoration: none; white-space: nowrap; }
-    .rank.mk { color: var(--accent); background: var(--tint); }
-    .rank.dk { color: var(--ink); background: var(--side); }
-    .rank.nk { color: var(--muted); background: var(--paper); border-style: dashed; }
-    .sec-label .rank, h3 .rank { margin-right: .45rem; }
-    .coverage { padding: 1rem 1.15rem; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: .65rem; }
-    .coverage summary { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: 1.05rem; font-weight: 650; }
-    .coverage summary small { color: var(--muted); font-size: .8rem; font-weight: 450; margin-left: auto; }
-    .coverage summary .chevron { margin-left: 0; }
-    .micro-weight { color:var(--muted); font-size:.84rem; margin:.45rem 0; }
-    .micro-weight strong { color:var(--accent); }
-    .profile h4 { font-size:1.04rem; margin:1rem 0 .45rem; }
-    .legend { display: flex; flex-wrap: wrap; gap: .35rem .95rem; font-size: .84rem; }
-    .legend > span { white-space: nowrap; }
-    .objective-list { padding: 0; margin: .8rem 0 0; list-style: none; }
-    .objective-list > li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .7rem; border-top: 1px solid var(--line); margin: 0; padding: .42rem 0; font-size: .94rem; }
-    .objective-list .organism-links { display: flex; flex-wrap: wrap; gap: .15rem .85rem; margin: .2rem 0; font-size: .85rem; }
-    .profile-facts { margin: .75rem 0 0; }
-    .profile-facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem; border-top: 1px solid var(--line); padding: .55rem 0; }
-    .profile-facts dt { font-weight: 650; font-size: .94rem; }
-    .profile-facts dd { margin: 0; }
-    @media (max-width: 40rem) {
-      .profile-facts > div { display: block; }
-      .profile-facts dt { margin-bottom: .15rem; }
-    }
-    .jump-list { display: flex; gap: .35rem 1rem; flex-wrap: wrap; font-size: .87rem; }
-    .steps { padding: .8rem 1rem; background: var(--plate); border-radius: .5rem; font-weight: 600; font-size: .96rem; }
-    .recall { border-bottom: 1px solid var(--line); }
-    .recall:first-of-type { border-top: 1px solid var(--line); margin-top: 1.1rem; }
-    .recall > summary { padding: .9rem .2rem; display: flex; align-items: center; gap: .75rem; line-height: 1.5; font-weight: 600; }
-    .recall > summary:hover { color: var(--accent); }
-    .q-type { flex: none; font-size: .67rem; }
-    .answer { margin: 0 .2rem 1rem; }
-    .reader-footer { padding-top: 1.4rem; font-size: .89rem; color: var(--muted); }
-    .back { display: inline-block; margin-top: .5rem; }
-    @media (max-width: 52rem) {
-      :root { --bar: 3.25rem; --anchor: calc(var(--bar) + 3.5rem); }
-      .shell { display: block; }
-      .rail { z-index: 4; height: auto; max-height: calc(85vh - var(--bar)); max-height: calc(85dvh - var(--bar)); padding: 0; border-right: none; border-bottom: 1px solid var(--line); }
-      .outline { width: 100%; max-width: 46.5rem; margin: 0 auto; }
-      .outline > summary { padding: .62rem 1.25rem; }
-      .outline nav { padding: 0 .65rem .7rem; }
-      .nav-label { margin-top: .8rem; }
-      main { max-width: 46.5rem; padding: 2rem 1.25rem 3.25rem; }
-    }
-    @media (max-width: 38rem) {
-      .brand-line { gap: .65rem; }
-      .course { display: none; }
-      .form { padding: .62rem .3rem; }
-      .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .form:nth-child(3) { border-left: 0; }
-      .form:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .comparison { font-size: .88rem; }
-      .comparison th, .comparison td { padding: .52rem .35rem; }
-      .intro .lead { font-size: 1.04rem; }
-      .profile .descriptor { display: block; margin: .25rem 0 0; }
-      .chapter { padding-top: 1.65rem; }
-      .chapter + .chapter { margin-top: 1.85rem; }
-    }
-    /* Read each comparison as a labelled pair on a narrow phone; no sideways scrolling. */
-    @media screen and (max-width: 32rem) {
-      .comparison, .comparison tbody, .comparison tbody tr, .comparison tbody th, .comparison td { display: block; width: 100%; }
-      .comparison { font-size: .96rem; }
-      .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .comparison tbody tr { border-top: 1px solid var(--line); padding: .7rem 0; }
-      .comparison tbody th, .comparison td { border: 0; padding: 0; }
-      .comparison td { margin-top: .3rem; }
-      .comparison td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--accent); }
-    }
-    .chapter-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .85rem 1.5rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-    .chapter-links a { display: block; font-weight: 600; text-decoration: none; }
-    .chapter-links a:hover { text-decoration: underline; }
-    .chapter-links a[rel="next"] { margin-left: auto; text-align: right; }
-    .chapter-links small { display: block; font-size: .76rem; font-weight: 450; color: var(--muted); }
-    @page { margin: 16mm; }
-    @media print {
-      :root { color-scheme: light !important; --paper: white; --ink: black; --muted: #333; --line: #bbb; --accent: #254b38; --plate: white; --side: #f7f7f7; --tint: #eee; --draw-fill: #eee; }
-      .bar, .rail, .skip, .jump-list, .chapter-links, .back, .chevron { display: none !important; }
-      .shell { display: block; }
-      main { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.5; }
-      h1 { font-size: 27pt; } h2 { font-size: 18pt; } h3 { font-size: 13pt; }
-      .chapter { padding-top: 1rem; } .chapter + .chapter { margin-top: 1rem; }
-      .forms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      h1, h2, h3, .sec-label, summary { break-after: avoid; }
-      figure, tr, .aside-note, .recall, .profile-facts > div, .objective-list > li { break-inside: avoid; }
-      .profile-facts > div { padding-block: .28rem; }
-      .coverage { margin-top: .65rem; }
-      details::details-content { display: block; content-visibility: visible; }
-      p { orphans: 3; widows: 3; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Gram-positive and acid-fast bacteria · 5c · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede span:last-child { white-space:normal; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) "\00a0\00a0"; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    table.st caption { display:block; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank, .rank.none { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .rank.none { color:var(--muted); font-size:.8rem; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
+  .map-group { margin:6px 0 18px; }
+  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
+  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
+  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
+  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
+  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
+  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
+  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
+  .map-ch ul { list-style:none; padding:0; margin:0; }
+  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
+  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
+  .map-ch li a { color:var(--ink2); text-decoration:none; }
+  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
+  .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+  @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  .form { display:flex; flex-direction:column; align-items:center; text-align:center; padding:12px 4px 10px; background:var(--paper); }
+  .drawing { width:5.8rem; max-width:100%; height:3.4rem; margin-bottom:4px; color:var(--accent); fill:var(--accent-wash); stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .drawing .detail { fill:none; stroke-width:1.4; }
+  .form b { font-size:.92rem; }
+  .form small { color:var(--muted); font-size:.78rem; }
+  figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
+  .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
+  .micro-map { font-size:.88rem; color:var(--ink2); }
+  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
+  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
+  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
+  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
+  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
+  .micro-map .objective-list a { color:var(--ink); }
+  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
+  .micro-map p { margin:0 0 8px; }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Microbiology · Mahiyatul Amraz</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details class="outline" id="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
-        <nav aria-label="Microbiology chapters">
-          <p class="nav-label">Microbiology · Paper I</p>
-          <a href="5a-classification.html"><span class="nav-key">5a</span>Classification</a>
-          <a href="5b-bacterial-toxins.html"><span class="nav-key">5b</span>Bacterial toxins</a>
-          <a href="#notes" aria-current="page"><span class="nav-key">5c</span>Gram-positive &amp; acid-fast</a>
-          <a href="5d-gram-negative.html"><span class="nav-key">5d</span>Gram-negative bacteria</a>
-          <a href="5e-viruses.html"><span class="nav-key">5e</span>Viruses</a>
-        </nav>
-        <nav aria-label="On this page">
-          <p class="nav-label">On this page</p>
-          <a href="#gram-comparison">Gram-stain comparison</a>
-          <a href="#staphylococcus">Staphylococcus</a>
-          <a href="#streptococcus">Streptococcus</a>
-          <a href="#pneumococcus">Pneumococcus</a>
-          <a href="#tuberculosis">Tubercle bacillus</a>
-          <a href="#practical">Interpreting stained slides</a>
-          <a href="#recall">Check your recall</a>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1">
-      <header class="intro">
-        <p class="eyebrow">Microbiology &nbsp;/&nbsp; Topic 5c</p>
-        <h1>Gram-positive and acid-fast bacteria</h1>
-        <p class="lead">Read the shape and stain first. Then connect each finding to the clinical picture of staphylococci, streptococci, pneumococci and the tubercle bacillus.</p>
-        <p class="meta"><span class="code">UNIUG-MA</span><span>II BUMS · Paper I</span><span>Term II</span><span>Chapter 3 of 5</span></p>
-        <p class="micro-weight"><strong>Topic 5: 15 marks</strong> shared across 5a–5e · MCQ and SAQ</p>
-        <p class="legend"><span><abbr class="rank mk" title="Must know">MK</abbr> Must know</span><span><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</span></p>
-        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
-      </header>
 
-      <section class="chapter" id="gram-positive" aria-labelledby="h-gram-positive">
-        <p class="sec-label">Topic 5c</p>
-        <h2 id="h-gram-positive">Recognising cocci and acid-fast rods</h2>
-        <p>Start with the three cocci: <strong>clusters</strong> suggest staphylococci, <strong>chains</strong> suggest streptococci, and <strong>pointed pairs</strong> suggest pneumococci. These describe <strong>morphology</strong> (appearance), not a final identification. The fourth organism in this section is an acid-fast rod.</p>
-        <h3 id="gram-comparison"><abbr class="rank mk" title="Must know">MK</abbr> Gram-positive versus Gram-negative</h3>
-        <p>The Gram stain separates most bacteria by differences in their cell envelope. Report <strong>colour, shape and arrangement</strong>: “purple cocci in clusters” says more than “positive”. A <em>coccus</em> is round; a <em>bacillus</em> is a rod; <em>diplo-</em> means a pair.</p>
-        <table class="comparison" aria-label="Comparison of Gram-positive and Gram-negative bacteria">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Gram-positive</th><th scope="col">Gram-negative</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Wall</th><td data-label="Gram-positive">Thick peptidoglycan, usually with teichoic acids.</td><td data-label="Gram-negative">Thin peptidoglycan beneath an outer membrane.</td></tr>
-            <tr><th scope="row">Outer membrane</th><td data-label="Gram-positive">Absent. No lipopolysaccharide (LPS).</td><td data-label="Gram-negative">Present. Contains LPS, or a shorter form called LOS in some species.</td></tr>
-            <tr><th scope="row">Colour</th><td data-label="Gram-positive"><strong>Purple:</strong> retains the crystal violet–iodine complex.</td><td data-label="Gram-negative"><strong>Pink or red:</strong> loses the violet dye and takes up the counterstain.</td></tr>
-            <tr><th scope="row">Examples</th><td data-label="Gram-positive"><i>Staphylococcus aureus</i>; <i>Streptococcus pneumoniae</i>.</td><td data-label="Gram-negative"><i>E. coli</i>; <i>Neisseria meningitidis</i>.</td></tr>
-          </tbody>
-        </table>
-        <p class="aside-note"><strong>A useful exception:</strong> <i>Mycobacterium tuberculosis</i> stains poorly with routine Gram staining. Its waxy wall makes an <a href="#tuberculosis">acid-fast stain</a> more informative. A poorly stained rod is not automatically Gram-negative.</p>
-        <p><strong>Next, write an organism-specific answer.</strong> A shape and stain are enough for a classification example, but not for a full profile. Each profile below connects seven observations, from morphology to the clinical findings and their laboratory interpretation.</p>
-        <nav class="jump-list" aria-label="Jump to a Gram-positive or acid-fast organism"><a href="#staphylococcus">Staphylococcus</a><a href="#streptococcus">Streptococcus</a><a href="#pneumococcus">Pneumococcus</a><a href="#tuberculosis">Tubercle bacillus</a></nav>
-
-        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-          <figcaption id="visual-title"><span class="atlas-label">Illustrated guide</span><strong>Describe shape and arrangement before naming the organism</strong></figcaption>
-          <div class="sketches">
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="58" cy="36" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="69" cy="30" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="80" cy="34" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="53" cy="47" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="65" cy="43" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="74" cy="47" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="86" cy="44" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="59" cy="58" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="70" cy="58" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="81" cy="56" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="74" cy="70" r="6" fill="var(--tint)" stroke-width="2.2"/></svg><b>Clusters</b><small>Irregular groups of round cells suggest staphylococci.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="39" cy="64" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="45" cy="54" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="51" cy="44" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="60" cy="36" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="70" cy="31" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="81" cy="29" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="92" cy="31" r="6" fill="var(--tint)" stroke-width="2.2"/><circle cx="103" cy="36" r="6" fill="var(--tint)" stroke-width="2.2"/></svg><b>Chains</b><small>A line of attached cocci is typical of streptococci.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><g transform="translate(43 48) rotate(-30)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"/></g><g transform="translate(77 24) rotate(20)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"/></g><g transform="translate(106 61) rotate(-45)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"/></g></svg><b>Pointed pairs</b><small>Lance-shaped diplococci favour pneumococcus, itself a streptococcus.</small></div>
-            <div><svg class="sketch" aria-hidden="true" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M36 58l9 -19" stroke-width="3.2" stroke-linecap="round"/><path d="M56 32l8 20" stroke-width="3.2" stroke-linecap="round"/><path d="M74 29l12 -15" stroke-width="3.2" stroke-linecap="round"/><path d="M89 58l6 15" stroke-width="3.2" stroke-linecap="round"/><path d="M102 39l14 -10" stroke-width="3.2" stroke-linecap="round"/><path d="M59 70l7 -13" stroke-width="3.2" stroke-linecap="round"/></svg><b>Slender rods</b><small>Acid-fast bacilli are rods, not cocci. A smear alone cannot name the species.</small></div>
-          </div>
-          <p class="atlas-note">These are shape diagrams, not photographs or stain colours. Staphylococci, streptococci and pneumococci are Gram-positive. The tubercle bacillus is assessed with an acid-fast stain.</p>
-        </figure>
-        <section class="profile" id="staphylococcus">
-          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> Staphylococcus <span class="descriptor">— <i>S. aureus</i> as the example</span></h3>
-          <dl class="profile-facts">
-            <div><dt>Morphology</dt><dd>Round, Gram-positive cells, often in irregular grape-like clusters. Staphylococci commonly live on the skin and in the nose. The example here is <i>Staphylococcus aureus</i>; not every staphylococcus is <i>S. aureus</i>.</dd></div>
-            <div><dt>Sensitivity</dt><dd>The species name does not predict the antibiotic result. <strong>MSSA</strong> means methicillin-susceptible <i>S. aureus</i>; <strong>MRSA</strong> means methicillin-resistant <i>S. aureus</i>. Most beta-lactam antibiotics are ineffective against MRSA. Neither the shape of the cells nor the appearance of an abscess distinguishes the two.</dd></div>
-            <div><dt>Antigenic structure</dt><dd>Protein A is a characteristic surface protein of <i>S. aureus</i> that binds the tail (Fc part) of certain antibodies. Teichoic acids are also present in the cell wall. These are different from coagulase, which is an enzyme.</dd></div>
-            <div><dt>Enzymes / toxins</dt><dd>Staphylococci are catalase-positive, unlike streptococci. Most <i>S. aureus</i> strains are also <strong>coagulase-positive</strong>. Some make enterotoxins associated with food poisoning; not every strain makes every toxin.</dd></div>
-            <div><dt>Pathogenesis</dt><dd>Carriage means the organism is present without tissue injury. When a skin barrier is broken, local infection and the response of neutrophils can produce a pocket of pus (an abscess). By contrast, illness from enterotoxin already in food does not require a tissue infection.</dd></div>
-            <div><dt>Clinical presentation</dt><dd>Typical examples are a painful boil or abscess, bloodstream infection and sometimes infection of a heart valve or bone. Vomiting is prominent in enterotoxin-associated food poisoning. Within the genus, <i>S. epidermidis</i> is associated with infected prosthetic devices and <i>S. saprophyticus</i> with urinary infection.</dd></div>
-            <div><dt>Laboratory diagnosis</dt><dd>Purple clusters in pus suggest staphylococci. Laboratory species identification (including coagulase or an equivalent identification test) and an antibiotic susceptibility report answer two different questions: <em>which organism</em> and <em>which drugs are active</em>. A positive nasal screen alone indicates carriage, not an abscess or bloodstream infection.</dd></div>
-          </dl>
-          <h4>Why the site of isolation changes the story</h4>
-          <p>An abscess is a cavity containing neutrophils and liquefied tissue. Local pain, a collection and an organism identified in compatible material together support a suppurative infection. A report of the same species on skin or in the nose may instead reflect carriage; identity alone does not establish invasion. Conversely, a credible blood finding in a sick patient raises concern about invasive disease and possible involvement of distant sites. A nasal finding cannot be used as a substitute for evidence about a deep lesion.</p>
-        </section>
-
-        <section class="profile" id="streptococcus">
-          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> Streptococcus <span class="descriptor">— group A, <i>S. pyogenes</i></span></h3>
-          <dl class="profile-facts">
-            <div><dt>Morphology</dt><dd>Gram-positive cocci in chains or pairs. <i>Streptococcus pyogenes</i> (group A) is the representative example here. Group B streptococci and the separately listed pneumococcus belong to the same genus but are not the same organism.</dd></div>
-            <div><dt>Sensitivity</dt><dd>Group A streptococci remain susceptible to penicillin. Susceptibility to drugs such as macrolides varies. Do not apply a group A susceptibility statement to all streptococci, especially pneumococcus.</dd></div>
-            <div><dt>Antigenic structure</dt><dd>The <strong>Lancefield group A antigen</strong> is a cell-wall carbohydrate. <strong>M protein</strong> is a distinct surface antigen. “Group A” tells you about the carbohydrate; “beta-haemolytic” describes an effect on red cells, not an antigen.</dd></div>
-            <div><dt>Enzymes / toxins</dt><dd>Streptococci are catalase-negative. Streptolysins are associated with complete (<strong>beta</strong>) haemolysis in group A streptococci. Antibodies to streptolysin O are the basis of the ASO blood test. Some strains produce the toxin associated with the rash of scarlet fever.</dd></div>
-            <div><dt>Pathogenesis</dt><dd>A local throat or skin infection can cause tissue inflammation. Weeks later, the immune response can cause disease even after the initial infection has settled. Acute rheumatic fever classically follows pharyngitis; post-streptococcal glomerulonephritis can follow throat or skin infection.</dd></div>
-            <div><dt>Clinical presentation</dt><dd>Group A examples include pharyngitis (sore, inflamed throat), impetigo and cellulitis. Contrast these with <i>S. agalactiae</i> (group B), an important cause of sepsis and meningitis in newborns. Pneumococcal pneumonia is described in the next profile.</dd></div>
-            <div><dt>Laboratory diagnosis</dt><dd>In acute pharyngitis, a group A antigen test, molecular test or throat culture can support the diagnosis. A raised or rising <strong>antistreptolysin O (ASO)</strong> titre supports a recent streptococcal infection in the appropriate clinical setting; it is not the usual test for a new sore throat.</dd></div>
-          </dl>
-          <h4>Direct infection versus an illness after infection</h4>
-          <p>Pharyngitis involves inflammation at the site of current illness. Acute rheumatic fever, in contrast, can follow group A streptococcal pharyngitis after a symptom-free interval: an immune reaction can affect joints and the heart. It does not require live organisms to be present in a painful joint. Post-streptococcal glomerulonephritis can follow throat or skin infection and involves immune-mediated glomerular injury. Haematuria, oedema or high blood pressure in that setting point to kidney involvement, not a throat infection moving directly into urine. Evidence of an earlier host antibody response and evidence of an organism at a current site answer different questions.</p>
-        </section>
-
-        <section class="profile" id="pneumococcus">
-          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> Pneumococcus <span class="descriptor">— <i>Streptococcus pneumoniae</i></span></h3>
-          <dl class="profile-facts">
-            <div><dt>Morphology</dt><dd><i>Streptococcus pneumoniae</i> typically appears as Gram-positive, <strong>lancet-shaped</strong> (pointed) pairs. Short chains can also occur. It shows partial (<strong>alpha</strong>) haemolysis, unlike the complete haemolysis typical of group A streptococci.</dd></div>
-            <div><dt>Sensitivity</dt><dd><strong>Optochin sensitivity</strong> is a traditional laboratory clue that helps distinguish pneumococcus from many other alpha-haemolytic streptococci. It is not a treatment recommendation. Susceptibility to penicillin and other therapeutic antibiotics varies and needs its own report.</dd></div>
-            <div><dt>Antigenic structure</dt><dd>A polysaccharide (sugar) capsule surrounds the organism. Different capsule antigens define <strong>serotypes</strong>; pneumococcal vaccines target selected serotypes. The capsule is not what makes the Gram stain purple: that depends on the cell wall.</dd></div>
-            <div><dt>Enzymes / toxins</dt><dd>Pneumococcus is catalase-negative. <strong>Pneumolysin</strong> is a protein toxin that contributes to tissue injury and inflammation. It is not endotoxin: pneumococcus has no Gram-negative outer membrane.</dd></div>
-            <div><dt>Pathogenesis</dt><dd>It can live in the upper airway without symptoms. Lower respiratory infection causes inflammation and fluid in the air spaces of the lungs. The capsule makes it harder for white cells to engulf the organism. People without a functioning spleen are particularly vulnerable to invasive infection.</dd></div>
-            <div><dt>Clinical presentation</dt><dd>Pneumonia can cause fever, productive cough and pain on breathing. Other presentations include otitis media (middle-ear infection), sinusitis, meningitis and bloodstream infection. Symptoms alone do not identify which bacterium caused pneumonia.</dd></div>
-            <div><dt>Laboratory diagnosis</dt><dd>Pointed pairs on a respiratory smear are a clue in a patient with pneumonia. Species identification from blood or cerebrospinal fluid (CSF), which are normally sterile, supports invasive disease. An upper-airway finding is less specific because healthy people may carry pneumococci.</dd></div>
-          </dl>
-          <h4>Recognise the inflammatory syndrome before naming its cause</h4>
-          <p>In pneumonia, exudate fills alveoli that should contain air. The resulting consolidation impairs gas exchange and can produce fever and cough. Pneumococcus is an important possible cause, but consolidation is a tissue response, not a species identification. Middle-ear, meningeal and lung disease involve different anatomical compartments even when the organism is the same. Encapsulated pointed pairs in a clinically compatible normally sterile specimen carry much more weight than carriage at an upper-airway site. A capsule is not unique to pneumococcus.</p>
-        </section>
-
-        <section class="profile" id="tuberculosis">
-          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> The tubercle bacillus <span class="descriptor">— <i>Mycobacterium tuberculosis</i></span></h3>
-          <dl class="profile-facts">
-            <div><dt>Morphology</dt><dd>Slender, sometimes beaded, <strong>acid-fast rods</strong>. The wall contains waxy mycolic acids and stains poorly by the routine Gram method. In a Ziehl–Neelsen-stained slide with a blue counterstain, acid-fast bacilli appear red. Topic 5c lists this organism alongside the Gram-positive cocci; it is not a coccus.</dd></div>
-            <div><dt>Sensitivity</dt><dd>Drug-susceptible and drug-resistant TB look alike on a smear. A molecular report may indicate resistance to a particular drug, such as rifampicin, but this does not give susceptibility results for every TB drug. A specialist laboratory reports further drug susceptibility as appropriate.</dd></div>
-            <div><dt>Antigenic structure</dt><dd>Mycobacterial protein antigens can evoke a delayed T-cell response. Tuberculin skin testing and the interferon-gamma release assay (IGRA) detect immune sensitisation. Do not confuse that response with seeing the organism itself.</dd></div>
-            <div><dt>Enzymes / toxins</dt><dd>Mycobacteria have enzymes such as catalase, but a single routine enzyme result is not a diagnosis of TB. There is no classic secreted exotoxin that explains the characteristic lung lesion. The host inflammatory response is central to that lesion.</dd></div>
-            <div><dt>Pathogenesis</dt><dd>Immune cells collect around infected macrophages, forming a <strong>granuloma</strong>. Its centre may contain dead material called caseous necrosis. Infection can stay latent (no active illness) or progress to active pulmonary or extrapulmonary disease.</dd></div>
-            <div><dt>Clinical presentation</dt><dd>Active pulmonary TB may cause a persistent cough, fever, night sweats and weight loss; sometimes there is blood in the sputum. Extrapulmonary disease may involve lymph nodes, bones or the meninges. Latent TB infection does not cause these symptoms.</dd></div>
-            <div><dt>Laboratory diagnosis</dt><dd>An acid-fast smear supports the presence of acid-fast bacilli, not necessarily this species. A negative smear does not exclude TB. A molecular test can identify the <i>M. tuberculosis</i> complex; specialist culture and drug-susceptibility testing provide further information. Neither a skin test nor an IGRA alone distinguishes active from latent TB.</dd></div>
-          </dl>
-          <h4>Distinguish the organism, the lesion and the immune response</h4>
-          <p>A granuloma is an organised cluster of macrophages and other host cells, sometimes surrounding granular caseous necrosis. It describes what the <strong>tissue</strong> is doing. An acid-fast smear describes a property of material visible in the specimen; a TB-complex molecular result answers a more specific identity question. A skin test or interferon-gamma release assay measures immune sensitisation and cannot by itself distinguish latent infection from active disease. A patient can therefore have a positive immune test without evidence of active pulmonary disease, or clinically important disease without a positive smear. These results do not logically cancel each other.</p>
-        </section>
-      </section>
-
-      <section class="chapter" id="practical" aria-labelledby="h-practical">
-        <p class="sec-label">Practical connection · Term III</p>
-        <h2 id="h-practical">Interpreting stained slides</h2>
-        <h3><abbr class="rank mk" title="Must know">MK</abbr> Reading a prepared slide</h3>
-        <p>Gram and acid-fast slide interpretation connect theory with the separate supervised staining practicals. The practical skills are MK; the focus here is reading what a prepared slide shows.</p>
-        <p>On a prepared slide, separate the <strong>observation</strong> from the <strong>inference</strong>. “Purple cocci in clusters” is an observation; “consistent with staphylococci” is an inference. It would be a mistake to add “methicillin-resistant” from the image alone.</p>
-        <ul>
-          <li><strong>Gram stain:</strong> the primary dye and iodine form a complex. Differences in its retention after decolourisation explain why some bacteria stay purple and others show the pink counterstain. Always describe the shape as well as the colour.</li>
-          <li><strong>Acid-fast stain:</strong> on a Ziehl–Neelsen slide, slender red rods on a blue background are reported as <em>acid-fast bacilli</em>. This does not by itself name the species, show whether the bacilli are alive, or predict drug response.</li>
-          <li><strong>Two meanings of “sensitivity”:</strong> test sensitivity asks how well a test detects people who have the condition. Antibiotic sensitivity (susceptibility) asks whether an antibiotic is active against the particular bacterial isolate in the lab.</li>
-        </ul>
-      </section>
-
-      <section class="case-study" id="worked-case" aria-labelledby="case-title">
-        <p class="case-label">Worked case</p>
-        <h2 id="case-title">Sore throat followed by a swollen joint</h2>
-        <p class="case-stem">Two weeks after a sore throat has settled, a student develops migratory joint symptoms. In a separate case, a painful skin swelling contains pus and microscopy reports clustered Gram-positive cocci. Which case is asking about current organisms at a lesion, and which might involve an earlier infection?</p>
-        <ol class="case-reasoning">
-          <li><strong>Local suppuration.</strong> The pus and neutrophil-rich swelling in the second case indicate inflammation at the affected site. Clustered cocci suggest staphylococci, but morphology is preliminary. Species identification and the meaning of the result depend on further laboratory and clinical evidence.</li>
-          <li><strong>A possible delayed response.</strong> The interval and migratory symptoms following pharyngitis raise the possibility of a post-streptococcal immune complication. This is not established by those clues alone. Evidence of preceding group A infection and the overall clinical criteria matter; the joints need not contain streptococci.</li>
-          <li><strong>Avoid reversing the inference.</strong> Evidence of a past immune response is not proof of live bacteria in a joint. Conversely, a shared Gram-positive colour in two reports does not mean a single species or one mechanism explains both illnesses.</li>
-        </ol>
-      </section>
-      <section class="chapter" id="recall" aria-labelledby="h-recall">
-        <p class="sec-label">Revision</p>
-        <h2 id="h-recall">Check your recall</h2>
-        <p>Try answering before opening the explanation. MK, DK and NK indicate study priority, not a predicted exam question.</p>
-        <details class="recall">
-          <summary><span class="q-type">SAQ 1<br><abbr class="rank dk" title="Desirable to know">DK</abbr></span><span>How would you distinguish group A streptococcus from pneumococcus in a short note?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <ol class="answer">
-            <li><strong>Shared features:</strong> both are Gram-positive, catalase-negative cocci.</li>
-            <li><strong>Shape:</strong> group A streptococci often form chains; pneumococci typically form pointed pairs.</li>
-            <li><strong>Antigens:</strong> group A carbohydrate and M protein versus pneumococcal capsular antigens.</li>
-            <li><strong>Haemolysis:</strong> group A is usually beta (complete); pneumococcus is alpha (partial).</li>
-            <li><strong>Clinical example:</strong> group A pharyngitis supported by a throat antigen test versus pneumococcal pneumonia with compatible respiratory or blood findings.</li>
-          </ol>
-        </details>
-        <details class="recall">
-          <summary><span class="q-type">SAQ 2<br><abbr class="rank dk" title="Desirable to know">DK</abbr></span><span>What does an acid-fast smear tell you in suspected pulmonary TB, and what does it leave unanswered?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p class="answer">Describe <strong>slender red rods</strong> retaining dye because of a lipid-rich wall. This supports the presence of acid-fast bacilli, <strong>not certain identification</strong> of <i>M. tuberculosis</i>. A negative smear does not exclude TB. Molecular testing helps identify the TB complex; resistance testing addresses <strong>drug susceptibility</strong>, which the smear cannot show. Interpret the report with symptoms and other clinical findings.</p>
-        </details>
-        <details class="recall"><summary><span class="q-type">Recall<br><abbr class="rank dk" title="Desirable to know">DK</abbr></span><span>A patient has a positive TB sensitisation test but no evidence of active disease in the assessment. What did the test measure?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p class="answer">It measured recognition by the host immune system, not tissue destruction, current symptoms or infectiousness. Active TB requires a compatible assessment and appropriate evidence of disease; the immune test alone does not establish it.</p>
-        </details>
-      </section>
-
-      <footer class="reader-footer">
-        <p class="back"><a href="5a-classification.html#coverage">Topic 5 study map</a> · <a href="#notes">Back to top ↑</a></p>
-        <nav class="chapter-links" aria-label="Previous and next chapters">
-          <a rel="prev" href="5b-bacterial-toxins.html"><small>← Previous · 5b</small>Bacterial toxins</a>
-          <a rel="next" href="5d-gram-negative.html"><small>Next · 5d →</small>Gram-negative bacteria</a>
-        </nav>
-        <p class="copyright">© <span data-current-year></span> accela</p>
-      </footer>
-    </main>
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Microbiology</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
   </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
+  <h1>Gram-positive and acid-fast bacteria</h1>
+  <p class="lede"><span><em>Topic</em>5c</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + SAQ</span><span><em>Marks</em>15 shared · Topics 5a–5e</span></p>
+</div></header>
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="5c" data-topic="5" data-term="2">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="5.3" title="Must know">MK</abbr><a href="#gram-comparison">Explain Gram-positive and Gram-negative features with examples.</a></li><li><abbr class="rank dk" data-row="5.4" title="Desirable to know">DK</abbr><a href="#staphylococcus">Profiles: Staphylococcus, Streptococcus, Pneumococcus and M. tuberculosis.</a></li><li><abbr class="rank mk" data-row="practical" title="Must know">MK</abbr><a href="#practical">Read a prepared Gram or acid-fast stained slide (practical).</a></li></ul><p class="marks-line" data-mark-group="5a–5e" data-shared-marks="15"><strong>Topic 5: 15 marks</strong> · <span>shared across 5a–5e · MCQ and SAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper I · Term II · Chapter 3 of 5 · <a class="map-link" href="5a-classification.html#coverage">Topic 5 study map →</a></p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Describe shape and arrangement before naming the organism</a></nav>
+<h2>Understand it first</h2>
+<p><mark>Read the shape and stain first.</mark> Then connect each finding to the clinical picture of staphylococci, streptococci, pneumococci and the tubercle bacillus.</p>
+<h2 id="gram-positive">Recognising cocci and acid-fast rods</h2>
+<p>Start with the three cocci: <strong>clusters suggest staphylococci, chains suggest streptococci, and pointed pairs suggest pneumococci.</strong> These describe <strong>morphology</strong> (appearance), not a final identification. The fourth organism in this section is an <strong>acid-fast rod</strong>.</p>
+<h3 id="gram-comparison"><span class="no">1</span>Gram-positive versus Gram-negative</h3>
+<p>The Gram stain separates most bacteria by differences in their cell envelope. Report <strong>colour, shape and arrangement</strong>: <mark>"purple cocci in clusters" says more than "positive".</mark> A <strong>coccus</strong> is round; a <strong>bacillus</strong> is a rod; <strong>diplo-</strong> means a pair.</p>
+
+<div class="tw"><table class="st"><caption>Gram-positive versus Gram-negative</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Gram-positive</th>
+<th>Gram-negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Wall</td>
+<td data-label="Gram-positive">Thick peptidoglycan, usually with teichoic acids.</td>
+<td data-label="Gram-negative">Thin peptidoglycan beneath an outer membrane.</td>
+</tr>
+<tr>
+<td data-label="Feature">Outer membrane</td>
+<td data-label="Gram-positive">Absent. No lipopolysaccharide (LPS).</td>
+<td data-label="Gram-negative">Present. Contains LPS, or a shorter form called LOS in some species.</td>
+</tr>
+<tr>
+<td data-label="Feature">Colour</td>
+<td data-label="Gram-positive">Purple: retains the crystal violet–iodine complex.</td>
+<td data-label="Gram-negative">Pink or red: loses the violet dye and takes up the counterstain.</td>
+</tr>
+<tr>
+<td data-label="Feature">Examples</td>
+<td data-label="Gram-positive"><em>Staphylococcus aureus</em>; <em>Streptococcus pneumoniae</em>.</td>
+<td data-label="Gram-negative"><em>E. coli</em>; <em>Neisseria meningitidis</em>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful exception: <em>Mycobacterium tuberculosis</em> stains poorly with routine Gram staining. Its waxy wall makes an <strong>acid-fast stain</strong> more informative. <mark>A poorly stained rod is not automatically Gram-negative.</mark></p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Illustrated guide</span><strong>Describe shape and arrangement before naming the organism</strong></figcaption>
+<div class="sketches">
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 150 90"><circle cx="58" cy="36" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="69" cy="30" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="80" cy="34" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="53" cy="47" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="65" cy="43" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="74" cy="47" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="86" cy="44" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="59" cy="58" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="70" cy="58" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="81" cy="56" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="74" cy="70" fill="var(--tint)" r="6" stroke-width="2.2"></circle></svg><b>Clusters</b><small>Irregular groups of round cells suggest staphylococci.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 150 90"><circle cx="39" cy="64" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="45" cy="54" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="51" cy="44" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="60" cy="36" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="70" cy="31" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="81" cy="29" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="92" cy="31" fill="var(--tint)" r="6" stroke-width="2.2"></circle><circle cx="103" cy="36" fill="var(--tint)" r="6" stroke-width="2.2"></circle></svg><b>Chains</b><small>A line of attached cocci is typical of streptococci.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 150 90"><g transform="translate(43 48) rotate(-30)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"></path></g><g transform="translate(77 24) rotate(20)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"></path></g><g transform="translate(106 61) rotate(-45)"><path d="M-1-7q-9 0-12 7 3 7 12 7Z M2-7q9 0 12 7-3 7-12 7Z" fill="var(--tint)" stroke-width="2"></path></g></svg><b>Pointed pairs</b><small>Lance-shaped diplococci favour pneumococcus, itself a streptococcus.</small></div>
+<div><svg aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 150 90"><path d="M36 58l9 -19" stroke-linecap="round" stroke-width="3.2"></path><path d="M56 32l8 20" stroke-linecap="round" stroke-width="3.2"></path><path d="M74 29l12 -15" stroke-linecap="round" stroke-width="3.2"></path><path d="M89 58l6 15" stroke-linecap="round" stroke-width="3.2"></path><path d="M102 39l14 -10" stroke-linecap="round" stroke-width="3.2"></path><path d="M59 70l7 -13" stroke-linecap="round" stroke-width="3.2"></path></svg><b>Slender rods</b><small>Acid-fast bacilli are rods, not cocci. A smear alone cannot name the species.</small></div>
+</div>
+<p class="atlas-note">These are shape diagrams, not photographs or stain colours. Staphylococci, streptococci and pneumococci are Gram-positive. The tubercle bacillus is assessed with an acid-fast stain.</p>
+</figure>
+<p>Next, write an organism-specific answer. A shape and stain are enough for a classification example, but not for a full profile. Each profile below connects <strong>seven observations</strong>, from morphology to the clinical findings and their laboratory interpretation.</p>
+
+<div class="tw"><table class="st"><caption>The four organisms side by side</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th><em>S. aureus</em></th>
+<th><em>S. pyogenes</em> (group A)</th>
+<th>Pneumococcus</th>
+<th><em>M. tuberculosis</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Shape and arrangement</td>
+<td data-label="S. aureus">Cocci in clusters</td>
+<td data-label="S. pyogenes (group A)">Cocci in chains</td>
+<td data-label="Pneumococcus">Lancet-shaped pairs</td>
+<td data-label="M. tuberculosis">Slender, beaded rods</td>
+</tr>
+<tr>
+<td data-label="Feature">Stain</td>
+<td data-label="S. aureus">Gram-positive</td>
+<td data-label="S. pyogenes (group A)">Gram-positive</td>
+<td data-label="Pneumococcus">Gram-positive</td>
+<td data-label="M. tuberculosis">Acid-fast (Ziehl–Neelsen red)</td>
+</tr>
+<tr>
+<td data-label="Feature">Catalase</td>
+<td data-label="S. aureus">Positive</td>
+<td data-label="S. pyogenes (group A)">Negative</td>
+<td data-label="Pneumococcus">Negative</td>
+<td data-label="M. tuberculosis">Positive (not diagnostic)</td>
+</tr>
+<tr>
+<td data-label="Feature">Key test or marker</td>
+<td data-label="S. aureus">Coagulase-positive</td>
+<td data-label="S. pyogenes (group A)">Lancefield group A; beta haemolysis; ASO</td>
+<td data-label="Pneumococcus">Optochin-sensitive; alpha haemolysis; capsule</td>
+<td data-label="M. tuberculosis">Acid-fast smear; molecular test; culture</td>
+</tr>
+<tr>
+<td data-label="Feature">Typical disease</td>
+<td data-label="S. aureus">Boil, abscess, food poisoning</td>
+<td data-label="S. pyogenes (group A)">Pharyngitis, impetigo, cellulitis; rheumatic fever later</td>
+<td data-label="Pneumococcus">Pneumonia, otitis media, meningitis</td>
+<td data-label="M. tuberculosis">Pulmonary and extrapulmonary TB</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="staphylococcus"><span class="no">2</span>Staphylococcus — S. aureus as the example</h3>
+<dl class="defs">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><dt>Morphology</dt><dd>Round, Gram-positive cells, often in irregular <strong>grape-like clusters</strong>. Staphylococci commonly live on the skin and in the nose. The example here is <em>Staphylococcus aureus</em>; not every staphylococcus is <em>S. aureus</em>.</dd></div><div><dt>Sensitivity</dt><dd>The species name does not predict the antibiotic result. <strong>MSSA</strong> means methicillin-susceptible <em>S. aureus</em>; <strong>MRSA</strong> means methicillin-resistant <em>S. aureus</em>. Most beta-lactam antibiotics are ineffective against MRSA. Neither the shape of the cells nor the appearance of an abscess distinguishes the two.</dd></div><div><dt>Antigenic structure</dt><dd><strong>Protein A</strong> is a characteristic surface protein of <em>S. aureus</em> that binds the tail (Fc part) of certain antibodies. Teichoic acids are also present in the cell wall. These are different from coagulase, which is an enzyme.</dd></div><div><dt>Enzymes / toxins</dt><dd>Staphylococci are <strong>catalase-positive</strong>, unlike streptococci. Most <em>S. aureus</em> strains are also <strong>coagulase-positive</strong>. Some make <strong>enterotoxins</strong> associated with food poisoning; not every strain makes every toxin.</dd></div><div><dt>Pathogenesis</dt><dd><strong>Carriage</strong> means the organism is present without tissue injury. When a skin barrier is broken, local infection and the response of neutrophils can produce a pocket of pus (an <strong>abscess</strong>). By contrast, illness from enterotoxin already in food does not require a tissue infection.</dd></div><div><dt>Clinical presentation</dt><dd>Typical examples are a painful <strong>boil or abscess</strong>, bloodstream infection and sometimes infection of a heart valve or bone. Vomiting is prominent in enterotoxin-associated food poisoning. Within the genus, <em>S. epidermidis</em> is associated with infected prosthetic devices and <em>S. saprophyticus</em> with urinary infection.</dd></div><div><dt>Laboratory diagnosis</dt><dd>Purple clusters in pus suggest staphylococci. Laboratory species identification (including coagulase or an equivalent identification test) and an antibiotic susceptibility report answer two different questions: <strong>which organism</strong> and <strong>which drugs are active</strong>. A positive nasal screen alone indicates carriage, not an abscess or bloodstream infection.</dd></div></dl>
+<p>An <strong>abscess</strong> is a cavity containing neutrophils and liquefied tissue. Local pain, a collection and an organism identified in compatible material together support a suppurative infection. A report of the same species on skin or in the nose may instead reflect carriage; <mark>identity alone does not establish invasion.</mark> Conversely, a credible blood finding in a sick patient raises concern about invasive disease and possible involvement of distant sites. A nasal finding cannot be used as a substitute for evidence about a deep lesion.</p>
+<h3 id="streptococcus"><span class="no">3</span>Streptococcus — group A, S. pyogenes</h3>
+<dl class="defs">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><dt>Morphology</dt><dd>Gram-positive cocci in <strong>chains</strong> or pairs. <em>Streptococcus pyogenes</em> (group A) is the representative example here. Group B streptococci and the separately listed pneumococcus belong to the same genus but are not the same organism.</dd></div><div><dt>Sensitivity</dt><dd>Group A streptococci remain <strong>susceptible to penicillin</strong>. Susceptibility to drugs such as macrolides varies. Do not apply a group A susceptibility statement to all streptococci, especially pneumococcus.</dd></div><div><dt>Antigenic structure</dt><dd>The <strong>Lancefield group A antigen</strong> is a cell-wall carbohydrate. <strong>M protein</strong> is a distinct surface antigen. "Group A" tells you about the carbohydrate; "beta-haemolytic" describes an effect on red cells, not an antigen.</dd></div><div><dt>Enzymes / toxins</dt><dd>Streptococci are <strong>catalase-negative</strong>. <strong>Streptolysins</strong> are associated with complete (<strong>beta</strong>) haemolysis in group A streptococci. Antibodies to streptolysin O are the basis of the <strong>ASO</strong> blood test. Some strains produce the toxin associated with the rash of <strong>scarlet fever</strong>.</dd></div><div><dt>Pathogenesis</dt><dd>A local throat or skin infection can cause tissue inflammation. Weeks later, the immune response can cause disease even after the initial infection has settled. <strong>Acute rheumatic fever</strong> classically follows pharyngitis; <strong>post-streptococcal glomerulonephritis</strong> can follow throat or skin infection.</dd></div><div><dt>Clinical presentation</dt><dd>Group A examples include <strong>pharyngitis</strong> (sore, inflamed throat), <strong>impetigo</strong> and <strong>cellulitis</strong>. Contrast these with <em>S. agalactiae</em> (group B), an important cause of sepsis and meningitis in newborns. Pneumococcal pneumonia is described in the next profile.</dd></div><div><dt>Laboratory diagnosis</dt><dd>In acute pharyngitis, a group A antigen test, molecular test or throat culture can support the diagnosis. A raised or rising <strong>antistreptolysin O (ASO)</strong> titre supports a recent streptococcal infection in the appropriate clinical setting; it is not the usual test for a new sore throat.</dd></div></dl>
+<p>Pharyngitis involves inflammation at the site of current illness. <strong>Acute rheumatic fever</strong>, in contrast, can follow group A streptococcal pharyngitis after a symptom-free interval: an immune reaction can affect joints and the heart. <mark>It does not require live organisms to be present in a painful joint.</mark> <strong>Post-streptococcal glomerulonephritis</strong> can follow throat or skin infection and involves immune-mediated glomerular injury. Haematuria, oedema or high blood pressure in that setting point to kidney involvement, not a throat infection moving directly into urine. Evidence of an earlier host antibody response and evidence of an organism at a current site answer different questions.</p>
+
+<div class="tw"><table class="st"><caption>Haemolysis on blood agar</caption>
+<thead>
+<tr>
+<th>Type</th>
+<th>Appearance</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Type">Beta (complete)</td>
+<td data-label="Appearance">Clear zone around colonies</td>
+<td data-label="Example"><em>S. pyogenes</em> (group A), <em>S. agalactiae</em> (group B)</td>
+</tr>
+<tr>
+<td data-label="Type">Alpha (partial)</td>
+<td data-label="Appearance">Greenish zone</td>
+<td data-label="Example">Pneumococcus, viridans streptococci</td>
+</tr>
+<tr>
+<td data-label="Type">Gamma (none)</td>
+<td data-label="Appearance">No change</td>
+<td data-label="Example"><em>Enterococcus</em> (often)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pneumococcus"><span class="no">4</span>Pneumococcus — Streptococcus pneumoniae</h3>
+<dl class="defs">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><dt>Morphology</dt><dd><em>Streptococcus pneumoniae</em> typically appears as Gram-positive, <strong>lancet-shaped (pointed) pairs</strong>. Short chains can also occur. It shows partial (<strong>alpha</strong>) haemolysis, unlike the complete haemolysis typical of group A streptococci.</dd></div><div><dt>Sensitivity</dt><dd><strong>Optochin sensitivity</strong> is a traditional laboratory clue that helps distinguish pneumococcus from many other alpha-haemolytic streptococci. It is not a treatment recommendation. Susceptibility to penicillin and other therapeutic antibiotics varies and needs its own report.</dd></div><div><dt>Antigenic structure</dt><dd>A <strong>polysaccharide (sugar) capsule</strong> surrounds the organism. Different capsule antigens define <strong>serotypes</strong>; pneumococcal vaccines target selected serotypes. The capsule is not what makes the Gram stain purple: that depends on the cell wall.</dd></div><div><dt>Enzymes / toxins</dt><dd>Pneumococcus is catalase-negative. <strong>Pneumolysin</strong> is a protein toxin that contributes to tissue injury and inflammation. It is not endotoxin: pneumococcus has no Gram-negative outer membrane.</dd></div><div><dt>Pathogenesis</dt><dd>It can live in the upper airway without symptoms. Lower respiratory infection causes inflammation and fluid in the air spaces of the lungs. <mark>The capsule makes it harder for white cells to engulf the organism.</mark> People without a functioning spleen are particularly vulnerable to invasive infection.</dd></div><div><dt>Clinical presentation</dt><dd><strong>Pneumonia</strong> can cause fever, productive cough and pain on breathing. Other presentations include <strong>otitis media</strong> (middle-ear infection), sinusitis, <strong>meningitis</strong> and bloodstream infection. Symptoms alone do not identify which bacterium caused pneumonia.</dd></div><div><dt>Laboratory diagnosis</dt><dd>Pointed pairs on a respiratory smear are a clue in a patient with pneumonia. Species identification from blood or cerebrospinal fluid (CSF), which are normally sterile, supports invasive disease. An upper-airway finding is less specific because healthy people may carry pneumococci.</dd></div></dl>
+<p>In pneumonia, exudate fills alveoli that should contain air. The resulting <strong>consolidation</strong> impairs gas exchange and can produce fever and cough. Pneumococcus is an important possible cause, but <mark>consolidation is a tissue response, not a species identification.</mark> Middle-ear, meningeal and lung disease involve different anatomical compartments even when the organism is the same. Encapsulated pointed pairs in a clinically compatible normally sterile specimen carry much more weight than carriage at an upper-airway site. A capsule is not unique to pneumococcus.</p>
+<h3 id="tuberculosis"><span class="no">5</span>The tubercle bacillus — Mycobacterium tuberculosis</h3>
+<dl class="defs">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div><dt>Morphology</dt><dd>Slender, sometimes beaded, <strong>acid-fast rods</strong>. The wall contains waxy <strong>mycolic acids</strong> and stains poorly by the routine Gram method. In a <strong>Ziehl–Neelsen</strong>-stained slide with a blue counterstain, acid-fast bacilli appear <strong>red</strong>. Topic 5c lists this organism alongside the Gram-positive cocci; it is not a coccus.</dd></div><div><dt>Sensitivity</dt><dd>Drug-susceptible and drug-resistant TB look alike on a smear. A molecular report may indicate resistance to a particular drug, such as <strong>rifampicin</strong>, but this does not give susceptibility results for every TB drug. A specialist laboratory reports further drug susceptibility as appropriate.</dd></div><div><dt>Antigenic structure</dt><dd>Mycobacterial protein antigens can evoke a <strong>delayed T-cell response</strong>. <strong>Tuberculin skin testing</strong> and the <strong>interferon-gamma release assay (IGRA)</strong> detect immune sensitisation. Do not confuse that response with seeing the organism itself.</dd></div><div><dt>Enzymes / toxins</dt><dd>Mycobacteria have enzymes such as catalase, but a single routine enzyme result is not a diagnosis of TB. <mark>There is no classic secreted exotoxin that explains the characteristic lung lesion.</mark> The host inflammatory response is central to that lesion.</dd></div><div><dt>Pathogenesis</dt><dd>Immune cells collect around infected macrophages, forming a <strong>granuloma</strong>. Its centre may contain dead material called <strong>caseous necrosis</strong>. Infection can stay <strong>latent</strong> (no active illness) or progress to <strong>active</strong> pulmonary or extrapulmonary disease.</dd></div><div><dt>Clinical presentation</dt><dd>Active pulmonary TB may cause a <strong>persistent cough, fever, night sweats and weight loss</strong>; sometimes there is blood in the sputum. Extrapulmonary disease may involve lymph nodes, bones or the meninges. Latent TB infection does not cause these symptoms.</dd></div><div><dt>Laboratory diagnosis</dt><dd>An acid-fast smear supports the presence of acid-fast bacilli, not necessarily this species. <strong>A negative smear does not exclude TB.</strong> A molecular test can identify the <em>M. tuberculosis</em> complex; specialist culture and drug-susceptibility testing provide further information. Neither a skin test nor an IGRA alone distinguishes active from latent TB.</dd></div></dl>
+<p>A <strong>granuloma</strong> is an organised cluster of macrophages and other host cells, sometimes surrounding granular caseous necrosis. It describes what the tissue is doing. An acid-fast smear describes a property of material visible in the specimen; a TB-complex molecular result answers a more specific identity question. A skin test or interferon-gamma release assay measures immune sensitisation and <mark>cannot by itself distinguish latent infection from active disease.</mark> A patient can therefore have a positive immune test without evidence of active pulmonary disease, or clinically important disease without a positive smear. These results do not logically cancel each other.</p>
+
+<div class="tw"><table class="st"><caption>Latent TB infection versus active TB</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Latent infection</th>
+<th>Active disease</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Symptoms</td>
+<td data-label="Latent infection">None</td>
+<td data-label="Active disease">Cough, fever, night sweats, weight loss</td>
+</tr>
+<tr>
+<td data-label="Feature">Infectious</td>
+<td data-label="Latent infection">No</td>
+<td data-label="Active disease">Pulmonary disease can be</td>
+</tr>
+<tr>
+<td data-label="Feature">Skin test / IGRA</td>
+<td data-label="Latent infection">Usually positive</td>
+<td data-label="Active disease">Usually positive (may be negative)</td>
+</tr>
+<tr>
+<td data-label="Feature">Sputum smear, molecular test, culture</td>
+<td data-label="Latent infection">Negative</td>
+<td data-label="Active disease">May be positive</td>
+</tr>
+<tr>
+<td data-label="Feature">Chest X-ray</td>
+<td data-label="Latent infection">Usually normal</td>
+<td data-label="Active disease">Often abnormal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practical">Interpreting stained slides</h2>
+<p><em>Practical connection · Term III.</em> Gram and acid-fast slide interpretation connect theory with the separate supervised staining practicals. The practical skills are <strong>MK</strong>; the focus here is reading what a prepared slide shows.</p>
+<p>On a prepared slide, <mark>separate the observation from the inference.</mark> "Purple cocci in clusters" is an observation; "consistent with staphylococci" is an inference. It would be a mistake to add "methicillin-resistant" from the image alone.</p>
+<ul>
+<li><strong>Gram stain:</strong> the primary dye and iodine form a complex. Differences in its retention after decolourisation explain why some bacteria stay purple and others show the pink counterstain. Always describe the shape as well as the colour.</li>
+<li><strong>Acid-fast stain:</strong> on a Ziehl–Neelsen slide, slender red rods on a blue background are reported as <strong>acid-fast bacilli</strong>. This does not by itself name the species, show whether the bacilli are alive, or predict drug response.</li>
+<li><strong>Two meanings of "sensitivity":</strong> <strong>test sensitivity</strong> asks how well a test detects people who have the condition. <strong>Antibiotic sensitivity</strong> (susceptibility) asks whether an antibiotic is active against the particular bacterial isolate in the lab.</li>
+</ul>
+
+<div class="tw"><table class="st"><caption>Gram stain steps</caption>
+<thead>
+<tr>
+<th>Step</th>
+<th>Reagent</th>
+<th>Gram-positive</th>
+<th>Gram-negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Primary stain</td>
+<td data-label="Reagent">Crystal violet</td>
+<td data-label="Gram-positive">Purple</td>
+<td data-label="Gram-negative">Purple</td>
+</tr>
+<tr>
+<td data-label="Step">2. Mordant</td>
+<td data-label="Reagent">Gram's iodine</td>
+<td data-label="Gram-positive">Purple (complex formed)</td>
+<td data-label="Gram-negative">Purple</td>
+</tr>
+<tr>
+<td data-label="Step">3. Decolouriser</td>
+<td data-label="Reagent">Alcohol or acetone</td>
+<td data-label="Gram-positive">Stays purple</td>
+<td data-label="Gram-negative">Loses colour</td>
+</tr>
+<tr>
+<td data-label="Step">4. Counterstain</td>
+<td data-label="Reagent">Safranin (or dilute carbol fuchsin)</td>
+<td data-label="Gram-positive">Purple</td>
+<td data-label="Gram-negative">Pink or red</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="tw"><table class="st"><caption>Ziehl–Neelsen (acid-fast) stain steps</caption>
+<thead>
+<tr>
+<th>Step</th>
+<th>Reagent</th>
+<th>Acid-fast bacilli</th>
+<th>Other cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Step">1. Primary stain, heated</td>
+<td data-label="Reagent">Strong carbol fuchsin</td>
+<td data-label="Acid-fast bacilli">Red</td>
+<td data-label="Other cells">Red</td>
+</tr>
+<tr>
+<td data-label="Step">2. Decolouriser</td>
+<td data-label="Reagent">20% sulphuric acid (with or without alcohol)</td>
+<td data-label="Acid-fast bacilli">Stay red</td>
+<td data-label="Other cells">Lose colour</td>
+</tr>
+<tr>
+<td data-label="Step">3. Counterstain</td>
+<td data-label="Reagent">Methylene blue</td>
+<td data-label="Acid-fast bacilli">Red</td>
+<td data-label="Other cells">Blue</td>
+</tr>
+</tbody>
+</table></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 5 is asked as <strong>MCQs and short answers</strong> (15 marks shared across 5a–5e).</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Explain Gram-positive and Gram-negative bacteria with examples.</p><ul aria-label="Suggested mark split" class="marks"><li>Wall structure <b>2</b></li><li>Staining result <b>1</b></li><li>Examples <b>1</b></li><li>Exception <b>1</b></li></ul></div>
+<ul>
+<li><strong>Gram-positive:</strong> thick peptidoglycan with teichoic acids; no outer membrane, no LPS; retain crystal violet–iodine and appear <strong>purple</strong>. Examples: <em>S. aureus</em>, <em>S. pyogenes</em>, pneumococcus.</li>
+<li><strong>Gram-negative:</strong> thin peptidoglycan beneath an outer membrane with LPS (endotoxin); decolourised and take the counterstain, appear <strong>pink</strong>. Examples: <em>E. coli</em>, <em>Salmonella</em>, <em>Shigella</em>, <em>N. meningitidis</em>.</li>
+<li><strong>Steps:</strong> crystal violet → iodine → alcohol/acetone → safranin.</li>
+<li><strong>Exception:</strong> <em>M. tuberculosis</em> stains poorly by Gram; use the acid-fast (Ziehl–Neelsen) stain.</li>
+</ul>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>How would you distinguish group A streptococcus from pneumococcus?</p><ul aria-label="Suggested mark split" class="marks"><li>Shared features <b>0.5</b></li><li>Shape <b>1</b></li><li>Antigens <b>1</b></li><li>Haemolysis and tests <b>1.5</b></li><li>Clinical example <b>1</b></li></ul></div>
+<ul>
+<li><strong>Shared features:</strong> both are Gram-positive, catalase-negative cocci.</li>
+<li><strong>Shape:</strong> group A streptococci often form chains; pneumococci typically form pointed pairs.</li>
+<li><strong>Antigens:</strong> group A carbohydrate and M protein versus pneumococcal capsular antigens.</li>
+<li><strong>Haemolysis:</strong> group A is usually beta (complete); pneumococcus is alpha (partial). Pneumococcus is optochin-sensitive.</li>
+<li><strong>Clinical example:</strong> group A pharyngitis supported by a throat antigen test versus pneumococcal pneumonia with compatible respiratory or blood findings.</li>
+</ul>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>What does an acid-fast smear tell you in suspected pulmonary TB, and what does it leave unanswered? Add a note on the laboratory diagnosis of TB.</p><ul aria-label="Suggested mark split" class="marks"><li>What the smear shows <b>1.5</b></li><li>Its limits <b>1.5</b></li><li>Other tests <b>2</b></li></ul></div>
+<ul>
+<li><strong>Shows:</strong> slender red rods retaining dye because of a lipid-rich (mycolic acid) wall; supports the presence of acid-fast bacilli.</li>
+<li><strong>Leaves unanswered:</strong> certain identification of <em>M. tuberculosis</em>; viability; <strong>drug susceptibility</strong>. A negative smear does not exclude TB.</li>
+<li><strong>Other tests:</strong> molecular test for the TB complex (and rifampicin resistance); culture and drug-susceptibility testing; tuberculin skin test or IGRA show sensitisation only, not active disease; chest X-ray; histology showing caseating granuloma.</li>
+</ul>
+<h2>Short notes</h2>
+<div class="sn"><h3>Staphylococcus aureus</h3><p>Gram-positive cocci in clusters; catalase- and coagulase-positive; protein A; enterotoxins. Causes boils, abscesses, bloodstream, bone and valve infections and food poisoning. MRSA is resistant to most beta-lactams.</p></div>
+<div class="sn"><h3>Post-streptococcal complications</h3><p>Acute rheumatic fever after group A pharyngitis and glomerulonephritis after throat or skin infection. They are immune-mediated, follow a symptom-free interval and do not need live organisms at the affected site; a raised or rising ASO titre supports preceding infection.</p></div>
+<div class="sn"><h3>Granuloma in tuberculosis</h3><p>An organised collection of macrophages (epithelioid cells), giant cells and lymphocytes around infected macrophages, often with central caseous necrosis. It is a host response, not a species identification.</p></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> Sore throat followed by a swollen joint</h3><p>Two weeks after a sore throat has settled, a student develops migratory joint symptoms. In a separate case, a painful skin swelling contains pus and microscopy reports clustered Gram-positive cocci.</p>
+<ol class="ask">
+<li>Which case is about current organisms at a lesion?</li>
+<li>Which might involve an earlier infection?</li>
+<li>What inference must be avoided?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Local suppuration.</strong> The pus and neutrophil-rich swelling in the second case indicate inflammation at the affected site. Clustered cocci suggest staphylococci, but morphology is preliminary. Species identification and the meaning of the result depend on further laboratory and clinical evidence.</li>
+<li><strong>A possible delayed response.</strong> The interval and migratory symptoms following pharyngitis raise the possibility of a <mark>post-streptococcal immune complication</mark>. This is not established by those clues alone. Evidence of preceding group A infection and the overall clinical criteria matter; the joints need not contain streptococci.</li>
+<li><strong>Avoid reversing the inference.</strong> Evidence of a past immune response is not proof of live bacteria in a joint. Conversely, a shared Gram-positive colour in two reports does not mean a single species or one mechanism explains both illnesses.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Positive sensitisation test</h3><p>A patient has a positive TB sensitisation test but no evidence of active disease in the assessment.</p>
+<ol class="ask">
+<li>What did the test measure?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>It measured <mark>recognition by the host immune system</mark>, not tissue destruction, current symptoms or infectiousness. Active TB requires a compatible assessment and appropriate evidence of disease; the immune test alone does not establish it.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> Pointed pairs in sputum</h3><p>An older patient without a spleen has fever, productive cough and pleuritic pain. Sputum shows Gram-positive lancet-shaped diplococci.</p>
+<ol class="ask">
+<li>Which organism is suggested?</li>
+<li>Why is this patient at higher risk?</li>
+<li>What would support invasive disease?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Pneumococcus</strong> (<em>Streptococcus pneumoniae</em>).</li>
+<li>Its <strong>capsule</strong> resists engulfment, and the spleen is important for clearing encapsulated bacteria.</li>
+<li>Identification from a <strong>normally sterile</strong> specimen such as blood or CSF; an upper-airway finding can be carriage.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> A negative smear</h3><p>A patient with three months of cough, night sweats and weight loss has a negative sputum smear for acid-fast bacilli.</p>
+<ol class="ask">
+<li>Is TB excluded?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> <mark>A negative smear does not exclude TB.</mark> Molecular testing, culture, chest imaging and the clinical picture are needed.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<h3>Key facts</h3>
+<div class="nums"><div><b>Clusters / chains / pointed pairs</b><span>Staph / strep / pneumococcus</span></div><div><b>Catalase +</b><span>Staphylococci (strep −)</span></div><div><b>Coagulase +</b><span>S. aureus</span></div><div><b>Beta / alpha</b><span>Group A / pneumococcus haemolysis</span></div><div><b>Optochin</b><span>Pneumococcus sensitive</span></div><div><b>ASO</b><span>Recent group A infection</span></div><div><b>Red on blue</b><span>Acid-fast bacilli (ZN)</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Gram stain order</span><p class="hook">"Come In And Stain": Crystal violet, Iodine, Alcohol, Safranin.</p></div>
+<div class="mn"><span class="k">Seven-point profile</span><p class="hook">"My Sister And Esther Played Cricket Lately": Morphology, Sensitivity, Antigenic structure, Enzymes/toxins, Pathogenesis, Clinical presentation, Laboratory diagnosis.</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 14</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Gram-positive bacteria appear: A) Purple   B) Pink   C) Red on blue   D) Colourless  — Answer A. Retain crystal violet–iodine.</li><li>The outer membrane with LPS is found in: A) Gram-positive bacteria   B) Gram-negative bacteria   C) Mycobacteria only   D) All bacteria  — Answer B. Gram-negative envelope.</li><li>Cocci in grape-like clusters suggest: A) Staphylococci   B) Streptococci   C) Pneumococci   D) Neisseria  — Answer A. Clusters.</li><li>Which distinguishes staphylococci from streptococci? A) Gram stain   B) Catalase test   C) Shape   D) Capsule  — Answer B. Staph catalase-positive.</li><li>Coagulase is produced by most strains of: A) S. aureus   B) S. epidermidis   C) S. pyogenes   D) Pneumococcus  — Answer A. Identification clue.</li><li>Group A streptococci typically show: A) Alpha haemolysis   B) Beta haemolysis   C) Gamma haemolysis   D) No growth  — Answer B. Complete haemolysis.</li><li>The ASO titre supports: A) Current TB   B) Recent streptococcal infection   C) Staphylococcal abscess   D) Pneumococcal pneumonia  — Answer B. Antistreptolysin O.</li><li>Lancet-shaped Gram-positive diplococci are: A) Meningococci   B) Pneumococci   C) Gonococci   D) Staphylococci  — Answer B. Pointed pairs.</li><li>Optochin sensitivity helps identify: A) S. aureus   B) Group A streptococcus   C) Pneumococcus   D) M. tuberculosis  — Answer C. Laboratory clue, not treatment.</li><li>The main virulence factor of pneumococcus is its: A) Coagulase   B) Polysaccharide capsule   C) Endotoxin   D) Mycolic acid  — Answer B. Resists phagocytosis.</li><li>In a Ziehl–Neelsen stain, acid-fast bacilli appear: A) Red on a blue background   B) Purple   C) Pink on green   D) Blue on red  — Answer A. Carbol fuchsin retained.</li><li>A positive tuberculin test or IGRA indicates: A) Active TB   B) Immune sensitisation   C) Drug resistance   D) Infectiousness  — Answer B. Cannot separate latent from active.</li><li>Acute rheumatic fever follows infection with: A) S. aureus   B) Group A streptococcus   C) Pneumococcus   D) E. coli  — Answer B. After pharyngitis.</li><li>The decolouriser in the Gram stain is: A) Crystal violet   B) Iodine   C) Alcohol or acetone   D) Safranin  — Answer C. Step 3.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>What does the Gram stain separate?</summary><div class="a">Bacteria by differences in their cell envelope: purple Gram-positive and pink Gram-negative.</div></details><details class="viva"><summary><span class="n">2</span>Name the steps of the Gram stain.</summary><div class="a">Crystal violet, iodine, alcohol or acetone, safranin.</div></details><details class="viva"><summary><span class="n">3</span>Why does M. tuberculosis stain poorly by Gram?</summary><div class="a">Its waxy mycolic acid wall.</div></details><details class="viva"><summary><span class="n">4</span>Which stain is used for M. tuberculosis?</summary><div class="a">Ziehl–Neelsen acid-fast stain.</div></details><details class="viva"><summary><span class="n">5</span>What are the seven points of a bacterial profile?</summary><div class="a">Morphology, sensitivity, antigenic structure, enzymes/toxins, pathogenesis, clinical presentation and laboratory diagnosis.</div></details><details class="viva"><summary><span class="n">6</span>What is MRSA?</summary><div class="a">Methicillin-resistant S. aureus, resistant to most beta-lactams.</div></details><details class="viva"><summary><span class="n">7</span>What is protein A?</summary><div class="a">A surface protein of S. aureus that binds the Fc part of antibodies.</div></details><details class="viva"><summary><span class="n">8</span>Name post-streptococcal complications.</summary><div class="a">Acute rheumatic fever and glomerulonephritis.</div></details><details class="viva"><summary><span class="n">9</span>What is the Lancefield classification based on?</summary><div class="a">A cell-wall carbohydrate antigen.</div></details><details class="viva"><summary><span class="n">10</span>What type of haemolysis does pneumococcus show?</summary><div class="a">Alpha (partial).</div></details><details class="viva"><summary><span class="n">11</span>Why are people without a spleen at risk from pneumococcus?</summary><div class="a">The spleen helps clear encapsulated bacteria.</div></details><details class="viva"><summary><span class="n">12</span>What is a granuloma?</summary><div class="a">An organised cluster of macrophages and other host cells, sometimes with caseous necrosis.</div></details><details class="viva"><summary><span class="n">13</span>Does a negative smear exclude TB?</summary><div class="a">No.</div></details><details class="viva"><summary><span class="n">14</span>Differentiate test sensitivity and antibiotic sensitivity.</summary><div class="a">Test sensitivity is how well a test detects disease; antibiotic sensitivity is whether a drug is active against the isolate.</div></details><details class="viva"><summary><span class="n">15</span>Differentiate latent and active TB.</summary><div class="a">Latent infection has no symptoms and is not infectious; active disease causes symptoms and may be infectious.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="5b-bacterial-toxins.html"><small>← Previous · 5b</small>Bacterial toxins</a><a rel="next" href="5d-gram-negative.html"><small>Next · 5d →</small>Gram-negative bacteria</a></nav>
+<details class="topics" id="term-map"><summary>All 5 topics</summary><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="5a-classification.html"><span class="c">5a</span>Classification of microorganisms</a></li><li><a class="chapter-entry" href="5b-bacterial-toxins.html"><span class="c">5b</span>Bacterial toxins</a></li><li><a class="chapter-entry" href="5c-gram-positive-acid-fast.html" aria-current="page"><span class="c">5c</span>Gram-positive and acid-fast bacteria</a></li><li><a class="chapter-entry" href="5d-gram-negative.html"><span class="c">5d</span>Gram-negative bacteria</a></li><li><a class="chapter-entry" href="5e-viruses.html"><span class="c">5e</span>Viruses</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Microbiology · 5c Gram-positive and acid-fast bacteria</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "Gram-positive bacteria appear:", "o": ["Purple", "Pink", "Red on blue", "Colourless"], "a": 0, "w": "Retain crystal violet–iodine."}, {"q": "The outer membrane with LPS is found in:", "o": ["Gram-positive bacteria", "Gram-negative bacteria", "Mycobacteria only", "All bacteria"], "a": 1, "w": "Gram-negative envelope."}, {"q": "Cocci in grape-like clusters suggest:", "o": ["Staphylococci", "Streptococci", "Pneumococci", "Neisseria"], "a": 0, "w": "Clusters."}, {"q": "Which distinguishes staphylococci from streptococci?", "o": ["Gram stain", "Catalase test", "Shape", "Capsule"], "a": 1, "w": "Staph catalase-positive."}, {"q": "Coagulase is produced by most strains of:", "o": ["S. aureus", "S. epidermidis", "S. pyogenes", "Pneumococcus"], "a": 0, "w": "Identification clue."}, {"q": "Group A streptococci typically show:", "o": ["Alpha haemolysis", "Beta haemolysis", "Gamma haemolysis", "No growth"], "a": 1, "w": "Complete haemolysis."}, {"q": "The ASO titre supports:", "o": ["Current TB", "Recent streptococcal infection", "Staphylococcal abscess", "Pneumococcal pneumonia"], "a": 1, "w": "Antistreptolysin O."}, {"q": "Lancet-shaped Gram-positive diplococci are:", "o": ["Meningococci", "Pneumococci", "Gonococci", "Staphylococci"], "a": 1, "w": "Pointed pairs."}, {"q": "Optochin sensitivity helps identify:", "o": ["S. aureus", "Group A streptococcus", "Pneumococcus", "M. tuberculosis"], "a": 2, "w": "Laboratory clue, not treatment."}, {"q": "The main virulence factor of pneumococcus is its:", "o": ["Coagulase", "Polysaccharide capsule", "Endotoxin", "Mycolic acid"], "a": 1, "w": "Resists phagocytosis."}, {"q": "In a Ziehl–Neelsen stain, acid-fast bacilli appear:", "o": ["Red on a blue background", "Purple", "Pink on green", "Blue on red"], "a": 0, "w": "Carbol fuchsin retained."}, {"q": "A positive tuberculin test or IGRA indicates:", "o": ["Active TB", "Immune sensitisation", "Drug resistance", "Infectiousness"], "a": 1, "w": "Cannot separate latent from active."}, {"q": "Acute rheumatic fever follows infection with:", "o": ["S. aureus", "Group A streptococcus", "Pneumococcus", "E. coli"], "a": 1, "w": "After pharyngitis."}, {"q": "The decolouriser in the Gram stain is:", "o": ["Crystal violet", "Iodine", "Alcohol or acetone", "Safranin"], "a": 2, "w": "Step 3."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    var d = el.tagName === "DETAILS" ? el : (el.closest && el.closest("details"));
+    if (d) d.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    // Include the study map and every answer in print, then restore the reading view.
-    let openedForPrint = [];
-    addEventListener('beforeprint', () => {
-      document.querySelectorAll('.recall:not([open]), .coverage:not([open])').forEach(item => { openedForPrint.push(item); item.open = true; });
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { openedForPrint.forEach(item => { item.open = false; }); openedForPrint = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>

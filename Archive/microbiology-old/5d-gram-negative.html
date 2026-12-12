@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="English study notes on gram-negative bacteria for NCISM II BUMS, Mahiyatul Amraz (UNIUG-MA), Paper I, Topic 5d.">
+  <title>5d · Gram-negative bacteria · Microbiology | accela</title>
+  <script>
+    // Apply a saved reading preference before the first paint, including when opened offline.
+    try {
+      const saved = localStorage.getItem('ma-notes-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) { /* Local file viewers may disable storage. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff; --side: #f8f9f8; --ink: #232625; --muted: #5d6561; --line: #dcdfdd;
+      --accent: #376c58; --tint: #eaf2ed; --plate: #f5f8f5; --draw-fill: #deebe1;
+      --bar: 3.65rem; --anchor: calc(var(--bar) + 1.35rem);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --paper: light-dark(#fff, #212121); --side: light-dark(#f8f9f8, #191a19);
+        --ink: light-dark(#232625, #eceeec); --muted: light-dark(#5d6561, #b2b9b5);
+        --line: light-dark(#dcdfdd, #3f4541); --accent: light-dark(#376c58, #a3d1b9);
+        --tint: light-dark(#eaf2ed, #2c3b32); --plate: light-dark(#f5f8f5, #252c27);
+        --draw-fill: light-dark(#deebe1, #34483b);
+      }
+    }
+    @supports not (color: light-dark(white, black)) {
+      :root[data-theme="dark"] {
+        --paper: #212121; --side: #191a19; --ink: #eceeec; --muted: #b2b9b5; --line: #3f4541;
+        --accent: #a3d1b9; --tint: #2c3b32; --plate: #252c27; --draw-fill: #34483b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.68; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a, summary, button { -webkit-tap-highlight-color: transparent; }
+    button, summary { font: inherit; color: inherit; cursor: pointer; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .skip { position: fixed; top: -5rem; left: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 10; }
+    .skip:focus { top: .5rem; }
+    .bar { position: sticky; z-index: 5; top: 0; height: var(--bar); border-bottom: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 clamp(1rem, 2vw, 2rem); }
+    .brand, .brand-line, .tools, .tool { display: flex; align-items: center; }
+    .brand-line { gap: 1.1rem; min-width: 0; }
+    .brand { gap: .65rem; font-size: 1rem; font-weight: 650; letter-spacing: -.025em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 1.95rem; height: 1.95rem; border-radius: .62rem; color: #fff; background: #365e4c; }
+    .brand-mark .icon { width: 1.3rem; height: 1.3rem; }
+    .course { border-left: 1px solid var(--line); padding-left: 1.1rem; color: var(--muted); font-size: .88rem; }
+    .tools { gap: .45rem; }
+    .tools[hidden] { display: none; }
+    .tool { justify-content: center; gap: .5rem; line-height: 1; min-height: 2.35rem; min-width: 2.35rem; background: transparent; border: 1px solid transparent; border-radius: .55rem; padding: .45rem; }
+    .print { border-color: var(--line); padding-inline: .82rem; font-weight: 550; font-size: .86rem; }
+    .tool:hover { background: var(--side); border-color: var(--line); }
+    .shell { display: grid; grid-template-columns: clamp(14.7rem, 20vw, 16.75rem) minmax(0, 1fr); align-items: start; }
+    .rail { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100dvh - var(--bar)); overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 2.15rem .95rem 1.4rem; }
+    .outline > summary { display: flex; align-items: center; gap: .55rem; padding: .42rem .65rem; font-size: .94rem; font-weight: 650; }
+    .chevron { width: .95rem; height: .95rem; margin-left: auto; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    .nav-label, .eyebrow, .sec-label, .fig-no, .q-type { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; text-transform: uppercase; letter-spacing: .09em; font-size: .7rem; font-weight: 600; line-height: 1.5; }
+    .nav-label { color: var(--muted); margin: 1.7rem .65rem .58rem; }
+    .rail nav a { display: flex; align-items: baseline; gap: .65rem; color: var(--muted); text-decoration: none; font-size: .89rem; line-height: 1.45; padding: .59rem .65rem; border-radius: .45rem; margin: .12rem 0; }
+    .rail nav a:hover { background: var(--paper); color: var(--ink); }
+    .rail nav a[aria-current="page"] { background: var(--tint); color: var(--accent); font-weight: 600; }
+    .nav-key { font: 500 .72rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; min-width: 1.35rem; }
+    .rail nav .extra { align-items: center; }
+    .rail .extra .icon { width: 1rem; height: 1rem; margin-right: .35rem; }
+    main { min-width: 0; width: 100%; max-width: 53rem; margin-inline: auto; padding: clamp(2.2rem, 4.1vw, 4rem) clamp(1.25rem, 3.2vw, 3rem) 5rem; font-size: 1.045rem; overflow-wrap: break-word; }
+    [id] { scroll-margin-top: var(--anchor); }
+    .intro { padding-bottom: 1.65rem; border-bottom: 1px solid var(--line); }
+    .eyebrow, .sec-label, .fig-no, .q-type { color: var(--accent); }
+    .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0; }
+    .eyebrow::before { content: ""; width: 1.65rem; height: 2px; background: currentColor; }
+    h1, h2, h3 { line-height: 1.22; text-wrap: pretty; }
+    h1 { margin: .65rem 0 .65rem; font-weight: 680; font-size: clamp(2.55rem, 3.9vw, 3.4rem); letter-spacing: -.052em; }
+    .intro .lead { max-width: 62ch; margin: 0; font-size: 1.12rem; line-height: 1.58; color: var(--muted); }
+    .meta { display: flex; gap: .35rem .7rem; flex-wrap: wrap; align-items: center; margin: 1.2rem 0 0; color: var(--muted); font-size: .82rem; }
+    .meta span + span::before { content: "·"; margin-right: .7rem; }
+    .meta .code { font: 600 .72rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: .035em; padding: .14rem .47rem; border-radius: .3rem; background: var(--tint); color: var(--accent); }
+    .chapter { padding-top: 2.1rem; }
+    .chapter + .chapter, .reader-footer { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+    .sec-label { margin: 0 0 .42rem; }
+    h2 { font-size: clamp(1.52rem, 2.3vw, 1.91rem); font-weight: 650; letter-spacing: -.035em; margin: 0 0 .9rem; }
+    h3 { margin: 1.55rem 0 .48rem; font-size: 1.2rem; font-weight: 650; letter-spacing: -.018em; }
+    p { margin: .68rem 0; }
+    strong, b { font-weight: 650; }
+    ul, ol { margin: .65rem 0; padding-left: 1.4rem; }
+    li { padding-left: .15rem; margin-block: .43rem; }
+    li::marker { color: var(--muted); }
+    .plate { margin: 1.25rem 0 1.3rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+    .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--plate); }
+    .form { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 1.14rem .3rem .9rem; }
+    .form + .form { border-left: 1px solid var(--line); }
+    .drawing { width: 5.8rem; height: 3.4rem; margin-bottom: .33rem; color: var(--accent); fill: var(--draw-fill); stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .drawing .detail { fill: none; stroke-width: 1.4; }
+    .form b { font-size: .92rem; }
+    .form small { color: var(--muted); font-size: .76rem; }
+    figcaption { display: flex; gap: .8rem; align-items: baseline; padding: .56rem .85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .fig-no { white-space: nowrap; font-size: .65rem; }
+    .comparison { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.55; text-align: left; margin: 1rem 0 1.2rem; }
+    .comparison th, .comparison td { vertical-align: top; padding: .65rem .7rem; border-bottom: 1px solid var(--line); }
+    .comparison thead th { background: var(--side); border-top: 1px solid var(--line); }
+    .comparison th { font-weight: 620; }
+    .comparison tbody th { width: 23%; }
+    .aside-note { border-left: 3px solid var(--accent); padding: .23rem 0 .23rem 1rem; margin: 1.1rem 0; }
+    .aside-note p { margin: 0; }
+    .profile { padding-top: 1.2rem; margin-top: 1.2rem; border-top: 1px solid var(--line); }
+    .profile h3 { margin: 0 0 .55rem; font-size: 1.32rem; }
+    .profile .descriptor { font-weight: 450; color: var(--muted); font-size: .93rem; }
+    .rank { display: inline-block; vertical-align: .1em; padding: .07rem .34rem; border: 1px solid var(--line); border-radius: .3rem; font: 650 .73rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .045em; text-decoration: none; white-space: nowrap; }
+    .rank.mk { color: var(--accent); background: var(--tint); }
+    .rank.dk { color: var(--ink); background: var(--side); }
+    .rank.nk { color: var(--muted); background: var(--paper); border-style: dashed; }
+    .sec-label .rank, h3 .rank { margin-right: .45rem; }
+    .coverage { padding: 1rem 1.15rem; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: .65rem; }
+    .coverage summary { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: 1.05rem; font-weight: 650; }
+    .coverage summary small { color: var(--muted); font-size: .8rem; font-weight: 450; margin-left: auto; }
+    .coverage summary .chevron { margin-left: 0; }
+    .micro-weight { color:var(--muted); font-size:.84rem; margin:.45rem 0; }
+    .micro-weight strong { color:var(--accent); }
+    .profile h4 { font-size:1.04rem; margin:1rem 0 .45rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: .35rem .95rem; font-size: .84rem; }
+    .legend > span { white-space: nowrap; }
+    .objective-list { padding: 0; margin: .8rem 0 0; list-style: none; }
+    .objective-list > li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .7rem; border-top: 1px solid var(--line); margin: 0; padding: .42rem 0; font-size: .94rem; }
+    .objective-list .organism-links { display: flex; flex-wrap: wrap; gap: .15rem .85rem; margin: .2rem 0; font-size: .85rem; }
+    .profile-facts { margin: .75rem 0 0; }
+    .profile-facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem; border-top: 1px solid var(--line); padding: .55rem 0; }
+    .profile-facts dt { font-weight: 650; font-size: .94rem; }
+    .profile-facts dd { margin: 0; }
+    @media (max-width: 40rem) {
+      .profile-facts > div { display: block; }
+      .profile-facts dt { margin-bottom: .15rem; }
+    }
+    .jump-list { display: flex; gap: .35rem 1rem; flex-wrap: wrap; font-size: .87rem; }
+    .steps { padding: .8rem 1rem; background: var(--plate); border-radius: .5rem; font-weight: 600; font-size: .96rem; }
+    .recall { border-bottom: 1px solid var(--line); }
+    .recall:first-of-type { border-top: 1px solid var(--line); margin-top: 1.1rem; }
+    .recall > summary { padding: .9rem .2rem; display: flex; align-items: center; gap: .75rem; line-height: 1.5; font-weight: 600; }
+    .recall > summary:hover { color: var(--accent); }
+    .q-type { flex: none; font-size: .67rem; }
+    .answer { margin: 0 .2rem 1rem; }
+    .reader-footer { padding-top: 1.4rem; font-size: .89rem; color: var(--muted); }
+    .back { display: inline-block; margin-top: .5rem; }
+    @media (max-width: 52rem) {
+      :root { --bar: 3.25rem; --anchor: calc(var(--bar) + 3.5rem); }
+      .shell { display: block; }
+      .rail { z-index: 4; height: auto; max-height: calc(85vh - var(--bar)); max-height: calc(85dvh - var(--bar)); padding: 0; border-right: none; border-bottom: 1px solid var(--line); }
+      .outline { width: 100%; max-width: 46.5rem; margin: 0 auto; }
+      .outline > summary { padding: .62rem 1.25rem; }
+      .outline nav { padding: 0 .65rem .7rem; }
+      .nav-label { margin-top: .8rem; }
+      main { max-width: 46.5rem; padding: 2rem 1.25rem 3.25rem; }
+    }
+    @media (max-width: 38rem) {
+      .brand-line { gap: .65rem; }
+      .course { display: none; }
+      .form { padding: .62rem .3rem; }
+      .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form:nth-child(3) { border-left: 0; }
+      .form:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .comparison { font-size: .88rem; }
+      .comparison th, .comparison td { padding: .52rem .35rem; }
+      .intro .lead { font-size: 1.04rem; }
+      .profile .descriptor { display: block; margin: .25rem 0 0; }
+      .chapter { padding-top: 1.65rem; }
+      .chapter + .chapter { margin-top: 1.85rem; }
+    }
+    /* Read each comparison as a labelled pair on a narrow phone; no sideways scrolling. */
+    @media screen and (max-width: 32rem) {
+      .comparison, .comparison tbody, .comparison tbody tr, .comparison tbody th, .comparison td { display: block; width: 100%; }
+      .comparison { font-size: .96rem; }
+      .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .comparison tbody tr { border-top: 1px solid var(--line); padding: .7rem 0; }
+      .comparison tbody th, .comparison td { border: 0; padding: 0; }
+      .comparison td { margin-top: .3rem; }
+      .comparison td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--accent); }
+    }
+    .chapter-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .85rem 1.5rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .chapter-links a { display: block; font-weight: 600; text-decoration: none; }
+    .chapter-links a:hover { text-decoration: underline; }
+    .chapter-links a[rel="next"] { margin-left: auto; text-align: right; }
+    .chapter-links small { display: block; font-size: .76rem; font-weight: 450; color: var(--muted); }
+    @page { margin: 16mm; }
+    @media print {
+      :root { color-scheme: light !important; --paper: white; --ink: black; --muted: #333; --line: #bbb; --accent: #254b38; --plate: white; --side: #f7f7f7; --tint: #eee; --draw-fill: #eee; }
+      .bar, .rail, .skip, .jump-list, .chapter-links, .back, .chevron { display: none !important; }
+      .shell { display: block; }
+      main { max-width: none; padding: 0; font-size: 10.5pt; line-height: 1.5; }
+      h1 { font-size: 27pt; } h2 { font-size: 18pt; } h3 { font-size: 13pt; }
+      .chapter { padding-top: 1rem; } .chapter + .chapter { margin-top: 1rem; }
+      .forms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      h1, h2, h3, .sec-label, summary { break-after: avoid; }
+      figure, tr, .aside-note, .recall, .profile-facts > div, .objective-list > li { break-inside: avoid; }
+      .profile-facts > div { padding-block: .28rem; }
+      .coverage { margin-top: .65rem; }
+      details::details-content { display: block; content-visibility: visible; }
+      p { orphans: 3; widows: 3; }
+    }
+    /* The teaching figures use HTML labels so they reflow, print and work offline. */
+    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
+    .study-jumps a { text-decoration-thickness:1px; }
+    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
+    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
+    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
+    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
+    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
+    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
+    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
+    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
+    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
+    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
+    .branches li:first-child::before { top:50%; }
+    .branches li:last-child::before { bottom:50%; }
+    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
+    .branches li strong,.flow-list strong { display:block; }
+    .branches li span,.flow-list li span { color:var(--muted); }
+    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
+    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
+    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
+    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
+    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
+    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
+    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
+    .sketches b { display:block; font-size:.92rem; }
+    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
+    .atlas-note { margin:.85rem 0 0; }
+    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
+    .case-study h2 { margin:.35rem 0 .75rem; }
+    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
+    .case-reasoning { padding-left:1.5rem; }
+    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
+    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
+    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
+    @media (max-width:40rem) {
+      .atlas-body { display:block; }
+      .map-root { display:inline-block; }
+      .map-root::after,.branches li:first-child::before { top:0; }
+      .map-root::after { display:none; }
+      .flow-list { display:block; }
+      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
+      .flow-list li:last-child { padding-bottom:0; }
+      .flow-list li::before { position:absolute; left:0; top:0; }
+      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
+    }
+    @media screen and (max-width:36rem) {
+      .sketches { grid-template-columns:1fr; }
+      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
+      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
+      .sketches b { align-self:end; }
+    }
+    @media print {
+      .study-jumps { display:none; }
+      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
+      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
+      .case-study { margin-top:1rem; padding-top:.75rem; }
+      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
+      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+  </svg>
+  <a class="skip" href="#notes">Skip to chapter</a>
+  <header class="bar">
+    <div class="brand-line">
+      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
+      <span class="course">Microbiology · Mahiyatul Amraz</span>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
+      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="rail">
+      <details class="outline" id="outline" open>
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <nav aria-label="Microbiology chapters">
+          <p class="nav-label">Microbiology · Paper I</p>
+          <a href="5a-classification.html"><span class="nav-key">5a</span>Classification</a>
+          <a href="5b-bacterial-toxins.html"><span class="nav-key">5b</span>Bacterial toxins</a>
+          <a href="5c-gram-positive-acid-fast.html"><span class="nav-key">5c</span>Gram-positive &amp; acid-fast</a>
+          <a href="#notes" aria-current="page"><span class="nav-key">5d</span>Gram-negative bacteria</a>
+          <a href="5e-viruses.html"><span class="nav-key">5e</span>Viruses</a>
+        </nav>
+        <nav aria-label="On this page">
+          <p class="nav-label">On this page</p>
+          <a href="#ecoli">E. coli</a>
+          <a href="#salmonella">Salmonella</a>
+          <a href="#shigella">Shigella</a>
+          <a href="#meningococcus">Meningococcus</a>
+          <a href="#recall">Check your recall</a>
+        </nav>
+      </details>
+    </aside>
+    <main id="notes" tabindex="-1">
+      <header class="intro">
+        <p class="eyebrow">Microbiology &nbsp;/&nbsp; Topic 5d</p>
+        <h1>Gram-negative bacteria</h1>
+        <p class="lead">Study three intestinal rods and one diplococcus. For each, distinguish a clue that suggests the organism from evidence that supports a diagnosis.</p>
+        <p class="meta"><span class="code">UNIUG-MA</span><span>II BUMS · Paper I</span><span>Term II</span><span>Chapter 4 of 5</span></p>
+        <p class="micro-weight"><strong>Topic 5: 15 marks</strong> shared across 5a–5e · MCQ and SAQ</p>
+        <p class="legend"><span><abbr class="rank mk" title="Must know">MK</abbr> Must know</span><span><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</span></p>
+        <nav class="study-jumps" aria-label="Chapter shortcuts"><a href="#visual-guide">Visual guide</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav>
+      </header>
+
+      <section class="chapter" id="gram-negative" aria-labelledby="h-gram-negative">
+        <p class="sec-label">Topic 5d</p>
+        <h2 id="h-gram-negative">Three rods and a diplococcus</h2>
+        <p><abbr class="rank mk" title="Must know">MK</abbr> <strong>Cell-wall comparison.</strong> Gram-negative bacteria have thin peptidoglycan beneath an outer membrane and usually appear pink after Gram staining. Gram-positive bacteria have a thicker peptidoglycan wall and retain the purple stain. See the <a href="5c-gram-positive-acid-fast.html#gram-comparison">full comparison with examples in 5c</a>.</p>
+        <p>Three of the named organisms are <strong>enteric rods</strong> associated with the intestine. The fourth, meningococcus, is a <strong>diplococcus</strong>. All can appear pink on Gram staining, so shape and clinical context matter.</p>
+        <nav class="jump-list" aria-label="Jump to a Gram-negative organism"><a href="#ecoli"><i>E. coli</i></a><a href="#salmonella">Salmonella</a><a href="#shigella">Shigella</a><a href="#meningococcus">Meningococcus</a></nav>
+
+        <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
+          <figcaption id="visual-title"><span class="atlas-label">Mind map</span><strong>Read the syndrome and the site together</strong></figcaption>
+          <div class="atlas-body">
+            <strong class="map-root">A Gram-negative result</strong>
+            <ul class="branches">
+            <li><strong>Urinary inflammation</strong><span>Dysuria and pyuria support a urinary syndrome. A compatible E. coli result from urine means something different from its presence in ordinary bowel contents.</span></li>
+            <li><strong>Intestinal or febrile illness</strong><span>Diarrhoea, dysentery and enteric fever are syndromes, not species names. Consider distribution of illness as well as an organism-specific result.</span></li>
+            <li><strong>Blood or meningeal illness</strong><span>Fever with meningeal signs or a non-blanching rash needs urgent clinical assessment. Meningococcus can cause bloodstream disease with or without meningitis.</span></li>
+            </ul>
+          </div>
+        </figure>
+        <section class="profile" id="ecoli">
+          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> <i>Escherichia coli</i> <span class="descriptor">— a gut resident that can cause disease elsewhere</span></h3>
+          <dl class="profile-facts">
+            <div><dt>Morphology</dt><dd><i>Escherichia coli</i> is a Gram-negative rod; many strains are motile. It is a normal resident of the colon, so “<i>E. coli</i> present” has different meanings in stool, urine and blood.</dd></div>
+            <div><dt>Sensitivity</dt><dd>Susceptibility varies by strain. For example, an <strong>ESBL</strong> (extended-spectrum beta-lactamase) report warns that some beta-lactam antibiotics are not effective. A urine microscopy result alone cannot predict the susceptibility pattern.</dd></div>
+            <div><dt>Antigenic structure</dt><dd>Remember <strong>O, H, K</strong>: O is the variable sugar part of lipopolysaccharide (LPS); H is flagellar; K is capsular. Not every strain expresses every marker. The O antigen is not lipid A, the endotoxin component of LPS.</dd></div>
+            <div><dt>Enzymes / toxins</dt><dd>Some diarrhoea-causing strains have enterotoxins associated with watery stools. Shiga toxin-producing strains are associated with bloody diarrhoea and sometimes kidney injury. These toxin associations do not describe every <i>E. coli</i>, including most normal gut strains.</dd></div>
+            <div><dt>Pathogenesis</dt><dd>The site matters. In the colon, carriage is common. In the urinary tract, attachment to the lining can produce cystitis, and infection involving the kidney can produce pyelonephritis. Intestinal disease depends on the disease-causing strain, not simply on finding the species in stool.</dd></div>
+            <div><dt>Clinical presentation</dt><dd>Cystitis typically causes painful, frequent urination; kidney infection may add fever and flank pain. Intestinal illness may be watery or bloody. Some infections lead to sepsis. Do not assume a urinary isolate is also a cause of diarrhoea.</dd></div>
+            <div><dt>Laboratory diagnosis</dt><dd>In a person with urinary symptoms, inflammatory cells in urine and a compatible urine culture support a urinary tract infection (UTI). In selected cases of bloody diarrhoea, stool tests for Shiga toxin or its genes help distinguish toxin-producing strains from ordinary gut flora. Identification and drug susceptibility are separate laboratory findings.</dd></div>
+          </dl>
+          <h4>Why a normal resident can be a urinary pathogen</h4>
+          <p>A person can have E. coli in the bowel without diarrhoea and have E. coli causing inflammation in the urinary tract. <strong>Dysuria</strong> means pain or burning with urination; <strong>pyuria</strong> means white cells in urine. These describe symptoms and inflammation, not the identity of the bacterium. Frequency and suprapubic discomfort point more toward the bladder, whereas fever and flank pain raise concern about upper urinary tract involvement. The same species name can occur in either setting. An isolated result in a person without symptoms requires a different interpretation from a compatible symptomatic illness.</p>
+        </section>
+
+        <section class="profile" id="salmonella">
+          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> <i>Salmonella</i> <span class="descriptor">— enteric fever versus gastroenteritis</span></h3>
+          <dl class="profile-facts">
+            <div><dt>Morphology</dt><dd>Gram-negative rods; most are motile. Distinguish the typhoidal serovars (Typhi and Paratyphi) from non-typhoidal <i>Salmonella</i>. A <em>serovar</em> is a group distinguished by its antigens.</dd></div>
+            <div><dt>Sensitivity</dt><dd>Susceptibility varies among isolates. Reduced susceptibility to fluoroquinolones and resistance to other agents may be reported. The label “typhoid” by itself does not establish that a particular antibiotic will be active.</dd></div>
+            <div><dt>Antigenic structure</dt><dd>O is the somatic antigen in LPS; H is the flagellar antigen. The Typhi serovar characteristically has the <strong>Vi capsular antigen</strong>. Vi is not a marker shared by all <i>Salmonella</i>.</dd></div>
+            <div><dt>Enzymes / toxins</dt><dd>The lipid A part of LPS acts as endotoxin and contributes to inflammation and fever. Enteric fever is an infection, not poisoning by a toxin already present in food. This distinguishes it from the staphylococcal food-poisoning example.</dd></div>
+            <div><dt>Pathogenesis</dt><dd>Typhoidal infection can extend beyond the intestine into the bloodstream, accounting for a sustained systemic illness. Non-typhoidal infection more often causes intestinal inflammation and gastroenteritis, although it too can become invasive.</dd></div>
+            <div><dt>Clinical presentation</dt><dd><strong>Enteric fever:</strong> persistent fever, feeling unwell and abdominal symptoms, which may include constipation or diarrhoea. <strong>Gastroenteritis:</strong> diarrhoea, cramps and fever are prominent. The two patterns suggest different questions for the lab.</dd></div>
+            <div><dt>Laboratory diagnosis</dt><dd>Blood culture is important in suspected enteric fever, particularly early in the illness. Stool testing is useful in gastroenteritis. A single positive Widal antibody titre does not prove current typhoid fever; it does not directly demonstrate the organism. Culture can also provide an isolate for susceptibility testing.</dd></div>
+          </dl>
+          <h4>Do not use “enteric” to mean only diarrhoea</h4>
+          <p>In enteric fever, persistent fever and systemic illness are prominent; bowel symptoms may be variable. Gastroenteritis primarily presents with intestinal symptoms such as cramps and diarrhoea, though some non-typhoidal infections also become invasive. A report identifying Salmonella therefore has to be related to the form identified, the anatomical site and the illness. A patient's antibody response is indirect and may reflect earlier exposure. A single agglutination titre, especially where background antibodies are common, cannot on its own establish that today's fever is enteric fever.</p>
+        </section>
+
+        <section class="profile" id="shigella">
+          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> <i>Shigella</i> <span class="descriptor">— bacillary dysentery</span></h3>
+          <dl class="profile-facts">
+            <div><dt>Morphology</dt><dd><i>Shigella</i> species are non-motile Gram-negative rods. Shape alone cannot distinguish them from <i>E. coli</i> or <i>Salmonella</i>. Non-motility is one contrast with most <i>Salmonella</i>.</dd></div>
+            <div><dt>Sensitivity</dt><dd>Resistance to common antibiotics varies. Identification of <i>Shigella</i> on a stool report does not say which drugs are active. A separate susceptibility result is useful when antimicrobial treatment is being considered.</dd></div>
+            <div><dt>Antigenic structure</dt><dd>Somatic O antigens distinguish the main groups, including <i>S. dysenteriae</i>, <i>S. flexneri</i>, <i>S. boydii</i> and <i>S. sonnei</i>. There is no flagellar H antigen. This is a useful O-versus-H comparison with <i>Salmonella</i>.</dd></div>
+            <div><dt>Enzymes / toxins</dt><dd><strong>Shiga toxin</strong> is classically associated with <i>S. dysenteriae</i> type 1, not a defining property of every <i>Shigella</i>. Toxin-associated complications may include haemolytic uraemic syndrome: red cell breakdown, low platelets and kidney injury.</dd></div>
+            <div><dt>Pathogenesis</dt><dd>Inflammation and injury of the colonic lining account for blood and mucus in the stool. Irritation of the lower bowel can cause <strong>tenesmus</strong>, a painful urge to pass stool even when little remains.</dd></div>
+            <div><dt>Clinical presentation</dt><dd>The classic presentation is bacillary dysentery: fever, abdominal cramps and frequent, small stools with blood and mucus. Watery diarrhoea can also occur. Bloody stool suggests inflammation, but does not by itself identify <i>Shigella</i>.</dd></div>
+            <div><dt>Laboratory diagnosis</dt><dd>White cells and blood on stool examination support inflammation. Organism-specific stool testing or culture provides more evidence of the cause. Some molecular panels report <i>Shigella</i> together with enteroinvasive <i>E. coli</i>; that combined result is not a species identification.</dd></div>
+          </dl>
+          <h4>What makes a stool dysenteric?</h4>
+          <p>Inflammation and ulceration of the large-bowel mucosa can allow mucus, white cells and blood to enter small, frequent stools. <strong>Tenesmus</strong> is the painful feeling of needing to pass stool despite an almost empty rectum. This helps explain how stool frequency can be high without each stool having a large volume. Dysentery is a syndrome compatible with Shigella, not a laboratory identity: other infections and non-infectious colitis can resemble it. Results from an affected patient and the pattern of illness matter more than labelling every bloody stool “shigellosis”.</p>
+          <p>Falling urine output after diarrhoea may result from volume depletion, but it has another important explanation in <strong>haemolytic uraemic syndrome</strong>. Injury to small vessels can fragment red cells, consume platelets and impair renal filtration. Anaemia with fragmented red cells and low platelets points beyond simple dehydration. The syndrome is not present in every episode of dysentery and does not identify the causative organism on its own.</p>
+        </section>
+
+        <section class="profile" id="meningococcus">
+          <h3><abbr class="rank dk" title="Desirable to know">DK</abbr> <i>Neisseria meningitidis</i> <span class="descriptor">— meningococcus</span></h3>
+          <dl class="profile-facts">
+            <div><dt>Morphology</dt><dd><i>Neisseria meningitidis</i> is a Gram-negative diplococcus. The paired cells have opposed, flattened sides and resemble two kidney beans. They may be seen in neutrophils. Contrast these pink pairs with the purple, pointed pairs of pneumococcus.</dd></div>
+            <div><dt>Sensitivity</dt><dd>Antibiotic susceptibility cannot be read from the Gram stain. The laboratory can report susceptibility of an isolate where available. Suspected invasive meningococcal disease is an emergency; care must not wait for that report or for a rash to appear.</dd></div>
+            <div><dt>Antigenic structure</dt><dd>The capsule is the basis of serogroups such as A, B, C, W and Y. Vaccines protect against selected groups. A capsule antigen distinguishes a serogroup; it is not the endotoxin responsible for much of the systemic inflammation.</dd></div>
+            <div><dt>Enzymes / toxins</dt><dd>Meningococcus is oxidase-positive, a supporting identification clue, not proof of species on its own. Its outer membrane contains <strong>lipooligosaccharide (LOS)</strong>. The lipid A component has endotoxin activity and can contribute to shock.</dd></div>
+            <div><dt>Pathogenesis</dt><dd>The organism can be carried without illness in the nose and throat. Invasive infection can involve the blood, the meninges, or both. Meningeal inflammation gives one clinical picture; a widespread inflammatory and clotting response in the bloodstream gives another.</dd></div>
+            <div><dt>Clinical presentation</dt><dd><strong>Meningitis:</strong> fever, headache and neck stiffness. <strong>Meningococcal sepsis:</strong> rapidly worsening illness, sometimes with a non-blanching rash and shock. Close contacts of invasive cases need prompt public health assessment.</dd></div>
+            <div><dt>Laboratory diagnosis</dt><dd>Gram-negative diplococci in cerebrospinal fluid (CSF) suggest meningococcus. Molecular testing or culture of blood or CSF can confirm invasive infection. A positive throat result alone can reflect carriage and does not prove that this organism is in the meninges.</dd></div>
+          </dl>
+          <h4>Two compartments, different clinical clues</h4>
+          <p>Inflammation of the meninges can produce headache, neck stiffness and altered consciousness. Bloodstream disease can produce shock and petechiae (small non-blanching skin haemorrhages) or larger purpuric areas. The two can occur together, and either can be clinically important without the full textbook combination. A well person's nasopharyngeal carriage is a different state from confirmed invasive disease. An acutely ill person with suspected meningitis or sepsis needs urgent medical assessment; absence of a typical rash is not reassuring enough to exclude it.</p>
+        </section>
+        <p class="aside-note"><strong>Two causes of meningitis, one quick distinction:</strong> pneumococcus is a <em>Gram-positive</em> pointed pair. Meningococcus is a <em>Gram-negative</em> kidney-shaped pair. Both can have a capsule.</p>
+      </section>
+
+      <section class="case-study" id="worked-case" aria-labelledby="case-title">
+        <p class="case-label">Worked case</p>
+        <h2 id="case-title">Two diplococci, one clinical emergency</h2>
+        <p class="case-stem">A student sees a report of paired cocci in cerebrospinal fluid in a patient with meningeal symptoms. An earlier exercise described paired cocci with pneumonia. Is “diplococcus” enough to conclude that both are pneumococcal disease?</p>
+        <ol class="case-reasoning">
+          <li><strong>Read the full description.</strong> Diplococcus means a pair of cocci. Gram-positive pointed pairs favour pneumococcus, while Gram-negative kidney-shaped pairs favour meningococcus. “Paired” alone cannot make the distinction; both organisms can also have a capsule.</li>
+          <li><strong>Use the compartment.</strong> Cerebrospinal fluid is normally free of organisms, so a compatible finding there weighs differently from a finding in the nose. Both pneumococcus and meningococcus can involve the meninges. The syndrome cannot substitute for identification.</li>
+          <li><strong>State the limit without delaying recognition.</strong> A preliminary description is not species confirmation and does not determine antibiotic susceptibility. The possibility of invasive disease is clinically urgent even before those questions have been settled.</li>
+        </ol>
+      </section>
+      <section class="chapter" id="recall" aria-labelledby="h-recall">
+        <p class="sec-label">Revision</p>
+        <h2 id="h-recall">Check your recall</h2>
+        <p>Try answering before opening the explanation. MK, DK and NK indicate study priority, not a predicted exam question.</p>
+        <details class="recall">
+          <summary><span class="q-type">MCQ<br><abbr class="rank mk" title="Must know">MK</abbr></span><span>Gram-negative diplococci are seen in cerebrospinal fluid (CSF). Which fits best: pneumococcus, meningococcus or <i>E. coli</i>?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="answer"><strong>Meningococcus.</strong> Both cocci can cause meningitis, but pneumococcus is Gram-positive. <i>E. coli</i> is Gram-negative but rod-shaped. Species confirmation needs more than microscopy.</p>
+        </details>
+        <details class="recall"><summary><span class="q-type">Recall<br><abbr class="rank dk" title="Desirable to know">DK</abbr></span><span>A report says “bloody mucoid stools with tenesmus”. Is that an identification of Shigella?</span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p class="answer">No. It describes dysentery and points to inflammatory injury of the lower bowel. Shigella is a possible cause, but the syndrome and organism identity are separate conclusions.</p>
+        </details>
+      </section>
+
+      <footer class="reader-footer">
+        <p class="back"><a href="5a-classification.html#coverage">Topic 5 study map</a> · <a href="#notes">Back to top ↑</a></p>
+        <nav class="chapter-links" aria-label="Previous and next chapters">
+          <a rel="prev" href="5c-gram-positive-acid-fast.html"><small>← Previous · 5c</small>Gram-positive &amp; acid-fast</a>
+          <a rel="next" href="5e-viruses.html"><small>Next · 5e →</small>Viruses</a>
+        </nav>
+        <p class="copyright">© <span data-current-year></span> accela</p>
+      </footer>
+    </main>
+  </div>
+  <script>
+    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    const theme = document.getElementById('theme');
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
+    function updateThemeButton() {
+      const dark = currentTheme() === 'dark';
+      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      theme.setAttribute('aria-label', theme.title);
+      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    }
+    theme.addEventListener('click', () => {
+      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
+      updateThemeButton();
+    });
+    scheme.addEventListener('change', updateThemeButton);
+    updateThemeButton();
+    document.getElementById('print').addEventListener('click', () => window.print());
+    document.getElementById('tools').hidden = false;
+
+    const outline = document.getElementById('outline');
+    const compact = matchMedia('(max-width: 52rem)');
+    function sizeOutline() { outline.open = !compact.matches; }
+    sizeOutline();
+    compact.addEventListener('change', sizeOutline);
+    outline.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) outline.open = false;
+    });
+    // Include the study map and every answer in print, then restore the reading view.
+    let openedForPrint = [];
+    addEventListener('beforeprint', () => {
+      document.querySelectorAll('.recall:not([open]), .coverage:not([open])').forEach(item => { openedForPrint.push(item); item.open = true; });
+    });
+    addEventListener('afterprint', () => { openedForPrint.forEach(item => { item.open = false; }); openedForPrint = []; });
+  </script>
+</body>
+</html>

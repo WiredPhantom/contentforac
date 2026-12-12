@@ -16,6 +16,7 @@ archive), so the subject stays complete while it is being converted.
 Usage (from the repository root or this folder; needs beautifulsoup4 + markdown):
     python3 scripts/modern_exam/build.py modern-pharmacology
     python3 scripts/modern_exam/build.py modern-pathology
+    python3 scripts/modern_exam/build.py microbiology      # flat folder: Pages/microbiology/<page>.html
     python3 scripts/modern_exam/build.py modern-pharmacology --check   # exit 1 if a page is out of date
 
 Markdown conventions (see Notes/<subject>/README.md for the full list):
@@ -49,6 +50,21 @@ SUBJECTS = {
     'modern-pathology': {'name': 'Modern Pathology', 'paper': 'Paper II', 'meta': 'UNIUG-MA · II BUMS · Paper II'},
     # theory (T) lessons and practical (P) stations; practical pages have viva but no MCQs
     'modern-bedside': {'name': 'Bedside Clinic', 'paper': 'Paper I'},
+    # one shared topic (5a-5e) in a flat folder, no term-N subfolders
+    'microbiology': {'name': 'Microbiology', 'paper': 'Paper I', 'flat': True},
+}
+# Microbiology: the six Topic 5 objectives of the study map, placed on the chapter that teaches them
+# (row, rank, anchor, text). The practical slide-reading skill is listed with 5c.
+MICRO_OBJECTIVES = {
+    '5a': [('5.1', 'MK', '#classification', 'Classify microorganisms: bacteria, viruses, fungi and parasites.')],
+    '5b': [('5.2', 'MK', '#toxins', 'Differentiate exotoxins and endotoxin.')],
+    '5c': [('5.3', 'MK', '#gram-comparison', 'Explain Gram-positive and Gram-negative features with examples.'),
+           ('5.4', 'DK', '#staphylococcus', 'Profiles: Staphylococcus, Streptococcus, Pneumococcus and M. tuberculosis.'),
+           ('practical', 'MK', '#practical', 'Read a prepared Gram or acid-fast stained slide (practical).')],
+    '5d': [('5.3', 'MK', '#gram-negative', 'Explain Gram-positive and Gram-negative features with examples.'),
+           ('5.4', 'DK', '#ecoli', 'Profiles: E. coli, Salmonella, Shigella and N. meningitidis.')],
+    '5e': [('5.5', 'MK', '#viruses', 'Explain virus morphology and general properties.'),
+           ('5.6', 'NK', '#viral-replication', 'Describe viral replication and laboratory diagnosis.')],
 }
 SKIP_IDS = {'notes', 'worked-case', 'recall', 'case-title', 'h-recall'}
 TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise'), ('practice', 'Practice')]
@@ -68,6 +84,8 @@ def legacy_info(path):
     main = s.main
     if main.get('data-track'):
         return bedside_info(path, s)
+    if main.select_one('.micro-weight'):
+        return micro_info(path, s)
     weight = main.select_one('[data-shared-marks]')
     objectives = []
     rowed = main.select('section[data-row][id]')
@@ -160,6 +178,28 @@ def bedside_info(path, s):
         'display': eyebrow.split('/')[-1].strip(),
         'meta': main.select_one('.meta').get_text(' ', strip=True),
         'weight': w, 'objectives': objectives, 'units': units, 'figures': figures_of(main),
+    }
+
+
+def micro_info(path, s):
+    """Microbiology: chapters 5a-5e share Topic 5 (15 marks); the study map lives on 5a (#coverage)."""
+    main = s.main
+    chapter = path.stem.split('-')[0]
+    objectives = [{'row': row, 'rank': rank, 'ranks': [{'row': row, 'rank': rank}], 'href': href, 'text': text}
+                  for row, rank, href, text in MICRO_OBJECTIVES[chapter]]
+    units = [sec['id'] for sec in main.select('section.chapter[id]') if sec['id'] not in SKIP_IDS]
+    units += [h['id'] for h in main.select('section.chapter [id]')
+              if (h.name in ('h2', 'h3', 'h4') or 'profile' in (h.get('class') or [])) and not h['id'].startswith('h-')
+              and h['id'] not in SKIP_IDS and h['id'] not in units]
+    coverage = s.select_one('#coverage')
+    return {
+        'chapter': chapter, 'topic': '5', 'term': '2', 'micro': True,
+        'title': s.h1.get_text(' ', strip=True), 'display': chapter,
+        'meta': ' · '.join(x.get_text(' ', strip=True) for x in main.select('header.intro .meta > span')),
+        'weight': {'kind': 'shared', 'group': '5a–5e', 'marks': '15', 'strong': 'Topic 5: 15 marks',
+                   'span': 'shared across 5a–5e · MCQ and SAQ'},
+        'objectives': objectives, 'units': units, 'figures': figures_of(main),
+        'coverage': str(coverage) if coverage else None,
     }
 
 
@@ -484,8 +524,9 @@ def bedside_syllabus(info, map_href):
             f'<p class="meta">{html.escape(info["meta"])} · <a class="map-link" href="{map_href}">Study map &amp; marks →</a></p></div>')
 
 
-def syllabus_box(info):
+def syllabus_box(info, map_href=None):
     w = info['weight']
+    map_link = f' · <a class="map-link" href="{map_href}">Topic 5 study map →</a>' if map_href else ''
     items = ''.join(
         '<li>' + ' '.join(
             f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
@@ -497,7 +538,7 @@ def syllabus_box(info):
             + (f'<p class="marks-line" data-mark-group="{w["group"]}" data-shared-marks="{w["marks"]}">' if w['kind'] == 'shared'
                else f'<p class="marks-line" data-topic-marks="{w["marks"]}">') +
             f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
-            f'<p class="meta">{html.escape(info["meta"])}</p></div>')
+            f'<p class="meta">{html.escape(info["meta"])}{map_link}</p></div>')
 
 
 def jumps(info):
@@ -550,6 +591,8 @@ def build_page(subject, info, src_text, chapters, idx):
     me = chapters[idx]
     first = chapters[0]
     map_href = '#term-map' if me is first else rel(me['out'], first['out']) + '#term-map'
+    if info.get('micro'):
+        map_href = '#coverage' if me is first else rel(me['out'], first['out']) + '#coverage'
     for n, (tid, _) in enumerate(TABS):
         body = render_tab(tabs[tid], ctx)
         if tid == 'practice':
@@ -557,7 +600,8 @@ def build_page(subject, info, src_text, chapters, idx):
             body = quiz + '\n' + body + '\n' + vivablock
         body = polish(body, tid)
         if tid == 'learn':
-            box = bedside_syllabus(info, map_href) if info['weight']['kind'] == 'bedside' else syllabus_box(info)
+            box = (bedside_syllabus(info, map_href) if info['weight']['kind'] == 'bedside'
+                   else syllabus_box(info, map_href if info.get('micro') else None))
             body = box + '\n' + jumps(info) + '\n' + body
         if n + 1 < len(TABS):
             nxt = TABS[n + 1][0]
@@ -607,6 +651,8 @@ def build_page(subject, info, src_text, chapters, idx):
     topics = (f'<details class="topics" id="term-map"><summary>All {len(chapters)} topics</summary>' + ''.join(groups) + '</details>')
     if info['weight']['kind'] == 'bedside' and me is first:
         topics = study_map(me, terms, len(chapters))
+    if info.get('micro') and me is first:
+        topics = micro_map(info, groups, len(chapters))
 
     conf = SUBJECTS[subject]
     title = info['title']
@@ -658,6 +704,15 @@ def study_map(me, terms, total):
             f'<div class="map-intro">{STUDY_MAP_INTRO}</div>' + ''.join(groups) + '</details>')
 
 
+def micro_map(info, groups, total):
+    """Microbiology: Topic 5 objectives (kept from the earlier study map) above the chapter list."""
+    cov = BeautifulSoup(info['coverage'], 'html.parser').details
+    cov.summary.decompose()
+    body = ''.join(str(x) for x in cov.contents if not isinstance(x, NavigableString) or x.strip())
+    return (f'<details class="topics study-map" id="term-map"><summary>Topic 5 study map &amp; exam weight · {total} chapters</summary>'
+            f'<div class="map-intro micro-map" id="coverage">{body}</div>' + ''.join(groups) + '</details>')
+
+
 def rel(a, b):
     import os
     return os.path.relpath(b, a.parent).replace(os.sep, '/')
@@ -665,14 +720,16 @@ def rel(a, b):
 
 def chapters_of(subject):
     legacy_root = ROOT / 'Archive' / f'{subject}-old'
-    pages = sorted(legacy_root.glob('term-*/*.html'))
+    flat = SUBJECTS[subject].get('flat')
+    pages = sorted(legacy_root.glob('*.html' if flat else 'term-*/*.html'))
     if not pages:
         raise BuildError(f'no earlier pages in {legacy_root}')
     chapters = []
     for p in pages:
         info = legacy_info(p)
-        out = ROOT / 'Pages' / subject / p.parent.name / p.name
-        src = ROOT / 'Notes' / subject / p.parent.name / (p.stem + '.md')
+        sub = () if flat else (p.parent.name,)
+        out = ROOT.joinpath('Pages', subject, *sub, p.name)
+        src = ROOT.joinpath('Notes', subject, *sub, p.stem + '.md')
         chapters.append({**info, 'legacy': p, 'out': out, 'src': src})
     # pathology/pharmacology: 9a, 26b; bedside: theory t1-t11 before the practical stations p1a-p9d of each term
     key = lambda c: (int(c['term']), c['chapter'][0] == 'p', int(re.search(r'\d+', c['chapter']).group(0)), c['chapter'])
