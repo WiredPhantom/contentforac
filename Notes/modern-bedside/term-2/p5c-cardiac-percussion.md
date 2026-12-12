@@ -101,28 +101,3 @@ The area of dullness is wider than expected.
 ::: mn Percuss the heart
 "From air to heart, finger parallel, tap light."
 :::
-
-# Practice
-
-::: viva
-Q: Why is the heart dull on percussion?
-A: It is denser than the air-filled lung around it.
-Q: Where do you start percussing for the left border?
-A: Over resonant lung in the axillary line, moving inward.
-Q: How should the pleximeter finger lie?
-A: Parallel to the expected border.
-Q: How is the right border found?
-A: Locate liver dullness and percuss inward one space above it.
-Q: Where is the normal right cardiac border?
-A: At the right sternal edge.
-Q: Why use light percussion?
-A: Heavy percussion sets up deeper vibrations and blurs the boundary.
-Q: What reduces the area of cardiac dullness?
-A: Emphysema or left pneumothorax.
-Q: What increases the area of cardiac dullness?
-A: Cardiomegaly and pericardial effusion.
-Q: Is percussion a reliable measure of heart size?
-A: No; chest X-ray or echocardiography is needed.
-Q: What should you record?
-A: The space, transition point and posture.
-:::

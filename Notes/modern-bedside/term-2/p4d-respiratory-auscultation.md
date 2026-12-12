@@ -106,30 +106,3 @@ The patient becomes light-headed during auscultation.
 ::: mn Listening at each site
 "Breath, Added, Voice": type and intensity, added sounds, vocal resonance.
 :::
-
-# Practice
-
-::: viva
-Q: How should the patient breathe during auscultation?
-A: Slightly deeper breaths through an open mouth.
-Q: Describe vesicular breath sounds.
-A: Soft, rustling, inspiration longer than expiration with no gap.
-Q: Describe bronchial breath sounds.
-A: Harsh and hollow, expiration as long as inspiration, with a gap.
-Q: Where is bronchial breathing normal?
-A: Over the trachea.
-Q: Where is bronchial breathing abnormal?
-A: Over peripheral lung, as in consolidation.
-Q: What is a wheeze?
-A: A continuous musical sound from narrowed airways.
-Q: Differentiate fine and coarse crackles.
-A: Fine are late inspiratory (oedema, fibrosis); coarse are early, louder and may clear with coughing (bronchiectasis, secretions).
-Q: What is a pleural rub?
-A: A creaking sound in both phases of breathing from inflamed pleura.
-Q: What is whispering pectoriloquy?
-A: Whispered words heard clearly over consolidation.
-Q: What is aegophony?
-A: A bleating, nasal voice at the upper border of an effusion.
-Q: What is stridor?
-A: A harsh inspiratory sound from upper airway obstruction, an emergency.
-:::

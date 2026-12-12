@@ -99,28 +99,3 @@ A patient has agreed to an abdominal examination.
 ::: mn Before an intimate examination
 "PCCD": Purpose explained, Consent specific, Chaperone offered, Draping.
 :::
-
-# Practice
-
-::: viva
-Q: What must precede genital inspection?
-A: Explanation, specific consent and the offer of a chaperone.
-Q: Does abdominal consent include genital examination?
-A: No; separate consent is needed.
-Q: What do you inspect in the loins?
-A: Fullness, scars and asymmetry.
-Q: What does a smooth midline suprapubic swelling suggest?
-A: A distended bladder.
-Q: Why ask about the last void?
-A: A full bladder may be normal shortly before voiding.
-Q: Why examine the patient standing?
-A: A hernia or varicocele may appear only when standing.
-Q: Which testis normally hangs lower?
-A: The left.
-Q: What should never be done to the foreskin during inspection?
-A: Forced retraction.
-Q: How should findings be reported?
-A: In neutral anatomical terms with limitations of inspection.
-Q: What general signs are relevant in a GU examination?
-A: Pallor, oedema, BP and hydration.
-:::

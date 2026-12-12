@@ -115,30 +115,3 @@ One patient has tiny red spots with radiating legs on the chest; another has lar
 ::: mn Inspection checklist
 "SUSPECT": Shape, Umbilicus, Skin, Pulsation, Every scar, Cough impulse, Tangential view.
 :::
-
-# Practice
-
-::: viva
-Q: What is Imteḥān bin-Nazar?
-A: Examination by inspection.
-Q: What are the nine regions of the abdomen?
-A: Right and left hypochondrium, epigastrium, right and left lumbar, umbilical, right and left iliac fossae and hypogastrium.
-Q: What are the five Fs of abdominal distension?
-A: Fat, fluid, flatus, faeces and fetus.
-Q: What does an everted umbilicus suggest?
-A: Raised intra-abdominal pressure such as ascites, or an umbilical hernia.
-Q: What is Cullen sign?
-A: Periumbilical bruising from internal bleeding, as in severe pancreatitis.
-Q: What is Grey Turner sign?
-A: Bruising of the flanks from retroperitoneal bleeding.
-Q: What do visible peristaltic waves suggest?
-A: Intestinal obstruction (or a very thin abdominal wall).
-Q: What is caput medusae?
-A: Dilated veins radiating from the umbilicus in portal hypertension.
-Q: How do you test the direction of venous flow?
-A: Empty a segment with two fingers, release one and watch which way it refills.
-Q: What is a spider naevus?
-A: A central arteriole with radiating vessels that blanches on pressure, seen in liver disease.
-Q: Why ask the patient to cough during inspection?
-A: To see an expansile impulse at hernial orifices and scars.
-:::

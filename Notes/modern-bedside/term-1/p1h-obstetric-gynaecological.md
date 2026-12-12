@@ -108,30 +108,3 @@ A 60-year-old patient mentions "a little spotting" but says she stopped her peri
 ::: mn Obstetric score
 "Go Play And Live": Gravida, Para, Abortion, Living children.
 :::
-
-# Practice
-
-::: viva
-Q: What is Niswān history?
-A: The gynaecological history of cycles and reproductive health.
-Q: What is Qabālat history?
-A: The obstetric history of pregnancies and their outcomes.
-Q: Define LMP.
-A: The first day of the last normal menstrual period.
-Q: What does 4–5/28 mean?
-A: Periods lasting 4–5 days in a 28-day cycle.
-Q: Define gravida.
-A: The total number of pregnancies, including the current one.
-Q: Define para.
-A: The number of pregnancies that reached viability.
-Q: How are twins counted?
-A: As one pregnancy and one parity.
-Q: What is menarche?
-A: The first menstrual period.
-Q: What are warning features of ectopic pregnancy?
-A: Abdominal pain with bleeding, shoulder-tip pain or faintness in someone who could be pregnant.
-Q: Is postmenopausal bleeding normal?
-A: No; it always needs evaluation.
-Q: Why is privacy essential for this history?
-A: The questions are sensitive; privacy allows honest answers and the right to decline.
-:::

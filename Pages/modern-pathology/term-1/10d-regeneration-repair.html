@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="10d" data-topic="10" data-term="1">
@@ -667,12 +621,6 @@
 <div class="mn"><span class="k">Cell types</span><p class="hook">"Labile Live-to-divide, Stable Sit-then-divide, Permanent Pass."</p></div>
 <div class="mn"><span class="k">Factors delaying healing</span><p class="hook">"DIDN'T HEAL": Diabetes, Infection, Drugs (steroids), Nutrition, Tissue necrosis, Hypoxia, Excess tension, Another wound/foreign body, Low temperature.</p></div>
 <div class="mn"><span class="k">Keloid</span><p class="hook">"Keloid Keeps going beyond the wound."</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Example of permanent cells: A) Hepatocytes   B) Epidermis   C) Neurons   D) Fibroblasts  — Answer C. Cannot divide.</li><li>Example of stable cells: A) Bone marrow   B) Hepatocytes   C) Cardiac myocytes   D) Neurons  — Answer B. Divide when stimulated.</li><li>Granulation tissue consists mainly of: A) Epithelioid cells and giant cells   B) New capillaries and fibroblasts   C) Neutrophils and fibrin only   D) Mature collagen  — Answer B. Repair tissue.</li><li>Growth factor mainly responsible for angiogenesis: A) TGF-β   B) VEGF   C) IL-1   D) Histamine  — Answer B. New vessel formation.</li><li>Early wound collagen is mainly: A) Type I   B) Type II   C) Type III   D) Type IV  — Answer C. Replaced by type I.</li><li>Wound contraction is caused by: A) Fibrinogen   B) Myofibroblasts   C) Neutrophils   D) Epithelial cells  — Answer B. Contractile fibroblasts.</li><li>Healing by secondary intention shows: A) Minimal granulation tissue   B) Abundant granulation tissue and wound contraction   C) No scar   D) Faster healing than primary  — Answer B. Larger defect.</li><li>A scar extending beyond the wound margins is a: A) Hypertrophic scar   B) Keloid   C) Contracture   D) Dehiscence  — Answer B. Rarely regresses.</li><li>Vitamin C deficiency delays healing by impairing: A) Epithelial migration   B) Collagen hydroxylation   C) Platelet function   D) Angiogenesis only  — Answer B. Weak collagen.</li><li>Wound dehiscence means: A) Separation of wound edges   B) Excess collagen   C) Shortening of the scar   D) Infection only  — Answer A. Bridge fails under load.</li><li>A large myocardial infarct heals by: A) Regeneration   B) Fibrosis   C) Hyperplasia   D) Metaplasia  — Answer B. Permanent cells.</li><li>By day 5 in primary healing: A) Only a clot is present   B) Granulation tissue fills the gap and collagen bridges it   C) Full strength returns   D) The scar is mature  — Answer B. Proliferative phase.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define regeneration.</summary><div class="a">Replacement of lost cells by the same type, restoring normal architecture.</div></details><details class="viva"><summary><span class="n">2</span>Define repair.</summary><div class="a">Restoration of tissue continuity, often by fibrosis.</div></details><details class="viva"><summary><span class="n">3</span>Classify cells by ability to divide.</summary><div class="a">Labile, stable and permanent.</div></details><details class="viva"><summary><span class="n">4</span>What two things decide regeneration versus scar?</summary><div class="a">Whether cells can divide and whether the scaffold is intact.</div></details><details class="viva"><summary><span class="n">5</span>What is granulation tissue?</summary><div class="a">New capillaries, fibroblasts and loose matrix filling a healing wound.</div></details><details class="viva"><summary><span class="n">6</span>Phases of wound healing?</summary><div class="a">Haemostasis and inflammation, proliferation, remodelling.</div></details><details class="viva"><summary><span class="n">7</span>Primary versus secondary intention?</summary><div class="a">Primary: clean, apposed edges, small scar; secondary: large defect, more granulation tissue, contraction and larger scar.</div></details><details class="viva"><summary><span class="n">8</span>Which cells cause wound contraction?</summary><div class="a">Myofibroblasts.</div></details><details class="viva"><summary><span class="n">9</span>Name local factors that delay healing.</summary><div class="a">Infection, poor blood supply, foreign body, movement and tension.</div></details><details class="viva"><summary><span class="n">10</span>Keloid versus hypertrophic scar?</summary><div class="a">Keloid extends beyond the wound and rarely regresses; hypertrophic scar stays within it.</div></details><details class="viva"><summary><span class="n">11</span>Why is vitamin C needed?</summary><div class="a">For hydroxylation of proline and lysine in collagen.</div></details><details class="viva"><summary><span class="n">12</span>Does a healed surface mean full strength?</summary><div class="a">No; the collagen remodels for months and rarely regains full strength.</div></details></div>
 </section>
 </main>
 
@@ -682,7 +630,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 10d Regeneration and repair</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Example of permanent cells:", "o": ["Hepatocytes", "Epidermis", "Neurons", "Fibroblasts"], "a": 2, "w": "Cannot divide."}, {"q": "Example of stable cells:", "o": ["Bone marrow", "Hepatocytes", "Cardiac myocytes", "Neurons"], "a": 1, "w": "Divide when stimulated."}, {"q": "Granulation tissue consists mainly of:", "o": ["Epithelioid cells and giant cells", "New capillaries and fibroblasts", "Neutrophils and fibrin only", "Mature collagen"], "a": 1, "w": "Repair tissue."}, {"q": "Growth factor mainly responsible for angiogenesis:", "o": ["TGF-β", "VEGF", "IL-1", "Histamine"], "a": 1, "w": "New vessel formation."}, {"q": "Early wound collagen is mainly:", "o": ["Type I", "Type II", "Type III", "Type IV"], "a": 2, "w": "Replaced by type I."}, {"q": "Wound contraction is caused by:", "o": ["Fibrinogen", "Myofibroblasts", "Neutrophils", "Epithelial cells"], "a": 1, "w": "Contractile fibroblasts."}, {"q": "Healing by secondary intention shows:", "o": ["Minimal granulation tissue", "Abundant granulation tissue and wound contraction", "No scar", "Faster healing than primary"], "a": 1, "w": "Larger defect."}, {"q": "A scar extending beyond the wound margins is a:", "o": ["Hypertrophic scar", "Keloid", "Contracture", "Dehiscence"], "a": 1, "w": "Rarely regresses."}, {"q": "Vitamin C deficiency delays healing by impairing:", "o": ["Epithelial migration", "Collagen hydroxylation", "Platelet function", "Angiogenesis only"], "a": 1, "w": "Weak collagen."}, {"q": "Wound dehiscence means:", "o": ["Separation of wound edges", "Excess collagen", "Shortening of the scar", "Infection only"], "a": 0, "w": "Bridge fails under load."}, {"q": "A large myocardial infarct heals by:", "o": ["Regeneration", "Fibrosis", "Hyperplasia", "Metaplasia"], "a": 1, "w": "Permanent cells."}, {"q": "By day 5 in primary healing:", "o": ["Only a clot is present", "Granulation tissue fills the gap and collagen bridges it", "Full strength returns", "The scar is mature"], "a": 1, "w": "Proliferative phase."}]</script>
 <script>
 (function () {
   "use strict";
@@ -743,78 +690,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

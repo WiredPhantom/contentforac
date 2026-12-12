@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="19b" data-topic="19" data-term="3">
@@ -906,12 +860,6 @@
 </tr>
 </tbody>
 </table></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 19</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>The clinical definition of chronic bronchitis requires productive cough for: A) 6 months in any one year   B) At least 3 months in each of 2 consecutive years   C) 2 months in 3 consecutive years   D) 1 month every year  — Answer B. Clinical, duration-based definition.</li><li>A Reid index above 0.5 is characteristic of: A) Emphysema   B) Chronic bronchitis   C) Bronchiectasis   D) Lobar pneumonia  — Answer B. Mucous gland hypertrophy.</li><li>The Reid index is measured in: A) Bronchi (gland layer : epithelium-to-cartilage wall)   B) Terminal bronchioles   C) Alveolar septa   D) Pleura  — Answer A. Bronchioles lack cartilage and glands.</li><li>Emphysema is defined as enlargement of air spaces: A) Proximal to the terminal bronchiole with fibrosis   B) Distal to the terminal bronchiole with wall destruction   C) Of bronchi with loss of muscle   D) Caused by reversible overinflation  — Answer B. Destruction is essential.</li><li>Panacinar emphysema is classically associated with: A) Smoking, upper lobes   B) Alpha-1 antitrypsin deficiency, lower lobes   C) Scarring   D) Coal dust  — Answer B. Inherited loss of antiprotease.</li><li>Spontaneous pneumothorax in young adults is linked to: A) Centriacinar emphysema   B) Panacinar emphysema   C) Paraseptal (distal acinar) emphysema with bullae   D) Irregular emphysema  — Answer C. Subpleural bullae rupture.</li><li>Alpha-1 antitrypsin chiefly inhibits: A) Neutrophil elastase   B) Trypsin in the pancreas   C) Histamine   D) Collagenase in bone  — Answer A. Main antiprotease of the lung.</li><li>Curschmann spirals are seen in: A) Lobar pneumonia   B) Bronchial asthma   C) Emphysema   D) Lung abscess  — Answer B. Coiled mucus casts.</li><li>Charcot–Leyden crystals are derived from: A) Neutrophils   B) Eosinophils   C) Mast cells   D) Macrophages  — Answer B. Eosinophil breakdown.</li><li>In atopic asthma, IgE production is driven mainly by: A) Interleukin-4   B) Interleukin-5   C) Interleukin-2   D) Interferon gamma  — Answer A. IL-5 for eosinophils, IL-13 for mucus.</li><li>A "silent chest" in severe acute asthma indicates: A) Recovery   B) Very little air movement (life-threatening)   C) Pneumothorax only   D) Good response to treatment  — Answer B. Too little air to wheeze.</li><li>Bronchiectasis is defined as: A) Reversible dilatation of bronchi during infection   B) Permanent dilatation of bronchi with destruction of muscle and elastic tissue   C) Enlargement of alveoli   D) Narrowing of bronchioles  — Answer B. Permanent and destructive.</li><li>Kartagener syndrome causes bronchiectasis through: A) Mucus hyperviscosity   B) Primary ciliary dyskinesia   C) IgA deficiency   D) Bronchial tumour  — Answer B. With situs inversus and sinusitis.</li><li>The "signet-ring" sign on HRCT is seen in: A) Emphysema   B) Bronchiectasis   C) Asthma   D) Lobar pneumonia  — Answer B. Bronchus wider than its artery.</li><li>The commonest cause of community-acquired lobar pneumonia is: A) Streptococcus pneumoniae   B) Mycoplasma pneumoniae   C) Staphylococcus aureus   D) Influenza virus  — Answer A. Pneumococcus.</li><li>Alveoli packed with neutrophils, red cells and fibrin indicate: A) Congestion   B) Red hepatisation   C) Grey hepatisation   D) Resolution  — Answer B. Days 2–4.</li><li>Hyaline membranes lining alveoli indicate: A) Lobar pneumonia stage of resolution   B) Diffuse alveolar damage   C) Chronic bronchitis   D) Asthma  — Answer B. Basis of ARDS; not virus-specific.</li><li>Pus in the pleural space after pneumonia is called: A) Lung abscess   B) Empyema   C) Pleural effusion   D) Bulla  — Answer B. Abscess is within lung tissue.</li><li>Viral pneumonia classically shows inflammation mainly in the: A) Alveolar spaces with neutrophils   B) Alveolar septa with lymphocytes   C) Bronchial glands   D) Pleura  — Answer B. Interstitial pattern.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define chronic bronchitis.</summary><div class="a">Productive cough on most days for at least 3 months in each of 2 consecutive years, other causes excluded.</div></details><details class="viva"><summary><span class="n">2</span>What is the Reid index?</summary><div class="a">Thickness of the mucous gland layer divided by the bronchial wall thickness between epithelium and cartilage; above 0.5 in chronic bronchitis.</div></details><details class="viva"><summary><span class="n">3</span>What is COPD?</summary><div class="a">Persistent airflow obstruction caused by emphysema and/or chronic bronchitis, with post-bronchodilator FEV₁/FVC below about 0.7.</div></details><details class="viva"><summary><span class="n">4</span>Define emphysema.</summary><div class="a">Permanent enlargement of air spaces distal to the terminal bronchiole with destruction of their walls, without obvious fibrosis.</div></details><details class="viva"><summary><span class="n">5</span>Types of emphysema?</summary><div class="a">Centriacinar, panacinar, distal acinar (paraseptal) and irregular.</div></details><details class="viva"><summary><span class="n">6</span>Pathogenesis of emphysema?</summary><div class="a">Protease–antiprotease and oxidant–antioxidant imbalance: elastase from neutrophils and macrophages destroys elastic walls.</div></details><details class="viva"><summary><span class="n">7</span>Why does emphysema cause obstruction?</summary><div class="a">Loss of elastic recoil and radial traction lets small airways collapse during expiration, trapping air.</div></details><details class="viva"><summary><span class="n">8</span>Pink puffer versus blue bloater?</summary><div class="a">Pink puffer: emphysema-predominant, thin, breathless, hyperinflated. Blue bloater: bronchitis-predominant, cyanosed, oedematous, cor pulmonale.</div></details><details class="viva"><summary><span class="n">9</span>What is a bulla?</summary><div class="a">A large thin-walled air space (over 1 cm) formed by coalescence of destroyed air spaces, often subpleural.</div></details><details class="viva"><summary><span class="n">10</span>Define bronchial asthma.</summary><div class="a">Chronic inflammatory airway disease with hyperresponsiveness and variable, often reversible, airflow limitation.</div></details><details class="viva"><summary><span class="n">11</span>Types of asthma?</summary><div class="a">Atopic, non-atopic, drug-induced (aspirin) and occupational.</div></details><details class="viva"><summary><span class="n">12</span>Mediators of the early phase of asthma?</summary><div class="a">Histamine and leukotrienes from mast cells: bronchospasm, oedema and mucus.</div></details><details class="viva"><summary><span class="n">13</span>What is airway remodelling?</summary><div class="a">Basement membrane thickening, smooth muscle and gland hypertrophy and increased vascularity from repeated inflammation.</div></details><details class="viva"><summary><span class="n">14</span>What is status asthmaticus?</summary><div class="a">A severe, sustained asthma attack unresponsive to usual treatment; can cause respiratory failure.</div></details><details class="viva"><summary><span class="n">15</span>Define bronchiectasis.</summary><div class="a">Permanent dilatation of bronchi and bronchioles with destruction of muscle and elastic tissue.</div></details><details class="viva"><summary><span class="n">16</span>Two main factors in bronchiectasis?</summary><div class="a">Obstruction and infection, forming a vicious cycle.</div></details><details class="viva"><summary><span class="n">17</span>Types of bronchiectasis?</summary><div class="a">Cylindrical, varicose and saccular (cystic).</div></details><details class="viva"><summary><span class="n">18</span>Complications of bronchiectasis?</summary><div class="a">Pneumonia, lung and brain abscess, empyema, haemoptysis, cor pulmonale and secondary amyloidosis.</div></details><details class="viva"><summary><span class="n">19</span>Stages of lobar pneumonia?</summary><div class="a">Congestion, red hepatisation, grey hepatisation and resolution.</div></details><details class="viva"><summary><span class="n">20</span>Difference between lobar pneumonia and bronchopneumonia?</summary><div class="a">Lobar: confluent consolidation of a whole lobe. Bronchopneumonia: patchy consolidation centred on bronchioles, often bilateral.</div></details><details class="viva"><summary><span class="n">21</span>Morphology of viral pneumonia?</summary><div class="a">Septal widening by oedema and lymphocytes; in severe cases diffuse alveolar damage with hyaline membranes.</div></details><details class="viva"><summary><span class="n">22</span>Complications of lobar pneumonia?</summary><div class="a">Abscess, empyema, organisation, bacteraemia with meningitis or endocarditis, and respiratory failure.</div></details></div>
 </section>
 </main>
 
@@ -921,7 +869,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 19b Airway and lung disease</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "The clinical definition of chronic bronchitis requires productive cough for:", "o": ["6 months in any one year", "At least 3 months in each of 2 consecutive years", "2 months in 3 consecutive years", "1 month every year"], "a": 1, "w": "Clinical, duration-based definition."}, {"q": "A Reid index above 0.5 is characteristic of:", "o": ["Emphysema", "Chronic bronchitis", "Bronchiectasis", "Lobar pneumonia"], "a": 1, "w": "Mucous gland hypertrophy."}, {"q": "The Reid index is measured in:", "o": ["Bronchi (gland layer : epithelium-to-cartilage wall)", "Terminal bronchioles", "Alveolar septa", "Pleura"], "a": 0, "w": "Bronchioles lack cartilage and glands."}, {"q": "Emphysema is defined as enlargement of air spaces:", "o": ["Proximal to the terminal bronchiole with fibrosis", "Distal to the terminal bronchiole with wall destruction", "Of bronchi with loss of muscle", "Caused by reversible overinflation"], "a": 1, "w": "Destruction is essential."}, {"q": "Panacinar emphysema is classically associated with:", "o": ["Smoking, upper lobes", "Alpha-1 antitrypsin deficiency, lower lobes", "Scarring", "Coal dust"], "a": 1, "w": "Inherited loss of antiprotease."}, {"q": "Spontaneous pneumothorax in young adults is linked to:", "o": ["Centriacinar emphysema", "Panacinar emphysema", "Paraseptal (distal acinar) emphysema with bullae", "Irregular emphysema"], "a": 2, "w": "Subpleural bullae rupture."}, {"q": "Alpha-1 antitrypsin chiefly inhibits:", "o": ["Neutrophil elastase", "Trypsin in the pancreas", "Histamine", "Collagenase in bone"], "a": 0, "w": "Main antiprotease of the lung."}, {"q": "Curschmann spirals are seen in:", "o": ["Lobar pneumonia", "Bronchial asthma", "Emphysema", "Lung abscess"], "a": 1, "w": "Coiled mucus casts."}, {"q": "Charcot–Leyden crystals are derived from:", "o": ["Neutrophils", "Eosinophils", "Mast cells", "Macrophages"], "a": 1, "w": "Eosinophil breakdown."}, {"q": "In atopic asthma, IgE production is driven mainly by:", "o": ["Interleukin-4", "Interleukin-5", "Interleukin-2", "Interferon gamma"], "a": 0, "w": "IL-5 for eosinophils, IL-13 for mucus."}, {"q": "A \"silent chest\" in severe acute asthma indicates:", "o": ["Recovery", "Very little air movement (life-threatening)", "Pneumothorax only", "Good response to treatment"], "a": 1, "w": "Too little air to wheeze."}, {"q": "Bronchiectasis is defined as:", "o": ["Reversible dilatation of bronchi during infection", "Permanent dilatation of bronchi with destruction of muscle and elastic tissue", "Enlargement of alveoli", "Narrowing of bronchioles"], "a": 1, "w": "Permanent and destructive."}, {"q": "Kartagener syndrome causes bronchiectasis through:", "o": ["Mucus hyperviscosity", "Primary ciliary dyskinesia", "IgA deficiency", "Bronchial tumour"], "a": 1, "w": "With situs inversus and sinusitis."}, {"q": "The \"signet-ring\" sign on HRCT is seen in:", "o": ["Emphysema", "Bronchiectasis", "Asthma", "Lobar pneumonia"], "a": 1, "w": "Bronchus wider than its artery."}, {"q": "The commonest cause of community-acquired lobar pneumonia is:", "o": ["Streptococcus pneumoniae", "Mycoplasma pneumoniae", "Staphylococcus aureus", "Influenza virus"], "a": 0, "w": "Pneumococcus."}, {"q": "Alveoli packed with neutrophils, red cells and fibrin indicate:", "o": ["Congestion", "Red hepatisation", "Grey hepatisation", "Resolution"], "a": 1, "w": "Days 2–4."}, {"q": "Hyaline membranes lining alveoli indicate:", "o": ["Lobar pneumonia stage of resolution", "Diffuse alveolar damage", "Chronic bronchitis", "Asthma"], "a": 1, "w": "Basis of ARDS; not virus-specific."}, {"q": "Pus in the pleural space after pneumonia is called:", "o": ["Lung abscess", "Empyema", "Pleural effusion", "Bulla"], "a": 1, "w": "Abscess is within lung tissue."}, {"q": "Viral pneumonia classically shows inflammation mainly in the:", "o": ["Alveolar spaces with neutrophils", "Alveolar septa with lymphocytes", "Bronchial glands", "Pleura"], "a": 1, "w": "Interstitial pattern."}]</script>
 <script>
 (function () {
   "use strict";
@@ -982,78 +929,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

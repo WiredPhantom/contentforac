@@ -123,30 +123,3 @@ A student records grade III tenderness and says the damage is three times that o
 ::: mn Palpation
 "WEST-C": Warmth, Effusion, Swelling type, Tenderness, Crepitus.
 :::
-
-# Practice
-
-::: viva
-Q: Why ask the patient to point to the painful site first?
-A: To localise pain without causing unnecessary pain.
-Q: How is warmth assessed?
-A: With the back of the hand, comparing both sides.
-Q: What does boggy swelling suggest?
-A: Synovitis.
-Q: What does hard bony swelling suggest?
-A: Osteophytes of osteoarthritis.
-Q: Which test detects a small knee effusion?
-A: The bulge (sweep) test.
-Q: How is the patellar tap performed?
-A: Empty the suprapatellar pouch and press the patella down to feel it tap the femur.
-Q: What is crepitus?
-A: Grating felt or heard during movement.
-Q: What does grade II tenderness mean?
-A: The patient says it is tender and winces.
-Q: What does grade IV tenderness mean?
-A: The patient will not allow the joint to be touched.
-Q: Is crepitus needed to diagnose septic arthritis?
-A: No.
-Q: What does joint line tenderness suggest?
-A: An intra-articular problem such as a meniscal lesion.
-:::

@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="13a" data-topic="13" data-term="1">
@@ -528,12 +482,6 @@
 <h3>Memory hooks</h3>
 <div class="mn"><span class="k">Malignant -omas</span><p class="hook">"My Little Sister Mary": Melanoma, Lymphoma, Seminoma, Mesothelioma.</p></div>
 <div class="mn"><span class="k">Hamartoma vs choristoma</span><p class="hook">"Hamartoma is at Home (right place, wrong order); Choristoma is Clearly lost (right tissue, wrong place)."</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>A neoplasm is best defined as growth that: A) Stops when the stimulus is removed   B) Persists after the stimulus is removed   C) Is always malignant   D) Is always inflammatory  — Answer B. Autonomous growth.</li><li>Tumours are named mainly after their: A) Parenchyma   B) Stroma   C) Blood supply   D) Size  — Answer A. Neoplastic cells.</li><li>Benign tumour of glandular epithelium: A) Papilloma   B) Adenoma   C) Carcinoma   D) Sarcoma  — Answer B. Gland.</li><li>Malignant tumour of mesenchymal tissue is called: A) Carcinoma   B) Sarcoma   C) Adenoma   D) Hamartoma  — Answer B. Connective tissue.</li><li>Malignant tumour of fat: A) Lipoma   B) Liposarcoma   C) Fibroma   D) Leiomyoma  — Answer B. Sarcoma.</li><li>Which "-oma" is malignant? A) Lipoma   B) Fibroma   C) Melanoma   D) Leiomyoma  — Answer C. Exception.</li><li>Which "-oma" is benign? A) Lymphoma   B) Seminoma   C) Chondroma   D) Mesothelioma  — Answer C. Cartilage.</li><li>Uterine fibroid is a: A) Leiomyoma   B) Fibrosarcoma   C) Rhabdomyoma   D) Adenoma  — Answer A. Smooth muscle.</li><li>A tumour with tissue from more than one germ layer: A) Hamartoma   B) Teratoma   C) Choristoma   D) Mixed tumour  — Answer B. Germ cell origin.</li><li>Pancreatic tissue in the stomach wall is a: A) Hamartoma   B) Choristoma   C) Teratoma   D) Metastasis  — Answer B. Wrong place.</li><li>Pleomorphic adenoma of salivary gland is a: A) Mixed tumour   B) Teratoma   C) Carcinoma   D) Sarcoma  — Answer A. Two patterns of differentiation.</li><li>Malignant tumour of squamous epithelium: A) Squamous papilloma   B) Squamous cell carcinoma   C) Adenocarcinoma   D) Sarcoma  — Answer B. Carcinoma.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define neoplasm.</summary><div class="a">An abnormal, excessive, uncoordinated growth that persists after the stimulus stops.</div></details><details class="viva"><summary><span class="n">2</span>Parenchyma and stroma?</summary><div class="a">Parenchyma is the neoplastic cells; stroma is the supporting connective tissue and vessels.</div></details><details class="viva"><summary><span class="n">3</span>How are benign tumours named?</summary><div class="a">Tissue of origin plus -oma, e.g. lipoma, adenoma.</div></details><details class="viva"><summary><span class="n">4</span>Malignant epithelial tumours are called?</summary><div class="a">Carcinomas.</div></details><details class="viva"><summary><span class="n">5</span>Malignant mesenchymal tumours are called?</summary><div class="a">Sarcomas.</div></details><details class="viva"><summary><span class="n">6</span>Name malignant tumours ending in -oma.</summary><div class="a">Melanoma, lymphoma, seminoma, mesothelioma.</div></details><details class="viva"><summary><span class="n">7</span>What is a teratoma?</summary><div class="a">A tumour with tissues from more than one germ layer.</div></details><details class="viva"><summary><span class="n">8</span>What is a hamartoma?</summary><div class="a">A disorganised overgrowth of tissue native to that site.</div></details><details class="viva"><summary><span class="n">9</span>What is a choristoma?</summary><div class="a">Normal tissue in an abnormal location.</div></details><details class="viva"><summary><span class="n">10</span>What is a mixed tumour?</summary><div class="a">A tumour with more than one pattern of differentiation from one cell line, e.g. pleomorphic adenoma.</div></details><details class="viva"><summary><span class="n">11</span>Is a polyp always neoplastic?</summary><div class="a">No; polyp only describes a projection from a surface.</div></details><details class="viva"><summary><span class="n">12</span>Benign and malignant tumours of smooth muscle?</summary><div class="a">Leiomyoma and leiomyosarcoma.</div></details></div>
 </section>
 </main>
 
@@ -543,7 +491,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 13a Neoplasia and tumour nomenclature</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "A neoplasm is best defined as growth that:", "o": ["Stops when the stimulus is removed", "Persists after the stimulus is removed", "Is always malignant", "Is always inflammatory"], "a": 1, "w": "Autonomous growth."}, {"q": "Tumours are named mainly after their:", "o": ["Parenchyma", "Stroma", "Blood supply", "Size"], "a": 0, "w": "Neoplastic cells."}, {"q": "Benign tumour of glandular epithelium:", "o": ["Papilloma", "Adenoma", "Carcinoma", "Sarcoma"], "a": 1, "w": "Gland."}, {"q": "Malignant tumour of mesenchymal tissue is called:", "o": ["Carcinoma", "Sarcoma", "Adenoma", "Hamartoma"], "a": 1, "w": "Connective tissue."}, {"q": "Malignant tumour of fat:", "o": ["Lipoma", "Liposarcoma", "Fibroma", "Leiomyoma"], "a": 1, "w": "Sarcoma."}, {"q": "Which \"-oma\" is malignant?", "o": ["Lipoma", "Fibroma", "Melanoma", "Leiomyoma"], "a": 2, "w": "Exception."}, {"q": "Which \"-oma\" is benign?", "o": ["Lymphoma", "Seminoma", "Chondroma", "Mesothelioma"], "a": 2, "w": "Cartilage."}, {"q": "Uterine fibroid is a:", "o": ["Leiomyoma", "Fibrosarcoma", "Rhabdomyoma", "Adenoma"], "a": 0, "w": "Smooth muscle."}, {"q": "A tumour with tissue from more than one germ layer:", "o": ["Hamartoma", "Teratoma", "Choristoma", "Mixed tumour"], "a": 1, "w": "Germ cell origin."}, {"q": "Pancreatic tissue in the stomach wall is a:", "o": ["Hamartoma", "Choristoma", "Teratoma", "Metastasis"], "a": 1, "w": "Wrong place."}, {"q": "Pleomorphic adenoma of salivary gland is a:", "o": ["Mixed tumour", "Teratoma", "Carcinoma", "Sarcoma"], "a": 0, "w": "Two patterns of differentiation."}, {"q": "Malignant tumour of squamous epithelium:", "o": ["Squamous papilloma", "Squamous cell carcinoma", "Adenocarcinoma", "Sarcoma"], "a": 1, "w": "Carcinoma."}]</script>
 <script>
 (function () {
   "use strict";
@@ -604,78 +551,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

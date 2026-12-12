@@ -108,30 +108,3 @@ A severely anaemic patient (Hb 5 g/dL) has a low oxygen saturation but no obviou
 ::: mn The four signs
 "PICO": Pallor, Icterus, Cyanosis, Oedema (with clubbing and lymph nodes they make the six general signs).
 :::
-
-# Practice
-
-::: viva
-Q: Where do you look for pallor?
-A: Lower palpebral conjunctiva, tongue, palms and nail beds.
-Q: Where do you look for icterus?
-A: The sclera in daylight, then the under-surface of the tongue and skin.
-Q: At what bilirubin level is icterus visible?
-A: About 2–3 mg/dL.
-Q: What is cyanosis?
-A: Bluish colour from an excess of deoxygenated haemoglobin in capillary blood.
-Q: Differentiate central and peripheral cyanosis.
-A: Central affects the tongue with warm peripheries; peripheral spares the tongue, with cold peripheries, and improves on warming.
-Q: Why may cyanosis be absent in severe anaemia?
-A: There is too little haemoglobin to reach the amount of deoxygenated haemoglobin needed for visible blueness.
-Q: How do you test for pitting oedema?
-A: Press firmly over the lower tibia for 10–15 seconds and look and feel for a pit.
-Q: Where do you look for oedema in a bedbound patient?
-A: Over the sacrum.
-Q: Give causes of bilateral pitting oedema.
-A: Heart failure, nephrotic syndrome, liver disease, malnutrition and some drugs.
-Q: What is non-pitting oedema?
-A: Firm swelling that does not pit, as in lymphoedema or myxoedema.
-Q: What causes yellow skin with white sclerae?
-A: Carotenaemia.
-:::

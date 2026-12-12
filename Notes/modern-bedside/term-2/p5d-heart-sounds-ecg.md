@@ -132,32 +132,3 @@ At 25 mm/s there are four large squares between regular R peaks.
 ::: mn Chest leads
 "V1 V2 at four, V4 at five in line, V3 between, V5 V6 level with four."
 :::
-
-# Practice
-
-::: viva
-Q: Which part of the stethoscope is used for low-pitched sounds?
-A: The bell, applied lightly.
-Q: How do you identify S1?
-A: It occurs just before the carotid upstroke.
-Q: What is physiological splitting of S2?
-A: Separation of A2 and P2 on inspiration, best heard at the pulmonary area.
-Q: Describe the murmur of aortic stenosis.
-A: Rough ejection systolic murmur at the aortic area radiating to the carotids.
-Q: What is an opening snap?
-A: A diastolic sound after S2 in mitral stenosis.
-Q: What does grade IV of six mean?
-A: A loud murmur with a thrill.
-Q: How many electrodes make a 12-lead ECG?
-A: Ten.
-Q: Where are V1 and V2 placed?
-A: Fourth intercostal space at the right and left sternal edges.
-Q: Where is V4 placed?
-A: Left fifth intercostal space in the midclavicular line.
-Q: How do you calculate rate in an irregular rhythm?
-A: Count QRS complexes in 10 seconds and multiply by 6.
-Q: What are the ECG features of atrial fibrillation?
-A: Irregularly irregular QRS complexes with no distinct P waves.
-Q: Which leads look at the inferior wall?
-A: II, III and aVF.
-:::

@@ -119,30 +119,3 @@ A portable film taken in bed shows a wide cardiac shadow.
 ::: mn Reading a chest X-ray
 "RIPE then ABCDE": Rotation, Inspiration, Projection, Exposure; Airway, Breathing (lungs), Cardiac, Diaphragm, Everything else.
 :::
-
-# Practice
-
-::: viva
-Q: Describe the technique of percussion.
-A: Pleximeter finger flat in an interspace, struck on the middle phalanx by the plexor finger with a wrist action.
-Q: Why compare side to side?
-A: Mirror sites give a fair comparison of air content.
-Q: What is the normal note over the lungs?
-A: Resonant.
-Q: Where does liver dullness begin?
-A: About the right 5th–6th rib in the midclavicular line.
-Q: What is tidal percussion?
-A: Measuring diaphragmatic movement between full expiration and inspiration, normally 3–5 cm.
-Q: How is the patient positioned for posterior percussion?
-A: Leaning forward with arms folded to move the scapulae aside.
-Q: What does hyper-resonance suggest?
-A: Pneumothorax or emphysema.
-Q: What is a normal cardiothoracic ratio?
-A: Less than 0.5 on a PA film.
-Q: What are signs of adequate inspiration on a chest film?
-A: About 6 anterior or 10 posterior ribs above the diaphragm.
-Q: How does effusion appear on a chest X-ray?
-A: A dense basal opacity with a concave upper border and blunted costophrenic angle.
-Q: What is an air bronchogram?
-A: Air-filled bronchi seen against consolidated lung.
-:::

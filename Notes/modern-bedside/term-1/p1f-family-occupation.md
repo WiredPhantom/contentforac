@@ -111,30 +111,3 @@ A bakery worker develops wheeze.
 ::: mn Occupational history
 "TEDPC": Tasks, Exposures, Duration, Protection, Coworkers.
 :::
-
-# Practice
-
-::: viva
-Q: What is Rūdād-e-Khāndāni?
-A: The family history.
-Q: Which relatives are first-degree?
-A: Parents, siblings and children.
-Q: What is recorded for each relative?
-A: Relationship, age or age and cause of death, illnesses and age at onset.
-Q: Why is early-onset heart disease in a relative important?
-A: It suggests an inherited cardiovascular risk.
-Q: What does a filled square mean in a pedigree?
-A: An affected male.
-Q: What does a double line between partners indicate?
-A: A consanguineous marriage.
-Q: Why ask about consanguinity?
-A: It increases the risk of recessive inherited disorders.
-Q: Which occupation is linked to silicosis?
-A: Stone cutting, quarrying and mining.
-Q: What is byssinosis?
-A: Lung disease from cotton dust, with chest tightness worse on return to work.
-Q: What suggests a workplace cause of symptoms?
-A: Symptoms linked to tasks, improvement on days off and similar illness in coworkers.
-Q: How do you separate family and occupational causes?
-A: Ask about non-exposed relatives and unrelated exposed coworkers.
-:::

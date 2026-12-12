@@ -107,30 +107,3 @@ A boy has sudden testicular pain with nausea; the scrotal skin looks normal.
 ::: mn Scrotal examination
 "Above, Apart, Light, Cough": get above it, testis apart, transillumination, cough impulse.
 :::
-
-# Practice
-
-::: viva
-Q: How is the kidney palpated?
-A: Bimanually with one hand under the loin and the other in front, on inspiration.
-Q: What is ballottement?
-A: Pushing the kidney forward with the posterior hand to feel it with the anterior hand.
-Q: Why not strike a painful loin repeatedly?
-A: It causes unnecessary pain and adds little.
-Q: Where is the epididymis felt?
-A: Posterior to the testis.
-Q: What does inability to get above a scrotal swelling indicate?
-A: An inguinoscrotal hernia.
-Q: Which scrotal swellings transilluminate?
-A: Hydrocele and epididymal cyst.
-Q: What are features of a testicular tumour?
-A: A hard, heavy, painless swelling of the testis.
-Q: What is a varicocele like on palpation?
-A: A bag of worms above the testis that reduces on lying.
-Q: Why is a painless intratesticular nodule important?
-A: It may be a tumour and needs prompt assessment.
-Q: Can normal scrotal skin exclude torsion?
-A: No.
-Q: What should never be done to a non-retractile foreskin?
-A: Forced retraction.
-:::

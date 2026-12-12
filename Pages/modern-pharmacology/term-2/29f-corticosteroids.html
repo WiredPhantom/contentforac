@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="29f" data-topic="29" data-term="2">
@@ -694,12 +648,6 @@
 <div class="mn"><span class="k">Adverse effects</span><p class="hook">"CUSHINGOID."</p><p>Cataract, Ulcers, Skin thin/Striae, Hypertension/Hirsutism, Infections, Necrosis of femoral head, Glucose high, Osteoporosis, Immunosuppression, Depression/psychosis.</p></div>
 <div class="mn"><span class="k">Dexamethasone</span><p class="hook">"Dex is strong but salt-free."</p></div>
 <div class="mn"><span class="k">Withdrawal</span><p class="hook">"Long course? Slow stop."</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Corticosteroid with the highest mineralocorticoid activity: A) Dexamethasone   B) Prednisolone   C) Fludrocortisone   D) Triamcinolone  — Answer C. Used in Addison's disease.</li><li>Corticosteroid with negligible mineralocorticoid activity: A) Hydrocortisone   B) Dexamethasone   C) Fludrocortisone   D) Prednisolone  — Answer B. Long acting and potent.</li><li>Glucocorticoids inhibit phospholipase A₂ by inducing: A) Cyclooxygenase   B) Lipocortin (annexin-1)   C) Bradykinin   D) Histamine  — Answer B. Reduces prostaglandins and leukotrienes.</li><li>Drug of choice for acute adrenal crisis: A) Oral prednisolone   B) IV hydrocortisone   C) Dexamethasone tablets   D) Fludrocortisone alone  — Answer B. With IV saline and glucose.</li><li>Oral candidiasis is a common side effect of: A) Oral prednisolone   B) Inhaled budesonide   C) IV methylprednisolone   D) Topical hydrocortisone  — Answer B. Prevent by spacer and mouth rinse.</li><li>Sudden withdrawal after long-term steroids may cause: A) Cushing's syndrome   B) Acute adrenal insufficiency   C) Hypertensive crisis   D) Hyperglycaemia  — Answer B. HPA axis suppression.</li><li>Equivalent anti-inflammatory dose of prednisolone to 20 mg hydrocortisone: A) 0.75 mg   B) 5 mg   C) 20 mg   D) 50 mg  — Answer B. Prednisolone is 4 times more potent.</li><li>Steroid used for fetal lung maturation: A) Hydrocortisone   B) Fludrocortisone   C) Betamethasone   D) Prednisolone  — Answer C. Or dexamethasone, before preterm birth.</li><li>Raised exposure to inhaled fluticasone occurs with: A) Rifampicin   B) Ritonavir   C) Phenytoin   D) Carbamazepine  — Answer B. CYP3A inhibition.</li><li>Long-term steroid use causes: A) Hyperkalaemia   B) Osteoporosis   C) Hypoglycaemia   D) Weight loss  — Answer B. Reduced bone formation and calcium absorption.</li><li>First-line drug in anaphylaxis: A) Adrenaline IM   B) Hydrocortisone IV   C) Chlorpheniramine   D) Prednisolone oral  — Answer A. Steroids act too slowly.</li><li>Steroids are best given in the morning because: A) Absorption is better   B) It mimics the natural cortisol rhythm and reduces HPA suppression   C) They cause insomnia only at night   D) They are destroyed at night  — Answer B. Natural peak is around 8 am.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Why would dexamethasone alone not fully replace adrenal function in primary adrenal failure?</summary><div class="a">It has strong glucocorticoid but little mineralocorticoid action, so sodium and potassium balance still need fludrocortisone.</div></details><details class="viva"><summary><span class="n">2</span>Why can a fall in fever on steroids be misleading?</summary><div class="a">Steroids suppress fever while the infection persists; symptom relief is not cure.</div></details><details class="viva"><summary><span class="n">3</span>What is the mechanism of glucocorticoid action?</summary><div class="a">Binding to an intracellular receptor that changes gene transcription: <span class="up">↑</span> lipocortin, <span class="down">↓</span> inflammatory cytokines and COX-2.</div></details><details class="viva"><summary><span class="n">4</span>Why do steroids take hours to work in asthma?</summary><div class="a">Their effect depends on new protein synthesis, unlike direct bronchodilators.</div></details><details class="viva"><summary><span class="n">5</span>How is HPA suppression prevented?</summary><div class="a">Lowest effective dose, morning dosing, alternate-day therapy, local routes and slow tapering.</div></details><details class="viva"><summary><span class="n">6</span>What are sick-day rules?</summary><div class="a">Patients on long-term steroids double the dose during illness and need IV cover for surgery or severe illness.</div></details><details class="viva"><summary><span class="n">7</span>Why does an inhaled steroid cause oral thrush?</summary><div class="a">Local immunosuppression in the mouth; prevented by spacer and rinsing.</div></details><details class="viva"><summary><span class="n">8</span>Name steroids used for cerebral oedema and fetal lung maturity.</summary><div class="a">Dexamethasone (cerebral oedema) and betamethasone or dexamethasone (fetal lungs).</div></details><details class="viva"><summary><span class="n">9</span>Why are steroids combined with NSAIDs risky?</summary><div class="a">Both increase peptic ulcer and bleeding risk.</div></details><details class="viva"><summary><span class="n">10</span>Equivalent doses of common steroids?</summary><div class="a">Hydrocortisone 20 mg = prednisolone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.</div></details><details class="viva"><summary><span class="n">11</span>Why do steroids cause hypokalaemia?</summary><div class="a">Mineralocorticoid action makes the kidney retain sodium and excrete potassium.</div></details><details class="viva"><summary><span class="n">12</span>What is avascular necrosis in steroid therapy?</summary><div class="a">Death of bone tissue, commonly the femoral head, due to reduced blood supply with long-term high doses.</div></details></div>
 </section>
 </main>
 
@@ -709,7 +657,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 29F Corticosteroids: replacement and suppression</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Corticosteroid with the highest mineralocorticoid activity:", "o": ["Dexamethasone", "Prednisolone", "Fludrocortisone", "Triamcinolone"], "a": 2, "w": "Used in Addison's disease."}, {"q": "Corticosteroid with negligible mineralocorticoid activity:", "o": ["Hydrocortisone", "Dexamethasone", "Fludrocortisone", "Prednisolone"], "a": 1, "w": "Long acting and potent."}, {"q": "Glucocorticoids inhibit phospholipase A₂ by inducing:", "o": ["Cyclooxygenase", "Lipocortin (annexin-1)", "Bradykinin", "Histamine"], "a": 1, "w": "Reduces prostaglandins and leukotrienes."}, {"q": "Drug of choice for acute adrenal crisis:", "o": ["Oral prednisolone", "IV hydrocortisone", "Dexamethasone tablets", "Fludrocortisone alone"], "a": 1, "w": "With IV saline and glucose."}, {"q": "Oral candidiasis is a common side effect of:", "o": ["Oral prednisolone", "Inhaled budesonide", "IV methylprednisolone", "Topical hydrocortisone"], "a": 1, "w": "Prevent by spacer and mouth rinse."}, {"q": "Sudden withdrawal after long-term steroids may cause:", "o": ["Cushing's syndrome", "Acute adrenal insufficiency", "Hypertensive crisis", "Hyperglycaemia"], "a": 1, "w": "HPA axis suppression."}, {"q": "Equivalent anti-inflammatory dose of prednisolone to 20 mg hydrocortisone:", "o": ["0.75 mg", "5 mg", "20 mg", "50 mg"], "a": 1, "w": "Prednisolone is 4 times more potent."}, {"q": "Steroid used for fetal lung maturation:", "o": ["Hydrocortisone", "Fludrocortisone", "Betamethasone", "Prednisolone"], "a": 2, "w": "Or dexamethasone, before preterm birth."}, {"q": "Raised exposure to inhaled fluticasone occurs with:", "o": ["Rifampicin", "Ritonavir", "Phenytoin", "Carbamazepine"], "a": 1, "w": "CYP3A inhibition."}, {"q": "Long-term steroid use causes:", "o": ["Hyperkalaemia", "Osteoporosis", "Hypoglycaemia", "Weight loss"], "a": 1, "w": "Reduced bone formation and calcium absorption."}, {"q": "First-line drug in anaphylaxis:", "o": ["Adrenaline IM", "Hydrocortisone IV", "Chlorpheniramine", "Prednisolone oral"], "a": 0, "w": "Steroids act too slowly."}, {"q": "Steroids are best given in the morning because:", "o": ["Absorption is better", "It mimics the natural cortisol rhythm and reduces HPA suppression", "They cause insomnia only at night", "They are destroyed at night"], "a": 1, "w": "Natural peak is around 8 am."}]</script>
 <script>
 (function () {
   "use strict";
@@ -770,78 +717,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

@@ -108,30 +108,3 @@ A student reports fremitus "reduced everywhere" in a heavily built patient.
 ::: mn Palpation order
 "TATE": Trachea, Apex, Tenderness, Expansion (then fremitus).
 :::
-
-# Practice
-
-::: viva
-Q: How do you examine the position of the trachea?
-A: Index finger in the suprasternal notch comparing the gaps on either side.
-Q: Why locate the apex beat in a respiratory examination?
-A: Together with the trachea it shows mediastinal shift.
-Q: How is chest expansion assessed?
-A: Hands around the lower ribs with thumbs meeting, watching separation on deep inspiration.
-Q: What is normal chest expansion?
-A: About 5 cm or more.
-Q: Which side is abnormal when expansion is unequal?
-A: The side that moves less.
-Q: What is tactile vocal fremitus?
-A: Vibration of the voice felt through the chest wall.
-Q: Which part of the hand is used for fremitus?
-A: The ulnar border or palm.
-Q: When is fremitus increased?
-A: In consolidation with an open bronchus.
-Q: When is fremitus decreased?
-A: In effusion, pneumothorax, collapse with obstructed bronchus and pleural thickening.
-Q: What does a shifted trachea with a normal apex suggest?
-A: An upper mediastinal process such as upper lobe collapse or fibrosis.
-Q: Why avoid the scapula?
-A: Bone alters vibration and makes comparison unfair.
-:::

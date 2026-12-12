@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="t6" data-topic="t6" data-term="2" data-track="theory">
@@ -743,12 +697,6 @@
 <h3>Memory hooks</h3>
 <div class="mn"><span class="k">Valve areas from the top</span><p class="hook">"All People Take Money": Aortic, Pulmonary, Tricuspid, Mitral.</p></div>
 <div class="mn"><span class="k">Murmur description</span><p class="hook">"SCRIPT": Site, Character, Radiation, Intensity, Pitch, Timing.</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 13</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Khafqan means: A) Chest pain   B) Palpitations   C) Syncope   D) Breathlessness  — Answer B. Awareness of the heartbeat.</li><li>Chest pain relieved by sitting forward suggests: A) Angina   B) Pericarditis   C) Pleurisy   D) Oesophageal spasm  — Answer B. Pericardial pain.</li><li>Breathlessness on lying flat is: A) Orthopnoea   B) Platypnoea   C) Trepopnoea   D) Tachypnoea  — Answer A. Orthopnoea.</li><li>The normal apex beat is in the: A) Left 4th space, anterior axillary line   B) Left 5th space, at or medial to the midclavicular line   C) Right 5th space   D) Left 6th space, midaxillary line  — Answer B. Normal position.</li><li>A palpable murmur is a: A) Heave   B) Thrill   C) Tap   D) Tug  — Answer B. Thrill.</li><li>A parasternal heave suggests: A) Left ventricular hypertrophy   B) Right ventricular hypertrophy   C) Pericardial effusion   D) Emphysema  — Answer B. RV load.</li><li>S1 is produced by closure of: A) Mitral and tricuspid valves   B) Aortic and pulmonary valves   C) Mitral and aortic valves   D) Tricuspid and pulmonary valves  — Answer A. Atrioventricular valves.</li><li>A pansystolic murmur at the apex radiating to the axilla is typical of: A) Aortic stenosis   B) Mitral regurgitation   C) Mitral stenosis   D) Aortic regurgitation  — Answer B. MR.</li><li>The aortic area is the: A) 2nd right intercostal space at the sternal border   B) 2nd left intercostal space   C) Lower left sternal edge   D) Apex  — Answer A. Aortic area.</li><li>A tapping apex beat is characteristic of: A) Aortic stenosis   B) Mitral stenosis   C) Hypertension   D) Mitral regurgitation  — Answer B. Palpable S1.</li><li>The normal PR interval is: A) 0.04–0.10 s   B) 0.12–0.20 s   C) 0.24–0.36 s   D) 0.40–0.48 s  — Answer B. PR interval.</li><li>QRS represents: A) Atrial activation   B) Ventricular activation   C) Ventricular recovery   D) Atrial recovery  — Answer B. Ventricular depolarisation.</li><li>Which investigation best shows valve motion and flow direction? A) ECG   B) Chest X-ray   C) Echocardiography with Doppler   D) Troponin  — Answer C. Structure and flow.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>What is Khafqan?</summary><div class="a">Palpitations, awareness of the heartbeat.</div></details><details class="viva"><summary><span class="n">2</span>Describe typical anginal pain.</summary><div class="a">Retrosternal pressure on exertion radiating to the arm or jaw, relieved by rest.</div></details><details class="viva"><summary><span class="n">3</span>What is paroxysmal nocturnal dyspnoea?</summary><div class="a">Waking at night gasping for breath after some time asleep.</div></details><details class="viva"><summary><span class="n">4</span>What is syncope?</summary><div class="a">Brief loss of consciousness from low brain perfusion with spontaneous recovery.</div></details><details class="viva"><summary><span class="n">5</span>Define the apex beat.</summary><div class="a">The lowermost, outermost point of definite cardiac impulse.</div></details><details class="viva"><summary><span class="n">6</span>What is a heaving apex?</summary><div class="a">A forceful sustained impulse of pressure overload, as in aortic stenosis.</div></details><details class="viva"><summary><span class="n">7</span>What is a thrill?</summary><div class="a">A palpable vibration from turbulent flow.</div></details><details class="viva"><summary><span class="n">8</span>Name the four auscultatory areas.</summary><div class="a">Aortic, pulmonary, tricuspid and mitral.</div></details><details class="viva"><summary><span class="n">9</span>What produces S2?</summary><div class="a">Closure of the aortic and pulmonary valves.</div></details><details class="viva"><summary><span class="n">10</span>How do you time a murmur?</summary><div class="a">By palpating the carotid pulse while listening.</div></details><details class="viva"><summary><span class="n">11</span>What position helps hear mitral stenosis?</summary><div class="a">Left lateral position with the bell at the apex.</div></details><details class="viva"><summary><span class="n">12</span>What position helps hear aortic regurgitation?</summary><div class="a">Sitting forward with breath held in expiration.</div></details><details class="viva"><summary><span class="n">13</span>What does the P wave represent?</summary><div class="a">Atrial depolarisation.</div></details><details class="viva"><summary><span class="n">14</span>What does echocardiography show?</summary><div class="a">Chamber size, wall motion, valves, pericardial fluid and flow with Doppler.</div></details></div>
 </section>
 </main>
 
@@ -758,7 +706,6 @@
   <p class="copy">© <span data-current-year></span> accela · Bedside Clinic · T6 History and examination of the cardiovascular system</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Khafqan means:", "o": ["Chest pain", "Palpitations", "Syncope", "Breathlessness"], "a": 1, "w": "Awareness of the heartbeat."}, {"q": "Chest pain relieved by sitting forward suggests:", "o": ["Angina", "Pericarditis", "Pleurisy", "Oesophageal spasm"], "a": 1, "w": "Pericardial pain."}, {"q": "Breathlessness on lying flat is:", "o": ["Orthopnoea", "Platypnoea", "Trepopnoea", "Tachypnoea"], "a": 0, "w": "Orthopnoea."}, {"q": "The normal apex beat is in the:", "o": ["Left 4th space, anterior axillary line", "Left 5th space, at or medial to the midclavicular line", "Right 5th space", "Left 6th space, midaxillary line"], "a": 1, "w": "Normal position."}, {"q": "A palpable murmur is a:", "o": ["Heave", "Thrill", "Tap", "Tug"], "a": 1, "w": "Thrill."}, {"q": "A parasternal heave suggests:", "o": ["Left ventricular hypertrophy", "Right ventricular hypertrophy", "Pericardial effusion", "Emphysema"], "a": 1, "w": "RV load."}, {"q": "S1 is produced by closure of:", "o": ["Mitral and tricuspid valves", "Aortic and pulmonary valves", "Mitral and aortic valves", "Tricuspid and pulmonary valves"], "a": 0, "w": "Atrioventricular valves."}, {"q": "A pansystolic murmur at the apex radiating to the axilla is typical of:", "o": ["Aortic stenosis", "Mitral regurgitation", "Mitral stenosis", "Aortic regurgitation"], "a": 1, "w": "MR."}, {"q": "The aortic area is the:", "o": ["2nd right intercostal space at the sternal border", "2nd left intercostal space", "Lower left sternal edge", "Apex"], "a": 0, "w": "Aortic area."}, {"q": "A tapping apex beat is characteristic of:", "o": ["Aortic stenosis", "Mitral stenosis", "Hypertension", "Mitral regurgitation"], "a": 1, "w": "Palpable S1."}, {"q": "The normal PR interval is:", "o": ["0.04–0.10 s", "0.12–0.20 s", "0.24–0.36 s", "0.40–0.48 s"], "a": 1, "w": "PR interval."}, {"q": "QRS represents:", "o": ["Atrial activation", "Ventricular activation", "Ventricular recovery", "Atrial recovery"], "a": 1, "w": "Ventricular depolarisation."}, {"q": "Which investigation best shows valve motion and flow direction?", "o": ["ECG", "Chest X-ray", "Echocardiography with Doppler", "Troponin"], "a": 2, "w": "Structure and flow."}]</script>
 <script>
 (function () {
   "use strict";
@@ -819,78 +766,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

@@ -98,30 +98,3 @@ A splash is heard when the patient is shaken, ten minutes after a cup of tea.
 ::: mn Abdominal auscultation
 "Bowels, Bruits, Hums, Rubs, Splash".
 :::
-
-# Practice
-
-::: viva
-Q: What is Imteḥān bis-Sama'?
-A: Examination by auscultation.
-Q: Why auscultate before palpation on the abdomen?
-A: Palpation and percussion can alter bowel sounds.
-Q: Where are bowel sounds best heard?
-A: Just beside the umbilicus.
-Q: How long should you listen before calling bowel sounds absent?
-A: For about 2–3 minutes at several sites.
-Q: What are borborygmi?
-A: Loud, prolonged gurgling bowel sounds.
-Q: What do tinkling bowel sounds suggest?
-A: Mechanical intestinal obstruction.
-Q: What does absence of bowel sounds suggest?
-A: Paralytic ileus or peritonitis.
-Q: Where do you listen for a renal bruit?
-A: Above and lateral to the umbilicus, and in the flanks.
-Q: What is a venous hum?
-A: A continuous humming sound over collateral veins in portal hypertension.
-Q: What causes a friction rub over the spleen?
-A: Inflammation of the capsule, as in splenic infarction.
-Q: What is a succussion splash?
-A: A splashing sound on shaking the patient, suggesting gastric outlet obstruction if present hours after a meal.
-:::

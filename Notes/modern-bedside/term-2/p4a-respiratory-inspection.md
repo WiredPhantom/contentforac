@@ -103,30 +103,3 @@ A young man becomes suddenly breathless after chest trauma; the trachea looks ce
 ::: mn Signs of respiratory distress
 "RAFTS": Rate up, Accessory muscles, Flaring of nostrils, Tripod position, Sentences cut short.
 :::
-
-# Practice
-
-::: viva
-Q: In what position is the respiratory system examined?
-A: Seated at about 45° or upright, with the chest exposed.
-Q: How do you count the respiratory rate?
-A: For a full minute without telling the patient.
-Q: Name the accessory muscles of respiration.
-A: Sternomastoid, scalenes and trapezius.
-Q: What is a barrel chest?
-A: An increased anteroposterior diameter seen in hyperinflation.
-Q: What is pectus excavatum?
-A: A depressed sternum (funnel chest).
-Q: What is pursed-lip breathing?
-A: Expiration through narrowed lips that keeps airways open, seen in COPD.
-Q: What does intercostal recession indicate?
-A: Increased inspiratory effort, as in airway obstruction.
-Q: What is paradoxical chest movement?
-A: A segment that moves in on inspiration, as in flail chest.
-Q: What does lag of one side indicate?
-A: Reduced expansion on that side from pain, effusion, consolidation, collapse or fibrosis.
-Q: What do dilated veins over the chest with facial swelling suggest?
-A: Superior vena caval obstruction.
-Q: Is a central trachea reassuring in suspected tension pneumothorax?
-A: No; deviation is a late and insensitive sign.
-:::

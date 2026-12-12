@@ -110,30 +110,3 @@ Both active and passive shoulder range are limited.
 ::: mn Movement testing
 "Active, Passive, Resisted": "All People Resist."
 :::
-
-# Practice
-
-::: viva
-Q: What is active movement?
-A: Movement performed by the patient.
-Q: What is passive movement?
-A: Movement performed by the examiner with the patient relaxed.
-Q: What do resisted movements test?
-A: Muscle and tendon integrity and pain.
-Q: What does it mean if passive range is full but active is reduced?
-A: Weakness, tendon rupture, pain or nerve lesion.
-Q: What does loss of both active and passive range suggest?
-A: Joint or capsular restriction.
-Q: What instrument measures joint range?
-A: A goniometer.
-Q: What is an extension lag?
-A: Incomplete active extension with full passive extension.
-Q: What is a fixed flexion deformity?
-A: Inability to straighten the joint actively or passively.
-Q: What is a painful arc?
-A: Pain through part of a movement, as in shoulder impingement.
-Q: Why stabilise the proximal segment?
-A: To stop adjacent joints substituting for the tested movement.
-Q: Which movement is lost most in a frozen shoulder?
-A: External rotation.
-:::

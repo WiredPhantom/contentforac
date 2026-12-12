@@ -105,30 +105,3 @@ A demonstrator uses a card held horizontally and a ruler held vertically.
 ::: mn Venous, not arterial
 "Venous is Variable": varies with posture, breathing and abdominal pressure; not palpable; obliterable; double wave.
 :::
-
-# Practice
-
-::: viva
-Q: What is the JVP?
-A: The vertical height of the top of the internal jugular venous pulsation above the sternal angle.
-Q: What does the JVP reflect?
-A: Right atrial pressure.
-Q: Why use the right internal jugular vein?
-A: It is in a straight line with the right atrium and has no valves.
-Q: In what position is the JVP examined?
-A: Reclining at about 30–45° with the head supported.
-Q: What JVP is considered raised?
-A: More than about 3–4 cm above the sternal angle.
-Q: How do you distinguish the JVP from the carotid pulse?
-A: The JVP is double, non-palpable, obliterable and varies with posture, breathing and abdominal pressure.
-Q: What is hepatojugular reflux?
-A: A sustained rise in JVP on firm abdominal pressure, suggesting right heart failure.
-Q: What is Kussmaul sign?
-A: A rise of JVP on inspiration, seen in constrictive pericarditis.
-Q: Give causes of a raised JVP.
-A: Right heart failure, fluid overload, tricuspid disease, pulmonary hypertension, tamponade and constrictive pericarditis.
-Q: Why measure vertically?
-A: Pressure depends on vertical height; the sloping length overestimates it.
-Q: What do you record if the top cannot be seen?
-A: "Not visualised", with the positions tried.
-:::

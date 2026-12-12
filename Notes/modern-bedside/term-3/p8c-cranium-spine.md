@@ -111,30 +111,3 @@ A spinal examination shows little visible deformity in a patient with leg weakne
 ::: mn Meningeal signs
 "Neck, Knee, Kernig; Brudzinski Bends": neck stiffness, Kernig (knee extension pain), Brudzinski (neck flexion bends hips and knees).
 :::
-
-# Practice
-
-::: viva
-Q: What is Battle sign?
-A: Bruising behind the ear from a base of skull fracture.
-Q: What are raccoon eyes?
-A: Periorbital bruising from a base of skull fracture.
-Q: What does clear fluid from the nose after head injury suggest?
-A: CSF leak from a skull fracture.
-Q: What is a gibbus?
-A: A sharply localised angular spinal prominence.
-Q: Give causes of a gibbus.
-A: Spinal tuberculosis, fracture and tumour.
-Q: What is scoliosis?
-A: A sideways curvature of the spine.
-Q: What skin markers suggest spina bifida occulta?
-A: A hair tuft, dimple or lipoma over the low back.
-Q: Should you move the neck after trauma with neck pain?
-A: No; maintain precautions and get imaging.
-Q: What is Kernig sign?
-A: Pain and resistance on extending the knee with the hip flexed.
-Q: What is Brudzinski sign?
-A: Neck flexion causing flexion of the hips and knees.
-Q: Name danger signs after head injury.
-A: New confusion, vomiting, focal deficit and CSF leak.
-:::

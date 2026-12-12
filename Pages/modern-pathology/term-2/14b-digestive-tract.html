@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="14b" data-topic="14" data-term="2">
@@ -894,12 +848,6 @@
 <div class="mn"><span class="k">Stress ulcers</span><p class="hook">"Curling from the burning, Cushing from the cranium."</p></div>
 <div class="mn"><span class="k">Peptic ulcer complications</span><p class="hook">"HOPP": Haemorrhage, Obstruction, Perforation, Penetration.</p></div>
 <div class="mn"><span class="k">Crohn's features</span><p class="hook">"CHIMPS NEED FAT": Cobblestone, High temperature, Intestinal obstruction, Mouth-to-anus, Perianal disease, Skip lesions, Non-caseating granulomas, Fistulae, Abscess, Transmural.</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 16</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Prostaglandins protect the gastric mucosa by: A) Increasing mucus, bicarbonate and blood flow   B) Increasing acid   C) Reducing gastrin only   D) Killing H. pylori  — Answer A. NSAIDs block this.</li><li>Curling ulcer is associated with: A) Head injury   B) Severe burns   C) NSAIDs   D) H. pylori  — Answer B. Burns.</li><li>Cushing ulcer is associated with: A) Intracranial injury   B) Burns   C) Alcohol   D) Uraemia  — Answer A. Vagal stimulation.</li><li>An erosion differs from an ulcer by not crossing the: A) Serosa   B) Muscularis mucosae   C) Muscularis propria   D) Submucosa  — Answer B. Landmark.</li><li>The commonest cause of chronic gastritis is: A) H. pylori   B) Autoimmunity   C) Alcohol   D) Bile reflux  — Answer A. Antrum.</li><li>Autoimmune gastritis mainly affects the: A) Antrum   B) Body and fundus   C) Duodenum   D) Pylorus only  — Answer B. Parietal cells.</li><li>Pernicious anaemia results from loss of: A) Gastrin   B) Intrinsic factor   C) Pepsin   D) Mucus  — Answer B. B12 absorption.</li><li>H. pylori is associated with: A) Squamous carcinoma   B) MALT lymphoma   C) Leiomyoma   D) Carcinoid only  — Answer B. Lymphoid stimulation.</li><li>Commonest site of duodenal ulcer: A) First part of duodenum   B) Third part   C) Fourth part   D) Jejunum  — Answer A. Bulb.</li><li>Commonest complication of peptic ulcer: A) Haemorrhage   B) Perforation   C) Malignancy   D) Obstruction  — Answer A. Bleeding.</li><li>Typhoid ulcers in the ileum are: A) Along the long axis of the bowel   B) Transverse   C) Flask-shaped   D) Circumferential girdle  — Answer A. Over Peyer patches.</li><li>The best test in the first week of enteric fever: A) Widal   B) Blood culture   C) Stool culture   D) Urine culture  — Answer B. Organism in blood.</li><li>Flask-shaped ulcers are typical of: A) Shigella   B) Entamoeba histolytica   C) Typhoid   D) Tuberculosis  — Answer B. Amoebic.</li><li>Non-caseating granulomas and skip lesions suggest: A) Crohn's disease   B) Ulcerative colitis   C) Amoebiasis   D) Shigellosis  — Answer A. Transmural, segmental.</li><li>Ulcerative colitis typically begins in the: A) Caecum   B) Terminal ileum   C) Rectum   D) Transverse colon  — Answer C. Continuous spread.</li><li>Toxic megacolon is more typical of: A) Crohn's disease   B) Ulcerative colitis   C) Typhoid   D) Peptic ulcer  — Answer B. Severe colitis.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>How does the stomach protect itself from acid?</summary><div class="a">Mucus, bicarbonate, tight junctions, mucosal blood flow, restitution and prostaglandins.</div></details><details class="viva"><summary><span class="n">2</span>Causes of acute gastritis?</summary><div class="a">NSAIDs, alcohol, smoking, severe stress, uraemia, chemotherapy and infection.</div></details><details class="viva"><summary><span class="n">3</span>What are Curling and Cushing ulcers?</summary><div class="a">Stress ulcers after burns and after intracranial injury respectively.</div></details><details class="viva"><summary><span class="n">4</span>Erosion versus ulcer?</summary><div class="a">An erosion stays above the muscularis mucosae; an ulcer crosses it.</div></details><details class="viva"><summary><span class="n">5</span>Types of chronic gastritis?</summary><div class="a">H. pylori gastritis, autoimmune gastritis, and others such as chemical, lymphocytic and granulomatous.</div></details><details class="viva"><summary><span class="n">6</span>Complications of chronic gastritis?</summary><div class="a">Peptic ulcer, pernicious anaemia, gastric carcinoma, MALT lymphoma and neuroendocrine tumour.</div></details><details class="viva"><summary><span class="n">7</span>Why is gastrin high in autoimmune gastritis?</summary><div class="a">Loss of acid removes feedback inhibition of gastrin.</div></details><details class="viva"><summary><span class="n">8</span>Two main causes of peptic ulcer?</summary><div class="a">H. pylori infection and NSAIDs.</div></details><details class="viva"><summary><span class="n">9</span>Microscopic zones of a chronic peptic ulcer?</summary><div class="a">Necrotic debris, inflammatory exudate, granulation tissue and fibrous scar.</div></details><details class="viva"><summary><span class="n">10</span>Complications of peptic ulcer?</summary><div class="a">Haemorrhage, perforation, penetration and pyloric obstruction.</div></details><details class="viva"><summary><span class="n">11</span>Gastric versus duodenal ulcer pain?</summary><div class="a">Gastric pain soon after food; duodenal pain relieved by food and at night, with overlap.</div></details><details class="viva"><summary><span class="n">12</span>Organism of enteric fever?</summary><div class="a">Salmonella Typhi or Paratyphi.</div></details><details class="viva"><summary><span class="n">13</span>Characteristic intestinal lesion in typhoid?</summary><div class="a">Oval ulcers over Peyer patches along the long axis of the terminal ileum.</div></details><details class="viva"><summary><span class="n">14</span>Complications of typhoid?</summary><div class="a">Intestinal haemorrhage and perforation, toxaemia, cholecystitis and carrier state.</div></details><details class="viva"><summary><span class="n">15</span>Why is a single Widal titre unreliable?</summary><div class="a">It detects antibodies that may reflect past exposure or cross-reaction.</div></details><details class="viva"><summary><span class="n">16</span>Bacillary versus amoebic ulcer?</summary><div class="a">Bacillary are superficial with exudate; amoebic are flask-shaped and undermined.</div></details><details class="viva"><summary><span class="n">17</span>Extraintestinal complication of amoebiasis?</summary><div class="a">Amoebic liver abscess.</div></details><details class="viva"><summary><span class="n">18</span>Crohn's versus ulcerative colitis in one line?</summary><div class="a">Crohn's is transmural and segmental anywhere; UC is mucosal and continuous from the rectum.</div></details></div>
 </section>
 </main>
 
@@ -909,7 +857,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 14b Gastritis, ulcers and intestinal disease</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Prostaglandins protect the gastric mucosa by:", "o": ["Increasing mucus, bicarbonate and blood flow", "Increasing acid", "Reducing gastrin only", "Killing H. pylori"], "a": 0, "w": "NSAIDs block this."}, {"q": "Curling ulcer is associated with:", "o": ["Head injury", "Severe burns", "NSAIDs", "H. pylori"], "a": 1, "w": "Burns."}, {"q": "Cushing ulcer is associated with:", "o": ["Intracranial injury", "Burns", "Alcohol", "Uraemia"], "a": 0, "w": "Vagal stimulation."}, {"q": "An erosion differs from an ulcer by not crossing the:", "o": ["Serosa", "Muscularis mucosae", "Muscularis propria", "Submucosa"], "a": 1, "w": "Landmark."}, {"q": "The commonest cause of chronic gastritis is:", "o": ["H. pylori", "Autoimmunity", "Alcohol", "Bile reflux"], "a": 0, "w": "Antrum."}, {"q": "Autoimmune gastritis mainly affects the:", "o": ["Antrum", "Body and fundus", "Duodenum", "Pylorus only"], "a": 1, "w": "Parietal cells."}, {"q": "Pernicious anaemia results from loss of:", "o": ["Gastrin", "Intrinsic factor", "Pepsin", "Mucus"], "a": 1, "w": "B12 absorption."}, {"q": "H. pylori is associated with:", "o": ["Squamous carcinoma", "MALT lymphoma", "Leiomyoma", "Carcinoid only"], "a": 1, "w": "Lymphoid stimulation."}, {"q": "Commonest site of duodenal ulcer:", "o": ["First part of duodenum", "Third part", "Fourth part", "Jejunum"], "a": 0, "w": "Bulb."}, {"q": "Commonest complication of peptic ulcer:", "o": ["Haemorrhage", "Perforation", "Malignancy", "Obstruction"], "a": 0, "w": "Bleeding."}, {"q": "Typhoid ulcers in the ileum are:", "o": ["Along the long axis of the bowel", "Transverse", "Flask-shaped", "Circumferential girdle"], "a": 0, "w": "Over Peyer patches."}, {"q": "The best test in the first week of enteric fever:", "o": ["Widal", "Blood culture", "Stool culture", "Urine culture"], "a": 1, "w": "Organism in blood."}, {"q": "Flask-shaped ulcers are typical of:", "o": ["Shigella", "Entamoeba histolytica", "Typhoid", "Tuberculosis"], "a": 1, "w": "Amoebic."}, {"q": "Non-caseating granulomas and skip lesions suggest:", "o": ["Crohn's disease", "Ulcerative colitis", "Amoebiasis", "Shigellosis"], "a": 0, "w": "Transmural, segmental."}, {"q": "Ulcerative colitis typically begins in the:", "o": ["Caecum", "Terminal ileum", "Rectum", "Transverse colon"], "a": 2, "w": "Continuous spread."}, {"q": "Toxic megacolon is more typical of:", "o": ["Crohn's disease", "Ulcerative colitis", "Typhoid", "Peptic ulcer"], "a": 1, "w": "Severe colitis."}]</script>
 <script>
 (function () {
   "use strict";
@@ -970,78 +917,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

@@ -97,28 +97,3 @@ The lower abdomen is dull.
 ::: mn Bladder versus fluid
 "Bladder in the middle, fluid on the flanks."
 :::
-
-# Practice
-
-::: viva
-Q: How do you percuss for a distended bladder?
-A: From resonant bowel down the midline towards the pubis.
-Q: What is the shape of bladder dullness?
-A: Central suprapubic with a convex upper border.
-Q: Where does the empty bladder lie?
-A: Behind the pubic symphysis.
-Q: How does ascites differ on percussion?
-A: Flank dullness with central resonance that shifts on turning.
-Q: What happens to bladder dullness after catheterisation?
-A: It disappears.
-Q: What is overflow incontinence?
-A: Dribbling from a chronically over-distended bladder.
-Q: Give causes of urinary retention.
-A: Prostatic enlargement, stricture, drugs and neurological disease.
-Q: Can you measure bladder volume by percussion?
-A: No; ultrasound measures it.
-Q: Should you press firmly on painful retention?
-A: No.
-Q: What other masses cause suprapubic dullness?
-A: Pregnant uterus, fibroids and ovarian cysts.
-:::

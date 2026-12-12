@@ -114,30 +114,3 @@ A carpenter has a single splinter-like streak under one nail.
 ::: mn Causes of clubbing
 "CLUBBING": Cyanotic heart disease, Lung cancer and abscess, Ulcerative colitis/Crohn's, Bronchiectasis, Benign mesothelioma, Infective endocarditis, Neurogenic tumours (rare), Gastrointestinal (cirrhosis, coeliac).
 :::
-
-# Practice
-
-::: viva
-Q: What is clubbing?
-A: Bulbous enlargement of the fingertip with loss of the nail-fold angle.
-Q: What is the normal nail-fold angle?
-A: About 160 degrees.
-Q: What is the Schamroth sign?
-A: Loss of the diamond-shaped window when the backs of opposite index fingers are placed together.
-Q: What are the grades of clubbing?
-A: Fluctuation, loss of angle, drumstick fingertip and hypertrophic osteoarthropathy.
-Q: Give respiratory causes of clubbing.
-A: Lung cancer, bronchiectasis, lung abscess, empyema and lung fibrosis.
-Q: Does uncomplicated COPD cause clubbing?
-A: No; clubbing in COPD suggests another cause such as cancer.
-Q: Give cardiac causes of clubbing.
-A: Cyanotic congenital heart disease and infective endocarditis.
-Q: What is koilonychia?
-A: Spoon-shaped nails, seen in iron deficiency.
-Q: What is leukonychia?
-A: White nails, associated with low albumin.
-Q: What nail change is seen in psoriasis?
-A: Pitting and onycholysis.
-Q: What are splinter haemorrhages?
-A: Thin red-brown streaks under the nail from trauma or infective endocarditis.
-:::

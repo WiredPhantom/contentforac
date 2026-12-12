@@ -144,32 +144,3 @@ An obtunded patient has been given hot tea by a visitor.
 ::: mn BP technique
 "Rest, Right cuff, Raise arm, Read twice": 5 minutes' rest, cuff for arm size, arm at heart level, repeat readings.
 :::
-
-# Practice
-
-::: viva
-Q: What is the normal adult resting pulse rate?
-A: About 60–100 beats per minute.
-Q: When should the pulse be counted for a full minute?
-A: When it is irregular, very slow or very fast.
-Q: What is pulse deficit?
-A: The difference between apical and radial rates, as in atrial fibrillation.
-Q: What is the normal adult respiratory rate?
-A: About 12–20 breaths per minute.
-Q: Why count respiration without telling the patient?
-A: Awareness changes the breathing rate.
-Q: What marks systolic and diastolic pressure?
-A: Korotkoff phase I (first taps) and phase V (disappearance).
-Q: What is the auscultatory gap?
-A: A silent interval between phases I and II that can cause underestimation of systolic pressure.
-Q: What happens with a small cuff?
-A: It overestimates blood pressure.
-Q: What is postural hypotension?
-A: A fall of 20 mmHg systolic or 10 mmHg diastolic on standing.
-Q: What is normal oral temperature?
-A: About 36.5–37.5 °C.
-Q: How does axillary compare with oral temperature?
-A: It is about 0.5 °C lower.
-Q: When is oral temperature avoided?
-A: In unconscious, confused, breathless or uncooperative patients.
-:::

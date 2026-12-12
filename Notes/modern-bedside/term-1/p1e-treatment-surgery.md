@@ -102,28 +102,3 @@ A patient with vomiting and abdominal distension has a scar from an operation ye
 ::: mn Medicine details
 "DRIFT": Dose, Route, Indication, Frequency, Time of last dose.
 :::
-
-# Practice
-
-::: viva
-Q: What is Rūdād-e-Ilāj wa Jarāhat?
-A: The treatment and surgical history.
-Q: Which medicines should be asked about?
-A: Prescribed, over-the-counter, traditional, supplements, inhalers, drops and injections.
-Q: What details are recorded for each medicine?
-A: Name, strength, dose, route, frequency, indication, actual use and last dose.
-Q: Why ask about missed doses?
-A: Poor control may reflect non-use rather than treatment failure.
-Q: How do you record a drug allergy?
-A: The drug, the reaction, when it happened and how it was treated.
-Q: Difference between allergy and side effect?
-A: Allergy is an immune reaction such as hives or anaphylaxis; a side effect is an expected unwanted effect such as nausea.
-Q: Give an example of a drug causing the current symptom.
-A: Anti-inflammatory tablets causing gastric bleeding and black stool.
-Q: What is recorded about a past operation?
-A: Procedure, indication, date, findings, anaesthetic problems, complications and implants.
-Q: Why ask about blood transfusion?
-A: For reactions and the risk of transfusion-transmitted infection.
-Q: Should a student advise stopping a medicine?
-A: No; report concerns to the treating clinician.
-:::

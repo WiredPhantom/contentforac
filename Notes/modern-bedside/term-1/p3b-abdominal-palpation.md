@@ -145,32 +145,3 @@ An ultrasound report says "multiple gallstones" in a patient with vague dyspepsi
 ::: mn Describing a mass
 "SSS-CCMPT": Site, Size, Shape, Surface, Consistency, Contour (edge), Mobility, Pulsation, Tenderness.
 :::
-
-# Practice
-
-::: viva
-Q: What is Imteḥān bil-Lams?
-A: Examination by palpation.
-Q: Why start palpation away from the painful area?
-A: To gain the patient's trust and avoid guarding before the rest is examined.
-Q: Differentiate voluntary and involuntary guarding.
-A: Voluntary relaxes on expiration; involuntary guarding or rigidity persists with peritoneal irritation.
-Q: What is Murphy sign?
-A: Catching of inspiration due to pain on palpation under the right costal margin, in acute cholecystitis.
-Q: Where is McBurney point?
-A: One third of the way from the right anterior superior iliac spine to the umbilicus.
-Q: What is Rovsing sign?
-A: Pain in the right iliac fossa on pressing the left iliac fossa.
-Q: Where do you start palpating the liver?
-A: In the right iliac fossa, moving upward with each breath.
-Q: How do you differentiate the spleen from the left kidney?
-A: The spleen has a notch, you cannot get above it, it moves diagonally and is not ballotable.
-Q: What is ballottement?
-A: Pushing the kidney forward with the posterior hand and feeling it with the anterior hand.
-Q: When is a fluid thrill useful?
-A: In tense, large ascites.
-Q: How does a gallstone appear on ultrasound?
-A: A bright focus with an acoustic shadow that may move with position.
-Q: Does free fluid on ultrasound tell you its cause?
-A: No; it shows fluid, not whether it is ascites, blood or pus.
-:::

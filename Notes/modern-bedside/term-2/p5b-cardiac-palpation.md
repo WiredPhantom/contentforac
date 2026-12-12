@@ -108,30 +108,3 @@ The trachea seems to move down at the notch.
 ::: mn Pressure heaves, volume thrusts
 "Stenosis Squeezes (heave); Regurgitation Rolls out (thrust and displace)."
 :::
-
-# Practice
-
-::: viva
-Q: How do you locate the apex beat?
-A: Whole hand to find it, then fingertips to the lowest, outermost point, counting spaces from the sternal angle.
-Q: Where is the normal apex beat?
-A: Left 5th intercostal space at or medial to the midclavicular line.
-Q: Why should you state the patient's posture?
-A: The apex moves laterally in the left lateral position.
-Q: How do you feel for a parasternal heave?
-A: Heel of the hand on the left sternal edge with breath held in expiration.
-Q: What does a parasternal heave indicate?
-A: Right ventricular hypertrophy or a large left atrium.
-Q: What is a thrill?
-A: A palpable vibration from turbulent flow.
-Q: How do you time a thrill?
-A: With the carotid pulse.
-Q: What is a tapping apex?
-A: A palpable first heart sound in mitral stenosis.
-Q: What does a thrusting apex suggest?
-A: Volume overload such as mitral or aortic regurgitation.
-Q: Give causes of an impalpable apex.
-A: Obesity, emphysema, pericardial effusion and dextrocardia.
-Q: What is tracheal tug?
-A: Systolic downward movement of the trachea in aortic arch aneurysm.
-:::

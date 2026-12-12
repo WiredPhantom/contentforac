@@ -80,27 +80,34 @@ class AccelaReaders(unittest.TestCase):
         self.assertEqual(len(case_titles), len(legacy))
 
     def check_exam_practice(self, page):
-        """Tabbed exam pages: five panels, model answers, cases with hidden answers, MCQs and viva."""
-        import json
+        """Tabbed exam pages: four panels, model answers and cases with hidden answers. No MCQs or viva:
+        those live as flashcards in Jsons/ (see test_flashcards)."""
         tabs = [b['aria-controls'] for b in page.select('[role=tab]')]
-        self.assertEqual(tabs, ['panel-learn', 'panel-answer', 'panel-cases', 'panel-revise', 'panel-practice'])
+        self.assertEqual(tabs, ['panel-learn', 'panel-answer', 'panel-cases', 'panel-revise'])
         self.assertTrue(all(page.find(id=t) for t in tabs))
         self.assertTrue(page.select('#panel-answer .q-exam'))
         cases = page.select('#panel-cases article.case')
         self.assertGreaterEqual(len(cases), 3)
         for case in cases:
             self.assertTrue(case.select_one('details.reveal .ans').get_text(strip=True))
-        self.assertGreaterEqual(len(page.select('#vivalist details.viva .a')), 10)
-        mcq = json.loads(page.select_one('#mcq-data').string)
-        if page.main.get('data-track') == 'practical':   # bedside stations: viva only
-            self.assertEqual(mcq, [])
-            self.assertFalse(page.select('#quiz, #printlist'))
-            return
-        self.assertGreaterEqual(len(mcq), 10)
-        for q in mcq:
-            self.assertTrue(q['q'] and q['w'])
-            self.assertIn(q['a'], range(len(q['o'])))
-        self.assertEqual(len(page.select('#printlist li')), len(mcq))
+        self.assertFalse(page.select('#panel-practice, #quiz, #printlist, #vivalist, #mcq-data, details.viva'))
+
+    def test_flashcards(self):
+        """Every exam page has its flashcards: Jsons/<subject>/[term-N/]<page>.json, a list of question/answer."""
+        import json
+        for path, page in self.pages.items():
+            if page.main.get('data-format') != 'exam':
+                continue
+            rel = path.relative_to(ROOT / 'Pages').with_suffix('.json')
+            with self.subTest(flashcards=str(rel)):
+                cards = json.loads((ROOT / 'Jsons' / rel).read_text(encoding='utf-8'))
+                self.assertIsInstance(cards, list)
+                self.assertGreaterEqual(len(cards), 20)
+                for card in cards:
+                    self.assertEqual(set(card), {'question', 'answer'})
+                    self.assertTrue(card['question'].strip() and card['answer'].strip())
+                questions = [c['question'] for c in cards]
+                self.assertEqual(len(questions), len(set(questions)), 'duplicate question')
 
     def test_microbiology_priorities_and_profiles(self):
         first = self.pages[MICRO / '5a-classification.html']

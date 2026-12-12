@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="34j" data-topic="34" data-term="3">
@@ -692,12 +646,6 @@
 <div class="mn"><span class="k">Worm groups</span><p class="hook">"Round → Albendazole; Flat (tape, fluke) → Praziquantel; Thread in tissue (Strongyloides, Onchocerca) → Ivermectin; Filaria → DEC."</p></div>
 <div class="mn"><span class="k">Pyrantel vs piperazine</span><p class="hook">"Pyrantel Pinches (spastic); Piperazine Paralyses limp (flaccid): never together."</p></div>
 <div class="mn"><span class="k">Neurocysticercosis</span><p class="hook">"Albendazole + Steroid + Anti-seizure."</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Albendazole acts by: A) Inhibiting microtubule polymerisation (binding β-tubulin)   B) Opening chloride channels   C) Increasing calcium permeability   D) Depolarising neuromuscular block  — Answer A. Worm starves.</li><li>Drug of choice for neurocysticercosis: A) Niclosamide   B) Albendazole   C) Pyrantel   D) DEC  — Answer B. With steroids and antiepileptics.</li><li>Drug of choice for strongyloidiasis: A) Pyrantel   B) Praziquantel   C) Ivermectin   D) Niclosamide  — Answer C. Systemic action.</li><li>Pyrantel pamoate causes: A) Spastic paralysis of worms   B) Flaccid paralysis   C) Starvation of worms   D) Tegument damage  — Answer A. Nicotinic agonist.</li><li>Drug of choice for lymphatic filariasis mass treatment in India: A) Ivermectin alone   B) DEC with albendazole   C) Praziquantel   D) Pyrantel  — Answer B. Annual MDA.</li><li>Praziquantel is not effective against: A) Taenia solium   B) Schistosoma   C) Fasciola hepatica   D) Hymenolepis nana  — Answer C. Use triclabendazole.</li><li>Mazzotti reaction is associated with: A) Albendazole in ascariasis   B) DEC or ivermectin in filariasis/onchocerciasis   C) Pyrantel   D) Niclosamide  — Answer B. Dying microfilariae.</li><li>Antagonism occurs between: A) Albendazole and praziquantel   B) Pyrantel and piperazine   C) Ivermectin and DEC   D) Mebendazole and albendazole  — Answer B. Spastic vs flaccid paralysis.</li><li>Ivermectin acts on: A) β-tubulin   B) Glutamate-gated chloride channels   C) Nicotinic receptors   D) Calcium channels  — Answer B. Paralysis of worms.</li><li>Corticosteroids are given with albendazole in neurocysticercosis to: A) Kill cysts faster   B) Reduce inflammation from dying cysts   C) Improve absorption only   D) Prevent anaemia  — Answer B. Also raise albendazole levels.</li><li>Single-dose albendazole for intestinal worms in adults: A) 100 mg   B) 400 mg   C) 800 mg   D) 1 g  — Answer B. National Deworming Day dose.</li><li>Ivermectin is also used for: A) Scabies and head lice   B) Malaria   C) Amoebiasis   D) Giardiasis  — Answer A. Ectoparasites.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Why is "roundworm medicine" not enough to treat every nematode?</summary><div class="a">Gut adults, tissue larvae and microfilariae differ in site and susceptibility.</div></details><details class="viva"><summary><span class="n">2</span>How can poor absorption be an advantage and a disadvantage?</summary><div class="a">It keeps the drug in the gut for luminal worms but prevents tissue levels for invasive parasites.</div></details><details class="viva"><summary><span class="n">3</span>Mechanism of albendazole?</summary><div class="a">Binds β-tubulin, blocks microtubules and glucose uptake, causing worm death.</div></details><details class="viva"><summary><span class="n">4</span>Why are steroids used in neurocysticercosis?</summary><div class="a">Dying cysts cause inflammation and brain oedema; steroids reduce it.</div></details><details class="viva"><summary><span class="n">5</span>Drug of choice for tapeworm infection?</summary><div class="a">Praziquantel (niclosamide alternative).</div></details><details class="viva"><summary><span class="n">6</span>Why should pyrantel and piperazine not be combined?</summary><div class="a">Pyrantel causes spastic and piperazine flaccid paralysis; they antagonise.</div></details><details class="viva"><summary><span class="n">7</span>Uses of ivermectin?</summary><div class="a">Strongyloidiasis, onchocerciasis, lymphatic filariasis, scabies, head lice.</div></details><details class="viva"><summary><span class="n">8</span>Why is niclosamide risky in Taenia solium infection?</summary><div class="a">Disintegrating segments release eggs, risking cysticercosis.</div></details><details class="viva"><summary><span class="n">9</span>What is National Deworming Day?</summary><div class="a">Biannual single-dose albendazole for children 1–19 years in India.</div></details><details class="viva"><summary><span class="n">10</span>Treatment of pinworm?</summary><div class="a">Albendazole single dose repeated after 2 weeks, treating the whole family with hygiene measures.</div></details><details class="viva"><summary><span class="n">11</span>Mechanism of DEC?</summary><div class="a">Sensitises microfilariae to host immune clearance and partly kills adults.</div></details><details class="viva"><summary><span class="n">12</span>Why avoid albendazole in early pregnancy?</summary><div class="a">It is teratogenic in animals.</div></details></div>
 </section>
 </main>
 
@@ -707,7 +655,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 34J Anthelmintics: drugs for parasitic worms</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Albendazole acts by:", "o": ["Inhibiting microtubule polymerisation (binding β-tubulin)", "Opening chloride channels", "Increasing calcium permeability", "Depolarising neuromuscular block"], "a": 0, "w": "Worm starves."}, {"q": "Drug of choice for neurocysticercosis:", "o": ["Niclosamide", "Albendazole", "Pyrantel", "DEC"], "a": 1, "w": "With steroids and antiepileptics."}, {"q": "Drug of choice for strongyloidiasis:", "o": ["Pyrantel", "Praziquantel", "Ivermectin", "Niclosamide"], "a": 2, "w": "Systemic action."}, {"q": "Pyrantel pamoate causes:", "o": ["Spastic paralysis of worms", "Flaccid paralysis", "Starvation of worms", "Tegument damage"], "a": 0, "w": "Nicotinic agonist."}, {"q": "Drug of choice for lymphatic filariasis mass treatment in India:", "o": ["Ivermectin alone", "DEC with albendazole", "Praziquantel", "Pyrantel"], "a": 1, "w": "Annual MDA."}, {"q": "Praziquantel is not effective against:", "o": ["Taenia solium", "Schistosoma", "Fasciola hepatica", "Hymenolepis nana"], "a": 2, "w": "Use triclabendazole."}, {"q": "Mazzotti reaction is associated with:", "o": ["Albendazole in ascariasis", "DEC or ivermectin in filariasis/onchocerciasis", "Pyrantel", "Niclosamide"], "a": 1, "w": "Dying microfilariae."}, {"q": "Antagonism occurs between:", "o": ["Albendazole and praziquantel", "Pyrantel and piperazine", "Ivermectin and DEC", "Mebendazole and albendazole"], "a": 1, "w": "Spastic vs flaccid paralysis."}, {"q": "Ivermectin acts on:", "o": ["β-tubulin", "Glutamate-gated chloride channels", "Nicotinic receptors", "Calcium channels"], "a": 1, "w": "Paralysis of worms."}, {"q": "Corticosteroids are given with albendazole in neurocysticercosis to:", "o": ["Kill cysts faster", "Reduce inflammation from dying cysts", "Improve absorption only", "Prevent anaemia"], "a": 1, "w": "Also raise albendazole levels."}, {"q": "Single-dose albendazole for intestinal worms in adults:", "o": ["100 mg", "400 mg", "800 mg", "1 g"], "a": 1, "w": "National Deworming Day dose."}, {"q": "Ivermectin is also used for:", "o": ["Scabies and head lice", "Malaria", "Amoebiasis", "Giardiasis"], "a": 0, "w": "Ectoparasites."}]</script>
 <script>
 (function () {
   "use strict";
@@ -768,78 +715,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>
