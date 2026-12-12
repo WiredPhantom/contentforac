@@ -39,6 +39,7 @@
   h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
   .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
   .lede span { white-space:nowrap; font-weight:600; }
+  .lede span:last-child { white-space:normal; }
   .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
 
   /* tabs */
@@ -336,6 +337,26 @@
   td, th { overflow-wrap:anywhere; hyphens:auto; }
   caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
   .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
+  .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+  @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  .form { display:flex; flex-direction:column; align-items:center; text-align:center; padding:12px 4px 10px; background:var(--paper); }
+  .drawing { width:5.8rem; max-width:100%; height:3.4rem; margin-bottom:4px; color:var(--accent); fill:var(--accent-wash); stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .drawing .detail { fill:none; stroke-width:1.4; }
+  .form b { font-size:.92rem; }
+  .form small { color:var(--muted); font-size:.78rem; }
+  figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
+  .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
+  .micro-map { font-size:.88rem; color:var(--ink2); }
+  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
+  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
+  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
+  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
+  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
+  .micro-map .objective-list a { color:var(--ink); }
+  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
+  .micro-map p { margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -752,7 +773,8 @@
     if (!el) { show(tabId(tabs[0])); return; }
     var p = el.closest && el.closest(".panel");
     show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
-    if (el.tagName === "DETAILS") el.open = true;
+    var d = el.tagName === "DETAILS" ? el : (el.closest && el.closest("details"));
+    if (d) d.open = true;
     setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
   }
   tabs.forEach(function (b, i) {
