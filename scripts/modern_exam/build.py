@@ -47,6 +47,8 @@ SUBJECTS = {
     'modern-pharmacology': {'name': 'Modern Pharmacology', 'paper': 'Paper I'},
     # meta: rebuilt per page because the old pages counted chapters per term
     'modern-pathology': {'name': 'Modern Pathology', 'paper': 'Paper II', 'meta': 'UNIUG-MA · II BUMS · Paper II'},
+    # theory (T) lessons and practical (P) stations; practical pages have viva but no MCQs
+    'modern-bedside': {'name': 'Bedside Clinic', 'paper': 'Paper I'},
 }
 SKIP_IDS = {'notes', 'worked-case', 'recall', 'case-title', 'h-recall'}
 TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise'), ('practice', 'Practice')]
@@ -64,6 +66,8 @@ class BuildError(Exception):
 def legacy_info(path):
     s = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
     main = s.main
+    if main.get('data-track'):
+        return bedside_info(path, s)
     weight = main.select_one('[data-shared-marks]')
     objectives = []
     rowed = main.select('section[data-row][id]')
@@ -118,6 +122,44 @@ def legacy_info(path):
         'objectives': objectives,
         'units': units,
         'figures': figures,
+    }
+
+
+def figures_of(main):
+    figures, n = {}, 0
+    for f in main.select('figure'):
+        if not f.get('id'):
+            n += 1
+            f['id'] = f'figure-{n}'
+        figures[f['id']] = str(f)
+    return figures
+
+
+def bedside_info(path, s):
+    """Bedside clinic: one unit per learning point; a unit may carry several syllabus rows
+    (data-rows) under one rank badge, or none (a listed skill without its own priority)."""
+    main = s.main
+    objectives = []
+    for sec in main.select('section.unit[id]'):
+        rows = sec.get('data-rows', '').split()
+        ab = sec.select_one('.flag abbr.rank')
+        ranks = [{'row': ' '.join(rows), 'rank': ab.get_text(strip=True)}] if ab else []
+        objectives.append({'row': ' '.join(rows), 'rank': ranks[0]['rank'] if ranks else None, 'ranks': ranks,
+                           'href': '#' + sec['id'], 'text': sec.h2.get_text(' ', strip=True)})
+    wp = main.select_one('header.intro .weight')
+    w = {'kind': 'bedside', 'group': wp['data-mark-group'], 'marks': wp['data-marks'],
+         'strong': wp.strong.get_text(' ', strip=True), 'span': wp.span.get_text(' ', strip=True)}
+    units = [u['id'] for u in main.select('section.unit[id]')]
+    units += [h['id'] for h in main.select('section.unit h3[id], section.unit h4[id]')
+              if not h['id'].startswith('h-') and h['id'] not in SKIP_IDS and h['id'] not in units]
+    eyebrow = main.select_one('.eyebrow').get_text(' ', strip=True)
+    return {
+        'chapter': main['data-chapter'], 'topic': main['data-chapter'], 'term': main['data-term'],
+        'track': main['data-track'],
+        'title': s.h1.get_text(' ', strip=True),
+        'display': eyebrow.split('/')[-1].strip(),
+        'meta': main.select_one('.meta').get_text(' ', strip=True),
+        'weight': w, 'objectives': objectives, 'units': units, 'figures': figures_of(main),
     }
 
 
@@ -406,12 +448,40 @@ def lede(info):
     bits = [f'<span><em>Topic</em>{html.escape(info["display"])}</span>']
     if pri:
         bits.append(f'<span><em>Priority</em>{RANK_NAME[pri]}</span>')
+    if info['weight']['kind'] == 'bedside':
+        w = info['weight']
+        if info['track'] == 'practical':
+            bits.append('<span><em>Asked as</em>Practical + viva</span>')
+            extra = f' · {html.escape(w["group"])}' if w['marks'] else ''
+        else:
+            bits.append(f'<span><em>Asked as</em>{html.escape(fmt)}</span>')
+            extra = f' · Topics {html.escape(w["group"])}'
+        bits.append(f'<span><em>Marks</em>{html.escape(w["strong"])}{extra}</span>')
+        return ''.join(bits)
     bits.append(f'<span><em>Asked as</em>{html.escape(fmt)}</span>')
     if info['weight']['kind'] == 'shared':
         bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} shared · Topics {html.escape(info["weight"]["group"])}</span>')
     else:
         bits.append(f'<span><em>Marks</em>{info["weight"]["marks"]} for Topic {html.escape(info["weight"]["group"])}</span>')
     return ''.join(bits)
+
+
+def rank_badge(r):
+    return f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
+
+
+NO_RANK = '<span class="rank none" title="No separate priority">—</span>'
+
+
+def bedside_syllabus(info, map_href):
+    w = info['weight']
+    items = ''.join(
+        '<li>' + (''.join(rank_badge(r) for r in o['ranks']) or NO_RANK)
+        + f'<a href="{o["href"]}">{html.escape(o["text"])}</a></li>' for o in info['objectives'])
+    return (f'<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul>{items}</ul>'
+            f'<p class="marks-line weight" data-mark-group="{html.escape(w["group"])}" data-marks="{w["marks"]}">'
+            f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
+            f'<p class="meta">{html.escape(info["meta"])} · <a class="map-link" href="{map_href}">Study map &amp; marks →</a></p></div>')
 
 
 def syllabus_box(info):
@@ -451,13 +521,16 @@ def practice_extras(ctx):
     printlist = ''.join(
         '<li>' + html.escape(q['q']) + ' ' + '   '.join(f'{chr(65 + k)}) {html.escape(o)}' for k, o in enumerate(q['o']))
         + f'  — Answer {chr(65 + q["a"])}. {html.escape(q["w"])}</li>' for q in ctx.mcq)
-    quiz = (f'<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of {len(ctx.mcq)}</span>'
+    if not ctx.mcq:
+        quiz = ''
+    else:
+        quiz = (f'<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of {len(ctx.mcq)}</span>'
             '<span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div>'
             '<div class="qnav" id="qnav"><button class="btn" type="button" id="qprev">Back</button>'
             '<button class="btn pri" type="button" id="qnext">Skip</button></div>'
             '<div class="result" id="qresult" hidden></div><div class="review" id="qreview" hidden></div></div>'
             f'<ol class="printlist" id="printlist">{printlist}</ol>')
-    vivablock = ('<hr><div class="vhead"><h2 style="margin:0">Viva</h2>'
+    vivablock = (('<hr>' if ctx.mcq else '') + '<div class="vhead"><h2 style="margin:0">Viva</h2>'
                  '<button class="btn link" type="button" id="vivaToggle">Show all answers</button></div>'
                  '<p class="small">Say the answer aloud before you open it.</p>'
                  f'<div id="vivalist">{viva}</div>')
@@ -471,18 +544,25 @@ def build_page(subject, info, src_text, chapters, idx):
     ctx = Ctx(info)
     tabs = split_tabs(src_text)
     panels = []
-    for n, (tid, tname) in enumerate(TABS):
+    practical = info.get('track') == 'practical'
+    tab_names = dict(TABS, answer='Station') if practical else dict(TABS)
+    next_label = dict(NEXT_LABEL, answer='Station guide', practice='Practice: viva') if practical else NEXT_LABEL
+    me = chapters[idx]
+    first = chapters[0]
+    map_href = '#term-map' if me is first else rel(me['out'], first['out']) + '#term-map'
+    for n, (tid, _) in enumerate(TABS):
         body = render_tab(tabs[tid], ctx)
         if tid == 'practice':
             quiz, vivablock = practice_extras(ctx)
             body = quiz + '\n' + body + '\n' + vivablock
         body = polish(body, tid)
         if tid == 'learn':
-            body = syllabus_box(info) + '\n' + jumps(info) + '\n' + body
+            box = bedside_syllabus(info, map_href) if info['weight']['kind'] == 'bedside' else syllabus_box(info)
+            body = box + '\n' + jumps(info) + '\n' + body
         if n + 1 < len(TABS):
             nxt = TABS[n + 1][0]
             body += (f'\n<div class="next"><button type="button" data-go="{nxt}"><small>Next</small>'
-                     f'{NEXT_LABEL[nxt]} →</button></div>')
+                     f'{next_label[nxt]} →</button></div>')
         hidden = '' if n == 0 else ' hidden'
         panels.append(f'<section class="panel" id="panel-{tid}" role="tabpanel" aria-labelledby="t-{tid}"{hidden}>\n{body}\n</section>')
     # checks
@@ -496,15 +576,16 @@ def build_page(subject, info, src_text, chapters, idx):
         raise BuildError('figures from the earlier page not placed: ' + ', '.join(f'[[fig:{f}]]' for f in unused))
     if dup:
         raise BuildError('figures placed twice: ' + ', '.join(dup))
-    if len(ctx.mcq) < MIN['mcq'] or len(ctx.viva) < MIN['viva'] or ctx.cases < MIN['case']:
+    if practical and ctx.mcq:
+        raise BuildError('practical stations have viva questions only; remove the ::: mcq block')
+    if len(ctx.mcq) < (0 if practical else MIN['mcq']) or len(ctx.viva) < MIN['viva'] or ctx.cases < MIN['case']:
         raise BuildError(f'needs at least {MIN["mcq"]} MCQs, {MIN["viva"]} viva and {MIN["case"]} cases '
                          f'(has {len(ctx.mcq)}, {len(ctx.viva)}, {ctx.cases})')
 
     tabs_html = '\n'.join(
         f'  <button role="tab" id="t-{tid}" aria-controls="panel-{tid}" aria-selected="{"true" if n == 0 else "false"}"'
-        f'{"" if n == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{tname}</button>'
-        for n, (tid, tname) in enumerate(TABS))
-    me = chapters[idx]
+        f'{"" if n == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{tab_names[tid]}</button>'
+        for n, (tid, _) in enumerate(TABS))
     pager = []
     if idx > 0:
         p = chapters[idx - 1]
@@ -515,14 +596,17 @@ def build_page(subject, info, src_text, chapters, idx):
     pager_html = '<nav class="pager" aria-label="Previous and next chapters">' + ''.join(pager) + '</nav>'
     terms = {}
     for c in chapters:
-        terms.setdefault(c['term'], []).append(c)
+        terms.setdefault((c['term'], c.get('track')), []).append(c)
     groups = []
-    for term, cs in terms.items():
+    for (term, track), cs in terms.items():
         lis = ''.join(
             f'<li><a class="chapter-entry" href="{rel(me["out"], c["out"])}"{" aria-current=" + chr(34) + "page" + chr(34) if c is me else ""}>'
             f'<span class="c">{html.escape(c["display"])}</span>{html.escape(c["title"])}</a></li>' for c in cs)
-        groups.append(f'<div class="term"><h4>{TERM_NAME[term]}</h4><ol>{lis}</ol></div>')
+        name = TERM_NAME[term] + (f' · {track.capitalize()}' if track else '')
+        groups.append(f'<div class="term"><h4>{name}</h4><ol>{lis}</ol></div>')
     topics = (f'<details class="topics" id="term-map"><summary>All {len(chapters)} topics</summary>' + ''.join(groups) + '</details>')
+    if info['weight']['kind'] == 'bedside' and me is first:
+        topics = study_map(me, terms, len(chapters))
 
     conf = SUBJECTS[subject]
     title = info['title']
@@ -533,6 +617,7 @@ def build_page(subject, info, src_text, chapters, idx):
         '@@TITLE@@': html.escape(title), '@@CODE@@': html.escape(info['display']), '@@SUBJECT@@': conf['name'],
         '@@PAPER@@': conf['paper'], '@@TERMNAME@@': TERM_NAME[info['term']], '@@H1@@': h1, '@@LEDE@@': lede(info),
         '@@TABS@@': tabs_html, '@@CHAPTER@@': info['chapter'], '@@TOPIC@@': info['topic'], '@@TERM@@': info['term'],
+        '@@MAINATTR@@': f' data-track="{info["track"]}"' if info.get('track') else '',
         '@@PANELS@@': '\n\n'.join(panels), '@@PAGER@@': pager_html, '@@TOPICS@@': topics,
         '@@MCQ@@': mcq_json,
     }
@@ -541,6 +626,36 @@ def build_page(subject, info, src_text, chapters, idx):
     if '@@' in page:
         raise BuildError('unfilled placeholder: ' + re.search(r'@@\w+@@', page).group(0))
     return page
+
+
+STUDY_MAP_INTRO = (
+    '<p><strong>II BUMS · UNIUG-SUI.</strong> Sareeriyat wa Usoole Ilaj (Bed Side Clinic and Principles of Management) '
+    'has one written Paper I. This map covers its modern bedside material, not a separate modern paper. Read a '
+    '<strong>T</strong> lesson for the reasoning, then use its <strong>P</strong> pages to practise the examination. '
+    'The practical numbering restarts at 1: T2 is the history lesson and P1A–H are its activities.</p>'
+    '<p><strong>MK</strong> = Must know; <strong>DK</strong> = Desirable to know; <strong>NK</strong> = Nice to know. '
+    'Read the badge beside the specific learning point. For example, the role of an ECG is DK in theory, but '
+    'interpreting a tracing is MK in practice. A dash means no separate priority, not “optional”.</p>')
+
+
+def study_map(me, terms, total):
+    """Bedside: the first page carries the whole map of chapters, learning points, ranks and marks."""
+    groups = []
+    for (term, track), cs in terms.items():
+        chs = []
+        for c in cs:
+            base = '' if c is me else rel(me['out'], c['out'])
+            lis = ''.join('<li>' + (''.join(rank_badge(r) for r in o['ranks']) or NO_RANK)
+                          + f'<a href="{base}{o["href"]}">{html.escape(o["text"])}</a></li>' for o in c['objectives'])
+            w = c['weight']
+            chs.append(f'<div class="map-ch"><a class="chapter-entry" href="{rel(me["out"], c["out"])}"'
+                       f'{" aria-current=" + chr(34) + "page" + chr(34) if c is me else ""}>'
+                       f'<span class="c">{html.escape(c["display"])}</span>{html.escape(c["title"])}</a>'
+                       f'<p class="map-weights">{html.escape(w["strong"])} · {html.escape(w["span"])}</p><ul>{lis}</ul></div>')
+        groups.append(f'<div class="map-group"><h4>{TERM_NAME[term]} · {"Written theory" if track == "theory" else "Practical"}'
+                      f' <span class="count">· {len(cs)} chapters</span></h4>{"".join(chs)}</div>')
+    return (f'<details class="topics study-map" id="term-map"><summary>Study map &amp; exam weights · {total} chapters</summary>'
+            f'<div class="map-intro">{STUDY_MAP_INTRO}</div>' + ''.join(groups) + '</details>')
 
 
 def rel(a, b):
@@ -559,7 +674,8 @@ def chapters_of(subject):
         out = ROOT / 'Pages' / subject / p.parent.name / p.name
         src = ROOT / 'Notes' / subject / p.parent.name / (p.stem + '.md')
         chapters.append({**info, 'legacy': p, 'out': out, 'src': src})
-    key = lambda c: (int(c['term']), int(re.match(r'\d+', c['chapter']).group(0)), c['chapter'])
+    # pathology/pharmacology: 9a, 26b; bedside: theory t1-t11 before the practical stations p1a-p9d of each term
+    key = lambda c: (int(c['term']), c['chapter'][0] == 'p', int(re.search(r'\d+', c['chapter']).group(0)), c['chapter'])
     chapters.sort(key=key)
     return chapters
 

@@ -7,7 +7,9 @@ against the file's own folder and reports the ones whose target file does not
 exist. External links (http:, https:, mailto:, data:, ...) and pure #anchors
 are skipped. Archive/ (old copies kept for reference) and generator templates
 (scripts/**/*_template.html, whose links are relative to the page they produce)
-are not checked. A link to a folder counts as fine when the folder exists
+are not checked. Exam-page sources in Notes/modern-*/ are resolved against the
+page they build in Pages/modern-*/ (same relative path), because that is where
+their links end up. A link to a folder counts as fine when the folder exists
 (python3 -m http.server shows a listing).
 
 Usage:  python3 scripts/check_links.py            # list broken links, exit 1 if any
@@ -60,7 +62,15 @@ def local_target(src, ref):
         return None
     if p.startswith("/"):
         return ROOT / p.lstrip("/")
-    return (src.parent / p).resolve()
+    return (built_page(src).parent / p).resolve()
+
+
+def built_page(src):
+    """Notes/modern-x/.../page.md builds Pages/modern-x/.../page.html."""
+    rel = src.relative_to(ROOT).parts
+    if src.suffix.lower() == ".md" and len(rel) > 2 and rel[0] == "Notes" and rel[1].startswith("modern-"):
+        return ROOT.joinpath("Pages", *rel[1:]).with_suffix(".html")
+    return src
 
 
 def main(argv):

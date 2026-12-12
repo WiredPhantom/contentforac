@@ -1,482 +1,933 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="History and examination of the respiratory system — modern bedside clinic, II BUMS UNIUG-SUI, Theory, Term II. Includes a worked case and explained answers.">
-  <title>T5 · History and examination of the respiratory system | accela</title>
-  <script>
-    // Apply a saved reading preference before the first paint, including when opened offline.
-    try {
-      const saved = localStorage.getItem('ma-notes-theme');
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    } catch (_) { /* Local file viewers may disable storage. */ }
-  </script>
-  <style>
-    :root { color-scheme: light; --paper:#fff; --side:#f8f9f8; --ink:#242725; --muted:#58635d; --line:#dce1de; --accent:#356750; --tint:#edf4ef; --bar:3.65rem; --anchor:calc(var(--bar) + 1.3rem); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%; }
-    @media screen and (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    @media screen { :root[data-theme="dark"] { color-scheme:dark; --paper:#212121; --side:#191b1a; --ink:#ecedec; --muted:#b4beb8; --line:#3f4842; --accent:#a3d3b9; --tint:#2b3830; } }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); line-height:1.66; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:hover { text-decoration-thickness:2px; }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    [id] { scroll-margin-top:var(--anchor); }
-    [hidden] { display:none !important; }
-    .skip { position:fixed; top:-6rem; left:1rem; z-index:12; background:var(--paper); padding:.5rem 1rem; }
-    .skip:focus { top:.5rem; }
-    button, summary { font:inherit; color:inherit; cursor:pointer; }
-    summary { list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary > .arr { margin-left:auto; font:1rem/1 system-ui,sans-serif; color:var(--muted); }
-    summary > .arr::after { content:'+'; }
-    details[open] > summary > .arr::after { content:'−'; }
-    .symbols { position:absolute; width:0; height:0; overflow:hidden; }
-    .icon { width:1.12rem; height:1.12rem; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-    .bar { height:var(--bar); position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 clamp(1rem,2vw,2rem); background:var(--paper); border-bottom:1px solid var(--line); }
-    .brand-line,.brand,.tools,.tool { display:flex; align-items:center; }
-    .brand-line { gap:1rem; }
-    .brand { gap:.6rem; text-decoration:none; font-weight:650; color:var(--ink); letter-spacing:-.025em; }
-    .brand-mark { width:1.95rem; height:1.95rem; display:grid; place-items:center; border-radius:.6rem; color:white; background:#355e4b; }
-    .course { border-left:1px solid var(--line); padding-left:1rem; color:var(--muted); font-size:.87rem; }
-    .tools { gap:.35rem; }
-    .tool { justify-content:center; min-width:2.35rem; min-height:2.35rem; padding:.45rem; gap:.4rem; background:none; border:1px solid transparent; border-radius:.5rem; }
-    .tool:hover { background:var(--side); border-color:var(--line); }
-    .print { border-color:var(--line); padding-inline:.8rem; font-size:.86rem; font-weight:550; }
-    .shell { display:grid; grid-template-columns:clamp(15rem,21vw,18rem) minmax(0,1fr); align-items:start; }
-    .rail { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar)); overflow:auto; padding:1.75rem .9rem; border-right:1px solid var(--line); background:var(--side); }
-    .outline > summary,.group > summary,.local > summary,.term-map > summary,.quiz > summary { display:flex; align-items:center; gap:.6rem; line-height:1.5; padding:.58rem .65rem; font-weight:620; }
-    .outline > summary { font-size:.96rem; }
-    .nav-label,.eyebrow,.flag,.qtype,.sequence figcaption,.weight strong { font:650 .72rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.055em; text-transform:uppercase; }
-    .nav-label { margin:1.2rem .65rem .55rem; color:var(--muted); }
-    .group { margin:.1rem 0; }
-    .group > summary { font-size:.86rem; color:var(--ink); }
-    .group summary:hover,.rail nav a:hover { background:var(--paper); border-radius:.4rem; }
-    .group-no,.key { min-width:1.75rem; flex:none; font:500 .73rem/1.6 ui-monospace,Consolas,monospace; color:var(--muted); }
-    .rail nav a { display:flex; align-items:baseline; gap:.4rem; padding:.43rem .6rem .43rem 1.12rem; line-height:1.4; color:var(--muted); font-size:.87rem; text-decoration:none; }
-    .rail nav a[aria-current="page"] { color:var(--accent); background:var(--tint); font-weight:650; border-radius:.4rem; }
-    .rail .map-link { margin:.8rem 0 0; padding:.8rem .65rem; border-top:1px solid var(--line); color:var(--accent); }
-    main { width:100%; max-width:52rem; min-width:0; margin:0 auto; padding:clamp(2.15rem,3.8vw,3.8rem) clamp(1.2rem,3vw,2.8rem) 4rem; font-size:1.045rem; overflow-wrap:break-word; }
-    h1,h2,h3 { line-height:1.25; text-wrap:pretty; }
-    h1 { font-size:clamp(2.25rem,3.5vw,3.05rem); font-weight:670; letter-spacing:-.05em; margin:.56rem 0 .65rem; }
-    h2 { font-size:clamp(1.45rem,2.3vw,1.8rem); letter-spacing:-.032em; margin:.35rem 0 .8rem; font-weight:650; }
-    h3 { font-size:1.14rem; letter-spacing:-.015em; margin:1.2rem 0 .45rem; font-weight:650; }
-    p { margin:.67rem 0; }
-    strong { font-weight:650; }
-    .intro { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
-    .eyebrow,.flag,.qtype { color:var(--accent); }
-    .eyebrow { display:flex; align-items:center; gap:.6rem; margin:0; }
-    .eyebrow::before { content:''; width:1.6rem; height:2px; background:currentColor; }
-    .lead { max-width:64ch; margin:0; color:var(--muted); font-size:1.09rem; line-height:1.57; }
-    .meta { font-size:.83rem; color:var(--muted); margin:1rem 0 .35rem; }
-    .weight { display:flex; align-items:baseline; flex-wrap:wrap; gap:.28rem .65rem; color:var(--muted); font-size:.82rem; margin:0; }
-    .weight strong { color:var(--accent); background:var(--tint); border-radius:.32rem; padding:.18rem .5rem; }
-    .local,.term-map { margin:1rem 0 0; border:1px solid var(--line); border-radius:.6rem; padding:0 .85rem; }
-    .local > summary,.term-map > summary { padding:.65rem 0; font-size:.93rem; }
-    .count { margin-left:auto; color:var(--muted); font-size:.77rem; font-weight:450; }
-    .count + .arr { margin-left:.2rem; }
-    .local ul,.term-map ul { list-style:none; padding-left:0; }
-    .local li,.term-map li { display:flex; align-items:baseline; gap:.55rem; margin:.4rem 0; font-size:.9rem; }
-    .rank { min-width:2.1rem; text-align:center; flex:none; display:inline-block; font:650 .71rem/1.45 ui-monospace,Consolas,monospace; letter-spacing:.035em; white-space:nowrap; text-decoration:none; border:1px solid var(--line); border-radius:.3rem; padding:.05rem .33rem; }
-    .mk { background:var(--tint); color:var(--accent); }
-    .dk { background:var(--side); color:var(--ink); }
-    .nk { background:var(--paper); color:var(--muted); border-style:dashed; }
-    .flag { display:flex; gap:.45rem; align-items:center; margin:0; }
-    .unit,.revision,.reader-footer { padding-top:1.75rem; }
-    .unit + .unit,.revision,.reader-footer { margin-top:1.85rem; border-top:1px solid var(--line); }
-    ul,ol { margin:.65rem 0; padding-left:1.45rem; }
-    li { margin:.4rem 0; }
-    li::marker { color:var(--muted); }
-    table { width:100%; border-collapse:collapse; text-align:left; margin:1.05rem 0; font-size:.93rem; line-height:1.55; }
-    td,th { padding:.62rem .62rem; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { font-weight:620; }
-    thead { background:var(--side); border-top:1px solid var(--line); }
-    tbody th { width:25%; }
-    .takeaway { border-left:3px solid var(--accent); padding:.2rem 0 .2rem .9rem; margin:1.1rem 0; }
-    .sequence { background:var(--tint); border-radius:.55rem; padding:.8rem 1rem; margin:1rem 0; }
-    .sequence figcaption { color:var(--accent); }
-    .sequence ol { margin:.42rem 0 0; padding-left:1.2rem; }
-    .sequence li { margin:.15rem 0; }
-    .quiz { border-bottom:1px solid var(--line); }
-    .quiz > summary { padding:.85rem .1rem; align-items:baseline; }
-    .quiz > summary:hover { color:var(--accent); }
-    .qtype { flex:none; font-size:.68rem; }
-    .answer { margin:0 .1rem 1rem; }
-    .term-map > p,.reader-footer { font-size:.88rem; color:var(--muted); }
-    .term-map .map-group { border-top:1px solid var(--line); padding:.45rem 0; }
-    .map-group h3 { margin:.5rem 0; font-size:1rem; }
-    .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem 1.4rem; padding-top:1rem; margin-top:1.25rem; border-top:1px solid var(--line); }
-    .pager a { font-weight:600; text-decoration:none; }
-    .pager a:hover { text-decoration:underline; }
-    .pager small { display:block; color:var(--muted); font-weight:450; }
-    .pager [rel="next"] { margin-left:auto; text-align:right; }
-    @media (max-width:52rem) {
-      :root { --bar:3.25rem; --anchor:calc(var(--bar) + 3.5rem); }
-      .shell { display:block; }
-      .rail { z-index:4; height:auto; max-height:calc(85vh - var(--bar)); max-height:calc(85dvh - var(--bar)); border-right:none; border-bottom:1px solid var(--line); padding:0 1.15rem; }
-      .outline { max-width:44rem; margin:auto; }
-      .outline > summary { padding:.65rem 0; }
-      main { max-width:46.5rem; padding:1.85rem 1.18rem 3.25rem; }
-    }
-    @media (max-width:36rem) { .course { display:none; } .lead { font-size:1.02rem; } .unit,.revision,.reader-footer { padding-top:1.35rem; } .unit + .unit { margin-top:1.4rem; } .quiz > summary { flex-wrap:wrap; gap:.3rem; } .quiz .qtype { width:100%; } .quiz .arr { display:none; } }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) {
-      table,tbody,tbody tr,tbody th,td { display:block; width:100%; }
-      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-      tbody tr { border-top:1px solid var(--line); padding:.65rem 0; }
-      tbody th,td { border:0; padding:0; }
-      td { margin-top:.3rem; } td::before { content:attr(data-label) ': '; font-weight:600; color:var(--accent); }
-    }
-    @page { margin:16mm; }
-    @media print {
-      .rail,.bar,.skip,.local,.pager,.top-link,.arr,.map-jump { display:none !important; }
-      .shell { display:block; } main { max-width:none; padding:0; color:black; font-size:10.5pt; line-height:1.48; }
-      h1 { font-size:26pt; } h2 { font-size:16pt; } h3 { font-size:12pt; }
-      h1,h2,h3,.flag,summary { break-after:avoid; }
-      .intro { padding-bottom:.75rem; } .unit,.revision,.reader-footer { padding-top:.8rem; } .unit + .unit,.revision,.reader-footer { margin-top:1rem; }
-      tr,.quiz,.sequence,.takeaway { break-inside:avoid; } p { orphans:3; widows:3; }
-      .quiz::details-content { display:block; content-visibility:visible; } .term-map:not([open]) { display:none; }
-    }
-    /* The teaching figures use HTML labels so they reflow, print and work offline. */
-    .study-jumps { display:flex; flex-wrap:wrap; align-items:center; gap:.28rem 1rem; margin:.9rem 0 0; font-size:.83rem; }
-    .study-jumps a { text-decoration-thickness:1px; }
-    .atlas { margin:1.35rem 0; padding:clamp(.9rem,2.7vw,1.4rem); border:1px solid var(--line); border-radius:.7rem; background:var(--side); }
-    .atlas > figcaption { display:block; padding:0; border:none; color:var(--ink); font-size:1.13rem; line-height:1.35; letter-spacing:-.02em; }
-    .atlas-label,.case-label { display:block; margin:0 0 .35rem; color:var(--accent); font:650 .7rem/1.5 ui-monospace,Consolas,monospace; letter-spacing:.085em; text-transform:uppercase; }
-    .atlas-body { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,2.45fr); align-items:center; margin-top:1rem; }
-    .map-root { position:relative; z-index:1; color:var(--accent); background:var(--tint); border:1px solid var(--line); border-radius:.45rem; padding:.6rem .78rem; font-size:.93rem; line-height:1.4; }
-    .map-root::after { content:''; position:absolute; left:100%; top:50%; width:1rem; border-top:1px solid var(--accent); }
-    .branches { margin:0 0 0 1rem; padding:0; list-style:none; }
-    .branches li { position:relative; margin:0; padding:.45rem 0 .45rem 1.05rem; font-size:.91rem; line-height:1.45; }
-    .branches li::before,.branches li::after { content:''; position:absolute; left:0; }
-    .branches li::before { top:0; bottom:0; border-left:1px solid var(--accent); }
-    .branches li:first-child::before { top:50%; }
-    .branches li:last-child::before { bottom:50%; }
-    .branches li::after { top:50%; width:.72rem; border-top:1px solid var(--accent); }
-    .branches li strong,.flow-list strong { display:block; }
-    .branches li span,.flow-list li span { color:var(--muted); }
-    .flow-list { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.85rem; counter-reset:phase; list-style:none; margin:1rem 0 0; padding:0; }
-    .flow-list li { position:relative; counter-increment:phase; margin:0; padding:0; font-size:.89rem; line-height:1.45; }
-    .flow-list li::before { content:counter(phase, decimal-leading-zero); display:grid; place-items:center; width:1.8rem; height:1.8rem; margin:0 0 .45rem; border:1px solid var(--accent); border-radius:50%; background:var(--paper); color:var(--accent); font:600 .74rem ui-monospace,monospace; }
-    .flow-list li:not(:last-child)::after { content:''; position:absolute; top:.9rem; left:1.8rem; width:calc(100% - .95rem); border-top:1px solid var(--accent); }
-    .sketches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; margin:1rem 0 .45rem; }
-    .sketches > div { background:var(--paper); border:1px solid var(--line); border-radius:.45rem; padding:.55rem .65rem; text-align:center; }
-    .sketch { display:block; width:100%; max-width:16rem; height:5.8rem; margin:auto auto .4rem; color:var(--accent); }
-    .sketches b { display:block; font-size:.92rem; }
-    .sketches small,.atlas-note { display:block; font-size:.84rem; line-height:1.5; color:var(--muted); }
-    .atlas-note { margin:.85rem 0 0; }
-    .case-study { border-top:2px solid var(--accent); margin:2.2rem 0 0; padding:1.35rem 0 0; }
-    .case-study h2 { margin:.35rem 0 .75rem; }
-    .case-stem { background:var(--tint); border-left:3px solid var(--accent); padding:.75rem 1rem; margin:.8rem 0 1rem; }
-    .case-reasoning { padding-left:1.5rem; }
-    .case-reasoning li { padding-left:.24rem; margin:.62rem 0; }
-    .case-reasoning li::marker { font-weight:650; color:var(--accent); }
-    .copyright { text-align:center; margin:1.45rem 0 0; border-top:1px solid var(--line); padding-top:1rem; color:var(--muted); font-size:.83rem; }
-    @media (max-width:40rem) {
-      .atlas-body { display:block; }
-      .map-root { display:inline-block; }
-      .map-root::after,.branches li:first-child::before { top:0; }
-      .map-root::after { display:none; }
-      .flow-list { display:block; }
-      .flow-list li { padding:0 0 .9rem 2.45rem; min-height:2.35rem; }
-      .flow-list li:last-child { padding-bottom:0; }
-      .flow-list li::before { position:absolute; left:0; top:0; }
-      .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    }
-    @media screen and (max-width:36rem) {
-      .sketches { grid-template-columns:1fr; }
-      .sketches > div { display:grid; grid-template-columns:clamp(4.5rem,22vw,6.5rem) minmax(0,1fr); column-gap:.7rem; align-content:center; text-align:left; }
-      .sketches .sketch { grid-row:1 / 3; height:4.3rem; margin:0; align-self:center; }
-      .sketches b { align-self:end; }
-    }
-    @media print {
-      .study-jumps { display:none; }
-      .atlas,.case-stem,.case-reasoning li { break-inside:avoid; }
-      .atlas { background:white; margin:.75rem 0; padding:.75rem; }
-      .case-study { margin-top:1rem; padding-top:.75rem; }
-      .reader-footer { border:0; margin:.4rem 0 0; padding:0; break-before:avoid; break-inside:avoid; }
-      .copyright { margin:0; padding-top:.3rem; font-size:9pt; }
-    }
-    table caption { text-align:left; font-weight:650; padding-bottom:.45rem; } th,td { overflow-wrap:anywhere; }
-    .map-group h4 { margin:1rem 0 .3rem; } .map-group ul { margin:.2rem 0 .8rem; }
-    .map-group > summary { display:flex; gap:.45rem; align-items:baseline; font-size:.92rem; padding:.5rem 0; font-weight:620; } .map-weights { font-size:.81rem; color:var(--muted); margin:0 0 .55rem; }
-    .map-group > summary:hover { color:var(--accent); } .term-map h3 { margin-top:1.3rem; }
-    .chart text { font-family:system-ui,sans-serif; } .map-group[open] { padding-bottom:.8rem; }
-    .flag { flex-wrap:wrap; } .count { white-space:nowrap; }
-    .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; margin:1rem auto; height:auto; }
-    .flow-list { display:block; } .flow-list li { padding:0 0 .8rem 2.55rem; min-height:2.3rem; }
-    .flow-list li::before { position:absolute; top:0; left:0; } .flow-list li:not(:last-child)::after { width:0; left:.9rem; top:1.8rem; bottom:0; border:0; border-left:1px solid var(--accent); }
-    .rail .topics a { padding-block:.28rem; } .rail .key { min-width:2.2rem; }
-    @media screen and (max-width:36rem), screen and (min-width:52.01rem) and (max-width:58rem) { table caption { display:block; } }
-    @media print { caption,figcaption { break-after:avoid; } .answer-link,.companions { display:none; } }
-    /* The stem splits into alternatives, not successive steps. */
-    .study-map { container-type:inline-size; }
-    .fork-root { position:relative; width:fit-content; max-width:100%; margin:1rem auto 0; padding:.45rem .85rem; border:1px solid var(--accent); border-radius:.45rem; color:var(--accent); background:var(--tint); text-align:center; font-weight:650; line-height:1.4; }
-    .fork-root::after { content:''; position:absolute; top:100%; left:50%; height:.8rem; border-left:1px solid var(--accent); }
-    .fork-arms { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.6rem; padding:1.6rem 0 0; margin:0; list-style:none; }
-    .fork-arms > li { position:relative; margin:0; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); font-size:.88rem; line-height:1.45; }
-    .fork-arms > li::before,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; left:50%; top:calc(-.8rem - 1px); }
-    .fork-arms > li::before { height:.8rem; border-left:1px solid var(--accent); }
-    .fork-arms > li:not(:last-child)::after { width:calc(100% + .6rem + 2px); border-top:1px solid var(--accent); }
-    .fork-arms strong { display:block; margin-bottom:.2rem; color:var(--accent); }
-    @container (max-width:30rem) {
-      .fork-root { margin-left:0; text-align:left; } .fork-root::after { display:none; }
-      .fork-arms { display:block; margin-left:.8rem; padding:0 0 0 .9rem; }
-      .fork-arms > li { margin-top:.55rem; }
-      .fork-arms > li::before { top:calc(-.55rem - 2px); bottom:-1px; height:auto; left:calc(-.9rem - 1px); }
-      .fork-arms > li:last-child::before { bottom:50%; }
-      .fork-arms > li::after,.fork-arms > li:not(:last-child)::after { content:''; position:absolute; top:50%; left:calc(-.9rem - 1px); width:.9rem; border-top:1px solid var(--accent); }
-    }
-  </style>
-  <noscript><style>@media screen and (max-width:52rem) { .rail { position:static; } }</style></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>History and examination of the respiratory system · T5 · accela</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --paper:#ffffff; --ink:#1c1d21; --ink2:#3f424b; --muted:#6c6f79; --line:#e4e1d8; --line2:#d6d2c6;
+    --accent:#0d6b63; --accent-ink:#0a5750; --accent-wash:#e9f3f1;
+    --mark:#fff0a3; --up:#b42318; --down:#1d5bbf; --ok:#17803d; --ok-wash:#eaf6ee; --bad:#b42318; --bad-wash:#fbeceb;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Noto Serif",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; } }
+  :root[data-theme="dark"] {
+    --bg:#131416; --paper:#1b1c1f; --ink:#ebebee; --ink2:#c9cad0; --muted:#9a9ca5; --line:#2c2e33; --line2:#3a3c42;
+    --accent:#5fc4b8; --accent-ink:#7fd6cb; --accent-wash:#18302d;
+    --mark:rgba(255,214,10,.22); --up:#ff8c80; --down:#8db8ff; --ok:#6fd38f; --ok-wash:#17301f; --bad:#ff8c80; --bad-wash:#3a1d1b; }
+
+  *,*::before,*::after { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); overflow-wrap:break-word; }
+  a { color:var(--accent-ink); }
+  b { font-weight:650; }
+  mark { background:var(--mark); color:inherit; padding:0 .12em; border-radius:2px; }
+  sub, sup { line-height:0; }
+  .col { max-width:740px; margin:0 auto; padding:0 20px; }
+
+  /* header */
+  header.top { padding:28px 0 18px; }
+  .crumb { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
+  .theme { flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:transparent; color:var(--ink2); display:grid; place-items:center; cursor:pointer; padding:0; }
+  .theme svg { width:16px; height:16px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(1.75rem, 8vw, 2.35rem); hyphens:manual; line-height:1.1; letter-spacing:-.015em; margin:14px 0 8px; }
+  .lede { margin:0; color:var(--ink); font-size:.92rem; display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .lede span { white-space:nowrap; font-weight:600; }
+  .lede span:last-child { white-space:normal; }
+  .lede em { font-style:normal; font-weight:500; color:var(--muted); font-size:.74rem; letter-spacing:.07em; text-transform:uppercase; margin-right:.45em; }
+
+  /* tabs */
+  nav.tabs { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.tabs .col { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs .col::-webkit-scrollbar { display:none; }
+  nav.tabs button { flex:1 0 auto; font:600 .9rem/1 var(--sans); color:var(--muted); background:none; border:0; padding:15px 4px 13px; border-bottom:2px solid transparent; margin-bottom:-1px; cursor:pointer; white-space:nowrap; }
+  nav.tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+
+  @media (min-width:640px) { nav.tabs .col { gap:30px; } nav.tabs button { flex:0 0 auto; padding-left:0; padding-right:0; } }
+  /* panels */
+  main { padding:8px 0 40px; }
+  .panel[hidden] { display:none; }
+  .panel > :first-child { margin-top:26px; }
+  h2 { font-family:var(--serif); font-weight:600; font-size:1.6rem; line-height:1.2; letter-spacing:-.01em; margin:44px 0 6px; }
+  h3 { font-size:1.02rem; font-weight:700; margin:30px 0 8px; color:var(--ink); }
+  h3 .no { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.4em; }
+  p { margin:.55em 0; }
+  .intro { font-size:1.06rem; color:var(--ink2); margin:.4em 0 1em; }
+  .small { font-size:.86rem; color:var(--muted); }
+  ol, ul { padding-left:1.4em; margin:.5em 0; }
+  li { margin:.3em 0; }
+  li::marker { color:var(--muted); }
+  hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+
+  /* question banner */
+  .q-exam { border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 12px; margin:18px 0 8px; }
+  .q-exam .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .q-exam p { font-family:var(--serif); font-size:1.18rem; line-height:1.4; margin:.25em 0 .6em; }
+  .marks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; color:var(--ink2); margin:0; padding:0; list-style:none; }
+  .marks li { margin:0; } .marks b { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; line-height:1.5; }
+  th { text-align:left; font-weight:650; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); padding:8px 10px 7px 0; border-bottom:1px solid var(--ink2); }
+  td { padding:9px 10px 9px 0; vertical-align:top; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:650; }
+  .up { color:var(--up); font-weight:700; } .down { color:var(--down); font-weight:700; }
+  @media (max-width:560px) {
+    table.st, table.st tbody, table.st tr, table.st td { display:block; width:100%; }
+    table.st thead { display:none; }
+    table.st tr { padding:10px 0; border-bottom:1px solid var(--line); }
+    table.st td { border:0; padding:1px 0; }
+    table.st td::before { content:attr(data-label) "\00a0\00a0"; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    table.st caption { display:block; }
+    table.st td:first-child { font-size:1rem; margin-bottom:2px; }
+    table.st td:first-child::before { display:none; }
+  }
+
+  /* notes / callouts */
+  .note { border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0; }
+  .note.warn { border-left-color:var(--up); }
+  .note .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:2px; }
+  .note.warn .k { color:var(--up); }
+  .note p { margin:.2em 0; }
+
+  /* stepper */
+  /* figures carried over from earlier pages without an image */
+  figure.sequence { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  figure.sequence figcaption { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+  figure.sequence ol { margin:6px 0 0; padding-left:1.25rem; }
+  figure.sequence li { margin:3px 0; }
+  figure.cell-fig { border:1px solid var(--line); border-radius:8px; overflow:hidden; break-inside:avoid; }
+  .cells { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); }
+  .cells div { text-align:center; padding:12px 6px; min-width:0; }
+  .cells svg { display:block; margin:0 auto 5px; width:5.8rem; max-width:100%; height:3.65rem; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .cells b, .cells small { display:block; line-height:1.4; hyphens:auto; }
+  .cells b { font-size:.86rem; }
+  .cells small, figure.cell-fig figcaption { font-size:.78rem; color:var(--muted); }
+  @media (max-width:380px) { .cells b { font-size:.78rem; } .cells small { font-size:.72rem; } .cells div { padding:10px 3px; } }
+  .syl li abbr.rank, .rank.none { flex:none; min-width:2.6em; text-align:center; box-sizing:border-box; }
+  .rank.none { color:var(--muted); font-size:.8rem; }
+  .syl li a { color:inherit; text-decoration:none; border-bottom:1px solid var(--line2); }
+  .syl li a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+  figure.cell-fig figcaption { padding:8px 12px; border-top:1px solid var(--line); }
+  .steps { list-style:none; padding:0; margin:12px 0 6px; }
+  .steps li { position:relative; padding:0 0 14px 26px; margin:0; }
+  .steps li::before { content:""; position:absolute; left:5px; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--accent); }
+  .steps li::after { content:""; position:absolute; left:10px; top:1.35em; bottom:-.25em; width:1px; background:var(--line2); }
+  .steps li:last-child::after { display:none; }
+  .steps li:last-child { padding-bottom:0; }
+  .steps .via { display:block; font-size:.84rem; color:var(--muted); }
+  .steps strong { font-weight:650; }
+
+  /* definition grid */
+  dl.defs { margin:10px 0; }
+  dl.defs div { padding:10px 0; border-bottom:1px solid var(--line); }
+  dl.defs div:first-child { border-top:1px solid var(--line); }
+  dt { font-weight:700; }
+  dd { margin:2px 0 0; color:var(--ink2); }
+  @media (min-width:640px) { dl.defs div { display:grid; grid-template-columns:150px 1fr; gap:16px; } dd { margin:0; } }
+
+  /* figure */
+  figure { margin:22px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:6px; aspect-ratio:640/477; object-fit:cover; background:var(--line); }
+  figcaption { font-size:.9rem; color:var(--ink2); margin-top:10px; }
+  figcaption .credit { display:block; font-size:.76rem; color:var(--muted); margin-top:6px; }
+
+  /* cases */
+  .case { padding:20px 0; border-bottom:1px solid var(--line); }
+  .case:first-of-type { border-top:1px solid var(--line); margin-top:14px; }
+  .case h3 { margin:0 0 6px; font-family:var(--serif); font-size:1.18rem; font-weight:600; }
+  .case h3 .no { font-family:var(--sans); font-size:.85rem; font-weight:700; }
+  .case ol.ask { margin:.5em 0 .8em; }
+  details.reveal > summary { list-style:none; cursor:pointer; display:inline-block; font-size:.88rem; font-weight:650; color:var(--accent-ink); padding:6px 0; }
+  details.reveal > summary::-webkit-details-marker { display:none; }
+  details.reveal > summary::after { content:" ↓"; }
+  details.reveal[open] > summary::after { content:" ↑"; }
+  details.reveal .ans { background:var(--accent-wash); border-radius:6px; padding:10px 14px; margin-top:4px; }
+  details.reveal .ans p { margin:.35em 0; }
+
+  /* short notes */
+  .sn { margin:22px 0 0; }
+  .sn h3 { font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:0 0 4px; }
+
+  /* mnemonics */
+  .mn { padding:16px 0; border-bottom:1px solid var(--line); }
+  h3 + .mn { border-top:1px solid var(--line); }
+  .mn .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .mn .hook { font-family:var(--serif); font-style:italic; font-size:1.22rem; line-height:1.35; margin:3px 0 4px; }
+  .mn p { margin:0; color:var(--ink2); font-size:.94rem; }
+  .ladder { margin:10px 0 2px; display:grid; gap:5px; }
+  .ladder div { display:grid; grid-template-columns:92px 1fr; gap:10px; align-items:center; font-size:.86rem; }
+  .ladder .d { font-variant-numeric:tabular-nums; color:var(--muted); text-align:right; }
+  .ladder .bar { border-left:3px solid var(--accent); background:var(--accent-wash); padding:4px 9px; border-radius:0 4px 4px 0; }
+  .ladder div:nth-child(1) .bar { width:55%; } .ladder div:nth-child(2) .bar { width:78%; } .ladder div:nth-child(3) .bar { width:100%; border-left-color:var(--up); }
+
+  /* numbers */
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin:10px 0; }
+  .nums div { padding:10px 0; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-family:var(--serif); font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:.84rem; color:var(--ink2); }
+  @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
+
+  /* buttons */
+  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
+  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn[disabled] { opacity:.35; cursor:default; }
+  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
+  .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
+  .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
+  .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+  /* quiz */
+  .quiz { margin:14px 0 0; }
+  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
+  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
+  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
+  .opt:hover:not([disabled]) { border-color:var(--ink2); }
+  .opt[disabled] { cursor:default; }
+  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
+  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
+  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .opt.dim { opacity:.55; }
+  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
+  .why b { color:var(--ink); }
+  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+  .result { padding:10px 0; }
+  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .result .score small { font-size:1.2rem; color:var(--muted); }
+  .result p { color:var(--ink2); }
+  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
+  .review .stem { font-size:1.05rem; margin-bottom:10px; }
+  .printlist { display:none; }
+
+  /* viva */
+  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .viva { border-bottom:1px solid var(--line); }
+  .viva:first-of-type { border-top:1px solid var(--line); }
+  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
+  .viva summary::-webkit-details-marker { display:none; }
+  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
+  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
+  .viva[open] summary::after { content:"−"; }
+  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
+
+  @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
+
+
+  @media (max-width:420px) {
+    .col { padding:0 16px; }
+    h2 { font-size:1.42rem; }
+    nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
+    .viva .a { padding-left:0; }
+  }
+  @media print {
+    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    .panel[hidden] { display:block !important; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    .printlist { display:block; }
+    h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
+  }
+
+  /* brand + crumb links */
+  .crumb .where { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+  .crumb a { color:var(--muted); text-decoration:none; }
+  .crumb a:hover { color:var(--ink); }
+  .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
+  .crumb .sep { color:var(--line2); }
+  .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
+  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
+
+  /* syllabus box */
+  .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
+  .syl .k { display:block; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .syl ul { list-style:none; padding:0; margin:0; }
+  .syl li { display:flex; gap:10px; align-items:baseline; margin:4px 0; font-size:.93rem; }
+  .syl .meta { margin:4px 0 0; font-size:.76rem; color:var(--muted); }
+  .syl .marks-line { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line); font-size:.84rem; color:var(--ink2); }
+  abbr.rank { flex:none; text-decoration:none; font-size:.68rem; font-weight:800; letter-spacing:.05em; border-radius:4px; padding:1px 6px; border:1px solid currentColor; }
+  abbr.rank.mk { color:var(--up); } abbr.rank.dk { color:var(--accent-ink); } abbr.rank.nk { color:var(--muted); }
+
+  /* figures carried over from the earlier chapter */
+  figure.atlas { margin:24px 0; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+  figure.atlas > figcaption { font-family:var(--serif); font-size:1.12rem; line-height:1.35; margin:0 0 10px; color:var(--ink); }
+  figure.atlas > figcaption strong { font-weight:600; }
+  .atlas-label { display:block; font-family:var(--sans); font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .atlas-note { font-size:.86rem; color:var(--ink2); margin:12px 0 0; }
+  .plate-pair { display:grid; gap:14px; grid-template-columns:1fr; align-items:center; }
+  @media (min-width:640px) { .plate-pair { grid-template-columns:1.1fr 1fr; } }
+  .plate-frame { background:#fcfaf4; border:1px solid var(--line); border-radius:6px; overflow:hidden; color:#1c1d21; }
+  .plate-frame > svg, .plate-frame > img { display:block; width:100%; height:auto; max-height:22rem; object-fit:contain; margin:auto; }
+  .plate-frame.photo { background:#ecede8; }
+  .plate-key { margin:0; font-size:.92rem; }
+  .plate-key dt { font-weight:700; color:var(--accent-ink); }
+  .plate-key dd { margin:0 0 .6rem; color:var(--ink2); }
+  .plate-key dd:last-child { margin-bottom:0; }
+  .plate-credit { display:block; font-size:.74rem; color:var(--muted); margin-top:8px; }
+  .chart svg { display:block; color:var(--accent); width:100%; max-width:30rem; height:auto; margin:6px auto; }
+  .flow-list { list-style:none; counter-reset:ph; padding:0; margin:8px 0 0; }
+  .flow-list li { position:relative; counter-increment:ph; padding:0 0 12px 2.3rem; margin:0; font-size:.92rem; min-height:2rem; }
+  .flow-list li:last-child { padding-bottom:0; }
+  .flow-list li::before { content:counter(ph); position:absolute; left:0; top:0; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--accent); color:var(--accent-ink); font-size:.75rem; font-weight:700; display:grid; place-items:center; background:var(--paper); }
+  .flow-list li:not(:last-child)::after { content:""; position:absolute; left:.8rem; top:1.6rem; bottom:0; border-left:1px solid var(--line2); }
+  .flow-list strong, .branches li strong { display:block; font-weight:650; }
+  .flow-list span, .branches li span { color:var(--ink2); }
+  .atlas-body { display:block; }
+  .map-root { font-weight:700; margin:4px 0 6px; }
+  .branches, .fork-arms { list-style:none; margin:0 0 0 .6rem; padding:0; }
+  .branches li, .fork-arms > li { position:relative; padding:.4rem 0 .4rem 1.1rem; margin:0; font-size:.92rem; }
+  .branches li::before, .fork-arms > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:1px solid var(--line2); }
+  .branches li:last-child::before, .fork-arms > li:last-child::before { bottom:50%; }
+  .branches li::after, .fork-arms > li::after { content:""; position:absolute; left:0; top:50%; width:.7rem; border-top:1px solid var(--line2); }
+  .fork-root { font-weight:700; margin:4px 0 6px; }
+  .sketches { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin:8px 0; }
+  .sketches > div { border:1px solid var(--line); border-radius:6px; padding:8px; text-align:center; }
+  .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
+  .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
+
+  /* footer: pager + all topics */
+  footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
+  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
+  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
+  .pager a:hover { border-color:var(--ink2); }
+  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .pager a[rel="next"] { text-align:right; grid-column:2; }
+  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
+  details.topics > summary::-webkit-details-marker { display:none; }
+  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
+  details.topics[open] > summary::after { content:"−"; }
+  .topics .term { margin:4px 0 14px; }
+  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
+  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
+  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
+  .topics li a { color:var(--ink); text-decoration:none; }
+  .topics li a:hover { text-decoration:underline; }
+  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
+  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
+  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
+  .map-group { margin:6px 0 18px; }
+  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
+  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
+  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
+  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
+  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
+  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
+  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
+  .map-ch ul { list-style:none; padding:0; margin:0; }
+  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
+  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
+  .map-ch li a { color:var(--ink2); text-decoration:none; }
+  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
+  .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
+  .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
+  td, th { overflow-wrap:anywhere; hyphens:auto; }
+  caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
+  .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
+</style>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.1C9.4 4.6 6.1 4.2 2.8 5v13.2c3.3-.8 6.6-.4 9.2 1.1 2.6-1.5 5.9-1.9 9.2-1.1V5c-3.3-.8-6.6-.4-9.2 1.1Zm0 0v13.2"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.4A8.9 8.9 0 0 1 9.6 3.6a8.9 8.9 0 1 0 10.8 10.8Z"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17 11h.5"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
-  </svg>
-  <a class="skip" href="#notes">Skip to chapter</a>
-  <header class="bar">
-    <div class="brand-line">
-      <a class="brand" href="#notes"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>accela</a>
-      <span class="course">Bedside clinic · Sareeriyat</span>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button class="tool" type="button" id="theme" aria-label="Switch colour theme"><svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"/></svg></button>
-      <button class="tool print" type="button" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
-    </div>
-  </header>
-  <div class="shell">
-    <aside class="rail">
-      <details id="outline" class="outline" open>
-        <summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents<span class="arr" aria-hidden="true"></span></summary>
-        <nav class="topics" aria-label="In this chapter"><p class="nav-label">This chapter</p>
-        <a href="#history">Cough, sputum, breathlessness, bleeding and pain</a>
-        <a href="#look">Shape, symmetry and displacement</a>
-        <a href="#feel">Expansion and tactile vocal fremitus</a>
-        <a href="#tap">Percussion of the lung fields</a>
-        <a href="#sounds">Breath sounds, added sounds and vocal resonance</a>
-        <a href="#first-tests">Basic tests, chest radiograph and sputum examination</a>
-        <a href="#further">CT, MRI, bronchoscopy and lung function</a>
-        <a href="#pleura">When the question is about pleural fluid</a>
-        <a class="map-link" href="../term-1/t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></nav>
-        <nav aria-label="Bedside clinic chapters"><p class="nav-label">Across three terms</p>
-        <details class="group"><summary>Term I · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-1/t1-bedside-reasoning.html"><span class="key">T1</span>From a bedside finding to a working diagnosis</a>
-        <a href="../term-1/t2-history-taking.html"><span class="key">T2</span>History taking: reconstructing the illness</a>
-        <a href="../term-1/t3-general-examination.html"><span class="key">T3</span>General examination and the four vital signs</a>
-        <a href="../term-1/t4-digestive-system.html"><span class="key">T4</span>History and examination of the digestive system</a>
-        </details>
-        <details class="group"><summary>Term I · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-1/p1a-patient-profile.html"><span class="key">P1A</span>Opening the interview and recording the patient profile</a>
-        <a href="../term-1/p1b-chief-complaints.html"><span class="key">P1B</span>Eliciting and presenting chief complaints</a>
-        <a href="../term-1/p1c-present-illness.html"><span class="key">P1C</span>Building the history of the present illness</a>
-        <a href="../term-1/p1d-past-illness.html"><span class="key">P1D</span>Taking a past illness history</a>
-        <a href="../term-1/p1e-treatment-surgery.html"><span class="key">P1E</span>Reconciling medicines, reactions and operations</a>
-        <a href="../term-1/p1f-family-occupation.html"><span class="key">P1F</span>Family history and occupational exposure</a>
-        <a href="../term-1/p1g-personal-social.html"><span class="key">P1G</span>Personal, social and economic history</a>
-        <a href="../term-1/p1h-obstetric-gynaecological.html"><span class="key">P1H</span>Obstetric and gynaecological history</a>
-        <a href="../term-1/p2a-general-appearance.html"><span class="key">P2A</span>The first look at the patient</a>
-        <a href="../term-1/p2b-facial-appearance.html"><span class="key">P2B</span>Facial appearance and expression</a>
-        <a href="../term-1/p2c-build-nutrition.html"><span class="key">P2C</span>Build, nutrition and weight change</a>
-        <a href="../term-1/p2d-gait-stance-posture.html"><span class="key">P2D</span>Gait, stance, posture and decubitus</a>
-        <a href="../term-1/p2e-external-signs.html"><span class="key">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a>
-        <a href="../term-1/p2f-jugular-venous-pressure.html"><span class="key">P2F</span>Measuring the jugular venous pressure</a>
-        <a href="../term-1/p2g-nails.html"><span class="key">P2G</span>Examining nails and recognising clubbing</a>
-        <a href="../term-1/p2h-lymph-nodes.html"><span class="key">P2H</span>Examining regional lymph nodes</a>
-        <a href="../term-1/p2i-skin.html"><span class="key">P2I</span>Describing a skin finding at the bedside</a>
-        <a href="../term-1/p2j-eyes-ears-nose-throat.html"><span class="key">P2J</span>Eyes, ears, nose, mouth and throat</a>
-        <a href="../term-1/p2k-measuring-vitals.html"><span class="key">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a>
-        <a href="../term-1/p3a-abdominal-inspection.html"><span class="key">P3A</span>Inspecting the abdomen</a>
-        <a href="../term-1/p3b-abdominal-palpation.html"><span class="key">P3B</span>Palpating the abdomen and assessing acute pain</a>
-        <a href="../term-1/p3c-abdominal-percussion.html"><span class="key">P3C</span>Percussing the abdomen: gas, liver and free fluid</a>
-        <a href="../term-1/p3d-abdominal-auscultation.html"><span class="key">P3D</span>Listening to bowel and vascular sounds</a>
-        </details>
-        <details class="group" open><summary>Term II · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="#notes" aria-current="page"><span class="key">T5</span>History and examination of the respiratory system</a>
-        <a href="t6-cardiovascular-system.html"><span class="key">T6</span>History and examination of the cardiovascular system</a>
-        <a href="t7-pulse.html"><span class="key">T7</span>Nabz: reading the arterial pulse</a>
-        <a href="t8-genitourinary-system.html"><span class="key">T8</span>History and examination of the genitourinary system</a>
-        <a href="t9-urine-and-stool.html"><span class="key">T9</span>Baul wa Barāz: what urine and stool can tell you</a>
-        </details>
-        <details class="group"><summary>Term II · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="p4a-respiratory-inspection.html"><span class="key">P4A</span>Watching the chest breathe</a>
-        <a href="p4b-respiratory-palpation.html"><span class="key">P4B</span>Feeling expansion and tactile vocal fremitus</a>
-        <a href="p4c-chest-percussion.html"><span class="key">P4C</span>Percussing lung fields and reading a chest film</a>
-        <a href="p4d-respiratory-auscultation.html"><span class="key">P4D</span>Listening to breath, added sounds and voice</a>
-        <a href="p5a-cardiac-inspection.html"><span class="key">P5A</span>Inspecting the precordium and peripheral circulation</a>
-        <a href="p5b-cardiac-palpation.html"><span class="key">P5B</span>Palpating the apex, heaves and thrills</a>
-        <a href="p5c-cardiac-percussion.html"><span class="key">P5C</span>Percussing cardiac dullness</a>
-        <a href="p5d-heart-sounds-ecg.html"><span class="key">P5D</span>Heart sounds, murmurs and the ECG</a>
-        <a href="p6a-pulse-sites-indicators.html"><span class="key">P6A</span>Finding pulse sites and describing each wave</a>
-        <a href="p6c-pulse-comparison.html"><span class="key">P6C</span>Pulse patterns, delays and an absent pulse</a>
-        <a href="p7a-genitourinary-inspection.html"><span class="key">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a>
-        <a href="p7b-genitourinary-palpation.html"><span class="key">P7B</span>Palpating the kidney and differentiating scrotal swellings</a>
-        <a href="p7c-bladder-percussion.html"><span class="key">P7C</span>Percussing a full bladder versus free fluid</a>
-        <a href="p7d-renal-bruit.html"><span class="key">P7D</span>Listening for a renal artery bruit</a>
-        </details>
-        <details class="group"><summary>Term III · Theory<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-3/t10-nervous-system.html"><span class="key">T10</span>History and examination of the nervous system</a>
-        <a href="../term-3/t11-musculoskeletal-system.html"><span class="key">T11</span>History and examination of joints, limbs and spine</a>
-        </details>
-        <details class="group"><summary>Term III · Practical<span class="arr" aria-hidden="true"></span></summary>
-        <a href="../term-3/p8a-higher-functions.html"><span class="key">P8A</span>Examining higher functions at the bedside</a>
-        <a href="../term-3/p8b-unconscious-patient.html"><span class="key">P8B</span>Assessing an unresponsive patient</a>
-        <a href="../term-3/p8c-cranium-spine.html"><span class="key">P8C</span>Examining the cranium and spine in a neurological patient</a>
-        <a href="../term-3/p8d-cranial-nerves.html"><span class="key">P8D</span>Testing the twelve cranial nerves</a>
-        <a href="../term-3/p8e-motor-functions.html"><span class="key">P8E</span>Examining muscle bulk, tone, power and coordination</a>
-        <a href="../term-3/p8f-sensory-functions.html"><span class="key">P8F</span>Testing and mapping sensory loss</a>
-        <a href="../term-3/p8g-reflexes.html"><span class="key">P8G</span>Eliciting and interpreting reflexes</a>
-        <a href="../term-3/p8h-trophic-changes.html"><span class="key">P8H</span>Examining trophic changes and the insensate foot</a>
-        <a href="../term-3/p8i-cerebellar-functions.html"><span class="key">P8I</span>Examining cerebellar coordination</a>
-        <a href="../term-3/p8j-psychiatric-assessment.html"><span class="key">P8J</span>Psychiatric history and the mental state examination</a>
-        <a href="../term-3/p9a-joint-inspection.html"><span class="key">P9A</span>Inspecting joints and observing functional gait</a>
-        <a href="../term-3/p9b-joint-palpation.html"><span class="key">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a>
-        <a href="../term-3/p9c-joint-movement.html"><span class="key">P9C</span>Examining active and passive joint movement</a>
-        <a href="../term-3/p9d-spine-investigations.html"><span class="key">P9D</span>Examining the spine and interpreting musculoskeletal tests</a>
-        </details>
-        </nav>
-      </details>
-    </aside>
-    <main id="notes" tabindex="-1" data-chapter="t5" data-term="2" data-track="theory">
-    <header class="intro">
-    <p class="eyebrow">Bedside clinic &nbsp;/&nbsp; T5</p><h1>History and examination of the respiratory system</h1>
-    <p class="lead">A cough tells you the airway has been irritated; it does not say whether the problem lies in an airway, an airspace, the pleura or even the heart. The pleura is the thin covering of the lung and lining of the chest wall; fluid or air can collect in the space between them. The history sets the tempo and the examination locates the disturbance.</p><p class="meta">II BUMS · UNIUG-SUI · Paper I theory · Term II</p>
-    <p class="weight" data-mark-group="5–6" data-marks="22"><strong>22 marks shared</strong><span>Theory Topics 5–6 · full Paper I · Topic 5 eligible: MCQ, SAQ and LAQ</span></p>
-    <nav class="study-jumps" aria-label="Study shortcuts"><a href="#visual-guide">Visual guide</a><a href="#spirometry-fork">Spirometry map</a><a href="#worked-case">Worked case</a><a href="#recall">Test yourself</a></nav></header>
-    <details class="local"><summary>Chapter contents &amp; priorities<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#history">Cough, sputum, breathlessness, bleeding and pain</a></li>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#look">Shape, symmetry and displacement</a></li>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#feel">Expansion and tactile vocal fremitus</a></li>
-    <li>—<a href="#tap">Percussion of the lung fields</a></li>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#sounds">Breath sounds, added sounds and vocal resonance</a></li>
-    <li><abbr class="rank mk" title="Must know">MK</abbr><a href="#first-tests">Basic tests, chest radiograph and sputum examination</a></li>
-    <li><abbr class="rank dk" title="Desirable to know">DK</abbr><a href="#further">CT, MRI, bronchoscopy and lung function</a></li>
-    <li><abbr class="rank nk" title="Nice to know">NK</abbr><a href="#pleura">When the question is about pleural fluid</a></li>
-    </ul></details>
-    <section id="history" class="unit" data-rows="T5.1 T5.2 T5.8 T5.9 T5.10 T5.11 T5.12 T5.13 T5.14 T5.15" aria-labelledby="h-history"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-history">Cough, sputum, breathlessness, bleeding and pain</h2>
-    <p>Ask about onset, exercise tolerance compared with baseline, attacks versus progression, exposures, fever, weight change and medicines. <i>Su’āl</i> (cough) can be dry (airway irritation, some medicines) or productive (infection, bronchiectasis); recurrent large volumes of sputum suggest poor airway clearance. Describe amount, colour, consistency, smell and blood. Purulence means inflammatory cells, not proof of a particular infection. Pink froth with acute breathlessness can accompany pulmonary oedema. Never diagnose from sputum appearance alone.</p>
-    <p><i>Zīqun Nafas</i> is breathlessness. Separate the <strong>feeling</strong> from respiratory rate, depth, timing and effort that you <strong>observe</strong>. Rapid shallow breaths occur with pleuritic pain; deep sustained breathing may compensate for metabolic acidosis; prolonged noisy expiration suggests obstructed airflow; pauses alternating with waxing and waning breaths suggest periodic breathing. Ask about wheeze, triggers and positional symptoms. <i>Nafsud Dam</i> (haemoptysis) is blood coughed from the respiratory tract: consider infection including tuberculosis, bronchiectasis, embolism or tumour. Clarify coughing versus vomiting and nose or gum bleeding. Ongoing bleeding or breathing difficulty needs urgent help.</p>
-    <p>Sharp pain worse on inspiration or cough suggests pleural irritation; tenderness on pressing a rib suggests the chest wall but does not reliably exclude serious disease. Sudden pain with breathlessness raises pneumothorax or embolism; pressure on exertion may be cardiac. Assess circulation and oxygenation, not pain quality in isolation.</p>
-    </section>
-    <section id="look" class="unit" data-rows="T5.16 T5.17 T5.18 T5.19 T5.20" aria-labelledby="h-look"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-look">Shape, symmetry and displacement</h2>
-    <p>Inspect from front, side and back. Compare the usual oval chest with hyperinflation (increased front-to-back diameter), local recession, deformity of sternum or spine and signs of previous surgery. Watch both sides expand, accessory muscles and retractions. An apparently still side may be painful, collapsed or compressed. Note tracheal alignment at the suprasternal notch and apical impulse as independent markers of central position. The <strong>mediastinum</strong> is the central compartment between the lungs, containing the heart and major vessels as well as the trachea. Volume loss may pull it <strong>towards</strong> the affected side; a large effusion or tension pneumothorax may push <strong>away</strong>. A prominent taut sternomastoid head on the side of a pulled trachea is Trail's sign; confirm gently by palpation rather than relying on the silhouette.</p>
-    </section>
-    <section id="feel" class="unit" data-rows="T5.21 T5.22 T5.23" aria-labelledby="h-feel"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-feel">Expansion and tactile vocal fremitus</h2>
-    <p>Stand behind the seated patient, place hands symmetrically around lower ribs with thumbs near the spine and compare thumb separation on inspiration. Avoid painful areas. Ask the patient to repeat the same words at the same volume while you compare matching interspaces with the ulnar border of your hand: <strong>tactile vocal fremitus</strong> is voice vibration felt through the chest. Compare apices, anterior, lateral and posterior fields down to the bases, avoiding scapulae. One isolated weak vibration may be due to hand position or a soft voice.</p>
-    </section>
-    <section id="tap" class="unit" data-rows="" aria-labelledby="h-tap"><p class="flag">Listed skill or supporting material · no separate priority</p><h2 id="h-tap">Percussion of the lung fields</h2>
-    <p>Percussion is listed in this theory topic. With one finger firm in an intercostal space, tap its middle phalanx with the other middle finger; compare mirror-image sites. Normal aerated lung is resonant. The heart and liver are normally dull, so do not compare these areas as if both were lung. Define and record a boundary rather than tapping harder. See <a href="p4c-chest-percussion.html">the percussion station</a>.</p>
-    </section>
-    <section id="sounds" class="unit" data-rows="T5.24 T5.25 T5.26" aria-labelledby="h-sounds"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-sounds">Breath sounds, added sounds and vocal resonance</h2>
-    <p>Normal peripheral vesicular breathing is soft, with inspiration longer and no distinct gap; centrally over the large airways bronchial breathing is harsher, with a distinct expiratory component and often a gap. A bronchial quality at a peripheral site is abnormal. Wheeze is musical narrowing of airways, crepitations (crackles) are discontinuous popping sounds, a pleural rub is localised grating synchronous with respiration. Compare paired sites for a full breath. Spoken words normally sound muffled through the stethoscope; unusually clear words suggest enhanced <strong>vocal resonance</strong>.</p>
-    <table>
-    <caption>One side sounds different: integrate three observations before naming the process</caption>
-    <thead><tr><th scope="col">Process</th><th scope="col">Percussion and vibration</th><th scope="col">Breath and voice sounds</th></tr></thead>
-    <tbody>
-    <tr><th scope="row">Consolidation (airspaces filled, airway open)</th><td data-label="Percussion and vibration">Duller; spoken vibrations felt more strongly.</td><td data-label="Breath and voice sounds">Bronchial breathing and clearer, louder transmitted speech; crackles may be present. Denser tissue transmits airway sound.</td></tr>
-    <tr><th scope="row">Pleural effusion (fluid outside lung)</th><td data-label="Percussion and vibration">Very dull, often called stony dull; vibration reduced over fluid.</td><td data-label="Breath and voice sounds">Reduced breath sounds and voice transmission over fluid. Large collections may push the mediastinum away.</td></tr>
-    <tr><th scope="row">Pneumothorax (air outside lung)</th><td data-label="Percussion and vibration">More resonant; vibration reduced.</td><td data-label="Breath and voice sounds">Quiet breath sounds; sudden distress and compromised circulation demand emergency assessment without waiting for imaging.</td></tr>
-    <tr><th scope="row">Collapse with obstructed bronchus</th><td data-label="Percussion and vibration">Dull with reduced vibration; chest expansion reduced.</td><td data-label="Breath and voice sounds">Usually quiet; loss of volume may pull trachea towards the side. A large effusion and collapse can coexist.</td></tr>
-    </tbody></table>
-    <figure class="atlas" id="visual-guide" aria-labelledby="visual-title">
-    <figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>From a quiet left base to a useful prediction</strong></figcaption>
-    <ol class="flow-list">
-    <li><strong>Check symmetry</strong><span>Match sites on bare skin and listen through a full cycle; do not compare lung to scapula.</span></li>
-    <li><strong>Listen and feel for voice</strong><span>If voice and tactile vibration both fade, something may separate lung from chest wall.</span></li>
-    <li><strong>Tap the same site</strong><span>Marked dullness supports fluid; hyperresonance supports air. Assess urgency and confirm with appropriate imaging.</span></li>
-    </ol>
-    <p class="atlas-note">The same quiet base can be produced by fluid, air, pain-limited breaths or technique. Predict a second sign.</p></figure>
-    </section>
-    <section id="first-tests" class="unit" data-rows="T5.27 T5.28 T5.30" aria-labelledby="h-first-tests"><p class="flag"><abbr class="rank mk" title="Must know">MK</abbr> Must know</p><h2 id="h-first-tests">Basic tests, chest radiograph and sputum examination</h2>
-    <p>Record oxygen saturation along with oxygen delivery and the quality of the signal. A chest radiograph can show focal airspace opacity, an effusion with a meniscus, a pleural line with no peripheral lung markings, or loss of volume. Check side, projection, inspiration and rotation first. Review blood count and targeted clinical laboratory reports on sputum (e.g. blood, inflammatory cells, pathogen testing or cytology when indicated). An inadequate saliva sample or negative report need not exclude lung disease. Use appropriate respiratory precautions.</p>
-    </section>
-    <section id="further" class="unit" data-rows="T5.29 T5.31 T5.32" aria-labelledby="h-further"><p class="flag"><abbr class="rank dk" title="Desirable to know">DK</abbr> Desirable to know</p><h2 id="h-further">CT, MRI, bronchoscopy and lung function</h2>
-    <p>CT separates airway, parenchymal and pleural abnormalities in cross-section, including bronchiectasis and masses hidden on radiography. MRI is useful for selected mediastinal, vascular and chest wall questions, less useful for routine air-filled lung detail. Bronchoscopy directly views the airway and can obtain tissue; bronchoalveolar lavage (BAL) samples material from a distal lung region for clinical analysis. These are specialist procedures, not first-line tests for every cough.</p>
-    <p>Pulmonary function tests (PFTs) quantify airflow and volume. FEV1 is the volume forced out in the first second; FVC is total forced vital capacity. A reduced FEV1/FVC below the appropriate lower limit supports airflow obstruction. A low FVC with a preserved ratio <i>suggests</i> restriction; total lung capacity is needed to confirm it. Poor effort can imitate disease.</p>
-    <figure class="atlas study-map" id="spirometry-fork" aria-labelledby="spirometry-fork-heading">
-      <figcaption id="spirometry-fork-heading"><span class="atlas-label">Mind map</span><strong>Read a spirometry result in two questions</strong></figcaption>
-      <p class="fork-root">After a technically acceptable forced expiration, inspect FEV₁/FVC</p>
-      <ul class="fork-arms">
-        <li><strong>Ratio below its lower limit</strong>Air leaves too slowly in the first second relative to the total forced vital capacity: an obstructive pattern. A low FVC here can also reflect air trapping.</li>
-        <li><strong>Ratio preserved, FVC low</strong>A small expired volume raises the possibility of restriction. Poor inspiration or early termination can mimic it. A low total lung capacity confirms restriction.</li>
-        <li><strong>Ratio and FVC preserved</strong>This recording does not demonstrate obstruction or a small FVC. Intermittent airway disease or a cause of dyspnoea outside the airways may still be present.</li>
-      </ul>
-      <p class="atlas-note"><strong>Why check the manoeuvre first?</strong> A hesitant start distorts FEV₁; stopping early reduces FVC and may falsely preserve the ratio. Use appropriate reference limits, not the appearance of a single effort.</p>
-    </figure>
-    </section>
-    <section id="pleura" class="unit" data-rows="T5.33" aria-labelledby="h-pleura"><p class="flag"><abbr class="rank nk" title="Nice to know">NK</abbr> Nice to know</p><h2 id="h-pleura">When the question is about pleural fluid</h2>
-    <p>Pleural aspiration samples fluid for biochemical, cell and other clinical tests to distinguish causes; paired fluid/serum protein and LDH help distinguish an exudate (local disease) from a transudate (systemic pressure/protein imbalance). Pleural biopsy supplies tissue when fluid alone does not answer the question, for example in unexplained recurrent effusion. Both require appropriate specialist assessment, not inference from chest sounds alone.</p>
-    </section>
-    <details class="local companions"><summary>Practise at the bedside<span class="arr" aria-hidden="true"></span></summary><ul>
-    <li><a href="p4a-respiratory-inspection.html">P4A · Watching the chest breathe</a></li>
-    <li><a href="p4b-respiratory-palpation.html">P4B · Feeling expansion and tactile vocal fremitus</a></li>
-    <li><a href="p4c-chest-percussion.html">P4C · Percussing lung fields and reading a chest film</a></li>
-    <li><a href="p4d-respiratory-auscultation.html">P4D · Listening to breath, added sounds and voice</a></li>
-    </ul></details>
-    <section class="case-study" id="worked-case" aria-labelledby="case-heading">
-    <p class="case-label">Worked case</p><h2 id="case-heading">Same dull note, different voice</h2><p class="case-stem">Two patients have a dull right lower chest. In one the spoken words are clear and vibration is strong; in the other the words, vibration and breath sounds are faint.</p><ol class="case-reasoning">
-    <li><strong>Trace the sound path.</strong> Airspace consolidation with an open bronchus can conduct voice well. A layer of pleural fluid separates vibrating lung from the chest wall and reduces the signal.</li>
-    <li><strong>Verify.</strong> Compare chest expansion and percussion boundaries and review imaging. Neither dullness alone nor one transmitted sound proves the diagnosis.</li>
-    </ol></section>
-    <section class="revision" id="recall"><p class="flag">Recall</p><h2>Check your reasoning</h2><p>Try each question, then open the explanation.</p>
-    <details class="quiz"><summary><span class="qtype">Q1</span><span>Why is bronchial breathing normal near the trachea but concerning at a posterior base?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Large-airway sounds normally lose their harsh quality through aerated lung. Reaching a peripheral site clearly can mean the intervening tissue has become dense while the bronchus remains open.</p><p class="answer-link"><a href="#sounds">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q2</span><span>Does a low FVC with preserved FEV1/FVC prove restriction?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>No. It raises the possibility but poor effort or air trapping can reduce FVC. Check test quality and lung volumes, especially total lung capacity.</p><p class="answer-link"><a href="#further">Revisit the explanation</a></p></div></details>
-    <details class="quiz"><summary><span class="qtype">Q3</span><span>What would make blood seen at the mouth more consistent with haemoptysis than haematemesis?</span><span class="arr" aria-hidden="true"></span></summary><div class="answer"><p>Preceding cough and blood mixed with sputum favour a respiratory source; preceding nausea or vomiting with dark altered blood favours a gastrointestinal source. Check nose and mouth, assess stability and never decide by colour alone.</p><p class="answer-link"><a href="#history">Revisit the explanation</a></p></div></details>
-    </section>
-    <footer class="reader-footer"><p class="top-link"><a href="../term-1/t1-bedside-reasoning.html#term-map">Full study map</a> · <a href="#notes">Back to top ↑</a></p>
-    <nav class="pager" aria-label="Previous and next chapters">
-    <a href="../term-1/p3d-abdominal-auscultation.html" rel="prev"><small>← Previous · P3D</small>Listening to bowel and vascular sounds</a>
-    <a href="t6-cardiovascular-system.html" rel="next"><small>Next → · T6</small>History and examination of the cardiovascular system</a>
-    </nav><p class="copyright">© <span data-current-year></span> accela</p></footer>
-    </main>
-  </div>
-  <script>
-    document.querySelector('[data-current-year]').textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    const theme = document.getElementById('theme');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    function currentTheme() { return root.dataset.theme || (scheme.matches ? 'dark' : 'light'); }
-    function updateThemeButton() {
-      const dark = currentTheme() === 'dark';
-      theme.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-      theme.setAttribute('aria-label', theme.title);
-      document.getElementById('theme-icon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    }
-    theme.addEventListener('click', () => {
-      root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ma-notes-theme', root.dataset.theme); } catch (_) { /* Still works for this visit. */ }
-      updateThemeButton();
-    });
-    scheme.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    document.getElementById('print').addEventListener('click', () => window.print());
-    document.getElementById('tools').hidden = false;
 
-    const outline = document.getElementById('outline');
-    const compact = matchMedia('(max-width: 52rem)');
-    function sizeOutline() { outline.open = !compact.matches; }
-    sizeOutline();
-    compact.addEventListener('change', sizeOutline);
-    outline.addEventListener('click', event => {
-      if (compact.matches && event.target.closest('a')) outline.open = false;
+<header class="top"><div class="col">
+  <div class="crumb">
+    <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Bedside Clinic</span></span>
+    <span class="right"><a class="tm" href="#term-map">All topics</a>
+    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+  </div>
+  <h1>History and examination of the respiratory system</h1>
+  <p class="lede"><span><em>Topic</em>T5</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ, SAQ + LAQ</span><span><em>Marks</em>22 marks shared · Topics 5–6</span></p>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="col" role="tablist">
+  <button role="tab" id="t-learn" aria-controls="panel-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
+  <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
+  <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
+  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
+</div></nav>
+
+<main class="col" id="notes" data-format="exam" data-chapter="t5" data-topic="t5" data-term="2" data-track="theory">
+<section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="T5.1 T5.2 T5.8 T5.9 T5.10 T5.11 T5.12 T5.13 T5.14 T5.15" title="Must know">MK</abbr><a href="#history">Cough, sputum, breathlessness, bleeding and pain</a></li><li><abbr class="rank mk" data-row="T5.16 T5.17 T5.18 T5.19 T5.20" title="Must know">MK</abbr><a href="#look">Shape, symmetry and displacement</a></li><li><abbr class="rank mk" data-row="T5.21 T5.22 T5.23" title="Must know">MK</abbr><a href="#feel">Expansion and tactile vocal fremitus</a></li><li><span class="rank none" title="No separate priority">—</span><a href="#tap">Percussion of the lung fields</a></li><li><abbr class="rank mk" data-row="T5.24 T5.25 T5.26" title="Must know">MK</abbr><a href="#sounds">Breath sounds, added sounds and vocal resonance</a></li><li><abbr class="rank mk" data-row="T5.27 T5.28 T5.30" title="Must know">MK</abbr><a href="#first-tests">Basic tests, chest radiograph and sputum examination</a></li><li><abbr class="rank dk" data-row="T5.29 T5.31 T5.32" title="Desirable to know">DK</abbr><a href="#further">CT, MRI, bronchoscopy and lung function</a></li><li><abbr class="rank nk" data-row="T5.33" title="Nice to know">NK</abbr><a href="#pleura">When the question is about pleural fluid</a></li></ul><p class="marks-line weight" data-mark-group="5–6" data-marks="22"><strong>22 marks shared</strong> · <span>Theory Topics 5–6 · full Paper I · Topic 5 eligible: MCQ, SAQ and LAQ</span></p><p class="meta">II BUMS · UNIUG-SUI · Paper I theory · Term II · <a class="map-link" href="../term-1/t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></p></div>
+<nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">From a quiet left base to a useful prediction</a><a href="#spirometry-fork">Read a spirometry result in two questions</a></nav>
+<h2>Understand it first</h2>
+<p>A cough tells you the airway has been irritated; it does not say whether the problem lies in <mark>an airway, an airspace, the pleura or even the heart.</mark> The pleura is the thin covering of the lung and lining of the chest wall; fluid or air can collect in the space between them. The history sets the tempo and the examination locates the disturbance.</p>
+<div class="note"><span class="k">Order of the respiratory examination</span><p>General signs (cyanosis, clubbing, respiratory rate, accessory muscles) → inspection → palpation (trachea, apex beat, expansion, tactile vocal fremitus) → percussion → auscultation (breath sounds, added sounds, vocal resonance) → front, sides and back → investigations.</p></div>
+<h2 id="history">Cough, sputum, breathlessness, bleeding and pain</h2>
+<p>Ask about onset, exercise tolerance compared with baseline, attacks versus progression, exposures, fever, weight change and medicines. <em>Su'āl</em> (<strong>cough</strong>) can be <strong>dry</strong> (airway irritation, some medicines) or <strong>productive</strong> (infection, bronchiectasis); recurrent large volumes of sputum suggest poor airway clearance. Describe <strong>amount, colour, consistency, smell and blood</strong>. Purulence means inflammatory cells, not proof of a particular infection. Pink froth with acute breathlessness can accompany pulmonary oedema. <mark>Never diagnose from sputum appearance alone.</mark></p>
+
+<div class="tw"><table><caption>Sputum and possible meaning</caption>
+<thead>
+<tr>
+<th>Sputum</th>
+<th>Possible meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Sputum">Mucoid, white or clear</td>
+<td data-label="Possible meaning">Asthma, chronic bronchitis, viral infection</td>
+</tr>
+<tr>
+<td data-label="Sputum">Purulent (yellow, green)</td>
+<td data-label="Possible meaning">Bacterial infection, bronchiectasis, lung abscess</td>
+</tr>
+<tr>
+<td data-label="Sputum">Rusty</td>
+<td data-label="Possible meaning">Pneumococcal lobar pneumonia</td>
+</tr>
+<tr>
+<td data-label="Sputum">Pink, frothy</td>
+<td data-label="Possible meaning">Pulmonary oedema</td>
+</tr>
+<tr>
+<td data-label="Sputum">Large volume, foul smelling, layers on standing</td>
+<td data-label="Possible meaning">Bronchiectasis, lung abscess</td>
+</tr>
+<tr>
+<td data-label="Sputum">Blood-streaked</td>
+<td data-label="Possible meaning">Infection, tuberculosis, cancer, bronchiectasis</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Zīqun Nafas</em> is <strong>breathlessness</strong> (dyspnoea). Separate the feeling from respiratory rate, depth, timing and effort that you <strong>observe</strong>. Rapid shallow breaths occur with pleuritic pain; deep sustained breathing may compensate for metabolic acidosis; prolonged noisy expiration suggests obstructed airflow; pauses alternating with waxing and waning breaths suggest periodic breathing. Ask about wheeze, triggers and positional symptoms (<strong>orthopnoea</strong>: breathless lying flat; <strong>paroxysmal nocturnal dyspnoea</strong>: waking breathless).</p>
+
+<div class="tw"><table><caption>MRC breathlessness scale</caption>
+<thead>
+<tr>
+<th>Grade</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Grade">1</td>
+<td data-label="Description">Breathless only on strenuous exercise</td>
+</tr>
+<tr>
+<td data-label="Grade">2</td>
+<td data-label="Description">Breathless hurrying on level ground or walking up a slight hill</td>
+</tr>
+<tr>
+<td data-label="Grade">3</td>
+<td data-label="Description">Walks slower than people of the same age, or stops for breath at own pace</td>
+</tr>
+<tr>
+<td data-label="Grade">4</td>
+<td data-label="Description">Stops for breath after about 100 m or a few minutes on level ground</td>
+</tr>
+<tr>
+<td data-label="Grade">5</td>
+<td data-label="Description">Too breathless to leave the house, or breathless dressing</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nafsud Dam</em> (<strong>haemoptysis</strong>) is blood coughed from the respiratory tract: consider infection including <strong>tuberculosis, bronchiectasis, embolism or tumour</strong>. Clarify coughing versus vomiting and nose or gum bleeding. <mark>Ongoing bleeding or breathing difficulty needs urgent help.</mark></p>
+<p>Sharp pain worse on inspiration or cough suggests <strong>pleural irritation</strong>; tenderness on pressing a rib suggests the chest wall but does not reliably exclude serious disease. Sudden pain with breathlessness raises pneumothorax or embolism; pressure on exertion may be cardiac. Assess circulation and oxygenation, not pain quality in isolation.</p>
+<h2 id="look">Shape, symmetry and displacement</h2>
+<p>Inspect from front, side and back. Compare the usual oval chest with <strong>hyperinflation</strong> (increased front-to-back diameter, "barrel chest"), local recession, deformity of sternum or spine and signs of previous surgery. Watch both sides expand, <strong>accessory muscles</strong> and retractions. An apparently still side may be painful, collapsed or compressed.</p>
+<p>Note <strong>tracheal alignment</strong> at the suprasternal notch and <strong>apical impulse</strong> as independent markers of central position. The <strong>mediastinum</strong> is the central compartment between the lungs, containing the heart and major vessels as well as the trachea. <mark>Volume loss may pull it towards the affected side; a large effusion or tension pneumothorax may push away.</mark> A prominent taut sternomastoid head on the side of a pulled trachea is <strong>Trail's sign</strong>; confirm gently by palpation rather than relying on the silhouette.</p>
+
+<div class="tw"><table class="st"><caption>Chest deformities</caption>
+<thead>
+<tr>
+<th>Deformity</th>
+<th>Description</th>
+<th>Association</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Deformity">Barrel chest</td>
+<td data-label="Description">Increased anteroposterior diameter</td>
+<td data-label="Association">Emphysema, chronic hyperinflation</td>
+</tr>
+<tr>
+<td data-label="Deformity">Pectus excavatum</td>
+<td data-label="Description">Depressed sternum (funnel chest)</td>
+<td data-label="Association">Developmental; usually harmless</td>
+</tr>
+<tr>
+<td data-label="Deformity">Pectus carinatum</td>
+<td data-label="Description">Prominent sternum (pigeon chest)</td>
+<td data-label="Association">Childhood respiratory disease, rickets</td>
+</tr>
+<tr>
+<td data-label="Deformity">Kyphoscoliosis</td>
+<td data-label="Description">Spinal curvature</td>
+<td data-label="Association">Restrictive lung disease</td>
+</tr>
+<tr>
+<td data-label="Deformity">Flattening of one side</td>
+<td data-label="Description">Local retraction</td>
+<td data-label="Association">Fibrosis, collapse</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="feel">Expansion and tactile vocal fremitus</h2>
+<p>Stand behind the seated patient, place hands symmetrically around lower ribs with thumbs near the spine and <strong>compare thumb separation on inspiration</strong> (normally about 5 cm or more). Avoid painful areas. Ask the patient to repeat the same words ("ninety-nine" or "one, one, one") at the same volume while you compare matching interspaces with the ulnar border of your hand: <strong>tactile vocal fremitus</strong> is voice vibration felt through the chest. Compare apices, anterior, lateral and posterior fields down to the bases, avoiding scapulae. <mark>One isolated weak vibration may be due to hand position or a soft voice.</mark></p>
+<h2 id="tap">Percussion of the lung fields</h2>
+<p>Percussion is listed in this theory topic. With one finger firm in an intercostal space, tap its middle phalanx with the other middle finger; <strong>compare mirror-image sites</strong>. Normal aerated lung is <strong>resonant</strong>. The heart and liver are normally dull, so do not compare these areas as if both were lung. <mark>Define and record a boundary rather than tapping harder.</mark> See the percussion station (<a href="p4c-chest-percussion.html">P4C</a>).</p>
+
+<div class="tw"><table><caption>Percussion notes</caption>
+<thead>
+<tr>
+<th>Note</th>
+<th>Where heard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Note">Resonant</td>
+<td data-label="Where heard">Normal lung</td>
+</tr>
+<tr>
+<td data-label="Note">Hyper-resonant</td>
+<td data-label="Where heard">Pneumothorax, emphysema</td>
+</tr>
+<tr>
+<td data-label="Note">Impaired / dull</td>
+<td data-label="Where heard">Consolidation, collapse, fibrosis; normally over heart and liver</td>
+</tr>
+<tr>
+<td data-label="Note">Stony dull</td>
+<td data-label="Where heard">Pleural effusion</td>
+</tr>
+<tr>
+<td data-label="Note">Tympanitic</td>
+<td data-label="Where heard">Over the stomach; large air-filled cavity</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sounds">Breath sounds, added sounds and vocal resonance</h2>
+<p>Normal peripheral <strong>vesicular</strong> breathing is soft, with inspiration longer and no distinct gap; centrally over the large airways <strong>bronchial</strong> breathing is harsher, with a distinct expiratory component and often a gap. <mark>A bronchial quality at a peripheral site is abnormal.</mark> <strong>Wheeze</strong> is musical narrowing of airways, <strong>crepitations</strong> (crackles) are discontinuous popping sounds, a <strong>pleural rub</strong> is localised grating synchronous with respiration. Compare paired sites for a full breath. Spoken words normally sound muffled through the stethoscope; unusually clear words suggest <strong>enhanced vocal resonance</strong> (whispered words clearly heard = whispering pectoriloquy).</p>
+<figure aria-labelledby="visual-title" class="atlas" id="visual-guide">
+<figcaption id="visual-title"><span class="atlas-label">Bedside sequence</span><strong>From a quiet left base to a useful prediction</strong></figcaption>
+<ol class="flow-list">
+<li><strong>Check symmetry</strong><span>Match sites on bare skin and listen through a full cycle; do not compare lung to scapula.</span></li>
+<li><strong>Listen and feel for voice</strong><span>If voice and tactile vibration both fade, something may separate lung from chest wall.</span></li>
+<li><strong>Tap the same site</strong><span>Marked dullness supports fluid; hyperresonance supports air. Assess urgency and confirm with appropriate imaging.</span></li>
+</ol>
+<p class="atlas-note">The same quiet base can be produced by fluid, air, pain-limited breaths or technique. Predict a second sign.</p></figure>
+
+<div class="tw"><table class="st"><caption>Physical signs of common chest conditions</caption>
+<thead>
+<tr>
+<th>Process</th>
+<th>Percussion and vibration</th>
+<th>Breath and voice sounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Process">Consolidation (airspaces filled, airway open)</td>
+<td data-label="Percussion and vibration">Duller; spoken vibrations felt more strongly.</td>
+<td data-label="Breath and voice sounds">Bronchial breathing and clearer, louder transmitted speech; crackles may be present. Denser tissue transmits airway sound.</td>
+</tr>
+<tr>
+<td data-label="Process">Pleural effusion (fluid outside lung)</td>
+<td data-label="Percussion and vibration">Very dull, often called stony dull; vibration reduced over fluid.</td>
+<td data-label="Breath and voice sounds">Reduced breath sounds and voice transmission over fluid. Large collections may push the mediastinum away.</td>
+</tr>
+<tr>
+<td data-label="Process">Pneumothorax (air outside lung)</td>
+<td data-label="Percussion and vibration">More resonant; vibration reduced.</td>
+<td data-label="Breath and voice sounds">Quiet breath sounds; sudden distress and compromised circulation demand emergency assessment without waiting for imaging.</td>
+</tr>
+<tr>
+<td data-label="Process">Collapse with obstructed bronchus</td>
+<td data-label="Percussion and vibration">Dull with reduced vibration; chest expansion reduced.</td>
+<td data-label="Breath and voice sounds">Usually quiet; loss of volume may pull trachea towards the side. A large effusion and collapse can coexist.</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="tw"><table class="st"><caption>Added sounds</caption>
+<thead>
+<tr>
+<th>Sound</th>
+<th>Character</th>
+<th>Associations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Sound">Wheeze (rhonchi)</td>
+<td data-label="Character">Continuous, musical, mainly expiratory</td>
+<td data-label="Associations">Asthma, COPD, localised tumour (fixed monophonic wheeze)</td>
+</tr>
+<tr>
+<td data-label="Sound">Fine crepitations</td>
+<td data-label="Character">Discontinuous, late inspiratory, like hair rubbed by the ear</td>
+<td data-label="Associations">Pulmonary oedema, interstitial fibrosis</td>
+</tr>
+<tr>
+<td data-label="Sound">Coarse crepitations</td>
+<td data-label="Character">Discontinuous, early inspiratory, louder, may change on cough</td>
+<td data-label="Associations">Bronchiectasis, pneumonia</td>
+</tr>
+<tr>
+<td data-label="Sound">Pleural rub</td>
+<td data-label="Character">Creaking or grating in both phases, localised</td>
+<td data-label="Associations">Pleurisy, pulmonary infarction</td>
+</tr>
+<tr>
+<td data-label="Sound">Stridor</td>
+<td data-label="Character">Harsh inspiratory sound from the upper airway</td>
+<td data-label="Associations">Laryngeal or tracheal obstruction: emergency</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="first-tests">Basic tests, chest radiograph and sputum examination</h2>
+<p>Record <strong>oxygen saturation</strong> along with oxygen delivery and the quality of the signal. A <strong>chest radiograph</strong> can show focal airspace opacity, an effusion with a meniscus, a pleural line with no peripheral lung markings, or loss of volume. <mark>Check side, projection, inspiration and rotation first.</mark> Review blood count and targeted clinical laboratory reports on <strong>sputum</strong> (e.g. blood, inflammatory cells, pathogen testing such as acid-fast bacilli or cytology when indicated). An inadequate saliva sample or negative report need not exclude lung disease. Use appropriate respiratory precautions.</p>
+
+<div class="tw"><table><caption>Chest X-ray patterns</caption>
+<thead>
+<tr>
+<th>Condition</th>
+<th>X-ray finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Condition">Consolidation</td>
+<td data-label="X-ray finding">Homogeneous opacity, air bronchogram, no volume loss</td>
+</tr>
+<tr>
+<td data-label="Condition">Pleural effusion</td>
+<td data-label="X-ray finding">Dense opacity with a concave upper border (meniscus), blunted costophrenic angle</td>
+</tr>
+<tr>
+<td data-label="Condition">Pneumothorax</td>
+<td data-label="X-ray finding">Visible pleural edge with no lung markings beyond</td>
+</tr>
+<tr>
+<td data-label="Condition">Collapse</td>
+<td data-label="X-ray finding">Opacity with volume loss, shift of trachea or fissure towards it</td>
+</tr>
+<tr>
+<td data-label="Condition">Hyperinflation</td>
+<td data-label="X-ray finding">More than 6 anterior ribs above the diaphragm, flat diaphragms</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="further">CT, MRI, bronchoscopy and lung function</h2>
+<p><strong>CT</strong> separates airway, parenchymal and pleural abnormalities in cross-section, including bronchiectasis and masses hidden on radiography. <strong>MRI</strong> is useful for selected mediastinal, vascular and chest wall questions, less useful for routine air-filled lung detail. <strong>Bronchoscopy</strong> directly views the airway and can obtain tissue; <strong>bronchoalveolar lavage (BAL)</strong> samples material from a distal lung region for clinical analysis. <mark>These are specialist procedures, not first-line tests for every cough.</mark></p>
+<p><strong>Pulmonary function tests (PFTs)</strong> quantify airflow and volume. <strong>FEV1</strong> is the volume forced out in the first second; <strong>FVC</strong> is total forced vital capacity. A reduced <strong>FEV1/FVC</strong> below the appropriate lower limit (commonly below 0.7) supports <strong>airflow obstruction</strong>. A low FVC with a preserved ratio suggests <strong>restriction</strong>; total lung capacity is needed to confirm it. Poor effort can imitate disease.</p>
+<figure aria-labelledby="spirometry-fork-heading" class="atlas study-map" id="spirometry-fork">
+<figcaption id="spirometry-fork-heading"><span class="atlas-label">Mind map</span><strong>Read a spirometry result in two questions</strong></figcaption>
+<p class="fork-root">After a technically acceptable forced expiration, inspect FEV₁/FVC</p>
+<ul class="fork-arms">
+<li><strong>Ratio below its lower limit</strong>Air leaves too slowly in the first second relative to the total forced vital capacity: an obstructive pattern. A low FVC here can also reflect air trapping.</li>
+<li><strong>Ratio preserved, FVC low</strong>A small expired volume raises the possibility of restriction. Poor inspiration or early termination can mimic it. A low total lung capacity confirms restriction.</li>
+<li><strong>Ratio and FVC preserved</strong>This recording does not demonstrate obstruction or a small FVC. Intermittent airway disease or a cause of dyspnoea outside the airways may still be present.</li>
+</ul>
+<p class="atlas-note"><strong>Why check the manoeuvre first?</strong> A hesitant start distorts FEV₁; stopping early reduces FVC and may falsely preserve the ratio. Use appropriate reference limits, not the appearance of a single effort.</p>
+</figure>
+
+<div class="tw"><table class="st"><caption>Obstructive versus restrictive pattern</caption>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Obstructive (asthma, COPD)</th>
+<th>Restrictive (fibrosis, chest wall)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Measure">FEV1</td>
+<td data-label="Obstructive (asthma, COPD)">Reduced</td>
+<td data-label="Restrictive (fibrosis, chest wall)">Reduced</td>
+</tr>
+<tr>
+<td data-label="Measure">FVC</td>
+<td data-label="Obstructive (asthma, COPD)">Normal or reduced</td>
+<td data-label="Restrictive (fibrosis, chest wall)">Reduced</td>
+</tr>
+<tr>
+<td data-label="Measure">FEV1/FVC</td>
+<td data-label="Obstructive (asthma, COPD)">Reduced (&lt; 0.7)</td>
+<td data-label="Restrictive (fibrosis, chest wall)">Normal or raised</td>
+</tr>
+<tr>
+<td data-label="Measure">Total lung capacity</td>
+<td data-label="Obstructive (asthma, COPD)">Normal or raised</td>
+<td data-label="Restrictive (fibrosis, chest wall)">Reduced</td>
+</tr>
+<tr>
+<td data-label="Measure">Bronchodilator reversibility</td>
+<td data-label="Obstructive (asthma, COPD)">Marked in asthma</td>
+<td data-label="Restrictive (fibrosis, chest wall)">Absent</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pleura">When the question is about pleural fluid</h2>
+<p><strong>Pleural aspiration</strong> samples fluid for biochemical, cell and other clinical tests to distinguish causes; paired fluid/serum protein and LDH help distinguish an <strong>exudate</strong> (local disease) from a <strong>transudate</strong> (systemic pressure/protein imbalance). <strong>Pleural biopsy</strong> supplies tissue when fluid alone does not answer the question, for example in unexplained recurrent effusion. <mark>Both require appropriate specialist assessment, not inference from chest sounds alone.</mark></p>
+
+<div class="tw"><table class="st"><caption>Transudate versus exudate (Light criteria)</caption>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Transudate</th>
+<th>Exudate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Feature">Fluid / serum protein</td>
+<td data-label="Transudate">≤ 0.5</td>
+<td data-label="Exudate">&gt; 0.5</td>
+</tr>
+<tr>
+<td data-label="Feature">Fluid / serum LDH</td>
+<td data-label="Transudate">≤ 0.6</td>
+<td data-label="Exudate">&gt; 0.6</td>
+</tr>
+<tr>
+<td data-label="Feature">Causes</td>
+<td data-label="Transudate">Heart failure, cirrhosis, nephrotic syndrome</td>
+<td data-label="Exudate">Tuberculosis, pneumonia, cancer, pulmonary embolism</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note"><span class="k">Practise at the bedside</span><p><a href="p4a-respiratory-inspection.html">P4A · Watching the chest breathe</a> · <a href="p4b-respiratory-palpation.html">P4B · Feeling expansion and tactile vocal fremitus</a> · <a href="p4c-chest-percussion.html">P4C · Percussing lung fields and reading a chest film</a> · <a href="p4d-respiratory-auscultation.html">P4D · Listening to breath, added sounds and voice</a></p></div>
+<div class="next"><button type="button" data-go="answer"><small>Next</small>Exam answers →</button></div>
+</section>
+
+<section class="panel" id="panel-answer" role="tabpanel" aria-labelledby="t-answer" hidden>
+<h2>Model answers</h2>
+<p>Topic 5 can be asked as <strong>MCQs, short answers or a long answer</strong> (22 marks shared across Topics 5–6).</p>
+<div class="q-exam"><span class="k">Long answer · 10 marks</span><p>Describe the clinical examination of the respiratory system. Give the physical signs of pleural effusion and consolidation.</p><ul aria-label="Suggested mark split" class="marks"><li>General signs <b>1</b></li><li>Inspection <b>1.5</b></li><li>Palpation <b>2</b></li><li>Percussion <b>1.5</b></li><li>Auscultation <b>2</b></li><li>Signs of effusion and consolidation <b>2</b></li></ul></div>
+<p><strong>General:</strong> consent, patient seated at 45° or upright, chest exposed; respiratory rate, distress, accessory muscles, cyanosis, clubbing, lymph nodes, JVP.</p>
+<p><strong>Inspection:</strong> shape (barrel, pectus, kyphoscoliosis), symmetry, movement of both sides, scars, visible veins, intercostal recession, apex impulse.</p>
+<p><strong>Palpation:</strong> tracheal position at the suprasternal notch; apex beat; chest expansion with thumbs; tactile vocal fremitus in matching areas.</p>
+<p><strong>Percussion:</strong> compare mirror sites from apices to bases front, sides and back; note resonant, dull, stony dull or hyper-resonant.</p>
+<p><strong>Auscultation:</strong> breath sounds (vesicular or bronchial, intensity), added sounds (wheeze, crackles, rub), vocal resonance and whispering pectoriloquy.</p>
+<p><strong>Effusion:</strong> reduced expansion; trachea shifted away (large); stony dull; reduced fremitus, breath sounds and vocal resonance.</p>
+<p><strong>Consolidation:</strong> reduced expansion; trachea central; dull; increased fremitus; bronchial breathing, crackles, increased vocal resonance and whispering pectoriloquy.</p>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>What is haemoptysis? Give its causes and how you would differentiate it from haematemesis.</p><ul aria-label="Suggested mark split" class="marks"><li>Definition <b>1</b></li><li>Causes <b>2</b></li><li>Differentiation <b>2</b></li></ul></div>
+<ul>
+<li><strong>Definition:</strong> coughing up blood from the respiratory tract below the larynx (<em>Nafsud Dam</em>).</li>
+<li><strong>Causes:</strong> tuberculosis, bronchiectasis, lung cancer, pneumonia and lung abscess, pulmonary embolism, mitral stenosis, bleeding disorders and anticoagulants.</li>
+<li><strong>Differentiation:</strong> haemoptysis is coughed, bright red, frothy, alkaline and mixed with sputum, often with blood-streaked sputum afterwards; haematemesis is vomited, dark or coffee-ground, acidic, mixed with food and may be followed by melaena. Exclude nose and gum bleeding.</li>
+</ul>
+<div class="q-exam"><span class="k">Short answer · 5 marks</span><p>Describe the normal and abnormal breath sounds and added sounds.</p><ul aria-label="Suggested mark split" class="marks"><li>Vesicular and bronchial <b>2</b></li><li>Added sounds <b>3</b></li></ul></div>
+<ul>
+<li><strong>Vesicular:</strong> soft, low-pitched; inspiration longer than expiration with no gap; normal over most of the lung.</li>
+<li><strong>Bronchial:</strong> harsh, hollow; expiration as long or longer with a gap; normal over the trachea; abnormal peripherally (consolidation, above an effusion, over a large cavity).</li>
+<li><strong>Wheeze:</strong> continuous musical sounds from narrowed airways (asthma, COPD).</li>
+<li><strong>Crackles:</strong> discontinuous; fine late inspiratory (oedema, fibrosis) or coarse early (bronchiectasis, pneumonia).</li>
+<li><strong>Pleural rub:</strong> creaking in both phases, localised (pleurisy).</li>
+</ul>
+<h2>Short notes</h2>
+<div class="sn"><h3>Tactile vocal fremitus</h3><p>Voice vibration felt on the chest wall with the ulnar border of the hand while the patient repeats a phrase. Increased in consolidation (dense tissue with open airway); decreased in effusion, pneumothorax, collapse with an obstructed bronchus and thick chest wall.</p></div>
+<div class="sn"><h3>Mediastinal shift</h3><p>Trachea and apex beat displaced. Towards the lesion: collapse, fibrosis, pneumonectomy. Away from the lesion: large pleural effusion, tension pneumothorax. Trail's sign is a prominent sternomastoid on the side to which the trachea is pulled.</p></div>
+<div class="sn"><h3>Pulmonary function tests</h3><p>Spirometry measures FEV1 and FVC. Obstruction: FEV1/FVC below 0.7 (asthma reverses with bronchodilator; COPD largely does not). Restriction: reduced FVC with normal ratio; confirm with total lung capacity. Effort-dependent.</p></div>
+<div class="next"><button type="button" data-go="cases"><small>Next</small>Clinical cases →</button></div>
+</section>
+
+<section class="panel" id="panel-cases" role="tabpanel" aria-labelledby="t-cases" hidden>
+<h2>Clinical cases</h2>
+<p>Answer in your head first, then open the answer.</p>
+<article class="case"><h3><span class="no">Case 1</span> Same dull note, different voice</h3><p>Two patients have a dull right lower chest. In one the spoken words are clear and vibration is strong; in the other the words, vibration and breath sounds are faint.</p>
+<ol class="ask">
+<li>Trace the sound path.</li>
+<li>How do you verify?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Trace the sound path.</strong> <mark>Airspace consolidation with an open bronchus can conduct voice well.</mark> A layer of pleural fluid separates vibrating lung from the chest wall and reduces the signal.</li>
+<li><strong>Verify.</strong> Compare chest expansion and percussion boundaries and review imaging. Neither dullness alone nor one transmitted sound proves the diagnosis.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 2</span> Harsh sounds at the base</h3><p>Bronchial breathing is heard over the trachea and also at the right posterior base.</p>
+<ol class="ask">
+<li>Why is it normal near the trachea but concerning at a posterior base?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li>Large-airway sounds normally lose their harsh quality through aerated lung. <mark>Reaching a peripheral site clearly can mean the intervening tissue has become dense</mark> while the bronchus remains open.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 3</span> A low FVC</h3><p>Spirometry shows low FVC with a normal FEV1/FVC ratio.</p>
+<ol class="ask">
+<li>Does this prove restriction?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>No.</strong> It raises the possibility but <strong>poor effort or air trapping</strong> can reduce FVC. Check test quality and lung volumes, especially total lung capacity.</li>
+</ol></div></details></article>
+<article class="case"><h3><span class="no">Case 4</span> Blood at the mouth</h3><p>A patient presents with blood at the mouth.</p>
+<ol class="ask">
+<li>What would make it more consistent with haemoptysis than haematemesis?</li>
+</ol><details class="reveal"><summary>Show answer</summary><div class="ans"><ol>
+<li><strong>Preceding cough and blood mixed with sputum</strong> favour a respiratory source; preceding nausea or vomiting with dark altered blood favours a gastrointestinal source. Check nose and mouth, assess stability and never decide by colour alone.</li>
+</ol></div></details></article>
+<div class="next"><button type="button" data-go="revise"><small>Next</small>Revise →</button></div>
+</section>
+
+<section class="panel" id="panel-revise" role="tabpanel" aria-labelledby="t-revise" hidden>
+<h2>Last-minute revision</h2>
+<h3>Key facts</h3>
+<div class="nums"><div><b>≥ 5 cm</b><span>Normal chest expansion</span></div><div><b>Stony dull</b><span>Pleural effusion</span></div><div><b>Hyper-resonant</b><span>Pneumothorax</span></div><div><b>Bronchial breathing</b><span>Consolidation (peripheral)</span></div><div><b>Towards</b><span>Collapse, fibrosis</span></div><div><b>Away</b><span>Effusion, tension pneumothorax</span></div><div><b>&lt; 0.7</b><span>FEV1/FVC in obstruction</span></div><div><b><blockquote>
+<p>0.5 / &gt; 0.6</p>
+</blockquote></b><span>Exudate protein / LDH ratios</span></div></div>
+<h3>Memory hooks</h3>
+<div class="mn"><span class="k">Trachea pulled or pushed</span><p class="hook">"Collapse and fibrosis Cuddle (pull towards); effusion and air Evict (push away)."</p></div>
+<div class="mn"><span class="k">Fremitus up only in consolidation</span><p class="hook">"Solid conducts": consolidation increases fremitus and vocal resonance; air and fluid reduce them.</p></div>
+<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
+</section>
+
+<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Su'āl means: A) Cough   B) Breathlessness   C) Haemoptysis   D) Chest pain  — Answer A. Cough.</li><li>Rusty sputum is classic of: A) Pulmonary oedema   B) Pneumococcal lobar pneumonia   C) Asthma   D) Bronchiectasis  — Answer B. Rusty sputum.</li><li>Pink frothy sputum suggests: A) Tuberculosis   B) Pulmonary oedema   C) Asthma   D) Lung abscess  — Answer B. Pulmonary oedema.</li><li>The trachea is pulled towards the affected side in: A) Large pleural effusion   B) Tension pneumothorax   C) Collapse   D) Consolidation  — Answer C. Volume loss pulls.</li><li>Stony dull percussion note indicates: A) Consolidation   B) Pleural effusion   C) Pneumothorax   D) Emphysema  — Answer B. Fluid.</li><li>Tactile vocal fremitus is increased in: A) Consolidation   B) Pleural effusion   C) Pneumothorax   D) Collapse with obstructed bronchus  — Answer A. Dense tissue with open airway.</li><li>Bronchial breathing at the lung base suggests: A) Pneumothorax   B) Consolidation   C) Asthma   D) Normal lung  — Answer B. Dense tissue transmits airway sound.</li><li>Fine late inspiratory crackles are typical of: A) Asthma   B) Pulmonary fibrosis or oedema   C) Pneumothorax   D) Laryngeal obstruction  — Answer B. Fine crackles.</li><li>A pleural rub is best described as: A) Musical   B) Creaking or grating, synchronous with breathing   C) Inspiratory high-pitched from the upper airway   D) Heard only on coughing  — Answer B. Rub.</li><li>FEV1/FVC below 0.7 indicates: A) Airflow obstruction   B) Restriction   C) Normal lung   D) Poor effort only  — Answer A. Obstruction.</li><li>An exudate has a fluid/serum protein ratio: A) ≤ 0.5   B) &gt; 0.5   C) Exactly 1   D) &lt; 0.3  — Answer B. Light criteria.</li><li>Hyper-resonance with absent breath sounds on one side suggests: A) Effusion   B) Consolidation   C) Pneumothorax   D) Collapse  — Answer C. Air outside the lung.</li></ol>
+<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>What is Zīqun Nafas?</summary><div class="a">Breathlessness (dyspnoea).</div></details><details class="viva"><summary><span class="n">2</span>What is Nafsud Dam?</summary><div class="a">Haemoptysis, blood coughed from the respiratory tract.</div></details><details class="viva"><summary><span class="n">3</span>Give causes of haemoptysis.</summary><div class="a">Tuberculosis, bronchiectasis, lung cancer, pneumonia, pulmonary embolism and mitral stenosis.</div></details><details class="viva"><summary><span class="n">4</span>What is orthopnoea?</summary><div class="a">Breathlessness on lying flat.</div></details><details class="viva"><summary><span class="n">5</span>What is a barrel chest?</summary><div class="a">An increased anteroposterior diameter seen in hyperinflation.</div></details><details class="viva"><summary><span class="n">6</span>What is Trail's sign?</summary><div class="a">A prominent sternomastoid head on the side to which the trachea is pulled.</div></details><details class="viva"><summary><span class="n">7</span>How is chest expansion measured?</summary><div class="a">Hands around the lower ribs, thumbs near the spine, comparing thumb separation on inspiration.</div></details><details class="viva"><summary><span class="n">8</span>What is tactile vocal fremitus?</summary><div class="a">Voice vibration felt through the chest wall.</div></details><details class="viva"><summary><span class="n">9</span>Differentiate vesicular and bronchial breath sounds.</summary><div class="a">Vesicular is soft with longer inspiration and no gap; bronchial is harsh with long expiration and a gap.</div></details><details class="viva"><summary><span class="n">10</span>Give the signs of pleural effusion.</summary><div class="a">Reduced expansion, stony dullness, reduced fremitus, breath sounds and vocal resonance, trachea pushed away if large.</div></details><details class="viva"><summary><span class="n">11</span>Give the signs of consolidation.</summary><div class="a">Dullness, increased fremitus, bronchial breathing, crackles and increased vocal resonance.</div></details><details class="viva"><summary><span class="n">12</span>What is whispering pectoriloquy?</summary><div class="a">Whispered words heard clearly over consolidated lung.</div></details><details class="viva"><summary><span class="n">13</span>What does FEV1 mean?</summary><div class="a">Volume forcibly exhaled in the first second.</div></details><details class="viva"><summary><span class="n">14</span>How do you differentiate a transudate from an exudate?</summary><div class="a">Light criteria: fluid/serum protein above 0.5 or LDH above 0.6 indicate an exudate.</div></details></div>
+</section>
+</main>
+
+<footer class="foot"><div class="col">
+<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="../term-1/p3d-abdominal-auscultation.html"><small>← Previous · P3D</small>Listening to bowel and vascular sounds</a><a rel="next" href="t6-cardiovascular-system.html"><small>Next · T6 →</small>History and examination of the cardiovascular system</a></nav>
+<details class="topics" id="term-map"><summary>All 62 topics</summary><div class="term"><h4>Term I · Theory</h4><ol><li><a class="chapter-entry" href="../term-1/t1-bedside-reasoning.html"><span class="c">T1</span>From a bedside finding to a working diagnosis</a></li><li><a class="chapter-entry" href="../term-1/t2-history-taking.html"><span class="c">T2</span>History taking: reconstructing the illness</a></li><li><a class="chapter-entry" href="../term-1/t3-general-examination.html"><span class="c">T3</span>General examination and the four vital signs</a></li><li><a class="chapter-entry" href="../term-1/t4-digestive-system.html"><span class="c">T4</span>History and examination of the digestive system</a></li></ol></div><div class="term"><h4>Term I · Practical</h4><ol><li><a class="chapter-entry" href="../term-1/p1a-patient-profile.html"><span class="c">P1A</span>Opening the interview and recording the patient profile</a></li><li><a class="chapter-entry" href="../term-1/p1b-chief-complaints.html"><span class="c">P1B</span>Eliciting and presenting chief complaints</a></li><li><a class="chapter-entry" href="../term-1/p1c-present-illness.html"><span class="c">P1C</span>Building the history of the present illness</a></li><li><a class="chapter-entry" href="../term-1/p1d-past-illness.html"><span class="c">P1D</span>Taking a past illness history</a></li><li><a class="chapter-entry" href="../term-1/p1e-treatment-surgery.html"><span class="c">P1E</span>Reconciling medicines, reactions and operations</a></li><li><a class="chapter-entry" href="../term-1/p1f-family-occupation.html"><span class="c">P1F</span>Family history and occupational exposure</a></li><li><a class="chapter-entry" href="../term-1/p1g-personal-social.html"><span class="c">P1G</span>Personal, social and economic history</a></li><li><a class="chapter-entry" href="../term-1/p1h-obstetric-gynaecological.html"><span class="c">P1H</span>Obstetric and gynaecological history</a></li><li><a class="chapter-entry" href="../term-1/p2a-general-appearance.html"><span class="c">P2A</span>The first look at the patient</a></li><li><a class="chapter-entry" href="../term-1/p2b-facial-appearance.html"><span class="c">P2B</span>Facial appearance and expression</a></li><li><a class="chapter-entry" href="../term-1/p2c-build-nutrition.html"><span class="c">P2C</span>Build, nutrition and weight change</a></li><li><a class="chapter-entry" href="../term-1/p2d-gait-stance-posture.html"><span class="c">P2D</span>Gait, stance, posture and decubitus</a></li><li><a class="chapter-entry" href="../term-1/p2e-external-signs.html"><span class="c">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a></li><li><a class="chapter-entry" href="../term-1/p2f-jugular-venous-pressure.html"><span class="c">P2F</span>Measuring the jugular venous pressure</a></li><li><a class="chapter-entry" href="../term-1/p2g-nails.html"><span class="c">P2G</span>Examining nails and recognising clubbing</a></li><li><a class="chapter-entry" href="../term-1/p2h-lymph-nodes.html"><span class="c">P2H</span>Examining regional lymph nodes</a></li><li><a class="chapter-entry" href="../term-1/p2i-skin.html"><span class="c">P2I</span>Describing a skin finding at the bedside</a></li><li><a class="chapter-entry" href="../term-1/p2j-eyes-ears-nose-throat.html"><span class="c">P2J</span>Eyes, ears, nose, mouth and throat</a></li><li><a class="chapter-entry" href="../term-1/p2k-measuring-vitals.html"><span class="c">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a></li><li><a class="chapter-entry" href="../term-1/p3a-abdominal-inspection.html"><span class="c">P3A</span>Inspecting the abdomen</a></li><li><a class="chapter-entry" href="../term-1/p3b-abdominal-palpation.html"><span class="c">P3B</span>Palpating the abdomen and assessing acute pain</a></li><li><a class="chapter-entry" href="../term-1/p3c-abdominal-percussion.html"><span class="c">P3C</span>Percussing the abdomen: gas, liver and free fluid</a></li><li><a class="chapter-entry" href="../term-1/p3d-abdominal-auscultation.html"><span class="c">P3D</span>Listening to bowel and vascular sounds</a></li></ol></div><div class="term"><h4>Term II · Theory</h4><ol><li><a class="chapter-entry" href="t5-respiratory-system.html" aria-current="page"><span class="c">T5</span>History and examination of the respiratory system</a></li><li><a class="chapter-entry" href="t6-cardiovascular-system.html"><span class="c">T6</span>History and examination of the cardiovascular system</a></li><li><a class="chapter-entry" href="t7-pulse.html"><span class="c">T7</span>Nabz: reading the arterial pulse</a></li><li><a class="chapter-entry" href="t8-genitourinary-system.html"><span class="c">T8</span>History and examination of the genitourinary system</a></li><li><a class="chapter-entry" href="t9-urine-and-stool.html"><span class="c">T9</span>Baul wa Barāz: what urine and stool can tell you</a></li></ol></div><div class="term"><h4>Term II · Practical</h4><ol><li><a class="chapter-entry" href="p4a-respiratory-inspection.html"><span class="c">P4A</span>Watching the chest breathe</a></li><li><a class="chapter-entry" href="p4b-respiratory-palpation.html"><span class="c">P4B</span>Feeling expansion and tactile vocal fremitus</a></li><li><a class="chapter-entry" href="p4c-chest-percussion.html"><span class="c">P4C</span>Percussing lung fields and reading a chest film</a></li><li><a class="chapter-entry" href="p4d-respiratory-auscultation.html"><span class="c">P4D</span>Listening to breath, added sounds and voice</a></li><li><a class="chapter-entry" href="p5a-cardiac-inspection.html"><span class="c">P5A</span>Inspecting the precordium and peripheral circulation</a></li><li><a class="chapter-entry" href="p5b-cardiac-palpation.html"><span class="c">P5B</span>Palpating the apex, heaves and thrills</a></li><li><a class="chapter-entry" href="p5c-cardiac-percussion.html"><span class="c">P5C</span>Percussing cardiac dullness</a></li><li><a class="chapter-entry" href="p5d-heart-sounds-ecg.html"><span class="c">P5D</span>Heart sounds, murmurs and the ECG</a></li><li><a class="chapter-entry" href="p6a-pulse-sites-indicators.html"><span class="c">P6A</span>Finding pulse sites and describing each wave</a></li><li><a class="chapter-entry" href="p6c-pulse-comparison.html"><span class="c">P6C</span>Pulse patterns, delays and an absent pulse</a></li><li><a class="chapter-entry" href="p7a-genitourinary-inspection.html"><span class="c">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a></li><li><a class="chapter-entry" href="p7b-genitourinary-palpation.html"><span class="c">P7B</span>Palpating the kidney and differentiating scrotal swellings</a></li><li><a class="chapter-entry" href="p7c-bladder-percussion.html"><span class="c">P7C</span>Percussing a full bladder versus free fluid</a></li><li><a class="chapter-entry" href="p7d-renal-bruit.html"><span class="c">P7D</span>Listening for a renal artery bruit</a></li></ol></div><div class="term"><h4>Term III · Theory</h4><ol><li><a class="chapter-entry" href="../term-3/t10-nervous-system.html"><span class="c">T10</span>History and examination of the nervous system</a></li><li><a class="chapter-entry" href="../term-3/t11-musculoskeletal-system.html"><span class="c">T11</span>History and examination of joints, limbs and spine</a></li></ol></div><div class="term"><h4>Term III · Practical</h4><ol><li><a class="chapter-entry" href="../term-3/p8a-higher-functions.html"><span class="c">P8A</span>Examining higher functions at the bedside</a></li><li><a class="chapter-entry" href="../term-3/p8b-unconscious-patient.html"><span class="c">P8B</span>Assessing an unresponsive patient</a></li><li><a class="chapter-entry" href="../term-3/p8c-cranium-spine.html"><span class="c">P8C</span>Examining the cranium and spine in a neurological patient</a></li><li><a class="chapter-entry" href="../term-3/p8d-cranial-nerves.html"><span class="c">P8D</span>Testing the twelve cranial nerves</a></li><li><a class="chapter-entry" href="../term-3/p8e-motor-functions.html"><span class="c">P8E</span>Examining muscle bulk, tone, power and coordination</a></li><li><a class="chapter-entry" href="../term-3/p8f-sensory-functions.html"><span class="c">P8F</span>Testing and mapping sensory loss</a></li><li><a class="chapter-entry" href="../term-3/p8g-reflexes.html"><span class="c">P8G</span>Eliciting and interpreting reflexes</a></li><li><a class="chapter-entry" href="../term-3/p8h-trophic-changes.html"><span class="c">P8H</span>Examining trophic changes and the insensate foot</a></li><li><a class="chapter-entry" href="../term-3/p8i-cerebellar-functions.html"><span class="c">P8I</span>Examining cerebellar coordination</a></li><li><a class="chapter-entry" href="../term-3/p8j-psychiatric-assessment.html"><span class="c">P8J</span>Psychiatric history and the mental state examination</a></li><li><a class="chapter-entry" href="../term-3/p9a-joint-inspection.html"><span class="c">P9A</span>Inspecting joints and observing functional gait</a></li><li><a class="chapter-entry" href="../term-3/p9b-joint-palpation.html"><span class="c">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a></li><li><a class="chapter-entry" href="../term-3/p9c-joint-movement.html"><span class="c">P9C</span>Examining active and passive joint movement</a></li><li><a class="chapter-entry" href="../term-3/p9d-spine-investigations.html"><span class="c">P9D</span>Examining the spine and interpreting musculoskeletal tests</a></li></ol></div></details>
+  <p class="copy">© <span data-current-year></span> accela · Bedside Clinic · T5 History and examination of the respiratory system</p>
+</div></footer>
+
+<script type="application/json" id="mcq-data">[{"q": "Su'āl means:", "o": ["Cough", "Breathlessness", "Haemoptysis", "Chest pain"], "a": 0, "w": "Cough."}, {"q": "Rusty sputum is classic of:", "o": ["Pulmonary oedema", "Pneumococcal lobar pneumonia", "Asthma", "Bronchiectasis"], "a": 1, "w": "Rusty sputum."}, {"q": "Pink frothy sputum suggests:", "o": ["Tuberculosis", "Pulmonary oedema", "Asthma", "Lung abscess"], "a": 1, "w": "Pulmonary oedema."}, {"q": "The trachea is pulled towards the affected side in:", "o": ["Large pleural effusion", "Tension pneumothorax", "Collapse", "Consolidation"], "a": 2, "w": "Volume loss pulls."}, {"q": "Stony dull percussion note indicates:", "o": ["Consolidation", "Pleural effusion", "Pneumothorax", "Emphysema"], "a": 1, "w": "Fluid."}, {"q": "Tactile vocal fremitus is increased in:", "o": ["Consolidation", "Pleural effusion", "Pneumothorax", "Collapse with obstructed bronchus"], "a": 0, "w": "Dense tissue with open airway."}, {"q": "Bronchial breathing at the lung base suggests:", "o": ["Pneumothorax", "Consolidation", "Asthma", "Normal lung"], "a": 1, "w": "Dense tissue transmits airway sound."}, {"q": "Fine late inspiratory crackles are typical of:", "o": ["Asthma", "Pulmonary fibrosis or oedema", "Pneumothorax", "Laryngeal obstruction"], "a": 1, "w": "Fine crackles."}, {"q": "A pleural rub is best described as:", "o": ["Musical", "Creaking or grating, synchronous with breathing", "Inspiratory high-pitched from the upper airway", "Heard only on coughing"], "a": 1, "w": "Rub."}, {"q": "FEV1/FVC below 0.7 indicates:", "o": ["Airflow obstruction", "Restriction", "Normal lung", "Poor effort only"], "a": 0, "w": "Obstruction."}, {"q": "An exudate has a fluid/serum protein ratio:", "o": ["≤ 0.5", "> 0.5", "Exactly 1", "< 0.3"], "a": 1, "w": "Light criteria."}, {"q": "Hyper-resonance with absent breath sounds on one side suggests:", "o": ["Effusion", "Consolidation", "Pneumothorax", "Collapse"], "a": 2, "w": "Air outside the lung."}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var yr = $("[data-current-year]"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("accela-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("accela-theme", next); } catch (e) {}
+  });
+
+  /* tabs + deep links */
+  var tabs = $$('[role="tab"]'), panels = $$(".panel");
+  function tabId(b) { return b.getAttribute("aria-controls").replace("panel-", ""); }
+  function show(id, focus) {
+    if (!document.getElementById("panel-" + id)) id = tabId(tabs[0]);
+    tabs.forEach(function (b) { var on = tabId(b) === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    panels.forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+    return id;
+  }
+  function setHash(h) { if (location.hash !== "#" + h && history.replaceState) history.replaceState(null, "", "#" + h); }
+  function route(h) {
+    h = decodeURIComponent((h || "").replace(/^#/, ""));
+    if (!h) { show(tabId(tabs[0])); return; }
+    if (document.getElementById("panel-" + h)) { show(h); return; }
+    var el = document.getElementById(h);
+    if (!el) { show(tabId(tabs[0])); return; }
+    var p = el.closest && el.closest(".panel");
+    show(p ? p.id.replace("panel-", "") : tabId(tabs[0]));
+    if (el.tagName === "DETAILS") el.open = true;
+    setTimeout(function () { if (el.scrollIntoView) el.scrollIntoView(); }, 0);
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHash(show(tabId(b))); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return;
+      e.preventDefault(); setHash(show(tabId(tabs[(i + k + tabs.length) % tabs.length]), true));
     });
-    const map = document.getElementById('term-map');
-    if (map) map.open = location.hash === '#term-map';
-    function revealMap() { if (map && location.hash === '#term-map') map.open = true; }
-    revealMap();
-    addEventListener('hashchange', revealMap);
-    document.querySelectorAll('a[href="#term-map"]').forEach(link => link.addEventListener('click', () => { map.open = true; }));
-    let printAnswers = [];
-    addEventListener('beforeprint', () => {
-      for (const item of document.querySelectorAll('.quiz:not([open])')) { item.open = true; printAnswers.push(item); }
+  });
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { setHash(show(b.getAttribute("data-go"))); window.scrollTo(0, $("header.top").offsetHeight); });
+  });
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { var h = a.getAttribute("href"); if (h.length > 1 && document.getElementById(h.slice(1))) { e.preventDefault(); history.pushState ? history.pushState(null, "", h) : (location.hash = h); route(h); } });
+  });
+  route(location.hash);
+  window.addEventListener("hashchange", function () { route(location.hash); });
+
+  /* print: open everything */
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  /* viva */
+  var vt = $("#vivaToggle");
+  if (vt) vt.addEventListener("click", function () {
+    var open = vt.textContent.indexOf("Show") === 0;
+    $$("#vivalist details").forEach(function (d) { d.open = open; });
+    vt.textContent = open ? "Hide all answers" : "Show all answers";
+  });
+
+  /* quiz */
+  var Q = JSON.parse($("#mcq-data").textContent || "[]");
+  var stage = $("#qstage"); if (!stage || !Q.length) return;
+  var N = Q.length, cur = 0, ans = [];
+  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
+  function L(k) { return String.fromCharCode(65 + k); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
+  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
+  function block(i, live) {
+    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
+    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
+    var o = el("div", "opts");
+    q.o.forEach(function (txt, k) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
+      if (pick != null || !live) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
+      } else b.addEventListener("click", function () { ans[i] = k; render(); });
+      o.appendChild(b);
     });
-    addEventListener('afterprint', () => { printAnswers.forEach(item => { item.open = false; }); printAnswers = []; });
-  </script>
+    wrap.appendChild(o);
+    if (pick != null || !live) {
+      var w = el("p", "why");
+      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
+      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
+    }
+    return wrap;
+  }
+  function counters() {
+    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
+    $("#qscore").textContent = nRight() + " correct";
+    $("#qfill").style.width = (nDone() / N * 100) + "%";
+  }
+  function render() {
+    rev.hidden = true;
+    if (cur >= N) return result();
+    res.hidden = true; nav.hidden = false; stage.hidden = false;
+    stage.innerHTML = ""; stage.appendChild(block(cur, true));
+    prevB.disabled = cur === 0;
+    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
+    counters();
+  }
+  function result() {
+    var s = nRight(), pct = Math.round(s / N * 100), msg =
+      pct >= 90 ? "Excellent. You are ready for this topic." :
+      pct >= 70 ? "Good. Review the ones you missed, then try again." :
+      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
+                  "Go through the Learn and Answer tabs, then try again.";
+    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
+    res.innerHTML = "";
+    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
+    res.appendChild(el("p", null, msg));
+    var row = el("div", "row");
+    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
+    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
+    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
+    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
+    row.appendChild(again); row.appendChild(see); res.appendChild(row);
+  }
+  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+  nextB.addEventListener("click", function () { cur++; render(); });
+  render();
+})();
+</script>
 </body>
 </html>
