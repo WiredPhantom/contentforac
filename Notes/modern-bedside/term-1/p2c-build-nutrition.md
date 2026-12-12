@@ -99,30 +99,3 @@ An adult with BMI 31 has eaten little for three weeks after a stroke and feels w
 ::: mn Nutrition assessment
 "ABCD": Anthropometry, Biochemistry, Clinical signs, Diet history.
 :::
-
-# Practice
-
-::: viva
-Q: What is the formula for BMI?
-A: Weight in kilograms divided by height in metres squared.
-Q: What is the normal BMI range?
-A: 18.5 to 24.9 kg/m² (international bands).
-Q: What BMI defines obesity?
-A: 30 or above internationally; lower cutoffs are often used for Asians.
-Q: How is percentage weight loss calculated?
-A: (Previous minus current weight) divided by previous weight, times 100.
-Q: What degree of weight loss is significant?
-A: Unintentional loss of more than 5% over 6–12 months.
-Q: Why can weight be misleading?
-A: Oedema or ascites can mask loss of muscle and fat.
-Q: Where do you look for muscle wasting?
-A: Temples, shoulders and the small muscles of the hands.
-Q: What is koilonychia a sign of?
-A: Iron deficiency.
-Q: What are Bitot spots?
-A: Foamy patches on the conjunctiva in vitamin A deficiency.
-Q: Does a high BMI exclude malnutrition?
-A: No; recent loss or poor intake matters at any size.
-Q: Calculate BMI for 50 kg and 1.60 m.
-A: 50 ÷ 2.56 ≈ 19.5 kg/m².
-:::

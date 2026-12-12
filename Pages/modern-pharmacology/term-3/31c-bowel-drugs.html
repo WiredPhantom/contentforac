@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="31c" data-topic="31" data-term="3">
@@ -770,12 +724,6 @@
 <div class="mn"><span class="k">Diarrhoea treatment</span><p class="hook">"Fluids, Zinc, Food: before Pills."</p></div>
 <div class="mn"><span class="k">Loperamide stop signs</span><p class="hook">"Blood, Burning fever, Belly swollen: no loperamide."</p></div>
 <div class="mn"><span class="k">Laxative groups</span><p class="hook">"Big Old Snakes Slide."</p><p>Bulk, Osmotic, Stimulant, Softener.</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>ORS works because this transporter remains active in secretory diarrhoea: A) Na⁺/K⁺-ATPase in colon   B) Sodium–glucose cotransporter (SGLT1)   C) Chloride channel (CFTR)   D) Proton pump  — Answer B. Water follows sodium and glucose.</li><li>Osmolarity of WHO low-osmolarity ORS: A) 311 mOsm/L   B) 245 mOsm/L   C) 154 mOsm/L   D) 350 mOsm/L  — Answer B. Less stool output and vomiting.</li><li>Loperamide is contraindicated in: A) Traveller's diarrhoea without fever   B) IBS with diarrhoea   C) Bloody diarrhoea with fever   D) Chronic diarrhoea after ileostomy  — Answer C. Risk of toxic megacolon.</li><li>Lactulose is used in hepatic encephalopathy because it: A) Kills all gut bacteria   B) Acidifies colon and traps ammonia   C) Increases protein absorption   D) Blocks GABA receptors  — Answer B. NH₃ → NH₄⁺.</li><li>A bulk-forming laxative: A) Ispaghula   B) Bisacodyl   C) Lactulose   D) Senna  — Answer A. Needs adequate water.</li><li>Lipid pneumonia can result from: A) Lactulose   B) Liquid paraffin   C) Senna   D) Ispaghula  — Answer B. Aspiration of oil.</li><li>Laxative preferred for opioid-induced constipation: A) Bulk-forming   B) Stimulant laxative   C) Liquid paraffin alone   D) Kaolin  — Answer B. Opioids reduce propulsion.</li><li>Zinc dose for a child over 6 months with diarrhoea: A) 5 mg/day   B) 20 mg/day for 14 days   C) 100 mg/day   D) 50 mg weekly  — Answer B. WHO recommendation.</li><li>Racecadotril acts by: A) μ receptor agonism   B) Inhibiting enkephalinase   C) Blocking chloride channels   D) Adsorbing toxins  — Answer B. Antisecretory without slowing transit.</li><li>Magnesium salts as laxatives should be avoided in: A) Pregnancy   B) Kidney failure   C) Haemorrhoids   D) Children  — Answer B. Hypermagnesaemia.</li><li>Agent for bowel preparation before colonoscopy: A) Loperamide   B) Polyethylene glycol with electrolytes   C) Ispaghula   D) Kaolin  — Answer B. Large-volume osmotic lavage.</li><li>Peripheral opioid antagonist for constipation: A) Naloxone IV   B) Methylnaltrexone   C) Loperamide   D) Codeine  — Answer B. Does not reverse analgesia.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Why can a constipated person report small amounts of watery stool?</summary><div class="a">Liquid stool may leak around impacted faeces (overflow); antimotility drugs would worsen it.</div></details><details class="viva"><summary><span class="n">2</span>How do PEG and senna differ?</summary><div class="a">PEG retains water and softens stool; senna stimulates motor and secretory activity, causing more cramping.</div></details><details class="viva"><summary><span class="n">3</span>Why does ORS work in cholera?</summary><div class="a">Sodium–glucose cotransport is intact; glucose carries sodium in and water follows.</div></details><details class="viva"><summary><span class="n">4</span>Composition of WHO low-osmolarity ORS?</summary><div class="a">NaCl 2.6 g, glucose 13.5 g, KCl 1.5 g and trisodium citrate 2.9 g per litre.</div></details><details class="viva"><summary><span class="n">5</span>Why is zinc given in childhood diarrhoea?</summary><div class="a">It shortens and lessens episodes and reduces recurrence by supporting mucosal repair and immunity.</div></details><details class="viva"><summary><span class="n">6</span>When is loperamide contraindicated?</summary><div class="a">Bloody diarrhoea, high fever, C. difficile, severe colitis and young children.</div></details><details class="viva"><summary><span class="n">7</span>Mechanism of lactulose?</summary><div class="a">Bacterial fermentation produces acids and osmotic water retention; acidity traps ammonia.</div></details><details class="viva"><summary><span class="n">8</span>What is the role of antibiotics in acute diarrhoea?</summary><div class="a">Only for specific causes: cholera, dysentery, amoebiasis, giardiasis, C. difficile.</div></details><details class="viva"><summary><span class="n">9</span>Why is liquid paraffin avoided?</summary><div class="a">Aspiration lipid pneumonia, malabsorption of fat-soluble vitamins and anal leakage.</div></details><details class="viva"><summary><span class="n">10</span>What is cathartic colon?</summary><div class="a">A dilated, atonic colon from long-term stimulant laxative abuse.</div></details><details class="viva"><summary><span class="n">11</span>Which laxatives are safe in pregnancy?</summary><div class="a">Bulk-forming agents, lactulose and PEG.</div></details><details class="viva"><summary><span class="n">12</span>Why should laxatives be avoided in undiagnosed abdominal pain?</summary><div class="a">They can perforate an obstructed or inflamed bowel such as in appendicitis.</div></details></div>
 </section>
 </main>
 
@@ -785,7 +733,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 31C Drugs for diarrhoea and constipation</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "ORS works because this transporter remains active in secretory diarrhoea:", "o": ["Na⁺/K⁺-ATPase in colon", "Sodium–glucose cotransporter (SGLT1)", "Chloride channel (CFTR)", "Proton pump"], "a": 1, "w": "Water follows sodium and glucose."}, {"q": "Osmolarity of WHO low-osmolarity ORS:", "o": ["311 mOsm/L", "245 mOsm/L", "154 mOsm/L", "350 mOsm/L"], "a": 1, "w": "Less stool output and vomiting."}, {"q": "Loperamide is contraindicated in:", "o": ["Traveller's diarrhoea without fever", "IBS with diarrhoea", "Bloody diarrhoea with fever", "Chronic diarrhoea after ileostomy"], "a": 2, "w": "Risk of toxic megacolon."}, {"q": "Lactulose is used in hepatic encephalopathy because it:", "o": ["Kills all gut bacteria", "Acidifies colon and traps ammonia", "Increases protein absorption", "Blocks GABA receptors"], "a": 1, "w": "NH₃ → NH₄⁺."}, {"q": "A bulk-forming laxative:", "o": ["Ispaghula", "Bisacodyl", "Lactulose", "Senna"], "a": 0, "w": "Needs adequate water."}, {"q": "Lipid pneumonia can result from:", "o": ["Lactulose", "Liquid paraffin", "Senna", "Ispaghula"], "a": 1, "w": "Aspiration of oil."}, {"q": "Laxative preferred for opioid-induced constipation:", "o": ["Bulk-forming", "Stimulant laxative", "Liquid paraffin alone", "Kaolin"], "a": 1, "w": "Opioids reduce propulsion."}, {"q": "Zinc dose for a child over 6 months with diarrhoea:", "o": ["5 mg/day", "20 mg/day for 14 days", "100 mg/day", "50 mg weekly"], "a": 1, "w": "WHO recommendation."}, {"q": "Racecadotril acts by:", "o": ["μ receptor agonism", "Inhibiting enkephalinase", "Blocking chloride channels", "Adsorbing toxins"], "a": 1, "w": "Antisecretory without slowing transit."}, {"q": "Magnesium salts as laxatives should be avoided in:", "o": ["Pregnancy", "Kidney failure", "Haemorrhoids", "Children"], "a": 1, "w": "Hypermagnesaemia."}, {"q": "Agent for bowel preparation before colonoscopy:", "o": ["Loperamide", "Polyethylene glycol with electrolytes", "Ispaghula", "Kaolin"], "a": 1, "w": "Large-volume osmotic lavage."}, {"q": "Peripheral opioid antagonist for constipation:", "o": ["Naloxone IV", "Methylnaltrexone", "Loperamide", "Codeine"], "a": 1, "w": "Does not reverse analgesia."}]</script>
 <script>
 (function () {
   "use strict";
@@ -846,78 +793,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

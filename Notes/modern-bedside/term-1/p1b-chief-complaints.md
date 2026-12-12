@@ -101,28 +101,3 @@ A patient has ankle swelling for three weeks and breathlessness for one week. Th
 ::: mn Writing complaints
 "Words, When, Which first": the patient's words, the duration, the chronological order.
 :::
-
-# Practice
-
-::: viva
-Q: What is a chief complaint?
-A: The patient's main reason for seeking help, stated as a symptom with its duration.
-Q: What is the Unani term for chief complaints?
-A: Maujūda Aham Shikāyat.
-Q: Should a diagnosis be written as a chief complaint?
-A: No; record symptoms in the patient's words.
-Q: How are chief complaints arranged?
-A: Chronologically, each with its duration.
-Q: Why clarify "dizziness"?
-A: It may mean spinning, weakness or nearly fainting, each with different causes.
-Q: What question helps complete the list?
-A: "What else has been troubling you?"
-Q: How do you record a referral diagnosis?
-A: Attribute it separately: "referred for suspected asthma".
-Q: Where does a chronic known disease go if the patient came with a new symptom?
-A: In the past history; the new symptom is the chief complaint.
-Q: Why not combine symptoms under one label?
-A: They may have different onsets and causes; the label is an unconfirmed inference.
-Q: Is a routine review without a new symptom a valid reason for attendance?
-A: Yes; record it as such rather than inventing a complaint.
-:::

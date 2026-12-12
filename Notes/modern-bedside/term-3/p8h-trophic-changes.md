@@ -109,28 +109,3 @@ A thick area of skin is found under the forefoot.
 ::: mn Foot check
 "Look, Feel, Pulse, Shoe": inspect, sensation, circulation, footwear.
 :::
-
-# Practice
-
-::: viva
-Q: What does trophic mean?
-A: Relating to tissue nourishment and maintenance.
-Q: Name trophic changes of the skin.
-A: Dry, shiny, thin skin with loss of hair and sweating and callus formation.
-Q: What causes trophic changes?
-A: Loss of innervation, repeated trauma and poor perfusion.
-Q: Where do neuropathic ulcers occur?
-A: At pressure points such as under the metatarsal heads and heel.
-Q: How does a neuropathic ulcer differ from an ischaemic one?
-A: It is painless with a warm foot and pulses; the ischaemic ulcer is painful with a cold, pulseless foot.
-Q: What is a Charcot joint?
-A: A destroyed neuropathic joint due to loss of pain and position sense.
-Q: What is the monofilament test?
-A: Pressing a 10 g filament on the sole to test protective sensation.
-Q: Why not test with hot objects?
-A: The patient may be burned without feeling it.
-Q: Name causes of neuropathic feet.
-A: Diabetes, leprosy, alcohol and spinal cord disease.
-Q: Does a palpable pulse exclude a neuropathic ulcer?
-A: No.
-:::

@@ -114,30 +114,3 @@ A breathless patient can only answer in short phrases. The note says "poor histo
 ::: mn Patient profile
 "NASA ROM-SID": Name, Age, Sex, Address, Religion, Occupation, Marital status, Socioeconomic status, Informant, Date of admission.
 :::
-
-# Practice
-
-::: viva
-Q: What is Istefsārāt-e-Umūmī?
-A: The general opening enquiries of the history.
-Q: What does the patient profile include?
-A: Name, age, sex, address, occupation, marital status, religion, socioeconomic status, date of admission, informant and reliability.
-Q: Why record age?
-A: Many diseases have characteristic age groups.
-Q: Why record occupation?
-A: It suggests exposures and the physical demands of daily work.
-Q: Why record address?
-A: For endemic diseases, environment, access to care and follow-up.
-Q: How many identifiers should be checked?
-A: Two, according to local practice; the bed number is not one.
-Q: Who is an informant?
-A: The person who gives the history: the patient, a relative or a witness.
-Q: Why use a trained interpreter rather than a relative?
-A: Accuracy and confidentiality, especially for sensitive questions.
-Q: What do you do if the patient is unstable during the opening?
-A: Stop and call for help; safety comes before demographics.
-Q: How should you start the history?
-A: With an open question such as "What brought you in today?"
-Q: How do you record a limited history?
-A: State the limitation and the source neutrally, not "poor historian".
-:::

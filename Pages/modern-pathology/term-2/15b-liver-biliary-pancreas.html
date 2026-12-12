@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="15b" data-topic="15" data-term="2">
@@ -999,12 +953,6 @@
 <div class="mn"><span class="k">Causes of acute pancreatitis</span><p class="hook">"I GET SMASHED": Idiopathic, Gallstones, Ethanol, Trauma, Steroids, Mumps, Autoimmune, Scorpion sting, Hypercalcaemia/hypertriglyceridaemia, ERCP, Drugs.</p></div>
 <div class="mn"><span class="k">Complications of cirrhosis</span><p class="hook">"Portal hypertension gives VASE": Varices, Ascites, Splenomegaly, Encephalopathy.</p></div>
 <div class="mn"><span class="k">Diabetes microvascular</span><p class="hook">"Can't see, can't pee, can't feel": retinopathy, nephropathy, neuropathy.</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 18</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>Hepatitis virus with a DNA genome: A) HAV   B) HBV   C) HCV   D) HEV  — Answer B. Hepadnavirus.</li><li>Hepatitis D requires co-infection with: A) HAV   B) HBV   C) HCV   D) HEV  — Answer B. Needs HBsAg.</li><li>Hepatitis E is particularly severe in: A) Children   B) Pregnant women   C) Elderly men   D) Vaccinated adults  — Answer B. Endemic settings.</li><li>Chronicity is commonest after: A) HAV   B) HEV   C) HCV   D) HAV and HEV  — Answer C. 55–85%.</li><li>Marker of immunity after hepatitis B vaccination: A) HBsAg   B) Anti-HBs   C) Anti-HBc   D) HBeAg  — Answer B. Surface antibody.</li><li>Councilman bodies in acute hepatitis are: A) Apoptotic hepatocytes   B) Fat droplets   C) Mallory bodies   D) Bile plugs  — Answer A. Acidophil bodies.</li><li>Unconjugated hyperbilirubinaemia with increased urinary urobilinogen suggests: A) Haemolytic jaundice   B) Obstructive jaundice   C) Hepatitis   D) Dubin–Johnson syndrome  — Answer A. Prehepatic.</li><li>Pale stools and dark urine suggest: A) Haemolytic jaundice   B) Obstructive jaundice   C) Gilbert syndrome   D) Physiological jaundice  — Answer B. Posthepatic.</li><li>Markedly raised ALP and GGT suggest: A) Haemolysis   B) Cholestasis   C) Gilbert syndrome   D) Acute hepatitis only  — Answer B. Biliary.</li><li>Cirrhosis is defined by: A) Fatty change   B) Bridging fibrosis with regenerative nodules   C) Hepatocyte necrosis alone   D) Portal inflammation alone  — Answer B. Diffuse architecture change.</li><li>Cells mainly responsible for fibrosis in cirrhosis: A) Kupffer cells   B) Stellate (Ito) cells   C) Hepatocytes   D) Endothelial cells  — Answer B. Myofibroblasts.</li><li>Mallory–Denk bodies are composed of: A) Fat   B) Cytokeratin intermediate filaments   C) Bile   D) Iron  — Answer B. Alcoholic hepatitis.</li><li>Rokitansky–Aschoff sinuses are seen in: A) Acute cholecystitis   B) Chronic cholecystitis   C) Pancreatitis   D) Cirrhosis  — Answer B. Mucosal outpouchings.</li><li>Acalculous cholecystitis is seen in: A) Critically ill patients   B) Pregnancy only   C) Young healthy adults   D) Hepatitis A  — Answer A. Stasis, ischaemia.</li><li>Saponification in acute pancreatitis refers to: A) Haemorrhage   B) Fat necrosis with calcium soaps   C) Pseudocyst   D) Fibrosis  — Answer B. Chalky white.</li><li>A pancreatic pseudocyst lacks: A) Fluid   B) A fibrous wall   C) An epithelial lining   D) Enzymes  — Answer C. Not a true cyst.</li><li>Fasting plasma glucose diagnostic of diabetes: A) ≥ 100 mg/dL   B) ≥ 110 mg/dL   C) ≥ 126 mg/dL   D) ≥ 200 mg/dL  — Answer C. 7.0 mmol/L.</li><li>Kimmelstiel–Wilson lesion is seen in: A) Hypertension   B) Diabetic nephropathy   C) Amyloidosis   D) Lupus nephritis  — Answer B. Nodular glomerulosclerosis.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Which hepatitis viruses spread faeco-orally?</summary><div class="a">Hepatitis A and E.</div></details><details class="viva"><summary><span class="n">2</span>Which hepatitis viruses cause chronic disease and HCC?</summary><div class="a">B, C and D.</div></details><details class="viva"><summary><span class="n">3</span>What is coinfection and superinfection in HDV?</summary><div class="a">Coinfection is simultaneous HBV and HDV; superinfection is HDV in established HBV, which usually becomes chronic.</div></details><details class="viva"><summary><span class="n">4</span>What does anti-HBc indicate?</summary><div class="a">Natural exposure to HBV, not vaccination.</div></details><details class="viva"><summary><span class="n">5</span>Syndromes of viral hepatitis?</summary><div class="a">Asymptomatic, acute, fulminant, chronic hepatitis, carrier state and HCC.</div></details><details class="viva"><summary><span class="n">6</span>Microscopy of acute viral hepatitis?</summary><div class="a">Ballooning, Councilman bodies, spotty necrosis, portal and lobular inflammation.</div></details><details class="viva"><summary><span class="n">7</span>Define jaundice.</summary><div class="a">Yellow discolouration of tissues from raised serum bilirubin.</div></details><details class="viva"><summary><span class="n">8</span>Classify jaundice.</summary><div class="a">Prehepatic (haemolytic), hepatic (hepatocellular) and posthepatic (obstructive).</div></details><details class="viva"><summary><span class="n">9</span>Why is urine bilirubin absent in haemolytic jaundice?</summary><div class="a">Unconjugated bilirubin is albumin-bound and not filtered.</div></details><details class="viva"><summary><span class="n">10</span>Why are stools pale in obstructive jaundice?</summary><div class="a">Bilirubin cannot reach the gut to form stercobilin.</div></details><details class="viva"><summary><span class="n">11</span>Define cirrhosis.</summary><div class="a">Diffuse replacement of liver architecture by fibrous septa and regenerative nodules.</div></details><details class="viva"><summary><span class="n">12</span>Causes of cirrhosis?</summary><div class="a">Alcohol, hepatitis B and C, fatty liver disease, biliary disease, autoimmune, haemochromatosis, Wilson disease.</div></details><details class="viva"><summary><span class="n">13</span>Complications of cirrhosis?</summary><div class="a">Portal hypertension, varices, ascites, encephalopathy, hepatorenal syndrome and HCC.</div></details><details class="viva"><summary><span class="n">14</span>Morphology of alcoholic cirrhosis?</summary><div class="a">Micronodular cirrhosis with pericellular fibrosis, fat and Mallory–Denk bodies.</div></details><details class="viva"><summary><span class="n">15</span>Pathogenesis of acute calculous cholecystitis?</summary><div class="a">Stone obstructing the cystic duct causing distension, chemical injury and ischaemia, then infection.</div></details><details class="viva"><summary><span class="n">16</span>Complications of cholecystitis?</summary><div class="a">Empyema, gangrene, perforation, peritonitis, fistula and gallstone ileus.</div></details><details class="viva"><summary><span class="n">17</span>Commonest causes of acute pancreatitis?</summary><div class="a">Gallstones and alcohol.</div></details><details class="viva"><summary><span class="n">18</span>What is a pseudocyst?</summary><div class="a">A fluid collection walled by granulation or fibrous tissue without an epithelial lining.</div></details><details class="viva"><summary><span class="n">19</span>Type 1 versus type 2 diabetes?</summary><div class="a">Type 1 is autoimmune β-cell destruction; type 2 is insulin resistance with β-cell failure.</div></details><details class="viva"><summary><span class="n">20</span>Diagnostic criteria for diabetes?</summary><div class="a">Fasting glucose ≥ 126, 2-hour OGTT ≥ 200, HbA1c ≥ 6.5%, or random ≥ 200 mg/dL with symptoms.</div></details></div>
 </section>
 </main>
 
@@ -1014,7 +962,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 15b Liver, gallbladder and pancreatic disease</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "Hepatitis virus with a DNA genome:", "o": ["HAV", "HBV", "HCV", "HEV"], "a": 1, "w": "Hepadnavirus."}, {"q": "Hepatitis D requires co-infection with:", "o": ["HAV", "HBV", "HCV", "HEV"], "a": 1, "w": "Needs HBsAg."}, {"q": "Hepatitis E is particularly severe in:", "o": ["Children", "Pregnant women", "Elderly men", "Vaccinated adults"], "a": 1, "w": "Endemic settings."}, {"q": "Chronicity is commonest after:", "o": ["HAV", "HEV", "HCV", "HAV and HEV"], "a": 2, "w": "55–85%."}, {"q": "Marker of immunity after hepatitis B vaccination:", "o": ["HBsAg", "Anti-HBs", "Anti-HBc", "HBeAg"], "a": 1, "w": "Surface antibody."}, {"q": "Councilman bodies in acute hepatitis are:", "o": ["Apoptotic hepatocytes", "Fat droplets", "Mallory bodies", "Bile plugs"], "a": 0, "w": "Acidophil bodies."}, {"q": "Unconjugated hyperbilirubinaemia with increased urinary urobilinogen suggests:", "o": ["Haemolytic jaundice", "Obstructive jaundice", "Hepatitis", "Dubin–Johnson syndrome"], "a": 0, "w": "Prehepatic."}, {"q": "Pale stools and dark urine suggest:", "o": ["Haemolytic jaundice", "Obstructive jaundice", "Gilbert syndrome", "Physiological jaundice"], "a": 1, "w": "Posthepatic."}, {"q": "Markedly raised ALP and GGT suggest:", "o": ["Haemolysis", "Cholestasis", "Gilbert syndrome", "Acute hepatitis only"], "a": 1, "w": "Biliary."}, {"q": "Cirrhosis is defined by:", "o": ["Fatty change", "Bridging fibrosis with regenerative nodules", "Hepatocyte necrosis alone", "Portal inflammation alone"], "a": 1, "w": "Diffuse architecture change."}, {"q": "Cells mainly responsible for fibrosis in cirrhosis:", "o": ["Kupffer cells", "Stellate (Ito) cells", "Hepatocytes", "Endothelial cells"], "a": 1, "w": "Myofibroblasts."}, {"q": "Mallory–Denk bodies are composed of:", "o": ["Fat", "Cytokeratin intermediate filaments", "Bile", "Iron"], "a": 1, "w": "Alcoholic hepatitis."}, {"q": "Rokitansky–Aschoff sinuses are seen in:", "o": ["Acute cholecystitis", "Chronic cholecystitis", "Pancreatitis", "Cirrhosis"], "a": 1, "w": "Mucosal outpouchings."}, {"q": "Acalculous cholecystitis is seen in:", "o": ["Critically ill patients", "Pregnancy only", "Young healthy adults", "Hepatitis A"], "a": 0, "w": "Stasis, ischaemia."}, {"q": "Saponification in acute pancreatitis refers to:", "o": ["Haemorrhage", "Fat necrosis with calcium soaps", "Pseudocyst", "Fibrosis"], "a": 1, "w": "Chalky white."}, {"q": "A pancreatic pseudocyst lacks:", "o": ["Fluid", "A fibrous wall", "An epithelial lining", "Enzymes"], "a": 2, "w": "Not a true cyst."}, {"q": "Fasting plasma glucose diagnostic of diabetes:", "o": ["≥ 100 mg/dL", "≥ 110 mg/dL", "≥ 126 mg/dL", "≥ 200 mg/dL"], "a": 2, "w": "7.0 mmol/L."}, {"q": "Kimmelstiel–Wilson lesion is seen in:", "o": ["Hypertension", "Diabetic nephropathy", "Amyloidosis", "Lupus nephritis"], "a": 1, "w": "Nodular glomerulosclerosis."}]</script>
 <script>
 (function () {
   "use strict";
@@ -1075,78 +1022,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>

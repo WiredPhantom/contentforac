@@ -104,28 +104,3 @@ A note reads: "pain improved with antacid tablets, therefore acid disease".
 ::: mn Pain analysis
 "SOCRATES": Site, Onset, Character, Radiation, Associations, Time course, Exacerbating/relieving factors, Severity.
 :::
-
-# Practice
-
-::: viva
-Q: What is Rūdād-e-Maraze Hāliya?
-A: The history of present illness.
-Q: Where does the history of present illness begin?
-A: At the last time the patient was completely well.
-Q: Expand SOCRATES.
-A: Site, onset, character, radiation, associations, time course, exacerbating and relieving factors, severity.
-Q: What is a pertinent negative?
-A: An important symptom specifically asked about and found absent.
-Q: Why use anchors such as meals or journeys?
-A: They help the patient date events accurately.
-Q: What is "last known well"?
-A: The last time a patient was seen normal; used as onset when the start was not witnessed.
-Q: Does relief after a treatment prove the diagnosis?
-A: No; improvement may be nonspecific or coincidental.
-Q: What is systemic enquiry?
-A: A brief review of all other systems to detect unreported problems.
-Q: Why avoid "all systems normal"?
-A: It implies questions that were not actually asked.
-Q: How should the present illness be presented?
-A: As a clear chronological time line ending with the current state.
-:::

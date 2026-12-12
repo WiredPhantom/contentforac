@@ -118,30 +118,3 @@ Two patients both have a pulse of 80/min, but one feels bounding and the other s
 ::: mn Seven sites, head to foot
 "Can Bring Right Feet Poised To Dance": Carotid, Brachial, Radial, Femoral, Popliteal, Tibial (posterior), Dorsalis pedis.
 :::
-
-# Practice
-
-::: viva
-Q: What is a pulse point?
-A: A site where an artery can be compressed against a firm structure.
-Q: Where is the radial pulse felt?
-A: Just proximal to the wrist crease on the thumb side.
-Q: Where is the brachial pulse felt?
-A: Medial to the biceps tendon at the elbow.
-Q: What precaution is taken with the carotid pulse?
-A: Feel one side at a time and never massage the carotid sinus.
-Q: How is the popliteal pulse felt?
-A: With both hands, fingertips deep in the fossa and the knee partly flexed.
-Q: Where is the posterior tibial pulse?
-A: Behind and below the medial malleolus.
-Q: Where is the dorsalis pedis pulse?
-A: On the dorsum of the foot lateral to the extensor hallucis longus tendon.
-Q: What is Miqdār-i-inbisāṭ?
-A: The amount of expansion of the pulse.
-Q: How do you examine the vessel wall?
-A: Occlude the artery proximally and roll it under the fingers distally.
-Q: What is sinus arrhythmia?
-A: Pulse faster on inspiration and slower on expiration, normal in the young.
-Q: Does an irregularly irregular pulse prove atrial fibrillation?
-A: No; it suggests it, and an ECG confirms.
-:::

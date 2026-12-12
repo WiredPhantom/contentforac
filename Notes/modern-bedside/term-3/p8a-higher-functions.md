@@ -104,30 +104,3 @@ A patient knows their name and the hospital but keeps losing track of your quest
 ::: mn Higher functions
 "COAL MAJ": Consciousness, Orientation, Attention, Language, Memory, Abstraction, Judgement.
 :::
-
-# Practice
-
-::: viva
-Q: What are higher mental functions?
-A: Consciousness, attention, orientation, memory, language, reasoning, perception and judgement.
-Q: What should be checked before testing cognition?
-A: Hearing, vision, language, education and arousal.
-Q: How is orientation tested?
-A: By asking about person, place and time.
-Q: How is attention tested?
-A: Months of the year backwards, serial sevens or digit span.
-Q: Why must registration be checked before recall?
-A: Without registration, failed recall does not show a memory problem.
-Q: What is recent memory?
-A: Memory of recent events or recall after a few minutes.
-Q: How is comprehension tested?
-A: By asking the patient to follow one- and two-step commands.
-Q: Differentiate aphasia and dysarthria.
-A: Aphasia is a language disorder; dysarthria is impaired articulation.
-Q: How is abstract thinking tested?
-A: By interpreting a proverb or explaining similarities.
-Q: What suggests delirium?
-A: Acute onset, fluctuating course and impaired attention.
-Q: Differentiate delirium and dementia.
-A: Delirium is acute and fluctuating; dementia is gradual and progressive.
-:::

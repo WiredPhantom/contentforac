@@ -114,32 +114,3 @@ A student holds the toe on top and bottom during position testing.
 ::: mn Sensory modalities
 "Touch, Pain, Temp; Vibe, Position; then Cortex": light touch, pain, temperature, vibration, position, cortical.
 :::
-
-# Practice
-
-::: viva
-Q: Why demonstrate on the sternum first?
-A: To show the patient what normal feels like.
-Q: Which instrument tests pain?
-A: An approved disposable neurotip, without breaking skin.
-Q: Which tuning fork tests vibration?
-A: 128 Hz.
-Q: Where do you place the fork first?
-A: On a distal bony prominence such as the big toe joint.
-Q: How is joint position sense tested?
-A: Holding the digit at its sides and moving it slightly up or down with eyes closed.
-Q: What is stereognosis?
-A: Recognising an object by touch.
-Q: What is graphesthesia?
-A: Recognising a number traced on the skin.
-Q: When are cortical sensations tested?
-A: Only when primary sensation, attention and language are intact.
-Q: Which tract carries pain and temperature?
-A: The spinothalamic tract.
-Q: Which tract carries vibration and position?
-A: The dorsal columns.
-Q: Which dermatome supplies the umbilicus?
-A: T10.
-Q: What is glove-and-stocking sensory loss?
-A: Distal symmetrical loss in peripheral neuropathy.
-:::

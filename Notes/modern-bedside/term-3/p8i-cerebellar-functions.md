@@ -111,30 +111,3 @@ A patient cannot lift their heel onto the opposite knee.
 ::: mn Cerebellar signs
 "DANISH": Dysdiadochokinesia, Ataxia, Nystagmus, Intention tremor, Scanning speech, Hypotonia.
 :::
-
-# Practice
-
-::: viva
-Q: What does the cerebellum do?
-A: Adjusts the timing, range and accuracy of movement.
-Q: What must be checked before testing coordination?
-A: Power, vision, position sense and joint pain.
-Q: What is dysmetria?
-A: Overshooting or undershooting a target.
-Q: What is dysdiadochokinesia?
-A: Impaired rapid alternating movements.
-Q: What is intention tremor?
-A: Tremor increasing as the target is approached.
-Q: Describe cerebellar speech.
-A: Slurred, scanning and explosive.
-Q: Which side are signs in a cerebellar hemisphere lesion?
-A: The same side.
-Q: What does a midline cerebellar lesion cause?
-A: Truncal and gait ataxia.
-Q: What does a positive Romberg test indicate?
-A: Sensory or vestibular ataxia.
-Q: Describe a cerebellar gait.
-A: Broad-based and staggering, veering to the side of the lesion.
-Q: Give causes of cerebellar signs.
-A: Alcohol, stroke, multiple sclerosis, tumours and drugs such as phenytoin.
-:::

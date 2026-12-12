@@ -123,32 +123,3 @@ A patient has a wet voice and weak cough; a student offers a glass of water.
 ::: mn Eye muscle supply
 "LR6 SO4, rest 3": lateral rectus VI, superior oblique IV, all others III.
 :::
-
-# Practice
-
-::: viva
-Q: Why should ammonia not be used to test smell?
-A: It stimulates the trigeminal nerve.
-Q: How is the optic nerve tested?
-A: Acuity, visual fields, pupillary reflexes and fundoscopy.
-Q: What are the afferent and efferent limbs of the light reflex?
-A: Optic nerve in, oculomotor nerve out.
-Q: What is the position of the eye in a third nerve palsy?
-A: Down and out with ptosis.
-Q: Which nerve supplies the lateral rectus?
-A: The abducens (VI).
-Q: How is the trigeminal motor function tested?
-A: By feeling the masseters while the patient clenches the teeth.
-Q: How do you differentiate UMN and LMN facial palsy?
-A: The forehead is spared in UMN and involved in LMN lesions.
-Q: What are Rinne and Weber tests?
-A: Tuning fork tests to distinguish conductive from sensorineural deafness.
-Q: Which way does the uvula deviate in a vagus palsy?
-A: Towards the normal side.
-Q: How is the accessory nerve tested?
-A: Shoulder shrug and head turning against resistance.
-Q: Which way does the tongue deviate in a hypoglossal palsy?
-A: Towards the weak side.
-Q: What does a normal gag reflex prove about swallowing?
-A: Nothing certain; swallowing needs separate assessment.
-:::

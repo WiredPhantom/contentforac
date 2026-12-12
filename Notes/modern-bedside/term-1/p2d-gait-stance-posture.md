@@ -110,30 +110,3 @@ A patient's limp shortens stance on the left.
 ::: mn Abnormal gaits in verbs
 "Limp, swing, shuffle, stagger, stamp, step high, waddle, scissor": antalgic, hemiplegic, parkinsonian, cerebellar, sensory ataxia, foot drop, proximal weakness, spastic paraparesis.
 :::
-
-# Practice
-
-::: viva
-Q: What is decubitus?
-A: The position a patient adopts in bed.
-Q: What is orthopnoea?
-A: Breathlessness on lying flat, relieved by sitting up.
-Q: Which posture suggests peritonitis?
-A: Lying still, afraid to move.
-Q: Which posture suggests colic?
-A: Restless, rolling about.
-Q: Describe an antalgic gait.
-A: A shortened stance phase on the painful side.
-Q: Describe a hemiplegic gait.
-A: The stiff leg swings outward in a circle (circumduction) with the arm flexed.
-Q: Describe a parkinsonian gait.
-A: Stooped, short shuffling steps, reduced arm swing, difficulty starting and turning.
-Q: What causes a high-stepping gait?
-A: Foot drop.
-Q: What causes a waddling gait?
-A: Weakness of the hip girdle muscles.
-Q: When should gait not be tested?
-A: In acute instability, suspected fracture or severe breathlessness.
-Q: Why let the patient use their usual walking aid?
-A: For safety and to see everyday function.
-:::

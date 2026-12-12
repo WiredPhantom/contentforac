@@ -118,30 +118,3 @@ A pulse is newly absent in a painful cold foot.
 ::: mn Acute ischaemic limb
 "Six Ps": Pain, Pallor, Pulselessness, Paraesthesia, Paralysis, Perishingly cold.
 :::
-
-# Practice
-
-::: viva
-Q: What does a slow-rising pulse suggest?
-A: Aortic stenosis.
-Q: What does a collapsing pulse suggest?
-A: Aortic regurgitation or a high-output state.
-Q: What does a very slow pulse with syncope suggest?
-A: Heart block; an ECG is needed.
-Q: How do you verify an apparently absent pulse?
-A: Relax the limb, check the landmark, adjust pressure, compare the other side and another artery, and assess perfusion.
-Q: What are the six Ps?
-A: Pain, pallor, pulselessness, paraesthesia, paralysis and perishingly cold.
-Q: How is radio-radial comparison done?
-A: Feel both radial pulses simultaneously for amplitude and timing.
-Q: Give causes of unequal radial pulses.
-A: Aortic dissection, subclavian stenosis, Takayasu arteritis and cervical rib.
-Q: What is radiofemoral delay?
-A: A femoral pulse arriving later and weaker than the radial.
-Q: What is the classic cause of radiofemoral delay?
-A: Coarctation of the aorta.
-Q: Why must the pulses be felt simultaneously?
-A: Rates taken one after another can be equal even when one wave arrives later.
-Q: Should you compress both carotids to compare them?
-A: Never.
-:::

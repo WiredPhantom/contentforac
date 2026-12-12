@@ -103,28 +103,3 @@ A retired teacher is breathless.
 ::: mn Personal history
 "DABS-HAS": Diet, Appetite, Bowel, Sleep, Habits, Activity, Social circumstances (and bladder).
 :::
-
-# Practice
-
-::: viva
-Q: What does the personal history include?
-A: Diet, appetite, sleep, bowel and bladder habits, habits such as tobacco and alcohol, and activity.
-Q: How are pack-years calculated?
-A: Cigarettes per day divided by 20, multiplied by years smoked.
-Q: Calculate pack-years for 10 cigarettes a day for 20 years.
-A: 0.5 × 20 = 10 pack-years.
-Q: What is the CAGE questionnaire?
-A: Four screening questions for alcohol problems: Cut down, Annoyed, Guilty, Eye-opener.
-Q: Why ask about sleep?
-A: Disturbance may reflect pain, breathlessness, urinary frequency or mood.
-Q: Why ask about housing and ventilation?
-A: They affect infections such as tuberculosis and safety at discharge.
-Q: Why ask about the cost of medicines?
-A: Inability to pay may explain apparent treatment failure.
-Q: How should sensitive questions be asked?
-A: Privately, with permission, without judgement, explaining confidentiality.
-Q: Why record independence before illness?
-A: It is the baseline for judging new loss of function.
-Q: Should a social label be used instead of details?
-A: No; record concrete facts about living, working and access to care.
-:::

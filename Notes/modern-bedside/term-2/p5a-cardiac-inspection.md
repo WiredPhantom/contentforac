@@ -100,30 +100,3 @@ The apex cannot be seen in a well-built patient.
 ::: mn Precordial inspection
 "SSDPV": Shape, Scars, Devices, Pulsations, Veins.
 :::
-
-# Practice
-
-::: viva
-Q: What is the precordium?
-A: The front of the chest over the heart.
-Q: In what position is the CVS examined?
-A: Reclining at about 45°.
-Q: What does a midline sternotomy scar suggest?
-A: Previous open heart surgery such as valve replacement or bypass grafting.
-Q: What does a left thoracotomy scar suggest?
-A: Mitral valvotomy or repair of a ductus or coarctation.
-Q: What is a malar flush?
-A: Purplish cheeks seen in mitral stenosis.
-Q: What is Corrigan sign?
-A: Visible forceful carotid pulsation in aortic regurgitation.
-Q: Name hand signs of infective endocarditis.
-A: Splinter haemorrhages, Osler nodes, Janeway lesions and clubbing.
-Q: What is normal capillary refill time?
-A: Less than 2 seconds.
-Q: What does a box under the clavicle indicate?
-A: A pacemaker or defibrillator.
-Q: Why look at the legs in a cardiac examination?
-A: For oedema and saphenous vein harvest scars.
-Q: Does a scar tell you the indication for surgery?
-A: No; ask the patient and check records.
-:::

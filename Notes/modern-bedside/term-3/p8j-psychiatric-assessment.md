@@ -114,30 +114,3 @@ A patient reports imminent self-harm but asks you to keep it secret.
 ::: mn Mental state examination
 "ASEPTIC": Appearance and behaviour, Speech, Emotion (mood and affect), Perception, Thought, Insight, Cognition.
 :::
-
-# Practice
-
-::: viva
-Q: Differentiate psychiatric history and mental state examination.
-A: History describes change over time; MSE describes the present state.
-Q: What is mood?
-A: The patient's sustained reported emotion.
-Q: What is affect?
-A: The observed expression of emotion.
-Q: What is a delusion?
-A: A fixed false belief not explained by cultural background.
-Q: Differentiate illusion and hallucination.
-A: An illusion misinterprets a real stimulus; a hallucination occurs without one.
-Q: What is thought form?
-A: How ideas are connected in speech.
-Q: What is insight?
-A: The patient's understanding of their illness and need for help.
-Q: Does asking about suicide increase risk?
-A: No; it should be asked directly and calmly.
-Q: What should you do if a patient reports imminent self-harm?
-A: Involve the responsible clinician immediately and keep the patient safe.
-Q: What suggests delirium rather than primary psychiatric illness?
-A: Acute fluctuating inattention with physical illness.
-Q: What is collateral history?
-A: Information from relatives or others, obtained with appropriate consent.
-:::

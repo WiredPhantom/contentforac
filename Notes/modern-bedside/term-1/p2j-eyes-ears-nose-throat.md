@@ -121,30 +121,3 @@ A student looks at the resting palate only.
 ::: mn Pupil report
 "PERRLA": Pupils Equal, Round, Reactive to Light and Accommodation.
 :::
-
-# Practice
-
-::: viva
-Q: What is ptosis?
-A: Drooping of the upper eyelid.
-Q: What is the direct light reflex?
-A: Constriction of the pupil in the eye into which light is shone.
-Q: What is the consensual light reflex?
-A: Constriction of the opposite pupil when light is shone into one eye.
-Q: What does PERRLA mean?
-A: Pupils equal, round, reactive to light and accommodation.
-Q: What causes pinpoint pupils?
-A: Opioids, organophosphate poisoning and pontine lesions.
-Q: What is anisocoria?
-A: Unequal pupil sizes.
-Q: What is xanthelasma?
-A: Yellow lipid plaques near the eyelids.
-Q: What is angular stomatitis?
-A: Cracking at the corners of the mouth, often from vitamin B or iron deficiency.
-Q: What does a white plaque that scrapes off suggest?
-A: Oral candidiasis.
-Q: Which way does the uvula deviate in a vagus nerve lesion?
-A: Towards the normal side.
-Q: What should you do with stridor or drooling?
-A: Call for help immediately; do not force a throat examination.
-:::

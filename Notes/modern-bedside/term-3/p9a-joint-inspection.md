@@ -109,30 +109,3 @@ A painful knee looks normal in colour.
 ::: mn What to look at
 "SEADS": Swelling, Erythema, Atrophy, Deformity, Skin changes.
 :::
-
-# Practice
-
-::: viva
-Q: Why observe a functional task first?
-A: It shows which movement hurts and how the patient compensates.
-Q: From which views is a joint inspected?
-A: Front, side and behind, comparing both sides.
-Q: What should be looked for on inspection?
-A: Swelling, redness, deformity, wasting, scars and alignment.
-Q: What is genu varum?
-A: Bow legs, with knees apart.
-Q: What is genu valgum?
-A: Knock knees.
-Q: What is ulnar deviation?
-A: Drift of the fingers towards the ulnar side at the MCP joints, typical of rheumatoid arthritis.
-Q: Where may hip pain be felt?
-A: In the groin or the knee.
-Q: Does a limp identify the affected joint?
-A: No; it only shows painful loading.
-Q: What does GALS stand for?
-A: Gait, Arms, Legs, Spine.
-Q: What are tophi?
-A: Chalky urate deposits of chronic gout.
-Q: Why report what was only reported and not seen?
-A: To separate examination findings from history when tests were deferred.
-:::

@@ -100,28 +100,3 @@ A patient had a stroke two years ago and now has new weakness.
 ::: mn Chronic disease screen
 "THREAD": Tuberculosis, Hypertension, Rheumatic fever, Epilepsy, Asthma, Diabetes (plus heart, kidney and thyroid disease).
 :::
-
-# Practice
-
-::: viva
-Q: What is Rūdād-e-Sābiqa?
-A: The past history (previous illnesses).
-Q: What is the first question in the past history?
-A: Whether a similar episode has occurred before.
-Q: Which chronic diseases are routinely asked about?
-A: Hypertension, diabetes, tuberculosis, asthma, epilepsy, heart, kidney and thyroid disease.
-Q: Why ask about rheumatic fever in childhood?
-A: It can cause later rheumatic heart disease.
-Q: Why ask about TB contact in chronic cough?
-A: Tuberculosis is an important cause of chronic cough.
-Q: Is a scar proof of a past disease?
-A: No; it prompts a question but must be verified.
-Q: How do you record an unverified diagnosis?
-A: As reported, with the source and lack of records stated.
-Q: Why record baseline function after an old illness?
-A: To distinguish old deficits from new ones.
-Q: Where do allergies go?
-A: In the past or treatment history, with the nature of the reaction.
-Q: Why ask about immunisation?
-A: It changes the likelihood of some infections, such as tetanus or hepatitis B.
-:::

@@ -99,28 +99,3 @@ A patient develops a newly asymmetric smile with slurred speech this morning.
 ::: mn Facial movement tests
 "Raise, Close, Smile": raise eyebrows, close eyes tightly, smile.
 :::
-
-# Practice
-
-::: viva
-Q: What is facies?
-A: A recognisable facial appearance associated with some conditions.
-Q: What is mitral facies?
-A: Flushed, purplish cheeks seen in mitral stenosis.
-Q: Describe myxoedema facies.
-A: Puffy face, dry skin, thinning of the outer eyebrows and a dull expression.
-Q: What is a mask-like face?
-A: An expressionless face with reduced blinking, seen in parkinsonism.
-Q: What is a moon face?
-A: A rounded, plethoric face from steroid excess.
-Q: What is Hippocratic facies?
-A: Sunken eyes, hollow cheeks and a pinched nose in severe illness.
-Q: How do you test facial movement?
-A: Ask the patient to raise eyebrows, close eyes tightly and smile.
-Q: Why compare rest, conversation and command?
-A: They test spontaneous and voluntary movement separately.
-Q: Can you diagnose a disease from the face alone?
-A: No; facies prompts a targeted examination.
-Q: What does sudden facial asymmetry with slurred speech need?
-A: Urgent neurological assessment, noting last known well.
-:::

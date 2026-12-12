@@ -114,30 +114,3 @@ An older man has a painless, hard, fixed node in the left supraclavicular fossa.
 ::: mn Node description
 "SSS-CTMS": Site, Size, Shape/number, Consistency, Tenderness, Matting/Mobility, Skin.
 :::
-
-# Practice
-
-::: viva
-Q: What are Ghudude lymfāwi?
-A: Lymph nodes.
-Q: How do you palpate lymph nodes?
-A: With relaxed finger pads in gentle circular movements against deeper tissue, comparing sides.
-Q: From which side are the neck nodes best examined?
-A: From behind the seated patient with the head slightly flexed.
-Q: What is Virchow node?
-A: An enlarged left supraclavicular node, classically from abdominal cancer.
-Q: What does the epitrochlear node drain?
-A: The ulnar side of the hand and forearm.
-Q: What features of a node do you describe?
-A: Site, size, number, consistency, tenderness, matting, mobility and overlying skin.
-Q: What does matting suggest?
-A: Tuberculosis or malignancy.
-Q: What consistency suggests lymphoma?
-A: Rubbery.
-Q: What is generalised lymphadenopathy?
-A: Enlargement of two or more non-contiguous node groups.
-Q: Give causes of generalised lymphadenopathy.
-A: Tuberculosis, HIV, lymphoma, leukaemia and some viral infections.
-Q: What should be examined when nodes are generalised?
-A: The liver and spleen and all node groups.
-:::

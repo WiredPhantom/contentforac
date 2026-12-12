@@ -95,28 +95,3 @@ A student hears a rumble once and calls it a bruit.
 ::: mn Is it a bruit?
 "Same place, same pulse, every time."
 :::
-
-# Practice
-
-::: viva
-Q: What is a bruit?
-A: An audible sound of turbulent arterial flow.
-Q: Where do you listen for a renal bruit?
-A: Above and lateral to the umbilicus on each side, and the flanks and back.
-Q: Which part of the stethoscope is used?
-A: The diaphragm, applied lightly.
-Q: Why compare with the midline?
-A: To distinguish a renal bruit from transmitted aortic sound.
-Q: How do you time a bruit?
-A: By palpating the pulse while listening.
-Q: Which is more specific: systolic or systolic–diastolic bruit?
-A: Systolic–diastolic.
-Q: What causes renal artery stenosis?
-A: Atherosclerosis and fibromuscular dysplasia.
-Q: Give clinical clues to renal artery stenosis.
-A: Resistant or sudden-onset hypertension, worsening kidney function on ACE inhibitors and unequal kidney size.
-Q: Does absence of a bruit exclude stenosis?
-A: No.
-Q: How is renal artery stenosis confirmed?
-A: Doppler ultrasound, CT or MR angiography.
-:::

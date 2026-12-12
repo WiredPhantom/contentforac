@@ -97,28 +97,3 @@ A case sheet says the patient is "cooperative".
 ::: mn General survey
 "Can Patients Breathe Comfortably?": Consciousness, Position, Breathing, Colour (then build, hydration, attachments).
 :::
-
-# Practice
-
-::: viva
-Q: What is the first step of the general examination?
-A: Introduce, get consent and observe from the end of the bed.
-Q: Why is "looks ill" a poor description?
-A: It is a conclusion, not a reproducible observation.
-Q: What does inability to speak in full sentences suggest?
-A: Significant breathlessness.
-Q: What is decubitus?
-A: The position the patient adopts in bed.
-Q: Why note attachments such as oxygen?
-A: They change the meaning of symptoms and measurements.
-Q: How do you assess orientation?
-A: Ask about time, place and person.
-Q: What are signs of dehydration on general survey?
-A: Dry tongue, sunken eyes and reduced skin turgor.
-Q: What should you do if the patient is drowsy?
-A: Call for help and assess airway, breathing and circulation.
-Q: Why describe behaviour rather than say "cooperative"?
-A: Specific observations are reproducible and show function.
-Q: Can a quiet patient be seriously ill?
-A: Yes; reduced interaction may mean impaired consciousness.
-:::

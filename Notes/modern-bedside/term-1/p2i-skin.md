@@ -112,30 +112,3 @@ One patient has a painless ulcer under the big-toe joint with reduced sensation;
 ::: mn Lesion description
 "DCM ACT": Distribution, Colour, Morphology, Arrangement, Configuration, Texture.
 :::
-
-# Practice
-
-::: viva
-Q: What is Imteḥān-e-Jild?
-A: Examination of the skin.
-Q: Define macule.
-A: A flat change in skin colour less than 1 cm.
-Q: Define papule.
-A: A raised solid lesion less than 1 cm.
-Q: What is a plaque?
-A: A raised, flat-topped lesion larger than 1 cm.
-Q: Differentiate vesicle and bulla.
-A: Both are fluid-filled; a vesicle is under 0.5 cm and a bulla larger.
-Q: What is a wheal?
-A: A transient, raised, itchy swelling as in urticaria.
-Q: What is purpura?
-A: Bleeding into the skin that does not blanch on pressure.
-Q: What is diascopy?
-A: Pressing a glass slide on a lesion to see whether it blanches.
-Q: Why is a non-blanching rash with fever urgent?
-A: It may indicate serious infection such as meningococcal septicaemia.
-Q: What is lichenification?
-A: Thickened skin with exaggerated markings from chronic rubbing.
-Q: What features describe an ulcer?
-A: Site, size, shape, edge, floor, base, discharge, surrounding skin, sensation and pulses.
-:::

@@ -20,18 +20,18 @@ Usage (from the repository root or this folder; needs beautifulsoup4 + markdown)
     python3 scripts/modern_exam/build.py modern-pharmacology --check   # exit 1 if a page is out of date
 
 Markdown conventions (see Notes/<subject>/README.md for the full list):
-    # Learn / # Answer / # Cases / # Revise / # Practice   the five tabs, in this order
+    # Learn / # Answer / # Cases / # Revise                the four tabs, in this order
     [[fig:<id>]]                                           place a figure from the earlier page
     ## Heading {#old-id}                                   keep every old section id (links point at them)
     ==text==                                               highlighter
     ::: note Title | ::: warn Title | ::: steps | ::: laq | ::: sn Title
     ::: case Title (answer after a line '???') | ::: mn Label | ::: nums
-    ::: mcq  (? stem / - wrong / + right / = why)   ::: viva (Q: / A:)
     ::: end every container with a line ':::'
+
+No MCQs or viva on the pages: the flashcards for each page live in Jsons/<subject>/.../<page>.json.
 """
 import datetime
 import html
-import json
 import re
 import shutil
 import sys
@@ -48,7 +48,7 @@ SUBJECTS = {
     'modern-pharmacology': {'name': 'Modern Pharmacology', 'paper': 'Paper I'},
     # meta: rebuilt per page because the old pages counted chapters per term
     'modern-pathology': {'name': 'Modern Pathology', 'paper': 'Paper II', 'meta': 'UNIUG-MA · II BUMS · Paper II'},
-    # theory (T) lessons and practical (P) stations; practical pages have viva but no MCQs
+    # theory (T) lessons and practical (P) stations
     'modern-bedside': {'name': 'Bedside Clinic', 'paper': 'Paper I'},
     # one shared topic (5a-5e) in a flat folder, no term-N subfolders
     'microbiology': {'name': 'Microbiology', 'paper': 'Paper I', 'flat': True},
@@ -67,11 +67,11 @@ MICRO_OBJECTIVES = {
            ('5.6', 'NK', '#viral-replication', 'Describe viral replication and laboratory diagnosis.')],
 }
 SKIP_IDS = {'notes', 'worked-case', 'recall', 'case-title', 'h-recall'}
-TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise'), ('practice', 'Practice')]
-NEXT_LABEL = {'answer': 'Exam answers', 'cases': 'Clinical cases', 'revise': 'Revise', 'practice': 'Practice: MCQs and viva'}
+TABS = [('learn', 'Learn'), ('answer', 'Answer'), ('cases', 'Cases'), ('revise', 'Revise')]
+NEXT_LABEL = {'answer': 'Exam answers', 'cases': 'Clinical cases', 'revise': 'Revise'}
 RANK_NAME = {'MK': 'Must know', 'DK': 'Desirable to know', 'NK': 'Nice to know'}
 TERM_NAME = {'1': 'Term I', '2': 'Term II', '3': 'Term III'}
-MIN = {'mcq': 10, 'viva': 10, 'case': 3}
+MIN = {'case': 3}
 
 
 class BuildError(Exception):
@@ -210,7 +210,9 @@ CONTAINER = re.compile(r'^:::\s*(\w+)\s*(.*?)\s*$')
 def split_tabs(text):
     parts, cur = {}, None
     for line in text.splitlines():
-        m = re.match(r'^#\s+(Learn|Answer|Cases|Revise|Practice)\s*$', line)
+        m = re.match(r'^#\s+(Learn|Answer|Cases|Revise)\s*$', line)
+        if re.match(r'^#\s+Practice\s*$', line):
+            raise BuildError('there is no Practice tab any more: flashcards go in Jsons/<subject>/.../<page>.json')
         if m:
             cur = m.group(1).lower()
             if cur in parts:
@@ -227,7 +229,7 @@ def split_tabs(text):
         raise BuildError('missing tabs: ' + ', '.join(missing))
     order = [t for t in parts]
     if order != [t for t, _ in TABS]:
-        raise BuildError('tabs must be in the order Learn, Answer, Cases, Revise, Practice')
+        raise BuildError('tabs must be in the order Learn, Answer, Cases, Revise')
     return {k: '\n'.join(v) for k, v in parts.items()}
 
 
@@ -248,8 +250,6 @@ def inline(text):
 class Ctx:
     def __init__(self, info):
         self.info = info
-        self.mcq = []
-        self.viva = []
         self.cases = 0
         self.figs_used = []
 
@@ -313,51 +313,8 @@ def render_container(kind, title, body, ctx):
                 raise BuildError(f'nums: use "- **value** meaning": {line[:50]!r}')
             cells.append(f'<div><b>{inline(m.group(1))}</b><span>{inline(m.group(2))}</span></div>')
         return '<div class="nums">' + ''.join(cells) + '</div>'
-    if kind == 'mcq':
-        cur = None
-        for raw in body.splitlines():
-            line = raw.strip()
-            if not line:
-                continue
-            tag, rest = line[0], line[1:].strip()
-            if tag == '?':
-                cur = {'q': rest, 'o': [], 'a': None, 'w': ''}
-                ctx.mcq.append(cur)
-            elif cur is None:
-                raise BuildError(f'mcq: option before a "?" stem: {line[:50]!r}')
-            elif tag in '-+':
-                if tag == '+':
-                    if cur['a'] is not None:
-                        raise BuildError(f'mcq: two right answers in {cur["q"][:50]!r}')
-                    cur['a'] = len(cur['o'])
-                cur['o'].append(rest)
-            elif tag == '=':
-                cur['w'] = rest
-            else:
-                raise BuildError(f'mcq: unknown line {line[:50]!r}')
-        for q in ctx.mcq:
-            if q['a'] is None or len(q['o']) < 3:
-                raise BuildError(f'mcq: needs 3+ options and one "+": {q["q"][:60]!r}')
-        return ''
-    if kind == 'viva':
-        cur = None
-        for raw in body.splitlines():
-            line = raw.strip()
-            if not line:
-                continue
-            if line.startswith('Q:'):
-                cur = [line[2:].strip(), '']
-                ctx.viva.append(cur)
-            elif line.startswith('A:') and cur is not None:
-                cur[1] = line[2:].strip()
-            elif cur is not None and cur[1]:
-                cur[1] += ' ' + line
-            else:
-                raise BuildError(f'viva: unexpected line {line[:50]!r}')
-        for q, a in ctx.viva:
-            if not a:
-                raise BuildError(f'viva: no answer for {q[:60]!r}')
-        return ''
+    if kind in ('mcq', 'viva'):
+        raise BuildError(f'::: {kind} is no longer used: put the questions in the page flashcards (Jsons/)')
     raise BuildError(f'unknown container ::: {kind}')
 
 
@@ -555,29 +512,6 @@ def jumps(info):
             + ''.join(links) + '</nav>') if links else ''
 
 
-def practice_extras(ctx):
-    viva = ''.join(
-        f'<details class="viva"><summary><span class="n">{i}</span>{inline(q)}</summary><div class="a">{inline(a)}</div></details>'
-        for i, (q, a) in enumerate(ctx.viva, 1))
-    printlist = ''.join(
-        '<li>' + html.escape(q['q']) + ' ' + '   '.join(f'{chr(65 + k)}) {html.escape(o)}' for k, o in enumerate(q['o']))
-        + f'  — Answer {chr(65 + q["a"])}. {html.escape(q["w"])}</li>' for q in ctx.mcq)
-    if not ctx.mcq:
-        quiz = ''
-    else:
-        quiz = (f'<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of {len(ctx.mcq)}</span>'
-            '<span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div>'
-            '<div class="qnav" id="qnav"><button class="btn" type="button" id="qprev">Back</button>'
-            '<button class="btn pri" type="button" id="qnext">Skip</button></div>'
-            '<div class="result" id="qresult" hidden></div><div class="review" id="qreview" hidden></div></div>'
-            f'<ol class="printlist" id="printlist">{printlist}</ol>')
-    vivablock = (('<hr>' if ctx.mcq else '') + '<div class="vhead"><h2 style="margin:0">Viva</h2>'
-                 '<button class="btn link" type="button" id="vivaToggle">Show all answers</button></div>'
-                 '<p class="small">Say the answer aloud before you open it.</p>'
-                 f'<div id="vivalist">{viva}</div>')
-    return quiz, vivablock
-
-
 def build_page(subject, info, src_text, chapters, idx):
     conf = SUBJECTS[subject]
     if 'meta' in conf:
@@ -587,7 +521,7 @@ def build_page(subject, info, src_text, chapters, idx):
     panels = []
     practical = info.get('track') == 'practical'
     tab_names = dict(TABS, answer='Station') if practical else dict(TABS)
-    next_label = dict(NEXT_LABEL, answer='Station guide', practice='Practice: viva') if practical else NEXT_LABEL
+    next_label = dict(NEXT_LABEL, answer='Station guide') if practical else NEXT_LABEL
     me = chapters[idx]
     first = chapters[0]
     map_href = '#term-map' if me is first else rel(me['out'], first['out']) + '#term-map'
@@ -595,9 +529,6 @@ def build_page(subject, info, src_text, chapters, idx):
         map_href = '#coverage' if me is first else rel(me['out'], first['out']) + '#coverage'
     for n, (tid, _) in enumerate(TABS):
         body = render_tab(tabs[tid], ctx)
-        if tid == 'practice':
-            quiz, vivablock = practice_extras(ctx)
-            body = quiz + '\n' + body + '\n' + vivablock
         body = polish(body, tid)
         if tid == 'learn':
             box = (bedside_syllabus(info, map_href) if info['weight']['kind'] == 'bedside'
@@ -620,11 +551,8 @@ def build_page(subject, info, src_text, chapters, idx):
         raise BuildError('figures from the earlier page not placed: ' + ', '.join(f'[[fig:{f}]]' for f in unused))
     if dup:
         raise BuildError('figures placed twice: ' + ', '.join(dup))
-    if practical and ctx.mcq:
-        raise BuildError('practical stations have viva questions only; remove the ::: mcq block')
-    if len(ctx.mcq) < (0 if practical else MIN['mcq']) or len(ctx.viva) < MIN['viva'] or ctx.cases < MIN['case']:
-        raise BuildError(f'needs at least {MIN["mcq"]} MCQs, {MIN["viva"]} viva and {MIN["case"]} cases '
-                         f'(has {len(ctx.mcq)}, {len(ctx.viva)}, {ctx.cases})')
+    if ctx.cases < MIN['case']:
+        raise BuildError(f'needs at least {MIN["case"]} cases (has {ctx.cases})')
 
     tabs_html = '\n'.join(
         f'  <button role="tab" id="t-{tid}" aria-controls="panel-{tid}" aria-selected="{"true" if n == 0 else "false"}"'
@@ -658,14 +586,12 @@ def build_page(subject, info, src_text, chapters, idx):
     title = info['title']
     h1 = html.escape(title)
     page = TEMPLATE.read_text(encoding='utf-8')
-    mcq_json = json.dumps(ctx.mcq, ensure_ascii=False).replace('</', '<\\/')
     rep = {
         '@@TITLE@@': html.escape(title), '@@CODE@@': html.escape(info['display']), '@@SUBJECT@@': conf['name'],
         '@@PAPER@@': conf['paper'], '@@TERMNAME@@': TERM_NAME[info['term']], '@@H1@@': h1, '@@LEDE@@': lede(info),
         '@@TABS@@': tabs_html, '@@CHAPTER@@': info['chapter'], '@@TOPIC@@': info['topic'], '@@TERM@@': info['term'],
         '@@MAINATTR@@': f' data-track="{info["track"]}"' if info.get('track') else '',
         '@@PANELS@@': '\n\n'.join(panels), '@@PAGER@@': pager_html, '@@TOPICS@@': topics,
-        '@@MCQ@@': mcq_json,
     }
     for k, v in rep.items():
         page = page.replace(k, v)

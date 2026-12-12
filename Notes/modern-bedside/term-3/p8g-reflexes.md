@@ -112,32 +112,3 @@ A student finds a brisk biceps jerk only.
 ::: mn Reflex roots
 "1, 2 buckle my shoe (S1–2 ankle); 3, 4 kick the door (L3–4 knee); 5, 6 pick up sticks (C5–6 biceps); 7, 8 lay them straight (C7–8 triceps)."
 :::
-
-# Practice
-
-::: viva
-Q: What is a reflex arc?
-A: Sensory receptor, afferent nerve, spinal cord synapse, efferent nerve and muscle.
-Q: Why must the limb be relaxed?
-A: Tension or restraint can mask the response.
-Q: What is the root value of the biceps jerk?
-A: C5–6.
-Q: What is the root value of the triceps jerk?
-A: C7.
-Q: What is the root value of the knee jerk?
-A: L3–4.
-Q: What is the root value of the ankle jerk?
-A: S1.
-Q: What is reinforcement?
-A: A manoeuvre such as clenching the teeth or pulling hooked hands to enhance a reflex.
-Q: What is clonus?
-A: Rhythmic contractions on sustained stretch, a sign of UMN lesion.
-Q: How is the plantar reflex elicited?
-A: A blunt stimulus along the lateral sole and across the forefoot.
-Q: What is a normal adult plantar response?
-A: Flexor.
-Q: When are abdominal reflexes lost?
-A: In UMN lesions, obesity, pregnancy and after abdominal surgery.
-Q: What is Hoffmann sign?
-A: Thumb flexion on flicking the middle finger tip, suggesting UMN lesion.
-:::

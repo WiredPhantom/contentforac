@@ -111,30 +111,3 @@ An unresponsive patient is gasping.
 ::: mn Quick conscious level
 "AVPU": Alert, responds to Voice, responds to Pain, Unresponsive.
 :::
-
-# Practice
-
-::: viva
-Q: What is the first step with an unresponsive patient?
-A: Check safety, call for help and assess airway and breathing.
-Q: Is gasping normal breathing?
-A: No; start the resuscitation protocol.
-Q: Why check glucose early?
-A: Hypoglycaemia is common, reversible and can mimic a stroke.
-Q: How do you open the airway with suspected neck injury?
-A: Jaw thrust without head tilt.
-Q: What are the three GCS components?
-A: Eye opening, verbal response and motor response.
-Q: What is the maximum and minimum GCS?
-A: 15 and 3.
-Q: What does M5 mean?
-A: Localises to a stimulus.
-Q: How do you record verbal score in an intubated patient?
-A: As untestable (VT), with eye and motor scores separate.
-Q: What does AVPU stand for?
-A: Alert, Voice, Pain, Unresponsive.
-Q: What do pinpoint pupils in coma suggest?
-A: Opioids, organophosphates or pontine haemorrhage.
-Q: What does one fixed dilated pupil suggest?
-A: Third nerve compression from raised intracranial pressure.
-:::

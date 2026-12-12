@@ -127,30 +127,3 @@ A patient's heel wanders on the shin.
 ::: mn Motor examination order
 "Inspect, Tone, Power, Reflexes, Coordination": "I Think People Really Care."
 :::
-
-# Practice
-
-::: viva
-Q: What are the components of the motor examination?
-A: Bulk, tone, power, coordination, reflexes and involuntary movements.
-Q: What are fasciculations?
-A: Small spontaneous muscle twitches seen in LMN lesions.
-Q: How is muscle bulk compared?
-A: By inspection and measuring circumference at the same distance from a landmark.
-Q: What is tone?
-A: Resistance to passive movement in a relaxed limb.
-Q: Differentiate spasticity and rigidity.
-A: Spasticity is velocity-dependent clasp-knife tone of UMN lesions; rigidity is uniform lead-pipe or cogwheel tone of parkinsonism.
-Q: What is clonus?
-A: Rhythmic involuntary contractions on sudden stretch in UMN lesions.
-Q: Describe MRC grade 4.
-A: Movement against some resistance but less than normal.
-Q: Which root supplies shoulder abduction?
-A: C5.
-Q: Which root supplies ankle plantarflexion?
-A: S1.
-Q: What is a rest tremor typical of?
-A: Parkinsonism.
-Q: Why demonstrate the movement first?
-A: To make sure the patient understands the task.
-:::

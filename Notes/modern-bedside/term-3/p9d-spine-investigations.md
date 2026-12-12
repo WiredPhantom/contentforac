@@ -149,32 +149,3 @@ A patient with nonspecific joint pain has a positive ANA.
 ::: mn Back pain red flags
 "TUNA FISH": Trauma, Unexplained weight loss, Neurological deficit, Age over 50, Fever, Intravenous drug use, Steroid use, History of cancer.
 :::
-
-# Practice
-
-::: viva
-Q: Name red flags in back pain.
-A: Saddle numbness, bladder or bowel change, fever, weight loss, cancer history, trauma and progressive weakness.
-Q: What is cauda equina syndrome?
-A: Compression of the lumbosacral roots causing saddle numbness, bladder dysfunction and leg weakness; an emergency.
-Q: What is a gibbus?
-A: An abrupt focal angular spinal prominence.
-Q: How is scoliosis made more visible?
-A: By gentle forward bending, which reveals a rib hump.
-Q: What is the Schober test?
-A: Measuring lumbar flexion by the separation of two marks on the lower back.
-Q: How is the straight-leg raise performed?
-A: Raising the straight leg of the supine patient and noting the angle at which radiating pain appears.
-Q: What is a positive straight-leg raise?
-A: Reproduction of radiating pain below the knee, usually between 30° and 70°.
-Q: What does a crossed straight-leg raise suggest?
-A: Disc prolapse.
-Q: What does ESR or CRP show?
-A: Inflammation or infection, but not its cause.
-Q: Does a positive rheumatoid factor confirm rheumatoid arthritis?
-A: No.
-Q: What does DEXA measure?
-A: Bone mineral density for fracture risk.
-Q: Why request MRI despite a normal X-ray?
-A: X-ray misses disc, cord, marrow and soft tissue disease.
-:::

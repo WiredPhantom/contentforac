@@ -113,30 +113,3 @@ An erect abdominal film shows several air–fluid levels.
 ::: mn Shifting dullness
 "Dull, hold, roll, wait, tap": find dullness, hold your finger, roll the patient, wait, tap again.
 :::
-
-# Practice
-
-::: viva
-Q: What is Imteḥān bil-Qara'?
-A: Examination by percussion.
-Q: What is the normal percussion note over the abdomen?
-A: Tympanitic, from gas in the bowel.
-Q: Where is the upper border of liver dullness?
-A: The right 5th intercostal space in the midclavicular line.
-Q: What is a normal liver span?
-A: About 12–15 cm in adult men in the midclavicular line, smaller in women.
-Q: What causes loss of liver dullness?
-A: Free gas under the diaphragm or emphysema.
-Q: What is Traube space?
-A: A resonant area over the stomach in the left lower chest; dull in splenomegaly.
-Q: What is shifting dullness?
-A: Flank dullness that becomes resonant when the patient turns, indicating free fluid.
-Q: How much fluid is needed for shifting dullness?
-A: About 500 mL or more.
-Q: How is a fluid thrill elicited?
-A: A hand edge in the midline damps wall waves while one flank is flicked and the other feels for an impulse.
-Q: How do small and large bowel differ on X-ray?
-A: Small bowel is central with folds crossing the whole width; large bowel is peripheral with haustra crossing part of it.
-Q: Which film best shows free gas under the diaphragm?
-A: An erect chest X-ray.
-:::

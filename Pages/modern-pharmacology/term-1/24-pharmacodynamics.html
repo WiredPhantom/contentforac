@@ -177,52 +177,9 @@
   @media (max-width:420px) { .nums { grid-template-columns:1fr; } }
 
   /* buttons */
-  .btn { font:600 .9rem/1 var(--sans); padding:11px 16px; border-radius:6px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); cursor:pointer; }
-  .btn.pri { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .btn[disabled] { opacity:.35; cursor:default; }
-  .btn.link { border:0; background:none; padding:6px 0; color:var(--accent-ink); }
   .next { display:flex; justify-content:flex-end; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); }
   .next button { font:600 .95rem/1.3 var(--sans); background:none; border:0; color:var(--accent-ink); cursor:pointer; text-align:right; padding:4px 0; }
   .next button small { display:block; font-weight:500; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
-
-  /* quiz */
-  .quiz { margin:14px 0 0; }
-  .qhead { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .qbar { height:3px; background:var(--line); margin:8px 0 18px; border-radius:2px; overflow:hidden; }
-  .qbar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .stem { font-family:var(--serif); font-size:1.2rem; line-height:1.4; margin:0 0 14px; }
-  .opts { display:grid; gap:8px; }
-  .opt { display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; font-size:.97rem; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; padding:12px 14px; cursor:pointer; width:100%; }
-  .opt .L { flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line2); font-size:.75rem; font-weight:700; display:grid; place-items:center; color:var(--muted); margin-top:1px; }
-  .opt:hover:not([disabled]) { border-color:var(--ink2); }
-  .opt[disabled] { cursor:default; }
-  .opt.right { border-color:var(--ok); background:var(--ok-wash); }
-  .opt.right .L { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .opt.wrong { border-color:var(--bad); background:var(--bad-wash); }
-  .opt.wrong .L { background:var(--bad); border-color:var(--bad); color:#fff; }
-  .opt.dim { opacity:.55; }
-  .why { margin:14px 0 0; font-size:.94rem; color:var(--ink2); }
-  .why b { color:var(--ink); }
-  .qnav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
-  .result { padding:10px 0; }
-  .result .score { font-family:var(--serif); font-size:3rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .result .score small { font-size:1.2rem; color:var(--muted); }
-  .result p { color:var(--ink2); }
-  .result .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .review .item { padding:16px 0; border-bottom:1px solid var(--line); }
-  .review .stem { font-size:1.05rem; margin-bottom:10px; }
-  .printlist { display:none; }
-
-  /* viva */
-  .vhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .viva { border-bottom:1px solid var(--line); }
-  .viva:first-of-type { border-top:1px solid var(--line); }
-  .viva summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:2.2em 1fr auto; gap:6px; padding:13px 0; font-weight:600; }
-  .viva summary::-webkit-details-marker { display:none; }
-  .viva summary .n { color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; font-size:.88rem; padding-top:.1em; }
-  .viva summary::after { content:"+"; color:var(--muted); font-weight:400; font-size:1.2rem; line-height:1.2; }
-  .viva[open] summary::after { content:"−"; }
-  .viva .a { padding:0 0 14px 2.55em; color:var(--ink2); }
 
   @media (max-width:360px) { nav.tabs .col { padding:0 8px; gap:0; } nav.tabs button { font-size:.8rem !important; padding-left:5px !important; padding-right:5px !important; } }
 
@@ -231,13 +188,11 @@
     .col { padding:0 16px; }
     h2 { font-size:1.42rem; }
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
-    .viva .a { padding-left:0; }
   }
   @media print {
-    nav.tabs, .theme, .next, .qnav, .quiz, #vivaToggle, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
-    .printlist { display:block; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
   }
 
@@ -376,7 +331,6 @@
   <button role="tab" id="t-answer" aria-controls="panel-answer" aria-selected="false" tabindex="-1">Answer</button>
   <button role="tab" id="t-cases" aria-controls="panel-cases" aria-selected="false" tabindex="-1">Cases</button>
   <button role="tab" id="t-revise" aria-controls="panel-revise" aria-selected="false" tabindex="-1">Revise</button>
-  <button role="tab" id="t-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Practice</button>
 </div></nav>
 
 <main class="col" id="notes" data-format="exam" data-chapter="24" data-topic="24" data-term="1">
@@ -712,12 +666,6 @@
 <div class="mn"><span class="k">Narrow therapeutic index</span><p class="hook">"Don't Let Warm Pythons Touch Ants."</p><p>Digoxin, Lithium, Warfarin, Phenytoin, Theophylline, Aminoglycosides.</p></div>
 <div class="mn"><span class="k">Receptor speed</span><p class="hook">"Channels in milliseconds, G-proteins in seconds, kinases in minutes, nuclear in hours."</p></div>
 <div class="mn"><span class="k">Antagonist curves</span><p class="hook">"Competitive moves right; non-competitive pushes down."</p></div>
-<div class="next"><button type="button" data-go="practice"><small>Next</small>Practice: MCQs and viva →</button></div>
-</section>
-
-<section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="t-practice" hidden>
-<h2>MCQs</h2><div class="quiz" id="quiz"><div class="qhead"><span id="qcount">Question 1 of 12</span><span id="qscore">0 correct</span></div><div class="qbar"><i id="qfill"></i></div><div id="qstage"></div><div class="qnav" id="qnav"><button class="btn" id="qprev" type="button">Back</button><button class="btn pri" id="qnext" type="button">Skip</button></div><div class="result" hidden="" id="qresult"></div><div class="review" hidden="" id="qreview"></div></div><ol class="printlist" id="printlist"><li>A competitive antagonist shifts the agonist dose–response curve: A) To the right with the same maximum   B) To the left   C) Downwards with lower maximum   D) Not at all  — Answer A. Overcome by more agonist.</li><li>Efficacy of a drug refers to: A) Dose needed for effect   B) Maximum effect it can produce   C) Its safety margin   D) Its binding strength  — Answer B. Potency is the dose; efficacy is the ceiling.</li><li>Glucocorticoids act through: A) Ion channels   B) G-protein-coupled receptors   C) Intracellular (nuclear) receptors   D) Enzyme inhibition only  — Answer C. They change gene transcription; slow onset.</li><li>A partial agonist: A) Has no intrinsic activity   B) Can reduce the response to a full agonist   C) Always produces the maximum effect   D) Binds irreversibly  — Answer B. Lower ceiling; displaces the full agonist.</li><li>Therapeutic index is: A) ED50 ÷ TD50   B) TD50 ÷ ED50   C) ED50 × LD50   D) Emax ÷ EC50  — Answer B. Higher value = safer drug.</li><li>Haemolysis with primaquine in G6PD deficiency is an example of: A) Tolerance   B) Allergy   C) Idiosyncrasy   D) Tachyphylaxis  — Answer C. Genetically determined abnormal reaction.</li><li>Tachyphylaxis is seen with: A) Ephedrine   B) Morphine   C) Diazepam   D) Insulin  — Answer A. Repeated doses exhaust noradrenaline stores.</li><li>Antacids act by: A) Blocking H₂ receptors   B) Inhibiting the proton pump   C) Chemical neutralisation   D) Receptor antagonism  — Answer C. No receptor is involved.</li><li>Sulfamethoxazole with trimethoprim is an example of: A) Antagonism   B) Potentiation (synergism)   C) Tolerance   D) Idiosyncrasy  — Answer B. Sequential block of folate synthesis.</li><li>Insulin receptor is a: A) G-protein-coupled receptor   B) Ligand-gated channel   C) Receptor tyrosine kinase   D) Nuclear receptor  — Answer C. Enzyme-linked receptor.</li><li>Adrenaline used against histamine in anaphylaxis is an example of: A) Competitive antagonism   B) Physiological antagonism   C) Chemical antagonism   D) Non-competitive antagonism  — Answer B. Opposite effects through different receptors.</li><li>A drug with a narrow therapeutic index: A) Penicillin   B) Lithium   C) Paracetamol (usual dose)   D) Diazepam  — Answer B. Small changes in level cause toxicity.</li></ol>
-<hr/><div class="vhead"><h2 style="margin:0">Viva</h2><button class="btn link" id="vivaToggle" type="button">Show all answers</button></div><p class="small">Say the answer aloud before you open it.</p><div id="vivalist"><details class="viva"><summary><span class="n">1</span>Define pharmacodynamics.</summary><div class="a">The study of what a drug does to the body: its actions, mechanism and the relationship between concentration and effect.</div></details><details class="viva"><summary><span class="n">2</span>Why can a partial agonist act like an antagonist with a full agonist?</summary><div class="a">It displaces the full agonist but activates the receptors less strongly, so total signalling falls.</div></details><details class="viva"><summary><span class="n">3</span>Two patients have similar plasma levels but different effects. What next?</summary><div class="a">Check whether free concentration at the site is similar, then consider target sensitivity, disease, tolerance and interacting drugs.</div></details><details class="viva"><summary><span class="n">4</span>What is a receptor?</summary><div class="a">A macromolecule (usually a protein) that recognises a specific chemical signal and converts binding into a cellular response.</div></details><details class="viva"><summary><span class="n">5</span>Difference between potency and efficacy?</summary><div class="a">Potency is the amount of drug needed for an effect; efficacy is the maximum effect achievable.</div></details><details class="viva"><summary><span class="n">6</span>What is an inverse agonist?</summary><div class="a">A drug that binds a receptor and produces the opposite effect to the agonist by reducing the receptor's spontaneous activity.</div></details><details class="viva"><summary><span class="n">7</span>What are spare receptors?</summary><div class="a">Receptors in excess of those needed for maximal response; they allow full response even if some receptors are blocked or lost.</div></details><details class="viva"><summary><span class="n">8</span>What is placebo?</summary><div class="a">An inert substance given as if it were a medicine; any response comes from expectation and natural course.</div></details><details class="viva"><summary><span class="n">9</span>Why do steroids take hours to act?</summary><div class="a">They act on nuclear receptors and change gene transcription; new proteins take time to form.</div></details><details class="viva"><summary><span class="n">10</span>Name drugs with narrow therapeutic index.</summary><div class="a">Digoxin, lithium, warfarin, phenytoin, theophylline, aminoglycosides.</div></details><details class="viva"><summary><span class="n">11</span>How do modern and Unani descriptions of drug action differ?</summary><div class="a">Unani describes temperament, qualities and actions (Af‘āl); modern pharmacology names a testable target or pathway. One describes the action, the other a mechanism; neither proves the other.</div></details><details class="viva"><summary><span class="n">12</span>What is drug synergism?</summary><div class="a">When the combined effect of two drugs is equal to (additive) or greater than (potentiation) the sum of their separate effects.</div></details></div>
 </section>
 </main>
 
@@ -727,7 +675,6 @@
   <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 24 Pharmacodynamics: from target to response</p>
 </div></footer>
 
-<script type="application/json" id="mcq-data">[{"q": "A competitive antagonist shifts the agonist dose–response curve:", "o": ["To the right with the same maximum", "To the left", "Downwards with lower maximum", "Not at all"], "a": 0, "w": "Overcome by more agonist."}, {"q": "Efficacy of a drug refers to:", "o": ["Dose needed for effect", "Maximum effect it can produce", "Its safety margin", "Its binding strength"], "a": 1, "w": "Potency is the dose; efficacy is the ceiling."}, {"q": "Glucocorticoids act through:", "o": ["Ion channels", "G-protein-coupled receptors", "Intracellular (nuclear) receptors", "Enzyme inhibition only"], "a": 2, "w": "They change gene transcription; slow onset."}, {"q": "A partial agonist:", "o": ["Has no intrinsic activity", "Can reduce the response to a full agonist", "Always produces the maximum effect", "Binds irreversibly"], "a": 1, "w": "Lower ceiling; displaces the full agonist."}, {"q": "Therapeutic index is:", "o": ["ED50 ÷ TD50", "TD50 ÷ ED50", "ED50 × LD50", "Emax ÷ EC50"], "a": 1, "w": "Higher value = safer drug."}, {"q": "Haemolysis with primaquine in G6PD deficiency is an example of:", "o": ["Tolerance", "Allergy", "Idiosyncrasy", "Tachyphylaxis"], "a": 2, "w": "Genetically determined abnormal reaction."}, {"q": "Tachyphylaxis is seen with:", "o": ["Ephedrine", "Morphine", "Diazepam", "Insulin"], "a": 0, "w": "Repeated doses exhaust noradrenaline stores."}, {"q": "Antacids act by:", "o": ["Blocking H₂ receptors", "Inhibiting the proton pump", "Chemical neutralisation", "Receptor antagonism"], "a": 2, "w": "No receptor is involved."}, {"q": "Sulfamethoxazole with trimethoprim is an example of:", "o": ["Antagonism", "Potentiation (synergism)", "Tolerance", "Idiosyncrasy"], "a": 1, "w": "Sequential block of folate synthesis."}, {"q": "Insulin receptor is a:", "o": ["G-protein-coupled receptor", "Ligand-gated channel", "Receptor tyrosine kinase", "Nuclear receptor"], "a": 2, "w": "Enzyme-linked receptor."}, {"q": "Adrenaline used against histamine in anaphylaxis is an example of:", "o": ["Competitive antagonism", "Physiological antagonism", "Chemical antagonism", "Non-competitive antagonism"], "a": 1, "w": "Opposite effects through different receptors."}, {"q": "A drug with a narrow therapeutic index:", "o": ["Penicillin", "Lithium", "Paracetamol (usual dose)", "Diazepam"], "a": 1, "w": "Small changes in level cause toxicity."}]</script>
 <script>
 (function () {
   "use strict";
@@ -788,78 +735,6 @@
   window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 
-  /* viva */
-  var vt = $("#vivaToggle");
-  if (vt) vt.addEventListener("click", function () {
-    var open = vt.textContent.indexOf("Show") === 0;
-    $$("#vivalist details").forEach(function (d) { d.open = open; });
-    vt.textContent = open ? "Hide all answers" : "Show all answers";
-  });
-
-  /* quiz */
-  var Q = JSON.parse($("#mcq-data").textContent || "[]");
-  var stage = $("#qstage"); if (!stage || !Q.length) return;
-  var N = Q.length, cur = 0, ans = [];
-  var prevB = $("#qprev"), nextB = $("#qnext"), nav = $("#qnav"), res = $("#qresult"), rev = $("#qreview");
-  function L(k) { return String.fromCharCode(65 + k); }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nRight() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] === Q[i].a) s++; return s; }
-  function nDone() { var s = 0; for (var i = 0; i < N; i++) if (ans[i] != null) s++; return s; }
-  function block(i, live) {
-    var q = Q[i], pick = ans[i], wrap = el("div", live ? "" : "item");
-    wrap.appendChild(el("p", "stem", (live ? "" : (i + 1) + ". ") + q.q));
-    var o = el("div", "opts");
-    q.o.forEach(function (txt, k) {
-      var b = el("button", "opt"); b.type = "button";
-      b.appendChild(el("span", "L", L(k))); b.appendChild(el("span", null, txt));
-      if (pick != null || !live) {
-        b.disabled = true;
-        if (k === q.a) b.classList.add("right"); else if (k === pick) b.classList.add("wrong"); else b.classList.add("dim");
-      } else b.addEventListener("click", function () { ans[i] = k; render(); });
-      o.appendChild(b);
-    });
-    wrap.appendChild(o);
-    if (pick != null || !live) {
-      var w = el("p", "why");
-      w.appendChild(el("b", null, pick == null ? "Answer " + L(q.a) + ". " : pick === q.a ? "Correct. " : "Answer: " + L(q.a) + ". "));
-      w.appendChild(document.createTextNode(q.w || "")); wrap.appendChild(w);
-    }
-    return wrap;
-  }
-  function counters() {
-    $("#qcount").textContent = cur < N ? "Question " + (cur + 1) + " of " + N : "Finished";
-    $("#qscore").textContent = nRight() + " correct";
-    $("#qfill").style.width = (nDone() / N * 100) + "%";
-  }
-  function render() {
-    rev.hidden = true;
-    if (cur >= N) return result();
-    res.hidden = true; nav.hidden = false; stage.hidden = false;
-    stage.innerHTML = ""; stage.appendChild(block(cur, true));
-    prevB.disabled = cur === 0;
-    nextB.textContent = cur === N - 1 ? "See score" : ans[cur] == null ? "Skip" : "Next";
-    counters();
-  }
-  function result() {
-    var s = nRight(), pct = Math.round(s / N * 100), msg =
-      pct >= 90 ? "Excellent. You are ready for this topic." :
-      pct >= 70 ? "Good. Review the ones you missed, then try again." :
-      pct >= 50 ? "Fair. Read the Revise tab once more and retry." :
-                  "Go through the Learn and Answer tabs, then try again.";
-    stage.hidden = true; nav.hidden = true; res.hidden = false; counters();
-    res.innerHTML = "";
-    var sc = el("div", "score", String(s)); sc.appendChild(el("small", null, " / " + N)); res.appendChild(sc);
-    res.appendChild(el("p", null, msg));
-    var row = el("div", "row");
-    var again = el("button", "btn pri", "Try again"); again.type = "button"; again.id = "qagain";
-    var see = el("button", "btn", "Review all answers"); see.type = "button"; see.id = "qsee";
-    again.addEventListener("click", function () { ans = []; cur = 0; render(); });
-    see.addEventListener("click", function () { rev.innerHTML = ""; for (var i = 0; i < N; i++) rev.appendChild(block(i, false)); rev.hidden = false; });
-    row.appendChild(again); row.appendChild(see); res.appendChild(row);
-  }
-  prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-  nextB.addEventListener("click", function () { cur++; render(); });
-  render();
 })();
 </script>
 </body>
