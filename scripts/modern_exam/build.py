@@ -182,7 +182,7 @@ def bedside_info(path, s):
 
 
 def micro_info(path, s):
-    """Microbiology: chapters 5a-5e share Topic 5 (15 marks); the study map lives on 5a (#coverage)."""
+    """Microbiology: chapters 5a-5e share Topic 5 (15 marks); marks are shown on each page."""
     main = s.main
     chapter = path.stem.split('-')[0]
     objectives = [{'row': row, 'rank': rank, 'ranks': [{'row': row, 'rank': rank}], 'href': href, 'text': text}
@@ -191,7 +191,6 @@ def micro_info(path, s):
     units += [h['id'] for h in main.select('section.chapter [id]')
               if (h.name in ('h2', 'h3', 'h4') or 'profile' in (h.get('class') or [])) and not h['id'].startswith('h-')
               and h['id'] not in SKIP_IDS and h['id'] not in units]
-    coverage = s.select_one('#coverage')
     return {
         'chapter': chapter, 'topic': '5', 'term': '2', 'micro': True,
         'title': s.h1.get_text(' ', strip=True), 'display': chapter,
@@ -199,7 +198,6 @@ def micro_info(path, s):
         'weight': {'kind': 'shared', 'group': '5a–5e', 'marks': '15', 'strong': 'Topic 5: 15 marks',
                    'span': 'shared across 5a–5e · MCQ and SAQ'},
         'objectives': objectives, 'units': units, 'figures': figures_of(main),
-        'coverage': str(coverage) if coverage else None,
     }
 
 
@@ -470,7 +468,7 @@ def rank_badge(r):
 NO_RANK = '<span class="rank none" title="No separate priority">—</span>'
 
 
-def bedside_syllabus(info, map_href):
+def bedside_syllabus(info):
     w = info['weight']
     items = ''.join(
         '<li>' + (''.join(rank_badge(r) for r in o['ranks']) or NO_RANK)
@@ -478,12 +476,11 @@ def bedside_syllabus(info, map_href):
     return (f'<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul>{items}</ul>'
             f'<p class="marks-line weight" data-mark-group="{html.escape(w["group"])}" data-marks="{w["marks"]}">'
             f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
-            f'<p class="meta">{html.escape(info["meta"])} · <a class="map-link" href="{map_href}">Study map &amp; marks →</a></p></div>')
+            f'<p class="meta">{html.escape(info["meta"])}</p></div>')
 
 
-def syllabus_box(info, map_href=None):
+def syllabus_box(info):
     w = info['weight']
-    map_link = f' · <a class="map-link" href="{map_href}">Topic 5 study map →</a>' if map_href else ''
     items = ''.join(
         '<li>' + ' '.join(
             f'<abbr class="rank {r["rank"].lower()}" data-row="{r["row"]}" title="{RANK_NAME[r["rank"]]}">{r["rank"]}</abbr>'
@@ -495,7 +492,7 @@ def syllabus_box(info, map_href=None):
             + (f'<p class="marks-line" data-mark-group="{w["group"]}" data-shared-marks="{w["marks"]}">' if w['kind'] == 'shared'
                else f'<p class="marks-line" data-topic-marks="{w["marks"]}">') +
             f'<strong>{html.escape(w["strong"])}</strong> · <span>{html.escape(w["span"])}</span></p>'
-            f'<p class="meta">{html.escape(info["meta"])}{map_link}</p></div>')
+            f'<p class="meta">{html.escape(info["meta"])}</p></div>')
 
 
 def jumps(info):
@@ -522,17 +519,11 @@ def build_page(subject, info, src_text, chapters, idx):
     practical = info.get('track') == 'practical'
     tab_names = dict(TABS, answer='Station') if practical else dict(TABS)
     next_label = dict(NEXT_LABEL, answer='Station guide') if practical else NEXT_LABEL
-    me = chapters[idx]
-    first = chapters[0]
-    map_href = '#term-map' if me is first else rel(me['out'], first['out']) + '#term-map'
-    if info.get('micro'):
-        map_href = '#coverage' if me is first else rel(me['out'], first['out']) + '#coverage'
     for n, (tid, _) in enumerate(TABS):
         body = render_tab(tabs[tid], ctx)
         body = polish(body, tid)
         if tid == 'learn':
-            box = (bedside_syllabus(info, map_href) if info['weight']['kind'] == 'bedside'
-                   else syllabus_box(info, map_href if info.get('micro') else None))
+            box = bedside_syllabus(info) if info['weight']['kind'] == 'bedside' else syllabus_box(info)
             body = box + '\n' + jumps(info) + '\n' + body
         if n + 1 < len(TABS):
             nxt = TABS[n + 1][0]
@@ -558,30 +549,6 @@ def build_page(subject, info, src_text, chapters, idx):
         f'  <button role="tab" id="t-{tid}" aria-controls="panel-{tid}" aria-selected="{"true" if n == 0 else "false"}"'
         f'{"" if n == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{tab_names[tid]}</button>'
         for n, (tid, _) in enumerate(TABS))
-    pager = []
-    if idx > 0:
-        p = chapters[idx - 1]
-        pager.append(f'<a rel="prev" href="{rel(me["out"], p["out"])}"><small>← Previous · {html.escape(p["display"])}</small>{html.escape(p["title"])}</a>')
-    if idx + 1 < len(chapters):
-        q = chapters[idx + 1]
-        pager.append(f'<a rel="next" href="{rel(me["out"], q["out"])}"><small>Next · {html.escape(q["display"])} →</small>{html.escape(q["title"])}</a>')
-    pager_html = '<nav class="pager" aria-label="Previous and next chapters">' + ''.join(pager) + '</nav>'
-    terms = {}
-    for c in chapters:
-        terms.setdefault((c['term'], c.get('track')), []).append(c)
-    groups = []
-    for (term, track), cs in terms.items():
-        lis = ''.join(
-            f'<li><a class="chapter-entry" href="{rel(me["out"], c["out"])}"{" aria-current=" + chr(34) + "page" + chr(34) if c is me else ""}>'
-            f'<span class="c">{html.escape(c["display"])}</span>{html.escape(c["title"])}</a></li>' for c in cs)
-        name = TERM_NAME[term] + (f' · {track.capitalize()}' if track else '')
-        groups.append(f'<div class="term"><h4>{name}</h4><ol>{lis}</ol></div>')
-    topics = (f'<details class="topics" id="term-map"><summary>All {len(chapters)} topics</summary>' + ''.join(groups) + '</details>')
-    if info['weight']['kind'] == 'bedside' and me is first:
-        topics = study_map(me, terms, len(chapters))
-    if info.get('micro') and me is first:
-        topics = micro_map(info, groups, len(chapters))
-
     conf = SUBJECTS[subject]
     title = info['title']
     h1 = html.escape(title)
@@ -591,52 +558,13 @@ def build_page(subject, info, src_text, chapters, idx):
         '@@PAPER@@': conf['paper'], '@@TERMNAME@@': TERM_NAME[info['term']], '@@H1@@': h1, '@@LEDE@@': lede(info),
         '@@TABS@@': tabs_html, '@@CHAPTER@@': info['chapter'], '@@TOPIC@@': info['topic'], '@@TERM@@': info['term'],
         '@@MAINATTR@@': f' data-track="{info["track"]}"' if info.get('track') else '',
-        '@@PANELS@@': '\n\n'.join(panels), '@@PAGER@@': pager_html, '@@TOPICS@@': topics,
+        '@@PANELS@@': '\n\n'.join(panels),
     }
     for k, v in rep.items():
         page = page.replace(k, v)
     if '@@' in page:
         raise BuildError('unfilled placeholder: ' + re.search(r'@@\w+@@', page).group(0))
     return page
-
-
-STUDY_MAP_INTRO = (
-    '<p><strong>II BUMS · UNIUG-SUI.</strong> Sareeriyat wa Usoole Ilaj (Bed Side Clinic and Principles of Management) '
-    'has one written Paper I. This map covers its modern bedside material, not a separate modern paper. Read a '
-    '<strong>T</strong> lesson for the reasoning, then use its <strong>P</strong> pages to practise the examination. '
-    'The practical numbering restarts at 1: T2 is the history lesson and P1A–H are its activities.</p>'
-    '<p><strong>MK</strong> = Must know; <strong>DK</strong> = Desirable to know; <strong>NK</strong> = Nice to know. '
-    'Read the badge beside the specific learning point. For example, the role of an ECG is DK in theory, but '
-    'interpreting a tracing is MK in practice. A dash means no separate priority, not “optional”.</p>')
-
-
-def study_map(me, terms, total):
-    """Bedside: the first page carries the whole map of chapters, learning points, ranks and marks."""
-    groups = []
-    for (term, track), cs in terms.items():
-        chs = []
-        for c in cs:
-            base = '' if c is me else rel(me['out'], c['out'])
-            lis = ''.join('<li>' + (''.join(rank_badge(r) for r in o['ranks']) or NO_RANK)
-                          + f'<a href="{base}{o["href"]}">{html.escape(o["text"])}</a></li>' for o in c['objectives'])
-            w = c['weight']
-            chs.append(f'<div class="map-ch"><a class="chapter-entry" href="{rel(me["out"], c["out"])}"'
-                       f'{" aria-current=" + chr(34) + "page" + chr(34) if c is me else ""}>'
-                       f'<span class="c">{html.escape(c["display"])}</span>{html.escape(c["title"])}</a>'
-                       f'<p class="map-weights">{html.escape(w["strong"])} · {html.escape(w["span"])}</p><ul>{lis}</ul></div>')
-        groups.append(f'<div class="map-group"><h4>{TERM_NAME[term]} · {"Written theory" if track == "theory" else "Practical"}'
-                      f' <span class="count">· {len(cs)} chapters</span></h4>{"".join(chs)}</div>')
-    return (f'<details class="topics study-map" id="term-map"><summary>Study map &amp; exam weights · {total} chapters</summary>'
-            f'<div class="map-intro">{STUDY_MAP_INTRO}</div>' + ''.join(groups) + '</details>')
-
-
-def micro_map(info, groups, total):
-    """Microbiology: Topic 5 objectives (kept from the earlier study map) above the chapter list."""
-    cov = BeautifulSoup(info['coverage'], 'html.parser').details
-    cov.summary.decompose()
-    body = ''.join(str(x) for x in cov.contents if not isinstance(x, NavigableString) or x.strip())
-    return (f'<details class="topics study-map" id="term-map"><summary>Topic 5 study map &amp; exam weight · {total} chapters</summary>'
-            f'<div class="map-intro micro-map" id="coverage">{body}</div>' + ''.join(groups) + '</details>')
 
 
 def rel(a, b):

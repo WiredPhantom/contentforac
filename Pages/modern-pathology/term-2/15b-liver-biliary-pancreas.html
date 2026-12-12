@@ -190,7 +190,7 @@
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
   }
   @media print {
-    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
@@ -203,7 +203,6 @@
   .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
   .crumb .sep { color:var(--line2); }
   .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
-  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
 
   /* syllabus box */
   .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
@@ -252,47 +251,15 @@
   .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
   .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
 
-  /* footer: pager + all topics */
+  /* footer */
   footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
-  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
-  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
-  .pager a:hover { border-color:var(--ink2); }
-  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  .pager a[rel="next"] { text-align:right; grid-column:2; }
-  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
-  details.topics > summary::-webkit-details-marker { display:none; }
-  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
-  details.topics[open] > summary::after { content:"−"; }
-  .topics .term { margin:4px 0 14px; }
-  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
-  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
-  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
-  .topics li a { color:var(--ink); text-decoration:none; }
-  .topics li a:hover { text-decoration:underline; }
-  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
-  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
-  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
-  .map-group { margin:6px 0 18px; }
-  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
-  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
-  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
-  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
-  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
-  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
-  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
-  .map-ch ul { list-style:none; padding:0; margin:0; }
-  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
-  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
-  .map-ch li a { color:var(--ink2); text-decoration:none; }
-  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
   .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
   .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
   .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
   td, th { overflow-wrap:anywhere; hyphens:auto; }
   caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
   .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
-  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  /* microbiology: drawn plate of four forms */
   figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
   .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
   @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
@@ -303,15 +270,6 @@
   .form small { color:var(--muted); font-size:.78rem; }
   figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
   .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
-  .micro-map { font-size:.88rem; color:var(--ink2); }
-  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
-  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
-  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
-  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
-  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
-  .micro-map .objective-list a { color:var(--ink); }
-  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
-  .micro-map p { margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -319,8 +277,7 @@
 <header class="top"><div class="col">
   <div class="crumb">
     <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pathology</span></span>
-    <span class="right"><a class="tm" href="#term-map">All topics</a>
-    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+    <span class="right"><button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
   </div>
   <h1>Liver, gallbladder and pancreatic disease</h1>
   <p class="lede"><span><em>Topic</em>15b</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + LAQ</span><span><em>Marks</em>15 for Topic 15</span></p>
@@ -957,8 +914,6 @@
 </main>
 
 <footer class="foot"><div class="col">
-<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="14b-digestive-tract.html"><small>← Previous · 14b</small>Gastritis, ulcers and intestinal disease</a><a rel="next" href="16b-kidney-urinary-tract.html"><small>Next · 16b →</small>Renal failure, glomerular disease and stones</a></nav>
-<details class="topics" id="term-map"><summary>All 24 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/9a-cell-injury.html"><span class="c">9a</span>Cell injury and cell death</a></li><li><a class="chapter-entry" href="../term-1/9b-cellular-adaptation.html"><span class="c">9b</span>Cellular adaptation</a></li><li><a class="chapter-entry" href="../term-1/10a-acute-inflammation.html"><span class="c">10a</span>Acute inflammation</a></li><li><a class="chapter-entry" href="../term-1/10b-inflammatory-mediators.html"><span class="c">10b</span>Inflammatory mediators and regulation</a></li><li><a class="chapter-entry" href="../term-1/10c-chronic-inflammation-tb.html"><span class="c">10c</span>Chronic inflammation and tuberculosis</a></li><li><a class="chapter-entry" href="../term-1/10d-regeneration-repair.html"><span class="c">10d</span>Regeneration and repair</a></li><li><a class="chapter-entry" href="../term-1/11a-hyperaemia-congestion.html"><span class="c">11a</span>Hyperaemia and congestion</a></li><li><a class="chapter-entry" href="../term-1/11b-oedema.html"><span class="c">11b</span>Oedema</a></li><li><a class="chapter-entry" href="../term-1/11c-thrombosis-embolism.html"><span class="c">11c</span>Thrombosis and embolism</a></li><li><a class="chapter-entry" href="../term-1/11d-shock.html"><span class="c">11d</span>Shock</a></li><li><a class="chapter-entry" href="../term-1/12a-hypersensitivity.html"><span class="c">12a</span>Hypersensitivity reactions</a></li><li><a class="chapter-entry" href="../term-1/12b-autoimmunity.html"><span class="c">12b</span>Autoimmune diseases</a></li><li><a class="chapter-entry" href="../term-1/12c-immunodeficiency.html"><span class="c">12c</span>Immune deficiency disorders</a></li><li><a class="chapter-entry" href="../term-1/13a-tumour-nomenclature.html"><span class="c">13a</span>Neoplasia and tumour nomenclature</a></li><li><a class="chapter-entry" href="../term-1/13b-tumour-characteristics.html"><span class="c">13b</span>Characteristics of tumours</a></li><li><a class="chapter-entry" href="../term-1/13c-benign-malignant.html"><span class="c">13c</span>Benign versus malignant tumours</a></li><li><a class="chapter-entry" href="../term-1/13d-grading-staging.html"><span class="c">13d</span>Grading and staging of tumours</a></li><li><a class="chapter-entry" href="../term-1/13e-cancer-aetiology.html"><span class="c">13e</span>Aetiology of cancer</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="14b-digestive-tract.html"><span class="c">14b</span>Gastritis, ulcers and intestinal disease</a></li><li><a class="chapter-entry" href="15b-liver-biliary-pancreas.html" aria-current="page"><span class="c">15b</span>Liver, gallbladder and pancreatic disease</a></li><li><a class="chapter-entry" href="16b-kidney-urinary-tract.html"><span class="c">16b</span>Renal failure, glomerular disease and stones</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="../term-3/18b-heart-disease.html"><span class="c">18b</span>Disease of the heart</a></li><li><a class="chapter-entry" href="../term-3/18c-vascular-disease.html"><span class="c">18c</span>Disease of arteries and arterioles</a></li><li><a class="chapter-entry" href="../term-3/19b-respiratory-disease.html"><span class="c">19b</span>Airway and lung disease</a></li></ol></div></details>
   <p class="copy">© <span data-current-year></span> accela · Modern Pathology · 15b Liver, gallbladder and pancreatic disease</p>
 </div></footer>
 

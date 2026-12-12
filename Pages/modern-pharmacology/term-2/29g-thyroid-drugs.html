@@ -190,7 +190,7 @@
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
   }
   @media print {
-    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
@@ -203,7 +203,6 @@
   .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
   .crumb .sep { color:var(--line2); }
   .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
-  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
 
   /* syllabus box */
   .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
@@ -252,47 +251,15 @@
   .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
   .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
 
-  /* footer: pager + all topics */
+  /* footer */
   footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
-  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
-  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
-  .pager a:hover { border-color:var(--ink2); }
-  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  .pager a[rel="next"] { text-align:right; grid-column:2; }
-  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
-  details.topics > summary::-webkit-details-marker { display:none; }
-  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
-  details.topics[open] > summary::after { content:"−"; }
-  .topics .term { margin:4px 0 14px; }
-  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
-  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
-  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
-  .topics li a { color:var(--ink); text-decoration:none; }
-  .topics li a:hover { text-decoration:underline; }
-  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
-  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
-  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
-  .map-group { margin:6px 0 18px; }
-  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
-  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
-  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
-  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
-  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
-  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
-  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
-  .map-ch ul { list-style:none; padding:0; margin:0; }
-  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
-  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
-  .map-ch li a { color:var(--ink2); text-decoration:none; }
-  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
   .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
   .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
   .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
   td, th { overflow-wrap:anywhere; hyphens:auto; }
   caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
   .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
-  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  /* microbiology: drawn plate of four forms */
   figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
   .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
   @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
@@ -303,15 +270,6 @@
   .form small { color:var(--muted); font-size:.78rem; }
   figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
   .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
-  .micro-map { font-size:.88rem; color:var(--ink2); }
-  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
-  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
-  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
-  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
-  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
-  .micro-map .objective-list a { color:var(--ink); }
-  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
-  .micro-map p { margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -319,8 +277,7 @@
 <header class="top"><div class="col">
   <div class="crumb">
     <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Modern Pharmacology</span></span>
-    <span class="right"><a class="tm" href="#term-map">All topics</a>
-    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+    <span class="right"><button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
   </div>
   <h1>Thyroid hormones and antithyroid drugs</h1>
   <p class="lede"><span><em>Topic</em>29G</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + LAQ</span><span><em>Marks</em>10 shared · Topics 26–33</span></p>
@@ -645,8 +602,6 @@
 </main>
 
 <footer class="foot"><div class="col">
-<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="29f-corticosteroids.html"><small>← Previous · 29F</small>Corticosteroids: replacement and suppression</a><a rel="next" href="29h-uterine-drugs.html"><small>Next · 29H →</small>Uterine stimulants and relaxants</a></nav>
-<details class="topics" id="term-map"><summary>All 40 topics</summary><div class="term"><h4>Term I</h4><ol><li><a class="chapter-entry" href="../term-1/22-foundations.html"><span class="c">22</span>What is pharmacology?</a></li><li><a class="chapter-entry" href="../term-1/23-pharmacokinetics.html"><span class="c">23</span>Pharmacokinetics: follow the drug</a></li><li><a class="chapter-entry" href="../term-1/24-pharmacodynamics.html"><span class="c">24</span>Pharmacodynamics: from target to response</a></li><li><a class="chapter-entry" href="../term-1/25-important-concepts.html"><span class="c">25</span>Ten ideas that guide the use of medicines</a></li><li><a class="chapter-entry" href="../term-1/26a-sympathomimetics.html"><span class="c">26A</span>Sympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26b-parasympathomimetics.html"><span class="c">26B</span>Parasympathomimetics</a></li><li><a class="chapter-entry" href="../term-1/26c-sympatholytics.html"><span class="c">26C</span>Sympatholytics</a></li><li><a class="chapter-entry" href="../term-1/26d-parasympatholytics.html"><span class="c">26D</span>Parasympatholytics</a></li><li><a class="chapter-entry" href="../term-1/27-local-anaesthetics.html"><span class="c">27</span>Local anaesthetics</a></li><li><a class="chapter-entry" href="../term-1/28a-opioid-analgesics.html"><span class="c">28A</span>Opioid analgesics</a></li><li><a class="chapter-entry" href="../term-1/28b-sedatives-hypnotics.html"><span class="c">28B</span>Sedatives and hypnotics</a></li></ol></div><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="29a-antihypertensives.html"><span class="c">29A</span>Antihypertensives, including diuretics</a></li><li><a class="chapter-entry" href="29b-antianginals.html"><span class="c">29B</span>Anti-anginal drugs</a></li><li><a class="chapter-entry" href="29c-diabetes-medicines.html"><span class="c">29C</span>Insulin and oral glucose-lowering drugs</a></li><li><a class="chapter-entry" href="29d-hormonal-contraceptives.html"><span class="c">29D</span>Hormonal contraceptives</a></li><li><a class="chapter-entry" href="29e-androgens.html"><span class="c">29E</span>Androgens used as medicines</a></li><li><a class="chapter-entry" href="29f-corticosteroids.html"><span class="c">29F</span>Corticosteroids: replacement and suppression</a></li><li><a class="chapter-entry" href="29g-thyroid-drugs.html" aria-current="page"><span class="c">29G</span>Thyroid hormones and antithyroid drugs</a></li><li><a class="chapter-entry" href="29h-uterine-drugs.html"><span class="c">29H</span>Uterine stimulants and relaxants</a></li></ol></div><div class="term"><h4>Term III</h4><ol><li><a class="chapter-entry" href="../term-3/30a-blood-products.html"><span class="c">30A</span>Blood products: replace the missing function</a></li><li><a class="chapter-entry" href="../term-3/30b-haematinics.html"><span class="c">30B</span>Haematinics: iron, folate and vitamin B₁₂</a></li><li><a class="chapter-entry" href="../term-3/30c-intravenous-fluids.html"><span class="c">30C</span>Intravenous fluids</a></li><li><a class="chapter-entry" href="../term-3/30d-plasma-expanders.html"><span class="c">30D</span>Plasma expanders: volume without oxygen carriage</a></li><li><a class="chapter-entry" href="../term-3/31a-antacids.html"><span class="c">31A</span>Antacids and the acid they neutralise</a></li><li><a class="chapter-entry" href="../term-3/31b-antiemetics.html"><span class="c">31B</span>Antiemetics: identify the incoming signal</a></li><li><a class="chapter-entry" href="../term-3/31c-bowel-drugs.html"><span class="c">31C</span>Drugs for diarrhoea and constipation</a></li><li><a class="chapter-entry" href="../term-3/32a-anti-inflammatory-drugs.html"><span class="c">32A</span>Steroidal and non-steroidal anti-inflammatory drugs</a></li><li><a class="chapter-entry" href="../term-3/32b-antihistamines.html"><span class="c">32B</span>Antihistamines: the receptor and the route to the brain</a></li><li><a class="chapter-entry" href="../term-3/33-respiratory-drugs.html"><span class="c">33</span>Cough, COPD and bronchial asthma</a></li><li><a class="chapter-entry" href="../term-3/34a-antimicrobial-principles.html"><span class="c">34A</span>Principles of antimicrobial therapy</a></li><li><a class="chapter-entry" href="../term-3/34b-antimicrobial-resistance.html"><span class="c">34B</span>Antimicrobial resistance and stewardship</a></li><li><a class="chapter-entry" href="../term-3/34c-beta-lactams.html"><span class="c">34C</span>Beta-lactams: penicillins and cephalosporins</a></li><li><a class="chapter-entry" href="../term-3/34d-fluoroquinolones.html"><span class="c">34D</span>Fluoroquinolones</a></li><li><a class="chapter-entry" href="../term-3/34e-aminoglycosides.html"><span class="c">34E</span>Aminoglycosides</a></li><li><a class="chapter-entry" href="../term-3/34f-antitubercular-drugs.html"><span class="c">34F</span>Antitubercular drugs</a></li><li><a class="chapter-entry" href="../term-3/34g-antifungal-drugs.html"><span class="c">34G</span>Antifungal drugs</a></li><li><a class="chapter-entry" href="../term-3/34h-antimalarial-drugs.html"><span class="c">34H</span>Antimalarial drugs: match the life stage</a></li><li><a class="chapter-entry" href="../term-3/34i-antiprotozoal-drugs.html"><span class="c">34I</span>Antiprotozoal drugs beyond malaria</a></li><li><a class="chapter-entry" href="../term-3/34j-anthelmintics.html"><span class="c">34J</span>Anthelmintics: drugs for parasitic worms</a></li><li><a class="chapter-entry" href="../term-3/34k-antiviral-drugs.html"><span class="c">34K</span>Antiviral drugs: target a viral step</a></li></ol></div></details>
   <p class="copy">© <span data-current-year></span> accela · Modern Pharmacology · 29G Thyroid hormones and antithyroid drugs</p>
 </div></footer>
 

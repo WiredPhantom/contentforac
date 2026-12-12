@@ -190,7 +190,7 @@
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
   }
   @media print {
-    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
@@ -203,7 +203,6 @@
   .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
   .crumb .sep { color:var(--line2); }
   .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
-  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
 
   /* syllabus box */
   .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
@@ -252,47 +251,15 @@
   .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
   .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
 
-  /* footer: pager + all topics */
+  /* footer */
   footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
-  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
-  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
-  .pager a:hover { border-color:var(--ink2); }
-  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  .pager a[rel="next"] { text-align:right; grid-column:2; }
-  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
-  details.topics > summary::-webkit-details-marker { display:none; }
-  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
-  details.topics[open] > summary::after { content:"−"; }
-  .topics .term { margin:4px 0 14px; }
-  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
-  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
-  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
-  .topics li a { color:var(--ink); text-decoration:none; }
-  .topics li a:hover { text-decoration:underline; }
-  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
-  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
-  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
-  .map-group { margin:6px 0 18px; }
-  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
-  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
-  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
-  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
-  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
-  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
-  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
-  .map-ch ul { list-style:none; padding:0; margin:0; }
-  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
-  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
-  .map-ch li a { color:var(--ink2); text-decoration:none; }
-  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
   .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
   .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
   .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
   td, th { overflow-wrap:anywhere; hyphens:auto; }
   caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
   .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
-  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  /* microbiology: drawn plate of four forms */
   figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
   .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
   @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
@@ -303,15 +270,6 @@
   .form small { color:var(--muted); font-size:.78rem; }
   figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
   .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
-  .micro-map { font-size:.88rem; color:var(--ink2); }
-  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
-  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
-  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
-  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
-  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
-  .micro-map .objective-list a { color:var(--ink); }
-  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
-  .micro-map p { margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -319,8 +277,7 @@
 <header class="top"><div class="col">
   <div class="crumb">
     <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Bedside Clinic</span></span>
-    <span class="right"><a class="tm" href="#term-map">All topics</a>
-    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+    <span class="right"><button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
   </div>
   <h1>Testing and mapping sensory loss</h1>
   <p class="lede"><span><em>Topic</em>P8F</span><span><em>Priority</em>Desirable to know</span><span><em>Asked as</em>Practical + viva</span><span><em>Marks</em>12 marks shared · Nervous system examination</span></p>
@@ -335,7 +292,7 @@
 
 <main class="col" id="notes" data-format="exam" data-chapter="p8f" data-topic="p8f" data-term="3" data-track="practical">
 <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
-<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank dk" data-row="P8.6" title="Desirable to know">DK</abbr><a href="#sensation">Compare primary modalities before cortical recognition</a></li></ul><p class="marks-line weight" data-mark-group="Nervous system examination" data-marks="12"><strong>12 marks shared</strong> · <span>Nervous system examination · whole practical exam head, not per activity</span></p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term III · <a class="map-link" href="../term-1/t1-bedside-reasoning.html#term-map">Study map &amp; marks →</a></p></div>
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank dk" data-row="P8.6" title="Desirable to know">DK</abbr><a href="#sensation">Compare primary modalities before cortical recognition</a></li></ul><p class="marks-line weight" data-mark-group="Nervous system examination" data-marks="12"><strong>12 marks shared</strong> · <span>Nervous system examination · whole practical exam head, not per activity</span></p><p class="meta">II BUMS · UNIUG-SUI · Practical / clinical · Term III</p></div>
 <nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#sensory-outline">Draw the boundary before naming a nerve</a><a href="#visual-guide">What shape does the sensory loss make?</a></nav>
 <h2>Understand it first</h2>
 <p>The aim is <mark>a reproducible map of altered sensation, not a succession of "yes" answers.</mark> Test one modality at a time, with eyes closed only after the patient understands the task.</p>
@@ -505,8 +462,6 @@
 </main>
 
 <footer class="foot"><div class="col">
-<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="p8e-motor-functions.html"><small>← Previous · P8E</small>Examining muscle bulk, tone, power and coordination</a><a rel="next" href="p8g-reflexes.html"><small>Next · P8G →</small>Eliciting and interpreting reflexes</a></nav>
-<details class="topics" id="term-map"><summary>All 62 topics</summary><div class="term"><h4>Term I · Theory</h4><ol><li><a class="chapter-entry" href="../term-1/t1-bedside-reasoning.html"><span class="c">T1</span>From a bedside finding to a working diagnosis</a></li><li><a class="chapter-entry" href="../term-1/t2-history-taking.html"><span class="c">T2</span>History taking: reconstructing the illness</a></li><li><a class="chapter-entry" href="../term-1/t3-general-examination.html"><span class="c">T3</span>General examination and the four vital signs</a></li><li><a class="chapter-entry" href="../term-1/t4-digestive-system.html"><span class="c">T4</span>History and examination of the digestive system</a></li></ol></div><div class="term"><h4>Term I · Practical</h4><ol><li><a class="chapter-entry" href="../term-1/p1a-patient-profile.html"><span class="c">P1A</span>Opening the interview and recording the patient profile</a></li><li><a class="chapter-entry" href="../term-1/p1b-chief-complaints.html"><span class="c">P1B</span>Eliciting and presenting chief complaints</a></li><li><a class="chapter-entry" href="../term-1/p1c-present-illness.html"><span class="c">P1C</span>Building the history of the present illness</a></li><li><a class="chapter-entry" href="../term-1/p1d-past-illness.html"><span class="c">P1D</span>Taking a past illness history</a></li><li><a class="chapter-entry" href="../term-1/p1e-treatment-surgery.html"><span class="c">P1E</span>Reconciling medicines, reactions and operations</a></li><li><a class="chapter-entry" href="../term-1/p1f-family-occupation.html"><span class="c">P1F</span>Family history and occupational exposure</a></li><li><a class="chapter-entry" href="../term-1/p1g-personal-social.html"><span class="c">P1G</span>Personal, social and economic history</a></li><li><a class="chapter-entry" href="../term-1/p1h-obstetric-gynaecological.html"><span class="c">P1H</span>Obstetric and gynaecological history</a></li><li><a class="chapter-entry" href="../term-1/p2a-general-appearance.html"><span class="c">P2A</span>The first look at the patient</a></li><li><a class="chapter-entry" href="../term-1/p2b-facial-appearance.html"><span class="c">P2B</span>Facial appearance and expression</a></li><li><a class="chapter-entry" href="../term-1/p2c-build-nutrition.html"><span class="c">P2C</span>Build, nutrition and weight change</a></li><li><a class="chapter-entry" href="../term-1/p2d-gait-stance-posture.html"><span class="c">P2D</span>Gait, stance, posture and decubitus</a></li><li><a class="chapter-entry" href="../term-1/p2e-external-signs.html"><span class="c">P2E</span>Pallor, icterus, cyanosis and oedema at the bedside</a></li><li><a class="chapter-entry" href="../term-1/p2f-jugular-venous-pressure.html"><span class="c">P2F</span>Measuring the jugular venous pressure</a></li><li><a class="chapter-entry" href="../term-1/p2g-nails.html"><span class="c">P2G</span>Examining nails and recognising clubbing</a></li><li><a class="chapter-entry" href="../term-1/p2h-lymph-nodes.html"><span class="c">P2H</span>Examining regional lymph nodes</a></li><li><a class="chapter-entry" href="../term-1/p2i-skin.html"><span class="c">P2I</span>Describing a skin finding at the bedside</a></li><li><a class="chapter-entry" href="../term-1/p2j-eyes-ears-nose-throat.html"><span class="c">P2J</span>Eyes, ears, nose, mouth and throat</a></li><li><a class="chapter-entry" href="../term-1/p2k-measuring-vitals.html"><span class="c">P2K</span>Measuring pulse, blood pressure, respiration and temperature</a></li><li><a class="chapter-entry" href="../term-1/p3a-abdominal-inspection.html"><span class="c">P3A</span>Inspecting the abdomen</a></li><li><a class="chapter-entry" href="../term-1/p3b-abdominal-palpation.html"><span class="c">P3B</span>Palpating the abdomen and assessing acute pain</a></li><li><a class="chapter-entry" href="../term-1/p3c-abdominal-percussion.html"><span class="c">P3C</span>Percussing the abdomen: gas, liver and free fluid</a></li><li><a class="chapter-entry" href="../term-1/p3d-abdominal-auscultation.html"><span class="c">P3D</span>Listening to bowel and vascular sounds</a></li></ol></div><div class="term"><h4>Term II · Theory</h4><ol><li><a class="chapter-entry" href="../term-2/t5-respiratory-system.html"><span class="c">T5</span>History and examination of the respiratory system</a></li><li><a class="chapter-entry" href="../term-2/t6-cardiovascular-system.html"><span class="c">T6</span>History and examination of the cardiovascular system</a></li><li><a class="chapter-entry" href="../term-2/t7-pulse.html"><span class="c">T7</span>Nabz: reading the arterial pulse</a></li><li><a class="chapter-entry" href="../term-2/t8-genitourinary-system.html"><span class="c">T8</span>History and examination of the genitourinary system</a></li><li><a class="chapter-entry" href="../term-2/t9-urine-and-stool.html"><span class="c">T9</span>Baul wa Barāz: what urine and stool can tell you</a></li></ol></div><div class="term"><h4>Term II · Practical</h4><ol><li><a class="chapter-entry" href="../term-2/p4a-respiratory-inspection.html"><span class="c">P4A</span>Watching the chest breathe</a></li><li><a class="chapter-entry" href="../term-2/p4b-respiratory-palpation.html"><span class="c">P4B</span>Feeling expansion and tactile vocal fremitus</a></li><li><a class="chapter-entry" href="../term-2/p4c-chest-percussion.html"><span class="c">P4C</span>Percussing lung fields and reading a chest film</a></li><li><a class="chapter-entry" href="../term-2/p4d-respiratory-auscultation.html"><span class="c">P4D</span>Listening to breath, added sounds and voice</a></li><li><a class="chapter-entry" href="../term-2/p5a-cardiac-inspection.html"><span class="c">P5A</span>Inspecting the precordium and peripheral circulation</a></li><li><a class="chapter-entry" href="../term-2/p5b-cardiac-palpation.html"><span class="c">P5B</span>Palpating the apex, heaves and thrills</a></li><li><a class="chapter-entry" href="../term-2/p5c-cardiac-percussion.html"><span class="c">P5C</span>Percussing cardiac dullness</a></li><li><a class="chapter-entry" href="../term-2/p5d-heart-sounds-ecg.html"><span class="c">P5D</span>Heart sounds, murmurs and the ECG</a></li><li><a class="chapter-entry" href="../term-2/p6a-pulse-sites-indicators.html"><span class="c">P6A</span>Finding pulse sites and describing each wave</a></li><li><a class="chapter-entry" href="../term-2/p6c-pulse-comparison.html"><span class="c">P6C</span>Pulse patterns, delays and an absent pulse</a></li><li><a class="chapter-entry" href="../term-2/p7a-genitourinary-inspection.html"><span class="c">P7A</span>Inspecting the flanks, suprapubic region and genitalia</a></li><li><a class="chapter-entry" href="../term-2/p7b-genitourinary-palpation.html"><span class="c">P7B</span>Palpating the kidney and differentiating scrotal swellings</a></li><li><a class="chapter-entry" href="../term-2/p7c-bladder-percussion.html"><span class="c">P7C</span>Percussing a full bladder versus free fluid</a></li><li><a class="chapter-entry" href="../term-2/p7d-renal-bruit.html"><span class="c">P7D</span>Listening for a renal artery bruit</a></li></ol></div><div class="term"><h4>Term III · Theory</h4><ol><li><a class="chapter-entry" href="t10-nervous-system.html"><span class="c">T10</span>History and examination of the nervous system</a></li><li><a class="chapter-entry" href="t11-musculoskeletal-system.html"><span class="c">T11</span>History and examination of joints, limbs and spine</a></li></ol></div><div class="term"><h4>Term III · Practical</h4><ol><li><a class="chapter-entry" href="p8a-higher-functions.html"><span class="c">P8A</span>Examining higher functions at the bedside</a></li><li><a class="chapter-entry" href="p8b-unconscious-patient.html"><span class="c">P8B</span>Assessing an unresponsive patient</a></li><li><a class="chapter-entry" href="p8c-cranium-spine.html"><span class="c">P8C</span>Examining the cranium and spine in a neurological patient</a></li><li><a class="chapter-entry" href="p8d-cranial-nerves.html"><span class="c">P8D</span>Testing the twelve cranial nerves</a></li><li><a class="chapter-entry" href="p8e-motor-functions.html"><span class="c">P8E</span>Examining muscle bulk, tone, power and coordination</a></li><li><a class="chapter-entry" href="p8f-sensory-functions.html" aria-current="page"><span class="c">P8F</span>Testing and mapping sensory loss</a></li><li><a class="chapter-entry" href="p8g-reflexes.html"><span class="c">P8G</span>Eliciting and interpreting reflexes</a></li><li><a class="chapter-entry" href="p8h-trophic-changes.html"><span class="c">P8H</span>Examining trophic changes and the insensate foot</a></li><li><a class="chapter-entry" href="p8i-cerebellar-functions.html"><span class="c">P8I</span>Examining cerebellar coordination</a></li><li><a class="chapter-entry" href="p8j-psychiatric-assessment.html"><span class="c">P8J</span>Psychiatric history and the mental state examination</a></li><li><a class="chapter-entry" href="p9a-joint-inspection.html"><span class="c">P9A</span>Inspecting joints and observing functional gait</a></li><li><a class="chapter-entry" href="p9b-joint-palpation.html"><span class="c">P9B</span>Palpating warmth, effusion, tenderness and crepitus</a></li><li><a class="chapter-entry" href="p9c-joint-movement.html"><span class="c">P9C</span>Examining active and passive joint movement</a></li><li><a class="chapter-entry" href="p9d-spine-investigations.html"><span class="c">P9D</span>Examining the spine and interpreting musculoskeletal tests</a></li></ol></div></details>
   <p class="copy">© <span data-current-year></span> accela · Bedside Clinic · P8F Testing and mapping sensory loss</p>
 </div></footer>
 

@@ -110,15 +110,14 @@ class AccelaReaders(unittest.TestCase):
                 self.assertEqual(len(questions), len(set(questions)), 'duplicate question')
 
     def test_microbiology_priorities_and_profiles(self):
-        first = self.pages[MICRO / '5a-classification.html']
-        ranks = first.select('#coverage .objective-list > li > abbr')
-        self.assertEqual([a.get_text(strip=True) for a in ranks], ['MK', 'MK', 'MK', 'DK', 'MK', 'NK'])
-        profiles = first.select('#coverage .organism-links a')
-        self.assertEqual(len({a['href'] for a in profiles}), 8)
-        for a in profiles:
-            link = urlsplit(a['href'])
-            page = self.pages[MICRO / link.path]
-            profile = page.find(id=link.fragment)
+        micro = {p: page for p, page in self.pages.items() if p.parent == MICRO}
+        ranks = [a.get_text(strip=True) for p in sorted(micro) for a in micro[p].select('#syllabus abbr.rank')]
+        self.assertEqual(sorted(set(ranks)), ['DK', 'MK', 'NK'])
+        profiles = [(page, h) for page in micro.values() for h in page.select('main h3[id]')
+                    if h.find_next_sibling('dl') and h.find_next_sibling('dl').dt
+                    and h.find_next_sibling('dl').dt.get_text(strip=True) == 'Morphology']
+        self.assertGreaterEqual(len(profiles), 8)
+        for page, profile in profiles:
             # exam pages: the profile is a heading followed by its seven-point definition list,
             # and the chapter's syllabus box carries the DK rank of the profile objective
             self.assertEqual(profile.name, 'h3')
@@ -127,14 +126,12 @@ class AccelaReaders(unittest.TestCase):
                 'Morphology', 'Sensitivity', 'Antigenic structure', 'Enzymes / toxins',
                 'Pathogenesis', 'Clinical presentation', 'Laboratory diagnosis',
             ])
-        # all five chapters use the exam format; the Topic 5 study map is only on 5a
-        micro = {p: page for p, page in self.pages.items() if p.parent == MICRO}
+        # all five chapters use the exam format; no study map, topic list or previous/next links
         self.assertTrue(all(page.main.get('data-format') == 'exam' for page in micro.values()))
-        self.assertEqual([p.name for p, page in sorted(micro.items()) if page.select('#coverage')], ['5a-classification.html'])
         for path, page in micro.items():
             with self.subTest(chapter=path.name):
                 self.assertIn('Topic 5: 15 marks', page.select_one('#syllabus .marks-line').get_text(' ', strip=True))
-                self.assertTrue(page.select('#syllabus a.map-link[href$="#coverage"]'))
+                self.assertFalse(page.select('#coverage, a.map-link, .pager, #term-map, header a.tm, details.topics'))
 
 
 if __name__ == '__main__':
