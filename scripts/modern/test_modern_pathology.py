@@ -170,14 +170,8 @@ class Pathology(unittest.TestCase):
             if not is_exam(page):
                 continue
             with self.subTest(code=code):
-                own, = page.select('#term-map')
-                self.assertEqual([resolve(path, a['href'])[0] for a in own.select('a.chapter-entry')],
-                                 [self.files[k] for k in self.order])
-                self.assertEqual(page.select_one('header a.tm')['href'], '#term-map')
-                i = self.order.index(code)
-                for rel, targets in [('prev', self.order[max(0, i - 1):i]), ('next', self.order[i + 1:i + 2])]:
-                    self.assertEqual([resolve(path, a['href'])[0] for a in page.select(f'.pager a[rel={rel}]')],
-                                     [self.files[k] for k in targets])
+                # no previous/next chapter links and no topic list
+                self.assertFalse(page.select('.pager, #term-map, header a.tm, a.map-link, a[rel=prev], a[rel=next], details.topics'))
                 for table in page.select('main table'):
                     self.assertTrue(table.caption.get_text(strip=True))
                     labels = [th.text for th in table.select('thead th')]
@@ -215,8 +209,7 @@ class Pathology(unittest.TestCase):
             section = home.select_one(f'#{sid}[lang=en][dir=ltr]')
             cards = [resolve(home_path, a['href'])[0] for a in section.select('a.card')]
             self.assertEqual(cards, [self.files[c] for c in codes])
-            self.assertEqual(resolve(home_path, section.select_one('.term-intro a')['href']),
-                             (self.files[codes[0]], 'term-map'))
+            self.assertIsNone(section.select_one('.term-intro a'))
 
 
 if __name__ == '__main__':

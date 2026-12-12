@@ -108,7 +108,7 @@ class ModernBedside(unittest.TestCase):
         self.assertCountEqual(self.paths, self.order)
         home = ROOT / 'index.html'
         block = BeautifulSoup(home.read_text(encoding='utf-8'), 'html.parser').select_one('#modern-bedside')
-        self.assertEqual(resolve(home, block.select_one('.term-intro a')['href']), (self.paths['t1'], 'term-map'))
+        self.assertIsNone(block.select_one('.term-intro a'))
         self.assertEqual([resolve(home, a['href'])[0] for a in block.select('a.card')],
                          [self.paths[k] for k in self.order])
         for term, codes in enumerate(TERMS, 1):
@@ -120,10 +120,8 @@ class ModernBedside(unittest.TestCase):
                     self.assertEqual(doc.main['data-term'], str(term))
                     self.assertEqual(doc.main['data-track'], 'theory' if k.startswith('t') else 'practical')
                     self.assertIn('II BUMS · UNIUG-SUI', doc.select_one('.meta').text)
-                    i = self.order.index(k)
-                    for rel, start, stop in [('prev', max(0, i-1), i), ('next', i+1, i+2)]:
-                        self.assertEqual([resolve(path, a['href'])[0] for a in doc.select(f'.pager [rel={rel}]')],
-                                         [self.paths[x] for x in self.order[start:stop]])
+                    # no previous/next chapter links and no topic list or study map
+                    self.assertFalse(doc.select('.pager, #term-map, header a.tm, a.map-link, a[rel=prev], a[rel=next], details.topics'))
 
     def test_all_retained_rows_and_only_their_assigned_ranks(self):
         self.assertEqual(sum(map(len, THEORY.values())), 371)
@@ -171,19 +169,10 @@ class ModernBedside(unittest.TestCase):
                 self.assertEqual((w['data-mark-group'], w['data-marks']), group)
 
     def test_map_objective_links_recall_targets_and_mobile_tables(self):
-        first = self.paths['t1']
-        study_map, = self.docs[first].select('#term-map')
-        self.assertEqual([resolve(first, a['href'])[0] for a in study_map.select('a.chapter-entry')],
-                         [self.paths[k] for k in self.order])
         entries = []
         for k in self.order:
             path = self.paths[k]
             doc = self.docs[path]
-            self.assertEqual(resolve(path, doc.select_one('.map-link')['href']), (first, 'term-map'))
-            if exam(doc):   # every exam page lists all topics; only the first carries the ranked map
-                self.assertEqual(bool(doc.select('#term-map .map-group')), first == path)
-            else:
-                self.assertEqual(bool(doc.select('#term-map')), first == path)
             entries.extend(((path, uid), rank) for uid, _, rank in units(doc))
             quizzes = doc.select('#recall .quiz')
             self.assertGreaterEqual(len(quizzes), 0 if exam(doc) else 2)
@@ -198,7 +187,9 @@ class ModernBedside(unittest.TestCase):
                     headings = [' '.join(h.split()) for h in headings]
                 for row in table.select('tbody tr'):
                     self.assertEqual([c['data-label'] for c in row.select('td')], headings)
-        self.assertEqual([(resolve(first, li.a['href']), label(li)) for li in study_map.select('.map-group li')], entries)
+        # each page's own syllabus box carries its learning points and ranks (no shared study map)
+        self.assertTrue(entries)
+        self.assertLessEqual({rank for _, rank in entries}, {'MK', 'DK', 'NK', None})
 
 
 if __name__ == '__main__':

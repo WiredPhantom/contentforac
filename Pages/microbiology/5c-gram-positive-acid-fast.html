@@ -190,7 +190,7 @@
     nav.tabs button { font-size:.84rem; padding-left:6px; padding-right:6px; }
   }
   @media print {
-    nav.tabs, .theme, .next, details.reveal > summary, .pager, #term-map, .crumb a.tm { display:none !important; }
+    nav.tabs, .theme, .next, details.reveal > summary { display:none !important; }
     .panel[hidden] { display:block !important; }
     body { background:#fff; color:#000; font-size:11pt; }
     h2 { break-after:avoid; } table, .case, .mn { break-inside:avoid; }
@@ -203,7 +203,6 @@
   .crumb .brand { font-weight:700; color:var(--ink); letter-spacing:.01em; }
   .crumb .sep { color:var(--line2); }
   .crumb .right { display:flex; align-items:center; gap:10px; flex:none; }
-  .crumb a.tm { font-size:.8rem; font-weight:600; color:var(--accent-ink); }
 
   /* syllabus box */
   .syl { border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:12px 14px; margin:22px 0 4px; }
@@ -252,47 +251,15 @@
   .sketch { display:block; width:100%; max-width:14rem; height:5rem; margin:0 auto 4px; color:var(--accent); }
   .sketches small { display:block; font-size:.84rem; color:var(--ink2); }
 
-  /* footer: pager + all topics */
+  /* footer */
   footer.foot { border-top:1px solid var(--line); margin-top:10px; padding:22px 0 40px; }
-  .pager { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:0 0 22px; }
-  .pager a { display:block; min-width:0; overflow-wrap:anywhere; hyphens:auto; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper); font-size:.92rem; line-height:1.35; }
-  .pager a:hover { border-color:var(--ink2); }
-  .pager a small { display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  .pager a[rel="next"] { text-align:right; grid-column:2; }
-  details.topics { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  details.topics > summary { cursor:pointer; list-style:none; padding:12px 0; font-weight:650; display:flex; justify-content:space-between; }
-  details.topics > summary::-webkit-details-marker { display:none; }
-  details.topics > summary::after { content:"+"; color:var(--muted); font-weight:400; }
-  details.topics[open] > summary::after { content:"−"; }
-  .topics .term { margin:4px 0 14px; }
-  .topics .term h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; }
-  .topics ol { list-style:none; padding:0; margin:0; columns:2 220px; column-gap:24px; }
-  .topics li { margin:0; padding:3px 0; break-inside:avoid; font-size:.9rem; }
-  .topics li a { color:var(--ink); text-decoration:none; }
-  .topics li a:hover { text-decoration:underline; }
-  .topics li .c { display:inline-block; min-width:2.6em; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.82rem; }
-  .topics li a[aria-current="page"] { color:var(--accent-ink); font-weight:700; }
-  .study-map .map-intro p { font-size:.86rem; color:var(--ink2); margin:0 0 10px; }
-  .map-group { margin:6px 0 18px; }
-  .map-group > h4 { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:12px 0 4px; }
-  .map-group .count { font-weight:400; letter-spacing:0; text-transform:none; }
-  .map-ch { padding:8px 0; border-top:1px solid var(--line); }
-  .map-ch > a.chapter-entry { display:block; color:var(--ink); text-decoration:none; font-weight:650; font-size:.94rem; }
-  .map-ch > a.chapter-entry .c { display:inline-block; min-width:2.9em; color:var(--muted); font-size:.82rem; }
-  .map-ch > a[aria-current="page"] { color:var(--accent-ink); }
-  .map-weights { margin:2px 0 4px; font-size:.78rem; color:var(--muted); }
-  .map-ch ul { list-style:none; padding:0; margin:0; }
-  .map-ch li { display:flex; gap:8px; align-items:baseline; padding:2px 0; font-size:.88rem; }
-  .map-ch li abbr.rank { min-width:2.6em; text-align:center; }
-  .map-ch li a { color:var(--ink2); text-decoration:none; }
-  .map-ch li a:hover { color:var(--accent); text-decoration:underline; }
   .study-jumps { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:14px 0 0; font-size:.88rem; }
   .study-jumps .k { font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
   .study-jumps a { color:var(--accent-ink); text-decoration:none; border-bottom:1px solid var(--line2); }
   td, th { overflow-wrap:anywhere; hyphens:auto; }
   caption { caption-side:top; text-align:left; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 0 6px; }
   .copy { margin:18px 0 0; font-size:.8rem; color:var(--muted); }
-  /* microbiology: drawn plate of four forms; Topic 5 study map */
+  /* microbiology: drawn plate of four forms */
   figure.plate { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper); }
   .forms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
   @media (min-width:560px) { .forms { grid-template-columns:repeat(4,minmax(0,1fr)); } }
@@ -303,15 +270,6 @@
   .form small { color:var(--muted); font-size:.78rem; }
   figure.plate figcaption { padding:8px 12px; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink2); }
   .fig-no { font-size:.7rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-right:.6em; }
-  .micro-map { font-size:.88rem; color:var(--ink2); }
-  .micro-map .legend { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; }
-  .micro-map .legend span { display:inline-flex; gap:6px; align-items:baseline; }
-  .topics .micro-map ol.objective-list { columns:auto; list-style:none; padding:0; margin:0 0 10px; }
-  .topics .micro-map ol.objective-list > li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); font-size:.9rem; }
-  .micro-map .objective-list abbr.rank { flex:none; min-width:2.6em; text-align:center; }
-  .micro-map .objective-list a { color:var(--ink); }
-  .micro-map .organism-links { display:flex; flex-wrap:wrap; gap:2px 12px; margin-top:4px; }
-  .micro-map p { margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -319,8 +277,7 @@
 <header class="top"><div class="col">
   <div class="crumb">
     <span class="where"><span class="brand">accela</span><span class="sep">/</span><span>Microbiology</span></span>
-    <span class="right"><a class="tm" href="#term-map">All topics</a>
-    <button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
+    <span class="right"><button class="theme" type="button" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span>
   </div>
   <h1>Gram-positive and acid-fast bacteria</h1>
   <p class="lede"><span><em>Topic</em>5c</span><span><em>Priority</em>Must know</span><span><em>Asked as</em>MCQ + SAQ</span><span><em>Marks</em>15 shared · Topics 5a–5e</span></p>
@@ -335,7 +292,7 @@
 
 <main class="col" id="notes" data-format="exam" data-chapter="5c" data-topic="5" data-term="2">
 <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="t-learn">
-<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="5.3" title="Must know">MK</abbr><a href="#gram-comparison">Explain Gram-positive and Gram-negative features with examples.</a></li><li><abbr class="rank dk" data-row="5.4" title="Desirable to know">DK</abbr><a href="#staphylococcus">Profiles: Staphylococcus, Streptococcus, Pneumococcus and M. tuberculosis.</a></li><li><abbr class="rank mk" data-row="practical" title="Must know">MK</abbr><a href="#practical">Read a prepared Gram or acid-fast stained slide (practical).</a></li></ul><p class="marks-line" data-mark-group="5a–5e" data-shared-marks="15"><strong>Topic 5: 15 marks</strong> · <span>shared across 5a–5e · MCQ and SAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper I · Term II · Chapter 3 of 5 · <a class="map-link" href="5a-classification.html#coverage">Topic 5 study map →</a></p></div>
+<div class="syl" id="syllabus"><span class="k">In the syllabus</span><ul><li><abbr class="rank mk" data-row="5.3" title="Must know">MK</abbr><a href="#gram-comparison">Explain Gram-positive and Gram-negative features with examples.</a></li><li><abbr class="rank dk" data-row="5.4" title="Desirable to know">DK</abbr><a href="#staphylococcus">Profiles: Staphylococcus, Streptococcus, Pneumococcus and M. tuberculosis.</a></li><li><abbr class="rank mk" data-row="practical" title="Must know">MK</abbr><a href="#practical">Read a prepared Gram or acid-fast stained slide (practical).</a></li></ul><p class="marks-line" data-mark-group="5a–5e" data-shared-marks="15"><strong>Topic 5: 15 marks</strong> · <span>shared across 5a–5e · MCQ and SAQ</span></p><p class="meta">UNIUG-MA · II BUMS · Paper I · Term II · Chapter 3 of 5</p></div>
 <nav class="study-jumps" aria-label="Diagrams in this topic"><span class="k">Diagrams</span><a href="#visual-guide">Describe shape and arrangement before naming the organism</a></nav>
 <h2>Understand it first</h2>
 <p><mark>Read the shape and stain first.</mark> Then connect each finding to the clinical picture of staphylococci, streptococci, pneumococci and the tubercle bacillus.</p>
@@ -731,8 +688,6 @@
 </main>
 
 <footer class="foot"><div class="col">
-<nav class="pager" aria-label="Previous and next chapters"><a rel="prev" href="5b-bacterial-toxins.html"><small>← Previous · 5b</small>Bacterial toxins</a><a rel="next" href="5d-gram-negative.html"><small>Next · 5d →</small>Gram-negative bacteria</a></nav>
-<details class="topics" id="term-map"><summary>All 5 topics</summary><div class="term"><h4>Term II</h4><ol><li><a class="chapter-entry" href="5a-classification.html"><span class="c">5a</span>Classification of microorganisms</a></li><li><a class="chapter-entry" href="5b-bacterial-toxins.html"><span class="c">5b</span>Bacterial toxins</a></li><li><a class="chapter-entry" href="5c-gram-positive-acid-fast.html" aria-current="page"><span class="c">5c</span>Gram-positive and acid-fast bacteria</a></li><li><a class="chapter-entry" href="5d-gram-negative.html"><span class="c">5d</span>Gram-negative bacteria</a></li><li><a class="chapter-entry" href="5e-viruses.html"><span class="c">5e</span>Viruses</a></li></ol></div></details>
   <p class="copy">© <span data-current-year></span> accela · Microbiology · 5c Gram-positive and acid-fast bacteria</p>
 </div></footer>
 

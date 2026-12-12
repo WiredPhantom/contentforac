@@ -64,7 +64,7 @@ class Pharmacology(unittest.TestCase):
         self.assertCountEqual(self.files, self.order)
         home = ROOT / 'index.html'
         section = BeautifulSoup(home.read_text(encoding='utf-8'), 'html.parser').select_one('#modern-pharmacology')
-        self.assertEqual(resolve(home, section.select_one('.term-intro a')['href']), (self.files['22'], 'term-map'))
+        self.assertIsNone(section.select_one('.term-intro a'))
         self.assertEqual([resolve(home, a['href'])[0] for a in section.select('.card')],
                          [self.files[code] for code in self.order])
         for t, codes in enumerate(TERMS, 1):
@@ -75,10 +75,8 @@ class Pharmacology(unittest.TestCase):
                     self.assertEqual(path.parent, FOLDER / f'term-{t}')
                     self.assertEqual(page.main['data-term'], str(t))
                     self.assertIn('II BUMS · UNIUG-IA · Paper I', page.select_one('.meta').text)
-                    i = self.order.index(code)
-                    for rel, targets in [('prev', self.order[max(0, i-1):i]), ('next', self.order[i+1:i+2])]:
-                        self.assertEqual([resolve(path, a['href'])[0] for a in page.select(f'.pager a[rel={rel}]')],
-                                         [self.files[k] for k in targets])
+                    # no previous/next chapter links and no topic list on any page
+                    self.assertFalse(page.select('.pager, #term-map, header a.tm, a.map-link, a[rel=prev], a[rel=next], details.topics'))
 
     def test_every_objective_in_its_actual_chapter(self):
         official = {f'{topic}.{i}': rank for topic, ranks_in_topic in RANKS.items()
@@ -111,18 +109,13 @@ class Pharmacology(unittest.TestCase):
 
     def test_first_map_links_to_specific_material_with_matching_labels(self):
         first = self.files['22']
-        study_map, = self.pages[first].select('#term-map')
-        self.assertEqual(len(study_map.select('a.chapter-entry')), 40)
         expected = []  # legacy pages only: units listed on the first page's map
         for code in self.order:
             path = self.files[code]
             page = self.pages[path]
             if is_exam(page):
-                # Every exam page carries the full topic list (footer) and links to it from the header.
-                own, = page.select('#term-map')
-                self.assertEqual([resolve(path, a['href'])[0] for a in own.select('a.chapter-entry')],
-                                 [self.files[k] for k in self.order])
-                self.assertEqual(page.select_one('header a.tm')['href'], '#term-map')
+                # No topic list, study map or previous/next links on any page.
+                self.assertFalse(page.select('.pager, #term-map, header a.tm, a.map-link, a[rel=prev], a[rel=next], details.topics'))
                 for table in page.select('main table'):
                     self.assertTrue(table.caption.get_text(strip=True))
                     labels = [th.text for th in table.select('thead th')]
